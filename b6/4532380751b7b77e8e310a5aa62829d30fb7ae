@@ -1,0 +1,41 @@
+src/components/catalogue/async.ts
+  s_2e1e73c861ea94::t_c5c92c0414e2ac 1-9
+src/components/catalogue/components/filters/props.ts
+  s_2e1e73c861ea94::t_54990cdd4e0ce0 1-28
+src/components/catalogue/components/filters/render.tsx
+  s_2e1e73c861ea94::t_03bfafbaa50527 1-36
+src/components/catalogue/components/filters/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_0e679756c0293b 1-17
+src/components/catalogue/components/product-row/props.ts
+  s_2e1e73c861ea94::t_825a3c156965a2 1-20
+src/components/catalogue/components/product-row/render.tsx
+  s_2e1e73c861ea94::t_ea559ead9f02d4 1-37
+src/components/catalogue/components/product-row/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_4f09fa1e081a34 1-93
+src/components/catalogue/error.tsx
+  s_2e1e73c861ea94::t_416acc2d1d395e 1-18
+src/components/catalogue/placeholder.tsx
+  s_2e1e73c861ea94::t_34f6d10874a970 1-15
+src/components/catalogue/props.ts
+  s_2e1e73c861ea94::t_6bd068c6e7d122 1-26
+src/components/catalogue/render.tsx
+  s_2e1e73c861ea94::t_ecab81b7f105d5 1-50
+src/components/catalogue/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_86ded5d445634f 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b64532380751b7b77e8e310a5aa62829d30fb7ae",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
