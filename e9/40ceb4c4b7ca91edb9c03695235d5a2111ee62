@@ -1,0 +1,155 @@
+README.md
+  s_2e1e73c861ea94::t_0cbc30c38e4061 28,32-33,47-48,173-184,278-279,287
+e2e/flows.spec.ts
+  s_2e1e73c861ea94::t_7baa02a93af727 22,230-254
+src/base.css
+  s_2e1e73c861ea94::t_c79c097e96b3df 115
+src/components/app/error.tsx
+  s_2e1e73c861ea94::t_457084332d6a67 3,9,11
+src/components/app/i18n.ts
+  s_2e1e73c861ea94::t_5ae2fea8332781 1-9
+src/components/app/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_ee19cf3011b352 1-10
+src/components/app/placeholder.tsx
+  s_2e1e73c861ea94::t_f25270613ba170 1,6,10
+src/components/app/props.test.ts
+  s_2e1e73c861ea94::t_9bbe29dde7ac13 2-3,9,11,28-33
+src/components/app/props.ts
+  s_2e1e73c861ea94::t_cc87e8d6b3ed1b 8,14-16,18
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_d5662c3cdae441 5,11,14,19,23
+src/components/bulk-price/i18n.ts
+  s_2e1e73c861ea94::t_954cb2d9c7bb09 1-50
+src/components/bulk-price/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_95dd6ff1f8876f 1-44
+src/components/bulk-price/props.ts
+  s_2e1e73c861ea94::t_124855be62f2b4 1-5,9,11,15,21-22,24,29-31,34,36-39,41-43,45-46
+src/components/bulk-price/render.tsx
+  s_2e1e73c861ea94::t_c6ed8c9199e6bb 3,9,12,30,40,45,47,68,70,80,82-83,87,101,103,111,115-117,133,135,149,152,160,177,179,190-191,194,197
+src/components/bulk-price/rule.test.ts
+  s_2e1e73c861ea94::t_1ec1a175398934 13-14
+src/components/bulk-price/rule.ts
+  s_2e1e73c861ea94::t_3a3a73c239e66c 14,16
+src/components/catalogue/components/filters/i18n.ts
+  s_2e1e73c861ea94::t_985181dd0a52ce 1-13
+src/components/catalogue/components/filters/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_f41257256e4030 1-13
+src/components/catalogue/components/filters/props.ts
+  s_2e1e73c861ea94::t_1f776f25a24dea 8-15,23-24,27,29
+src/components/catalogue/components/filters/render.tsx
+  s_2e1e73c861ea94::t_572379a70643b0 5,8,10-11,15-16,25-26
+src/components/catalogue/components/product-row/i18n.ts
+  s_2e1e73c861ea94::t_17d2b67a8c0309 1-7
+src/components/catalogue/components/product-row/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_ec8cddbd9c568e 1-8
+src/components/catalogue/components/product-row/props.ts
+  s_2e1e73c861ea94::t_27e03bb8aae1fb 2,4,9-26
+src/components/catalogue/components/product-row/render.tsx
+  s_2e1e73c861ea94::t_fcc2b8bef81622 3,22,29,32
+src/components/catalogue/error.tsx
+  s_2e1e73c861ea94::t_bcdcb9b88c8bcf 3,6,11,13
+src/components/catalogue/i18n.ts
+  s_2e1e73c861ea94::t_2502a59eba97bf 1-13
+src/components/catalogue/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_05e18e36f30db2 1-17
+src/components/catalogue/placeholder.tsx
+  s_2e1e73c861ea94::t_4e94d3262c6a4d 1,5-6
+src/components/catalogue/props.ts
+  s_2e1e73c861ea94::t_96a62c92111c61 1,4,6,9,13,15,21
+src/components/catalogue/render.tsx
+  s_2e1e73c861ea94::t_3f2ab52efb7d42 5,9,17,21,29,32,39,41,45
+src/components/lab/i18n.ts
+  s_2e1e73c861ea94::t_a44cc2cbaea1ff 1-22
+src/components/lab/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_e267abf6e82383 1-33
+src/components/lab/props.ts
+  s_2e1e73c861ea94::t_c875b4d33c4398 1-2,5,8,10,19,21,23,27,29-30
+src/components/lab/render.tsx
+  s_2e1e73c861ea94::t_ac77d047d92bed 4,8,16,18-19,23,27-28,34-35,41,43,49,51-55,60,65-66,68,70,74-76,79-80,93-94,96
+src/components/language/i18n.ts
+  s_2e1e73c861ea94::t_ccd15a7d4c0bc2 1-4
+src/components/language/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_f34ec8227c3459 1-3
+src/components/language/props.ts
+  s_2e1e73c861ea94::t_eb9d95de48160b 1-9
+src/components/language/render.tsx
+  s_2e1e73c861ea94::t_54b38aebece429 1-24
+src/components/language/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_41e82f0787ef38 1-7
+src/components/product/detail/components/reviews/error.tsx
+  s_2e1e73c861ea94::t_6edb8e71d0a1a7 3-4,8,10
+src/components/product/detail/components/reviews/i18n.ts
+  s_2e1e73c861ea94::t_7082b537c1b897 1-9
+src/components/product/detail/components/reviews/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_7771e44870fb14 1-9
+src/components/product/detail/components/reviews/placeholder.tsx
+  s_2e1e73c861ea94::t_4f737375a1b039 1-3
+src/components/product/detail/components/reviews/props.ts
+  s_2e1e73c861ea94::t_9d7d238bf92c79 1-5,8-9
+src/components/product/detail/components/reviews/render.tsx
+  s_2e1e73c861ea94::t_6cf0d7f4974718 1-2,13
+src/components/product/detail/error.tsx
+  s_2e1e73c861ea94::t_635e28f42db592 4,8,11,13
+src/components/product/detail/i18n.ts
+  s_2e1e73c861ea94::t_30a94f1761a0c7 1-10
+src/components/product/detail/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_24d02127242e42 1-14
+src/components/product/detail/placeholder.tsx
+  s_2e1e73c861ea94::t_8d4aa9537d4b9e 4,7
+src/components/product/detail/props.ts
+  s_2e1e73c861ea94::t_9618b4ef138565 1,3-17
+src/components/product/detail/render.tsx
+  s_2e1e73c861ea94::t_61722d1e8d09ae 5,14,19-22,41,43
+src/components/product/editor/form.ts
+  s_2e1e73c861ea94::t_b83f833ac0c00c 25,27-31
+src/components/product/editor/i18n.ts
+  s_2e1e73c861ea94::t_659ae09e513b92 1-23
+src/components/product/editor/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_e9f31f98e21497 1-33
+src/components/product/editor/props.ts
+  s_2e1e73c861ea94::t_8f07267b87ef60 1-2,5,9,14-17,27
+src/components/product/editor/render.tsx
+  s_2e1e73c861ea94::t_fcc6fc37dbcaa2 3,9,15,27,29,46,51,54-55,66,69-70,79,95,97,99,110,112,114,124,137-138,141,144
+src/components/product/editor/state.test.ts
+  s_2e1e73c861ea94::t_29583087bc85ab 29
+src/components/product/editor/state.ts
+  s_2e1e73c861ea94::t_0213f070cb5551 27
+src/components/product/remove/i18n.ts
+  s_2e1e73c861ea94::t_44db6c6e961b5f 1-8
+src/components/product/remove/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_96b9d3f83cb708 1-9
+src/components/product/remove/render.tsx
+  s_2e1e73c861ea94::t_5110eff5d58afa 3,7-8,12,17,21
+src/components/session/i18n.ts
+  s_2e1e73c861ea94::t_6ca5d92de2c74c 1-16
+src/components/session/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_1e3c564afb22aa 1-14
+src/components/session/props.ts
+  s_2e1e73c861ea94::t_89d1806a69243e 1-3,14,19-21,28,32
+src/components/session/render.tsx
+  s_2e1e73c861ea94::t_ee329131c521dc 4,18,24,33,48,52,57,59,70,74
+src/format.test.ts
+  s_2e1e73c861ea94::t_00dfc8aa9c4e2d 1,4-6
+src/format.ts
+  s_2e1e73c861ea94::t_cef084a4cc7573 1-2,7-8,10-11,13-14
+src/locales.ts
+  s_2e1e73c861ea94::t_0a819235cd487d 1-26
+src/main.tsx
+  s_2e1e73c861ea94::t_5b2578717e0aaf 6,9,45-66,69,71-72,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e940ceb4c4b7ca91edb9c03695235d5a2111ee62",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
