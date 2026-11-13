@@ -1,0 +1,61 @@
+README.md
+  s_2e1e73c861ea94::t_78c97c1429d0f7 90,92-94,96-97,99-102,104
+e2e/flows.spec.ts
+  s_2e1e73c861ea94::t_c304101fdd1a23 298
+src/clients/dummyjson/index.ts
+  s_2e1e73c861ea94::t_8c286bec8aed42 2,5-6
+src/clients/memory/server.ts
+  s_2e1e73c861ea94::t_331c12072eef17 7,61-66
+src/clients/permissions.ts
+  s_2e1e73c861ea94::t_819b956ebffd26 1-41
+src/components/app/acl.ts
+  s_2e1e73c861ea94::t_b48bf312e4a0c0 1-5
+src/components/bulk-price/acl.test.ts
+  s_2e1e73c861ea94::t_3d5a6fc1ca11e1 1-2,12-18,20-21,24-26,29-30,33-34
+src/components/bulk-price/acl.ts
+  s_2e1e73c861ea94::t_5c76edc1259acc 1-5
+src/components/bulk-price/i18n.ts
+  s_2e1e73c861ea94::t_f33cab4d4af478 26-27
+src/components/bulk-price/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_ad0629ee07de60 44-45
+src/components/bulk-price/props.ts
+  s_2e1e73c861ea94::t_23c15c930e7715 6,11,44
+src/components/bulk-price/state.test.ts
+  s_2e1e73c861ea94::t_c953f336125d4c 10-13,124-133
+src/components/bulk-price/state.ts
+  s_2e1e73c861ea94::t_671789a671963f 36,80-83,115
+src/components/product/editor/state.ts
+  s_2e1e73c861ea94::t_2d3bbacd543468 49-52,73
+src/components/product/remove-link/acl.ts
+  s_2e1e73c861ea94::t_4850fabe52d121 1-3
+src/components/product/remove/acl.ts
+  s_2e1e73c861ea94::t_7436abdc376a47 2-3
+src/components/product/remove/state.ts
+  s_2e1e73c861ea94::t_1e02e0c69fb5af 13-14,27,41
+src/components/session/props.ts
+  s_2e1e73c861ea94::t_27bc8dcefbb009 2-3,13,25
+src/env.d.ts
+  s_2e1e73c861ea94::t_0dd45e7d702598 47-56
+src/main.tsx
+  s_2e1e73c861ea94::t_3bfed62241d26f 7,25-27,79
+src/services/auth/index.ts
+  s_2e1e73c861ea94::t_8f75a31e936584 3,12,16-17,20-28
+src/services/auth/meta.ts
+  s_2e1e73c861ea94::t_c7cd80a76dee28 1-2,6-7,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "79b06940d855783f3ea20220a27cfa10907e35eb",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
