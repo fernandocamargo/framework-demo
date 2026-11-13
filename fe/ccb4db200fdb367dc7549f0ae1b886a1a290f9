@@ -1,0 +1,67 @@
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_71302b73e8b4b7 1-354
+framework/plugin/write-types.mjs
+  s_2e1e73c861ea94::t_20afc22c6c1084 1-13
+framework/runtime/activity.ts
+  s_2e1e73c861ea94::t_e3770aca6528b6 1-123
+framework/runtime/async.ts
+  s_2e1e73c861ea94::t_e2ece287653c3e 1-98
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_659b2b2237a3ce 1-216
+framework/runtime/data.ts
+  s_2e1e73c861ea94::t_a1c27cf0d1145b 1-271
+framework/runtime/form.ts
+  s_2e1e73c861ea94::t_640bfed39cbbdc 1-48
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_1f45c5e4eecbab 1-55
+framework/runtime/injection.ts
+  s_2e1e73c861ea94::t_5114a5cb0a83b4 1-134
+framework/runtime/machine.ts
+  s_2e1e73c861ea94::t_6c699a286f9803 1-159
+framework/runtime/pipeline.ts
+  s_2e1e73c861ea94::t_18654d7a1db4b2 1-208
+framework/runtime/root.tsx
+  s_2e1e73c861ea94::t_454142e3f22bef 1-129
+framework/runtime/style.ts
+  s_2e1e73c861ea94::t_01a73c17791300 1-61
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_88ab2bd2777ed6 1-65
+framework/runtime/thenable.ts
+  s_2e1e73c861ea94::t_d13c565157eb65 1-23
+framework/runtime/track.ts
+  s_2e1e73c861ea94::t_b7cbc9d70bd873 1-83
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_1d9035aea42f57 1-239
+framework/runtime/virtual.d.ts
+  s_2e1e73c861ea94::t_573b7d2a93567a 1-23
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_07d84dfec577d1 1-317
+framework/shared/folders.test.cjs
+  s_2e1e73c861ea94::t_1e0878a4890cbe 1-95
+framework/typescript/check.cjs
+  s_2e1e73c861ea94::t_e15592eabcdefd 1-66
+framework/typescript/index.cjs
+  s_2e1e73c861ea94::t_8871698d28f7fe 1-187
+framework/typescript/package.json
+  s_2e1e73c861ea94::t_78ac31e3b27e55 1-7
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_31d2d6e4f0eddb 1-280
+framework/typescript/transform.test.cjs
+  s_2e1e73c861ea94::t_ad567312e3c499 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "feccb4db200fdb367dc7549f0ae1b886a1a290f9",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
