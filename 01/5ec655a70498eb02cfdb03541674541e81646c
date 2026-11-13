@@ -1,0 +1,41 @@
+src/components/product/detail/async.ts
+  s_2e1e73c861ea94::t_1e064ca66cce3d 1-3
+src/components/product/detail/components/reviews/async.ts
+  s_2e1e73c861ea94::t_68dae5480ea529 1-3
+src/components/product/detail/components/reviews/error.tsx
+  s_2e1e73c861ea94::t_ecd552fb2db4b4 1-15
+src/components/product/detail/components/reviews/placeholder.tsx
+  s_2e1e73c861ea94::t_fa2ac80c3f0bce 1-6
+src/components/product/detail/components/reviews/props.ts
+  s_2e1e73c861ea94::t_a38f64981a6d65 1-13
+src/components/product/detail/components/reviews/render.tsx
+  s_2e1e73c861ea94::t_7b3a0adf1c6f64 1-20
+src/components/product/detail/components/reviews/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_95da2065fc9818 1-27
+src/components/product/detail/error.tsx
+  s_2e1e73c861ea94::t_b25dc220be666d 1-19
+src/components/product/detail/placeholder.tsx
+  s_2e1e73c861ea94::t_53df16f3c72ad0 1-14
+src/components/product/detail/props.ts
+  s_2e1e73c861ea94::t_c58ae0546f404f 1-12
+src/components/product/detail/render.tsx
+  s_2e1e73c861ea94::t_ed790b8508ab99 1-49
+src/components/product/detail/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_b36b01d430dbac 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "015ec655a70498eb02cfdb03541674541e81646c",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
