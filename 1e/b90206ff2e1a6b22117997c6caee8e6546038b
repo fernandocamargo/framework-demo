@@ -1,0 +1,37 @@
+src/services/auth/index.ts
+  s_2e1e73c861ea94::t_f4d06646364022 1-25
+src/services/auth/meta.ts
+  s_2e1e73c861ea94::t_987d1ed4acc218 1-7
+src/services/lab/index.ts
+  s_2e1e73c861ea94::t_ca096578b24fe2 1-28
+src/services/lab/meta.ts
+  s_2e1e73c861ea94::t_f51cf1642a73f9 1-4
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_0086742965a911 1-102
+src/services/products/meta.ts
+  s_2e1e73c861ea94::t_687fe5134e42c4 1-16
+src/services/products/overlay.test.ts
+  s_2e1e73c861ea94::t_3c263d8853d28f 1-40
+src/services/products/overlay.ts
+  s_2e1e73c861ea94::t_2e78230d316720 1-37
+src/services/products/products.test.ts
+  s_2e1e73c861ea94::t_eb477f94f7d82f 1-83
+src/services/products/types.ts
+  s_2e1e73c861ea94::t_7b6f7b8e506041 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1eb90206ff2e1a6b22117997c6caee8e6546038b",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
