@@ -1,0 +1,23 @@
+src/components/bulk-price/props.ts
+  s_2e1e73c861ea94::t_b6b84873147480 4,13-14,21-23
+src/components/bulk-price/render.tsx
+  s_2e1e73c861ea94::t_cf6477eb29c466 3,24,76,109,143
+src/components/bulk-price/state.ts
+  s_2e1e73c861ea94::t_4e9a65e305bd2a 13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da129dd0e108f3b66dc317c632ae51c8edf5349c",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
