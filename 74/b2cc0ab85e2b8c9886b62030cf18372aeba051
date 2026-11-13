@@ -1,0 +1,47 @@
+framework/runtime/reads.ts
+  s_2e1e73c861ea94::t_3bff731da35245 1-55
+framework/README.md
+  s_2e1e73c861ea94::t_ab2959817906fc 48,83-86,90,92-102,105-109,187
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_67c1cd038acd39 320-321
+framework/runtime/__tests__/acl.test.tsx
+  s_2e1e73c861ea94::t_ee0dd47ab6664b 116-151
+framework/runtime/__tests__/chart.test.tsx
+  s_2e1e73c861ea94::t_d6a210ea46b6dd 1-122
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_17a110160aaf67 24,27,63-67,69,72-73,75-89,114-115,117-119,121,123-124,126-133,173,177,179-192,194-200,202-204,213-215,217,237-239,241,261-265,268-269,271,274,278-283,285-287,289-290,292-293,308,310-311,314-320,324-327,346-358,362-363
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_6987025d1c509d 25-32,55
+framework/runtime/machine.ts
+  s_2e1e73c861ea94::t_bdceaa26d23bce 17-22,24-26,28,136-228,240-244
+framework/runtime/root.tsx
+  s_2e1e73c861ea94::t_825455bae9b8cb 12,21,70-78,103,153-157
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_58d49fa663c29c 8,57-61,64-69
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_e5317762ee5180 276-285
+framework/shared/i18n.test.cjs
+  s_2e1e73c861ea94::t_fc567bf3d20425 102
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_54484c1097aff6 120
+perf/README.md
+  s_2e1e73c861ea94::t_fba45086747d9f 60-63
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_a2471a33c9b773 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74b2cc0ab85e2b8c9886b62030cf18372aeba051",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
