@@ -1,0 +1,35 @@
+src/components/bulk-price/async.ts
+  s_2e1e73c861ea94::t_1958e1c7df8db4 1-2
+src/components/bulk-price/form.ts
+  s_2e1e73c861ea94::t_fadb27e2de35e8 1-13
+src/components/bulk-price/props.ts
+  s_2e1e73c861ea94::t_e5511b10098c8b 1-35
+src/components/bulk-price/render.tsx
+  s_2e1e73c861ea94::t_b912b22305ea3c 1-190
+src/components/bulk-price/rule.test.ts
+  s_2e1e73c861ea94::t_5cdfefe24cf4af 1-16
+src/components/bulk-price/rule.ts
+  s_2e1e73c861ea94::t_397feff17d6454 1-16
+src/components/bulk-price/state.test.ts
+  s_2e1e73c861ea94::t_b1759f15ec3f89 1-94
+src/components/bulk-price/state.ts
+  s_2e1e73c861ea94::t_9041a4eea46735 1-126
+src/components/bulk-price/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_12f25492da0f5e 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c986bbebbe99a927d431999f8dc01c348a45e352",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
