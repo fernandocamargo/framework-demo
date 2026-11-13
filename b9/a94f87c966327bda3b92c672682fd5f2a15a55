@@ -1,0 +1,61 @@
+framework/runtime/i18n-types.ts
+  s_2e1e73c861ea94::t_fb35ce9ee14402 1-113
+  s_2e1e73c861ea94::t_a3196ffc9777c7 114-116
+framework/runtime/i18n.ts
+  s_2e1e73c861ea94::t_4399f06437b83c 1-100
+  s_2e1e73c861ea94::t_4f44b8cf911601 101-120
+framework/README.md
+  s_2e1e73c861ea94::t_3f68fcde37e85f 48-49,55-56,60-79,153-154,157-158,177-178
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_23c70d8d9f64c2 24,187-188,227-228,230-239,286-288,293,295-296,301,308-315
+framework/runtime/__tests__/i18n-types.check.ts
+  s_2e1e73c861ea94::t_4b3d0e3837a658 1-33
+framework/runtime/__tests__/i18n.test.tsx
+  s_2e1e73c861ea94::t_5df303a1694ee9 1-103
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_bbcc3bcb8ea7d7 20,48-58,68-70,80-84,98,101,107-121,125,132-133,147-152,154,174,182-187,190-192,195-203,240-243,248,250,255
+framework/runtime/data.ts
+  s_2e1e73c861ea94::t_28b0c06af780d1 64-65,204-205,208-209
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_bacc065c804d26 30,43
+framework/runtime/root.tsx
+  s_2e1e73c861ea94::t_8e9805d739bc0f 9-10,13,64-69,84,110-129,151-153
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_d00024b28daa39 13-14,17-30
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_4c019ff754106e 7,39-51,197-199,225,234-235,244-245,248
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_decc9c39d35d8a 5,132,219-402,435,486-490
+framework/shared/i18n.test.cjs
+  s_2e1e73c861ea94::t_cdb4e6857b73cb 1-105
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_7119589bddb4d2 19,27,106-107,117-118,128-131,200-213,222,234-236,242-245
+framework/typescript/transform.test.cjs
+  s_2e1e73c861ea94::t_acbf0af1b00724 105-130
+package-lock.json
+  s_2e1e73c861ea94::t_7e7440b1780437 17,21,285-316,1161-1170,1752-1766
+package.json
+  s_2e1e73c861ea94::t_3606a261aced4b 13,25,29
+perf/README.md
+  s_2e1e73c861ea94::t_66bed7b8fccdf4 29-44
+perf/steps.mjs
+  s_2e1e73c861ea94::t_eb3cb1366eda73 148-163
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_3eea3d98b4bcc1 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b9a94f87c966327bda3b92c672682fd5f2a15a55",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
