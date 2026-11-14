@@ -1,0 +1,68 @@
+.storybook/preview.tsx
+  s_2e1e73c861ea94::t_fbfa5f5d261715 21
+src/components/skin/i18n.ts
+  s_2e1e73c861ea94::t_968eb63d740b2a 4
+e2e/blueprint.spec.ts
+  s_2e1e73c861ea94::t_630177b9bf2476 41,44,48-49
+  s_2e1e73c861ea94::t_13d59eb2e88fc6 1-40,42-43,45-47,50
+src/blueprint.css
+  s_2e1e73c861ea94::t_c6eea8bc50aafa 147-168
+  s_2e1e73c861ea94::t_41fed75544f75b 1-146,169-199
+src/components/skin/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_ee96e025aafe93 3
+src/main.tsx
+  s_2e1e73c861ea94::t_55aacb75c60a94 27
+src/skins.ts
+  s_2e1e73c861ea94::t_3bb84bc3318e4b 4
+src/skins.test.ts
+  s_2e1e73c861ea94::t_a2a3c3ac4fa680 13-14
+  s_2e1e73c861ea94::t_2219c2c33ae5ae 1-12,15-26
+src/components/app/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_38c66c5e754a48 1
+src/components/bulk-price/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_6ab181bf4da015 1
+src/components/catalogue/components/filters/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_7145ce67a15f1c 1
+src/components/catalogue/components/product-row/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_0bd1e9a16e4c8e 1
+src/components/catalogue/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_0e003c6df51708 1
+src/components/keyboard/components/list/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_8988019e26bd24 1
+src/components/keyboard/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_4adab84aca7acf 1
+src/components/lab/components/flags/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_9204ec88a13038 1
+src/components/lab/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_b346df1b8cf684 1
+src/components/language/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_b605c623d2ea75 1
+src/components/product/detail/components/reviews/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_235f5091d9bd46 1
+src/components/product/detail/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_a14d021b430651 1
+src/components/product/editor/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_fb38d63683d43d 1
+src/components/session/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_6c0406c6ff3a8a 1
+src/components/skin/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_c3e994e54a137e 1
+src/components/states/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_58bc9fa7740cdf 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6a97d9057cd91b534f8205275d17565862c1ef7",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
