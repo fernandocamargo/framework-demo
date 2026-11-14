@@ -1,0 +1,115 @@
+e2e/orders.spec.ts
+  s_2e1e73c861ea94::t_d362deef1726c7 1-124
+src/address.test.ts
+  s_2e1e73c861ea94::t_d7dae6221c7875 43-60
+src/address.ts
+  s_2e1e73c861ea94::t_d2950cd876d4b3 25,27,38,55,58,65
+src/components/app/async.ts
+  s_2e1e73c861ea94::t_af519f9dd530ff 5-12
+src/components/app/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_257cc9e72b4c73 6
+src/components/app/props.test.ts
+  s_2e1e73c861ea94::t_1fd26f97bd21dc 8-18,24-27,29,72,82-89
+src/components/app/props.ts
+  s_2e1e73c861ea94::t_a0dd4826ae8527 10-13
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_e136cffa85808f 10-11,64,72-76
+src/components/orders/acl.ts
+  s_2e1e73c861ea94::t_c049cd368f0edd 1-4
+src/components/orders/components/ledger/async.ts
+  s_2e1e73c861ea94::t_936717c080ba79 1-7
+src/components/orders/components/ledger/error.tsx
+  s_2e1e73c861ea94::t_32c5d8acf9d4ce 1-16
+src/components/orders/components/ledger/i18n.ts
+  s_2e1e73c861ea94::t_3502a2226d47f6 1-13
+src/components/orders/components/ledger/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_9b5167a2fb6db9 1-16
+src/components/orders/components/ledger/placeholder.tsx
+  s_2e1e73c861ea94::t_9069b013196d43 1-13
+src/components/orders/components/ledger/props.ts
+  s_2e1e73c861ea94::t_5d710c29d6d358 1-50
+src/components/orders/components/ledger/render.tsx
+  s_2e1e73c861ea94::t_44d53b9e977cf1 1-51
+src/components/orders/components/ledger/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_ec7f7a082e5d7d 1
+src/components/orders/components/ledger/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_0db2654ec82101 1-76
+src/components/orders/components/ledger/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_b588f1b3ee138d 1-73
+src/components/orders/components/regions/async.ts
+  s_2e1e73c861ea94::t_e8eadaa39ba744 1-3
+src/components/orders/components/regions/error.tsx
+  s_2e1e73c861ea94::t_58fb46b5d7bdce 1-17
+src/components/orders/components/regions/i18n.ts
+  s_2e1e73c861ea94::t_08c0361db74c54 1-9
+src/components/orders/components/regions/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_87dbb4b4b1f87e 1-8
+src/components/orders/components/regions/placeholder.tsx
+  s_2e1e73c861ea94::t_675a8dd9f18ea7 1-7
+src/components/orders/components/regions/props.ts
+  s_2e1e73c861ea94::t_4244513b9c3445 1-32
+src/components/orders/components/regions/render.tsx
+  s_2e1e73c861ea94::t_87d7e7e0229abe 1-33
+src/components/orders/components/regions/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_933eaefa9a2dca 1-39
+src/components/orders/components/regions/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_639f6289e1a6ad 1-98,104-139
+src/components/orders/components/regions/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_eca1a495e27887 1-77,83-117
+src/components/orders/components/regions/style/tiles.ts
+  s_2e1e73c861ea94::t_d25a72054c9333 1-3,6-73
+src/components/orders/detail/async.ts
+  s_2e1e73c861ea94::t_381e3e46709177 1-3
+src/components/orders/detail/error.tsx
+  s_2e1e73c861ea94::t_1f0c7de65d2a43 1-15
+src/components/orders/detail/i18n.ts
+  s_2e1e73c861ea94::t_b1b7d9b52f2704 1-11
+src/components/orders/detail/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_346f26b3e95fbd 1-12
+src/components/orders/detail/placeholder.tsx
+  s_2e1e73c861ea94::t_7812db2df5004c 1-13
+src/components/orders/detail/props.ts
+  s_2e1e73c861ea94::t_75cba301b49975 1-40
+src/components/orders/detail/render.tsx
+  s_2e1e73c861ea94::t_324fe32222009e 1-20,24,27-56
+  s_2e1e73c861ea94::t_218363e955326a 21-23,25-26
+src/components/orders/detail/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_f6dafeef91221b 1
+src/components/orders/detail/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_1c432d6e49b12c 1-19,24-86
+  s_2e1e73c861ea94::t_045f7bb88f25fe 20-23
+src/components/orders/detail/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_b833e25db09ec4 1-94
+src/components/orders/i18n.ts
+  s_2e1e73c861ea94::t_464b61366f7885 1-6
+src/components/orders/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_14c7b58ae74259 1-6
+src/components/orders/props.ts
+  s_2e1e73c861ea94::t_27924544fed193 1-14
+src/components/orders/render.tsx
+  s_2e1e73c861ea94::t_fba7c1c55f2be2 1-34
+src/components/orders/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_23819f66844b2b 1
+src/components/orders/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_23a0a8230dae8d 1-30
+src/components/orders/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_c76ddf2cffc7ef 1-23
+src/env.d.ts
+  s_2e1e73c861ea94::t_a0dc894eb8712f 29-30,39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ef72e08e1ae3137387351c3123a4ea19de24231",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
