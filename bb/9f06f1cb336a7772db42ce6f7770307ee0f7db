@@ -1,0 +1,22 @@
+framework/storybook/stories.mjs
+  s_2e1e73c861ea94::t_5ce22dd7c8c774 97-99,103,106-113
+  s_2e1e73c861ea94::t_ff4c000005f2eb 160-161,163-164
+  s_2e1e73c861ea94::t_42cfabe25416b2 178-180
+  s_2e1e73c861ea94::t_c7e462c8d24b78 173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb9f06f1cb336a7772db42ce6f7770307ee0f7db",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
