@@ -1,0 +1,67 @@
+src/main.tsx
+  s_2e1e73c861ea94::t_231f8e16535698 36-41
+src/components/orders/components/regions/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_6633f57f315d9e 3,18-20,138-152
+src/services/maps/index.ts
+  s_2e1e73c861ea94::t_b4b40b0c02473a 1-6
+src/components/orders/components/regions/async.ts
+  s_2e1e73c861ea94::t_854e2990b2fb91 3-7
+src/components/lab/components/flags/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_2830181373d1a1 18-21
+src/widgets/live-map/index.ts
+  s_2e1e73c861ea94::t_2a4b1ccc652146 179-181
+  s_2e1e73c861ea94::t_e97fa2d6345b8e 49-51,54,58
+  s_2e1e73c861ea94::t_237fa6a48df9d0 22,26
+  s_2e1e73c861ea94::t_b408ed6f1063c4 1-21,23-25,27-48,52-53,55-57,59-170,185-205
+  s_2e1e73c861ea94::t_23233fcc42f6e1 171-178,182-184
+e2e/orders.spec.ts
+  s_2e1e73c861ea94::t_aa35322da443f0 125-144
+src/clients/maps/index.ts
+  s_2e1e73c861ea94::t_d7055455ce2977 1-9
+src/components/lab/components/flags/i18n.ts
+  s_2e1e73c861ea94::t_7ff46394e55dda 9
+src/components/orders/components/regions/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_ff095795296edc 46-47
+  s_2e1e73c861ea94::t_97bd0292c3c5fd 11-19,41-45,48-56
+src/env.d.ts
+  s_2e1e73c861ea94::t_0a29f513b5b424 14-15,85-86
+src/widgets/live-map/read.ts
+  s_2e1e73c861ea94::t_9d22b279ddfcd9 1-61
+src/components/orders/components/regions/render.tsx
+  s_2e1e73c861ea94::t_6d205a10d75e94 5-7
+src/clients/flags/flags.test.ts
+  s_2e1e73c861ea94::t_04db3753f3c236 13-19,39-44
+src/components/orders/components/regions/props.ts
+  s_2e1e73c861ea94::t_294ff097caeb56 5,7-14,19
+src/widgets/live-map/read.test.ts
+  s_2e1e73c861ea94::t_ac7c302dcd478b 1-63
+src/components/orders/components/regions/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_fa82cc6500c9bc 3,14-16,117-122
+src/components/orders/components/regions/style/map.ts
+  s_2e1e73c861ea94::t_5c289ceb75b871 1-12,15,20-49
+  s_2e1e73c861ea94::t_9bb0b194280d1c 13-14,16-19
+src/services/maps/meta.ts
+  s_2e1e73c861ea94::t_80aa91369dc4c7 1-4
+package-lock.json
+  s_2e1e73c861ea94::t_62686b1c602056 16,1388-1473,2943-2948,4319-4324,4773-4778,5074-5079,5100-5105,5444-5476,5536-5541,5817-5828,5907-5912,5954-5959,5990-5995,6219-6227,6509-6514
+src/clients/flags/definitions.ts
+  s_2e1e73c861ea94::t_b4014468af302b 46-54
+package.json
+  s_2e1e73c861ea94::t_0db5f8edfb5604 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da9c763b257857923aac16dfaf2775626334404c",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
