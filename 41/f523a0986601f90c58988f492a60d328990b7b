@@ -1,0 +1,59 @@
+e2e/flows.spec.ts
+  s_2e1e73c861ea94::t_f06d123a3a7d2e 556
+e2e/report.spec.ts
+  s_2e1e73c861ea94::t_abcdd96ed68ccf 1-138
+src/address.ts
+  s_2e1e73c861ea94::t_f8ae993593c5b0 14
+src/components/app/i18n.ts
+  s_2e1e73c861ea94::t_5ba03aff3002e6 6
+src/components/app/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_05a33647d9642f 7
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_87573b1e9c1daf 13,57
+src/components/report/async.ts
+  s_2e1e73c861ea94::t_184153ea672666 1-7
+src/components/report/error.tsx
+  s_2e1e73c861ea94::t_a2993ab5c7faaf 1-19
+src/components/report/i18n.ts
+  s_2e1e73c861ea94::t_60b5ba6135bf85 1-21
+src/components/report/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_ffa1517b33e0a3 1-22
+src/components/report/placeholder.tsx
+  s_2e1e73c861ea94::t_d7f5cb4dedc45d 1-15
+src/components/report/props.ts
+  s_2e1e73c861ea94::t_769fea9507eef7 1-71
+src/components/report/render.tsx
+  s_2e1e73c861ea94::t_eb2e06ed0b5875 1-94
+src/components/report/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_defa837b2ddd8c 1
+src/components/report/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_1dc179b1c4ce0e 1-128
+src/components/report/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_09ddee0b86a5c8 1-118
+src/components/report/summary.test.ts
+  s_2e1e73c861ea94::t_142d9c3de3bba5 1-89
+src/components/report/summary.ts
+  s_2e1e73c861ea94::t_65be04b01ed108 1-76
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_d1e737e4d4babb 72-86
+src/services/products/meta.ts
+  s_2e1e73c861ea94::t_46cc4d8da1150f 30,32,35,44,48,55,57
+src/services/products/products.test.ts
+  s_2e1e73c861ea94::t_1abc514e4e3e57 101-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41f523a0986601f90c58988f492a60d328990b7b",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
