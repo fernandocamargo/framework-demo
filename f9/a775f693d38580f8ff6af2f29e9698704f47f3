@@ -1,0 +1,68 @@
+framework/storybook/stories.mjs
+  s_2e1e73c861ea94::t_02a6995597e551 1-244
+  s_2e1e73c861ea94::t_da6eeb7afae957 245-256
+framework/storybook/docs.tsx
+  s_2e1e73c861ea94::t_1dd857a80616d2 1-97
+.gitignore
+  s_2e1e73c861ea94::t_43841aeb3e6e22 4-6
+.storybook/main.ts
+  s_2e1e73c861ea94::t_460cbc71a9e668 1-17
+.storybook/preview.tsx
+  s_2e1e73c861ea94::t_970a420d82319f 1-89
+.storybook/stories.d.mts
+  s_2e1e73c861ea94::t_6ab16decc43441 1-2
+.storybook/stories.mjs
+  s_2e1e73c861ea94::t_510062755cd1e8 1-9
+README.md
+  s_2e1e73c861ea94::t_855ac546db02bd 279-288,310,356,362,369
+framework/README.md
+  s_2e1e73c861ea94::t_c0b0544a335e39 50,52,240-248
+framework/storybook/stories.d.mts
+  s_2e1e73c861ea94::t_9934eea2ee6285 1-8
+framework/storybook/write-stories.mjs
+  s_2e1e73c861ea94::t_6ec41cef337996 1-15
+package-lock.json
+  s_2e1e73c861ea94::t_813864f60fd9e2 26-27,36,50-56,105-241,252-291,302-349,503-543,546-549,551,554-1767,1769-1779,1781-1784,1786-1801,1803-1810,1812-1815,1817-1824,1826,1828-1830,1833,1836-1842,1844-1845,1848-1851,1854-1856,1859-1862,1865,1867,1870-1882,1884-1890,1893-1896,2178-2374,2436-2462,2491-2515,2521-2562,2564-2566,2586-2592,2600-2606,2636-2642,2673-2719,2748-2760,2771-2792,2812-2824,2880-2915,2926-3009,3020-3029,3045-3051,3059-3136,3139-3142,3145-3148,3152-3155,3158-3161,3163-3169,3191-3203,3209,3220-3236,3250-3259,3267-3332,3343-3352,3400-3450,3464-3473,3484-3534,3542-3557,3563,3605-3637,3899-3905,3943-3995,4008-4065,4068-4103,4106-4109,4112-4134,4150-4183,4337-4368,4416,4435-4478,4489-4510,4545-4557,4577-4596,4614-4731,4769-4788,4835-4859,4897-4943,5151-5157,5196-5233,5260-5266
+package.json
+  s_2e1e73c861ea94::t_fec7ddaa78b881 12,16-19,37-38,47
+src/components/app/props.ts
+  s_2e1e73c861ea94::t_0030c3d1389cae 22-28
+src/components/catalogue/components/filters/props.ts
+  s_2e1e73c861ea94::t_ebfa26d7a58905 33-43
+src/components/catalogue/components/product-row/props.ts
+  s_2e1e73c861ea94::t_0c8f3b1bc7ee13 38-53
+src/components/keyboard/components/list/props.ts
+  s_2e1e73c861ea94::t_77b4848ce2a7e3 10-14
+src/components/lab/components/sell-out/props.ts
+  s_2e1e73c861ea94::t_4c54379595a012 5-10
+src/components/modal/props.ts
+  s_2e1e73c861ea94::t_ca0fb673f2478b 4-5,16-23
+src/components/product/detail/components/reviews/props.ts
+  s_2e1e73c861ea94::t_4c00a482c47b4e 14-18
+src/components/product/detail/props.ts
+  s_2e1e73c861ea94::t_3f26359794b5e8 22-27
+src/components/product/editor/props.ts
+  s_2e1e73c861ea94::t_05b2a2c67f55c5 33-38
+src/components/product/remove-link/props.ts
+  s_2e1e73c861ea94::t_636e8dd694a9bf 18-23
+src/components/product/remove/state.ts
+  s_2e1e73c861ea94::t_734823f30da357 49-50
+tsconfig.json
+  s_2e1e73c861ea94::t_c1987a46199b2b 7-8,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9a775f693d38580f8ff6af2f29e9698704f47f3",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
