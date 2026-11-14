@@ -1,0 +1,41 @@
+framework/README.md
+  s_2e1e73c861ea94::t_fab959fa03e56e 67,188-191,240-244
+framework/runtime/__tests__/component.test.tsx
+  s_2e1e73c861ea94::t_07d91b2cc482ab 134-142,144-162
+framework/runtime/__tests__/elements.test.tsx
+  s_2e1e73c861ea94::t_5c12b3d5757244 1-106
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_16e0513da5f1ef 37-38,320-322,376-378,398-399,402
+framework/runtime/data.ts
+  s_2e1e73c861ea94::t_574d96b9b367fb 185-199,303-304
+framework/runtime/elements.ts
+  s_2e1e73c861ea94::t_a069105d14d74d 1-74
+framework/runtime/form.ts
+  s_2e1e73c861ea94::t_9e4a4469970416 5-12,14-15,22-25,31-39,43-53,56-78,80-82,84,86-87,89-100,102,104
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_689a882834a4ef 72-74
+framework/runtime/track.ts
+  s_2e1e73c861ea94::t_fa513c4affb3bf 6-11,17,21-29,39,53-61,81,98-127
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_18be32e537ca5a 195-198,200-204
+perf/README.md
+  s_2e1e73c861ea94::t_3285906f253e2a 99-108
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_2b5c3ff690cbb1 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1897589a2148886905163dbd4467763b1a40729",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
