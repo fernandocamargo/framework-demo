@@ -1,0 +1,21 @@
+src/blueprint.css
+  s_2e1e73c861ea94::t_e8d93ac4afea0d 54-56,59-60,137-143
+src/components/app/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_489c227dc736a5 5-6,10-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cfe4cda2793bf40f13a4816a3cbff258a72e1499",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
