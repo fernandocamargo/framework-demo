@@ -1,0 +1,61 @@
+e2e/palette.spec.ts
+  s_2e1e73c861ea94::t_2b7e36d6e9ad7b 58
+  s_2e1e73c861ea94::t_474e85624892ea 1-57,59-79
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_d9c2fc53dee31b 52
+  s_2e1e73c861ea94::t_fa588619768b20 10
+src/components/palette/components/commands/render.tsx
+  s_2e1e73c861ea94::t_3f8a940eea3854 18
+  s_2e1e73c861ea94::t_d44f51fc6c220c 15-17
+  s_2e1e73c861ea94::t_6a5c65b7855c78 19-21
+e2e/flows.spec.ts
+  s_2e1e73c861ea94::t_35812e603af8ab 565
+src/components/palette/components/commands/i18n.ts
+  s_2e1e73c861ea94::t_bd7f809a1b9505 1-18
+src/components/palette/components/commands/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_3f3b4c91d4afa7 1-18
+src/components/palette/components/commands/props.ts
+  s_2e1e73c861ea94::t_45336a2ca7e023 1-110
+src/components/palette/components/commands/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_a80a9eee3c448e 1
+src/components/palette/components/commands/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_072fed9bd5afe3 1-65
+src/components/palette/components/commands/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_5f426a8004c9f9 1-62
+src/components/palette/i18n.ts
+  s_2e1e73c861ea94::t_16f54a4bda5535 1-5
+src/components/palette/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_cca55f595e2d03 1-4
+src/components/palette/props.ts
+  s_2e1e73c861ea94::t_54eb31d903030e 1-12
+src/components/palette/render.tsx
+  s_2e1e73c861ea94::t_feacfad4230273 1-28
+src/components/palette/shortcuts.ts
+  s_2e1e73c861ea94::t_f26107367db08d 1-4
+src/components/palette/state.test.ts
+  s_2e1e73c861ea94::t_c802f752581925 1-90
+src/components/palette/state.ts
+  s_2e1e73c861ea94::t_c6f95d90c07dc2 1-56
+src/components/palette/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_35af0803a2cfad 1
+src/components/palette/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_67a7a80319f18b 1-15
+src/components/palette/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_110350d5376f53 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3614f9812bc75fdbebf21486e61b89622639de8e",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
