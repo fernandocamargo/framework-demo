@@ -1,0 +1,21 @@
+framework/runtime/__tests__/state-renders.test.tsx
+  s_2e1e73c861ea94::t_eba7b1107ad16d 1-102
+framework/runtime/machine.ts
+  s_2e1e73c861ea94::t_345610744303bb 32,70-81,199-214,300-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74965f1cc2ba47f4e0f722fe0fd7a1e1cff93b01",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
