@@ -1,0 +1,198 @@
+.prettierrc
+  s_2e1e73c861ea94::t_18f4a9173116d0 1-5
+.prettierignore
+  s_2e1e73c861ea94::t_895c7308424cbc 1-4
+eslint.config.mjs
+  s_2e1e73c861ea94::t_dd18988fbff8ff 1-66,76
+  s_2e1e73c861ea94::t_8e02b54a512129 67-75
+  s_2e1e73c861ea94::t_b6d3eacc1ea47e 77-90
+src/clients/memory/fixtures.ts
+  s_2e1e73c861ea94::t_0ab4a5ed3c1c15 6
+  s_2e1e73c861ea94::t_79760998d00207 3
+.vscode/extensions.json
+  s_2e1e73c861ea94::t_f017b241827e21 1-3
+.vscode/settings.json
+  s_2e1e73c861ea94::t_8608857de2f201 1-16
+.storybook/main.ts
+  s_2e1e73c861ea94::t_306942a30bbb3d 5
+.storybook/preview.tsx
+  s_2e1e73c861ea94::t_27d26a21ba1cac 6
+e2e/flows.spec.ts
+  s_2e1e73c861ea94::t_fef257d44f53f3 5
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_8ee884cdcae985 21
+framework/plugin/write-types.mjs
+  s_2e1e73c861ea94::t_2dbadd9ace0dd1 3
+framework/runtime/__tests__/constant-functions.test.ts
+  s_2e1e73c861ea94::t_f787a3becf53e7 3
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_2e1e73c861ea94::t_a5a43b25c6f0c7 38
+framework/runtime/activity.ts
+  s_2e1e73c861ea94::t_c4e13d2a69a05e 21
+framework/runtime/async.ts
+  s_2e1e73c861ea94::t_c7148210998227 14
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_23475f936f30ab 20
+framework/runtime/data.ts
+  s_2e1e73c861ea94::t_b50512f9be2c7b 24
+framework/runtime/elements.ts
+  s_2e1e73c861ea94::t_e15f77fbdb1f76 8
+framework/runtime/form.ts
+  s_2e1e73c861ea94::t_66bf8a60168da6 14
+framework/runtime/gallery.ts
+  s_2e1e73c861ea94::t_2fda5b3367451a 10
+framework/runtime/i18n-types.ts
+  s_2e1e73c861ea94::t_ae30915960fab6 13
+framework/runtime/i18n.ts
+  s_2e1e73c861ea94::t_10ca3abf401a95 18
+framework/runtime/injection.ts
+  s_2e1e73c861ea94::t_b641a7dc573f29 6
+framework/runtime/machine.ts
+  s_2e1e73c861ea94::t_43a14ad672c310 29,150,152
+framework/runtime/pin.ts
+  s_2e1e73c861ea94::t_4b22a255a3d219 6
+framework/runtime/root.tsx
+  s_2e1e73c861ea94::t_f9ffc4c6a6a090 8
+framework/runtime/shortcuts.ts
+  s_2e1e73c861ea94::t_60c4a516f3e273 33
+framework/runtime/style.ts
+  s_2e1e73c861ea94::t_3cb6f725f70cc7 10
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_8b208b2e51188f 12
+framework/runtime/track.ts
+  s_2e1e73c861ea94::t_5d8a6fcac92808 13
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_59932ddb4a50d3 6
+framework/storybook/docs.tsx
+  s_2e1e73c861ea94::t_f8b57abd867edf 5
+framework/storybook/stories.mjs
+  s_2e1e73c861ea94::t_56211c23188d4a 17
+framework/storybook/write-stories.mjs
+  s_2e1e73c861ea94::t_c1e78229a5efed 4
+package-lock.json
+  s_2e1e73c861ea94::t_446246d6212056 33-34,38,41,367-390,1007-1130,1193-1258,1286-1292,1363-1386,2842-2848,2856-2862,2906-2909,2913-2920,2923,2925-2927,2929-2932,2935-2938,2942-2947,2950-2954,2957-2960,2964-2968,2971-2972,2975-2978,2981-2986,2988-2997,2999-3003,3006-3009,3013-3024,3027-3028,3031,3034-3037,3041-3047,3050-3055,3058-3061,3064-3070,3072-3712,3769-3795,3960-3973,4037-4051,4128-4134,4326-4470,4485-4520,4551-4571,4590-4635,4693-4718,4732-4738,4752-4771,4824-4846,4889-4895,4956-4969,4990-5013,5268-5285,5288,5407-5423,5467-5484,5564-5595,5609-5628,5741-5766,5792-5811,6112-6134,6383-6395,6427-6439,6454-6631,6696-6705,6945-6960,6974-6983,7055-7067
+package.json
+  s_2e1e73c861ea94::t_dd70185492c859 13-15,18,47-48,52,55
+perf/cycles.mjs
+  s_2e1e73c861ea94::t_49aedaceb6cf02 17
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_1a5190f4432c5a 6
+playwright.config.ts
+  s_2e1e73c861ea94::t_1dcd04367d156e 5
+src/address.ts
+  s_2e1e73c861ea94::t_7d7242e618ca01 4,12,55-56
+src/clients/api/index.ts
+  s_2e1e73c861ea94::t_6bc900bf67b04f 4
+src/clients/dummyjson/http.test.ts
+  s_2e1e73c861ea94::t_0e92e82594de2f 3
+src/clients/dummyjson/http.ts
+  s_2e1e73c861ea94::t_11436ed78a72f4 9
+src/clients/dummyjson/index.ts
+  s_2e1e73c861ea94::t_06321ddde1d164 3
+src/clients/flags/definitions.ts
+  s_2e1e73c861ea94::t_3ec4519bd98196 8
+src/clients/flags/flags.test.ts
+  s_2e1e73c861ea94::t_8c77c0db47ca4e 3
+src/clients/flags/growthbook.test.ts
+  s_2e1e73c861ea94::t_389a62ef9d9044 3
+src/clients/flags/growthbook.ts
+  s_2e1e73c861ea94::t_0c5a263aa1dc94 8
+src/clients/flags/index.ts
+  s_2e1e73c861ea94::t_69655479c6d0ee 9
+src/clients/local/index.ts
+  s_2e1e73c861ea94::t_ac98dd1a48417f 8
+src/clients/memory/index.ts
+  s_2e1e73c861ea94::t_a3ea22f21ee428 5
+src/clients/memory/server.ts
+  s_2e1e73c861ea94::t_727c93fcfb7085 4
+src/clients/tracker/index.ts
+  s_2e1e73c861ea94::t_c7c132e71122d7 8
+src/components/app/props.test.ts
+  s_2e1e73c861ea94::t_9de74c7c993b3a 2
+src/components/bulk-price/acl.test.ts
+  s_2e1e73c861ea94::t_350fe03d8f95b9 3
+src/components/bulk-price/form.ts
+  s_2e1e73c861ea94::t_42ae84aaf60638 2
+src/components/bulk-price/props.ts
+  s_2e1e73c861ea94::t_9e2daa79749438 4
+src/components/bulk-price/state.test.ts
+  s_2e1e73c861ea94::t_5103e3c30a4bee 2
+src/components/bulk-price/state.ts
+  s_2e1e73c861ea94::t_5ddea8721b2b8f 6
+src/components/catalogue/components/filters/props.ts
+  s_2e1e73c861ea94::t_f9da8e3cfdbc8f 5
+src/components/catalogue/components/product-row/props.ts
+  s_2e1e73c861ea94::t_1a4d094fa47e79 3
+src/components/catalogue/props.ts
+  s_2e1e73c861ea94::t_4317328c229bd9 2
+src/components/catalogue/shortcuts.ts
+  s_2e1e73c861ea94::t_eb75aa3288fd24 4
+src/components/lab/async.ts
+  s_2e1e73c861ea94::t_0b86542f95c381 4
+src/components/lab/components/flags/async.ts
+  s_2e1e73c861ea94::t_1042b4440de30b 4
+src/components/lab/components/flags/props.ts
+  s_2e1e73c861ea94::t_f7697f7f966564 4
+src/components/lab/props.ts
+  s_2e1e73c861ea94::t_9f5128990e0e9c 5
+src/components/lab/state.ts
+  s_2e1e73c861ea94::t_eb8d14aa630ca3 2
+src/components/language/props.ts
+  s_2e1e73c861ea94::t_710a500316bff8 3
+src/components/modal/props.ts
+  s_2e1e73c861ea94::t_5b0e6c5131842a 4
+src/components/product/detail/shortcuts.ts
+  s_2e1e73c861ea94::t_d34da27d42b71a 2
+src/components/product/editor/form.ts
+  s_2e1e73c861ea94::t_f2fe3292eb3c34 3
+src/components/product/editor/props.ts
+  s_2e1e73c861ea94::t_e555ef7f381aa5 4
+src/components/product/editor/state.test.ts
+  s_2e1e73c861ea94::t_2272db15aaa6a9 3
+src/components/product/editor/state.ts
+  s_2e1e73c861ea94::t_01a216b0086a77 9
+src/components/session/form.ts
+  s_2e1e73c861ea94::t_bd4faa49785f03 2
+src/components/session/props.ts
+  s_2e1e73c861ea94::t_f15d67ad423aeb 4
+src/components/session/state.ts
+  s_2e1e73c861ea94::t_8b22ec3a38f68d 8
+src/components/states/async.ts
+  s_2e1e73c861ea94::t_d7611035965ffa 2
+src/env.d.ts
+  s_2e1e73c861ea94::t_e34195a785ac83 2
+src/main.tsx
+  s_2e1e73c861ea94::t_2a91b331d482ac 4
+src/reads.ts
+  s_2e1e73c861ea94::t_b29b6eee351734 4
+src/services/auth/index.ts
+  s_2e1e73c861ea94::t_2521569ac67e6d 3
+src/services/flags/index.ts
+  s_2e1e73c861ea94::t_796829c3dee38a 3
+src/services/lab/index.ts
+  s_2e1e73c861ea94::t_d9b66ccb39426f 3
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_df6dc295c9db7a 5
+src/services/products/meta.ts
+  s_2e1e73c861ea94::t_41399a1e563a5c 7
+src/services/products/overlay.ts
+  s_2e1e73c861ea94::t_2daace916e87e2 3
+src/services/products/products.test.ts
+  s_2e1e73c861ea94::t_29d0a87182b29d 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ca8f35af1886b23f44a4f12900e857c90520040",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
