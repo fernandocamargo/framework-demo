@@ -1,0 +1,49 @@
+framework/README.md
+  s_2e1e73c861ea94::t_8ccab643f527b6 54,74-117,376,400-402
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_12b9ebebfe9470 15-18,55,316-322,328-330,332,394,420-718,803-805,808,813,853-856,963-965,1013-1016,1024-1034,1041-1047,1072-1079
+framework/runtime/__tests__/handlers-module.test.ts
+  s_2e1e73c861ea94::t_c6e3fd95214ca8 1-155
+framework/runtime/__tests__/handlers.test.tsx
+  s_2e1e73c861ea94::t_c3dcfe38ee2682 1-281
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_aa24e2780ba1c6 69-75,305-306,310,625-634,673-697,703,713,721-722,724-726,830-833
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_9eee5374163cbb 60,71-72
+framework/runtime/track.ts
+  s_2e1e73c861ea94::t_15a6f7e1104939 12-15,66-106,109
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_8c473e71d19619 313-326,337,347-354,381-386
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_142a2d0fea9ece 136-148,234-351,380,413,657-669,717-722
+framework/shared/folders.test.cjs
+  s_2e1e73c861ea94::t_f06037213922e3 9,103-171
+framework/storybook/docs.tsx
+  s_2e1e73c861ea94::t_8b7a8b3b005d18 22
+framework/storybook/stories.mjs
+  s_2e1e73c861ea94::t_1a67d2f8675f24 37-49
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_4b15aabbe2f179 30-41,119,121,127-129,141,147-150,278,292-293
+framework/typescript/transform.test.cjs
+  s_2e1e73c861ea94::t_9a7baad7781f90 107-170
+src/components/tour/handlers.ts
+  s_2e1e73c861ea94::t_a7fd4c6cb63ccf 1-17
+src/components/tour/render.tsx
+  s_2e1e73c861ea94::t_c24dea96c55e84 14,25,42,57,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c0f32601ce11766caaaa423bacd8374dfbfdb7c",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
