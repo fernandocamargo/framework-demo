@@ -1,0 +1,21 @@
+perf/PLAYBOOK.md
+  s_88ce758e4370f4::t_c57b8de3838c60 238
+  s_88ce758e4370f4::t_0770648405fba7 266
+  s_88ce758e4370f4::t_d7bfb7ad5c7067 105-106,114-116,152,209,218,227,236-237,247,256,265,276,285,308-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "567d1406e04c8977e303428f3e640f32c651a713",
+  "prompts": {},
+  "sessions": {
+    "s_88ce758e4370f4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e105-0af2-78c0-a8ff-0aff8f500368",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
