@@ -1,0 +1,51 @@
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_59edd633936946 48-61
+.prettierignore
+  s_2e1e73c861ea94::t_762b6330c6456a 7-8
+README.md
+  s_2e1e73c861ea94::t_97ef3ae1e85f0b 378
+eslint-suppressions.json
+  s_2e1e73c861ea94::t_19f0cfd1fdc40e 1-50
+eslint.config.mjs
+  s_2e1e73c861ea94::t_194ae23bd4e378 12,90-99
+framework/README.md
+  s_2e1e73c861ea94::t_286f65e6724eaf 375-384
+framework/runtime/__tests__/async.test.tsx
+  s_2e1e73c861ea94::t_95f116a70a92c4 75-106
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_2e1e73c861ea94::t_dcc0c69c6ca9ee 279-310
+framework/runtime/async.ts
+  s_2e1e73c861ea94::t_31e27d2d7cf7a8 11,63-64
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_b8bdc845e4d096 39,173,175-176
+framework/runtime/shortcuts.ts
+  s_2e1e73c861ea94::t_0bc98b29c0f174 34,234-235,299
+package-lock.json
+  s_2e1e73c861ea94::t_b9dcf890ccdd06 36,4520-4539,4857-4873,7304-7326
+package.json
+  s_2e1e73c861ea94::t_0d581f866735e0 20-21,54
+perf/README.md
+  s_2e1e73c861ea94::t_ae775d57032e55 20-31
+perf/baseline.json
+  s_2e1e73c861ea94::t_d2c3bf69acaab1 1-22
+perf/cycles.mjs
+  s_2e1e73c861ea94::t_6ad45d38b9884b 19-20,231-250
+perf/gate.mjs
+  s_2e1e73c861ea94::t_c5ea0c2ed38757 1-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad760aeb2b65a8661092f553807f50dcf755b124",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
