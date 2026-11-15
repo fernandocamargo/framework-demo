@@ -1,0 +1,33 @@
+e2e/tour.spec.ts
+  s_3752f262ef5fc1::t_8f41f858a6c689 45-50,52-55,57-59
+  s_3752f262ef5fc1::t_984643d0bd1c16 51,56
+src/components/tour/state.ts
+  s_3752f262ef5fc1::t_8f41f858a6c689 38
+src/components/tour/state.test.ts
+  s_3752f262ef5fc1::t_8f41f858a6c689 29-37,46,63-69
+  s_9ea0206248963e::t_46945b6c776beb 70-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "25cf09407a24ffa0551f113b5936bae0fb1ca005",
+  "prompts": {},
+  "sessions": {
+    "s_3752f262ef5fc1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1dea6-3d0c-71d0-9dae-6397d905143f",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_9ea0206248963e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1dea6-3b89-77c2-8248-3cd0bb12578f",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
