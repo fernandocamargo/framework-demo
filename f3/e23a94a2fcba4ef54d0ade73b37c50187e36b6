@@ -1,0 +1,43 @@
+perf/steps.mjs
+  s_68ba56dae178ff::t_ff0d0ba2f99581 25,33,39,42,46,52,58,68,73,78,85,89,98,105,423,448
+  s_68ba56dae178ff::t_837e5a6ff82693 19
+  s_68ba56dae178ff::t_fb9b7b9257a62d 81
+  s_68ba56dae178ff::t_b212215de739a1 447,449,454-455
+  s_68ba56dae178ff::t_b3a72b60bd39bc 20-24,34-38,40,43-45,47-51,53-56,59-67,69-72,74-77,79-80,82-84,86-87,90-97,99-102,104,106-107,109-112,114-121,413-422,424-426,431-444,459-461
+  s_68ba56dae178ff::t_a6fa2c4a9b8491 26-30,32,41,57,88,103,427,445-446,451-453,456-458
+  s_68ba56dae178ff::t_8a2e10176afc29 429-430
+  s_68ba56dae178ff::t_0de920c7b6da97 450
+  s_f2afdfa148e147::t_4b22de382acb1c 31,108,113,428
+perf/cycles.mjs
+  s_68ba56dae178ff::t_4f8a314d8e0421 13,27,98,105-106,202-204,206-211
+  s_68ba56dae178ff::t_ff0d0ba2f99581 97,201,205
+perf/README.md
+  s_68ba56dae178ff::t_b212215de739a1 18
+  s_68ba56dae178ff::t_a6f91bd448d7be 20
+perf/PLAYBOOK.md
+  s_68ba56dae178ff::t_30fe6888aefeba 244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3e23a94a2fcba4ef54d0ade73b37c50187e36b6",
+  "prompts": {},
+  "sessions": {
+    "s_68ba56dae178ff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e0c1-55d5-7e33-a9d0-474e647bc8a4",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_f2afdfa148e147": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e0c1-54a6-7c82-9c80-4e254f218beb",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
