@@ -1,0 +1,23 @@
+framework/runtime/__tests__/pipeline.test.ts
+  s_0df268ceadf991::t_9854fe1c712a02 81,89,96,122,129,142,150,162
+  s_0df268ceadf991::t_825b24fe92d07a 1-10,66-75
+  s_0df268ceadf991::t_c8790e27d9317f 58-65,76-80,82-88,90-95,97-121,123-128,130-141,143-149,151-161,163-171
+framework/runtime/pipeline.ts
+  s_0df268ceadf991::t_4abb49c406dce6 201,228-230,233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a7be310f5776b24c27724f28f9a010bb20f524c",
+  "prompts": {},
+  "sessions": {
+    "s_0df268ceadf991": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e053-1431-77f1-975a-7a26abe06bf2",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
