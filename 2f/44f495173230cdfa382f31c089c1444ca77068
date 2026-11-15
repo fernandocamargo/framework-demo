@@ -1,0 +1,26 @@
+perf/README.md
+  s_f1de94a0c1e4f9::t_feb08b2abbbc03 3-4
+perf/walk.mjs
+  s_f1de94a0c1e4f9::t_9c3bda7f083677 1-99,102-145,147-173
+  s_f1de94a0c1e4f9::t_58ff95a3d1b590 100-101,146
+perf/PLAYBOOK.md
+  s_f1de94a0c1e4f9::t_34058e521bf4f4 253-268
+  s_f1de94a0c1e4f9::t_feb08b2abbbc03 1-10,22-40,49-252,269-293
+  s_f1de94a0c1e4f9::t_16d22df7a4a952 11-21,41-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f44f495173230cdfa382f31c089c1444ca77068",
+  "prompts": {},
+  "sessions": {
+    "s_f1de94a0c1e4f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e009-b5da-7f33-84c4-34479e53144b",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
