@@ -1,0 +1,98 @@
+framework/runtime/types.ts
+  s_f8d1e4152258cc::t_aa9739ea09e3bf 348-354,381-382,384-386
+  s_f8d1e4152258cc::t_c51d0e3ef97f41 323-326,347
+  s_f8d1e4152258cc::t_fd4dc7d9eb6045 337,383
+  s_f8d1e4152258cc::t_f9c74ad42135e2 313-321
+  s_f8d1e4152258cc::t_a1d171a0ddfdc4 322
+src/components/tour/handlers.ts
+  s_f8d1e4152258cc::t_f9c74ad42135e2 2-17
+  s_f8d1e4152258cc::t_aed6cdf790ce1d 1
+framework/typescript/transform.cjs
+  s_f8d1e4152258cc::t_f9c74ad42135e2 30-41,292-293
+  s_f8d1e4152258cc::t_aa9739ea09e3bf 119,121
+  s_f8d1e4152258cc::t_912a8c0c549445 127-129,141,147-150,278
+framework/README.md
+  s_f8d1e4152258cc::t_5ebbe2f9a0032d 374
+  s_f8d1e4152258cc::t_abb2815412357f 74-79,83,86-87,89,91
+  s_f8d1e4152258cc::t_9b4e8991e449d1 80-82,84-85,88,90
+  s_f8d1e4152258cc::t_33e82ab911cc17 350,375
+  s_f8d1e4152258cc::t_fceb73b2c45a6e 54
+framework/runtime/__tests__/component.test.tsx
+  s_f8d1e4152258cc::t_2e883dab18eeb9 7,9,414-423,425-437,443,446-453,460-463
+  s_f8d1e4152258cc::t_bba3d97e40e9d7 268,270-271,284,344,346-349,361-365
+  s_f8d1e4152258cc::t_28b4c9dcad78d3 251-253,256-264,272-273,279-283,285,287-288,292,295-297,332-343,350,353-360,366-374,376,378-383,386-391,395-413
+  s_f8d1e4152258cc::t_9b7bd578b51b85 298-310,313-318,321-322,326-327,330-331
+  s_f8d1e4152258cc::t_02eefefa7be343 319-320
+  s_f8d1e4152258cc::t_d245be844b6151 311-312,323-325,328-329
+  s_f8d1e4152258cc::t_fceb73b2c45a6e 394
+  s_f8d1e4152258cc::t_fc100e5e23cc10 424,444-445,458
+  s_f8d1e4152258cc::t_97a5d8182076f6 375,377,384-385,392-393
+  s_f8d1e4152258cc::t_49f146b4eeb2bd 438-442,454-457,459
+  s_f8d1e4152258cc::t_aa9739ea09e3bf 2,266
+  s_f8d1e4152258cc::t_ed9e74c58a5329 254-255,265,267,269,274-278,286,289-291,293-294,345,351-352
+framework/runtime/component.tsx
+  s_f8d1e4152258cc::t_2d65e9635bbb1f 69,646,653,670,693-694,696,716,718,726,738,747
+  s_f8d1e4152258cc::t_aa9739ea09e3bf 70
+  s_f8d1e4152258cc::t_8491f2b4fd4965 687-692,697-714
+  s_f8d1e4152258cc::t_ed1b8aed9ea09e 643
+  s_f8d1e4152258cc::t_655eb172954896 695
+  s_f8d1e4152258cc::t_3743c28b2b168e 154,642
+framework/shared/folders.test.cjs
+  s_f8d1e4152258cc::t_1805a21c0b2f2a 9,119-127
+  s_f8d1e4152258cc::t_43a029699d0d92 129-138,144-146
+  s_f8d1e4152258cc::t_bba3d97e40e9d7 113-116
+  s_f8d1e4152258cc::t_e70c3201bf0a0c 103-112,117-118,128
+  s_f8d1e4152258cc::t_fceb73b2c45a6e 139-143
+framework/plugin/index.mjs
+  s_f8d1e4152258cc::t_f9c74ad42135e2 642-644
+  s_f8d1e4152258cc::t_b41116d02576a5 692
+framework/runtime/index.ts
+  s_f8d1e4152258cc::t_c51d0e3ef97f41 71-72
+framework/storybook/docs.tsx
+  s_f8d1e4152258cc::t_7d3814142361ef 22
+framework/shared/folders.cjs
+  s_f8d1e4152258cc::t_f9c74ad42135e2 136-148,240-245,247-252
+  s_f8d1e4152258cc::t_fceb73b2c45a6e 273-274,281-286
+  s_f8d1e4152258cc::t_fca57c75e1a0ed 276,279
+  s_f8d1e4152258cc::t_b41116d02576a5 321,354
+  s_f8d1e4152258cc::t_8d1b44945595be 234-239,246,253-262,652-657
+  s_f8d1e4152258cc::t_c2f669428f4ffa 263-272,275,277-278,280,287-292,598-604
+framework/storybook/stories.mjs
+  s_f8d1e4152258cc::t_49f146b4eeb2bd 37-49
+framework/typescript/transform.test.cjs
+  s_f8d1e4152258cc::t_b8ac6e3bdc232d 107-108,111-112,117,122-124,130,133-134
+  s_f8d1e4152258cc::t_f3eb24f9463ba4 135-159,161-162,166-170
+  s_f8d1e4152258cc::t_425ddd425cd5fa 131-132
+  s_f8d1e4152258cc::t_7e156c14c438ce 160
+  s_f8d1e4152258cc::t_fceb73b2c45a6e 163-165
+  s_f8d1e4152258cc::t_bba3d97e40e9d7 109,113-114,116,118-121,126-127,129
+  s_f8d1e4152258cc::t_2571c7be98ccd8 110,115,125,128
+src/components/tour/render.tsx
+  s_f8d1e4152258cc::t_2c5f57cb6c7956 14,25,39,54,59
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_f512b6b7cd7f98 19,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8b442a9265b84a6f2ce5e6be9f1d052eb1b30da3",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_f8d1e4152258cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1deb8-5de9-7813-85ca-82adbb60e60f",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
