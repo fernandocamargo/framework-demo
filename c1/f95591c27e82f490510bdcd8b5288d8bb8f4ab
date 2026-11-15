@@ -1,0 +1,24 @@
+src/main.tsx
+  s_3df71667f12ec6::t_8fe5178607086f 5,127,146
+src/main.test.tsx
+  s_3df71667f12ec6::t_8fe5178607086f 1-2,10-11,22
+  s_3df71667f12ec6::t_b03bb4c795a780 3-9,12-21,23-50
+perf/PLAYBOOK.md
+  s_3df71667f12ec6::t_e82e704d7bfb82 216-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1f95591c27e82f490510bdcd8b5288d8bb8f4ab",
+  "prompts": {},
+  "sessions": {
+    "s_3df71667f12ec6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e028-e557-7fc3-9026-6ec9528a7d9d",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
