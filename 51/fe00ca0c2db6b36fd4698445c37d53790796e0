@@ -1,0 +1,21 @@
+perf/baseline.json
+  s_2e1e73c861ea94::t_491a4f79241714 27,37-38,41
+perf/README.md
+  s_2e1e73c861ea94::t_94f8e77003efe8 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "51fe00ca0c2db6b36fd4698445c37d53790796e0",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
