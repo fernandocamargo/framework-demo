@@ -1,0 +1,37 @@
+src/main.tsx
+  s_c55dea59a2e30c::t_fe61131eacf99a 21,178-186
+src/components/displayed-locale/props.ts
+  s_c55dea59a2e30c::t_1c8e447157bf38 1-4
+  s_c55dea59a2e30c::t_b2c8c1ecec6a22 5
+src/components/displayed-locale/render.tsx
+  s_c55dea59a2e30c::t_fe61131eacf99a 1-4
+src/displayed-locale.test.tsx
+  s_c55dea59a2e30c::t_1c8e447157bf38 2-8,12-29,31,33-44,49,55,57-58,60,62-63,65,67
+  s_c55dea59a2e30c::t_c268375386e286 66
+  s_c55dea59a2e30c::t_b8eacf834c290c 50-53
+  s_c55dea59a2e30c::t_95dda3eb665e6b 30,32,54,59,64
+  s_c55dea59a2e30c::t_1fc17f5b60891e 45-48
+  s_c55dea59a2e30c::t_d80eb9becf587d 9-11
+  s_c55dea59a2e30c::t_5c5b311f203955 1
+  s_c55dea59a2e30c::t_1993062cbd3fdc 56,61
+perf/PLAYBOOK.md
+  s_c55dea59a2e30c::t_154ec9702f3916 289
+src/main.test.tsx
+  s_c55dea59a2e30c::t_41c4d32ad313ed 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6740ee80b66982ac55efe13e4c3ca1419ca3024e",
+  "prompts": {},
+  "sessions": {
+    "s_c55dea59a2e30c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e03b-314d-78e0-86d2-02ea183bdc71",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
