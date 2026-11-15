@@ -1,0 +1,25 @@
+src/clients/memory/server.ts
+  s_96027232b39c03::t_137552ba7ad068 23-37,46-52,112,118-119,122,130-131,134,148
+  s_96027232b39c03::t_4b3b2bff2aa874 38-45
+src/clients/memory/server.test.ts
+  s_96027232b39c03::t_bd10f2da2da358 18,24,26,32,50,60,81,86,90
+  s_96027232b39c03::t_f735506a644121 64-70
+  s_96027232b39c03::t_4b3b2bff2aa874 51-54
+  s_96027232b39c03::t_4720bd39806796 1-17,19-23,25,27-31,33-49,55-59,61-63,71-80,82-85,87-89,91-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36710aeda645d1b30aa8c9e9b707eca8ca835f9d",
+  "prompts": {},
+  "sessions": {
+    "s_96027232b39c03": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ded6-5f16-71d1-9af4-a3506b0d745e",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
