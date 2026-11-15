@@ -1,0 +1,67 @@
+src/components/app/handlers.ts
+  s_2e1e73c861ea94::t_558321a9158d17 1-7
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_964b3b5ac4cf68 27,37,68,73
+src/components/keyboard/components/list/handlers.ts
+  s_2e1e73c861ea94::t_bf83886ab754dc 1-4
+src/components/keyboard/components/list/props.ts
+  s_2e1e73c861ea94::t_7743a9f2f21c79 5
+src/components/keyboard/components/list/render.tsx
+  s_2e1e73c861ea94::t_13a681cbe40ea0 4-5
+src/components/keyboard/handlers.ts
+  s_2e1e73c861ea94::t_60ace5c1af8dbf 1-8
+src/components/keyboard/render.tsx
+  s_2e1e73c861ea94::t_f5515ff6205777 7,13,17
+src/components/lab/components/sell-out/handlers.ts
+  s_2e1e73c861ea94::t_03549ff99c4036 1-4
+src/components/lab/components/sell-out/props.ts
+  s_2e1e73c861ea94::t_d474fb7297d9b5 4
+src/components/lab/components/sell-out/render.tsx
+  s_2e1e73c861ea94::t_ee5d7eb41d977c 3-4
+src/components/lab/handlers.ts
+  s_2e1e73c861ea94::t_0d629897bae7dd 1-36
+src/components/lab/props.ts
+  s_2e1e73c861ea94::t_92e7ca920b8dea 75
+src/components/lab/render.tsx
+  s_2e1e73c861ea94::t_8e3c78cd6be2e6 29,42,61,67,78,87,93,101,107,110,116
+src/components/language/handlers.ts
+  s_2e1e73c861ea94::t_1e17956ca31604 1-5
+src/components/language/render.tsx
+  s_2e1e73c861ea94::t_932cb45a85362f 4,7
+src/components/modal/handlers.ts
+  s_2e1e73c861ea94::t_e551b6794a848d 1-4
+src/components/modal/props.ts
+  s_2e1e73c861ea94::t_cc162636f13a13 15
+src/components/modal/render.tsx
+  s_2e1e73c861ea94::t_b9ef754cb3bbf0 4-5
+src/components/palette/components/commands/handlers.ts
+  s_2e1e73c861ea94::t_094d9437d0436a 1-4
+src/components/palette/components/commands/props.ts
+  s_2e1e73c861ea94::t_17fb9a5adf7029 102
+src/components/palette/components/commands/render.tsx
+  s_2e1e73c861ea94::t_4ce027dc94a444 18-19
+src/components/palette/handlers.ts
+  s_2e1e73c861ea94::t_42b6a0eb7d7ad3 1-12
+src/components/palette/render.tsx
+  s_2e1e73c861ea94::t_4557a21dfa7200 7,14,20-21
+src/components/skin/handlers.ts
+  s_2e1e73c861ea94::t_854040d7d86ab5 1-5
+src/components/skin/render.tsx
+  s_2e1e73c861ea94::t_7f1dec322284e8 4,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56b576c9ebef59917cdbf5fb8cb868affb5b9536",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
