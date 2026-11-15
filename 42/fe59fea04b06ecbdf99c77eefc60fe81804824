@@ -1,0 +1,41 @@
+README.md
+  s_2e1e73c861ea94::t_cfe09d1f61f8b1 54
+  s_2e1e73c861ea94::t_654a08e4e868b6 300,302-303
+  s_2e1e73c861ea94::t_a747acd5370d86 277
+  s_2e1e73c861ea94::t_35fd412f0a7a08 29
+  s_2e1e73c861ea94::t_6d58129107ca53 3
+  s_2e1e73c861ea94::t_31bd2c170900e8 182
+  s_2e1e73c861ea94::t_a553dc755c539c 255
+  s_2e1e73c861ea94::t_70b1c6544f4e5a 385-386
+  s_2e1e73c861ea94::t_a90198fa3abcbb 389
+  s_2e1e73c861ea94::t_829efb054a7d9a 7
+  s_2e1e73c861ea94::t_ecb7788591cd14 245,248,250-251
+  s_2e1e73c861ea94::t_48b9712dac5d9f 337
+  s_2e1e73c861ea94::t_76503dc7d320c0 313
+  s_2e1e73c861ea94::t_0879da4e57eee5 401,406,411
+  s_2e1e73c861ea94::t_fb1e3a141ae8f2 307-309,311
+  s_2e1e73c861ea94::t_7183b1cdcb3c96 178-181,183-194
+  s_2e1e73c861ea94::t_eb54c997794716 402
+  s_2e1e73c861ea94::t_d8555fa5fd802f 338
+framework/README.md
+  s_2e1e73c861ea94::t_608492252abdf0 55
+  s_2e1e73c861ea94::t_192c723a4f1b6e 380
+perf/README.md
+  s_2e1e73c861ea94::t_eaa8a32530cd89 197-214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42fe59fea04b06ecbdf99c77eefc60fe81804824",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
