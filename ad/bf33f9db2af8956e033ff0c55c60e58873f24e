@@ -1,0 +1,29 @@
+README.md
+  s_2e1e73c861ea94::t_61ba175823d887 182
+  s_2e1e73c861ea94::t_733365d6a44b2f 195-196,198,200,204-207,212,218,220
+  s_2e1e73c861ea94::t_48c33713224840 201-203
+  s_2e1e73c861ea94::t_f876f53c93a103 180
+  s_2e1e73c861ea94::t_130fd56cfd9382 197,199
+  s_2e1e73c861ea94::t_f2ac044313a6bc 187
+  s_2e1e73c861ea94::t_6b22d83a281a7e 210
+  s_2e1e73c861ea94::t_fc9f0bb8a67948 213-217,219
+  s_2e1e73c861ea94::t_c5c8337da9f490 184-186,188-191,208-209,211
+public/explainer/index.html
+  s_2e1e73c861ea94::t_d20607e3dd45bb 1350,1355,1359,1363,1367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "adbf33f9db2af8956e033ff0c55c60e58873f24e",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
