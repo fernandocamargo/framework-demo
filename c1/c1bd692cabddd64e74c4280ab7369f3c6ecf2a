@@ -1,0 +1,117 @@
+.oxfmtrc.json
+  s_2e1e73c861ea94::t_cfa692dd51c98d 2,5-13
+.oxlintrc.json
+  s_2e1e73c861ea94::t_93d263f6afb2cb 1-40
+.vscode/extensions.json
+  s_2e1e73c861ea94::t_ee160b6698adbf 2
+.vscode/settings.json
+  s_2e1e73c861ea94::t_6595ac842ee27c 2-4,8
+README.md
+  s_2e1e73c861ea94::t_6a98356e2354d0 373-375,383,449
+eslint.config.mjs
+  s_2e1e73c861ea94::t_4b8db3b7ec9687 1,43-44
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_9aa56fa709b7e8 76-77
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_178416b91b161d 244-245
+package-lock.json
+  s_2e1e73c861ea94::t_b2eed21813fb50 26,41-42,2237-2943,6465-6569,7345-7354
+package.json
+  s_2e1e73c861ea94::t_eb9699e5d1ae4f 14-16,45,60-61
+tools/oxlint/anti-slop/LICENSE
+  s_2e1e73c861ea94::t_aaf39a982754aa 1-21
+tools/oxlint/anti-slop/UPSTREAM.md
+  s_2e1e73c861ea94::t_a7e7526a3d689c 1-7
+tools/oxlint/anti-slop/effect/index.ts
+  s_2e1e73c861ea94::t_c77d63663cd987 1-21
+tools/oxlint/anti-slop/effect/rules/no-manual-effect-error-tag.ts
+  s_2e1e73c861ea94::t_6295a2afcbdd3b 1-52
+tools/oxlint/anti-slop/effect/rules/no-manual-tag-comparison.ts
+  s_2e1e73c861ea94::t_d9606dd08fd3e3 1-45
+tools/oxlint/anti-slop/effect/rules/no-manual-tagged-construction.ts
+  s_2e1e73c861ea94::t_43487d220c8260 1-37
+tools/oxlint/anti-slop/effect/rules/no-service-constructor-imports.ts
+  s_2e1e73c861ea94::t_339113597c98c1 1-52
+tools/oxlint/anti-slop/effect/rules/prefer-effect-match.ts
+  s_2e1e73c861ea94::t_4a1fa6e3019776 1-54
+tools/oxlint/anti-slop/effect/shared/tagged-values.ts
+  s_2e1e73c861ea94::t_722760d9c1c943 1-97
+tools/oxlint/anti-slop/index.ts
+  s_2e1e73c861ea94::t_ff2c99f222bc88 1-47
+tools/oxlint/anti-slop/rules/no-array-filter-map.ts
+  s_2e1e73c861ea94::t_04b9207151bf1b 1-28
+tools/oxlint/anti-slop/rules/no-chained-type-assertions.ts
+  s_2e1e73c861ea94::t_f7a7242de3a6e0 1-77
+tools/oxlint/anti-slop/rules/no-conditional-empty-object-spread.ts
+  s_2e1e73c861ea94::t_748dfee9185baf 1-49
+tools/oxlint/anti-slop/rules/no-known-value-widening.ts
+  s_2e1e73c861ea94::t_6c0d64610a9243 1-415
+tools/oxlint/anti-slop/rules/no-module-mocking.ts
+  s_2e1e73c861ea94::t_8c5ef08820acb0 1-80
+tools/oxlint/anti-slop/rules/no-object-parameters.ts
+  s_2e1e73c861ea94::t_8fc9d74d32a95d 1-83
+tools/oxlint/anti-slop/rules/no-reduce-accumulator-copy.ts
+  s_2e1e73c861ea94::t_2cf535ee9995a5 1-109
+tools/oxlint/anti-slop/rules/no-reflect-apply.ts
+  s_2e1e73c861ea94::t_0990a31faf3066 1-28
+tools/oxlint/anti-slop/rules/no-reflect-get.ts
+  s_2e1e73c861ea94::t_dee23506d87986 1-28
+tools/oxlint/anti-slop/rules/no-runtime-typeof.ts
+  s_2e1e73c861ea94::t_0dd98690547ad0 1-77
+tools/oxlint/anti-slop/rules/no-shape-in-symbol-names.ts
+  s_2e1e73c861ea94::t_0c6de3057bdc84 1-46
+tools/oxlint/anti-slop/rules/no-unknown-parameters.ts
+  s_2e1e73c861ea94::t_0a4a6b28fd8de2 1-69
+tools/oxlint/anti-slop/rules/no-unknown-returns.ts
+  s_2e1e73c861ea94::t_e49ee61e04bbfb 1-82
+tools/oxlint/anti-slop/rules/no-unknown-type-aliases.ts
+  s_2e1e73c861ea94::t_6a7e72bae6fb15 1-54
+tools/oxlint/anti-slop/rules/no-unsafe-dictionary-type.ts
+  s_2e1e73c861ea94::t_578c166ebfcd73 1-154
+tools/oxlint/anti-slop/rules/no-widen-then-assert.ts
+  s_2e1e73c861ea94::t_7ecb1b8d1000b0 1-366
+tools/oxlint/anti-slop/rules/require-readable-spacing.ts
+  s_2e1e73c861ea94::t_dead2029a06ad3 1-80
+tools/oxlint/anti-slop/rules/require-safety-comment-for-type-assertion.ts
+  s_2e1e73c861ea94::t_a09e7e099c4d42 1-131
+tools/oxlint/anti-slop/shared/array-method.ts
+  s_2e1e73c861ea94::t_b34f880fd52ea7 1-94
+tools/oxlint/anti-slop/shared/dictionary-types.ts
+  s_2e1e73c861ea94::t_8632585fa28cbf 1-515
+tools/oxlint/anti-slop/shared/function-parameters.ts
+  s_2e1e73c861ea94::t_cd8ea524ce2444 1-49
+tools/oxlint/anti-slop/shared/lexical-type-parameters.ts
+  s_2e1e73c861ea94::t_281acb2907315a 1-61
+tools/oxlint/anti-slop/shared/reflect-method.ts
+  s_2e1e73c861ea94::t_814eb42673c364 1-24
+tools/oxlint/anti-slop/shared/scope.ts
+  s_2e1e73c861ea94::t_4db35cf602c8b0 1-15
+tools/oxlint/anti-slop/shared/type-alias-resolution.ts
+  s_2e1e73c861ea94::t_32bce0d261b0ed 1-250
+tools/oxlint/anti-slop/vendor/eslint-stylistic/LICENSE
+  s_2e1e73c861ea94::t_497e133354669a 1-22
+tools/oxlint/anti-slop/vendor/eslint-stylistic/UPSTREAM.md
+  s_2e1e73c861ea94::t_4d21519a96ad05 1-28
+tools/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-ast.ts
+  s_2e1e73c861ea94::t_fa0722bf970229 1-51
+tools/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-between-statements.ts
+  s_2e1e73c861ea94::t_f1948cffd09d13 1-929
+tools/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-options.d.ts
+  s_2e1e73c861ea94::t_c3863b69c2e620 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1c1bd692cabddd64e74c4280ab7369f3c6ecf2a",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
