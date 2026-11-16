@@ -1,0 +1,33 @@
+src/components/lab/handlers.ts
+  s_4eb8783143731e::t_112e386570d323 32-33
+src/components/lab/render.tsx
+  s_4eb8783143731e::t_112e386570d323 139-140,142
+e2e/lab.spec.ts
+  s_4eb8783143731e::t_87f9959393e063 119,151,243-266
+  s_4eb8783143731e::t_a807a1f8dc9ee3 108-118,120-142,144-150,152-162
+  s_4eb8783143731e::t_b86e5721706ecc 3,143
+src/broadsheet.css
+  s_4eb8783143731e::t_112e386570d323 210,215,219
+src/components/lab/switch.test.tsx
+  s_4eb8783143731e::t_ebe841b3f2809d 1-21,23-28,30-58
+  s_4eb8783143731e::t_61eb04395ccfc2 29
+  s_4eb8783143731e::t_358231029d4da4 22
+src/base.css
+  s_4eb8783143731e::t_112e386570d323 428,440,449,459,467,472,477-490,563-581
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "182a87b50c45eac2928b28f5b30f3f9faeeba56b",
+  "prompts": {},
+  "sessions": {
+    "s_4eb8783143731e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4c4-4522-74c2-b0b4-d82033c4b8e6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
