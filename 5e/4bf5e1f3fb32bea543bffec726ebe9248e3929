@@ -1,0 +1,43 @@
+framework/runtime/__tests__/data.test.ts
+  s_2e1e73c861ea94::t_a79f36fc11b91f 3-41
+framework/runtime/__tests__/handlers.test.tsx
+  s_2e1e73c861ea94::t_1bf280e4e10c35 2-3,7-9,11-12,111-196
+framework/runtime/__tests__/operation.test.tsx
+  s_2e1e73c861ea94::t_45f2beaa4ec287 70,281,332,339,464-588
+framework/runtime/__tests__/pipeline.test.ts
+  s_2e1e73c861ea94::t_de84b452193f57 10,15-46
+framework/runtime/async.ts
+  s_2e1e73c861ea94::t_d151e0b016b0c8 22,58,76,78
+framework/runtime/data.ts
+  s_2e1e73c861ea94::t_012b2e35320044 28,390-395
+framework/runtime/latency.ts
+  s_2e1e73c861ea94::t_e0fbc09b98d0bc 17,23,59,64-67
+framework/runtime/pipeline.ts
+  s_2e1e73c861ea94::t_c71549c00552e3 109,165-168,171,181-182
+perf/PLAYBOOK.md
+  s_2e1e73c861ea94::t_3c90d9fb57db9f 289
+src/components/lab/i18n.ts
+  s_2e1e73c861ea94::t_b372522d58032a 13
+src/components/lab/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_542ca0a48b2123 40
+src/components/lab/props.test.ts
+  s_2e1e73c861ea94::t_3c649fbead1ccc 1-32
+src/components/lab/props.ts
+  s_2e1e73c861ea94::t_edb38b56c442b6 67-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e4bf5e1f3fb32bea543bffec726ebe9248e3929",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
