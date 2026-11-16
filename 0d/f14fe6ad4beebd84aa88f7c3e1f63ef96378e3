@@ -15,6 +15,7 @@ src/components/app/routes/orders/components/ledger/render.tsx
   s_74afdf495ef1de::t_89509132bbc865 14
 perf/steps.mjs
   s_ccabd428039d92::t_39a3d11bc768c6 211,213-214,504,506-507
+  s_c7843d2344b33a::t_35021ba18265fd 212,505
 src/components/app/style/skins/broadsheet/index.ts
   s_ccabd428039d92::t_9842c50f2d9578 72
   s_ccabd428039d92::t_00ef882390c5b4 78
@@ -36,6 +37,7 @@ src/broadsheet.css
   s_ccabd428039d92::t_2ff93fc8edb1ac 111
 e2e/report.spec.ts
   s_ccabd428039d92::t_39a3d11bc768c6 87,89-94,99,101
+  s_c7843d2344b33a::t_35021ba18265fd 9,88,95,100
 src/components/app/routes/orders/routes/:id/components/detail/render.tsx
   s_74afdf495ef1de::t_89509132bbc865 39
   s_ccabd428039d92::t_00ef882390c5b4 1,41
@@ -45,8 +47,11 @@ e2e/flows.spec.ts
   s_74afdf495ef1de::t_89509132bbc865 235-236
   s_ccabd428039d92::t_95b72fadc8b6af 183,186,188-189,193-221,225-228,230-234,237-248,250-254
   s_ccabd428039d92::t_39a3d11bc768c6 275,301,709-710,727,730
+  s_c7843d2344b33a::t_35021ba18265fd 184-185,187,190-192,229,249,276
+  s_c7843d2344b33a::t_6912f1d37c3a76 222-224
 src/components/states/render.tsx
   s_74afdf495ef1de::t_89509132bbc865 5-6
+  s_c7843d2344b33a::t_35021ba18265fd 4
 src/components/app/routes/products/components/catalogue/components/product-row/style/skins/broadsheet/index.ts
   s_ccabd428039d92::t_9842c50f2d9578 48,138
   s_ccabd428039d92::t_00ef882390c5b4 51,101
@@ -78,11 +83,13 @@ src/components/app/routes/orders/components/regions/style/map.ts
 src/components/app/routes/products/components/catalogue/components/product-row/props.test.ts
   s_ccabd428039d92::t_2ff93fc8edb1ac 13
   s_ccabd428039d92::t_73e3da38e44cb7 1-12,14-17,19-35,38-47
+  s_c7843d2344b33a::t_35021ba18265fd 18,36-37
 e2e/skins.spec.ts
   s_ccabd428039d92::t_39a3d11bc768c6 22,47
 e2e/orders.spec.ts
   s_ccabd428039d92::t_39a3d11bc768c6 58,60-61,63,88,138,164
   s_74afdf495ef1de::t_89509132bbc865 174
+  s_c7843d2344b33a::t_35021ba18265fd 9,59,62,87,139
 src/components/app/routes/orders/style/skins/broadsheet/index.ts
   s_ccabd428039d92::t_9842c50f2d9578 25
 src/components/app/render.tsx
@@ -94,6 +101,10 @@ src/components/app/routes/products/components/catalogue/style/skins/default/inde
 src/components/app/routes/report/render.tsx
   s_74afdf495ef1de::t_89509132bbc865 42,78
   s_ccabd428039d92::t_00ef882390c5b4 44,80
+e2e/markup.ts
+  s_c7843d2344b33a::t_35021ba18265fd 14-19
+src/components/app/routes/orders/render.tsx
+  s_c7843d2344b33a::t_35021ba18265fd 33-35
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -108,6 +119,14 @@ src/components/app/routes/report/render.tsx
         "model": "gpt-6.1-sol"
       },
       "human_author": null
+    },
+    "s_c7843d2344b33a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4bd-c500-7ef3-98df-70bcf100cd2e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
     },
     "s_ccabd428039d92": {
       "agent_id": {
