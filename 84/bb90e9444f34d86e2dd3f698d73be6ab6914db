@@ -1,0 +1,107 @@
+existing/mock-api.test.ts
+  s_03810aa8a7599b::t_68e2c5e526a1a8 19
+  s_03810aa8a7599b::t_436248ec24216c 17,91-93
+  s_03810aa8a7599b::t_6e081b888cc64a 18,90,94-95
+vite.config.ts
+  s_03810aa8a7599b::t_a909cfc56578e8 47
+  s_03810aa8a7599b::t_713f5b4de8e128 9-18,40,51
+framework/runtime/__tests__/provider.test.tsx
+  s_03810aa8a7599b::t_03ed3a8d2109cc 13,270,277-280,296,305-306,320,334-335,346-369,374-388,394-407
+  s_03810aa8a7599b::t_c10c11b2f60d94 409
+  s_03810aa8a7599b::t_48631b234435e3 281,304,307,319,321,333,336,345,393
+  s_03810aa8a7599b::t_61194b22c3c837 389-390,392
+  s_03810aa8a7599b::t_e067d39acbcb54 3,282-288,297-299,302,370-373
+  s_03810aa8a7599b::t_436248ec24216c 14-17,289-295,300-301,303,308-318,322-332,337-344,408,410-421
+  s_03810aa8a7599b::t_59076f837a199f 90,189,391
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_03810aa8a7599b::t_c10c11b2f60d94 229,242
+  s_03810aa8a7599b::t_03ed3a8d2109cc 211,231,246-247,249
+  s_03810aa8a7599b::t_436248ec24216c 301-308
+package.json
+  s_03810aa8a7599b::t_b4bcfa8d5045d7 45
+framework/runtime/machine.ts
+  s_03810aa8a7599b::t_436248ec24216c 174
+  s_03810aa8a7599b::t_6e081b888cc64a 169-173
+framework/plugin/index.mjs
+  s_03810aa8a7599b::t_436248ec24216c 166-169
+  s_03810aa8a7599b::t_68e2c5e526a1a8 198-200
+  s_03810aa8a7599b::t_22b3c317c6a7fb 171,205,267,1739
+  s_03810aa8a7599b::t_c10c11b2f60d94 174,1737
+framework/runtime/index.ts
+  s_03810aa8a7599b::t_61194b22c3c837 11,14,17,23,33,36,42,48
+  s_03810aa8a7599b::t_48631b234435e3 12,15,18,24,31,34,37,43,46,51,53,55,57,59,61,63,65,67,69,83,85,89,91
+existing/helpers/session.ts
+  s_03810aa8a7599b::t_61194b22c3c837 1,3,5
+  s_03810aa8a7599b::t_4d86a4d004d0f5 2,4
+framework/runtime/helpers/global.ts
+  s_03810aa8a7599b::t_22b3c317c6a7fb 4-25,27-29,32-41,43,45
+framework/runtime/routing.tsx
+  s_03810aa8a7599b::t_6e081b888cc64a 29,31,41
+  s_03810aa8a7599b::t_61194b22c3c837 6
+framework/runtime/injection.ts
+  s_03810aa8a7599b::t_48631b234435e3 41-44,46,124-129
+framework/runtime/virtual.d.ts
+  s_03810aa8a7599b::t_436248ec24216c 13-19,28-35
+framework/runtime/helpers/routing.ts
+  s_03810aa8a7599b::t_61194b22c3c837 1-5
+framework/runtime/provider.tsx
+  s_03810aa8a7599b::t_22b3c317c6a7fb 50
+  s_03810aa8a7599b::t_436248ec24216c 3,45-48
+  s_03810aa8a7599b::t_61194b22c3c837 28-29,31
+  s_03810aa8a7599b::t_c10c11b2f60d94 43
+  s_03810aa8a7599b::t_1c7513b81eac3b 13,69-70
+framework/runtime/types.ts
+  s_03810aa8a7599b::t_48631b234435e3 25,72,77,280-281,300,362
+existing/mock-api.ts
+  s_03810aa8a7599b::t_6e081b888cc64a 44
+  s_03810aa8a7599b::t_61194b22c3c837 6
+  s_03810aa8a7599b::t_76055512cb0320 5
+framework/runtime/__tests__/syntax.test.ts
+  s_03810aa8a7599b::t_07763c9dd9ddbb 257,263-265,267-271,287-303
+  s_03810aa8a7599b::t_68369e77f59ac8 220-256,258-262,266,272-286
+perf/steps.mjs
+  s_03810aa8a7599b::t_14d8d403473fe1 145
+  s_03810aa8a7599b::t_03ed3a8d2109cc 142,151,154,172
+  s_03810aa8a7599b::t_9f454ea287b702 8,137
+.oxlintrc.json
+  s_03810aa8a7599b::t_6e081b888cc64a 16
+eslint.config.mjs
+  s_03810aa8a7599b::t_22b3c317c6a7fb 11
+  s_03810aa8a7599b::t_c13c4b08f4c377 122-123
+  s_03810aa8a7599b::t_61194b22c3c837 110
+  s_03810aa8a7599b::t_436248ec24216c 111-115,118-121,124-141
+eslint-suppressions.json
+  s_03810aa8a7599b::t_61194b22c3c837 556
+perf/helpers/existing.mjs
+  s_03810aa8a7599b::t_61194b22c3c837 2-4,6-17,19-20
+  s_03810aa8a7599b::t_9f454ea287b702 1,5,18,21-22
+existing/vitest.config.ts
+  s_03810aa8a7599b::t_713f5b4de8e128 10
+framework/runtime/helpers/live.ts
+  s_03810aa8a7599b::t_48631b234435e3 36
+  s_03810aa8a7599b::t_436248ec24216c 22-23
+  s_03810aa8a7599b::t_68e2c5e526a1a8 2,19,25
+  s_03810aa8a7599b::t_22b3c317c6a7fb 1,3-18,20-21,24,26-35,37-83
+existing/README.md
+  s_03810aa8a7599b::t_26d9ecd17482a7 9-11,32-34,36-51,87
+framework/README.md
+  s_03810aa8a7599b::t_98da3cc5b35650 497,553-558
+package-lock.json
+  s_03810aa8a7599b::t_56ade6b529ada3 32,835-864
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84bb90e9444f34d86e2dd3f698d73be6ab6914db",
+  "prompts": {},
+  "sessions": {
+    "s_03810aa8a7599b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e627-e3b0-7180-99ff-e5ede7b82b35",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
