@@ -1,0 +1,121 @@
+src/components/app/routes/orders/components/regions/style/skins/blueprint/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 36,53
+src/components/app/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 103
+  s_ccabd428039d92::t_00ef882390c5b4 107
+src/components/app/routes/products/components/remove-link/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 8
+  s_74afdf495ef1de::t_89509132bbc865 4
+src/components/app/routes/orders/components/regions/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_00ef882390c5b4 56,59
+  s_ccabd428039d92::t_9842c50f2d9578 42,74,149
+src/components/app/routes/orders/components/ledger/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 16
+  s_ccabd428039d92::t_660ada7e010b5c 49
+  s_74afdf495ef1de::t_89509132bbc865 14
+perf/steps.mjs
+  s_ccabd428039d92::t_39a3d11bc768c6 211,213-214,504,506-507
+src/components/app/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 72
+  s_ccabd428039d92::t_00ef882390c5b4 78
+src/components/app/routes/orders/components/regions/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 10
+  s_ccabd428039d92::t_00ef882390c5b4 27
+src/components/app/routes/orders/components/ledger/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 32
+src/components/app/routes/orders/components/regions/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 34,61
+  s_ccabd428039d92::t_00ef882390c5b4 48,51
+src/components/app/routes/orders/routes/:id/components/detail/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 61
+src/broadsheet.css
+  s_ccabd428039d92::t_73e3da38e44cb7 60-61
+  s_ccabd428039d92::t_888196f284b100 73,78
+  s_ccabd428039d92::t_00ef882390c5b4 86-87,106
+  s_ccabd428039d92::t_660ada7e010b5c 82
+  s_ccabd428039d92::t_2ff93fc8edb1ac 111
+e2e/report.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 87,89-94,99,101
+src/components/app/routes/orders/routes/:id/components/detail/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 39
+  s_ccabd428039d92::t_00ef882390c5b4 1,41
+src/components/app/routes/orders/components/ledger/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 26
+e2e/flows.spec.ts
+  s_74afdf495ef1de::t_89509132bbc865 235-236
+  s_ccabd428039d92::t_95b72fadc8b6af 183,186,188-189,193-221,225-228,230-234,237-248,250-254
+  s_ccabd428039d92::t_39a3d11bc768c6 275,301,709-710,727,730
+src/components/states/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 5-6
+src/components/app/routes/products/components/catalogue/components/product-row/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 48,138
+  s_ccabd428039d92::t_00ef882390c5b4 51,101
+src/components/app/routes/products/components/catalogue/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 39,46,66-70
+  s_ccabd428039d92::t_660ada7e010b5c 97
+  s_ccabd428039d92::t_00ef882390c5b4 43,50
+e2e/blueprint.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 39-41
+src/components/app/routes/products/components/catalogue/components/product-row/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 29,90
+  s_ccabd428039d92::t_00ef882390c5b4 1,31,58,65,94
+src/components/app/routes/products/components/catalogue/components/product-row/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 38,135
+  s_ccabd428039d92::t_00ef882390c5b4 91,141
+src/components/app/routes/orders/routes/:id/components/detail/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 50
+src/base.css
+  s_ccabd428039d92::t_00ef882390c5b4 141,162,175,187,197,226,237-238
+  s_ccabd428039d92::t_73e3da38e44cb7 192
+  s_ccabd428039d92::t_660ada7e010b5c 233
+  s_ccabd428039d92::t_888196f284b100 218,223
+src/components/app/routes/products/components/catalogue/components/product-row/style/skins/blueprint/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 27
+src/components/app/routes/products/components/catalogue/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 33
+src/components/app/routes/orders/components/regions/style/map.ts
+  s_ccabd428039d92::t_9842c50f2d9578 30
+src/components/app/routes/products/components/catalogue/components/product-row/props.test.ts
+  s_ccabd428039d92::t_2ff93fc8edb1ac 13
+  s_ccabd428039d92::t_73e3da38e44cb7 1-12,14-17,19-35,38-47
+e2e/skins.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 22,47
+e2e/orders.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 58,60-61,63,88,138,164
+  s_74afdf495ef1de::t_89509132bbc865 174
+src/components/app/routes/orders/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 25
+src/components/app/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 40,44-46
+  s_ccabd428039d92::t_00ef882390c5b4 1,42
+src/components/app/routes/products/components/catalogue/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 27
+  s_ccabd428039d92::t_00ef882390c5b4 31
+src/components/app/routes/report/render.tsx
+  s_74afdf495ef1de::t_89509132bbc865 42,78
+  s_ccabd428039d92::t_00ef882390c5b4 44,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0df14fe6ad4beebd84aa88f7c3e1f63ef96378e3",
+  "prompts": {},
+  "sessions": {
+    "s_74afdf495ef1de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4b8-d026-7a93-aa49-7826d0f5fcb1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    },
+    "s_ccabd428039d92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4ac-d543-7462-975e-ce1ab8eb7d04",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
