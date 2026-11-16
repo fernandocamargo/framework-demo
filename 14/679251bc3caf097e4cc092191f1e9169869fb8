@@ -1,0 +1,82 @@
+src/components/app/routes/products/routes/:id/components/detail/style/skins/broadsheet/index.ts
+  s_4ee4cfe05610db::t_e3fef0887e20ef 10
+e2e/dialog-headings.spec.ts
+  s_db14dc66db7de4::t_7158f62c9b1660 48-51,90-92
+  s_4ee4cfe05610db::t_36241fdba52cf6 8-9,14,111-117
+  s_4ee4cfe05610db::t_9b6825a71ec4af 1-2,5-7,10-13,15-24,26-27,29-47,52-60,62-66,68-80,88-89,93-98,100-103,105-107,109-110,118-120
+  s_db14dc66db7de4::t_0c78e33b3a6705 3-4,25,28,61,67,81-87,99,104,108
+src/components/app/routes/orders/routes/:id/components/detail/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 6,10,12
+  s_db14dc66db7de4::t_0c78e33b3a6705 1
+src/components/app/routes/orders/routes/:id/components/detail/error.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 5-6
+  s_db14dc66db7de4::t_0c78e33b3a6705 1
+src/base.css
+  s_4ee4cfe05610db::t_e3fef0887e20ef 692
+src/components/app/routes/products/components/editor/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 45,47,204-205
+src/components/palette/boundary.test.tsx
+  s_2fe88673e5636e::t_c186b3bc21512d 79,95-96
+src/components/session/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 1,52-53
+src/components/app/routes/products/routes/:id/components/detail/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 1,25,29,31
+src/components/app/routes/products/routes/bulk/render.tsx
+  s_db14dc66db7de4::t_0c78e33b3a6705 65,70,72,282-283
+src/components/app/routes/products/routes/:id/routes/remove/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 1,6-9
+  s_4ee4cfe05610db::t_8b42d0799d1ea3 10
+src/broadsheet.css
+  s_4ee4cfe05610db::t_e3fef0887e20ef 281
+src/components/modal/props.test.tsx
+  s_4ee4cfe05610db::t_499a80d7eeba1b 1-18
+e2e/flows.spec.ts
+  s_880ad1aae7b726::t_909c7482a7392b 202-203
+src/components/keyboard/components/list/render.tsx
+  s_4ee4cfe05610db::t_e3fef0887e20ef 1,7,9
+src/components/app/routes/products/routes/:id/components/detail/error.tsx
+  s_db14dc66db7de4::t_0c78e33b3a6705 1
+  s_4ee4cfe05610db::t_e3fef0887e20ef 5-6
+src/components/modal/props.ts
+  s_4ee4cfe05610db::t_e3fef0887e20ef 6,25,29,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14679251bc3caf097e4cc092191f1e9169869fb8",
+  "prompts": {},
+  "sessions": {
+    "s_2fe88673e5636e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4c7-0909-7d53-8c7f-4e4ea5f719eb",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    },
+    "s_4ee4cfe05610db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4ae-b3f2-71e2-80b8-73e1d7c8106e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_880ad1aae7b726": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4cd-ebac-7611-908b-e54b5b909223",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    },
+    "s_db14dc66db7de4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4c4-3754-7fc3-9fa2-f334a350680c",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
