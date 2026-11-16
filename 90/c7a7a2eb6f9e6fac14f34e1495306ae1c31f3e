@@ -1,0 +1,61 @@
+perf/isolated/vite.config.ts
+  s_f9d0d8ad364e36::t_5c50a0720ba8dd 1-6,9-12
+  s_f9d0d8ad364e36::t_b3bc155842ff2e 7-8
+perf/isolated/report.mjs
+  s_f9d0d8ad364e36::t_5bf7e540b29230 1-12,19-35,47-48,52-53,57-61
+  s_f9d0d8ad364e36::t_70d5e3c9af7aa2 13-18,36-46,49-51,54-56
+perf/isolated/README.md
+  s_f9d0d8ad364e36::t_b3bc155842ff2e 14
+  s_f9d0d8ad364e36::t_aefd6e9d8de0cb 1-13,15-51
+perf/isolated/run.mjs
+  s_f9d0d8ad364e36::t_5bf7e540b29230 1-25,29-40,53-59,64-80,84,87-91,94-95,97-104,106,114-125,130-144,151-160,162
+  s_f9d0d8ad364e36::t_70d5e3c9af7aa2 26-28,41-52,60-63,81-83,85-86,92-93,96,105,107-113,126-129,145-150,161
+perf/isolated/index.html
+  s_f9d0d8ad364e36::t_5c50a0720ba8dd 1-7,69-75
+  s_f9d0d8ad364e36::t_70d5e3c9af7aa2 8-68
+perf/isolated/report.test.mjs
+  s_f9d0d8ad364e36::t_5bf7e540b29230 1-6,28-37,48-52
+  s_f9d0d8ad364e36::t_70d5e3c9af7aa2 7-27,38-47
+perf/isolated/main.tsx
+  s_f9d0d8ad364e36::t_5c50a0720ba8dd 11-31,52-53,59-86,113,121-124,128-129,133-138,184-185,193-200,204,216,221-223,234-237,242-246,255,266-269,275-283,292-294,324-326
+  s_f9d0d8ad364e36::t_5bf7e540b29230 232-233
+  s_f9d0d8ad364e36::t_70d5e3c9af7aa2 1-10,32-51,54-58,87-112,114-120,125-127,130-132,139-183,186-192,201-203,205-215,217-220,224-231,238-241,247-254,256-265,270-274,284-291,295-323
+perf/isolated/tsconfig.json
+  s_f9d0d8ad364e36::t_5c50a0720ba8dd 1-17
+perf/isolated/.gitignore
+  s_f9d0d8ad364e36::t_5bf7e540b29230 1
+perf/isolated/README-run.txt
+  s_2e1e73c861ea94::t_a91240ef3c3a80 1-133
+perf/isolated/out/chromium.json
+  s_2e1e73c861ea94::t_a8699966b23e1b 1-62860
+perf/isolated/out/chromium.txt
+  s_2e1e73c861ea94::t_4271d8126f557f 1-61
+perf/isolated/out/webkit.json
+  s_2e1e73c861ea94::t_072acd0383494d 1-63368
+perf/isolated/out/webkit.txt
+  s_2e1e73c861ea94::t_0b418272589d01 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "90c7a7a2eb6f9e6fac14f34e1495306ae1c31f3e",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_f9d0d8ad364e36": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3e5-7a69-7312-b3ab-2892c9a5b60d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
