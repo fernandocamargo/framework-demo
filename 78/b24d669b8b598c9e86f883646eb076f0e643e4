@@ -1,0 +1,68 @@
+framework/runtime/boundaries.ts
+  s_2e1e73c861ea94::t_8058a4fafec058 1-127,129
+  s_2e1e73c861ea94::t_3eae56e685181b 128,130-181
+framework/README.md
+  s_2e1e73c861ea94::t_6d7d4109678773 74-86,415
+framework/plugin/index.mjs
+  s_2e1e73c861ea94::t_64af3b5a5aefc1 15-18,131,328-387,397-398,413-425,432,490-495,863-869,1154-1159,1173,1177-1181
+framework/runtime/__tests__/boundaries-plugin.test.ts
+  s_2e1e73c861ea94::t_47e5535c7d28a9 1-95
+framework/runtime/__tests__/boundaries.build.test.tsx
+  s_2e1e73c861ea94::t_58aa8bd2f2c8c5 1-10
+framework/runtime/__tests__/boundaries.cases.tsx
+  s_2e1e73c861ea94::t_e3fa0d52b3815b 1-277
+framework/runtime/__tests__/boundaries.test.tsx
+  s_2e1e73c861ea94::t_7a4527afeec32b 1-8
+framework/runtime/__tests__/route.test.tsx
+  s_2e1e73c861ea94::t_dcb726e7d591a1 21
+framework/runtime/__tests__/state-renders.test.tsx
+  s_2e1e73c861ea94::t_af8a6e25e6936c 21
+framework/runtime/activity.ts
+  s_2e1e73c861ea94::t_e99a1b77073d05 52-54,57
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_d2eed67272de40 4-8,41,43,45,49,60,155,207,270-271,285-290,299,301-304,318,353,776-780,808,818,821-824,826,831-833,841-868,870-878,880-889,891-899,904
+framework/runtime/hot.ts
+  s_2e1e73c861ea94::t_a4f39b41c2486e 1-5
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_fb08d09a9ace69 38
+framework/runtime/root.tsx
+  s_2e1e73c861ea94::t_293a2942b3e756 6-8,28,379
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_8556166bd39b60 234-300,768-776
+framework/shared/folders.test.cjs
+  s_2e1e73c861ea94::t_44b36c2581be1c 174-241
+framework/storybook/stories.mjs
+  s_2e1e73c861ea94::t_5a03ea86d7115d 265-267,288-289,295
+perf/PLAYBOOK.md
+  s_2e1e73c861ea94::t_1f0ca1d5bce656 15-16
+perf/README.md
+  s_2e1e73c861ea94::t_cfc6e4f82a75dd 11
+perf/cycles.mjs
+  s_2e1e73c861ea94::t_dcdb3311dee68e 5-8,43-47,113-117,119,138-139,228,261-297
+perf/recorder.js
+  s_2e1e73c861ea94::t_c611985f46cfe9 129-131,142,144,180-181
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_2d8644cac7f580 47-79,84-96,107-111
+perf/walk.mjs
+  s_2e1e73c861ea94::t_2dfa6d25a32296 11-17,33,136-139
+src/main.test.tsx
+  s_2e1e73c861ea94::t_8d811d2af0401c 7-8
+src/main.tsx
+  s_2e1e73c861ea94::t_5594ac4b4477e1 17,113,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "78b24d669b8b598c9e86f883646eb076f0e643e4",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
