@@ -1,0 +1,29 @@
+framework/runtime/data.ts
+  s_adf590fbc01dfd::t_cd660470ae72a1 613-634,650-657
+eslint.config.mjs
+  s_adf590fbc01dfd::t_cd660470ae72a1 141-145,149
+framework/runtime/root.tsx
+  s_adf590fbc01dfd::t_cd660470ae72a1 179-180
+framework/runtime/gallery.ts
+  s_adf590fbc01dfd::t_cd660470ae72a1 37-38
+framework/runtime/__tests__/syntax.test.ts
+  s_adf590fbc01dfd::t_276fa818bd32f1 56-113
+eslint-suppressions.json
+  s_adf590fbc01dfd::t_ca07af85c5ce01 471,485
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0202329e41066956d8ba4e6ed3d186264f829388",
+  "prompts": {},
+  "sessions": {
+    "s_adf590fbc01dfd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e5eb-84c1-73f0-a9b2-15aa7c958c3c",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
