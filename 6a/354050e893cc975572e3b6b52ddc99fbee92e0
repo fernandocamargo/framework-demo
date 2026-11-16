@@ -1,0 +1,54 @@
+existing/tsconfig.json
+  s_d5dc5c2454a3a4::t_3c4af909b41622 6-7
+vite.config.ts
+  s_d5dc5c2454a3a4::t_f54d3f4fae90c4 12,25,31,37
+  s_d5dc5c2454a3a4::t_138fe83b160d36 23
+.github/workflows/ci.yml
+  s_d5dc5c2454a3a4::t_2f0c1657df23ae 25,28,32-33
+eslint.config.mjs
+  s_d5dc5c2454a3a4::t_b01743f61f2e2d 49
+existing/vitest.config.ts
+  s_d5dc5c2454a3a4::t_138fe83b160d36 10
+__to_migrate__/README.md
+  s_d5dc5c2454a3a4::t_3c4af909b41622 1-13
+  s_d5dc5c2454a3a4::t_ffb9237aae6ce8 14-45
+package.json
+  s_d5dc5c2454a3a4::t_f54d3f4fae90c4 8-9,18-21
+  s_d5dc5c2454a3a4::t_66790ed9c882bd 13
+  s_d5dc5c2454a3a4::t_ede19b7b5ebc5a 10
+.oxlintrc.json
+  s_d5dc5c2454a3a4::t_3c4af909b41622 3
+.oxfmtrc.json
+  s_d5dc5c2454a3a4::t_3c4af909b41622 7,19
+tsconfig.node.json
+  s_d5dc5c2454a3a4::t_b01743f61f2e2d 17-18
+tsconfig.json
+  s_d5dc5c2454a3a4::t_f54d3f4fae90c4 2,24-25,28
+  s_d5dc5c2454a3a4::t_66790ed9c882bd 27
+framework/runtime/__tests__/operations-plugin.test.ts
+  s_d5dc5c2454a3a4::t_66790ed9c882bd 76,87,107
+existing/playwright.config.ts
+  s_d5dc5c2454a3a4::t_6f95be42ee3738 29
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_d5dc5c2454a3a4::t_906233768ce67c 256
+framework/runtime/__tests__/handlers-module.test.ts
+  s_d5dc5c2454a3a4::t_7c54a54874d48b 165,211-213
+perf/steps.mjs
+  s_d5dc5c2454a3a4::t_bce806a81c0c58 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a354050e893cc975572e3b6b52ddc99fbee92e0",
+  "prompts": {},
+  "sessions": {
+    "s_d5dc5c2454a3a4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e607-b9ba-75c0-a348-2c9e36b108e6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
