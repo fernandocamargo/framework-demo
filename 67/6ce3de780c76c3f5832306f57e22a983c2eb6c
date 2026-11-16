@@ -1,0 +1,68 @@
+framework/runtime/hot.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 1-5
+framework/runtime/__tests__/boundaries-plugin.test.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 1-95
+framework/plugin/index.mjs
+  s_7c3e684b222b20::t_739fe89f6b616b 16-19,133,330-389,399-400,415-427,434,492-497,865-871,1182-1187,1201,1205-1208
+  s_7c3e684b222b20::t_0503c4779ee660 1209
+framework/runtime/__tests__/boundaries.build.test.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 1-10
+src/main.test.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 7-8
+perf/recorder.js
+  s_7c3e684b222b20::t_739fe89f6b616b 129-131,142,144,180-181
+framework/runtime/root.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 6-8,28,379
+perf/PLAYBOOK.md
+  s_7c3e684b222b20::t_739fe89f6b616b 15-16
+src/main.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 17,113,116
+framework/runtime/activity.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 52-54,57
+framework/runtime/__tests__/boundaries.cases.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 1-277
+perf/cycles.mjs
+  s_7c3e684b222b20::t_739fe89f6b616b 5-8,43-47,113-117,119,138-139,230,255-291
+framework/storybook/stories.mjs
+  s_7c3e684b222b20::t_739fe89f6b616b 265-267,288-289,295
+perf/vite.config.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 47-79,84-96,107-111
+framework/shared/folders.cjs
+  s_7c3e684b222b20::t_739fe89f6b616b 234-300,768-776
+framework/README.md
+  s_7c3e684b222b20::t_739fe89f6b616b 74-86,415
+framework/shared/folders.test.cjs
+  s_7c3e684b222b20::t_739fe89f6b616b 174-241
+perf/README.md
+  s_7c3e684b222b20::t_739fe89f6b616b 11
+framework/runtime/__tests__/route.test.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 21
+perf/walk.mjs
+  s_7c3e684b222b20::t_739fe89f6b616b 11-17,33,136-139
+framework/runtime/__tests__/boundaries.test.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 1-8
+framework/runtime/boundaries.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 1-181
+framework/runtime/index.ts
+  s_7c3e684b222b20::t_739fe89f6b616b 38
+framework/runtime/__tests__/state-renders.test.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 21
+framework/runtime/component.tsx
+  s_7c3e684b222b20::t_739fe89f6b616b 4-8,41,43,45,49,60,155,207,270-271,285-290,299,301-304,318,353,776-780,808,818,821-824,826,831-833,841-868,870-878,880-889,891-899,904
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "676ce3de780c76c3f5832306f57e22a983c2eb6c",
+  "prompts": {},
+  "sessions": {
+    "s_7c3e684b222b20": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f5-1345-7630-b89a-97edab8e12da",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
