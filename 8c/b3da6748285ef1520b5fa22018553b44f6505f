@@ -1,0 +1,84 @@
+src/main.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 20,40,205
+  s_b4701675ea8225::t_5dae885d6c4f4e 27
+src/env.d.ts
+  s_b4701675ea8225::t_a8f758dbc8bc52 1-2
+src/components/palette/boundary.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 23,63
+src/components/lab/radio.test.ts
+  s_b4701675ea8225::t_65cf16fe60343f 18
+framework/runtime/__tests__/flags.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 10
+.storybook/main.ts
+  s_b4701675ea8225::t_a8f758dbc8bc52 18-22
+framework/runtime/__tests__/hooks.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 15
+framework/runtime/__tests__/state-renders.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 47
+framework/runtime/__tests__/clients.test.tsx
+  s_b4701675ea8225::t_009cf3d7a266f7 31,37,73
+  s_b4701675ea8225::t_820b5d3a1ba59f 11,15,18,25
+  s_b4701675ea8225::t_e7609d6b50fd9c 1-9,12-14,26-29,32-35,38-72,74-84
+  s_b4701675ea8225::t_39dbe44252a109 10,16-17,19-24,30,36
+framework/runtime/__tests__/i18n.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 13
+framework/runtime/__tests__/route.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 66
+src/env/index.ts
+  s_b4701675ea8225::t_a8f758dbc8bc52 1-21
+framework/runtime/__tests__/boundaries.build.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 7
+.storybook/preview.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 11,13,27,32,51
+framework/runtime/__tests__/acl.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 9
+framework/runtime/root.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 23,29,151
+framework/runtime/__tests__/elements.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 11
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 10
+framework/runtime/__tests__/chart.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 9
+framework/runtime/__tests__/component.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 13
+framework/runtime/__tests__/entity.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 9
+framework/runtime/__tests__/hot.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 14
+framework/runtime/injection.ts
+  s_b4701675ea8225::t_a8f758dbc8bc52 3,126
+framework/runtime/virtual.d.ts
+  s_b4701675ea8225::t_a8f758dbc8bc52 4-5
+framework/runtime/__tests__/discarded.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 10
+framework/runtime/__tests__/boundaries.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 6
+framework/README.md
+  s_b4701675ea8225::t_a8f758dbc8bc52 14,18
+framework/runtime/__tests__/handlers.test.tsx
+  s_b4701675ea8225::t_a8f758dbc8bc52 19
+framework/plugin/index.mjs
+  s_b4701675ea8225::t_a8f758dbc8bc52 5-6,40,1043,1045-1046,1048-1055
+  s_b4701675ea8225::t_1cbe635313dd10 3
+src/clients/tracker/index.ts
+  s_b4701675ea8225::t_7eec923cdb086d 9-17
+src/env/index.test.ts
+  s_b4701675ea8225::t_28a16c76a94474 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cb3da6748285ef1520b5fa22018553b44f6505f",
+  "prompts": {},
+  "sessions": {
+    "s_b4701675ea8225": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4ab-4a51-7132-abc2-157877a95fec",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
