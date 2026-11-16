@@ -1,0 +1,58 @@
+e2e/lab.spec.ts
+  s_4eb8783143731e::t_a807a1f8dc9ee3 108-118,120-142,144-150,152-162
+  s_4eb8783143731e::t_b86e5721706ecc 3,143
+  s_4eb8783143731e::t_87f9959393e063 119,151,243-266
+src/components/lab/render.tsx
+  s_2ca1b6561fd36b::t_6fbfac426f585c 140
+  s_4eb8783143731e::t_112e386570d323 139,142
+src/components/lab/switch.test.tsx
+  s_4eb8783143731e::t_61eb04395ccfc2 29
+  s_4eb8783143731e::t_ebe841b3f2809d 1-21,23-28,30-35,37-59
+  s_2ca1b6561fd36b::t_2c7b361603e466 36
+  s_4eb8783143731e::t_358231029d4da4 22
+src/base.css
+  s_4eb8783143731e::t_112e386570d323 428,440,449,459,467,472,477-490,563-581
+src/broadsheet.css
+  s_4eb8783143731e::t_112e386570d323 210,215,219
+e2e/flows.spec.ts
+  s_2ca1b6561fd36b::t_4bd5c4cafd170f 203
+e2e/palette.spec.ts
+  s_2ca1b6561fd36b::t_4bd5c4cafd170f 101-105
+src/components/lab/handlers.ts
+  s_4eb8783143731e::t_112e386570d323 32-33
+src/components/palette/boundary.test.tsx
+  s_03574ac1caa4a7::t_f5b0018fcbbcc4 80,96-97
+  s_03574ac1caa4a7::t_5bed9f7b5d6356 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b48f020a80416a900416d5c0389f4d68f9e821e",
+  "prompts": {},
+  "sessions": {
+    "s_03574ac1caa4a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4c9-5459-7562-a3ae-644381fad884",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    },
+    "s_2ca1b6561fd36b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4d2-6602-7cd0-a7f2-84be7469c3dd",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null
+    },
+    "s_4eb8783143731e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4c4-4522-74c2-b0b4-d82033c4b8e6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
