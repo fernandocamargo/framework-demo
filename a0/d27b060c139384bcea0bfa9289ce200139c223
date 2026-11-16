@@ -1,0 +1,105 @@
+src/components/catalogue/components/product-row/style/skins/blueprint/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 27
+src/components/orders/components/ledger/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 26
+src/components/states/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 4
+e2e/blueprint.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 36-38
+perf/steps.mjs
+  s_ccabd428039d92::t_39a3d11bc768c6 209-212,502-505
+src/components/catalogue/components/product-row/props.test.ts
+  s_ccabd428039d92::t_2ff93fc8edb1ac 13
+  s_ccabd428039d92::t_73e3da38e44cb7 1-12,14-47
+src/components/orders/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 25
+src/components/catalogue/style/skins/default/index.ts
+  s_ccabd428039d92::t_00ef882390c5b4 31
+  s_ccabd428039d92::t_9842c50f2d9578 27
+src/components/app/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 103
+  s_ccabd428039d92::t_00ef882390c5b4 107
+src/components/catalogue/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 39,43,46,50,66
+  s_ccabd428039d92::t_660ada7e010b5c 87
+src/base.css
+  s_ccabd428039d92::t_00ef882390c5b4 141,162,175,187,197,226,237-238
+  s_ccabd428039d92::t_888196f284b100 218,223
+  s_ccabd428039d92::t_660ada7e010b5c 233
+  s_ccabd428039d92::t_73e3da38e44cb7 192
+src/components/orders/components/regions/style/map.ts
+  s_ccabd428039d92::t_9842c50f2d9578 30
+src/components/product/remove-link/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 4,8
+src/components/app/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 72
+  s_ccabd428039d92::t_00ef882390c5b4 78
+src/components/orders/components/regions/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 10,27
+e2e/skins.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 19,37
+src/components/catalogue/components/product-row/style/skins/default/index.ts
+  s_ccabd428039d92::t_00ef882390c5b4 91,141
+  s_ccabd428039d92::t_9842c50f2d9578 38,135
+src/components/catalogue/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 33
+src/components/orders/detail/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 1,39,41
+e2e/report.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 85-92,96-98
+e2e/orders.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 56-61,85-86,136-137,162
+e2e/flows.spec.ts
+  s_ccabd428039d92::t_39a3d11bc768c6 228,267-268,293,705-706,723,726
+  s_ccabd428039d92::t_95b72fadc8b6af 181-227,229-246
+src/components/orders/detail/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 50
+src/components/app/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 1,48,50,52
+src/components/orders/components/regions/style/skins/blueprint/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 36,53
+src/components/orders/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 26
+src/components/report/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 42,44,78,80
+src/components/catalogue/components/product-row/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 1,29,31,58,65,90,94
+src/components/orders/components/regions/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 42,74,149
+  s_ccabd428039d92::t_00ef882390c5b4 56,59
+src/components/orders/detail/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 61
+src/components/orders/components/ledger/style/skins/default/index.ts
+  s_ccabd428039d92::t_9842c50f2d9578 32
+src/components/catalogue/components/product-row/style/skins/broadsheet/index.ts
+  s_ccabd428039d92::t_00ef882390c5b4 51,101
+  s_ccabd428039d92::t_9842c50f2d9578 48,138
+src/components/orders/components/regions/style/skins/default/index.ts
+  s_ccabd428039d92::t_00ef882390c5b4 48,51
+  s_ccabd428039d92::t_9842c50f2d9578 34,61
+src/components/orders/components/ledger/render.tsx
+  s_ccabd428039d92::t_00ef882390c5b4 14,16
+  s_ccabd428039d92::t_660ada7e010b5c 49
+src/broadsheet.css
+  s_ccabd428039d92::t_2ff93fc8edb1ac 111
+  s_ccabd428039d92::t_73e3da38e44cb7 60-61
+  s_ccabd428039d92::t_660ada7e010b5c 82
+  s_ccabd428039d92::t_00ef882390c5b4 86-87,106
+  s_ccabd428039d92::t_888196f284b100 73,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a0d27b060c139384bcea0bfa9289ce200139c223",
+  "prompts": {},
+  "sessions": {
+    "s_ccabd428039d92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e4ac-d543-7462-975e-ce1ab8eb7d04",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
