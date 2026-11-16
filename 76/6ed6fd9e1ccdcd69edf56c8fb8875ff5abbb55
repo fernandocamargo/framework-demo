@@ -1,0 +1,90 @@
+existing/src/store/slices/profile/index.ts
+  s_9367b8315b9246::t_9cc88c8dd23391 1-15
+tsconfig.node.json
+  s_9367b8315b9246::t_6a11fd945f2f2f 17-24
+existing/playwright.config.ts
+  s_9367b8315b9246::t_9cc88c8dd23391 1-14,24
+  s_9367b8315b9246::t_6a11fd945f2f2f 17
+  s_9367b8315b9246::t_1a8091ef37e53f 15-16,23
+  s_9367b8315b9246::t_517bfaf0250fd6 18-22
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_9367b8315b9246::t_1ebe8dd155735a 4,93-100,108-117,119-121,123-124,126,135-136,138
+  s_9367b8315b9246::t_1a8091ef37e53f 118,122,125
+  s_9367b8315b9246::t_6a11fd945f2f2f 3,101-107,127-134
+  s_9367b8315b9246::t_c6f927d811f201 137
+existing/README.md
+  s_9367b8315b9246::t_9db254b0c86aa7 5-24,32,34-36,44-54,59-61
+framework/runtime/__tests__/profile.test.ts
+  s_9367b8315b9246::t_8f58cc15ea9461 1-9,14-15
+  s_9367b8315b9246::t_6a11fd945f2f2f 10-13
+framework/runtime/__tests__/provider.test.tsx
+  s_9367b8315b9246::t_1ebe8dd155735a 5-6,8,13-15,18-21,29-31,43-47,54-55
+framework/plugin/index.mjs
+  s_9367b8315b9246::t_9db254b0c86aa7 4,8
+  s_9367b8315b9246::t_1a8091ef37e53f 1121
+  s_9367b8315b9246::t_3f9db8554e97ea 1115,1127
+  s_9367b8315b9246::t_9cc88c8dd23391 62,1035,1113-1114,1116-1120,1122-1126,1128-1134,1374
+framework/runtime/store.ts
+  s_9367b8315b9246::t_1a8091ef37e53f 1,9-11,14,19
+  s_9367b8315b9246::t_9cc88c8dd23391 2-8,12-13,15-18,20
+framework/runtime/provider.tsx
+  s_9367b8315b9246::t_9cc88c8dd23391 4-7,15-21
+framework/runtime/virtual.d.ts
+  s_9367b8315b9246::t_9cc88c8dd23391 3-7
+existing/src/Profile.tsx
+  s_9367b8315b9246::t_6a11fd945f2f2f 14-17,29-31
+  s_9367b8315b9246::t_9cc88c8dd23391 1-13,18-28,32-34
+perf/cycles.mjs
+  s_9367b8315b9246::t_27e53769d8c14e 117,119-120,122-126
+  s_9367b8315b9246::t_8f58cc15ea9461 86,105,114,143-146,159-160
+  s_9367b8315b9246::t_05409125716175 102
+  s_9367b8315b9246::t_6f2ce38021c029 103-104,121,127-129
+  s_9367b8315b9246::t_6a11fd945f2f2f 79-85
+  s_9367b8315b9246::t_3f9db8554e97ea 106
+  s_2e1e73c861ea94::t_b227cb956913a4 107-109,115,130-132,136-138,161-163
+perf/steps.mjs
+  s_9367b8315b9246::t_1a8091ef37e53f 26,124
+  s_9367b8315b9246::t_8f58cc15ea9461 52
+  s_9367b8315b9246::t_6a11fd945f2f2f 21-25,64-65,107-108,116-117
+  s_9367b8315b9246::t_1ebe8dd155735a 27-33,36-42,62-63,66,76-106,109-115,118-123,125-137
+existing/src/ShoppingList.tsx
+  s_9367b8315b9246::t_6a11fd945f2f2f 16-25,29-31
+  s_9367b8315b9246::t_9cc88c8dd23391 1-15,26-28,32-38
+existing/e2e/providers.spec.ts
+  s_9367b8315b9246::t_9cc88c8dd23391 1-2,7-8,10-33,43-50
+  s_9367b8315b9246::t_6a11fd945f2f2f 3-6,34-37,39-42
+  s_9367b8315b9246::t_1a8091ef37e53f 9,38
+existing/src/App.tsx
+  s_9367b8315b9246::t_9cc88c8dd23391 9-10
+  s_9367b8315b9246::t_1a8091ef37e53f 1-3
+framework/README.md
+  s_9367b8315b9246::t_9db254b0c86aa7 261-263
+package-lock.json
+  s_9367b8315b9246::t_2cbba510792e62 14,24,26-27,40,2789-2818,3210-3221,3677-3798,3806-3811,4386-4394,4552-4557,4718-4723,5215-5220,5366-5375,5396-5412,5564-5569,6045-6050,6109-6117,6187-6195,6522-6530,6869-6891,6983-7047,7057-7062,7094-7158,8007-8012
+package.json
+  s_9367b8315b9246::t_5ef2f5724fc262 35,45,47-48,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "766ed6fd9e1ccdcd69edf56c8fb8875ff5abbb55",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_9367b8315b9246": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e5b2-9684-7bc0-82f6-06b39608bc73",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
