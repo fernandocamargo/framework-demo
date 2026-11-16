@@ -1,0 +1,55 @@
+framework/plugin/index.mjs
+  s_6f21c29bd6fe1a::t_fe1ecdeb855179 453-455,461,464-465,468,471,475-477,480-481,485,487-491,493-495,497-498,504,509-510,899,2148-2150
+  s_6f21c29bd6fe1a::t_20db36d3006222 502-503
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 457-460,466-467,499-500,505-508,2151-2162
+  s_6f21c29bd6fe1a::t_7f228d232765a2 451-452,463,470,472,474,479,482,484
+  s_6f21c29bd6fe1a::t_f50f2734a17a7c 456,462,469,473,478,483,486,492,496
+  s_6f21c29bd6fe1a::t_bd958f2b089f4c 501
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_6f21c29bd6fe1a::t_f50f2734a17a7c 319-321,325,328,331,340-341,343,355-359,361,363-366,368-370,377,385,387,390,407
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 380-384,388-389,402-406,408-410,426-428
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 157,161,330,344,352,378-379,386,391-401,411-425,429-432
+  s_6f21c29bd6fe1a::t_4d3c5f14838113 362
+  s_6f21c29bd6fe1a::t_dce17e30415d36 326,342,360,367,371-376
+existing/src/helpers/profile.ts
+  s_6f21c29bd6fe1a::t_fe1ecdeb855179 39,43
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 54-56
+existing/vite.config.ts
+  s_6f21c29bd6fe1a::t_fe1ecdeb855179 25
+framework/runtime/__tests__/provider.test.tsx
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 160,195,201-202,320,399,405,407,438,446
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 1,8-9,11,18,165-171,173-188,197-199
+  s_6f21c29bd6fe1a::t_f50f2734a17a7c 164,172,189,196,200
+  s_6f21c29bd6fe1a::t_d9546cc68ad593 97,109,135
+perf/steps.mjs
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 163,173
+existing/e2e/providers.spec.ts
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 88-90,100-103,105-111,113-116
+  s_6f21c29bd6fe1a::t_f50f2734a17a7c 112,117
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 3,75-79,93,97-99,104,118-119
+framework/runtime/__tests__/profile.test.ts
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 3
+existing/README.md
+  s_6f21c29bd6fe1a::t_a2c87cde2875c4 3-5,25-30,83-84
+existing/src/store/slices/profile/helpers.ts
+  s_6f21c29bd6fe1a::t_fe1ecdeb855179 13
+  s_6f21c29bd6fe1a::t_4c00fa326d8218 9-12
+existing/src/store/slices/profile/index.ts
+  s_6f21c29bd6fe1a::t_fe1ecdeb855179 4,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dbc3d355090fc212a519f65e7ebd858029526c60",
+  "prompts": {},
+  "sessions": {
+    "s_6f21c29bd6fe1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e636-963e-7a13-a02a-8e9586326bcb",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
