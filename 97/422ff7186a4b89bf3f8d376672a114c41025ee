@@ -1,0 +1,43 @@
+perf/cycles.mjs
+  s_cdd9abf22e724c::t_dd41431068184c 15,20,24,76-77
+perf/baseline.json
+  s_cdd9abf22e724c::t_dd41431068184c 22-31,54-63
+.github/workflows/ci.yml
+  s_cdd9abf22e724c::t_dd41431068184c 30,48,59
+perf/README.md
+  s_cdd9abf22e724c::t_dd41431068184c 5,20-27,31
+  s_cdd9abf22e724c::t_98a643516cbd71 39
+perf/gate.mjs
+  s_cdd9abf22e724c::t_dd41431068184c 2,73-74,76-80,83,163
+  s_cdd9abf22e724c::t_98a643516cbd71 20,33,134-136,146-147
+  s_cdd9abf22e724c::t_2e0423b0d5776e 137-145
+  s_cdd9abf22e724c::t_687c1c87c82805 75,81,162
+playwright.config.ts
+  s_cdd9abf22e724c::t_dd41431068184c 2-3,16-18
+README.md
+  s_cdd9abf22e724c::t_2e0423b0d5776e 376,379
+perf/gate.test.mjs
+  s_cdd9abf22e724c::t_2e0423b0d5776e 10,17-18,24-29
+  s_cdd9abf22e724c::t_687c1c87c82805 20-23,42-43,87-88,93,97-98
+  s_cdd9abf22e724c::t_d52f880e44275b 13,39,50,52,58,64
+  s_cdd9abf22e724c::t_5a5ef719f57766 1-9,11-12,14-16,30-38,40-41,44-49,51,53-57,59-63,65-86,89-92,94-96,99
+  s_cdd9abf22e724c::t_6d2e34feb11d87 19
+package.json
+  s_cdd9abf22e724c::t_98a643516cbd71 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "97422ff7186a4b89bf3f8d376672a114c41025ee",
+  "prompts": {},
+  "sessions": {
+    "s_cdd9abf22e724c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3f7-131c-7501-807b-9c932d34e2ad",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
