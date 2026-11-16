@@ -30,6 +30,8 @@ e2e/flows.spec.ts
   s_42b7a3eff69262::t_4f44e7ef45146b 136,145-146
   s_42b7a3eff69262::t_069cd113ec733a 161,167,171,174
   s_42b7a3eff69262::t_f59bb0921f82f0 9-10,30,130,153,188,198,202,209,211,218,225,228,246,260,294,299,303,327-328,347,361,389,411,447,457,483,502,532,563,607,618,620,628,634,764,785,796,810,813,818-820,829-833
+  s_ae071e62075961::t_aba62800142dff 57,110
+  s_ae071e62075961::t_9c298543ef6b6a 89
 framework/shared/folders.test.cjs
   s_42b7a3eff69262::t_26446c5c6336ee 458
   s_42b7a3eff69262::t_f59bb0921f82f0 353-356,361-362,432-457
@@ -57,6 +59,7 @@ src/components/app/routes/products/components/catalogue/components/filters/handl
   s_42b7a3eff69262::t_4f44e7ef45146b 15,32,39,53
 framework/runtime/__tests__/routes-types.check.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-47,49-56
+  s_ae071e62075961::t_4f17a01c697448 48
 src/components/app/routes/products/components/editor/state.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1,14,17,42,46-48,50,54-55
 src/env.d.ts
@@ -78,6 +81,7 @@ src/components/states/props.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-4,8-25,27-33
 e2e/routes.spec.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-93,95-123
+  s_ae071e62075961::t_aba62800142dff 94
 src/components/palette/components/search/props.ts
   s_42b7a3eff69262::t_4f44e7ef45146b 3,17,56,67-68,74,85
 framework/runtime/__tests__/discarded.test.tsx
@@ -127,6 +131,7 @@ src/components/app/routes/products/routes/bulk/address.test.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-71
 src/components/app/routes/orders/props.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 2,4-19,23
+  s_ae071e62075961::t_4f17a01c697448 1,3,20-22,24
 src/components/skin/props.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-3,7,9,12,14-15
 e2e/tour.spec.ts
@@ -137,6 +142,7 @@ e2e/language.spec.ts
   s_42b7a3eff69262::t_069cd113ec733a 3-4,14,38-39,47,57,85,89
 src/components/app/routes/products/routes/:id/components/detail/shortcuts.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 3-4
+  s_ae071e62075961::t_4f17a01c697448 1-2,5
 src/components/app/routes/products/components/catalogue/async.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 2,5
 src/components/app/routes/orders/routes/:id/components/detail/error.tsx
@@ -151,6 +157,7 @@ src/components/app/routes/report/i18n/pt-BR.json
   s_42b7a3eff69262::t_f59bb0921f82f0 1-22
 src/components/app/routes/products/routes/bulk/render.tsx
   s_42b7a3eff69262::t_f59bb0921f82f0 41,52-92,94-117,119-145,147-179,181-182,184-186,188-225,228-230,234-304
+  s_ae071e62075961::t_4f17a01c697448 1-40,42-51,93,118,146,180,183,187,226-227,231-233,305
 src/components/tour/state.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 6,8-9,29-30,38-42,48-49,59,64-68
 src/components/app/routes/orders/components/regions/props.ts
@@ -171,6 +178,7 @@ framework/runtime/virtual.d.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 36-42
 src/components/app/routes/orders/render.tsx
   s_42b7a3eff69262::t_f59bb0921f82f0 7-42
+  s_ae071e62075961::t_4f17a01c697448 1-6,43
 src/components/app/routes/products/routes/:id/components/detail/i18n/pt-BR.json
   s_42b7a3eff69262::t_f59bb0921f82f0 1-14
 src/components/app/routes/products/components/catalogue/components/product-row/render.tsx
@@ -179,6 +187,7 @@ src/components/app/routes/products/routes/:id/components/detail/components/revie
   s_42b7a3eff69262::t_f59bb0921f82f0 1,36
 src/components/skin/handlers.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1,3-4,7-9
+  s_ae071e62075961::t_aba62800142dff 5-6
 src/components/app/routes/orders/components/ledger/async.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 3,5-6
 src/components/app/routes/products/meta.ts
@@ -197,10 +206,12 @@ src/components/app/routes/products/routes/:id/components/detail/async.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 3
 e2e/lab.spec.ts
   s_42b7a3eff69262::t_069cd113ec733a 3-4,8,43,59,83
+  s_ae071e62075961::t_aba62800142dff 109
 src/components/app/routes/products/routes/:id/components/detail/props.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1,4,15,22,34-35
 src/components/app/routes/orders/i18n/pt-BR.json
   s_42b7a3eff69262::t_f59bb0921f82f0 2-5
+  s_ae071e62075961::t_4f17a01c697448 1,6
 src/components/app/routes/products/components/catalogue/components/filters/controls.test.tsx
   s_42b7a3eff69262::t_7022ab325ba68a 59-62,83-84
   s_42b7a3eff69262::t_5c2c40eec14bcf 58,63,95,103,115,135,144,146,150
@@ -220,10 +231,13 @@ e2e/palette.spec.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 28,75,80,88,90
 src/components/app/routes/products/components/remove-link/i18n/pt-BR.json
   s_42b7a3eff69262::t_f59bb0921f82f0 2
+  s_ae071e62075961::t_4f17a01c697448 1,3
 src/components/app/routes/products/components/catalogue/components/filters/handlers.test.ts
   s_42b7a3eff69262::t_069cd113ec733a 12-14,16,23-25,27
+  s_ae071e62075961::t_4f17a01c697448 1-11,15,17-22,26,28
 src/components/app/routes/products/components/catalogue/shortcuts.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 5,7-13,16
+  s_ae071e62075961::t_4f17a01c697448 1-4,6,14-15,17-19
 e2e/orders.spec.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 9-10,28,35-36,40,53,64,70,76,82,98,103,112,125,129,136,140,145,152,155,163,169,174,181
 src/components/app/acl.ts
@@ -323,6 +337,8 @@ src/components/modal/render.tsx
   s_42b7a3eff69262::t_f59bb0921f82f0 4-16
 e2e/skins.spec.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 7-8,20-21,27,37-44
+  s_ae071e62075961::t_a4b8bb344fb882 101
+  s_ae071e62075961::t_aba62800142dff 6,57,61,77-79,100,112,119-120
 src/components/app/routes/products/routes/new/props.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1
 src/base.css
@@ -331,6 +347,8 @@ framework/runtime/__tests__/style.test.ts
   s_42b7a3eff69262::t_f59bb0921f82f0 1-17
 src/components/app/routes/products/routes/:id/render.tsx
   s_42b7a3eff69262::t_f59bb0921f82f0 1-14
+src/components/skin/handlers.test.ts
+  s_ae071e62075961::t_aba62800142dff 6-10,12
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -342,6 +360,14 @@ src/components/app/routes/products/routes/:id/render.tsx
       "agent_id": {
         "tool": "codex",
         "id": "01a1e468-cd08-7682-8741-9255f1069d42",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_ae071e62075961": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e48b-83a3-72d1-b7cb-58ca0e652f9e",
         "model": "gpt-6.1-sol"
       },
       "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
