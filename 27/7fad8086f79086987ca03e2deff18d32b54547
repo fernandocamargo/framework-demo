@@ -1,0 +1,113 @@
+src/components/palette/components/search/style/skins/default/index.ts
+  s_c67c15539e8fb1::t_95f9efd14a1508 1-23
+  s_c67c15539e8fb1::t_e48c0353f6f6cd 24
+framework/runtime/__tests__/handlers-module.test.ts
+  s_c67c15539e8fb1::t_421333f0aa781f 165,173-174,179-180
+  s_c67c15539e8fb1::t_fe3a12fe30e6a6 164
+  s_c67c15539e8fb1::t_0b1317926ddb49 184
+src/components/palette/state.ts
+  s_c67c15539e8fb1::t_3847589c22c578 1,3,5,8,10-12
+src/components/palette/components/search/render.tsx
+  s_c67c15539e8fb1::t_9c4e32b5b6e516 1,7-37,39-46,48-53
+  s_c67c15539e8fb1::t_e48c0353f6f6cd 5
+  s_c67c15539e8fb1::t_95f9efd14a1508 2-4,6,38,47,54-55
+src/components/palette/components/search/state.test.ts
+  s_c67c15539e8fb1::t_a2d79655179649 19,26
+  s_c67c15539e8fb1::t_59d0bae43ee390 1-18,20-25,27-135
+  s_c67c15539e8fb1::t_83f7662e562088 136-148
+src/components/palette/components/search/style/skins/blueprint/index.ts
+  s_c67c15539e8fb1::t_2046da81256063 1
+src/components/palette/render.tsx
+  s_c67c15539e8fb1::t_3847589c22c578 8
+  s_2e1e73c861ea94::t_f49acc9fe3282f 4,6-7,9-10,22-24
+src/components/palette/components/search/props.test.ts
+  s_c67c15539e8fb1::t_d859696d86582c 3-4,6-7,12-20,30,33-35,37-38,70
+  s_c67c15539e8fb1::t_dc96570a105952 5,11,36,46,55,60
+  s_c67c15539e8fb1::t_22e65eea9e24cf 1-2,10,32
+  s_c67c15539e8fb1::t_dbcfcc8e92411f 9,22-29,42,48
+  s_c67c15539e8fb1::t_086922d02415ca 21,31,39-41,43-45,47,49-54,56-59,61-69
+  s_c67c15539e8fb1::t_9718cf370ee0ba 8
+src/components/palette/components/commands/render.tsx
+  s_c67c15539e8fb1::t_3847589c22c578 1,3-4
+  s_2e1e73c861ea94::t_54110f64d75181 7
+src/components/palette/components/search/handlers.ts
+  s_c67c15539e8fb1::t_95f9efd14a1508 1-4
+src/components/palette/components/search/i18n/pt-BR.json
+  s_c67c15539e8fb1::t_95f9efd14a1508 2-18
+src/components/palette/components/search/style/skins/broadsheet/index.ts
+  s_c67c15539e8fb1::t_2046da81256063 1
+perf/PLAYBOOK.md
+  s_c67c15539e8fb1::t_482130878f0149 320
+  s_2e1e73c861ea94::t_79d87ba00407c7 96-111,321-323
+src/components/palette/boundary.test.tsx
+  s_c67c15539e8fb1::t_5b64bb63d743a6 58,62
+  s_c67c15539e8fb1::t_a67b031ebbe211 5
+  s_c67c15539e8fb1::t_492eb76ff1c21c 47
+  s_c67c15539e8fb1::t_2e8eb4d5eb1e3e 12,15,28,31,36,41,73,81
+  s_c67c15539e8fb1::t_53521e85af8d44 79,85,89
+  s_c67c15539e8fb1::t_c1e17d1526b9e5 13
+  s_c67c15539e8fb1::t_dffd199ec8ab3a 24
+  s_c67c15539e8fb1::t_cc753dcbe04971 67-69
+  s_c67c15539e8fb1::t_42413fc04acbdb 21-22,87
+  s_c67c15539e8fb1::t_9c4e32b5b6e516 8-11,17-20,23,25-26,59-61,63-65,76-78,82-84
+  s_c67c15539e8fb1::t_c20c4c00ffec4d 1-4,7,48,55-57,96
+  s_c67c15539e8fb1::t_a8d6b28cb6f9c7 49-54
+  s_c67c15539e8fb1::t_ff30cc6da978de 14,16,27,46
+  s_c67c15539e8fb1::t_167260cac82501 29-30,32-35,37-40,42-45,66,70-72,74-75,80,86,88,90-95
+  s_c67c15539e8fb1::t_cb4410f8bdaa52 6
+  s_2e1e73c861ea94::t_6bd8e85ab7b558 97-121
+src/components/palette/components/commands/props.ts
+  s_c67c15539e8fb1::t_3847589c22c578 1,3
+  s_2e1e73c861ea94::t_1629d436d0759d 6-8,10-11,14,19-23
+src/components/palette/components/search/state.ts
+  s_c67c15539e8fb1::t_95f9efd14a1508 1-6,8-11,15,17-54,64-66,73
+  s_c67c15539e8fb1::t_e366a302757374 7,12-14
+  s_c67c15539e8fb1::t_9c4e32b5b6e516 55-63,67-68,70
+  s_c67c15539e8fb1::t_0db7e222d7b19f 16
+  s_c67c15539e8fb1::t_dffd199ec8ab3a 69,71-72
+src/components/palette/props.ts
+  s_c67c15539e8fb1::t_3847589c22c578 1,5
+  s_2e1e73c861ea94::t_060f15dddd2117 7
+src/components/palette/components/search/props.ts
+  s_c67c15539e8fb1::t_95f9efd14a1508 1-9,11-16,18-19,21-25,27-93,99,101
+  s_c67c15539e8fb1::t_e48c0353f6f6cd 10,17,100
+  s_c67c15539e8fb1::t_0db7e222d7b19f 96
+  s_c67c15539e8fb1::t_e366a302757374 20,26,94-95,97-98
+src/components/palette/state.test.ts
+  s_c67c15539e8fb1::t_59d0bae43ee390 5-7,9
+framework/runtime/__tests__/handlers.test.tsx
+  s_c67c15539e8fb1::t_fe3a12fe30e6a6 147,149,157-164,171-172,175
+  s_c67c15539e8fb1::t_421333f0aa781f 156,177-178
+src/components/palette/handlers.ts
+  s_c67c15539e8fb1::t_e366a302757374 5
+e2e/palette.spec.ts
+  s_2e1e73c861ea94::t_351f56f452e244 17-18,93-159
+src/components/palette/i18n.ts
+  s_2e1e73c861ea94::t_252b2ceb5b4cda 5
+src/components/palette/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_d4ee19e342cc11 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "277fad8086f79086987ca03e2deff18d32b54547",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_c67c15539e8fb1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e11a-bd1f-7912-a05d-b1c3455a5b10",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
