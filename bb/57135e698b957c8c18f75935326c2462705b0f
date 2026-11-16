@@ -1,0 +1,71 @@
+e2e/palette.spec.ts
+  s_2e1e73c861ea94::t_8f6a44c9c0cb07 2-3,18-19,94-162
+framework/runtime/__tests__/handlers-module.test.ts
+  s_2e1e73c861ea94::t_da4af1d3e39189 164-165,173-174,179-180,184
+framework/runtime/__tests__/handlers.test.tsx
+  s_2e1e73c861ea94::t_7d8cf02aebfe53 237,239,246-254,261-262,265,267-268
+framework/runtime/__tests__/preload.test.ts
+  s_2e1e73c861ea94::t_b4744b70add556 1-117
+framework/runtime/component.tsx
+  s_2e1e73c861ea94::t_b7ae44ec583182 69,326,328-342
+perf/PLAYBOOK.md
+  s_2e1e73c861ea94::t_01aa83f47e7cab 96-111,324,326-332
+src/components/palette/boundary.test.tsx
+  s_2e1e73c861ea94::t_1ea6e90280b983 1-122
+src/components/palette/components/commands/i18n.ts
+  s_2e1e73c861ea94::t_0548383bec3e56 1-2
+src/components/palette/components/commands/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_13d072a95da2f9 2
+src/components/palette/components/commands/props.ts
+  s_2e1e73c861ea94::t_c77de15713f2ca 1,3,5,9
+src/components/palette/components/commands/render.tsx
+  s_2e1e73c861ea94::t_4af5a1dba99477 1,3-6,10
+src/components/palette/components/search/handlers.ts
+  s_2e1e73c861ea94::t_233f8bd9be1609 1-4
+src/components/palette/components/search/i18n.ts
+  s_2e1e73c861ea94::t_a06f54cfb88c43 1-17
+src/components/palette/components/search/i18n/pt-BR.json
+  s_2e1e73c861ea94::t_b8ac3545eb9a54 1-19
+src/components/palette/components/search/props.test.ts
+  s_2e1e73c861ea94::t_072cbd63e114c1 1-70
+src/components/palette/components/search/props.ts
+  s_2e1e73c861ea94::t_85781a1e99c6c1 1-101
+src/components/palette/components/search/render.tsx
+  s_2e1e73c861ea94::t_e855f01ca480e8 1-55
+src/components/palette/components/search/state.test.ts
+  s_2e1e73c861ea94::t_9bff2b7a88da10 1-148
+src/components/palette/components/search/state.ts
+  s_2e1e73c861ea94::t_e4e17d1fd985cc 1-73
+src/components/palette/components/search/style/skins/blueprint/index.ts
+  s_2e1e73c861ea94::t_98987230633bcc 1
+src/components/palette/components/search/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_bd64fe44d0717e 1
+src/components/palette/components/search/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_35c684f3998fb0 1-24
+src/components/palette/handlers.ts
+  s_2e1e73c861ea94::t_128bb7b2b8aa0f 5
+src/components/palette/props.ts
+  s_2e1e73c861ea94::t_255bf89da4d635 1,5
+src/components/palette/render.tsx
+  s_2e1e73c861ea94::t_de038ad1f07ec1 5-6,17
+src/components/palette/state.test.ts
+  s_2e1e73c861ea94::t_e1c54e1d2bf2cc 5-7,9
+src/components/palette/state.ts
+  s_2e1e73c861ea94::t_2625cae497db0b 1,3,5,8,10-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb57135e698b957c8c18f75935326c2462705b0f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
