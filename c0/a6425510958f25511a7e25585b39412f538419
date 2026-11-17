@@ -1,0 +1,66 @@
+existing/src/ShoppingList/index.tsx
+  s_ea9d36c77f1416::t_01f7bd1fb25b59 1-44
+framework/runtime/__tests__/fixtures/styled/index.tsx
+  s_ea9d36c77f1416::t_d3ee84ceaadfbd 1-5
+framework/plugin/index.mjs
+  s_ea9d36c77f1416::t_eebf6a18949b0b 618,621,631,634,652-653
+  s_ea9d36c77f1416::t_e9b07de843173a 640-651,654
+  s_ea9d36c77f1416::t_359896b98512f5 557-559,608-609,638
+  s_ea9d36c77f1416::t_e5781a6aca8915 585
+  s_ea9d36c77f1416::t_bfdc741c155369 658,692-694
+  s_ea9d36c77f1416::t_5eef80f6886405 540-542,544-556,560-567,569-572,574-575,578-582,584,587,589-593,596,598-599,601-605,607,619-620,622-623,628-630,632-633,635-637,639,655-657,659-667,673-682,684-689,695-698,2408-2410,2412-2413,2418,2430-2432,2438-2441
+  s_ea9d36c77f1416::t_9913131657f7af 543,573,583,586,588,597,600,606,610,614,617,2433
+  s_ea9d36c77f1416::t_1e2ad7371028ee 568,576-577,594-595,611-613,615-616,624-627,668-672,683,690-691,2414-2417,2427-2429,2434-2437
+  s_ea9d36c77f1416::t_e1aef1d7946f19 2442
+framework/runtime/__tests__/fixtures/styled/style/skins/default/index.ts
+  s_ea9d36c77f1416::t_d3ee84ceaadfbd 1-8
+framework/typescript/transform.cjs
+  s_ea9d36c77f1416::t_1e2ad7371028ee 314-317
+  s_ea9d36c77f1416::t_359896b98512f5 307
+  s_ea9d36c77f1416::t_becd24e7f381c7 75-77,220,223-224,282,312,318-319,321,323-324,326,439,458-460,462
+  s_ea9d36c77f1416::t_9913131657f7af 313,461
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_ea9d36c77f1416::t_eebf6a18949b0b 429,475-476
+  s_ea9d36c77f1416::t_be2450dc98c973 10,433-436,439,444-445,447,453-454,461-463,473,484-489,500-502,523-524
+  s_ea9d36c77f1416::t_becd24e7f381c7 425
+  s_ea9d36c77f1416::t_9913131657f7af 438,446,448,452,494,503,508,513,515,520
+  s_ea9d36c77f1416::t_b96141891d0ce7 437
+  s_ea9d36c77f1416::t_1e2ad7371028ee 430-432,440-443,449-451,455-460,474,477-483,490-493,495-499,504-507,509-512,514,516-519,521-522
+  s_ea9d36c77f1416::t_0adcbeea7f11da 525-527
+framework/runtime/__tests__/existing-style.test.tsx
+  s_ea9d36c77f1416::t_95ab6965257796 2-5,7,14-15,19,21-23,32-35,67-71,78-79,81-82,87-89,93-95,98
+  s_ea9d36c77f1416::t_bfdc741c155369 80
+  s_ea9d36c77f1416::t_d3ee84ceaadfbd 1,6,8-9,36-38,40-66,100
+  s_ea9d36c77f1416::t_2da23ea9a9e173 12,83-86,90-92,96-97,99
+  s_ea9d36c77f1416::t_1e2ad7371028ee 10-11,17-18,25-31,73-75
+  s_ea9d36c77f1416::t_9913131657f7af 16,24,39,72,77
+  s_ea9d36c77f1416::t_ff7324c67b3da3 13
+  s_ea9d36c77f1416::t_15b64f459392a9 20,76
+existing/src/ShoppingList/style/skins/default/index.ts
+  s_ea9d36c77f1416::t_01f7bd1fb25b59 1-79
+existing/e2e/providers.spec.ts
+  s_ea9d36c77f1416::t_1e2ad7371028ee 3-5,14-16,23-32
+  s_ea9d36c77f1416::t_d3ee84ceaadfbd 6-13,17-22,33-34
+framework/typescript/transform.test.cjs
+  s_ea9d36c77f1416::t_becd24e7f381c7 274,278-279
+existing/src/Profile/style/skins/default/index.ts
+  s_ea9d36c77f1416::t_01f7bd1fb25b59 1-94
+existing/src/Profile/index.tsx
+  s_ea9d36c77f1416::t_01f7bd1fb25b59 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c0a6425510958f25511a7e25585b39412f538419",
+  "prompts": {},
+  "sessions": {
+    "s_ea9d36c77f1416": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e6e5-5d13-7f41-aa66-b2bd80879313",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
