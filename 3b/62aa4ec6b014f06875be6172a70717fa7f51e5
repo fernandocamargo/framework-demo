@@ -1,0 +1,48 @@
+framework/runtime/__tests__/existing-style.test.tsx
+  s_6e6ed8038df58b::t_f6ea8e83c3f05b 2,6,10,13,16,18,24-27,31
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_6e6ed8038df58b::t_432d1485dc545f 5,872-874
+  s_6e6ed8038df58b::t_cae5b1f8e9a3b9 14,434-435,451-452,454,456,458,460-464,472,476,506-507,564-565,569-572,577
+  s_6e6ed8038df58b::t_5b8319d221a41e 561,630,632-633,635,869-871,876-920
+  s_6e6ed8038df58b::t_666014011ddd29 875
+  s_6e6ed8038df58b::t_f6ea8e83c3f05b 455,459,465,471,477,481-487,638-646,678-702
+  s_6e6ed8038df58b::t_b1160532aead63 480,563,631,651,666-673,675,677,719-730,732-746,748-752,755-760,762-764,766-782,787,793,802-803,806-815,817-824,826,833-842,844-864,866-868
+  s_6e6ed8038df58b::t_ad4cebd7d9679f 432,453,457,466-470,473,478-479,488-498,500-501,536,556-560,562,573-574,628-629,634,636-637,647-650,652-665,674,676,703-718,731,747,753-754,761,765,783-786,788-792,794-801,804-805,816,825,827-832,843,865
+existing/src/ShoppingList/placeholder.tsx
+  s_6e6ed8038df58b::t_cfc0b8d710115f 1
+existing/src/ShoppingList/error.tsx
+  s_6e6ed8038df58b::t_cfc0b8d710115f 1-10
+framework/plugin/index.mjs
+  s_6e6ed8038df58b::t_cfc0b8d710115f 544-545,555,560-584,1030-1066,1068-1080,1083-1100,1102,1104-1117,1128,1131,1133-1134,1136-1141,1850-1851,1868-1877,2044-2045,2047-2049,2474,2476,2495-2500,2502,2541,2545-2550,2552
+  s_6e6ed8038df58b::t_99f57483ed366a 654
+  s_6e6ed8038df58b::t_69a21e4138739f 86,588,651,659-662,664-670,674-677,680-684,2046,2052-2057,2438-2439,2450,2452-2453,2470,2472,2475,2478
+  s_6e6ed8038df58b::t_8ec564efc8768c 89,2451
+  s_6e6ed8038df58b::t_f6ea8e83c3f05b 87,2443,2473
+  s_6e6ed8038df58b::t_e282b30476ebb0 2447,2449
+  s_6e6ed8038df58b::t_2040eb0a86be31 88,671,678-679,1067,1081-1082,1101,1103,2050-2051,2441-2442,2444-2446,2448,2471,2477,2484,2501,2551
+framework/typescript/transform.cjs
+  s_6e6ed8038df58b::t_cfc0b8d710115f 81-83,85-95,237-238
+  s_6e6ed8038df58b::t_5b8319d221a41e 84
+existing/e2e/providers.spec.ts
+  s_6e6ed8038df58b::t_67be47fb7529c0 14-28,35-37,206-251
+framework/runtime/__tests__/folder-boundaries.test.tsx
+  s_6e6ed8038df58b::t_bd446f7017218f 1-111
+framework/typescript/transform.test.cjs
+  s_6e6ed8038df58b::t_5c9f5e6c6751b3 242-243,254-255,318-332,501-515
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3b62aa4ec6b014f06875be6172a70717fa7f51e5",
+  "prompts": {},
+  "sessions": {
+    "s_6e6ed8038df58b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e7fd-7a07-7752-9f91-2e411ad26e0c",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
