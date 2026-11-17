@@ -1,0 +1,70 @@
+framework/README.md
+  s_d77ac3dfe580ec::t_227ae694017dca 14,18,468
+  s_d77ac3dfe580ec::t_eed10eef58d147 469
+existing/.env
+  s_d77ac3dfe580ec::t_9080e1e9d4e54a 1
+framework/typescript/index.cjs
+  s_d77ac3dfe580ec::t_a13075dacdace4 89
+  s_d77ac3dfe580ec::t_ed92344868b6c2 25,66-84,86-88,91,95-96,199-203
+  s_d77ac3dfe580ec::t_d790ae7b613bdc 90,92-94
+  s_d77ac3dfe580ec::t_7ee678b506e02f 85
+  s_d77ac3dfe580ec::t_df47b0e0e76789 204
+framework/shared/env.cjs
+  s_d77ac3dfe580ec::t_8879539b81d779 2
+  s_d77ac3dfe580ec::t_9080e1e9d4e54a 3-8,10-21,23-35,37-47
+  s_d77ac3dfe580ec::t_f329de508c5479 1
+  s_d77ac3dfe580ec::t_b5b00923099ddb 9,22
+  s_d77ac3dfe580ec::t_711e98211de6e8 36
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_d77ac3dfe580ec::t_d790ae7b613bdc 221
+  s_d77ac3dfe580ec::t_a13075dacdace4 218
+framework/typescript/transform.test.cjs
+  s_d77ac3dfe580ec::t_6dc0706d2756c0 311
+  s_d77ac3dfe580ec::t_fb35a30b054ac4 354,361
+  s_d77ac3dfe580ec::t_8de47f4d9ab3c0 335-353,355-360,362-383,385-389,391-413,415-429,432-442,444-461,463-469,471-480
+  s_d77ac3dfe580ec::t_a13075dacdace4 390,414,470
+  s_d77ac3dfe580ec::t_3fae027c158c82 305-310,312
+  s_d77ac3dfe580ec::t_eb7e37a2e38be6 430-431
+  s_d77ac3dfe580ec::t_38aadcd1b2581f 384
+  s_d77ac3dfe580ec::t_20a39fb58d20dc 443
+  s_d77ac3dfe580ec::t_73c0244ace3eaa 462
+framework/typescript/transform.cjs
+  s_d77ac3dfe580ec::t_9080e1e9d4e54a 28,65,377-385,396,410
+framework/plugin/index.mjs
+  s_d77ac3dfe580ec::t_d790ae7b613bdc 1630,1644,1852,1854,1857-1860
+  s_d77ac3dfe580ec::t_9080e1e9d4e54a 4,6,46,48,1631,1853,1855,1863
+  s_d77ac3dfe580ec::t_ebf8f98faa866d 1856
+framework/plugin/env.test.mjs
+  s_d77ac3dfe580ec::t_d48b6790700bde 3,13
+  s_d77ac3dfe580ec::t_a13075dacdace4 68,79,93,141,144
+  s_d77ac3dfe580ec::t_b5b00923099ddb 69,76-78,80-81
+  s_d77ac3dfe580ec::t_fb35a30b054ac4 2,129,133
+  s_d77ac3dfe580ec::t_ac67672d4ed70c 32
+  s_d77ac3dfe580ec::t_3d4ef62adf167b 1,4-12,14-27,31,33-37,39-46,48-52,57-61,63-67,70-75,82-90,96-128,130-132,134-140,142-143,145-155
+  s_d77ac3dfe580ec::t_6dc0706d2756c0 38
+  s_d77ac3dfe580ec::t_3fae027c158c82 28,30
+  s_d77ac3dfe580ec::t_d8722ae5eb4bcb 29,47,53-56,62,91-92,94-95
+existing/README.md
+  s_d77ac3dfe580ec::t_227ae694017dca 32-34
+package.json
+  s_d77ac3dfe580ec::t_32b734666fc911 59
+  s_d77ac3dfe580ec::t_3d4ef62adf167b 18
+package-lock.json
+  s_d77ac3dfe580ec::t_1b22d6208977d0 46,4961-4976
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5713d1b815dd30bbbdf212c66416d75294c0972",
+  "prompts": {},
+  "sessions": {
+    "s_d77ac3dfe580ec": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e6d8-08d3-71a2-80a0-5165258b598e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
