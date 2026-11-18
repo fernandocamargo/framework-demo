@@ -1,0 +1,25 @@
+perf/cycles.mjs
+  s_2e1e73c861ea94::t_93118dbdd9a460 31,113,198,204,207,227,233,337-339
+perf/helpers/components.mjs
+  s_2e1e73c861ea94::t_cdfb547cd1103f 1-17
+perf/recorder.js
+  s_2e1e73c861ea94::t_fc72c1fa38f683 11,181,229-232
+perf/recorder.test.mjs
+  s_2e1e73c861ea94::t_6f683be1992037 153-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "adb856b7705b4611fd38305e50a184a862b3d2ae",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
