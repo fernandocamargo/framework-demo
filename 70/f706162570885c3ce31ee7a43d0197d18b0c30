@@ -1,0 +1,60 @@
+perf/recorder.test.mjs
+  s_5e1f6befa4cd8a::t_f97e48c44e42b4 146-154
+  s_5e1f6befa4cd8a::t_f499734de5ca72 109-117,121-125,141-143
+  s_5e1f6befa4cd8a::t_bf2742ff395b4a 144-145
+src/main.tsx
+  s_5e1f6befa4cd8a::t_326beae1b98ea6 197
+  s_5e1f6befa4cd8a::t_a1f4a18a8fff26 15,178,190-193
+  s_5e1f6befa4cd8a::t_b88b4259778b77 2,4,16,156-158,194-196,200
+perf/steps.mjs
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 124-126
+  s_5e1f6befa4cd8a::t_f499734de5ca72 122-123,127-129
+perf/totals.mjs
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 12,17
+perf/recorder.js
+  s_5e1f6befa4cd8a::t_f499734de5ca72 163,207-216
+perf/cycles.mjs
+  s_5e1f6befa4cd8a::t_f499734de5ca72 9-10,32,42-43,117,121,124,127,149,176,183,206-207,216,255,257,267,293
+  s_5e1f6befa4cd8a::t_150b9e9e6bb03c 247-250
+  s_5e1f6befa4cd8a::t_bf2742ff395b4a 20,190,289
+  s_5e1f6befa4cd8a::t_0c6df057d1539e 16,26,79-81
+perf/README.md
+  s_5e1f6befa4cd8a::t_9d38f0dc5adf4d 23-27,29-30
+  s_5e1f6befa4cd8a::t_8d6b73f41618d6 21,28
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 13
+  s_5e1f6befa4cd8a::t_ff17e40ef5119b 22
+src/components/leaf/render.tsx
+  s_5e1f6befa4cd8a::t_8d6b73f41618d6 1
+perf/totals.test.mjs
+  s_5e1f6befa4cd8a::t_f97e48c44e42b4 7-16
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 22,26-37,50,55,61,67
+package.json
+  s_5e1f6befa4cd8a::t_b88b4259778b77 41
+src/main.test.tsx
+  s_5e1f6befa4cd8a::t_dfc86d827f6627 82
+  s_5e1f6befa4cd8a::t_b88b4259778b77 4-5,15-25,28,49-55,57,74-81
+  s_5e1f6befa4cd8a::t_b678ee21645c74 56
+src/components/leaf/state.ts
+  s_5e1f6befa4cd8a::t_8d6b73f41618d6 5
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 1-4
+perf/evidence.test.mjs
+  s_5e1f6befa4cd8a::t_c6c9ce143347a4 36
+package-lock.json
+  s_5e1f6befa4cd8a::t_843aa1d184382a 22,2970-2975,3703,4846-4851,6976-7005
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70f706162570885c3ce31ee7a43d0197d18b0c30",
+  "prompts": {},
+  "sessions": {
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
