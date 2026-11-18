@@ -1,0 +1,62 @@
+framework/runtime/__tests__/folders.test.tsx
+  s_5e1f6befa4cd8a::t_7107bde2b31f28 6,9,11,13,15,23,27,30,32,34,36,38-39,50-54,58,60,63-64,74,79,82,84,86-87,89,97-99,102,104,108-109,115
+  s_1b5c75ea995f4e::t_c53e75a2464955 3,5
+  s_1b5c75ea995f4e::t_dcffc28aa0ab35 16,19-20
+  s_1b5c75ea995f4e::t_7590bc62098e61 42-46,77-78,80,90-94,113-114,116
+  s_1b5c75ea995f4e::t_d1f2abf957d9bc 1-2,4,7-8,10,12,14,17-18,21-22,24-26,28-29,31,33,35,37,40-41,47-49,55-57,59,61-62,65-73,75-76,81,83,85,88,95-96,100-101,103,105-107,110-112
+framework/runtime/virtual.d.ts
+  s_1b5c75ea995f4e::t_9bef1f5a8cfac1 76-90
+existing/e2e/providers.spec.ts
+  s_5e1f6befa4cd8a::t_2a75e139d8675b 408-413,415-421,424,427
+  s_5e1f6befa4cd8a::t_35aa6c5d26ef6e 430
+  s_1b5c75ea995f4e::t_7590bc62098e61 264-265,267,465-466,468
+  s_1b5c75ea995f4e::t_d1d3f90e0525ff 247,256-263,422-423,426,428-429,431,435,437-438,449,461,463-464
+  s_1b5c75ea995f4e::t_bed59be4324f29 1-7,436
+  s_5e1f6befa4cd8a::t_484b008ad01cab 246,248-249,255,266,414,425,432,450,462,467
+framework/runtime/provider.tsx
+  s_5e1f6befa4cd8a::t_7107bde2b31f28 19
+existing/README.md
+  s_1b5c75ea995f4e::t_dcffc28aa0ab35 26
+  s_1b5c75ea995f4e::t_038d35b93a1b2c 19,27-28
+  s_1b5c75ea995f4e::t_bed59be4324f29 22-23
+  s_1b5c75ea995f4e::t_9bef1f5a8cfac1 18,20-21
+  s_1b5c75ea995f4e::t_c53e75a2464955 24-25
+framework/plugin/index.mjs
+  s_5e1f6befa4cd8a::t_7107bde2b31f28 2155
+  s_5e1f6befa4cd8a::t_ac8a8b8b06395e 2157-2158
+framework/runtime/helpers/folders.ts
+  s_5e1f6befa4cd8a::t_35aa6c5d26ef6e 33
+  s_1b5c75ea995f4e::t_9bef1f5a8cfac1 1-7,9-12,14,16,18-22,25,27-28,30,32,35,41-43
+  s_1b5c75ea995f4e::t_038d35b93a1b2c 34
+  s_5e1f6befa4cd8a::t_7107bde2b31f28 8,13,15,17,23-24,26,29,31,36-40
+framework/runtime/__tests__/entry-plugin.test.ts
+  s_5e1f6befa4cd8a::t_ac8a8b8b06395e 706,713,973
+  s_5e1f6befa4cd8a::t_256249ac1c69b7 704,710,939,961-963
+  s_1b5c75ea995f4e::t_f6aa1179810813 932,972,974
+  s_5e1f6befa4cd8a::t_35aa6c5d26ef6e 933-937,959,964
+  s_5e1f6befa4cd8a::t_705c25d4a2b909 711-712
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4c037208bd5b978960d2b90f2b0a01d6e947cf7",
+  "prompts": {},
+  "sessions": {
+    "s_1b5c75ea995f4e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1edf7-299f-7313-a53f-ce932759e630",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
