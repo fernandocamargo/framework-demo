@@ -1,0 +1,1342 @@
+framework/runtime/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-2
+framework/storybook/constants.ts
+  s_5e1f6befa4cd8a::t_a16d7cf4705d45 5,10,17
+  s_5e1f6befa4cd8a::t_7acfc37f75f991 23-32
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-4,6-9,11-16,18-19,21,34-68
+src/services/trams/types.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1-12
+src/components/app/routes/report/components/trades/style.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 4-5,13-21,23-30,34-38
+  s_5e1f6befa4cd8a::t_4e2e88c1dfd22d 6-7,12,22,31-33
+  s_5e1f6befa4cd8a::t_a865a7b9eecd5d 2,9-10
+  s_5e1f6befa4cd8a::t_3d7f55c05562b4 8,11
+  s_5e1f6befa4cd8a::t_c45edf6e7612da 1,3
+src/components/app/routes/observatory/components/trams/constants.ts
+  s_5e1f6befa4cd8a::t_4e2e88c1dfd22d 1
+  s_5e1f6befa4cd8a::t_3579aafaa6429c 2-3
+framework/plugin/session.test.ts
+  s_2e1e73c861ea94::t_54232c88fa793a 1-7,16-17,22-60,65,70-83,92,95-103,110-121,124-135,138-141,147-156,159-161,166-167,172-174,180-181,184,189-190,195
+  s_2e1e73c861ea94::t_54f2acdefe6e7e 9-15,18-21,61-64,66-69,84-91,104-107,142-146,162-165,168-171,175-179,185-188,191-194
+  s_2e1e73c861ea94::t_3d51a5720a44e3 93-94,108-109,122-123,136-137,157-158,182-183,196
+src/components/app/routes/report/style/skins/default/index.ts
+  s_5e1f6befa4cd8a::t_ae82777399697a 6,8-12,14-15,20-21,26,28-68,97-120,123-149,151-152
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 18-19,22-24,71-75
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 78-80,82-83,85-96
+  s_5e1f6befa4cd8a::t_8736d5d7d9cc80 76-77,81,84
+src/clients/mapbox/types.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-4
+src/services/trams/constants.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 8-9,11
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 1-6
+  s_5e1f6befa4cd8a::t_87f4d1b003bcec 7,10
+src/components/app/routes/report/components/trades/render.tsx
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-55,57
+  s_5e1f6befa4cd8a::t_70d19e38d5a795 56
+perf/steps.mjs
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 3,5-8,14
+  s_5e1f6befa4cd8a::t_932ecb9611d7e9 1,12-13,30
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 2,4,24,26-27,32,35
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 19,33-34
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 18,20
+src/main.tsx
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 2-4,19,21
+  s_5e1f6befa4cd8a::t_f632a65afe3ea3 27
+  h_13ef50dd902405 6,8,12,14-16
+  s_5e1f6befa4cd8a::t_4dee830db8b74c 9,13,17
+  s_5e1f6befa4cd8a::t_17f597a29db68f 1
+  s_5e1f6befa4cd8a::t_eb1c9a2f261ab5 23-24
+perf/evidence.test.mjs
+  s_5e1f6befa4cd8a::t_3db4be00d15b8b 12,98
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-6,8-10,15-21,25-30,36,45-48,53,55-61,63-64,69,72,77-78,81-83,90,97,108-109,112-114,118-119
+  s_5e1f6befa4cd8a::t_cac5c8d0d72de2 88-89
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 14,54
+  s_5e1f6befa4cd8a::t_97f27137290b95 84
+tools/eslint/nonempty-map-container.test.mjs
+  s_5e1f6befa4cd8a::t_acf59519cd69c9 1,3-7,9-30,41
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 8
+  s_5e1f6befa4cd8a::t_38931fb3ba4416 2,31-40
+.oxfmtrc.json
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 3-4
+framework/plugin/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 4,6-46,48-61,63-71,76,96,125
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 5
+  s_5e1f6befa4cd8a::t_4bdd0764ce189a 62
+  s_2e1e73c861ea94::t_c047e23751541f 1-3,47,72-75,77-95,97-117,119-124
+src/components/app/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 7
+  s_5e1f6befa4cd8a::t_c7dcdb8874664c 6
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 3
+tools/oxlint/anti-slop/shared/dictionary-types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3-5
+framework/runtime/__tests__/credentials.test.ts
+  s_5e1f6befa4cd8a::t_7473d525cfc650 1,3-5,11-21,23-24,27-28,31,36-43,45-46
+  s_5e1f6befa4cd8a::t_9f5b6ae20cca55 7-8,32-34
+  s_5e1f6befa4cd8a::t_44f4d58cd11b0d 49-52
+  s_5e1f6befa4cd8a::t_1574ebdeeebdb6 22,25,44
+src/components/app/render.test.tsx
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 8-11,21-23
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 5-7,12-15,17-20
+  s_5e1f6befa4cd8a::t_42d9125fe47320 16
+  s_5e1f6befa4cd8a::t_57a64cc2a332f0 1-4,24-43,46-49
+framework/runtime/__tests__/react-elements.test.ts
+  s_5e1f6befa4cd8a::t_32dfce420a6706 47-48
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-2,21-24,68-69,71
+  s_5e1f6befa4cd8a::t_2ffe0c0f441f64 5
+  s_5e1f6befa4cd8a::t_1accf3e530e635 30
+  s_5e1f6befa4cd8a::t_dabb4e83c5d7c0 37-43,45-46,49-53
+  s_5e1f6befa4cd8a::t_c843b992faf436 4,6-8,10-13,18,25-26,28-29,31-32,34,56,58
+  s_5e1f6befa4cd8a::t_a5d900775e773c 9,14-17,19,35,73
+  s_2e1e73c861ea94::t_e93a2e53688f97 3,20,27,33,36,44,54-55,57,59-67,70,72
+src/format.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 6
+  h_13ef50dd902405 9
+  s_5e1f6befa4cd8a::t_b521273ded14ad 8
+framework/typescript/transform.cjs
+  s_5e1f6befa4cd8a::t_cfd908dc1fc531 450,465
+  s_5e1f6befa4cd8a::t_de54eb025511ba 215-218,222
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 537-547
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 24,60,139,141,279,452
+  s_5e1f6befa4cd8a::t_aa1734a1779e9b 33-42,82-88,90-92,94,96-98,100-102,323-327,329,331-342,357-365,367-372,374,376-379,416-418,442-446,462
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 10,67,76,79,95,104,114,117,121,127,129,132,145,154,157,166,190,200,202,208,212,219,224,237,243,282,286,289,308-313,320,393-395,398,401,404,414,419,437,440,448,455,461,463,466,472,476,483-484,487,502,505,507,511,517,522,530,533
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 194,206-207
+  s_5e1f6befa4cd8a::t_c73d7aa0dab980 171,189
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 21,25-32,45-51,58,61-62,74,77-78,80-81,103,108-112,116,118-119,137-138,140,142-144,147,161-162,168,170,172-175,191-193,195-197,199,203-204,214,220,225,234-236,240-242,245,258-268,273-278,287-288,291-301,303-304,314-319,387-391,399-400,415,421-425,439,453-454,458,468-469,474,477-479,531-532
+  s_5e1f6befa4cd8a::t_9f5b6ae20cca55 89,330,343-356,373,375
+  s_5e1f6befa4cd8a::t_08c8438138bfc8 205
+  s_5e1f6befa4cd8a::t_da48005a8c5e00 210,426-428
+  s_5e1f6befa4cd8a::t_c5c02bfd5af39b 176,211
+  s_5e1f6befa4cd8a::t_82c88df4d83b1b 75,482
+  s_5e1f6befa4cd8a::t_f4af7e415f56de 146,148
+  s_2e1e73c861ea94::t_52591bbd05f500 12,23,93,99,164,169,177-188,244,246-251,280,290,328
+src/components/app/routes/report/props.ts
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 5-6,8-10,36-38
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 17,25
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 7,87
+  s_5e1f6befa4cd8a::t_35267c3346ab67 69
+  s_5e1f6befa4cd8a::t_faec5da9e15bf5 32
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 1,3,11-14,16,18-24,26,33-34,51,65-68,74-77,80-85
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 27-31,48-50,52-64,73
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 70-72
+  s_5e1f6befa4cd8a::t_0da529dd2ea00f 4,15,47,79
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 92
+  s_5e1f6befa4cd8a::t_cc94ac735eccaa 35
+  s_5e1f6befa4cd8a::t_ef64f256f7cee0 39-41
+  s_5e1f6befa4cd8a::t_bcacb234540c89 78
+  h_13ef50dd902405 42-45
+src/clients/api/index.ts
+  h_13ef50dd902405 4-5
+  s_5e1f6befa4cd8a::t_570966b74b9f24 1-2
+framework/runtime/thenable.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 4,16
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 5,8,12
+  s_5e1f6befa4cd8a::t_2e197e008f9d17 11
+  s_5e1f6befa4cd8a::t_59b787dd743017 13
+framework/microdata/write-vocabulary.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 16
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 17
+  s_5e1f6befa4cd8a::t_595f785d8069f1 3,5-11,13-14,18-19,22-28,30-41,43-53,55-66,68-85,87-89,93-97,99,102,105,110
+  s_5e1f6befa4cd8a::t_c6132fa96a6e63 12,29,42
+src/components/root/types.ts
+  s_5e1f6befa4cd8a::t_3a673e96679283 1-4
+  s_5e1f6befa4cd8a::t_4683719a77d7b9 5
+framework/typescript/check-source.ts
+  s_5e1f6befa4cd8a::t_595f785d8069f1 1,90-91,94,98-99
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 11
+  s_5e1f6befa4cd8a::t_d6f77eeadb86be 38
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 9,12,22-27,30-36,50-56,59-82,85-89,92-93,95-97,100-127,130-131
+  s_5e1f6befa4cd8a::t_a1ebd4a2a03c1f 2-8,13-21,37,39-49
+src/services/trades/index.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1,3-4,25-44,49-57,66-67,79-89
+  s_5e1f6befa4cd8a::t_007d700adaf268 2,5-24,58-65,68-78
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 45-48
+framework/runtime/__tests__/session.test.ts
+  s_2e1e73c861ea94::t_4adbb2c078228b 1-12,15-27,31-38,41-44,46-47,50-53,56-59
+  s_2e1e73c861ea94::t_c76eb69c9a0bbe 28-30
+  s_2e1e73c861ea94::t_c5d1e23c98978e 13-14,39-40,45,48-49,54-55,60
+src/services/trades/types.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1,3,5-6
+  s_5e1f6befa4cd8a::t_4e1dd732b637e6 9-15
+src/components/app/routes/observatory/components/trams/i18n.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-6
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_5e1f6befa4cd8a::t_3d7f55c05562b4 8-9
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 3,11-24
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 1,5,27-34,36-55,64-154,156-167,169-203
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 7
+  s_5e1f6befa4cd8a::t_4e2e88c1dfd22d 56-63
+  s_5e1f6befa4cd8a::t_0d7677ae36169e 25-26,35,155,168
+e2e/observatory.spec.ts
+  s_5e1f6befa4cd8a::t_d57fac2847fc55 44,70,149-150
+  s_5e1f6befa4cd8a::t_c45edf6e7612da 172-174,176-183,187-198,200-202,206-229,231-232,238-239,243-247
+  s_5e1f6befa4cd8a::t_9b2949c55a5e09 203-205,230,233-237,240-242
+  s_5e1f6befa4cd8a::t_a7944a18ee6707 11,117
+  s_5e1f6befa4cd8a::t_6fef04e0bfe350 45,49-51,64,69,151
+  s_5e1f6befa4cd8a::t_4730be4e1461ae 48
+  s_5e1f6befa4cd8a::t_27e4d4ffdd97a8 13,54,116,166
+  s_5e1f6befa4cd8a::t_ca763ff4536219 118-120
+  s_5e1f6befa4cd8a::t_69523a8ea142ab 1-10,12,14-43,46-47,52-53,56-63,65-68,71-87,90,92-97,100-115,121-148,152-165,167-171
+  s_5e1f6befa4cd8a::t_37269b1d6fc4ca 175,184,199
+  s_5e1f6befa4cd8a::t_31613d5664d13a 55
+tools/oxlint/anti-slop/rules/no-unknown-returns.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5-6,8
+tsconfig.node.json
+  s_5e1f6befa4cd8a::t_c1941d602095b0 27
+  s_5e1f6befa4cd8a::t_057cc3c003800c 29
+  s_2e1e73c861ea94::t_be2779686e7a24 17-18
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 21-25
+  s_5e1f6befa4cd8a::t_217efebdfbaa67 10-11,28
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 30
+  s_5e1f6befa4cd8a::t_5a3c35a646a475 26
+  s_5e1f6befa4cd8a::t_6f193cfafe4e05 31-33
+  h_13ef50dd902405 15,34-35
+.storybook/stories.ts
+  s_5e1f6befa4cd8a::t_c5d85e522097f9 2,5
+src/clients/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1
+src/components/app/routes/report/i18n.ts
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 10
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 21
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 2,4,8-9,11-13,16-17,23-24,26-34
+  h_13ef50dd902405 1,3,6-7,25,35
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 5
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 14-15
+  s_5e1f6befa4cd8a::t_32516aa931de74 18-20,22
+src/clients/frankfurter/index.ts
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 1
+  s_5e1f6befa4cd8a::t_39eeb1ef6e2b46 3,5
+framework/package.json
+  s_5e1f6befa4cd8a::t_5f40be813fbec0 6-11
+framework/shared/i18n.test.cjs
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 18,22,24,32,47
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 48,54,68,138
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 164
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3-13,15,25,27-28,31,34,38-44,49-52,55-60,62-67,71-72,75-84,90-94,100-103,108-109,112-113,123-129,132-137,139-143,146-149,151-152,157-160
+  s_5e1f6befa4cd8a::t_7abdc99bdb66fa 150,153
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 26,95
+  s_5e1f6befa4cd8a::t_c3ce1a6d795627 163
+src/clients/frankfurter/fixtures.ts
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 4-11,14-23,26-35,38-46
+  s_5e1f6befa4cd8a::t_5bf2620b936b2c 1-3,12-13,24-25,36-37,47
+oxlint.config.ts
+  s_5e1f6befa4cd8a::t_057cc3c003800c 78
+  s_5e1f6befa4cd8a::t_5f40be813fbec0 23
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-19,27-77,79-152
+  s_5e1f6befa4cd8a::t_570966b74b9f24 22,24-26
+  s_5e1f6befa4cd8a::t_0ee5b2119f7074 20-21,153-154
+src/clients/mqtt/index.ts
+  s_2e1e73c861ea94::t_547ab783daa9bc 1-3
+framework/microdata/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-3
+perf/totals.mjs
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 5-6,13-16,31-36,40-41
+framework/plugin/identity.test.ts
+  s_5e1f6befa4cd8a::t_158757a2580619 4-39,42-73,77-81,83-96
+  s_5e1f6befa4cd8a::t_2326345c07ff5c 1-3,40-41,75-76,82
+framework/storybook/docs.tsx
+  s_5e1f6befa4cd8a::t_4e764fce3fd0fb 17
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6,15,22-23,25-26,39-48,50
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 11-12
+  s_5e1f6befa4cd8a::t_b332893da64af7 3
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 38,51
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 8
+  s_5e1f6befa4cd8a::t_c5d85e522097f9 4
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 9
+  s_5e1f6befa4cd8a::t_c9c4e9a1dacc90 14,52
+src/components/app/routes/report/error.tsx
+  s_5e1f6befa4cd8a::t_e0249bbc8e7046 3
+  s_5e1f6befa4cd8a::t_9011ef5052a098 4-8,14-15
+  s_5e1f6befa4cd8a::t_b8043e82836302 9,13
+  s_5e1f6befa4cd8a::t_e873fcbcb4adb3 2
+  s_5e1f6befa4cd8a::t_f697ed4bc406fc 1,10-12
+tools/eslint/nonempty-map-container.mjs
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 27-28,36-41,88-91,93-94,97-102,105-112,130-135,145-146
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 7,9,11,20,32,35,45,59,87,115,125,129,137
+  s_5e1f6befa4cd8a::t_38931fb3ba4416 48,63-64,71-75,92
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 1-6,8,10,12-19,21-26,29,31,33-34,43-44,46-47,49-58,60-62,65-70,76-82,84-86,95-96,103-104,113-114,116-124,126-128,136,140-144,147-151
+  s_5e1f6befa4cd8a::t_acf59519cd69c9 30,42,83,138-139
+framework/runtime/types.ts
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 110-112
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 181-182
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 8,48-51,57-58,65-66,69-70,77-80,86-90,100-101,104-106,123-125,127-129,147,158-168,170,173-177,202-205,208
+  s_5e1f6befa4cd8a::t_f48a32ac655c75 26
+  s_5e1f6befa4cd8a::t_d729fdaf6ebf24 187,194
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 197,201,217-252,254
+  s_2e1e73c861ea94::t_c76eb69c9a0bbe 150-152,155-156,169
+  s_5e1f6befa4cd8a::t_7473d525cfc650 255-262
+  s_5e1f6befa4cd8a::t_a16d7cf4705d45 7,11
+  s_5e1f6befa4cd8a::t_de54eb025511ba 184-186,188
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 10,12-14,16-23
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 98,102,109,191
+  s_2e1e73c861ea94::t_145489b64e8db3 9,47,56,64,68,97,99,103,135,138,192-193,198-200,209-211,253
+src/clients/dummyjson/index.ts
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 1
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 3
+src/components/app/routes/index/render.tsx
+  s_5e1f6befa4cd8a::t_b934625e64924f 2
+  h_13ef50dd902405 1
+  s_5e1f6befa4cd8a::t_b8043e82836302 3
+framework/shared/routes.ts
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 1-5,8-41,43-84,87-107
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 6-7
+e2e/fixtures/report.ts
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 1-9,11-14,16-24
+  s_5e1f6befa4cd8a::t_a7944a18ee6707 10,15
+src/components/app/routes/observatory/style.ts
+  s_5e1f6befa4cd8a::t_c7dcdb8874664c 1-5,7,10-11
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 6,8-9
+src/components/app/routes/observatory/components/seismic/types.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-3
+.storybook/preview.tsx
+  s_5e1f6befa4cd8a::t_3a673e96679283 2,6,12-13,26
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,3-4,17-18,47-52,56-57
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 7
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 8,10,21-23,30-33
+  s_5e1f6befa4cd8a::t_9dc89235c3c835 19
+  s_5e1f6befa4cd8a::t_4653fc202ee608 24-25,27-29,34-36
+perf/recorder.test.jsx
+  s_5e1f6befa4cd8a::t_d7af9611d82920 6,100
+  s_5e1f6befa4cd8a::t_5fd83ce5b552e6 4,9
+  s_5e1f6befa4cd8a::t_32dfce420a6706 116-117,119
+  s_5e1f6befa4cd8a::t_1accf3e530e635 1-3,5,7-8,10-11,14,46,51,53,57,63,67,69,71,75,82,88,90,92,94,98-99,101-102,105-107,110-115,120-124,128-133,136,138-164,166-176,179-182,184,186-191,194-206,208-225,227,230-232
+  s_5e1f6befa4cd8a::t_b8043e82836302 118
+src/clients/local/index.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 9,28
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 8,12,20-22
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 4
+  s_5e1f6befa4cd8a::t_570966b74b9f24 1
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 2,6
+  s_5e1f6befa4cd8a::t_9bc5a779585574 5,10-11,13,15,17,19
+framework/runtime/__tests__/i18n-types.check.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,10,12-20,23,25,27-32,34,36-41,43,45-50,52,54,56,58,60,70,72,74,76,78,80
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 3
+  s_5e1f6befa4cd8a::t_9a48f900690abe 7,9
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 8,22,24,26,33,35,42,44,51,53,55,57,59,61
+  s_2e1e73c861ea94::t_6646b5250aeea4 63-69,71,73,75,77,79
+perf/evidence.mjs
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-2,4,6-7,14,16-19,21-25,28-31
+tools/check-paths.ts
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 1-26
+src/components/app/routes/report/components/trades/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-11
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 23-24
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 26,29,54,68,86,89,107,116,127,129-130,136,162,170,192,220,231,252
+  s_5e1f6befa4cd8a::t_54a4b376fbab90 188,190
+  s_5e1f6befa4cd8a::t_9a48f900690abe 18-21,25,139,276
+  s_5e1f6befa4cd8a::t_c63faefa567a41 39-40,43
+  s_5e1f6befa4cd8a::t_8a0ea5ee55c840 41,47
+  s_5e1f6befa4cd8a::t_35267c3346ab67 153,156,158
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 17
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-16,30-31,34-38,42,44-46,51,53,61,63-66,70-84,90-92,94,96-97,114,119-123,126,131,133-134,148-150,152,154,171,173-175,177-179,181-182,185,189,191,194,196-200,205,207,210-211,214,218,222,224-227,234,239-240,265
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 62,95,208,233
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 277
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 151
+  s_5e1f6befa4cd8a::t_4cdae336a23830 99-103
+  s_5e1f6befa4cd8a::t_469b44482822bd 93,98,104-106
+  s_5e1f6befa4cd8a::t_17f597a29db68f 163-165,167-168,206,232,236
+  s_5e1f6befa4cd8a::t_581d9138735acd 33,48-49,132
+  s_5e1f6befa4cd8a::t_ba5f79086800c5 22,27-28,32,50,52,55-60,69,85,87-88,108-113,115,117-118,128,135,138,140,147,155,157,159-160,176,186-187,193,195,201-202,209,212,215,221,223,229-230,235,237-238,241-242,260,266,271
+  s_5e1f6befa4cd8a::t_b8043e82836302 166
+  s_2e1e73c861ea94::t_627512db258ff3 124-125,141-145,219,243-251,253-255,257-259,261-264,268-270,272,274
+framework/runtime/activity.ts
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 13,17,52,57,59,65-66
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6,35-36,43-44,64
+  s_5e1f6befa4cd8a::t_9a48f900690abe 8,33,41
+  s_5e1f6befa4cd8a::t_0d69321abca6cd 2-3,23,28,30,48
+  h_13ef50dd902405 20
+src/components/app/routes/observatory/placeholder.tsx
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1-6
+src/components/app/i18n.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3-7,10
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 8
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 9
+framework/shared/effect.test.ts
+  s_5e1f6befa4cd8a::t_217efebdfbaa67 1-4,6,8-23
+  s_5e1f6befa4cd8a::t_12922264c08e8a 7
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+framework/typescript/index.cjs
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 34-36
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 22-23,25,69,71-74,76-77,90,95-98,116-120,127-129,141-142,150-156,164-169,183-186,192-193,208-213,215-222,224-228,232-235,240-247,249,251-257,259-270,274-280,282-288,290-296,298-304,306-309,311-317,319-326,328-335,349,366,384,386,389,400,402-403,411,414-415,430,437,439,442-444,447,449,452,454-458,470-473,480-486,492-497
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 70,75,78,94,187
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 50,53,58,62,85,88,92,99,106,108,115,122,126,137,140,143,146,149,158,162,173,176,181,191,194,197,202,205,229,231,237,272,459,464,467,476,478,488,491,500
+  s_5e1f6befa4cd8a::t_9a48f900690abe 27-33,38-41
+  s_2e1e73c861ea94::t_441dae0bea556b 236,238-239,336-348,350-358,360-365,367-383,385,387-388,390-399,401,404-410,412-413,416-429,431-436,438,440-441,445-446,448,450-451,453
+tools/check-paths.test.ts
+  s_5e1f6befa4cd8a::t_c96f2c167a5131 3-9
+  s_5e1f6befa4cd8a::t_69717b5613b3ca 17,20
+  s_5e1f6befa4cd8a::t_be099260437625 1-2,10-16,18-19,21-46
+src/clients/memory/index.ts
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 1
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,5,8
+src/components/app/routes/observatory/i18n.ts
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 2-3
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1,4,6
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 5
+e2e/report.spec.ts
+  s_5e1f6befa4cd8a::t_881d4bd90c1c13 16,44
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,10,22,24,26,39-40,130-131,133,141,145-147,153-155
+  s_5e1f6befa4cd8a::t_e242db15b7a071 17,21
+  s_5e1f6befa4cd8a::t_5f93c0240f4765 73
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 3,6,8,31,33,47-63
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 32,34-38,64
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 18-19,43
+  s_5e1f6befa4cd8a::t_e1e877fb539421 132
+  s_5e1f6befa4cd8a::t_a7944a18ee6707 4-5,87,90-114
+  s_5e1f6befa4cd8a::t_b934625e64924f 23
+  s_5e1f6befa4cd8a::t_0ffbd19f753178 134,136
+  s_5e1f6befa4cd8a::t_b4fa148a4f5704 129,140,142
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 7,25,27-30,83
+  s_5e1f6befa4cd8a::t_ca763ff4536219 115-117
+  s_5e1f6befa4cd8a::t_73580188b8a940 120-127
+  s_5e1f6befa4cd8a::t_932ecb9611d7e9 128,135,137,143,148-151
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 13-14
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 15,41-42
+  s_5e1f6befa4cd8a::t_65c245cba9c4ec 67-71,74-82,84,118-119
+  s_5e1f6befa4cd8a::t_2f7564068926eb 138-139,144,152
+tools/eslint/no-i18n-in-props.mjs
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 1,3-4,6-11,14-17,19-21,23-29,32-40,42-51
+  s_5e1f6befa4cd8a::t_ee02aca191389f 2,5,12-13,18,22,30-31,41
+.storybook/main.ts
+  s_5e1f6befa4cd8a::t_5ead1fec74dd20 7,23-24,30
+  s_5e1f6befa4cd8a::t_057cc3c003800c 2,13-14
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6,9-12,28-29,31-35
+  s_5e1f6befa4cd8a::t_fdc8571c1c2933 17-21
+  s_5e1f6befa4cd8a::t_58452d12544f31 22
+src/clients/kraken/index.ts
+  s_5e1f6befa4cd8a::t_4e1dd732b637e6 1-2,32
+  s_5e1f6befa4cd8a::t_6fec97489e151f 7
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 3-6,8-17,28,35-48
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 18-27,29-31,33-34
+framework/plugin/hot.test.ts
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 278
+  s_5e1f6befa4cd8a::t_a1ebd4a2a03c1f 180-207,209,213-225,227-246,300-320
+  s_5e1f6befa4cd8a::t_f5704ffc04c5d0 24-36,40-51,53-57,66,69-70,73-74,77-78,81,141,144-145,273,290,374,376,382,404,406,426,443,457,483,487,493,517,521,542,544,555,570,575,598,625,632,634,637-638,641,643,656,661,666
+  s_2e1e73c861ea94::t_21a832136bef7b 1-23,37,52,60-65,67-68,71-72,75-76,79-80,82-84,86-89,91-128,130-135,137-140,142-143,146-147,150-151,153-170,172-176,179,247-272,274-277,279-289,291-299,321-327,330-343,345-373,375,377-378,380-381,383-403,405,407-408,410-417,419-425,427-442,444-456,458-462,465-467,470-482,484-486,488-492,494-495,497-498,500-516,518-520,522-532,535-541,543,545-554,556-559,563-569,571-574,576-583,587-597,599-624,628-631,633,635-636,639-640,642,644-655,657-660,662-665,667-672
+src/services/products/overlay.test.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,8,12-15,20
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1
+  s_5e1f6befa4cd8a::t_224e7567f3f993 5-6
+  s_5e1f6befa4cd8a::t_56c0264d43d0c7 9,17-19,21-23
+framework/microdata/check.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 14-15
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 17-21,26-28,31-40,42,46,50,53,55,58,60,63,65-69,71-75,77-83,87-89,94,97-98,100,105-115,118-130,132-133,137-145,147-148
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 25,116
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 16
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 10
+  s_5e1f6befa4cd8a::t_75c780b339f0d6 152
+framework/shared/folders.test.cjs
+  s_5e1f6befa4cd8a::t_8bef2dab72b448 1
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 2-12,14-16,19,22,28-30,33-39,41-42,45,49-63,66-67,69,74-77,82,86-87,90-91,94,100,102-103,107,109-110,114-120,122-123,128-135,137-138,141-142,155-161,164-168,170,173-177,181-184,186-187,189,192-207,210-211,213-214,216,220-222,225-229,232,234-238,241,245-247,249,252-271,276-279,281,285-286,288,308,322,371
+  s_5e1f6befa4cd8a::t_c843b992faf436 80,275,284
+  s_5e1f6befa4cd8a::t_25d040c20fdee9 81
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 291
+  s_5e1f6befa4cd8a::t_7c1b94d8ca9da9 84-85
+  s_5e1f6befa4cd8a::t_3bd02d1d9b95fb 83
+  s_5e1f6befa4cd8a::t_ae906ff3a00504 127,144-154
+  s_2e1e73c861ea94::t_08c73389c66d8a 17-18,78-79,289,292-307,309-311,314-315,317-321,323-370,372-409
+framework/runtime/credentials.ts
+  s_5e1f6befa4cd8a::t_44f4d58cd11b0d 50,52-54,60
+  s_5e1f6befa4cd8a::t_7473d525cfc650 1-35,39,41-49,51,55-59,61-82,84
+  s_5e1f6befa4cd8a::t_e76061d26cfc47 36-38
+src/services/earthquakes/constants.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1,3,5,7
+  s_2e1e73c861ea94::t_5d631afb366e4e 6
+src/components/app/routes/observatory/components/trams/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-6
+readme.md
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 1,5,8,20-23,26-29
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 24-25
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 7
+  s_5e1f6befa4cd8a::t_e2b8b351f98103 6
+  s_5e1f6befa4cd8a::t_6fef04e0bfe350 14
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 3
+  s_5e1f6befa4cd8a::t_69523a8ea142ab 16
+  s_5e1f6befa4cd8a::t_d26c90b20435e1 30
+  s_5e1f6befa4cd8a::t_56e3ba42adb379 11-12,18
+  s_5e1f6befa4cd8a::t_e88c1411c2e39b 9
+tools/oxlint/anti-slop/shared/function-parameters.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3
+src/clients/mapbox/index.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-6,11,13-19
+  s_5e1f6befa4cd8a::t_493080c4549c47 7-10,12
+src/services/products/index.ts
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 3
+  s_5e1f6befa4cd8a::t_dde7b19fb30891 1,7,19,28
+  s_5e1f6befa4cd8a::t_224e7567f3f993 12-14
+  s_5e1f6befa4cd8a::t_c57dfce915e8d6 31
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 17,21
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 4-5,22-24,32
+tsconfig.json
+  s_2e1e73c861ea94::t_c76eb69c9a0bbe 43-45
+  s_5e1f6befa4cd8a::t_469b44482822bd 20
+  s_5e1f6befa4cd8a::t_c1e6159fde1be2 19
+framework/plugin/bundle.test.ts
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 59-62,134-135
+  s_5e1f6befa4cd8a::t_c2d288a4f5d327 455-456,490
+  s_5e1f6befa4cd8a::t_9f5b6ae20cca55 34,46,80,85,95,149,152,157-159,169,185,190-199,201-204,206-248,251-310,313-335,338-359,361-368,370-387,389-414,416-454,457-489,493
+  s_5e1f6befa4cd8a::t_04f52d3f076102 111-113
+  s_2e1e73c861ea94::t_095bd84a3ad8ed 1-18,20-26,28-29,31-33,36-37,39-43,45,47-58,63-79,81-84,86-87,89-94,96-110,114-133,136-146,148,150-151,153-156,160-168,170-184,188-189,491-492
+tools/eslint/no-direct-css-import.mjs
+  s_5e1f6befa4cd8a::t_e242db15b7a071 6-8,12,14
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 2-4,9-11,13,15-24,28-41
+  s_5e1f6befa4cd8a::t_76dd27c2633557 1,5,25-27
+tools/oxlint/anti-slop/rules/no-unknown-parameters.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 8-9
+src/components/root/placeholder.tsx
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 1-5
+tools/oxlint/anti-slop/rules/no-unknown-type-aliases.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5-6
+src/components/app/routes/report/components/trades/i18n.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-11
+framework/runtime/injection.ts
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 9-16
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 124,128
+  s_5e1f6befa4cd8a::t_f9516a029c3f99 2,152
+  s_2e1e73c861ea94::t_1d59cacf83c1ee 45-54,59-61,63
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6-7,23-29,75,81-83,90-91,112,114,125-127,134-135,138
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 34,40,55-57,65,76,78,80,84,87,89,97,99,101,103,113,115-123,129-133,136,151
+  s_5e1f6befa4cd8a::t_ff9e71d712e494 104,148,150
+  s_5e1f6befa4cd8a::t_474265666955fe 3
+  s_2e1e73c861ea94::t_c37b0f3e3051ac 31,107
+.gitignore
+  s_5e1f6befa4cd8a::t_ea348734e6d8cc 9
+src/services/trades/constants.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1-2
+src/clients/kraken/constants.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1-2
+  s_5e1f6befa4cd8a::t_f4302d60219462 3
+framework/runtime/__tests__/handlers-module.test.ts
+  s_5e1f6befa4cd8a::t_9a899c63029550 3,5-10,15-17,23,25-26,30-32
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 4,11,14,18-19,22,27
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 2
+  s_5e1f6befa4cd8a::t_a78d31e2ed654e 24
+src/components/app/routes/observatory/components/seismic/handlers.ts
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 8-11
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 1,3-6
+  s_5e1f6befa4cd8a::t_c16be827ac3da2 7
+perf/recorder.js
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 92,202,254,267,269,309,328
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 148,218-219,234,236-237
+  s_5e1f6befa4cd8a::t_1698ca6f40a61c 274-275,279,361
+  s_5e1f6befa4cd8a::t_0f4be1f52794ad 362,367
+  s_5e1f6befa4cd8a::t_2ec0a812c80cf5 27
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 20-21,24-25,29,31-36,38,41-46,48-53,56,58-73,75,79,83,85-87,93-99,102,104-109,112-122,124-125,127,129-133,135-139,141-142,161-164,167,170,173,175-179,181,185,190,192,203-205,208,211-212,220-225,227,229,232-233,244-245,248-253,265-266,270-272,276,278,282-285,287-294,297,310-315,318,322-323,325-327,332-333,337-340,346
+  s_5e1f6befa4cd8a::t_32e6e1b0580959 268
+  s_5e1f6befa4cd8a::t_b9e4d29f8bd0a5 19
+  s_5e1f6befa4cd8a::t_c56a0a2228e68f 26
+  s_5e1f6befa4cd8a::t_b3cdeb102b08f4 28
+  s_5e1f6befa4cd8a::t_deb0f69c17acc3 213
+  s_5e1f6befa4cd8a::t_b52c0284cea3f4 238
+  s_5e1f6befa4cd8a::t_64584d972e723f 273
+  s_5e1f6befa4cd8a::t_303898125377fa 277
+  s_5e1f6befa4cd8a::t_8a72c260a9fd26 280
+  s_5e1f6befa4cd8a::t_79bf2eac12847b 341
+  h_13ef50dd902405 158,194,198,200,256,259,263,303,330,351,355
+src/services/products/helpers/validation.ts
+  s_5e1f6befa4cd8a::t_6dc776f419e672 1-43
+framework/plugin/session.ts
+  s_2e1e73c861ea94::t_de27e1e3163357 1-18,20-27,29,36-37,39-49,52-53,56,61-63,65-68,70,72,74-75,78,80-86,90-91,95-98,101-102,104,106-108,113-114,116-120,124-137,140-159,161-169,172,178-180,182-198,201-202,204,210-213,215-229,231-252,257-274,278-291,293-296,298-302,304-307,309-323,325-332,355-363,365-375
+  s_2e1e73c861ea94::t_9a93b02eea499a 19,31,33,35,54-55,57-60,64,69,71,73,79,92,94,103,105,109,115,123,160,173-177,181
+  s_2e1e73c861ea94::t_54f2acdefe6e7e 99-100,110-112,205-209,253-256,275-277,292,335-337
+  s_2e1e73c861ea94::t_213f21a2caf658 28,30,32,34,38,50-51,93
+  s_2e1e73c861ea94::t_8816d5af5a564d 333-334,339-354,364
+src/services/earthquakes/index.ts
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 7,58
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1-6,8-12,14-29,31-35,37-40,54-57,59-64
+  s_5e1f6befa4cd8a::t_081b47eceee382 30
+  s_5e1f6befa4cd8a::t_c9b0716cf17264 36
+  s_5e1f6befa4cd8a::t_b6681924bad5b8 41-43,51-53
+  h_13ef50dd902405 44-50
+src/components/app/routes/observatory/components/trams/render.tsx
+  s_5e1f6befa4cd8a::t_4e2e88c1dfd22d 22
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-4,6-13,17-19,29-59
+  s_5e1f6befa4cd8a::t_3579aafaa6429c 5,24,26
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 14-16,20-21,23,25,27-28
+src/components/app/routes/observatory/components/seismic/props.ts
+  s_5e1f6befa4cd8a::t_73805e1a6de727 1-9,15-16,20
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 11,14
+  s_5e1f6befa4cd8a::t_ca763ff4536219 10,12-13
+  s_5e1f6befa4cd8a::t_f9ffbcfc663741 17-19
+tools/oxlint/anti-slop/rules/require-safety-comment-for-type-assertion.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+src/components/app/routes/observatory/components/seismic/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 1-8,10,12-15,17-25
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 9,11,16
+framework/shared/session.cjs
+  s_5e1f6befa4cd8a::t_44f4d58cd11b0d 304
+  s_5e1f6befa4cd8a::t_0b27eab0ee2576 1-9,11-12,17-18,22-27,29,32-35,39-43,46-57,61-64,66-78,81-101,105,107-111,113-122,124-126,128-152,154-156,158-169,171-177,181,183,185-186,188-190,192-194,196-202,204-205,208,210-219,221-224,238-240,242-243,245-246,248-254,256-261,264,277-280,282,284-293,295,298-302,306
+  s_5e1f6befa4cd8a::t_9f5b6ae20cca55 112,153,191,225-235,294,296-297,305
+  s_5e1f6befa4cd8a::t_36bddc0548a393 10,13-15,31,38,45,60,65,127,180,182
+  s_2e1e73c861ea94::t_9b8225f53af9c3 16,19-21,28,30,36-37,44,58-59,79-80,102-104,106,157,178-179,184,187,195,206-207,209,220,237,241,244,247,255,262-263,265-276,281,283,303
+src/components/app/routes/observatory/components/trams/types.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-4
+src/components/app/render.tsx
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1
+  s_5e1f6befa4cd8a::t_35267c3346ab67 4,7,10
+  s_5e1f6befa4cd8a::t_b8043e82836302 5
+  s_5e1f6befa4cd8a::t_17f597a29db68f 9,11
+  s_5e1f6befa4cd8a::t_c7dcdb8874664c 12-14
+  h_13ef50dd902405 18
+  s_5e1f6befa4cd8a::t_eb7aff1686aeb6 3
+tools/eslint/sort-jsx-props.test.mjs
+  s_5e1f6befa4cd8a::t_5308b65f437141 35-36,42-43
+  s_5e1f6befa4cd8a::t_0043a6f2eebd72 1-3,5,7,9,11-13,15-17,19-20,23-24,47-48,50-52,58-62
+  s_5e1f6befa4cd8a::t_af7a56d60a06de 32-34,37-41,44-45,54-57
+  s_5e1f6befa4cd8a::t_b8043e82836302 18,21-22,25-31,46,49,53
+  s_5e1f6befa4cd8a::t_7df21de55d94ca 4,6,8,10,14
+framework/runtime/virtual.d.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,9-11,17,27-28
+  s_5e1f6befa4cd8a::t_fe7623d2f0607f 29-30
+  s_2e1e73c861ea94::t_c76eb69c9a0bbe 36-50
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 19
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 1
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 13,23
+  s_2e1e73c861ea94::t_3a6f17c084dacb 31-35
+framework/runtime/i18n-types.ts
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 120-127
+  s_5e1f6befa4cd8a::t_e43bf55c9cdc5f 17-22,24
+  s_5e1f6befa4cd8a::t_9a48f900690abe 26,28,32,36,39,49,63,75,79,89,102,107,129,135,140,145,153,192,201
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 14,29-30,33-34,40-43,46,52,54,56,61,64-66,68,70,76-77,80-84,94,96,103-104,111-114,130-131,136-137,141-142,146-150,154-155,163-164,193-195,210-212
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 27,31,35,143,152,215
+  s_2e1e73c861ea94::t_3011c25db47cf6 15,23,25,128,156-162,165-173,179,182-190,204
+framework/storybook/stories.ts
+  s_5e1f6befa4cd8a::t_a425ecfd60321c 234
+  s_5e1f6befa4cd8a::t_a1ebd4a2a03c1f 51,55,188-190
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 4-9,45-49,164
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 31
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 24-28,30
+  s_5e1f6befa4cd8a::t_057cc3c003800c 1-3,10-23,32,56-61,64,72,74,77-80,83,88,90-91,96,98,100,102-110,119,121,126-131,136,138-143,145-149,152,160-163,165,168-187,191-192,194,196,199,204-207,213,215,244,246-251,255,257-258,260,262-263,266,269,271,273,276-283,285,288,296,299-315,317,319-321,323,333,335-339,346-347,349,352-357,360-363,365,368,373,375-378,380,386,391,394-398,401,403-407,410,413-414
+  s_5e1f6befa4cd8a::t_9620065c4664be 36,216-233,235-243,245
+  s_5e1f6befa4cd8a::t_f8e3d130875476 50,87,115,117
+  s_2e1e73c861ea94::t_df75aebbfd6461 29,97,116,134,157,208,289-291,294,325,329
+tools/eslint/no-direct-css-import.test.mjs
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 1-21,23-35,38-39
+  s_5e1f6befa4cd8a::t_0e3aab2a050184 22
+  s_5e1f6befa4cd8a::t_76dd27c2633557 36-37
+src/clients/local/types.ts
+  s_5e1f6befa4cd8a::t_ae906ff3a00504 1-2
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3-8
+src/services/earthquakes/helpers/event.ts
+  s_5e1f6befa4cd8a::t_de194656a36c6b 19-35
+  s_5e1f6befa4cd8a::t_3d7f55c05562b4 1-5
+  s_5e1f6befa4cd8a::t_c23568f7e80464 6-18,36,41-43,46-51
+  s_5e1f6befa4cd8a::t_f0bf429cd7e063 37-40,44-45
+src/components/app/routes/observatory/components/trams/props.ts
+  s_5e1f6befa4cd8a::t_73805e1a6de727 1-14
+tools/oxlint/anti-slop/rules/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1-33
+src/components/app/routes/observatory/error.tsx
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1-12
+eslint.config.mjs
+  s_5e1f6befa4cd8a::t_b8043e82836302 8
+  s_5e1f6befa4cd8a::t_17f597a29db68f 32-35,37-40,42-44,159-164,186
+  s_5e1f6befa4cd8a::t_dabb4e83c5d7c0 45-49,173,175,179-182,187,190-193
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 21,99,153,194-197,199-200
+  s_5e1f6befa4cd8a::t_1350aca2e88247 152,183,188-189
+  s_5e1f6befa4cd8a::t_5f40be813fbec0 128,142,155-157,169
+  s_5e1f6befa4cd8a::t_5308b65f437141 9
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 24
+  s_5e1f6befa4cd8a::t_0043a6f2eebd72 7,23,101,110,134
+  s_5e1f6befa4cd8a::t_796f9991acad63 84-88,115
+  s_5e1f6befa4cd8a::t_0f0f7b0ef8c977 19,97,108
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 78
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 111-112,114,116-118
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 13-16,22,25,30,53-63,69-77,79,83,89-92,107,119-127,131,135-138,143-148,150-151,158,184-185
+  s_5e1f6befa4cd8a::t_5b0c5397f970fd 18,93-96,100,102-105,170
+  s_2e1e73c861ea94::t_8904a128276217 17,20,31,36,41,98,109,154,198
+perf/frames.mjs
+  s_5e1f6befa4cd8a::t_fab2dfd10f7904 7
+  s_5e1f6befa4cd8a::t_4b01073700eb2e 33
+  s_5e1f6befa4cd8a::t_1f676296b37fec 55,59,71-75,87,97,141,168,186,197,202,209,211,214,229,234,240,243,248,252,256,263,281,294,297,302,311,317,320,326,328,331,336,338,346,353,358,366
+  s_5e1f6befa4cd8a::t_8ed8b484eda9b4 88,91
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 17-26,29,34,38-43,46-53,57,60-68,78-81,98,101-108,117,126-128,130-132,136,145-152,176-177,180-184,190-193,204-205,212-213,218-219,225-226,244-246,250-251,254,257-262,269-280,284-287,304,310,313-315,321-324,330,332,334-335,343,345,354-357,360-361,367
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 129,133,189,194,227,268,283,288,333
+  s_5e1f6befa4cd8a::t_dc2adf68bedad2 158-167,178
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 35,37,236,238
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 28,139
+  s_5e1f6befa4cd8a::t_6f524c3f3d7c9c 137,157,175,249
+src/clients/memory/server.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,9-15,19-20,23-26
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 5-7,21,27
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 1
+tools/oxlint/anti-slop/rules/no-unsafe-dictionary-type.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3-4
+tools/oxlint/anti-slop/shared/type-alias-resolution.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 97
+framework/typescript/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-26
+src/components/app/routes/report/helpers/summary/summary.test.ts
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 1-23
+  s_5e1f6befa4cd8a::t_5e63a31a1c6648 24-25
+tools/eslint/export-module-declarations.test.mjs
+  s_5e1f6befa4cd8a::t_2c3ccccee07b21 8
+  s_5e1f6befa4cd8a::t_47e881ff7ed74b 17-28,33-36
+  s_5e1f6befa4cd8a::t_5b0c5397f970fd 1-7,9-16,29-32,37-45,47-52
+  s_5e1f6befa4cd8a::t_3bd02d1d9b95fb 46,53-70
+tools/oxlint/anti-slop/rules/no-widen-then-assert.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 4
+framework/plugin/constants.ts
+  s_5e1f6befa4cd8a::t_ea764cca665e3d 8
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 3-6,13-16,25-35
+  s_5e1f6befa4cd8a::t_4bdd0764ce189a 17-24
+  s_2e1e73c861ea94::t_1cce70d27100cc 1-2,7,9-12,36-50
+src/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-12
+src/hooks/framework/runtime/env.ts
+  s_5e1f6befa4cd8a::t_65c245cba9c4ec 1-3,5-8
+  s_5e1f6befa4cd8a::t_c23568f7e80464 4
+src/services/earthquakes/helpers/feed.ts
+  s_5e1f6befa4cd8a::t_c7dcdb8874664c 109
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 8-9,16,33-39,63,76,83-87,102-103,140-141,143-145,147-157,165-167,169-170,183,189-193
+  s_5e1f6befa4cd8a::t_cbebeaee364c35 31-32,42-53,56-57
+  s_5e1f6befa4cd8a::t_de194656a36c6b 4,29-30,67-69,72,78-79,82,89-97,99-100,198
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1-2,7,13-15,18-23,25-28,40-41,54-55,58-59,62,64,66,71,73,81,106-108,110-123,127-137,139,142,158,161-163,171-179,182,195-197,200-203,205-213
+  s_5e1f6befa4cd8a::t_3d7f55c05562b4 6,159,184-188
+  s_5e1f6befa4cd8a::t_9b2949c55a5e09 146,164,168
+  s_5e1f6befa4cd8a::t_03fa607c8cafb1 3,5,10-12,17,24,60-61,65,70,74-75,77,80,88,98,101,104-105,124-126,138,160,180,199,204
+src/environment.ts
+  s_5e1f6befa4cd8a::t_e2b8b351f98103 15,19
+  s_5e1f6befa4cd8a::t_c23568f7e80464 18
+  s_5e1f6befa4cd8a::t_b66e54fd894b3f 3,20
+  s_5e1f6befa4cd8a::t_65c245cba9c4ec 1,16-17,21-22
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 2
+  s_2e1e73c861ea94::t_2d4ac48decf429 4-14
+src/services/earthquakes/helpers/validation.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-7,9-19,23,27,29,47-50,54-56,65-66,68-70,73-75,80-85,89-91,93,95,99-100
+  s_5e1f6befa4cd8a::t_87a3a22cb11142 8,20-22,24-26,28,30-46,51-53,57-64,67,71-72,76-79,86-88,92,94,96-98
+src/components/app/routes/report/components/trades/props.ts
+  s_5e1f6befa4cd8a::t_73805e1a6de727 1-8,18-22
+  s_5e1f6befa4cd8a::t_ca763ff4536219 9-17
+.vscode/settings.json
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 10-25
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 27
+  s_5e1f6befa4cd8a::t_1435a1918e0a26 4
+tools/oxlint/anti-slop/upstream.md
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 9
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 3,7
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 5-6,8
+tools/oxlint/anti-slop/shared/lexical-type-parameters.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3
+framework/microdata/check.test.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 2
+  s_5e1f6befa4cd8a::t_9a48f900690abe 5
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 8-9
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,3,6,12,29
+framework/shared/routes.test.cjs
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 7
+  s_5e1f6befa4cd8a::t_158757a2580619 93-97
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 83
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 29,35
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-5,9-10,15,19-25,28,30-34,36-40,43-61,68-69,74,78-80,82,87-88,98-101,107-108,113,117-120,122-126,128-137
+  s_5e1f6befa4cd8a::t_1f676296b37fec 11,70,84,90,109
+  s_5e1f6befa4cd8a::t_eb7aff1686aeb6 63-65,71-73,75-77,85-86,89,92
+  s_5e1f6befa4cd8a::t_097b8ae305b9df 6,8,13-14,17-18,26-27,41,102-104,110-112,114-116,121,127,138-140
+  s_5e1f6befa4cd8a::t_ba2bfea5377696 12,81,91
+  s_5e1f6befa4cd8a::t_b934625e64924f 42,62
+framework/typescript/check.cjs
+  s_5e1f6befa4cd8a::t_9a48f900690abe 12,16-31,33-47,50-124,126-128,179,182-186
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 13
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 8-9,14,48
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 32,125
+  s_2e1e73c861ea94::t_92c65dcbe548f6 6-7,10-11,15,49,129-144,146-178,180-181
+src/helpers/stream/types.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1-4
+framework/typescript/check-source.test.ts
+  s_5e1f6befa4cd8a::t_ba648a3052fac6 23-25,30-32,53-55
+  s_5e1f6befa4cd8a::t_2ced259ff82a33 1-21,28-29,33,37-38,40-41,51,58
+  s_2e1e73c861ea94::t_6b5f3d34d16d35 26,34-36,39,42-50,52,59-65,67-72,74-77,79-93,95-99
+perf/gate.mjs
+  s_5e1f6befa4cd8a::t_9ba5b4f44a36f1 55-57,60-61,63-75,78-79,81-106,109-110,113-125,135-145
+  s_5e1f6befa4cd8a::t_d31f9c82ce8be3 132-133
+  s_5e1f6befa4cd8a::t_0134013de8e367 151,153
+  s_5e1f6befa4cd8a::t_ec0611606abcee 2,6,15,27,42,44-45,147-149
+  s_5e1f6befa4cd8a::t_1f676296b37fec 41,52,77,150
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 32
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3-5,7,9,13-14,19-25,30-31,33-40,43,76,111
+  s_5e1f6befa4cd8a::t_900ca398c01a05 1,16,48-51,53-54,152
+  s_5e1f6befa4cd8a::t_a865a7b9eecd5d 8,126-131,134
+  s_5e1f6befa4cd8a::t_74c10979c22735 112
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 12
+src/services/products/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1-2,4,22-25
+  s_5e1f6befa4cd8a::t_2538065b953bc8 15,18
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 16
+  s_5e1f6befa4cd8a::t_e5c41a190632d6 3
+  h_13ef50dd902405 6
+src/services/products/overlay.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 5,8-12,16-17,19
+  s_5e1f6befa4cd8a::t_dff62c32995660 1,7,14,20-21
+src/components/app/routes/report/placeholder.tsx
+  s_5e1f6befa4cd8a::t_9011ef5052a098 1,3-15
+  s_5e1f6befa4cd8a::t_b8043e82836302 2
+src/components/app/routes/observatory/components/trams/style.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-56,63-69
+  s_5e1f6befa4cd8a::t_4e2e88c1dfd22d 57-62
+src/format.test.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,3-6
+src/clients/storage.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 3-5,10-15,20,25
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 17,26
+tools/oxlint/anti-slop/rules/require-readable-spacing.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+  s_5e1f6befa4cd8a::t_ae906ff3a00504 10-16
+  s_5e1f6befa4cd8a::t_94aa1ff44ccf3d 54
+tools/oxlint/anti-slop/shared/types.ts
+  s_5e1f6befa4cd8a::t_e43bf55c9cdc5f 58
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1-57,59
+src/components/app/routes/report/helpers/summary/index.ts
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 1-34
+src/services/countries/helpers/validation.ts
+  s_5e1f6befa4cd8a::t_42d9125fe47320 3-16
+  s_5e1f6befa4cd8a::t_b3f1f0f428542f 1,17-27
+src/components/root/render.tsx
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1
+  s_5e1f6befa4cd8a::t_3386923641dc61 3,17
+  s_5e1f6befa4cd8a::t_534942fc7729df 6
+  s_5e1f6befa4cd8a::t_65c245cba9c4ec 5,16,18,26-27
+  s_2e1e73c861ea94::t_2d4ac48decf429 7-15,19-25
+  s_2e1e73c861ea94::t_ee2eff1304c67a 2,4
+src/components/app/routes/observatory/async.ts
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 3
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 1-2
+src/clients/hsl/index.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1-4,6-9,13,22-27
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 10,12,15-21
+  s_5e1f6befa4cd8a::t_567b7a8eef8868 11,14
+framework/shared/folders.cjs
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 16,19,291,299,302,307,311,314,331,408,416,456,463,512,519,521,771,774,835,1004,1105
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 26,29,34,37,40,56,61,63,68,70,72,165,167,199,202,213,217,219,222,227,229,237,239,246,262,267,271,277,280,319,336,346,361,370,372,384,386,399-401,418,427,435,444,447,449,465,474,481,501,524,533,536,552,554,568,570,576,580,587,618,661,667,673,679,682,684,688,702,705,710,718,722,750,753,757,780,789,792,806,809,830,837,844,862,869,873,877,880,894,896,913,926,933,937,944,947,957-958,965,970,994,1008,1014,1023,1032,1064-1072,1084-1099,1103,1123,1155,1169,1188,1208,1245-1259,1280
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 1
+  s_5e1f6befa4cd8a::t_057cc3c003800c 234
+  s_5e1f6befa4cd8a::t_12922264c08e8a 14,145-146,148-152
+  s_5e1f6befa4cd8a::t_da48005a8c5e00 77-78,82-83,86-88
+  s_5e1f6befa4cd8a::t_1145526bf38489 1141
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 1389,1395-1396,1400-1402,1415,1417-1419,1422-1425
+  s_5e1f6befa4cd8a::t_c1e6159fde1be2 11,13,45,80,125,143,154,645,647,767,776,778,891,1041
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 4-6,12,17-18,20,31-33,47-50,62,69,84,100-103,108,134-140,164,196-198,209,216,223-224,236,254-260,273,275,292-298,300-301,303-306,308-310,312-313,315-318,322-324,327-330,332-335,339-343,351,357-360,367-369,388-391,395,409-415,436-442,457-462,468-472,478-480,484-490,513-518,522-523,526-531,538-550,556-560,562-566,574-575,577-578,584-586,591-600,609,612-614,625,652,664-666,669-672,676-678,691,699,709,713,723-737,739-740,768,772-773,782-787,801-802,810-821,826,831-834,839-842,851-853,866-868,870-872,893,899-901,903,912,918-919,927-931,938-942,949,951-954,959-962,967-969,977-980,986-990,996-999,1003,1007,1009-1013,1018,1026-1029,1082,1139,1229-1230,1334,1361,1367
+  s_5e1f6befa4cd8a::t_64d23de5c34dec 764-765
+  s_5e1f6befa4cd8a::t_a99d0a224da603 89,770,779,845,848,854-859,879,1063,1083,1187,1207,1244,1279,1290,1318,1372,1409
+  s_5e1f6befa4cd8a::t_c1941d602095b0 23,52,54,57,129,162,207,210-211,214
+  s_5e1f6befa4cd8a::t_c23bc4e9dd861a 623,680,690,693,698
+  s_5e1f6befa4cd8a::t_a10c9761ea1d5f 1373
+  s_5e1f6befa4cd8a::t_1ecbbfe4105c20 902
+  s_5e1f6befa4cd8a::t_08c8438138bfc8 653
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 888
+  s_2e1e73c861ea94::t_1d59cacf83c1ee 91,96,105,121,157-161,168-185,188-191,193-194,200,203,1049,1053,1190-1197,1199,1209,1214,1260,1264,1281,1284,1295,1299,1320,1325,1346
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 635-636,654-657,660,743-748,1243,1317,1371
+  s_2e1e73c861ea94::t_b7c97f6f9f0900 85,90,92-95,97-99,104,106-107,109-120,153,240,397,626-628,633-634,641-642,650,658-659,749,754-755,860,1001-1002,1005-1006,1042-1048,1050-1052,1054-1062,1073-1076,1079-1081,1100-1102,1104,1106-1122,1124-1128,1130-1131,1133,1135-1136,1138,1140,1142-1143,1145-1154,1156-1157,1159-1160,1162-1164,1166-1167,1170-1171,1175-1186,1189,1198,1200-1206,1210-1213,1215-1228,1231-1242,1261-1263,1265-1278,1282-1283,1285-1289,1291-1294,1296-1298,1300-1316,1319,1321-1324,1326-1333,1335-1345,1347-1360,1362-1366,1368-1370,1376-1377,1379-1380,1382-1383,1385,1387,1390-1392,1412,1414
+framework/microdata/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1-8
+.github/workflows/ci.yml
+  s_5e1f6befa4cd8a::t_ae82777399697a 30,48
+  s_5e1f6befa4cd8a::t_d2bea76e6b0e65 58
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 29
+src/clients/memory/fixtures.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,8-16,19-27,30-38,41-50,55,59-62,64-71
+  s_5e1f6befa4cd8a::t_224e7567f3f993 6
+  s_5e1f6befa4cd8a::t_6e1e873516f039 75
+  s_5e1f6befa4cd8a::t_a7e02834acceaa 63
+  s_5e1f6befa4cd8a::t_e2923ac60629e2 1
+vite.config.ts
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 6
+  s_2e1e73c861ea94::t_d524bc4b89f9e0 1-2
+  s_5e1f6befa4cd8a::t_a99d0a224da603 14,18,21,23-27,29-32,35-36
+  s_2e1e73c861ea94::t_2d4ac48decf429 7,15-16
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3-4,9,13,22,28,34,40-47,52,54-57,59
+  s_5e1f6befa4cd8a::t_1bfb20f3d3d8f5 17
+  s_2e1e73c861ea94::t_da35f521136d2f 19-20
+  s_5e1f6befa4cd8a::t_4a52c1d3d5ae33 33
+  s_5e1f6befa4cd8a::t_dabb4e83c5d7c0 58
+perf/cycles.mjs
+  s_5e1f6befa4cd8a::t_823eef9e6b4330 3-4
+  s_5e1f6befa4cd8a::t_04f65d14d0948b 43,59,64,84,88,100-104,109,129,137,166,168,176,178,187,191,198,224,235,240,245,249,253,269,275,305,316,320,326,332,338,340,342,354,359,366,369,379,385,403,417,422
+  s_5e1f6befa4cd8a::t_5b0bc1dba1a2e0 41-42
+  s_5e1f6befa4cd8a::t_b7995a8f55d13b 48,58
+  s_5e1f6befa4cd8a::t_4758f687357a4f 5,60,65
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 45,66,273
+  s_5e1f6befa4cd8a::t_510cbd7ca4924e 164
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 19-28,31,39-40,46,49-57,62-63,67-72,75-82,86,89-97,114-116,121,130-133,135,150-152,184-186,201-202,205-207,209-213,236-237,247,251,285-287,303,306-309,311-314,317,321-323,329,341,348-353,363-365,371-372,374-376,388-392,394-396,419-421,423
+  s_5e1f6befa4cd8a::t_20cd36e1466698 138-148,160-162
+  s_5e1f6befa4cd8a::t_a865a7b9eecd5d 339
+  s_5e1f6befa4cd8a::t_798707bd9f7c9b 13
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 126-127,157
+  s_5e1f6befa4cd8a::t_9b2949c55a5e09 125
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 113,117,238,373,377
+  s_5e1f6befa4cd8a::t_900ca398c01a05 32-33
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 30,119,124
+  s_5e1f6befa4cd8a::t_32e6e1b0580959 61
+  s_5e1f6befa4cd8a::t_2311e5f0805ab8 47
+  s_5e1f6befa4cd8a::t_faca3a7e96ee56 122
+  s_5e1f6befa4cd8a::t_86b171c49ffb29 250
+  s_5e1f6befa4cd8a::t_e9471a167b3b60 252
+playwright.config.ts
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 9
+  s_5e1f6befa4cd8a::t_9de4dc7a43a206 2-3,31-32
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 47-48,52-55
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6,8,10-11,17-20,22-30,33-41,44-46,50
+  s_5e1f6befa4cd8a::t_69523a8ea142ab 1,51
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 4
+framework/runtime/errors.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,4-7
+  s_5e1f6befa4cd8a::t_51d96b6219dd99 3
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 2
+index.html
+  s_5e1f6befa4cd8a::t_1b4572fc9e8b96 85-91,93-95,99,101-103,109
+  s_5e1f6befa4cd8a::t_7152d85be399f1 81,112
+  s_5e1f6befa4cd8a::t_892829163867a4 2
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 7-10,82-84,92,100,110-111
+  s_5e1f6befa4cd8a::t_0e3aab2a050184 96-98,104-108
+  s_5e1f6befa4cd8a::t_7b8cc1d3e2220d 16-80
+  s_5e1f6befa4cd8a::t_1e8be456096f0a 113
+src/components/root/style.ts
+  s_5e1f6befa4cd8a::t_0e3aab2a050184 5-24,26-27,30-38,40-44,46-56,58-65,67-68,71-72,76,78-81,84-88,92,96-106,108-129,134-136
+  s_5e1f6befa4cd8a::t_34f264be7ab79c 1,3,39,45,66,139
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 4
+  s_5e1f6befa4cd8a::t_7b8cc1d3e2220d 25,133
+  s_5e1f6befa4cd8a::t_027cbf65c84e4a 29,57,69-70,73-75,77,89-91,95,107,132
+src/components/app/routes/report/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 1,4,26
+  s_5e1f6befa4cd8a::t_ec4aec92da4e84 7
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 15
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 2-3,5-6,8-12,17-25
+  s_5e1f6befa4cd8a::t_a70bf55078a9ac 13-14,16
+framework/storybook/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1,3,5-11,13-14,16,18,20,22-25
+src/components/app/routes/report/async.ts
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 7
+  s_5e1f6befa4cd8a::t_63bf915c806030 4-6
+  h_13ef50dd902405 2-3
+tools/oxlint/anti-slop/rules/no-known-value-widening.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 3-4,14
+framework/runtime/__tests__/types.ts
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 2
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1,3-12
+src/components/app/style/skins/default/index.ts
+  s_5e1f6befa4cd8a::t_ae82777399697a 85
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,25-26,47,75
+  s_5e1f6befa4cd8a::t_9ddcf4ff689b4d 24,74
+src/components/app/placeholder.tsx
+  s_5e1f6befa4cd8a::t_b8043e82836302 2
+perf/walk.mjs
+  s_5e1f6befa4cd8a::t_1f676296b37fec 30,32,37,41,48,53,59,69,71,76,86,90,100,104,108,111,131,137,141,148,175,199,231,261
+  s_5e1f6befa4cd8a::t_7b764ae048ead0 139,190,228,233,252
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 6-7,9-12,16,18-26,28-29,50-52,56,61-67,70,72-73,78-83,92-98,109-110,126-130,145,149-174,192-198,202-206,211-219,223,234-243,248-251,255-257,262,264-267
+  s_5e1f6befa4cd8a::t_32e6e1b0580959 17,27
+  s_5e1f6befa4cd8a::t_0b069523fc444f 2,245-246
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 191
+  s_5e1f6befa4cd8a::t_a078904aac023b 15
+framework/storybook/write-stories.ts
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 5,29-30
+  s_5e1f6befa4cd8a::t_f8e3d130875476 10-12,14,25,28,31
+  s_5e1f6befa4cd8a::t_057cc3c003800c 2,6-8,15-18,24,26-27,32
+  s_5e1f6befa4cd8a::t_c5d85e522097f9 21
+  s_5e1f6befa4cd8a::t_5babc198d9abcd 13
+.storybook/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-2
+  s_5e1f6befa4cd8a::t_3c75a0d4a9dd7f 3
+framework/runtime/__tests__/constant-functions.test.ts
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 2
+  s_5e1f6befa4cd8a::t_581d9138735acd 11
+  s_5e1f6befa4cd8a::t_6a159beb94b10d 3,5-10
+  s_5e1f6befa4cd8a::t_158757a2580619 18
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 4,12-15,19-20
+framework/plugin/write-types.ts
+  s_5e1f6befa4cd8a::t_057cc3c003800c 2,4,6,8-13,17,19,24-28
+  s_5e1f6befa4cd8a::t_c5d85e522097f9 18
+tools/eslint/no-i18n-in-props.test.mjs
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 1-20,22-34
+  s_5e1f6befa4cd8a::t_79e137b3036c8c 21
+src/services/earthquakes/types.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-30,32-35,41-44,47-56
+  s_5e1f6befa4cd8a::t_de194656a36c6b 31,36-40,46
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 45
+framework/typescript/transform.test.cjs
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3-14,16,22-30,32-33,35,37-38,41-42,44,46-47,49,54-55,57,60-62,64-66,68,70-73,75-79,83-84,86,88-89,91-92,98-102,105-106,110-111,118-123,126-127,130,132,134-137,140-141,145-148,154-158,161-162,165-170,173-174,176-178,181-182,186,191-192,194-201,215-217,220-225,228-230,249-257,260-261,264-267,270-271,274-279
+  s_5e1f6befa4cd8a::t_13545067973198 93
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 108,113,138-139,143,149,159,164,184,187,189,202,212,219,231,234,258,263,268,273
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 90,128,131,133,193
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 282
+  s_5e1f6befa4cd8a::t_c23bc4e9dd861a 74,80
+  s_5e1f6befa4cd8a::t_b1a3821a78d2cf 85
+  s_5e1f6befa4cd8a::t_678ba8bf7f7c03 116,150
+  s_5e1f6befa4cd8a::t_9117f858bc1a82 94,281
+src/services/countries/index.ts
+  s_5e1f6befa4cd8a::t_42d9125fe47320 19
+  s_5e1f6befa4cd8a::t_872431217f5119 1-3,5-18,20-27
+src/clients/local/constants.ts
+  s_5e1f6befa4cd8a::t_56c75b57df56a8 1-5
+framework/plugin/registry.ts
+  s_5e1f6befa4cd8a::t_c1941d602095b0 1,3,5-11,13-17,19-59,62-64,80-82,84-89,91-94,96,98,101-113,116-146,148-177,182-199,202-204,207-245,247,250-266,270-301,303-313
+  s_5e1f6befa4cd8a::t_d8b22a8119bd7b 65-74,76-77,95,316
+  s_5e1f6befa4cd8a::t_7569e4e2bbd693 178-181
+  s_5e1f6befa4cd8a::t_810fc5c7893ba5 246,248-249,267-269
+  s_2e1e73c861ea94::t_1d59cacf83c1ee 302
+  s_2e1e73c861ea94::t_94cbe83cc778a2 2,4,12,18,61,78-79,83,90,97,99-100,115,147,200-201,205-206,314-315
+src/clients/emsc/constants.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-5
+src/services/countries/constants.ts
+  s_5e1f6befa4cd8a::t_42d9125fe47320 9
+  s_5e1f6befa4cd8a::t_415eb862c46296 1-5,7-8
+src/services/trams/index.ts
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 4-9,72-73,92-95
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 2,10-14,16,18-20,38-39,42-47,49-71,74-81,83-91,96-106
+  s_5e1f6befa4cd8a::t_007d700adaf268 1,15,17,21-37,40-41
+  s_5e1f6befa4cd8a::t_176ab3e23470ee 3,82
+framework/runtime/i18n.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 19-22,24,27,31,50-53,61-65,71,73,76-77,81-84,107-108,116-119,123-129,155-158
+  s_5e1f6befa4cd8a::t_abfe7c9a55fe1c 44,46,56,67,72,75,85,99-100
+  s_5e1f6befa4cd8a::t_64d23de5c34dec 48,78,93
+  s_5e1f6befa4cd8a::t_762f28aa4a1df5 40
+  s_5e1f6befa4cd8a::t_51d96b6219dd99 137
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 36-39
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 25
+  s_5e1f6befa4cd8a::t_e43bf55c9cdc5f 26,28
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 80
+  s_5e1f6befa4cd8a::t_bb8875280d6c9d 112
+  s_5e1f6befa4cd8a::t_0dcf5be000e24b 79,86-89,94-95
+  s_5e1f6befa4cd8a::t_25fcf574fe726e 30,33,41,60,68,70,74,103,130-136,138-141,148-153,159,161-162
+src/components/app/routes/observatory/render.tsx
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-3,11-16
+  s_5e1f6befa4cd8a::t_5a814e53dbf783 4-10
+src/helpers/stream/index.ts
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 1,3-9,11-14,16-17,19,21-22,24-25,27,29-30,32-33,37-40,44-54
+  s_5e1f6befa4cd8a::t_4e1dd732b637e6 36,41-43
+  s_5e1f6befa4cd8a::t_5ebf5a971d3e0b 2
+  s_5e1f6befa4cd8a::t_18f7fe297ca09d 15
+  s_5e1f6befa4cd8a::t_5d75f4a38b8964 18
+  s_5e1f6befa4cd8a::t_6b9e37b1773494 20
+  s_5e1f6befa4cd8a::t_f93b1ed03ae1e2 23
+  s_5e1f6befa4cd8a::t_4147b592758624 26
+  s_5e1f6befa4cd8a::t_00f0164b78b27a 28
+  s_5e1f6befa4cd8a::t_6cf5d2c5c6e8bb 31
+  s_5e1f6befa4cd8a::t_d7ac61e1222d61 34-35
+  s_5e1f6befa4cd8a::t_72a43a44ced727 55
+src/components/app/error.tsx
+  s_5e1f6befa4cd8a::t_b8043e82836302 7,11
+  s_5e1f6befa4cd8a::t_9a27c272f1fa57 1,8-10
+tools/oxlint/anti-slop/rules/no-runtime-typeof.ts
+  s_5e1f6befa4cd8a::t_4e764fce3fd0fb 26-27,32,69
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 5
+src/clients/hsl/constants.ts
+  s_5e1f6befa4cd8a::t_69ed650d124183 1
+  s_5e1f6befa4cd8a::t_8204a5ad0c0e84 2
+framework/runtime/index.ts
+  s_5e1f6befa4cd8a::t_7473d525cfc650 39-40
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 26-27
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 11,13,15,17
+  s_5e1f6befa4cd8a::t_7acfc37f75f991 12
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 10,38
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 3
+  s_5e1f6befa4cd8a::t_72377e9f51c9ec 16
+  s_5e1f6befa4cd8a::t_105f1537cab5aa 14,18,34
+perf/maps.mjs
+  s_5e1f6befa4cd8a::t_9ba5b4f44a36f1 104-106
+  s_5e1f6befa4cd8a::t_a865a7b9eecd5d 109
+  s_5e1f6befa4cd8a::t_024d7dbabd5a09 26-27,29-31,64-75,90,95-96
+  s_5e1f6befa4cd8a::t_900ca398c01a05 1-17,20-25,28,32-63,76-89,91-94,97-103,107-108,110-111
+framework/runtime/session.ts
+  s_2e1e73c861ea94::t_54f2acdefe6e7e 72-76
+  s_2e1e73c861ea94::t_f41be39dde468e 1-9,11,13-28,30-41,48-58,60-62,64-66,68-71,77-91
+  s_2e1e73c861ea94::t_c76eb69c9a0bbe 12,42-47
+src/components/app/routes/observatory/components/seismic/i18n.ts
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 1-8,10,12-15,17-27
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 9,11,16
+perf/doctor.mjs
+  s_5e1f6befa4cd8a::t_a86f86877569d3 306-307,309-312,314-315,327
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 48
+  s_5e1f6befa4cd8a::t_c308838b08b4cf 22,24-27,30-31,33
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 345,353
+  s_5e1f6befa4cd8a::t_3d4ddf6afcb4c3 98
+  s_5e1f6befa4cd8a::t_ea16271c0398fc 39
+  s_5e1f6befa4cd8a::t_65df3e5d87f5a5 23,28,32,59-60,62-63,74,84-85,92-93,95-97,99,101-109
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 20-21,34-37,40-45,49,53-58,61,64-73,75-83,86-89,91,94,100,111-112,115,121,123,126-130,132,135,143-144,146,150-151,158-163,168,170-173,176-183,189,192-200,214,220-221,223,231,236,239,241-245,247,249,251-253,256,259,261,270,273-275,296-298,318-321,325-326,334,344,346-348,354-355,357-359,365-367,372-374
+  s_5e1f6befa4cd8a::t_5d5c8302f40f15 305,308,313
+  s_5e1f6befa4cd8a::t_1f676296b37fec 50,52,145,147,149,153,157,169,174,185,187,191,203-207,225,237,258,260,262,269,271,281,287,289,292,295,299,316,324,329,333,335,338,340,349,351,356,360,364,371,375
+  s_5e1f6befa4cd8a::t_807ef5c9b8922b 116-120,122,124-125,131,133-134,136-139,152,165
+  s_5e1f6befa4cd8a::t_2ec0a812c80cf5 113,140-141
+  s_5e1f6befa4cd8a::t_4b01073700eb2e 7-8
+  s_5e1f6befa4cd8a::t_330bf15fc36235 248,302
+  s_5e1f6befa4cd8a::t_1f1ffd36fe0fa4 29,110,114,142,210-213
+framework/plugin/index.ts
+  s_5e1f6befa4cd8a::t_ea764cca665e3d 66,1634-1663,1673,1681-1690,1692-1693,1695-1699,1701-1703,1706-1716,1718,1720-1732,1734-1741,1743-1744,1746-1747,1750-1768,1770-1775,1777-1781,1783-1785,1787-1790,1792-1802,1804-1810,1812,1814-1817,1819-1824,1827,1829-1836,1842-1844,1920,1924,2332,2438,2512,2549,2757,2761-2763,2768-2780,2787,3082
+  s_5e1f6befa4cd8a::t_b096c0a16a3a8f 2702,2704-2705,2714,3114
+  s_5e1f6befa4cd8a::t_76dd27c2633557 9-10
+  s_5e1f6befa4cd8a::t_7ab99c7847147d 1314-1315
+  s_5e1f6befa4cd8a::t_1bfb20f3d3d8f5 697-698,1606,2797
+  s_5e1f6befa4cd8a::t_36bddc0548a393 1826
+  s_5e1f6befa4cd8a::t_0e3aab2a050184 457-459,3036-3042
+  s_5e1f6befa4cd8a::t_955dceed92ce8e 418,2707
+  s_5e1f6befa4cd8a::t_c5d85e522097f9 16-17
+  s_5e1f6befa4cd8a::t_206ed4c632f9d4 38-42
+  s_5e1f6befa4cd8a::t_158757a2580619 33,1050,2049-2067,2139,2214-2216
+  s_5e1f6befa4cd8a::t_37269b1d6fc4ca 2423,2426
+  s_5e1f6befa4cd8a::t_5f5e4470e7f380 2424
+  s_5e1f6befa4cd8a::t_4bdd0764ce189a 63,218-219,640,646,661-662,665,955,959,976,981-986,988-993,1031,1066,1068-1070,1077-1080,1082-1088,1095-1097,1111-1116,1119,1149-1152,1154-1156,1158-1160,1166-1169,1171,1566-1569,1571,1583-1584,1594,1605,2331,2349,2351,2399,2472-2473,2507,2532,2608,2732-2733,2736-2740,2742-2744,2747-2750,2752-2754,2852,2854,2910,3005-3008,3010,3016
+  s_5e1f6befa4cd8a::t_da48005a8c5e00 1896,1902-1903,1905-1906,2453
+  s_5e1f6befa4cd8a::t_810fc5c7893ba5 375,377-378,2119-2121,2921,2948,3055-3056,3058,3064
+  s_5e1f6befa4cd8a::t_a0bf60dfc54601 401-417,419-426,428-444,480-481,580,592,594,643,673-675,1597,2706,2708-2712
+  s_5e1f6befa4cd8a::t_c13a8857b776ac 50-60,65,71,78-88,90,94,120,122
+  s_5e1f6befa4cd8a::t_469b44482822bd 582-583,614,2731
+  s_2e1e73c861ea94::t_8816d5af5a564d 2861-2864
+  s_5e1f6befa4cd8a::t_1b4572fc9e8b96 579,585-591,595-597,642,667-672,676-677,1586,1596,1618,3034,3043,3060,3111
+  s_5e1f6befa4cd8a::t_12922264c08e8a 215,346-358,363,365,368-369,1040,1042,1122,1376,1381,2147,2151,2173
+  s_5e1f6befa4cd8a::t_4cdae336a23830 2943-2947
+  s_5e1f6befa4cd8a::t_b532e01a7633b7 153,155-160,366-367,1263,1377-1378,1380,2045,2047,2069,2071,2075-2077,2113-2118,2125-2129,2133-2138,2140-2141,2143,2148,2150,2170,2172,2184,2196-2197
+  s_5e1f6befa4cd8a::t_0477fd62f01b55 1127-1128,1148,1183,1197
+  s_2e1e73c861ea94::t_717b805ed85392 43,73-76
+  s_5e1f6befa4cd8a::t_9f5b6ae20cca55 89,1666-1670,1674-1680,1840-1841
+  s_5e1f6befa4cd8a::t_65c245cba9c4ec 1312-1313,1316-1318,1321,2375
+  s_5e1f6befa4cd8a::t_c1e6159fde1be2 11,19-32,36-37,72,95-96,101,107,115-119,121,123-133,140-141,143-152,154,161-191,193-214,216-217,220-242,244-316,318-340,344-345,359-362,364,370-374,376,379-400,447-456,460-475,477,483,487,492-577,581,584,598-613,615-639,641,644-645,647-660,666,678-696,699,701-953,956-957,960-975,977-980,994-1030,1032-1039,1041,1043-1049,1051-1058,1060-1062,1064-1065,1067,1071-1076,1089-1094,1098-1110,1120-1121,1123,1125-1126,1129-1147,1161-1165,1172-1182,1184-1196,1198-1247,1249-1262,1264-1311,1319-1320,1322-1375,1382-1422,1424-1565,1572-1582,1585,1587-1593,1595,1598-1599,1601-1603,1607-1617,1619-1633,1846-1851,1860-1861,1868,1878-1879,1883,1886-1887,1891-1895,1898-1901,1907-1918,1955,1960-1962,1964,1967,1972,1974-1977,1980-2019,2027,2029-2044,2046,2048,2068,2072-2074,2078-2112,2122-2124,2130-2132,2142,2144-2146,2152-2169,2174-2183,2185-2195,2198-2213,2218-2275,2277-2306,2309-2328,2352,2358,2367,2369,2379,2407,2417,2427,2431,2437,2486,2494,2500,2502,2527,2534,2545,2548,2552-2553,2561-2562,2577,2583,2591,2599,2620-2623,2645,2647-2655,2658,2660-2661,2663,2669,2671-2673,2675-2680,2683,2687-2692,2700,2713,2715,2718-2719,2721,2723-2724,2726,2734-2735,2741,2788-2796,2798-2804,2809,2815-2819,2826-2830,2832-2834,2855-2856,2865-2866,2871-2884,2886-2887,2893,2896,2906,2913,2917,2919-2920,2922,2925-2929,2932,2934,2936-2939,2949-2954,2958-2973,2976-3004,3011,3018-3021,3023-3032,3045-3047,3049,3051-3054,3057,3063,3084-3086,3088-3091,3094,3096-3105,3107-3110,3112-3113,3115-3118
+  s_5e1f6befa4cd8a::t_c2d288a4f5d327 2897-2902
+  s_2e1e73c861ea94::t_6d28676bc98c9a 34,44-48,61-62,64,67-70,77,91-93,110,134-139,142,192,243,317,341-343,427,445-446,476,478-479,482,484-486,488-491,578,593,663-664,700,954,958,987,1059,1063,1081,1117-1118,1124,1153,1157,1170,1248,1379,1423,1570,1600,1604,1664-1665,1671-1672,1691,1694,1700,1704-1705,1717,1719,1733,1742,1745,1748-1749,1769,1776,1782,1786,1791,1803,1811,1813,1818,1825,1837-1839,1872-1877,1880-1882,1884-1885,1888-1890,1897,1904,1919,1921-1923,1925-1942,1944-1954,1956-1959,1978-1979,2020-2026,2028,2070,2149,2171,2217,2329-2330,2333-2348,2350,2353-2357,2359-2366,2368,2370-2373,2376-2378,2382-2384,2386,2389-2398,2400-2406,2408-2416,2418-2422,2425,2429-2430,2432-2436,2439-2444,2448-2452,2454-2465,2469-2471,2474-2478,2481-2485,2489-2493,2495-2499,2501,2504-2506,2508-2511,2514-2515,2517-2522,2525-2526,2529-2531,2533,2535-2544,2546-2547,2550-2551,2556-2560,2564-2576,2579-2582,2584-2586,2588-2590,2593-2598,2602-2604,2606-2607,2609-2619,2626-2627,2629-2643,2664-2665,2684-2686,2693-2695,2697,2716-2717,2720,2722,2751,2758-2760,2764-2767,2781-2786,2837-2842,2844-2851,2853,2857-2860,2908-2909,2911-2912,3009,3012-3015,3017,3022,3071-3081,3083,3106
+src/components/app/routes/observatory/components/seismic/style.ts
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 1,3-7,9-14,16-17,19,21-22,24-25,28-34,36-42,44-45,48-77,79-84,86-92,95-97,100-101,103-106,108-116,118-119,121-132,134-136,138-140,142-143,145-148,150-182,184
+  s_5e1f6befa4cd8a::t_5e5517b6d13592 15,26-27,35,78,98,117,120,141,144,149
+e2e/fixtures/trams.ts
+  s_5e1f6befa4cd8a::t_89c86e8d6208c0 1-41
+src/store/slices/settings/style/skin/index.ts
+  h_13ef50dd902405 1
+package.json
+  s_5e1f6befa4cd8a::t_ae906ff3a00504 16
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 13-14
+  s_5e1f6befa4cd8a::t_efe5160556e5d2 76
+  s_2e1e73c861ea94::t_c277a7d18a1f4f 30,32-36,45-47,50-51,53,55,64
+  s_5e1f6befa4cd8a::t_057cc3c003800c 11,25
+  s_5e1f6befa4cd8a::t_e25a8838836141 65
+  s_5e1f6befa4cd8a::t_ae82777399697a 20
+  s_5e1f6befa4cd8a::t_dea5a412c22bc2 62
+  s_5e1f6befa4cd8a::t_fd9033def348e8 31,43
+  s_5e1f6befa4cd8a::t_5f40be813fbec0 69
+  s_5e1f6befa4cd8a::t_8e9503549a27a1 79-80
+  s_2e1e73c861ea94::t_3088e2e3d7d2bb 12,15,18,37,73,75,83
+framework/readme.md
+  s_5e1f6befa4cd8a::t_dabb4e83c5d7c0 196
+  s_5e1f6befa4cd8a::t_7acfc37f75f991 43-44
+  s_5e1f6befa4cd8a::t_08c8438138bfc8 45-46,48-56,106,115
+  s_5e1f6befa4cd8a::t_d0c51cd8770c40 47
+  s_5e1f6befa4cd8a::t_a37d8d171829ca 171-179
+  s_5e1f6befa4cd8a::t_44f4d58cd11b0d 29,31,33,35-37
+  s_5e1f6befa4cd8a::t_02b47e7da3b867 5,10-11,26-28,60-63,65-66,69,71,73,79,81-84,86,89,91,99-102,108,110-111,113,119,121,127-130,134,136,138,140,158,180-183,195,219,222,224,226
+  s_5e1f6befa4cd8a::t_e2b8b351f98103 109
+  s_5e1f6befa4cd8a::t_7ab99c7847147d 12
+  s_5e1f6befa4cd8a::t_b8ac1834d6eabc 64,67,231
+framework/shared/types.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 1-6
+tools/eslint/sort-jsx-props.mjs
+  s_5e1f6befa4cd8a::t_5308b65f437141 1-42,44-45,123-124
+  s_5e1f6befa4cd8a::t_b8043e82836302 52-57,68,75,139-140
+  s_5e1f6befa4cd8a::t_0043a6f2eebd72 46-51,58-67,69,71-74,76-110,112-116,118-122,125-132,134-138,142-144
+  s_5e1f6befa4cd8a::t_44bc53f0214d93 43,70,111,117,133,141
+src/clients/emsc/index.ts
+  s_5e1f6befa4cd8a::t_c23568f7e80464 1-4,6-7
+framework/plugin/messages.d.ts
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1
+src/components/app/routes/report/components/trades/types.ts
+  s_5e1f6befa4cd8a::t_b0293c1f993d60 1-4
+src/env.d.ts
+  s_5e1f6befa4cd8a::t_474265666955fe 1
+  s_5e1f6befa4cd8a::t_3d4ddf6afcb4c3 21-22
+  s_5e1f6befa4cd8a::t_4dee830db8b74c 5-7,10-11
+  s_5e1f6befa4cd8a::t_c23568f7e80464 8,17
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 3,9,13,19
+src/store/slices/settings/i18n/locale/index.ts
+  s_2e1e73c861ea94::t_4309378575b103 1
+src/components/app/routes/observatory/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_5f04b7fb084dc2 1,4,6
+  s_5e1f6befa4cd8a::t_b7b7916ba01bfd 2-3
+  s_5e1f6befa4cd8a::t_62ed10374f9efc 5
+src/services/products/products.test.ts
+  s_5e1f6befa4cd8a::t_d5600e0f7a1bfc 9-11
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 7
+  s_5e1f6befa4cd8a::t_8a0ea5ee55c840 20-21,27
+  s_5e1f6befa4cd8a::t_4c5e8b794ae210 43
+  s_5e1f6befa4cd8a::t_570966b74b9f24 3-4
+  s_5e1f6befa4cd8a::t_353ecbb0204bc4 5
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 12-17,22-26,30,33-34,37-40,45,47-52
+  s_5e1f6befa4cd8a::t_05ebc8c497d8ca 1-2,6,42,44
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 31
+  s_5e1f6befa4cd8a::t_4e764fce3fd0fb 8,18-19,35
+src/components/app/routes/report/render.tsx
+  s_5e1f6befa4cd8a::t_ee5a8b8e0bf446 133
+  s_5e1f6befa4cd8a::t_19ebc617cda1ba 42-47
+  s_5e1f6befa4cd8a::t_49c26e7a8b95d0 26,28,30-32,36-39,48,63-74,77,79-80,83-91,105,120-128
+  s_5e1f6befa4cd8a::t_39d4756b83abc1 1-2,15
+  s_5e1f6befa4cd8a::t_e2f89c512a0539 3-10,12,14,16,33-35,55-57,93-101
+  s_5e1f6befa4cd8a::t_087c5e7f23c8bc 11,106-119
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 75-76,78,81-82,92,102-104,129-132
+  s_5e1f6befa4cd8a::t_b8043e82836302 18,21
+  h_13ef50dd902405 50,61
+  s_5e1f6befa4cd8a::t_567b7a8eef8868 62
+  s_5e1f6befa4cd8a::t_35267c3346ab67 54
+  s_5e1f6befa4cd8a::t_a306882683c484 17,19-20,22-25,27,29,49,51-53,58-60,134-135
+  s_5e1f6befa4cd8a::t_fdd880f03a0250 13,40-41
+perf/vite.config.ts
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 26,34
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 2-11,14-15,20,22-25,27-33,38-45,47-61,67-74,78-82,85-88,103,108,116-120,128-131,139-145,147-151
+  s_5e1f6befa4cd8a::t_82c88df4d83b1b 19,46,62,75,84,89,92,105,110,113,122,127,133
+  s_5e1f6befa4cd8a::t_ba2bfea5377696 93-102
+  s_5e1f6befa4cd8a::t_9916bc09e0d911 104
+  s_5e1f6befa4cd8a::t_32e6e1b0580959 1,18,35-37,63-66,76-77,83,90-91,106-107,109,111-112,114-115,123-126,134
+  s_5e1f6befa4cd8a::t_80d90aac251538 17,21
+perf/readme.md
+  s_5e1f6befa4cd8a::t_a865a7b9eecd5d 1-27
+tools/oxlint/anti-slop/rules/no-object-parameters.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 9-12
+framework/runtime/__tests__/i18n.test.tsx
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 4-11
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,3,16,19-23,26-30,38,44,46,50,52-59,61,63-65,67,69-70,73,79-81,84-87,98,103,106-107,117,123,140-144,158
+  s_5e1f6befa4cd8a::t_c63faefa567a41 15,18
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 24
+  s_5e1f6befa4cd8a::t_3bf17e3435328d 25,31,42
+  s_5e1f6befa4cd8a::t_17f597a29db68f 89-91,93-95,101,119,125-135,139
+  s_5e1f6befa4cd8a::t_9a48f900690abe 147
+  s_5e1f6befa4cd8a::t_7c1b94d8ca9da9 2
+  s_2e1e73c861ea94::t_fcdca3e9406682 12-14,32-37,39-41,43,88,97,124,149-152,155-157,160-161,163,165
+perf/totals.test.mjs
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1-2,4,24-31,41-42,46-53,85,91-94,102,104,106-108
+  s_5e1f6befa4cd8a::t_ec2e30f087593b 95,105,109
+framework/runtime/testing.ts
+  s_5e1f6befa4cd8a::t_4e764fce3fd0fb 12-17,22
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 1,18,20,26
+  s_5e1f6befa4cd8a::t_e43bf55c9cdc5f 2
+  s_5e1f6befa4cd8a::t_08c8438138bfc8 7-8
+  s_5e1f6befa4cd8a::t_570966b74b9f24 4
+  s_5e1f6befa4cd8a::t_22710b4047dce8 10
+framework/runtime/__tests__/activity.test.ts
+  s_5e1f6befa4cd8a::t_a3f4f8102cfcbd 20-22,26,29,32,38,40,44,46,50
+  s_5e1f6befa4cd8a::t_400ca8b99c725b 16,31,34,37,49,54
+  s_5e1f6befa4cd8a::t_9a48f900690abe 1,3
+  s_5e1f6befa4cd8a::t_0f7577d216a1ff 6,12,55
+  s_5e1f6befa4cd8a::t_9cde5ea04fdccc 7-11,23-25,41-43
+tools/eslint/export-module-declarations.mjs
+  s_5e1f6befa4cd8a::t_5f40be813fbec0 14-23,27-35,37,43,45,51-54,57,65,98-99
+  s_5e1f6befa4cd8a::t_dad99a2ce77d31 93-97
+  s_5e1f6befa4cd8a::t_5b0c5397f970fd 1-8,36,38-42,44,46-50,55-56,58-61,66-72,76-79,83-92,100-101,108-113,116-120
+  s_5e1f6befa4cd8a::t_f513825502b208 9-13,24-26
+  s_5e1f6befa4cd8a::t_47e881ff7ed74b 62-63,73-75,80-81,102-107,114-115
+  s_5e1f6befa4cd8a::t_2c3ccccee07b21 64,82
+framework/shared/effect.ts
+  s_5e1f6befa4cd8a::t_217efebdfbaa67 1-17
+tools/oxlint/anti-slop/rules/no-chained-type-assertions.ts
+  s_5e1f6befa4cd8a::t_dad0e30885b30f 4
+.env
+  s_2e1e73c861ea94::t_cb15b84b661295 1-12
+framework/plugin/store.ts
+  s_2e1e73c861ea94::t_808e092f29c620 1-134
+framework/storybook/stories.test.ts
+  s_2e1e73c861ea94::t_1ce1b46eeeee3d 1-11,13,15-17,19-35,37,39-42,44-49
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_833d69bf7bf5c5 1-31,33,35,37-54,57-82,84,87-110,113-168,170-184,187-201
+package-lock.json
+  s_2e1e73c861ea94::t_febb11cd48027a 11-18,24,26-28,31-32,34,36,43,45-46,50,54,56-57,60-61,64,67,79-115,445-461,1220-1224,1226-1237,1240-1254,1256-1260,1262-1270,1273-1283,1285-1289,1292,1295-1298,1301-1304,1307-1310,1313-1316,1319-1324,1327-1331,1334-1349,1351-1357,1359,1362-1374,1376-1381,1383,1385-1392,1395-1398,1400-1406,1408,1410-1412,1415-1434,1437-1441,1444-1447,1450-1501,1504-1507,1510-1517,1520-1536,1538-1542,1544-1552,1555-1556,1559-1562,1567-1571,1573-1574,1577-1581,1583-1596,1599-1610,1612-1616,1619-2149,2226-2273,2275,2277-2555,2557-2564,2566,3038,3040,3550-3552,3567-3569,3584-3586,3601-3603,3618-3620,3635-3637,3652-3654,3669-3671,3689-3691,3709-3711,3729-3731,3749-3751,3769-3771,3789-3791,3809-3811,3829-3831,3846-3848,3863-3865,3880-3882,3897-3899,3925-3981,3991-4020,4282-4312,4350-4367,4617-4816,4818,4965-4973,4981-4995,5827-5830,5833,5835-5845,5847-5884,5910-5921,6006-6033,6044-6063,6081,6087-6098,6112-6123,6158-6187,6218-6230,6272-6277,6284-6297,6307-6371,6525-6533,6574-6577,6579-6583,6585,6588-6597,6606-6611,6622-6664,6678-6686,6703-6729,6853-6862,7023-7041,7054-7076,7098-7122,7168-7204,7224-7259,7261,7298-7342,7375-7437,7463-7468,7506-7550,7561-7590,7611-7616,7627-7635,7678-7686,8144-8155,8193-8197,8199,8209-8229,8275-8328,8414-8425,8580-8582,8595-8616,8822-8862,8865,8868-8875,8887-8903,8924-8931,9064-9086,9134-9149,9194-9226,9231,9237-9255,9278-9282,9331-9359,9412-9463,9484-9492,9575-9609,9810-9833,9847-9852,9854-9856,10126-10131,10306-10311,10329-10351,10416-10494,10549-10563,10573-10599
+src/clients/countries/constants.ts
+  s_5e1f6befa4cd8a::t_d8771b6c339eed 1
+src/clients/countries/fixtures.ts
+  s_5e1f6befa4cd8a::t_400ade0066492c 1-13
+src/clients/countries/index.ts
+  s_5e1f6befa4cd8a::t_c0347a98fb4014 1,3,5
+src/clients/firebase/index.ts
+  s_2e1e73c861ea94::t_390374f7911673 1-5
+src/clients/frankfurter/constants.ts
+  s_5e1f6befa4cd8a::t_1b1f59cede4006 1-3
+src/clients/graphql/index.ts
+  s_2e1e73c861ea94::t_dce04fbe68e254 1-17
+src/clients/local/helpers/validation.ts
+  s_5e1f6befa4cd8a::t_98e9c6b39662f0 1-3,5-6,9-17,20-28,30-32,34-35,37,39-40,42-49,51
+src/clients/local/index.test.ts
+  s_5e1f6befa4cd8a::t_dbfa0c1f785c57 1-27
+src/clients/rest/axios/index.ts
+  s_2e1e73c861ea94::t_0bb88055004593 1,3-14
+src/clients/rest/fetch/helpers.ts
+  s_2e1e73c861ea94::t_87dfed477d2908 1-15
+src/clients/rest/fetch/index.ts
+  s_2e1e73c861ea94::t_ec1387a2027580 1-14
+src/clients/sdk/helpers.ts
+  s_2e1e73c861ea94::t_e6b205c0253f01 1-98,101-108,111-118
+src/clients/sdk/index.ts
+  s_2e1e73c861ea94::t_3131a056174df3 1-9
+src/clients/socket.io/index.ts
+  s_2e1e73c861ea94::t_0c783b08c22e75 1-4
+src/clients/trpc/index.ts
+  s_2e1e73c861ea94::t_4b363c48f62068 1-6
+src/clients/trpc/types.ts
+  s_2e1e73c861ea94::t_49517d0c152a2a 1-3
+src/clients/websocket/index.ts
+  s_2e1e73c861ea94::t_e57d0ac1df87ce 1
+src/components/app/components/failure/props.ts
+  s_5e1f6befa4cd8a::t_c8fa2da9146b0a 1,4-11
+src/components/app/components/failure/render.tsx
+  s_5e1f6befa4cd8a::t_8be4f86bd6d90a 1,3-14
+src/components/app/components/failure/types.ts
+  s_5e1f6befa4cd8a::t_52639e5a1e4ffd 1,3-6
+src/components/app/routes/observatory/components/seismic/constants.ts
+  s_5e1f6befa4cd8a::t_891c385d60d8f0 1-3
+src/components/app/style.ts
+  s_5e1f6befa4cd8a::t_98315f5ae40000 1-3,6-8,10-11
+src/helpers/http/constants.ts
+  s_5e1f6befa4cd8a::t_c0855f071d7f70 1
+src/helpers/http/http.test.ts
+  s_5e1f6befa4cd8a::t_4249d8ba7ff22b 4-16,19,23,26,32,39-55,59-64,68-71,73-78,82,84-85,91,93-94,97-98,101-103,105-106,109-112,114-117
+src/helpers/http/index.ts
+  s_5e1f6befa4cd8a::t_9bfb117649c9ce 1,3-4,7-8,18-24,27-32,37-47,50-51,53-54,56-57,59-63,65-66,68-69,71-73,75-100,105
+src/helpers/http/types.ts
+  s_5e1f6befa4cd8a::t_a335d7789ed4c9 1-6
+src/services/countries/types.ts
+  s_5e1f6befa4cd8a::t_52ce5ae56b3bd0 1-7
+src/services/exchange-rates/constants.ts
+  s_5e1f6befa4cd8a::t_1a2a259444d23e 1-5
+src/services/exchange-rates/helpers/validation.ts
+  s_5e1f6befa4cd8a::t_854931c9181f3f 1-22
+src/services/exchange-rates/index.ts
+  s_5e1f6befa4cd8a::t_1a106cd34127df 1-21
+src/services/exchange-rates/types.ts
+  s_5e1f6befa4cd8a::t_e1ec643c4eb33e 1-6
+tools/eslint/no-forbidden-hooks.mjs
+  s_2e1e73c861ea94::t_4f10a2b5f8a6c9 1-47,49-55,57-67,69-74,76-86
+tools/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-ast.ts
+  s_5e1f6befa4cd8a::t_513872646c6a45 1-2,4
+tools/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-between-statements.ts
+  s_5e1f6befa4cd8a::t_e7dc44af467853 1-3,20-21
+tools/oxlint/anti-slop/vendor/eslint-stylistic/types.ts
+  s_5e1f6befa4cd8a::t_ca81bb64dc3438 1-2,4,6-23,25-27,30-31,33-44
+tsconfig.javascript.json
+  s_2e1e73c861ea94::t_ff32e5f5fbdaff 1-18
+tools/oxlint/anti-slop/vendor/eslint-stylistic/upstream.md
+  h_13ef50dd902405 9,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6162eda6a47bbd185639491503a7fcab24781df",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  },
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
