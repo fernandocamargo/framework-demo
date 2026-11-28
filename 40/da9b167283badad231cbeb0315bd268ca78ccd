@@ -1,0 +1,22 @@
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_a8bbf3416a33a5 97-102
+  s_2e1e73c861ea94::t_d8605a2208a5bf 151-162
+  s_2e1e73c861ea94::t_155ac0d80a521d 36-55,62
+  s_2e1e73c861ea94::t_5b30b709f47b52 56-61,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "40da9b167283badad231cbeb0315bd268ca78ccd",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
