@@ -1,0 +1,29 @@
+framework/plugin/throttle.ts
+  s_2e1e73c861ea94::t_f0002267108578 1-14,32-35,37-40,44-86
+  s_2e1e73c861ea94::t_1eae3f6259cda6 15-31,36,41-43
+  s_2e1e73c861ea94::t_27fb25b48628b5 87-92
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_39105af9026417 2-3,8,17
+framework/plugin/throttle.test.ts
+  s_2e1e73c861ea94::t_786360239f3d09 1-89
+package.json
+  s_2e1e73c861ea94::t_b69fe5c7c832a3 18
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_242e0724a41b85 36,50,52,59,67,102,106-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f11b7c36eb9ab0dcbe1ead0f8ea5ffb2e00e2b9",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
