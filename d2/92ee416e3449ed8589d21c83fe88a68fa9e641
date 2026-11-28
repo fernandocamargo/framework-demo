@@ -1,0 +1,32 @@
+framework/plugin/index.ts
+  s_5ad8b9d684d8fa::t_6180533f4220aa 986,1017-1020,1041,1043,1045-1055,1398,1416,1420,1467,1488,1490,1495-1508,1511-1513,1797,1800-1840,1842,1846-1865,1868,1892,1895,1900-1906,1908-1909,1911-1924,1926,1938,1940-1944,1947-1951,2470,2578,2598-2603,2607,2667-2673
+  s_5ad8b9d684d8fa::t_1235212d22df1a 217-220,226,1841,1843-1845,1927-1937,1939,2674
+framework/plugin/types.ts
+  s_5ad8b9d684d8fa::t_6180533f4220aa 77
+framework/plugin/hot.test.ts
+  s_5ad8b9d684d8fa::t_0d30e637303b6a 119-120,122-124,231-262,357-364
+framework/plugin/identity.test.ts
+  s_5ad8b9d684d8fa::t_7c17cb8cfc5015 42-44,56,82,84,86,88-89
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_5ad8b9d684d8fa::t_4a3d57225628f3 15,24-25,34-35,80-82,165,363-489
+framework/runtime/__tests__/i18n.test.tsx
+  s_5ad8b9d684d8fa::t_a37343ef1ff2b4 1,4,21-23,28,71,92-93,104
+framework/runtime/__tests__/skins.test.ts
+  s_5ad8b9d684d8fa::t_4a5995fed507e9 6,237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d292ee416e3449ed8589d21c83fe88a68fa9e641",
+  "prompts": {},
+  "sessions": {
+    "s_5ad8b9d684d8fa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22270-81c6-74d3-8ee2-b3716ef30661",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
