@@ -1,0 +1,58 @@
+framework/plugin/identity.test.ts
+  s_837a1b01084e2d::t_d489bdf952ec08 18,20-22,137,139,145,150,159,165,181,197,207,213,218
+  s_837a1b01084e2d::t_27b2cc5def0aa5 19,209,211
+  s_837a1b01084e2d::t_59459ff64e5230 11-14,131,140-144,146-149,175,184,194,201-205,214-217,229-232
+  s_837a1b01084e2d::t_8f08cd19d60e68 225-226,228,236-237,239-241,244,246,248
+  s_837a1b01084e2d::t_cd4b641789c748 160-164,166-174,176-180,182-183,185-193,195-196
+  s_837a1b01084e2d::t_7c16f0f34f109b 1,3,6-8,10,127-130,132-136,138,151-158,198-200,206,208,210,212,221-224,227,233-235,238,242-243,245,247,249
+  s_837a1b01084e2d::t_f0909939135b43 5,16-17,23-24,219-220
+  s_837a1b01084e2d::t_8cdb7835415b47 15,250
+framework/plugin/bundle.test.ts
+  s_837a1b01084e2d::t_d489bdf952ec08 93,99
+  s_837a1b01084e2d::t_37e94c6860f3cf 94-98,102-105
+  s_837a1b01084e2d::t_8f08cd19d60e68 92,100-101,106-107,117
+framework/plugin/index.ts
+  s_837a1b01084e2d::t_5edca2a3fe4f7b 579,668,682,922
+  s_837a1b01084e2d::t_1b50e3fd3be91c 907,1003-1008,1013-1020,1026-1029,1061-1148,1172-1181,1923-1925
+  s_2e1e73c861ea94::t_7dc03a57b39370 698-713,742
+  s_837a1b01084e2d::t_23bd3e88c1f393 1151,1183-1185,1918,1949,1952,1957,1977,1984,1999,2001-2003,2106
+  s_837a1b01084e2d::t_b1e990e61ba418 762-765
+  s_837a1b01084e2d::t_f7b17b73485426 944-948,952-954,970,978,1000,1002,1009-1012,1021,1060
+framework/plugin/hot.test.ts
+  s_837a1b01084e2d::t_d2e0451f429ca8 47-48
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_837a1b01084e2d::t_2d69eef2302bfe 1
+  s_837a1b01084e2d::t_f0909939135b43 33-34
+  s_837a1b01084e2d::t_59459ff64e5230 87-90,338-342
+  s_837a1b01084e2d::t_3cba28a8effebe 373-376,382-383,386-387,389-394,396-398,402-406,411-412,416-418,426-428,433-441
+  s_837a1b01084e2d::t_3b031968126c52 378-380,384-385,388,399-401,407-409,422-425,429-432
+  s_837a1b01084e2d::t_d2e0451f429ca8 16,22,81-82,86
+  s_837a1b01084e2d::t_d489bdf952ec08 35,377,381,395,410,413-415,419-421
+  s_837a1b01084e2d::t_bf3ac1ff6076cb 36
+framework/runtime/__tests__/skins.test.ts
+  s_2e1e73c861ea94::t_093e291d6fd7c5 1-5,29,240-243,376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "44ce09d3d12684b40cde83c2654858d2e47fa459",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_837a1b01084e2d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a221cf-783e-79e2-b726-101c0c96a867",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
