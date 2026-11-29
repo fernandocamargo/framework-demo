@@ -1,0 +1,19 @@
+framework/runtime/__tests__/i18n.test.tsx
+  s_2e1e73c861ea94::t_e425558e6edbe6 5-13,54-55,61,67,71-73,150,165,176,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aa50d2d7ce19393c69b9dad406a82f63a5d66b85",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
