@@ -1,0 +1,23 @@
+framework/shared/no-forbidden-hooks.mjs
+  s_2e1e73c861ea94::t_d90c4e25c5f04d 64
+tsconfig.javascript.json
+  s_2e1e73c861ea94::t_bb7c72bee31b91 9,15
+tsconfig.node.json
+  s_2e1e73c861ea94::t_6ba3088432467f 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f03ac833ca6d8df28189fb6ce6e6e8795eb4027f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
