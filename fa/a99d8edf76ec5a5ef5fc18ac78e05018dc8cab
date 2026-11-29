@@ -1,0 +1,33 @@
+eslint.config.mjs
+  s_2e1e73c861ea94::t_d3a4acc75b84ba 32-33,43
+framework/microdata/write-vocabulary.ts
+  s_2e1e73c861ea94::t_6a9429fbe9860b 5,17,19,21,24-36,41-43
+framework/shared/environment/environment.ts
+  s_2e1e73c861ea94::t_02ff6938f81684 12-13,35,136,199,328-331,380-383,385-388
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_cd06ffc1e82820 3,40-44,109-128,132
+framework/storybook/write-stories.ts
+  s_2e1e73c861ea94::t_233cf3f2af100b 5,29-30
+framework/typescript/check-source.ts
+  s_2e1e73c861ea94::t_8bab0bbc99f254 2,7-12,31
+oxlint.config.ts
+  s_2e1e73c861ea94::t_ba5004361a2ec9 27,29,31,33,35
+src/clients/sdk/helpers.ts
+  s_2e1e73c861ea94::t_52f700d88d2ef4 33,39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "faa99d8edf76ec5a5ef5fc18ac78e05018dc8cab",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
