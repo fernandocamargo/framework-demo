@@ -1,0 +1,25 @@
+framework/plugin/hot.test.ts
+  s_2e1e73c861ea94::t_a5c46a3236232b 328-385
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_bdc8e23cb6726c 302-307,317,321,323,327-336,338-350,1256,1439,1470-1471,1474,2318-2319,2330-2332,2335-2341
+framework/runtime/__tests__/i18n.test.tsx
+  s_2e1e73c861ea94::t_3982cbcabde3b2 1,4,9,45-75,146-179
+framework/runtime/i18n.ts
+  s_2e1e73c861ea94::t_e3e33cd1f2b654 199-201,205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a1ef164bfd47fd102a913e676308f0fa138f63ec",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
