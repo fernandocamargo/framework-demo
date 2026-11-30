@@ -1,0 +1,37 @@
+framework/plugin/index.ts
+  s_39452f2d3e7c7e::t_61f247106f5a80 47,3212-3213,3226
+framework/shared/session.cjs
+  s_39452f2d3e7c7e::t_61f247106f5a80 1,18-19,68,80,87,135,141
+src/clients/memory/fixtures.ts
+  s_39452f2d3e7c7e::t_61f247106f5a80 57,59
+src/helpers/http/http.test.ts
+  s_39452f2d3e7c7e::t_61f247106f5a80 1,6-19,33,59,63,75,81,98,107,109,120
+framework/shared/folders.cjs
+  s_39452f2d3e7c7e::t_61f247106f5a80 180,190,202,208,210,1282
+framework/readme.md
+  s_39452f2d3e7c7e::t_61f247106f5a80 20,25,31,33,80,189,202,212
+framework/plugin/bundle.test.ts
+  s_39452f2d3e7c7e::t_61f247106f5a80 62-63,235-236,252-253,255,260-262,288-291
+framework/shared/folders.test.cjs
+  s_39452f2d3e7c7e::t_61f247106f5a80 338-339,349-350
+framework/typescript/transform.cjs
+  s_39452f2d3e7c7e::t_61f247106f5a80 302-308,585-588
+framework/typescript/transform.test.cjs
+  s_39452f2d3e7c7e::t_61f247106f5a80 283-297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "56fdbb71ea90b09a833a0825c649bd305eea834b",
+  "prompts": {},
+  "sessions": {
+    "s_39452f2d3e7c7e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22e08-fd2d-7942-a11b-f6789ddeb221",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
