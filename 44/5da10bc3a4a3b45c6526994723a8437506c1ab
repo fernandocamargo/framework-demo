@@ -1,0 +1,23 @@
+e2e/report.spec.ts
+  s_2e1e73c861ea94::t_d77106f26342c9 2,158-197
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_41e1ded9f17925 1805-1807,1812,1939,1943-1945,1996,2006-2008
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_e4b82fa715a6e1 802-809,812-815
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "445da10bc3a4a3b45c6526994723a8437506c1ab",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
