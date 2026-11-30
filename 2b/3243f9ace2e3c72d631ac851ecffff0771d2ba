@@ -1,0 +1,28 @@
+package.json
+  s_0c4c725a67425a::t_3f1648a6979b14 18
+tools/oxlint/config.test.mjs
+  s_0c4c725a67425a::t_3f1648a6979b14 1-34,37-50
+  s_0c4c725a67425a::t_b35db069741bec 35-36
+eslint.config.mjs
+  s_0c4c725a67425a::t_7e0f5d458e3d9a 147
+oxlint.config.ts
+  s_0c4c725a67425a::t_85d1ec3ffe1f53 146-162
+tools/oxlint/anti-slop/upstream.md
+  s_0c4c725a67425a::t_770f1c51013a1f 4-9,11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2b3243f9ace2e3c72d631ac851ecffff0771d2ba",
+  "prompts": {},
+  "sessions": {
+    "s_0c4c725a67425a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22e08-fd2e-7661-bb97-827364032d88",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
