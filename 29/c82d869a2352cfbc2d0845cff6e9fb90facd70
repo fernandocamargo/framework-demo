@@ -1,0 +1,29 @@
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_7349fdef898fc8 40,48-49
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_a622d825474aaf 9,183-189,191,195-200,219-228,231,235-236,241,246,257-258,280-285
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_6a4664d21f2aa4 92-93,95-111,121-128,133,141,1409,1411,1416
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_5c2955aa6da91e 266,273-371
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_29ff837bdc4a6d 26,28,256,258-262,426-429,437,441-442,446,449-468,472-554,659,661,775,777
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_2e1e73c861ea94::t_1dfe2120a00d2f 21-25,43,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "29c82d869a2352cfbc2d0845cff6e9fb90facd70",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
