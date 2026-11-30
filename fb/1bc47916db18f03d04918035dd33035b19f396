@@ -1,0 +1,21 @@
+framework/plugin/transformed.test.ts
+  s_2e1e73c861ea94::t_9c4a61f30ffa9c 8-9,74-116
+framework/plugin/transformed.ts
+  s_2e1e73c861ea94::t_143deb5d97d78d 20,45-47,150,152,155-170,207,209-254,264-266,269-271
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fb1bc47916db18f03d04918035dd33035b19f396",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
