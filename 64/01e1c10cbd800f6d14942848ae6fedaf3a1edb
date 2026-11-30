@@ -1,0 +1,21 @@
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_db42f07768f65f 231-236,1348,1358-1359,1388-1406,1412,1914-1917,1919,1928-1932,1943-1948,1971,1973-1974,1977,1980-1983,1986-1988
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_14f01a27b583af 679,682-687,700-701,705,708-719
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6401e1c10cbd800f6d14942848ae6fedaf3a1edb",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
