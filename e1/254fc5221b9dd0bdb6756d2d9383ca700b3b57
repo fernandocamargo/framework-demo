@@ -1,0 +1,31 @@
+framework/microdata/write-vocabulary.ts
+  s_2e1e73c861ea94::t_8ee3c46133b662 19,22,28,31
+framework/plugin/environment.ts
+  s_2e1e73c861ea94::t_929658a5494b2f 55
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_7915f767bd77e4 18,3254,3259,3264,3289-3290,3292,3302,3335,3377
+framework/shared/environment/environment.ts
+  s_2e1e73c861ea94::t_6ed5dae2a809d2 1-10,133-151,154,163,187-199,237,241-242,261-264
+package-lock.json
+  s_2e1e73c861ea94::t_3fcd8b4efe81ab 50,6145-6147,6149
+package.json
+  s_2e1e73c861ea94::t_00f37c9fefdc7d 70
+src/clients/sdk/helpers.ts
+  s_2e1e73c861ea94::t_ac8fcec11f7868 33,40-41,45-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e1254fc5221b9dd0bdb6756d2d9383ca700b3b57",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
