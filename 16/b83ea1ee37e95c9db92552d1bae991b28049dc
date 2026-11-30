@@ -1,0 +1,65 @@
+framework/readme.md
+  s_269cd71bc61a1a::t_0f68c521b33e64 60
+  s_269cd71bc61a1a::t_cf7d5058e6f42b 12
+framework/plugin/index.ts
+  s_269cd71bc61a1a::t_0f68c521b33e64 36,1663
+  s_269cd71bc61a1a::t_2f518636fa0070 1716,2103,3123
+framework/runtime/types.ts
+  s_269cd71bc61a1a::t_ccd889cbdb8072 148,150,152-153,310,338
+  s_269cd71bc61a1a::t_241784e6116b6e 149
+framework/plugin/routes.ts
+  s_269cd71bc61a1a::t_0f68c521b33e64 1-5,7-41,43-51,53-58
+  s_269cd71bc61a1a::t_2869fb02903ca7 6,42,52
+framework/shared/routes.test.cjs
+  s_269cd71bc61a1a::t_ebf1efc3802e84 7,35-36,38-40
+src/components/app/render.test.tsx
+  s_269cd71bc61a1a::t_ccd889cbdb8072 53
+  s_269cd71bc61a1a::t_0f68c521b33e64 3,13,49-52,54-59
+src/components/root/render.tsx
+  s_269cd71bc61a1a::t_2f518636fa0070 12,18
+  s_269cd71bc61a1a::t_0f68c521b33e64 13-17
+framework/plugin/route-data.ts
+  s_269cd71bc61a1a::t_62f444464dd7f8 14-21,142,144-145,147-154
+  s_269cd71bc61a1a::t_0f68c521b33e64 84-85,87
+  s_269cd71bc61a1a::t_2f518636fa0070 72,89-94,103,131,135
+  s_269cd71bc61a1a::t_ccd889cbdb8072 86
+  s_269cd71bc61a1a::t_002d1d54902d71 83,88,143,146
+framework/plugin/providers.ts
+  s_269cd71bc61a1a::t_0f68c521b33e64 9,102,111,119,135,156
+readme.md
+  s_269cd71bc61a1a::t_0f68c521b33e64 6
+framework/typescript/check.test.cjs
+  s_269cd71bc61a1a::t_ebf1efc3802e84 380-388,418,422
+  s_269cd71bc61a1a::t_691ab95f5c27b7 447,466
+framework/plugin/bundle.test.ts
+  s_269cd71bc61a1a::t_69216e7c577a1c 214
+  s_269cd71bc61a1a::t_0f68c521b33e64 64-65,67,222-225,448
+  s_269cd71bc61a1a::t_62f444464dd7f8 473
+  s_269cd71bc61a1a::t_712ba1cfce6b24 215-218,227,444-447,449-472,474-506
+framework/typescript/transform.cjs
+  s_269cd71bc61a1a::t_ccd889cbdb8072 172,209,257,393
+  s_269cd71bc61a1a::t_2f518636fa0070 224
+  s_269cd71bc61a1a::t_f0c5dc693b590e 223
+src/components/app/render.tsx
+  s_269cd71bc61a1a::t_2f518636fa0070 6,21
+framework/plugin/hot.test.ts
+  s_269cd71bc61a1a::t_a3e0e168932a06 165,178-181,186
+framework/plugin/providers.test.ts
+  s_269cd71bc61a1a::t_aa281935170409 2,66,85-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "16b83ea1ee37e95c9db92552d1bae991b28049dc",
+  "prompts": {},
+  "sessions": {
+    "s_269cd71bc61a1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22e84-e70e-7a02-952f-83625d07ec57",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
