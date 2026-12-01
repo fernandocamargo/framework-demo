@@ -1,0 +1,42 @@
+tools/eslint/destructure-layer-inputs.test.mjs
+  s_c05845e3e03803::t_62c238ea031c9f 419-423,438-442,556-568,570-572,574-592,594-608,610
+  s_c05845e3e03803::t_3bf973732aad35 1,3,115-117,119-121,123-125,127-131,133-136,138-143,192,197,200,203,208,222,302
+  s_c05845e3e03803::t_a1418b0426e63b 569,573
+  s_c05845e3e03803::t_22801040eaf02e 459-481,483-504,506-538,540-542,544-553,555,611
+  s_c05845e3e03803::t_1f0e982545f489 109-110,212,214-215,217-221,482,539,543,593
+  s_5e1f6befa4cd8a::t_a3082a31499a84 97-98,101-103,106-108,111-114,118,122,126,132,137,144,148,152,156,160,164,168,172,176,180,184,188,211,505,554,609
+tools/eslint/destructure-layer-inputs.mjs
+  s_c05845e3e03803::t_98c4a03f3f137e 392,424,456,475-490
+  s_5e1f6befa4cd8a::t_bc6c6e9e796092 491
+eslint.config.mjs
+  s_c05845e3e03803::t_608d4cf04803a7 212-215
+  s_c05845e3e03803::t_0067962ef913b7 23,105,206-211
+tools/eslint/no-unnecessary-optional-chain.mjs
+  s_c05845e3e03803::t_0067962ef913b7 3,7-19
+  s_c05845e3e03803::t_5a83197ded2876 1,4
+  s_c05845e3e03803::t_12043d035beeb7 2,5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8246162f4a9fd3f657313c92a553bb77cf7bff2e",
+  "prompts": {},
+  "sessions": {
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_c05845e3e03803": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a232ff-aeb6-7533-ba3f-3631bffc0717",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
