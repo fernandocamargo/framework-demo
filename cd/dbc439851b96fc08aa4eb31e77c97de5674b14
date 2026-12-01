@@ -1,0 +1,44 @@
+framework/plugin/index.ts
+  s_fdc3ea89aca639::t_8bb4eccb5982dc 74,81,206-214,1002,1012-1013,1021,1052-1055,1254-1255,1495,1508-1657,1660,1674,1676,1698-1700,1703-1710,1712-1725,1728-1729,1734-1735,1765,1773-1775,1777-1778,1947,2037,2176,2283,2289,2317-2324,3214-3218,3220-3225,3245,3265,3267-3269,3271,3283,3332
+  s_fdc3ea89aca639::t_53fcc6f3b0d143 32,49,1245-1253,1256-1257,1472,1491,1675,1726-1727,1730-1731,1963,1990,2024,2325-2330,2828,3168,3219
+framework/plugin/types.ts
+  s_fdc3ea89aca639::t_8bb4eccb5982dc 44-50,54,76
+framework/plugin/services.ts
+  s_fdc3ea89aca639::t_8bb4eccb5982dc 385-422
+e2e/settings.spec.ts
+  s_fdc3ea89aca639::t_47b3daa31df85f 92
+framework/plugin/activation.test.ts
+  s_fdc3ea89aca639::t_71f1eea7b1e393 220,250,278,708-788
+framework/plugin/bundle.test.ts
+  s_fdc3ea89aca639::t_1d165dce8cf528 759-818
+framework/plugin/constants.ts
+  s_fdc3ea89aca639::t_cd015747734d6b 7
+framework/plugin/hot.test.ts
+  s_fdc3ea89aca639::t_7d301df526e467 57-61,65,130,132,137,146,156,185,190,201,215,297-299,301-303,305,400,403,601-603,1400,1547-1618
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_fdc3ea89aca639::t_49350599d8ae5e 75,179-187,189,196,201-205,218-232,738,741,785-786,788,805,824,849,907,1056
+framework/runtime/__tests__/skins.test.ts
+  s_fdc3ea89aca639::t_e37b1756304cc6 197,199,203-204,233,319,322-326,374,582,643-644,654-655,692
+framework/runtime/queries.ts
+  s_fdc3ea89aca639::t_55fffc61caee84 11-13
+perf/evidence.test.mjs
+  s_fdc3ea89aca639::t_e47dd4a00ff758 8-9,14,154-183
+perf/vite.config.ts
+  s_fdc3ea89aca639::t_0d641acef1c4e2 8,13,35,42,46-49,155,164-165,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cddbc439851b96fc08aa4eb31e77c97de5674b14",
+  "prompts": {},
+  "sessions": {
+    "s_fdc3ea89aca639": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23275-1adf-7b92-bb0f-934459179b43",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
