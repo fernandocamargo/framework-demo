@@ -1,0 +1,42 @@
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_d56b22b0447944::t_42686dd80a43c5 5,50,69-71,80,84
+src/components/app/routes/observatory/components/seismic/helpers/catalogue.ts
+  s_d56b22b0447944::t_42686dd80a43c5 2
+src/clients/mapbox/index.ts
+  s_d56b22b0447944::t_42686dd80a43c5 5
+tools/eslint/destructure-layer-inputs.mjs
+  s_d56b22b0447944::t_cc964a1839adcb 162,165
+  s_d56b22b0447944::t_39b107b0108935 163,166,185,254-255,257-259
+  s_d56b22b0447944::t_926422a1cd06b8 186-191
+  s_d56b22b0447944::t_eec78835bcc128 256
+  s_d56b22b0447944::t_e6668f8c27c504 164
+src/components/app/routes/report/props.ts
+  s_d56b22b0447944::t_42686dd80a43c5 36
+src/components/app/routes/observatory/components/seismic/state.test.ts
+  s_d56b22b0447944::t_ecce9376b0b4b0 4
+  s_d56b22b0447944::t_926422a1cd06b8 79-82
+  s_d56b22b0447944::t_e2f76d43897239 48-62,69-76
+  s_d56b22b0447944::t_44eeb0ff4680e1 3,6,23-25,27,29-32,35-46,65-68,77,84
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_d56b22b0447944::t_42686dd80a43c5 5,74,105,135,153,158-161,166,171,177-178,185-186
+tools/eslint/destructure-layer-inputs.test.mjs
+  s_d56b22b0447944::t_2fcca4a8868c5a 46-56,160-169,261-276,278,280-283
+  s_d56b22b0447944::t_e2f76d43897239 45,170-173,277,279
+  s_d56b22b0447944::t_cc964a1839adcb 217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "605d3ed79b8760cb95c791a0fdb3600111dc3f31",
+  "prompts": {},
+  "sessions": {
+    "s_d56b22b0447944": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22edc-8710-7853-b0d8-fba7a4b64c95",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
