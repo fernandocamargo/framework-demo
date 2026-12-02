@@ -1,0 +1,90 @@
+framework/plugin/bundle.test.ts
+  s_66e573ebd5175c::t_d018df2da08348 91
+  s_66e573ebd5175c::t_1bd9cccdf45fdd 80,82-90,92-95,164-168,170-172
+  s_66e573ebd5175c::t_77143048712ccd 81,163
+  s_4639405772d3c5::t_1130eebda0ae84 96-97
+framework/plugin/index.ts
+  s_66e573ebd5175c::t_d018df2da08348 1947-1951,1975-1976,1984-1985,3268-3272
+  s_66e573ebd5175c::t_1b25428425af63 1974
+  s_66e573ebd5175c::t_2bbc28e87b49c3 1400,1983
+  s_66e573ebd5175c::t_d5996db8b608a8 1401-1403,1972-1973,1978-1980,1989,1995,2000-2001,3265-3267,3273-3274,3276
+framework/plugin/providers.test.ts
+  s_66e573ebd5175c::t_cfbe368405cdff 157
+  s_66e573ebd5175c::t_77143048712ccd 4,7,150-156,158-175
+  s_66e573ebd5175c::t_1bd9cccdf45fdd 85,114,125,129,131-149,176
+framework/runtime/failure.ts
+  s_66e573ebd5175c::t_d5996db8b608a8 5,7,12-16
+  s_66e573ebd5175c::t_cfbe368405cdff 1-2
+e2e/report.spec.ts
+  s_2e1e73c861ea94::t_5d74228454beef 53-55
+  s_2e1e73c861ea94::t_e4d3cf4cfa9fcb 2,9-16,56-63
+e2e/settings.spec.ts
+  s_66e573ebd5175c::t_1bd9cccdf45fdd 2-4,100-107,109-152
+  s_66e573ebd5175c::t_d018df2da08348 153-156
+framework/plugin/routes.ts
+  s_c58694a0538676::t_4c7ad0beb7994c 14,16-31,41,66,70
+  s_269cd71bc61a1a::t_0f68c521b33e64 33,42,51,54,57-58
+  s_269cd71bc61a1a::t_2869fb02903ca7 82
+  s_66e573ebd5175c::t_d5996db8b608a8 35-40,43-50,60-62,64,79-80
+  s_2e1e73c861ea94::t_49b6082cb5be58 7-13,34,76,84-86
+framework/plugin/providers.ts
+  s_66e573ebd5175c::t_d5996db8b608a8 125,136,139
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_5ee703d83398c1 46,48,52,57,59
+  s_66e573ebd5175c::t_d5996db8b608a8 47,49,60
+  s_2e1e73c861ea94::t_8cd559153ca2eb 43-45,50-51,53-56,58,61
+framework/runtime/__tests__/failure.test.ts
+  s_66e573ebd5175c::t_d018df2da08348 27-30,66,103-105,113-116
+  s_66e573ebd5175c::t_2bbc28e87b49c3 1-6,8-11,25-26,33,36,51,53,55,65,67,70-71,73-79,82-86,97,100,111
+  s_66e573ebd5175c::t_4b14344c075300 7,12-24,31-32,34-35,37,40-41,50,52,54,56-64,68-69,80-81,87-96,98-99,101-102,106-110,112
+  s_66e573ebd5175c::t_77143048712ccd 38-39,72
+  s_4639405772d3c5::t_369993f356e5ac 42-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d9c132cf7c678570c176964ed8f14f7bd5d617fa",
+  "prompts": {},
+  "sessions": {
+    "s_269cd71bc61a1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22e84-e70e-7a02-952f-83625d07ec57",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_4639405772d3c5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23532-7213-7281-a48f-d2a738c6cc62",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_66e573ebd5175c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2352f-647a-7c83-b7b3-41167679feb1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_c58694a0538676": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a231ca-affe-7c32-b3d5-80106e543075",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
