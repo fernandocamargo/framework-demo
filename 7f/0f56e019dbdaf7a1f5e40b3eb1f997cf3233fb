@@ -1,0 +1,35 @@
+e2e/fixtures/products.ts
+  s_2e1e73c861ea94::t_df9fce01b43d96 4,39
+e2e/settings.spec.ts
+  s_2e1e73c861ea94::t_68b57946802212 11-12,47-48,55
+framework/storybook/stories.test.ts
+  s_2e1e73c861ea94::t_dad4286ff9360c 182-185,199-202,445-449
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_be24266ead7c51 395,398,444,446
+src/clients/dummyjson/fixtures.ts
+  s_2e1e73c861ea94::t_b03ba97287826f 173-179
+src/clients/dummyjson/mocks.ts
+  s_2e1e73c861ea94::t_b8467df7f87eab 9-10,19-21,102
+src/components/app/i18n.ts
+  s_2e1e73c861ea94::t_e9d741fefcee77 10-11
+src/components/app/i18n/pt-br.json
+  s_2e1e73c861ea94::t_f85ce796ac18b0 9-11
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_7ed2d47fbfdb96 8,27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f0f56e019dbdaf7a1f5e40b3eb1f997cf3233fb",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
