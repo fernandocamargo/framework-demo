@@ -1,0 +1,94 @@
+src/clients/countries/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-7
+  s_ade43e60dea846::t_692f6019a0c1d7 8
+framework/storybook/network.ts
+  s_ade43e60dea846::t_692f6019a0c1d7 8
+  s_ade43e60dea846::t_881b39123287b2 3
+  s_ade43e60dea846::t_6da39beda06c80 1-2,4-7,9-14
+src/clients/frankfurter/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-8
+framework/storybook/unhandled.ts
+  s_ade43e60dea846::t_881b39123287b2 2-16,20-24
+  s_ade43e60dea846::t_bc279a488b2f17 1,17-19
+framework/runtime/__tests__/storybook.test.ts
+  s_ade43e60dea846::t_06143fee77f4ad 2-3,6,9-11,41-48,59-61,65-69,71,74-77,79,81-83,85-87,89,95-100,112-113,118-125,127-130,132-134,136
+  s_ade43e60dea846::t_96c831e23ee5c9 49-58,62-64,70,72-73,78,80,84,88,90-94,101-111,114-117,126,131,135
+src/clients/hsl/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-30,32-33
+  s_ade43e60dea846::t_f324f6093b192a 31
+src/clients/kraken/fixtures.ts
+  s_ade43e60dea846::t_1218f40bc7c7c2 1-10
+framework/storybook/stories.test.ts
+  s_ade43e60dea846::t_01b963d176dd2d 184,196-199,201,411-414,416,432-433,435-437,440-451,461-464
+  s_ade43e60dea846::t_ec176d958d1715 486-488,490-491,493,523-534,536,538-543,545
+  s_ade43e60dea846::t_8bb5fe3a94132f 16,19,390-392,394-396,399,406-410,417-418,420-427,429-431,438-439,452-454,456-459,465-468,470-482,484,494-497,499-512,514-520,522
+  s_ade43e60dea846::t_f354d787f750f5 200,389,393,397-398,415,419,428,434,455,460,469,483,485,489,492,498,513,521,535,537,544
+src/clients/kraken/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-13
+e2e/report.spec.ts
+  s_ade43e60dea846::t_1218f40bc7c7c2 6,111
+e2e/fixtures/trams.ts
+  s_ade43e60dea846::t_1218f40bc7c7c2 22,24,28,30
+  s_ade43e60dea846::t_339c2288cd64a4 5-10
+src/clients/dummyjson/fixtures.ts
+  s_ade43e60dea846::t_1218f40bc7c7c2 1-2,8-16
+  s_ade43e60dea846::t_d7e8ac77d88cb7 3-7
+framework/storybook/react.ts
+  s_ade43e60dea846::t_6da39beda06c80 1-10
+src/clients/dummyjson/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-13
+framework/storybook/ready.ts
+  s_ade43e60dea846::t_6da39beda06c80 1-12
+framework/storybook/router.tsx
+  s_ade43e60dea846::t_6da39beda06c80 1-17
+framework/readme.md
+  s_ade43e60dea846::t_881b39123287b2 140-141,143-144
+  s_ade43e60dea846::t_e56c78bdd46cfa 135-136,142
+src/clients/hsl/fixtures.ts
+  s_ade43e60dea846::t_1218f40bc7c7c2 1-12,14-20
+  s_ade43e60dea846::t_bfc88b6ecca655 13
+src/clients/emsc/mocks.ts
+  s_ade43e60dea846::t_1eb44fc877bb9c 1-4,6-9,11-19
+  s_ade43e60dea846::t_8a592d974e7c75 5,10
+src/clients/emsc/fixtures.ts
+  s_ade43e60dea846::t_8a592d974e7c75 2,5-6,8,13-14,26-28,38
+  s_ade43e60dea846::t_1218f40bc7c7c2 1,3-4,7,9-12,15-25,29-37,39,41,47-50
+  s_ade43e60dea846::t_39bfbeac845da9 40,42-46
+.storybook/preview.tsx
+  s_ade43e60dea846::t_01b963d176dd2d 13-14,16,18
+  s_ade43e60dea846::t_d9ae3d476dd93c 15
+  s_ade43e60dea846::t_281c78aab88622 19
+e2e/observatory.spec.ts
+  s_ade43e60dea846::t_8a592d974e7c75 10,49,262
+framework/storybook/stories.ts
+  s_ade43e60dea846::t_01b963d176dd2d 392,395-397,419-421,441-443,469-473,504,511
+  s_ade43e60dea846::t_a2b6438f9a01db 4-5,22-23,381-386,440,444-450,492,505,518-519,521-525,527,530-532
+  s_ade43e60dea846::t_1c80088d12e0fd 417-418,422-423,667,672-678,680-695,697-698
+  s_ade43e60dea846::t_e7311e953166ac 319-347,349-353,355-369,426,428-431,435,506-508,526,528-529,629-636,639,641,644,646-648,658-666,668-671,699-702,704,706-707,709
+  s_ade43e60dea846::t_e884ccbb6ac505 348,354,398,427,520,637-638,640,645,649-657,679,696,708
+src/clients/hsl/mocks.test.ts
+  s_ade43e60dea846::t_6b51a6dd128807 1-7,9-11,13-21,23-28,30-35,37,40-45,47-51,53-55,57
+  s_ade43e60dea846::t_5d6569da020ef3 8,12,22,29,36,38-39,46,52,56
+e2e/fixtures/stock.ts
+  s_ade43e60dea846::t_8c288f671df7c2 4
+package-lock.json
+  s_ade43e60dea846::t_bc2d6b2bd91f06 10,61-62,1933-2020,2167-2191,2229-2238,4990-4999,5042-5048,5093-5102,6295-6304,6406-6419,7149-7165,7179-7188,7430-7442,7629-7639,7933-7939,8654-8886,9024-9030,9957-9963,10076-10082,10124-10136,10409-10421,10656-10671,10757-10766
+package.json
+  s_ade43e60dea846::t_d01ab8d067fc20 82-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fe99449605422e9d397fb63c7359f93e087b5c28",
+  "prompts": {},
+  "sessions": {
+    "s_ade43e60dea846": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23811-6f79-7692-a400-85e1c95f1d87",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
