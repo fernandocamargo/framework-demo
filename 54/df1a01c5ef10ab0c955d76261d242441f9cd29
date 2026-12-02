@@ -1,0 +1,66 @@
+framework/storybook/constants.ts
+  s_cf60105116ac94::t_abb0192167087f 12-13,17
+framework/shared/folders.cjs
+  s_cf60105116ac94::t_abb0192167087f 291,1645
+src/components/app/routes/stock/components/figure/stage.tsx
+  s_cf60105116ac94::t_abb0192167087f 1-2
+  s_cf60105116ac94::t_fa9ee40ae95392 3-5
+src/components/app/routes/stock/components/figure/props.ts
+  s_cf60105116ac94::t_abb0192167087f 1-4,6-7
+  s_cf60105116ac94::t_4d1b4deff570d8 5
+src/components/app/routes/stock/components/row/stage.tsx
+  s_cf60105116ac94::t_abb0192167087f 1-2,4-7
+  s_cf60105116ac94::t_5b46427fcfd9dd 3,8-9
+src/components/app/routes/stock/components/product/stage.tsx
+  s_cf60105116ac94::t_abb0192167087f 1-2
+  s_cf60105116ac94::t_45dc71136cff38 3-5
+framework/storybook/stories.ts
+  s_cf60105116ac94::t_abb0192167087f 325-327,341-347,349,388
+  s_2e1e73c861ea94::t_b29b408bc8ec05 302-308,348,387,389-391
+eslint.config.mjs
+  s_cf60105116ac94::t_abb0192167087f 215-216
+framework/readme.md
+  s_cf60105116ac94::t_abb0192167087f 133-134
+  s_2e1e73c861ea94::t_7749f26f9fa563 139
+src/components/app/routes/stock/components/row/props.ts
+  s_cf60105116ac94::t_abb0192167087f 1-15
+src/components/app/routes/stock/components/product/props.ts
+  s_cf60105116ac94::t_abb0192167087f 1-10,12-14
+  s_cf60105116ac94::t_c2a391062b79a6 11
+framework/plugin/activation.test.ts
+  s_cf60105116ac94::t_2889473a102a82 865-922
+framework/plugin/virtual.test.ts
+  s_cf60105116ac94::t_27051f585d8c3c 28-30,51
+framework/storybook/stories.test.ts
+  s_2e1e73c861ea94::t_37688133a10289 187,236-286
+src/components/app/routes/stock/components/figure/types.ts
+  s_cf60105116ac94::t_f0c725f38e15c3 5
+src/components/app/routes/stock/components/row/types.ts
+  s_cf60105116ac94::t_555ab53dff78f7 3
+tools/eslint/destructure-layer-inputs.test.mjs
+  s_cf60105116ac94::t_d128cfc099499c 401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "54df1a01c5ef10ab0c955d76261d242441f9cd29",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_cf60105116ac94": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2378a-68fe-78a2-ae77-79d59019fadc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
