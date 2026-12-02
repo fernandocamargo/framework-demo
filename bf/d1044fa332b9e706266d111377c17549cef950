@@ -1,0 +1,64 @@
+src/components/app/routes/imports/constants.ts
+  s_5e1f6befa4cd8a::t_9cd77ac6b25d27 1-5
+  s_5e1f6befa4cd8a::t_f4df1ceabb3c58 6
+src/clients/imports/index.ts
+  s_5e1f6befa4cd8a::t_97d78c4d1302aa 1-7,18-28,31,33-38
+  s_5e1f6befa4cd8a::t_30769901095e0c 8-17
+  s_5e1f6befa4cd8a::t_9cd77ac6b25d27 29-30,32
+src/services/imports/helpers/parse.ts
+  s_5e1f6befa4cd8a::t_9cd77ac6b25d27 32-34
+  s_5e1f6befa4cd8a::t_30769901095e0c 9,55
+  s_5e1f6befa4cd8a::t_563b3a7b3b65dd 6-8
+  s_5e1f6befa4cd8a::t_3069d57bc6cc32 10-12,29-31
+  s_5e1f6befa4cd8a::t_bee7b413008aa4 35-37,52-54
+  s_5e1f6befa4cd8a::t_12fa8c1ba048c3 56-58
+src/components/app/routes/imports/render.tsx
+  s_5e1f6befa4cd8a::t_30769901095e0c 62,81,122,124
+  s_5e1f6befa4cd8a::t_9cd77ac6b25d27 1-61,63-80,94-121,123,126
+  s_5e1f6befa4cd8a::t_b32db8b7dfc291 82-84,91-93
+  s_5e1f6befa4cd8a::t_e2ebc2d21aa65f 125
+  s_5e1f6befa4cd8a::t_0464f0c0c44217 127-128
+src/components/app/routes/imports/helpers/messages.ts
+  s_5e1f6befa4cd8a::t_9cd77ac6b25d27 1-6
+src/services/imports/imports.test.ts
+  s_5e1f6befa4cd8a::t_30769901095e0c 28
+  s_5e1f6befa4cd8a::t_7e91cd5fc138d5 26,42
+  s_5e1f6befa4cd8a::t_dab4f968742d68 23-25
+  s_5e1f6befa4cd8a::t_54d57f3297f1f4 27
+  s_5e1f6befa4cd8a::t_08bc583a01830a 29-31,39-41
+  s_5e1f6befa4cd8a::t_473bc980559932 43-45
+src/components/app/routes/imports/state.ts
+  s_5e1f6befa4cd8a::t_6edc0449c189db 31,42,83
+  s_5e1f6befa4cd8a::t_5cc63633ce240a 1-30,32-41,43-82,84-100
+src/components/app/routes/imports/style.ts
+  s_5e1f6befa4cd8a::t_f2176a975f52aa 1-6,8-13,15-16,18-21,23-61,63-93,96-113,115-122,146-147
+  s_5e1f6befa4cd8a::t_30769901095e0c 123-145
+  s_5e1f6befa4cd8a::t_7e91cd5fc138d5 7,14,17,22,62,94-95,114
+e2e/imports.spec.ts
+  s_5e1f6befa4cd8a::t_30769901095e0c 15-18,50,53,92,95,145-149
+  s_5e1f6befa4cd8a::t_7e91cd5fc138d5 124-143
+  s_5e1f6befa4cd8a::t_303b9013882929 12-14
+  s_5e1f6befa4cd8a::t_19fcc176a262a5 19-21,47-49
+  s_5e1f6befa4cd8a::t_f5b53f34dd6d6d 51-52
+  s_5e1f6befa4cd8a::t_af466b6d2dab32 54-56,89-91
+  s_5e1f6befa4cd8a::t_8a22ca429c669c 93-94
+  s_5e1f6befa4cd8a::t_1ad2a1fc17ce79 96-98,121-123
+  s_5e1f6befa4cd8a::t_a803c45f0d9027 144
+  s_5e1f6befa4cd8a::t_47d0db565f8b65 150-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bfd1044fa332b9e706266d111377c17549cef950",
+  "prompts": {},
+  "sessions": {
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
