@@ -1,0 +1,54 @@
+framework/runtime/reducers.ts
+  s_d64aa64d7a3453::t_c35b96727c6539 1-47
+  s_d64aa64d7a3453::t_fb192a2ecc66dc 48-51
+framework/plugin/route-data.ts
+  s_d64aa64d7a3453::t_cfedc58a943d75 11
+framework/plugin/session.ts
+  s_d64aa64d7a3453::t_cfedc58a943d75 227,229
+  s_d64aa64d7a3453::t_c35b96727c6539 53,62,216-226,231-250,252-255,257-258
+  s_d64aa64d7a3453::t_633f97313b09b3 10,46-52,55-61,74-79,81-91,99,108,113,119-120,135,139,142,146,149,152,163-168,183,187,192-193,200-202,228,230,251,256,268,271,275,280,285,298,314-317,331,336-337,339-345,347
+framework/shared/environment/environment.ts
+  s_d64aa64d7a3453::t_cfedc58a943d75 60-65
+  s_d64aa64d7a3453::t_7a084689664d38 66-73
+framework/plugin/providers.ts
+  s_d64aa64d7a3453::t_c35b96727c6539 135
+framework/plugin/exports.ts
+  s_d64aa64d7a3453::t_cfedc58a943d75 118-120
+  s_d64aa64d7a3453::t_7383389690781b 25,37-64
+framework/plugin/services.ts
+  s_d64aa64d7a3453::t_cfedc58a943d75 14-17,19,320-321,325-327,336-339,341-343,345-349,374-379,385,390-397,399-400,402-403,406
+  s_d64aa64d7a3453::t_538b8a2e875cf1 18,340,344
+framework/runtime/session.ts
+  s_d64aa64d7a3453::t_40183b6f1b72e7 124
+  s_d64aa64d7a3453::t_67735ecfa41fe5 23,117-118
+  s_d64aa64d7a3453::t_c35b96727c6539 25,83,86,113-115,126-128
+  s_d64aa64d7a3453::t_807ea00f475496 6,21,116,119-123,125
+framework/plugin/activation.test.ts
+  s_d64aa64d7a3453::t_4b30ed7b5913c2 855-858
+framework/plugin/bundle.test.ts
+  s_d64aa64d7a3453::t_88c5684e17e328 591-592,597-598,602-605,615,617-619,622,625-637,644-645,654,911-998
+framework/plugin/environment.test.ts
+  s_d64aa64d7a3453::t_9b9bf82e37c2e5 14,28-32,96,232-285
+framework/plugin/index.ts
+  s_d64aa64d7a3453::t_e015bdad949309 42-45,2165-2169
+framework/plugin/services.test.ts
+  s_d64aa64d7a3453::t_2b4fadcf71e4ff 8,16,385-411
+framework/plugin/session.test.ts
+  s_d64aa64d7a3453::t_7fcec29eeb8591 5-6,8,11,55-64,68,178-226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "598869d2ad0ef25fcb547f5448daba9dcfb044b1",
+  "prompts": {},
+  "sessions": {
+    "s_d64aa64d7a3453": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23654-6b82-7fd0-925a-8408ffe8f7a7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
