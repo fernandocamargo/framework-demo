@@ -1,0 +1,58 @@
+framework/plugin/route-data.ts
+  s_845b67169e82fa::t_e83bd241f03c67 196-200
+  s_845b67169e82fa::t_1223800bea9df5 101
+  s_845b67169e82fa::t_e19927ff601229 6,12,27-28,36-38,74-100,102-119,129-131,147,153,156-165,201,223-236,243-244,246
+framework/plugin/markers.test.ts
+  s_845b67169e82fa::t_e20d59c145d297 587-599,601-606,608,610-613,615-652
+  s_845b67169e82fa::t_033d03e2bd1efd 600,607,609,614
+framework/plugin/bundle.test.ts
+  s_845b67169e82fa::t_e202de0b5eb17f 31,1050-1085
+framework/plugin/services.ts
+  s_7f095bdf9caf97::t_cb984e49f7aa39 11,582-585,615-617,658-674
+framework/readme.md
+  s_845b67169e82fa::t_9ecdf6c0fd1f95 72-119
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_ff4090f54c5fff::t_bf271b3192145c 1572-1668
+framework/runtime/types.ts
+  s_ff4090f54c5fff::t_ba5387744c6a73 11-12,165-188,194-196
+framework/shared/router.ts
+  s_845b67169e82fa::t_c0888c0d3ae3de 1
+framework/typescript/check.test.cjs
+  s_845b67169e82fa::t_ae3662cf2eaa1c 3-9,715-797
+framework/typescript/transform.cjs
+  s_845b67169e82fa::t_efe688631ef089 220,281,422
+framework/typescript/transform.test.cjs
+  s_845b67169e82fa::t_06fba776c04d1c 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a426610bece2c71fcda53731c4d82bf918567420",
+  "prompts": {},
+  "sessions": {
+    "s_7f095bdf9caf97": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a731-7fff-7942-a683-91e1d747bb31",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_845b67169e82fa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2384f-fee2-70e2-afa9-b9bfda3aaf39",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_ff4090f54c5fff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f37d-2769-7a40-983c-4a823add189f",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
