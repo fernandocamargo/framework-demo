@@ -1,0 +1,41 @@
+e2e/settings.spec.ts
+  s_83d26be7e024e6::t_a1e6f4b4ba91ed 56
+  s_83d26be7e024e6::t_954633017f5025 88-91
+  s_83d26be7e024e6::t_049d0bf69a2546 12,44,47-55,57-64,66-86
+  s_83d26be7e024e6::t_cd4932b699b12e 87
+  s_83d26be7e024e6::t_b85615f5d164fb 65
+  s_83d26be7e024e6::t_bc128fef2d9b3c 92
+src/components/app/i18n.ts
+  s_83d26be7e024e6::t_049d0bf69a2546 11
+src/components/app/i18n/pt-br.json
+  s_83d26be7e024e6::t_049d0bf69a2546 8-9
+src/components/app/render.test.tsx
+  s_83d26be7e024e6::t_8b5d79be18ebd8 85
+  s_83d26be7e024e6::t_049d0bf69a2546 73-75,79-84,86,93-96,99-100
+  s_83d26be7e024e6::t_954633017f5025 97-98
+src/components/app/style/skins/default/index.ts
+  s_83d26be7e024e6::t_049d0bf69a2546 24-38
+src/components/app/render.tsx
+  s_83d26be7e024e6::t_049d0bf69a2546 1,8,13-15,18,20-21,23-24,26
+vite.config.ts
+  s_83d26be7e024e6::t_049d0bf69a2546 6,14-25,56-60
+e2e/build.spec.ts
+  s_83d26be7e024e6::t_049d0bf69a2546 1-4,8-10
+  s_83d26be7e024e6::t_954633017f5025 5-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6100b68794f31dfea0cb42a589b3592342fc0062",
+  "prompts": {},
+  "sessions": {
+    "s_83d26be7e024e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23833-346f-75c0-8788-1ab4ab696484",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
