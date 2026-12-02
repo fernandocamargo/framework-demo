@@ -1,0 +1,61 @@
+framework/plugin/environment.test.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 46,49,63,87-88,97,132,134,139,150,153,178-179,181,183-184,186,189-192,195,200,204-205,207
+  s_a4c6919f5f1876::t_8b169ad8e3cab8 180,185,206
+framework/plugin/index.ts
+  s_a4c6919f5f1876::t_e594b44d224995 1994
+  s_a4c6919f5f1876::t_3226a88463c8d7 1339,1362,1484-1486,1489,1986-1987,1990-1993,1995-2001,2005,2021,2023,2044,3164-3173,3176-3177
+  s_a4c6919f5f1876::t_dc91c8e7244a05 1487-1488
+framework/typescript/transform.cjs
+  s_a4c6919f5f1876::t_3226a88463c8d7 169-170,172-173,218
+  s_a4c6919f5f1876::t_e594b44d224995 171
+framework/plugin/markers.test.ts
+  s_a4c6919f5f1876::t_7add1e6f8d20b6 291,304-305,307
+  s_a4c6919f5f1876::t_e594b44d224995 308,552-563
+  s_a4c6919f5f1876::t_158a33829ab6a8 306,564-567
+framework/typescript/check.test.cjs
+  s_a4c6919f5f1876::t_a17ee0f35d9327 433-442,450-454,476,498
+  s_a4c6919f5f1876::t_e594b44d224995 443,497
+  s_a4c6919f5f1876::t_ed401cb5cd538d 444-449,477-482,499-505
+framework/plugin/activation.test.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 754-755,757-758,773-774,776-777,779-781,783,845-847,858,862
+  s_a4c6919f5f1876::t_e594b44d224995 775,778,853
+  s_a4c6919f5f1876::t_2c4053921ba8e3 756,850-852,854-857
+framework/plugin/services.ts
+  s_a4c6919f5f1876::t_e594b44d224995 352,357,402
+  s_a4c6919f5f1876::t_3226a88463c8d7 334,351,353-356,358-364,366-368,370-375,377-382,386,388,401,403-408
+  s_a4c6919f5f1876::t_4331f1bb8494e2 365,369,376
+framework/plugin/route-data.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 151-154
+framework/plugin/hot.test.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 71
+  s_a4c6919f5f1876::t_e594b44d224995 1681-1698
+  s_a4c6919f5f1876::t_459a88b8746365 1660-1680,1699-1708
+framework/plugin/providers.test.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 125
+framework/plugin/routes.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 36,83,89
+framework/plugin/types.ts
+  s_a4c6919f5f1876::t_3226a88463c8d7 45
+framework/plugin/bundle.test.ts
+  s_a4c6919f5f1876::t_f4c4baf3319db3 21,75-81,173,175,421-425,445,756-758,761-765
+framework/readme.md
+  s_a4c6919f5f1876::t_f1dd7249a270a5 56-57,63,72-73,168
+framework/runtime/__tests__/skins.test.ts
+  s_a4c6919f5f1876::t_52999fa73e5299 183-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "422e6a0e10972a5cb62d2d828b1971c52df9e274",
+  "prompts": {},
+  "sessions": {
+    "s_a4c6919f5f1876": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23630-c568-7ca2-a556-24c9df053519",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
