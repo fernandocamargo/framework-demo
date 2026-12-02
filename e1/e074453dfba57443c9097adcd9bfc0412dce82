@@ -1,0 +1,92 @@
+src/components/app/components/settings/render.tsx
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 18,21,24,27
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 8,10-11,13
+  s_95af1f5952fbb4::t_d814a3fbe7e7a4 9,12
+framework/plugin/session.ts
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 177-179
+  s_a06e78bcf03c2e::t_25a20c975cc7f5 171-176,180-185,233,235,376,378
+src/store/slices/settings/style/skin/index.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1-3
+framework/plugin/markers.ts
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 82-85,351-353
+  s_a06e78bcf03c2e::t_02c2432b54864b 336
+  s_a06e78bcf03c2e::t_9f768a3e2a4b44 431,435-436
+  s_a06e78bcf03c2e::t_25a20c975cc7f5 79-80,86,88-89,92-93,96-100,102,113-114,116,349-350,466
+  s_a06e78bcf03c2e::t_e285df20cf2664 468-472,495-498
+  s_a06e78bcf03c2e::t_dec52fdb34d07d 36-38,81,87,90-91,94-95,103,106,115,117,348,358,430,432-434,437-465,467,499
+.storybook/constants.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1,3
+src/components/app/components/settings/helpers/choices.ts
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 9-11
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 4,6
+  s_95af1f5952fbb4::t_be304b0ce9173f 8
+framework/shared/folders.cjs
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 301-302,307-308,325-348,371-372,376-383,391-395,397-401,409-412,415-418,425-430,433-434,436-438,440
+  s_a06e78bcf03c2e::t_43bb2b8b077729 299-300,303-306,309,317-318,320-323,350,352-370,373-374,384,387-389,403-408,413-414,419-420,422,431-432,441-443,1097,2086
+  s_a06e78bcf03c2e::t_62b6d9aee04870 310-316,319,324,349,351,375,385-386,390,396,402,421,423-424,435,439,1940,1986,2018-2020,2035-2036,2063,2071,2075,2095-2096,2121
+src/components/app/components/settings/components/choice/render.tsx
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 3-9
+framework/storybook/session.ts
+  s_a06e78bcf03c2e::t_14dbb67b9b48bc 6-7,32-34
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1,4,13
+  s_a06e78bcf03c2e::t_72814b21a43d71 12
+src/components/app/components/settings/components/choice/types.ts
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 1-5
+src/components/app/components/settings/components/choice/helpers.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 4-5,7-8,13-20
+  s_a06e78bcf03c2e::t_7eb623028b91d9 1-3,6,9-12
+src/store/slices/settings/i18n/locale/index.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1-3
+src/store/slices/settings/i18n/locale/options.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1
+src/components/app/components/settings/components/choice/handlers.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1-7,14-16
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 8-13
+src/store/slices/settings/style/skin/options.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 1
+framework/plugin/store.ts
+  s_a06e78bcf03c2e::t_25a20c975cc7f5 18,36,43-45,49,53,59-60,76,80-81,86-89
+  s_a06e78bcf03c2e::t_e704aaf78bd3cd 50-52,54-58,77-79,82-84
+  s_a06e78bcf03c2e::t_61822789e18bdb 3,46,48,85,90
+framework/plugin/session.test.ts
+  s_a06e78bcf03c2e::t_02c2432b54864b 318,333,336,344,349,357-358,361,366,369,384,388,394-423,426,434,443,451,461
+  s_a06e78bcf03c2e::t_504d9b91875b65 462
+  s_a06e78bcf03c2e::t_9f768a3e2a4b44 326,330-331,334,339,341-343,345-347,351,354,363-364,367,371,373,381-383,385-387,390,393,428-429,432,437-438,440-442,445,448,455-459,463-484
+  s_a06e78bcf03c2e::t_3d90320b86f914 12,14,36,316-317,319-325,327-329,332,335,337-338,340,348,350,352-353,355-356,359-360,362,365,368,370,372,374-380,389,391-392,424-425,427,430-431,433,435-436,439,444,446-447,449-450,452-454,460
+src/components/app/components/settings/components/choice/props.ts
+  s_a06e78bcf03c2e::t_02a797ddb26bd6 4-5
+framework/plugin/bundle.test.ts
+  s_a06e78bcf03c2e::t_b065a1970f2464 545-548,619-626,657,666-674,737-740,746
+framework/plugin/environment.test.ts
+  s_a06e78bcf03c2e::t_0e92144e53000c 9,249-254
+framework/readme.md
+  s_a06e78bcf03c2e::t_8f3fbcaa33a6c3 35-54,204
+framework/shared/folders.test.cjs
+  s_a06e78bcf03c2e::t_a622755258c8bb 6,969-1097
+src/components/app/components/settings/components/choice/helpers.test.ts
+  s_a06e78bcf03c2e::t_7a931cd51fc17c 1-2,4,6-8,10-19,21-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e1e074453dfba57443c9097adcd9bfc0412dce82",
+  "prompts": {},
+  "sessions": {
+    "s_95af1f5952fbb4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23912-6bff-7070-9e81-0552a598e6bc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_a06e78bcf03c2e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23912-6c63-74b3-8133-844fabbb2220",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
