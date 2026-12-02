@@ -1,0 +1,68 @@
+perf/stock.test.jsx
+  s_4639405772d3c5::t_08e5236930b31f 2,6,20
+  s_4639405772d3c5::t_02406e9a9c281f 18-19
+  s_4639405772d3c5::t_d9b7cedf0a9c72 22-25
+  s_4639405772d3c5::t_701e6197ed5ac2 4-5,9-15,17,21
+  s_4639405772d3c5::t_842da7d979bd5f 1,3,7-8,16
+framework/typescript/check.test.cjs
+  s_4639405772d3c5::t_1a9cefe3a7c371 478-480,482,512-514,517,521,552
+  s_4639405772d3c5::t_701e6197ed5ac2 476-477,484-511,515-516,518-520,522-551,553-584,586
+  s_4639405772d3c5::t_08e5236930b31f 483,585
+  s_4639405772d3c5::t_8eafff3415ffed 481
+framework/plugin/index.ts
+  s_4639405772d3c5::t_5280daa8ad9d7a 1097-1098,1103-1106
+  s_4639405772d3c5::t_d9b7cedf0a9c72 1099-1102
+framework/typescript/check.cjs
+  s_4639405772d3c5::t_ca6f9919047b40 7-9,135,155
+  s_4639405772d3c5::t_095f150a9d0781 140-145
+  s_4639405772d3c5::t_08e5236930b31f 16
+  s_4639405772d3c5::t_91b8f119d471aa 156-164,175
+framework/typescript/no-unnecessary-optional-chain.cjs
+  s_4639405772d3c5::t_505e12d867a411 1,4
+  s_4639405772d3c5::t_08e5236930b31f 2,8
+  s_4639405772d3c5::t_cec01a42a34f54 19
+framework/readme.md
+  s_4639405772d3c5::t_5280daa8ad9d7a 167,169-171
+src/components/app/routes/observatory/components/trams/placeholder.tsx
+  s_4639405772d3c5::t_5280daa8ad9d7a 1-36
+perf/stock.mjs
+  s_4639405772d3c5::t_d9b7cedf0a9c72 19-23
+  s_4639405772d3c5::t_095f150a9d0781 25-26
+framework/runtime/__tests__/skins.test.ts
+  s_4639405772d3c5::t_095f150a9d0781 341-359,361-363
+  s_4639405772d3c5::t_08e5236930b31f 340,360
+eslint.config.mjs
+  s_4639405772d3c5::t_095f150a9d0781 217
+src/components/app/routes/observatory/components/seismic/helpers/details.ts
+  s_2e1e73c861ea94::t_7cbfb7baf8b659 1-20
+src/components/app/routes/observatory/components/seismic/helpers/revision.ts
+  s_2e1e73c861ea94::t_504896fae30373 1-16
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_2e1e73c861ea94::t_7e39048053009b 6,73-76,156,161-162,167,171,176-177,184-185
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_2e1e73c861ea94::t_294369d5fc8ad2 6,70,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e2e252c6f0176cb28ab8580b41c523fe8fdf15a6",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_4639405772d3c5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23532-7213-7281-a48f-d2a738c6cc62",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
