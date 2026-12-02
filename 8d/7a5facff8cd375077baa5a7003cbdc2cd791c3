@@ -1,0 +1,27 @@
+framework/readme.md
+  s_2e1e73c861ea94::t_895e7ea01af956 141
+package-lock.json
+  s_2e1e73c861ea94::t_aa677a22a3b05e 62,5603-5609,5878-5890,5997-6015,6029-6045,6077-6109,6120-6135,6362-6379,7032-7044,7062-7071,7168-7182,7306-7312,7337-7359,7705-7714,7738-7744,7817-7836,7864-7886,7897-7906,8256-8282,8483-8492,8798-8886,9594-9611,9650-9659,9881-9893,10001-10023,10200-10209,10748-10763
+package.json
+  s_2e1e73c861ea94::t_6e662bbb9d3c7d 29-30,84
+patches/@storybook+react+10.6.9.patch
+  s_2e1e73c861ea94::t_9d94e4e9c22b40 1-26
+tsconfig.json
+  s_2e1e73c861ea94::t_d6f7f51728b553 43-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8d7a5facff8cd375077baa5a7003cbdc2cd791c3",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
