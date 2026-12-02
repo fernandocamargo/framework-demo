@@ -1,0 +1,113 @@
+framework/storybook/stories.ts
+  s_76f2fed3e1721f::t_d602291cf83d43 300-301,314-316,328-334,337-338,369-371,456,478-488
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 317,327,335-336,367
+  s_76f2fed3e1721f::t_cf871dbc4ce589 489
+.github/workflows/ci.yml
+  s_76f2fed3e1721f::t_4d8012f39a3a63 34
+framework/storybook/stories.test.ts
+  s_76f2fed3e1721f::t_78a1b58795bae6 183-186,189-191
+  s_76f2fed3e1721f::t_6fa326f0c66a5f 13,200-204,206-210
+  s_76f2fed3e1721f::t_287a75d25b3d09 15-19,211-229
+  s_76f2fed3e1721f::t_c6cc2e82e61211 153-163,165-170,172-179,181-182,187-188,192-196,198-199,230-233,235
+  s_76f2fed3e1721f::t_6582fb03be4d84 171
+  s_76f2fed3e1721f::t_865dc24bdfd0d1 164
+  s_76f2fed3e1721f::t_9b3f45d53459ea 180
+  s_76f2fed3e1721f::t_d353ab7092f846 197
+  s_76f2fed3e1721f::t_2ff07132272ae0 205
+  s_76f2fed3e1721f::t_98c28265af0cef 234
+framework/runtime/__tests__/storybook.test.ts
+  s_76f2fed3e1721f::t_2d2e8df6f3832e 12,15,23,26,30
+  s_76f2fed3e1721f::t_78a1b58795bae6 1-11,13-14,16-22,24-25,27-29,31-33,35
+  s_76f2fed3e1721f::t_c3938b2eac31fb 34
+framework/plugin/bundle.test.ts
+  s_76f2fed3e1721f::t_6582fb03be4d84 919,928,931-932,936-937,941
+  s_2e1e73c861ea94::t_b70e28f1917457 939-940,942-948
+  s_76f2fed3e1721f::t_d602291cf83d43 869
+  s_76f2fed3e1721f::t_c6cc2e82e61211 912-916,918,920-927,930,933-935,949,952-958,960-961
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 929,938
+  s_76f2fed3e1721f::t_5233405de40eb5 917
+  s_76f2fed3e1721f::t_94e216fd763bc6 950-951
+  s_76f2fed3e1721f::t_184a84a5cd426e 959
+framework/plugin/index.ts
+  s_76f2fed3e1721f::t_d602291cf83d43 2113,2131-2137
+.storybook/preview.tsx
+  s_76f2fed3e1721f::t_7bcd6b8426d833 10-14,16,22-29,39,44
+  s_76f2fed3e1721f::t_238a79e12e755d 9,18-20
+vite.config.ts
+  s_76f2fed3e1721f::t_c1020425b27914 92-103
+  s_76f2fed3e1721f::t_4d8012f39a3a63 2,4,74-91,104-116,118-119
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 117
+framework/runtime/__tests__/failure.test.ts
+  s_76f2fed3e1721f::t_b866e5964171e4 38-40
+  s_76f2fed3e1721f::t_2da124b7ab747b 65,100
+framework/storybook/vite.d.ts
+  s_76f2fed3e1721f::t_dbf3c7b8599f96 1
+.storybook/main.ts
+  s_76f2fed3e1721f::t_4d8012f39a3a63 28
+framework/readme.md
+  s_76f2fed3e1721f::t_238a79e12e755d 133,135-136
+  s_76f2fed3e1721f::t_c1020425b27914 134,137-138
+framework/storybook/locale.tsx
+  s_76f2fed3e1721f::t_4d8012f39a3a63 5-6
+  s_76f2fed3e1721f::t_d602291cf83d43 1-4,7-15
+framework/storybook/setup.ts
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 1-5,7
+  s_76f2fed3e1721f::t_2d2e8df6f3832e 6
+framework/plugin/providers.test.ts
+  s_76f2fed3e1721f::t_865dc24bdfd0d1 190,195
+  s_76f2fed3e1721f::t_c6cc2e82e61211 8,183-185,187-188,194,196-201,203-205,207-209,211-213,215-219,221
+  s_76f2fed3e1721f::t_238a79e12e755d 25-30,69
+  s_76f2fed3e1721f::t_d43b7ec2507621 186,189,191-193,202,206,210,214,220
+framework/plugin/providers.ts
+  s_76f2fed3e1721f::t_d602291cf83d43 139,154-155,161-162
+  s_7a7fc225287151::t_5a24dd6bc02354 163
+package.json
+  s_76f2fed3e1721f::t_7bcd6b8426d833 18,28-29
+  s_76f2fed3e1721f::t_13a3f0c213affb 62,70-71
+.storybook/constants.ts
+  s_76f2fed3e1721f::t_4d8012f39a3a63 1
+framework/plugin/routes.ts
+  s_76f2fed3e1721f::t_d602291cf83d43 84
+framework/storybook/errors.ts
+  s_76f2fed3e1721f::t_2d2e8df6f3832e 8-9,11,13
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 1-7,10,12,14-15
+framework/storybook/session.ts
+  s_76f2fed3e1721f::t_78a1b58795bae6 8-10
+  s_76f2fed3e1721f::t_39e9d3a7c04ceb 1-7,11-22,24-27,35
+  s_2e1e73c861ea94::t_3c7bb0087b8df1 28-34
+  s_76f2fed3e1721f::t_1be9fb9fee8b3c 23
+package-lock.json
+  s_76f2fed3e1721f::t_4d58d537a3fbd3 41,49-50,382-388,3786-3792,4301-4332,5260-5355,5454-5512,6891-6897,8114-8123,8543-8549,8609-8618,9229-9243,9572-9581
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fbda23009f4119e571b34bdeb8ac1e3a744bdd1f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_76f2fed3e1721f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2374d-b4e0-7d02-b962-01b9b75bf69a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_7a7fc225287151": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2374d-b7a4-7dc1-b4e5-a82cad8bac25",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
