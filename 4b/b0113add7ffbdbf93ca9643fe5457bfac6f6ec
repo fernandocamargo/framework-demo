@@ -1,0 +1,26 @@
+framework/plugin/bundle.test.ts
+  h_13ef50dd902405 67-114,1729-1733
+framework/plugin/registry.ts
+  h_13ef50dd902405 213,215,217-218,223,234-236,241,246,251,262,271,276,297,302,319-334,336-344
+framework/plugin/services.test.ts
+  h_13ef50dd902405 9-11,27-57
+framework/readme.md
+  h_13ef50dd902405 25
+framework/shared/diagnostics.cjs
+  h_13ef50dd902405 59-60
+framework/shared/folders.cjs
+  h_13ef50dd902405 372-373,375,393-399,403-405,413-416,425-436,440-455,2227,2233,2291,2308
+framework/typescript/check.test.cjs
+  h_13ef50dd902405 1172,1194-1200,1206,1210-1220,1239-1242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4bb0113add7ffbdbf93ca9643fe5457bfac6f6ec",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
