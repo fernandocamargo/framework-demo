@@ -1,0 +1,21 @@
+src/helpers/http/http.test.ts
+  s_26aaa1aaba3be1::t_a58c0ab05fc46c 3,331-362
+src/helpers/http/index.ts
+  s_26aaa1aaba3be1::t_a50f88aa929473 53-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3e1434cb9d1a6f941d8c442edb379e791297258e",
+  "prompts": {},
+  "sessions": {
+    "s_26aaa1aaba3be1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b10-51a8-70d3-8be7-7dbdb1d59b7b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
