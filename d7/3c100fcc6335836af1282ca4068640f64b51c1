@@ -1,0 +1,41 @@
+src/components/app/components/modal/render.tsx
+  s_2e1e73c861ea94::t_7a34fb01f794b6 4
+src/components/root/components/toasts/components/notification/style.ts
+  s_2e1e73c861ea94::t_9b3828c20f5fae 1-55
+src/components/root/components/toasts/components/notification/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_f7e00a3e60d25b 3-11
+src/components/root/components/toasts/components/notification/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_53946fac6c83d2 3-7
+src/components/root/components/toasts/components/notification/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_ab0cc5dfe7e81a 3
+src/components/root/components/toasts/render.tsx
+  s_2e1e73c861ea94::t_4386f4e398bd21 2,4,10-14
+src/components/root/components/toasts/style.ts
+  s_2e1e73c861ea94::t_093bcfb838b471 1-22
+src/components/root/components/toasts/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_e8679e7123bf49 3-7
+src/components/root/components/toasts/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_c4af8744a5d240 3-7
+src/components/root/components/toasts/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_9a98d36bd63049 3
+src/components/root/components/toasts/toasts.test.tsx
+  s_2e1e73c861ea94::t_5de3ac5eb5570e 18,20-26,40-42
+src/helpers/portal/index.ts
+  s_2e1e73c861ea94::t_4abe86ab825862 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d73c100fcc6335836af1282ca4068640f64b51c1",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
