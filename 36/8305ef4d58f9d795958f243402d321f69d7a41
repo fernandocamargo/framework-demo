@@ -1,0 +1,141 @@
+e2e/report.spec.ts
+  s_2e1e73c861ea94::t_dddf782af3616d 54-58,63-64
+e2e/shortcuts.spec.ts
+  s_2e1e73c861ea94::t_89d18d75cc9203 1-152
+eslint.config.mjs
+  s_2e1e73c861ea94::t_76ada31b4d174e 215-216
+framework/package.json
+  s_2e1e73c861ea94::t_59b66e293b4679 10
+framework/plugin/identity.test.ts
+  s_2e1e73c861ea94::t_fe9b8275b44df3 10-11,246-275
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_71118c6fe7cde5 1528,1583-1601,1660,1670,1685-1700,2043-2045,2061-2063,3378
+framework/plugin/types.ts
+  s_2e1e73c861ea94::t_11ad536323a94d 37
+framework/readme.md
+  s_2e1e73c861ea94::t_ac256031bf91e7 86-129
+framework/runtime/__tests__/command-dialog.test.tsx
+  s_2e1e73c861ea94::t_6bd79a16d3833d 1-187
+framework/runtime/__tests__/shortcut-wiring.test.ts
+  s_2e1e73c861ea94::t_59e06761bfe9c4 1-42
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_2e1e73c861ea94::t_2369dd75883a32 1-250
+framework/runtime/commands.tsx
+  s_2e1e73c861ea94::t_c6c81a26711ca2 1-219
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_1e6892020852b4 12,14,18-21,24-27
+framework/runtime/shortcut-scope.tsx
+  s_2e1e73c861ea94::t_6573b3abba1dce 1-18
+framework/runtime/shortcuts.ts
+  s_2e1e73c861ea94::t_8c02ad389533aa 1-92
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_433d2f5d35164b 451,739,840,1401
+framework/typescript/check.cjs
+  s_2e1e73c861ea94::t_9640f34333174d 158-159
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_30738f1cace89d 45,237-238,275,296,327-332,353-356,360,366,369
+framework/typescript/transform.test.cjs
+  s_2e1e73c861ea94::t_e3c336c9a5f6de 426-450
+oxlint.config.ts
+  s_2e1e73c861ea94::t_dd4155afc3ba33 49-50
+src/components/app/components/keyboard/i18n.ts
+  s_2e1e73c861ea94::t_8125e32ca8b7d6 1
+src/components/app/components/keyboard/i18n/pt-br.json
+  s_2e1e73c861ea94::t_f0fc6b0009fe48 1-3
+src/components/app/components/keyboard/props.ts
+  s_2e1e73c861ea94::t_649c517a26e23c 1
+src/components/app/components/keyboard/render.tsx
+  s_2e1e73c861ea94::t_dfd409a5221a90 1-13
+src/components/app/components/keyboard/style.ts
+  s_2e1e73c861ea94::t_526a08a1558359 1-21
+src/components/app/components/keyboard/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_d3e527e7c44161 1-23
+src/components/app/components/keyboard/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_c1e61af5c7d82f 1-21
+src/components/app/components/keyboard/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_15835a45436b5c 1-20
+src/components/app/components/modal/render.tsx
+  s_2e1e73c861ea94::t_ea178bae98c124 5,14-29
+src/components/app/components/palette/components/list/components/command/props.ts
+  s_2e1e73c861ea94::t_c7978187438793 1-15
+src/components/app/components/palette/components/list/components/command/render.tsx
+  s_2e1e73c861ea94::t_285ae16a06079d 1-10
+src/components/app/components/palette/components/list/components/command/stage.tsx
+  s_2e1e73c861ea94::t_0b5b90651e6d67 1-9
+src/components/app/components/palette/components/list/components/command/types.ts
+  s_2e1e73c861ea94::t_6f988cf76cc3ad 1-3
+src/components/app/components/palette/components/list/components/key/props.ts
+  s_2e1e73c861ea94::t_20a8062d560fcd 1-23
+src/components/app/components/palette/components/list/components/key/render.tsx
+  s_2e1e73c861ea94::t_e4f65275a229ec 1-11
+src/components/app/components/palette/components/list/components/key/stage.tsx
+  s_2e1e73c861ea94::t_c341a797e351e5 1-5
+src/components/app/components/palette/components/list/components/key/types.ts
+  s_2e1e73c861ea94::t_7c1d893a4b37a5 1-7
+src/components/app/components/palette/components/list/constants.ts
+  s_2e1e73c861ea94::t_8c158fd2e96295 1-2
+src/components/app/components/palette/components/list/handlers.ts
+  s_2e1e73c861ea94::t_64495b72068b4e 1-3
+src/components/app/components/palette/components/list/helpers/entries.ts
+  s_2e1e73c861ea94::t_93bf16993c3a8c 1-14
+src/components/app/components/palette/components/list/helpers/examples.ts
+  s_2e1e73c861ea94::t_0a9b3824246090 1-8
+src/components/app/components/palette/components/list/i18n.ts
+  s_2e1e73c861ea94::t_6f1953f5216b6e 1-8
+src/components/app/components/palette/components/list/i18n/pt-br.json
+  s_2e1e73c861ea94::t_fc2c547e939bee 1-8
+src/components/app/components/palette/components/list/props.ts
+  s_2e1e73c861ea94::t_28784f3e936463 1-23
+src/components/app/components/palette/components/list/render.tsx
+  s_2e1e73c861ea94::t_cbf663a867d150 1-58
+src/components/app/components/palette/components/list/style.ts
+  s_2e1e73c861ea94::t_aa6d7dbd714494 1-49
+src/components/app/components/palette/components/list/types.ts
+  s_2e1e73c861ea94::t_8b1c28d43d27b2 1-3
+src/components/app/components/palette/i18n.ts
+  s_2e1e73c861ea94::t_70e4a2c06b0573 1
+src/components/app/components/palette/i18n/pt-br.json
+  s_2e1e73c861ea94::t_704c3b589cc744 1-3
+src/components/app/components/palette/palette.test.tsx
+  s_2e1e73c861ea94::t_b1c72cf8b7f97a 1-67
+src/components/app/components/palette/props.ts
+  s_2e1e73c861ea94::t_58c3b41273bf35 1
+src/components/app/components/palette/render.tsx
+  s_2e1e73c861ea94::t_410051da22cd55 1-15
+src/components/app/components/palette/style.ts
+  s_2e1e73c861ea94::t_5ec006f0706973 1-21
+src/components/app/components/palette/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_c6f822bab81b76 1-23
+src/components/app/components/palette/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_c6dc6901854f3c 1-21
+src/components/app/components/palette/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_9941049324ef46 1-20
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_14d15cd20b320c 3-4,39-40
+src/components/app/routes/products/handlers.ts
+  s_2e1e73c861ea94::t_5e259c3a0679b3 1-7
+src/components/app/routes/products/helpers/navigation.ts
+  s_2e1e73c861ea94::t_980d5b9cf4d78d 1-5
+src/components/app/routes/products/i18n.ts
+  s_2e1e73c861ea94::t_3cb8931af47087 11-15
+src/components/app/routes/products/i18n/pt-br.json
+  s_2e1e73c861ea94::t_d3a7a854fa9981 14-17
+src/components/app/routes/products/shortcuts.ts
+  s_2e1e73c861ea94::t_1c1e50919d4b6b 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "368305ef4d58f9d795958f243402d321f69d7a41",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
