@@ -1,0 +1,81 @@
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_6766f428e844ce 79,94-95,109-141,764,1355,2079,2110-2111,2128
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_fda77bc4299e4b 7,20
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_9dece0ba7b5a83 2,5,9,22,32,40,129-133,183-186,194,196,2667-2870
+e2e/session.spec.ts
+  s_2e1e73c861ea94::t_68f5b7904d0354 137-203
+src/components/app/components/session/i18n.ts
+  s_2e1e73c861ea94::t_664c52ff5beb11 8,10,12,14,16
+src/components/app/components/session/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_ab91c08e17450d 13-43
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_82875a426cc0d5 179-189,198,305,311,429
+framework/plugin/markers.test.ts
+  s_2e1e73c861ea94::t_4821b17df449a8 10-12,730-840
+framework/plugin/services.ts
+  s_2e1e73c861ea94::t_c2a6296ea1cf1c 647-649,658-661
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_af10c4b33ac61a 22-25
+oxlint.config.ts
+  s_2e1e73c861ea94::t_49d4bb12cc3d63 152-153
+src/components/app/components/session/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_49bb9c768e5bde 13-43
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_93e62fb2b6ffae 927-1015
+src/components/app/components/session/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_6ca4c2f779bf4d 14-44
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_f080793c684789 65,1523,1606-1608,1615-1616,1641,1650,2614-2616,2623-2632,3079,3394
+  s_bc113624a3082d::t_a5a4182681a2d1 1670,1680
+  s_2e1e73c861ea94::t_c40da2df141527 1746,2506-2507
+src/components/app/components/session/i18n/pt-br.json
+  s_2e1e73c861ea94::t_458b94eafef755 10-15
+framework/storybook/stories.test.ts
+  s_2e1e73c861ea94::t_a8e8288a9b4405 384,389
+src/components/app/components/session/render.tsx
+  s_2e1e73c861ea94::t_b8d57b6253c3a2 1-2,5-22,25,31,39,48-81,83-84,92-93,101-102
+src/components/app/components/session/handlers.ts
+  s_2e1e73c861ea94::t_d3c3734c9622ae 2,20-27
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_ef35c91903f538 754,759
+framework/readme.md
+  s_2e1e73c861ea94::t_0bb0e4f5b5a52d 747-839
+framework/plugin/forms.ts
+  s_2e1e73c861ea94::t_dbb4e1e64d37ea 1-300
+framework/runtime/__tests__/forms.test.ts
+  s_2e1e73c861ea94::t_9a6c69568b00f4 1-16
+framework/runtime/forms.ts
+  s_2e1e73c861ea94::t_0493905b591855 1-147
+src/components/app/components/session/forms/sign-in/index.ts
+  s_2e1e73c861ea94::t_d686110726f450 1
+src/components/app/components/session/forms/sign-in/schema.ts
+  s_2e1e73c861ea94::t_12f820d06b46bc 1-6
+src/components/app/components/session/helpers/enter.ts
+  s_2e1e73c861ea94::t_f9dd6a8cf5fb42 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "04adcdfcb287e22b0bffe33d1706737bd316f085",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_bc113624a3082d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ea2-e45c-7031-ae09-bb53ff9fe191",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
