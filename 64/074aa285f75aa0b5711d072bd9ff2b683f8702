@@ -1,0 +1,95 @@
+framework/plugin/core.ts
+  s_5e1f6befa4cd8a::t_b4804249a5335b 9,21
+framework/plugin/search.ts
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 1-12,14-16,25-39
+  s_5e1f6befa4cd8a::t_07a4f491550802 13,17-24
+src/components/app/routes/products/query.test.ts
+  s_5e1f6befa4cd8a::t_28b0b03c076ddc 5,19
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 2,30,32,39,41
+  s_5e1f6befa4cd8a::t_3c4237db5c2d88 31,40
+src/components/app/routes/products/search.ts
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 1-5
+framework/runtime/types.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 226,358,422,458
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 59-60,67,69-70,73,75-76,78,87-88,227-228,234,363,423-424,459-460
+  s_5e1f6befa4cd8a::t_738afa3be6a994 61-66,68,71-72,77,80,232-233
+framework/plugin/activation.test.ts
+  s_5e1f6befa4cd8a::t_b4804249a5335b 13,1009-1028,1030,1032-1037,1039,1041-1042,1045-1047,1054,1061-1067
+  s_5e1f6befa4cd8a::t_7332d639221714 1029,1031,1038,1040,1043-1044,1048-1053,1055-1060
+framework/plugin/index.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 1527,1532,1568-1573
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 3254
+framework/typescript/transform.cjs
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 184,269,396
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 177-182,191-194,270-272,352,365,397-399
+  s_2e1e73c861ea94::t_88d9a14d0debd7 268,395,563
+src/components/app/routes/report/components/trades/props.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 3
+framework/plugin/route-links.ts
+  s_5e1f6befa4cd8a::t_b4804249a5335b 1-32,34-126,128-131,133-140,142-164
+  s_2e1e73c861ea94::t_26756d080ec144 33,127,132,141
+framework/readme.md
+  s_5e1f6befa4cd8a::t_ce19c2cf6c001e 477-484
+  s_5e1f6befa4cd8a::t_80e0311918e9ad 14-60,227
+framework/plugin/bundle.test.ts
+  s_5e1f6befa4cd8a::t_28b0b03c076ddc 1477-1478,1496,1499,1505
+framework/plugin/markers.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 378-380,382-384,386-389,431-432,434,436,442,449,496,504-507,509,511
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 497-502
+  s_2e1e73c861ea94::t_2d22c0e9f68594 433,503
+src/components/app/routes/observatory/components/trams/props.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 3
+framework/plugin/markers.test.ts
+  s_5e1f6befa4cd8a::t_28b0b03c076ddc 541-549
+  s_2e1e73c861ea94::t_f22c8b4f0feb75 540
+src/components/app/routes/observatory/components/seismic/props.ts
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 5
+src/components/app/routes/products/helpers/query.ts
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 16
+  s_5e1f6befa4cd8a::t_102cc1d28b4869 9-10
+framework/plugin/route-data.ts
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 29,139,195,209-210,329,331-334,345,362
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 44-45,47,49,55,61,138,151-152,232,273,291-292,318-319,344,357
+  s_5e1f6befa4cd8a::t_0b1cc512465715 24,30,46,150,211-217,219,226,320,330
+framework/shared/folders.cjs
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 94-120,122-126,128-133,135-137,139-141,1440-1449,1451-1452,1919-1928,1930-1933,1935,1938-1946,1948-1953,1955-1957,1981-1982,2053-2054
+  s_5e1f6befa4cd8a::t_07a4f491550802 127,1934,1958-1980,2001
+  s_5e1f6befa4cd8a::t_fde8e8f2bcfa83 800-801
+  s_5e1f6befa4cd8a::t_3e14ca03c6228c 82,92,1984,1987-1989,1991-2000,2002,2006-2026,2028-2034,2037-2040,2058
+  s_5e1f6befa4cd8a::t_861fb223a190c8 75-81,83-91,93,121,134,138,1153,1170-1173,1234-1235,1237,1239,1242,1290-1291,1295,1450,1929,1936-1937,1947,1954,1983,1985-1986,1990,2003-2005,2027,2035-2036,2050-2052,2287,2304,2328-2332,2341
+framework/plugin/services.ts
+  s_5e1f6befa4cd8a::t_1784d727d8e13f 465,472,499-505,507-508,531,544-545,547,575-579
+  s_2e1e73c861ea94::t_f81228a7f222ab 29,506
+framework/plugin/hot.test.ts
+  s_2e1e73c861ea94::t_c0a759c55e681a 539,585,833-839,843
+framework/shared/i18n.test.cjs
+  s_5e1f6befa4cd8a::t_f244e196ec0607 51-52,165-179
+readme.md
+  s_5e1f6befa4cd8a::t_bc4b358ef8663f 20
+src/components/app/routes/products/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_a9e10fd6d98ab7 2-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "64074aa285f75aa0b5711d072bd9ff2b683f8702",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
