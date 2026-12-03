@@ -1,0 +1,27 @@
+framework/plugin/index.ts
+  s_5e1f6befa4cd8a::t_9bbe0a4974ed51 809-816,818-819,821-827,829-830,832-835,3314-3326
+framework/readme.md
+  s_5e1f6befa4cd8a::t_faa8f2cfe443cd 87,241
+framework/shared/folders.cjs
+  s_5e1f6befa4cd8a::t_f8ecc20d901a82 1234,1251-1254,1315-1316,1318,1320,1323,1371-1372,1376,2295
+framework/shared/i18n.test.cjs
+  s_5e1f6befa4cd8a::t_c396951fa7fc03 51-52,165-179
+src/components/app/routes/products/i18n/pt-br.json
+  s_5e1f6befa4cd8a::t_d3328812f731ed 2-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "87cea54c577cdea5f2dd287aeacad11908410036",
+  "prompts": {},
+  "sessions": {
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
