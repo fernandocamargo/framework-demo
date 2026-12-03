@@ -1,0 +1,19 @@
+framework/readme.md
+  s_b3e721cf12d407::t_8e93bd078290d5 367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "07979fb6b4cddda84bc065f7449bcea71713785c",
+  "prompts": {},
+  "sessions": {
+    "s_b3e721cf12d407": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b35-3bcf-7701-93c9-c0a4c86f9436",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
