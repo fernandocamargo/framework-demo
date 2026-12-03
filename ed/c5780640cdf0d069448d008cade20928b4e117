@@ -1,0 +1,44 @@
+framework/plugin/bundle.test.ts
+  s_d0c2f6f16b2f1d::t_fe5f020f778017 926-929,951-953,958-959,987-993,995
+  s_d0c2f6f16b2f1d::t_ec0e818377fd3d 938-940
+framework/readme.md
+  s_d0c2f6f16b2f1d::t_ec0e818377fd3d 230-233
+  s_d0c2f6f16b2f1d::t_6c502e31ef4622 220-229,234-237
+framework/plugin/activation.test.ts
+  s_d0c2f6f16b2f1d::t_f65045c1150f56 863
+  s_d0c2f6f16b2f1d::t_c9b3c502c1e1d1 836-839,843
+  s_d0c2f6f16b2f1d::t_721dddb1a01621 734,807,811-835,840-842,844-862,864-869,875-877,879-891
+  s_d0c2f6f16b2f1d::t_b4307774a107af 870-872,878
+  s_d0c2f6f16b2f1d::t_5939494414f330 873
+  s_d0c2f6f16b2f1d::t_7e5ea179bdd2ba 874
+  s_d0c2f6f16b2f1d::t_b4f878b04423c3 892
+framework/plugin/markup.ts
+  s_d0c2f6f16b2f1d::t_7e5ea179bdd2ba 66-67
+  s_d0c2f6f16b2f1d::t_5939494414f330 55-59,62-65,68-70,72,76,83-85
+  s_d0c2f6f16b2f1d::t_0f325437df5eab 60
+  s_d0c2f6f16b2f1d::t_db0b1e2ab493a1 46,94
+  s_d0c2f6f16b2f1d::t_7309c40d0089b5 44-45,47-54,61,71,73-75,77-78,80-82,86-88,95-102,111-113,157-161
+  s_d0c2f6f16b2f1d::t_70938b25141fec 79
+  s_d0c2f6f16b2f1d::t_8aa09b344bbe23 40
+  s_d0c2f6f16b2f1d::t_648de3507c0bc8 1-17,89-93,103-110,114,123-125,130-136,138-139,141,144-147,153-156,162-165
+  s_d0c2f6f16b2f1d::t_b4307774a107af 18-39,41-43,115-122,126-129,137,140,142-143,148-152
+framework/plugin/index.ts
+  s_d0c2f6f16b2f1d::t_648de3507c0bc8 1311,1315,1318,1320-1324,1330
+  s_d0c2f6f16b2f1d::t_b4307774a107af 65,1316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "edc5780640cdf0d069448d008cade20928b4e117",
+  "prompts": {},
+  "sessions": {
+    "s_d0c2f6f16b2f1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23966-ea39-7083-a6a0-99ddb92fe0d7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
