@@ -1,0 +1,97 @@
+framework/storybook/stories.test.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 384
+  s_36022ed6a22199::t_dc166ae6beb31f 386,390-391
+e2e/report.spec.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 67-68
+  s_36022ed6a22199::t_977735c93312f1 57-58
+src/components/app/routes/observatory/components/seismic/state.test.ts
+  s_36022ed6a22199::t_2114d333435257 3
+  s_36022ed6a22199::t_4b3beaffa4af3f 7,11-12,92-95,97,99
+  s_36022ed6a22199::t_c5ad1b12402e24 1,96,98,100,119,123,139,142-163
+src/services/earthquakes/helpers/feed.test.ts
+  s_36022ed6a22199::t_2114d333435257 60
+  s_36022ed6a22199::t_1cc47102268241 5,50-59,61-69
+src/components/app/routes/observatory/components/seismic/helpers/view.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 2-4,6
+  s_36022ed6a22199::t_51c71d5ee48fc2 1,5
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_36022ed6a22199::t_2114d333435257 12
+  s_36022ed6a22199::t_2993c7bfdda9e9 27-29
+framework/runtime/types.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 196-198,200-201,211,315,317-319
+  s_36022ed6a22199::t_4b3beaffa4af3f 199
+  s_36022ed6a22199::t_f66e7056058283 316,350
+e2e/settings.spec.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 252,293
+  s_36022ed6a22199::t_65dbf0d8e9c82b 250-251,253-258,291-292,294-295
+framework/plugin/services.test.ts
+  s_36022ed6a22199::t_7811bd180d583d 516-532
+  s_36022ed6a22199::t_e0660ccde9b51d 13,502-515,533-540
+e2e/observatory.spec.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 283,285-286
+  s_36022ed6a22199::t_802a614ca25301 284,287
+framework/plugin/services.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 461-464,540,583,616
+  s_36022ed6a22199::t_69bd9a682be6ee 686,762-764,803-805
+framework/storybook/stories.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 754
+  s_36022ed6a22199::t_13fdc715aab1a2 756,760-761
+src/services/earthquakes/helpers/feed.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 155-156,158
+  s_36022ed6a22199::t_2114d333435257 157
+framework/runtime/statechart.ts
+  s_36022ed6a22199::t_4b3beaffa4af3f 142,412
+  s_36022ed6a22199::t_7811bd180d583d 447
+  s_36022ed6a22199::t_2993c7bfdda9e9 33,363-364,386,442-443,446,449,452
+  s_36022ed6a22199::t_a8af0e658b6080 125,353,391,395-396,398-404,406-407,409-411,419-420,444-445,448,450-451,456
+src/components/app/routes/observatory/components/seismic/helpers/catalogue.ts
+  s_36022ed6a22199::t_2114d333435257 2,26
+  s_36022ed6a22199::t_4b3beaffa4af3f 27-32
+  s_36022ed6a22199::t_2993c7bfdda9e9 1,23-25
+framework/runtime/queries.ts
+  s_36022ed6a22199::t_f92850ad9801e2 39
+  s_36022ed6a22199::t_2114d333435257 1-4
+  s_36022ed6a22199::t_2993c7bfdda9e9 13-18,20,58,62-64,70,72-73,75,90,93-94,100,136,141-142,145
+  s_36022ed6a22199::t_ca0dccf2a6347b 19,71,82,85,91,143-144
+src/components/app/routes/observatory/components/seismic/async.ts
+  s_36022ed6a22199::t_2993c7bfdda9e9 1-7
+framework/runtime/__tests__/statechart-view.test.tsx
+  s_36022ed6a22199::t_4b3beaffa4af3f 61
+  s_36022ed6a22199::t_2114d333435257 19
+  s_36022ed6a22199::t_88152580a312b2 10-18,20-49,68-71
+  s_36022ed6a22199::t_dbc31ff882e38e 1-9,50-60,62-67
+framework/readme.md
+  s_2e1e73c861ea94::t_e4f1c792f11bfd 229,233-234,239-244
+framework/runtime/__tests__/queries.test.tsx
+  s_36022ed6a22199::t_1672731c37ad82 15,182-204
+framework/runtime/__tests__/statechart.test.ts
+  s_36022ed6a22199::t_19c727b6b9629d 4-9,82-88,97-103,112-118
+src/components/root/components/toasts/components/notification/helpers/examples.ts
+  s_36022ed6a22199::t_691161804a03cb 1-5
+src/components/root/components/toasts/components/notification/props.ts
+  s_36022ed6a22199::t_6d8d37f632be63 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "34c8cec185f6edcd20453dfa0393ea46a7fa24a6",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_36022ed6a22199": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23912-6d76-75c2-aa63-334f56c305cd",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
