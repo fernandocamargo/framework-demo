@@ -1,0 +1,75 @@
+src/clients/frankfurter/fixtures.ts
+  s_2e1e73c861ea94::t_d71096da8eb297 1-2,42
+src/clients/frankfurter/helpers/rates.ts
+  s_2e1e73c861ea94::t_2ffcb630f3a1a8 1-14
+src/clients/memory/fixtures.ts
+  s_2e1e73c861ea94::t_c5374e21981780 1-2,54,56
+src/clients/memory/helpers/catalogue.ts
+  s_2e1e73c861ea94::t_113e18be2a5a2b 1-26
+src/components/app/routes/observatory/components/seismic/helpers/markers.ts
+  s_2e1e73c861ea94::t_02e135d8a10a72 1-65
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_2e1e73c861ea94::t_dcbc9e515c2401 5,99,120-128,193
+src/components/app/routes/observatory/components/trams/helpers/markers.ts
+  s_2e1e73c861ea94::t_38bcca806bfbe0 1-17
+src/components/app/routes/observatory/components/trams/render.tsx
+  s_2e1e73c861ea94::t_8eb346de134416 2,16
+src/components/app/routes/report/async.ts
+  s_2e1e73c861ea94::t_143ec01d53d07c 1-2,11
+src/components/app/routes/report/components/quote/props.ts
+  s_2e1e73c861ea94::t_8888bcfcbe9711 1-15
+src/components/app/routes/report/components/quote/render.tsx
+  s_2e1e73c861ea94::t_ed79dac025b9a3 1-36
+src/components/app/routes/report/components/quote/stage.tsx
+  s_2e1e73c861ea94::t_efc439c4873869 1-9
+src/components/app/routes/report/components/quote/types.ts
+  s_2e1e73c861ea94::t_3c1eb104791a8b 1-5
+src/components/app/routes/report/components/trades/components/trade/props.ts
+  s_2e1e73c861ea94::t_7b696af3cbbbe5 1-14
+src/components/app/routes/report/components/trades/components/trade/render.tsx
+  s_2e1e73c861ea94::t_7338639830543f 1-36
+src/components/app/routes/report/components/trades/components/trade/stage.tsx
+  s_2e1e73c861ea94::t_0c513d3ecf31cc 1-12
+src/components/app/routes/report/components/trades/components/trade/types.ts
+  s_2e1e73c861ea94::t_bc0a33cd2a3293 1-6
+src/components/app/routes/report/components/trades/helpers/rows.ts
+  s_2e1e73c861ea94::t_e841b990dd6036 1-10
+src/components/app/routes/report/components/trades/render.tsx
+  s_2e1e73c861ea94::t_d53093323a8e02 1-2,24
+src/components/app/routes/report/helpers/places.ts
+  s_2e1e73c861ea94::t_443eaa2d290a8c 1-30
+src/components/app/routes/report/helpers/quotes.ts
+  s_2e1e73c861ea94::t_84f33961152527 1-46
+src/components/app/routes/report/helpers/rows.ts
+  s_2e1e73c861ea94::t_9689820ada59fa 1-51
+src/components/app/routes/report/helpers/summary/index.ts
+  s_2e1e73c861ea94::t_90deac51abfdac 3-9,22,24
+src/components/app/routes/report/helpers/summary/rows.ts
+  s_2e1e73c861ea94::t_434eaee4381a95 1-33
+src/components/app/routes/report/placeholder.tsx
+  s_2e1e73c861ea94::t_0fb2a684994695 1-2,11
+src/components/app/routes/report/props.ts
+  s_2e1e73c861ea94::t_beed711f06d9f8 3-4,15,29,32-34,38,43-51,53
+src/components/app/routes/report/render.tsx
+  s_2e1e73c861ea94::t_cdbccf1c6f6bc8 2-7,19,64,79,85,91
+src/services/earthquakes/helpers/origins.ts
+  s_2e1e73c861ea94::t_d3159f3f3e5f32 1-8
+src/services/earthquakes/index.ts
+  s_2e1e73c861ea94::t_5abd1701ebf142 7,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b30b6309da2f75b3c10b3cff0b59bf41add0e726",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
