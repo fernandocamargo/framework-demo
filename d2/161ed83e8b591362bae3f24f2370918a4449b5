@@ -1,0 +1,25 @@
+src/components/app/routes/observatory/components/seismic/constants.ts
+  s_0687d95c26b922::t_e9a96499bca746 1
+src/components/app/routes/observatory/components/trams/components/map/constants.ts
+  s_0687d95c26b922::t_e9a96499bca746 1
+  s_0687d95c26b922::t_84ff6fc714970d 3
+e2e/observatory.spec.ts
+  s_0687d95c26b922::t_e9a96499bca746 69-72,81-84,86,88
+  s_0687d95c26b922::t_19ec15543c486e 85,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d2161ed83e8b591362bae3f24f2370918a4449b5",
+  "prompts": {},
+  "sessions": {
+    "s_0687d95c26b922": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23966-eb3e-7770-9ba6-acafb28db5ff",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
