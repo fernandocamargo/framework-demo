@@ -1,0 +1,19 @@
+src/components/app/routes/report/components/trades/components/trade/stage.tsx
+  s_184b7d12e04286::t_f3314c45969a8c 2,5-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "26cee2cf0a6ff340c660699a595d3c24f7fc5397",
+  "prompts": {},
+  "sessions": {
+    "s_184b7d12e04286": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23cdd-eecb-7ba2-89be-6aff4080dda6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
