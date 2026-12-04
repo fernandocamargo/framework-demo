@@ -1,21 +1,35 @@
 .agents/skills/statecharts/SKILL.md
   s_2e1e73c861ea94::t_60bbf5cac1057e 1-19
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 1-19
 AGENTS.md
   s_2e1e73c861ea94::t_9e49f4522a81b6 1-5
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 1-5
 CLAUDE.md
   s_2e1e73c861ea94::t_75c95ce1019b54 1
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 1
 package.json
   s_2e1e73c861ea94::t_1562dd2e845cd0 19,21-22
+  s_5e1f6befa4cd8a::t_fd330947c8ad8e 19
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 21-22
 src/components/app/routes/observatory/components/seismic/state.test.ts
   s_2e1e73c861ea94::t_7f9e015bbfe7e9 3-5,9,143-243
+  s_5e1f6befa4cd8a::t_61acabfdaf5990 3,5,9,143,147-148,153-155,157-163,165-172,174-175,177-189,191-193,195-203,205-209,211-221,223-241
+  s_5e1f6befa4cd8a::t_744f0cf446065e 4,144-146,149-152,156,164,173,176,194,210,222
+  s_78fc1794bb8644::t_edebce2b91b1d4 190,204,242-243
 tools/check-paths.test.ts
   s_2e1e73c861ea94::t_9d7c40fe1ebee1 29,31-33,42,50
+  s_5e1f6befa4cd8a::t_ea5a9e8719800b 29,31-33,42,50
 tools/check-paths.ts
   s_2e1e73c861ea94::t_4df51be49fb263 3-8,26
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 3-8,26
 tools/check-state-tests.test.ts
   s_2e1e73c861ea94::t_b60586e1900d63 1-49
+  s_5e1f6befa4cd8a::t_ea5a9e8719800b 1-26,28-49
+  s_5e1f6befa4cd8a::t_57fae2b89b9e9a 27
 tools/check-state-tests.ts
   s_2e1e73c861ea94::t_5225db991a4b98 1-37
+  s_5e1f6befa4cd8a::t_fed8cbee8c3630 1-17,19-31,34-37
+  s_5e1f6befa4cd8a::t_744f0cf446065e 18,32-33
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -28,6 +42,22 @@ tools/check-state-tests.ts
         "tool": "claude",
         "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
         "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_5e1f6befa4cd8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ee5c-36b2-7a31-91e1-e317508590a3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_78fc1794bb8644": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241f6-c8da-7ef1-bfd0-eee5b0d790c5",
+        "model": "gpt-6.1-sol"
       },
       "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
     }
