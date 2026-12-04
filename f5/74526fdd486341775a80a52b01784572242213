@@ -1,0 +1,57 @@
+framework/microdata/write-vocabulary.ts
+  s_2e1e73c861ea94::t_b948031c3ef375 49,63,74,81,87,90,99-125
+framework/plugin/environment.ts
+  s_2e1e73c861ea94::t_c40c1ced08f6b1 82,125-143
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_bce0ea4fb75f41 104,205,362-363,574,600,688-690,744,759,775,805,1498-1500,1503,1839,1977,1985,2084,2101-2103,2220-2221,2263,2290,2512-2514,2560,2562,2564,2566,2568,2570-2571,2576,2583,2587,2590-2591,2660,2668-2670,2752,2755-2758,2762,2766,2769-2772,2778-2779,2782-2786,2792,2819,2890,2902-2907,3048-3050,3167-3178,3240,3314-3873
+framework/plugin/markers.ts
+  s_2e1e73c861ea94::t_7c1bffbe489537 562,584-608
+framework/plugin/registry.ts
+  s_2e1e73c861ea94::t_36486afd7e2730 19,58,61,175,177,188,245-246,309-400
+framework/runtime/activity.ts
+  s_2e1e73c861ea94::t_a59e6883b9c735 22,25,47-72
+framework/shared/environment/environment.ts
+  s_2e1e73c861ea94::t_9f19cf23fc2108 272-312,332,334,343,345,357,359,383,385,394
+framework/shared/environment/files.ts
+  s_2e1e73c861ea94::t_f6fa6d0d505319 34-38,45,47,58
+framework/shared/environment/handmade.ts
+  s_2e1e73c861ea94::t_dfd50eeb94e083 95-97,106
+framework/shared/environment/modes.ts
+  s_2e1e73c861ea94::t_f547e0e3bbe180 18-20,29
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_f3f20d4e7f1a47 33,207,230,235,255,436,442-443,652,657,838,1180,1246-1247,1346,1350,1403-1404,1406,1419-1420,1433-1435,1446,1465,1484,1489,1516,2015-2020,2031-2033,2043,2046-2048,2056-2058,2075-2077,2081,2098,2102,2104,2109-2110,2112-2113,2115-2117,2128,2151-2153,2155-2158,2161,2165,2168-2169,2171,2182,2184-2185,2195,2197-2200,2203,2209-2210,2212,2214-2217,2219,2222-2223,2227,2232-2236,2246-2248,2260-2261,2298-2299,2302-2551
+framework/shared/no-forbidden-hooks.mjs
+  s_2e1e73c861ea94::t_224a2ef685eacd 27,37-99
+framework/shared/routes.ts
+  s_2e1e73c861ea94::t_ee79b311653a9d 31,70-81,85
+framework/shared/session.cjs
+  s_2e1e73c861ea94::t_f06735dcca687c 61-63,93-95,115,123,125-127,134,136-163
+framework/storybook/docs.tsx
+  s_2e1e73c861ea94::t_9a1f75af4797ba 39,45,49-79
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_bded2a99eb37df 175,184-186,509,511-512,764-795
+framework/typescript/check-source.ts
+  s_2e1e73c861ea94::t_a823e3fd61094d 27,58,122-129
+framework/typescript/check.cjs
+  s_2e1e73c861ea94::t_9535e3d231deea 22,32,34,56,85-90,208-217,219-259
+framework/typescript/index.cjs
+  s_2e1e73c861ea94::t_60229123f2ce4d 114-119,122-126,194-195,210,213-215,234-235,237-240,242-243,245-247,249-250,252,254-281,283-288,290-302,304-352,354-367,369-380,382-406,424-956
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_29931c343c4c80 92,133-134,139,168,325,361-374,552,555,562,573,575,589-592,598-600,603-605,607-608,612,614-618,620-819
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f574526fdd486341775a80a52b01784572242213",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
