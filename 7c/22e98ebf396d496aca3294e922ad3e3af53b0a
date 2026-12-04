@@ -1,0 +1,25 @@
+framework/shared/consumer-hook.cjs
+  s_2e1e73c861ea94::t_66d0db5e34a5a8 103-104,110-114,116,118-119,122,127-179,237,239-240,244,248,259-260,384-399,492,494,503,513,517,528-530
+framework/shared/diagnostics.cjs
+  s_2e1e73c861ea94::t_6d6c5d0ddf11eb 49,52-86,89-92,95-102,104,106-113,121-150,239,304-309,311-316,539,564-565,567,570,578
+framework/typescript/check.cjs
+  s_2e1e73c861ea94::t_596b16cf281cf0 118-121,123-125,205-206,209-212,263-277
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_1531df339d84f5 1760-1774,1785-1795,2882-2969
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7c22e98ebf396d496aca3294e922ad3e3af53b0a",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
