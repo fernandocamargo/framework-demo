@@ -1,0 +1,91 @@
+framework/plugin/forms.ts
+  s_2e1e73c861ea94::t_28c5f54457e60e 2,50,58-65,72-73,87-116,121,152,355-373
+framework/runtime/__tests__/form-defaults.test.ts
+  s_2e1e73c861ea94::t_2d3a777449770e 1-60
+framework/runtime/__tests__/forms.test.ts
+  s_2e1e73c861ea94::t_a8c15753b486d2 2,5,8,100-146
+framework/runtime/forms.ts
+  s_2e1e73c861ea94::t_0435b9db7bc60c 86,91-94,192-207
+src/components/app/components/modal/handlers.test.ts
+  s_2e1e73c861ea94::t_e5829743c3a4aa 1-24
+src/components/app/components/modal/handlers.ts
+  s_2e1e73c861ea94::t_c04da23d040c00 4,10
+src/components/app/components/modal/helpers/navigation.ts
+  s_2e1e73c861ea94::t_5aed776444b515 7-11,15
+src/components/app/components/modal/types.ts
+  s_2e1e73c861ea94::t_133c3058ec1abf 6
+src/components/app/routes/products/routes/:id/render.tsx
+  s_2e1e73c861ea94::t_1835ff368ce926 1
+src/components/app/routes/products/routes/:id/routes/edit/async.ts
+  s_2e1e73c861ea94::t_fb6fe6192f1fc0 1-28
+src/components/app/routes/products/routes/:id/routes/edit/components/save/handlers.ts
+  s_2e1e73c861ea94::t_4f6813da823742 1
+src/components/app/routes/products/routes/:id/routes/edit/components/save/props.ts
+  s_2e1e73c861ea94::t_6a50dd9dc77a47 1-14
+src/components/app/routes/products/routes/:id/routes/edit/components/save/render.tsx
+  s_2e1e73c861ea94::t_b84ebbc8d1e2c7 1-7
+src/components/app/routes/products/routes/:id/routes/edit/components/save/shortcuts.ts
+  s_2e1e73c861ea94::t_99bfc03bc59843 1-3
+src/components/app/routes/products/routes/:id/routes/edit/components/save/types.ts
+  s_2e1e73c861ea94::t_09cf8b2bb8c41e 1-7
+src/components/app/routes/products/routes/:id/routes/edit/constants.ts
+  s_2e1e73c861ea94::t_d2738780080e2e 1
+src/components/app/routes/products/routes/:id/routes/edit/error.tsx
+  s_2e1e73c861ea94::t_ec9bca2613f6f7 1-19
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/index.ts
+  s_2e1e73c861ea94::t_e67539ca5784c9 1-10
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/schema.test.ts
+  s_2e1e73c861ea94::t_e11f921a932a0f 1-103
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/schema.ts
+  s_2e1e73c861ea94::t_6787d9edd38019 1-14
+src/components/app/routes/products/routes/:id/routes/edit/handlers.ts
+  s_2e1e73c861ea94::t_20f7ee8e1ccc87 1-33
+src/components/app/routes/products/routes/:id/routes/edit/helpers/categories.ts
+  s_2e1e73c861ea94::t_4bb474fbfa395a 1-8
+src/components/app/routes/products/routes/:id/routes/edit/helpers/product.ts
+  s_2e1e73c861ea94::t_739c1c5f52f25f 1-10
+src/components/app/routes/products/routes/:id/routes/edit/helpers/submission.ts
+  s_2e1e73c861ea94::t_cd2d84608db0b4 1-13
+src/components/app/routes/products/routes/:id/routes/edit/helpers/values.ts
+  s_2e1e73c861ea94::t_581f6ae53edcca 1-23
+src/components/app/routes/products/routes/:id/routes/edit/i18n.ts
+  s_2e1e73c861ea94::t_aca3708779d192 1-33
+src/components/app/routes/products/routes/:id/routes/edit/i18n/pt-br.json
+  s_2e1e73c861ea94::t_45f65a5a4b67b1 1-28
+src/components/app/routes/products/routes/:id/routes/edit/placeholder.tsx
+  s_2e1e73c861ea94::t_35f9a974c89e3f 1-7
+src/components/app/routes/products/routes/:id/routes/edit/props.ts
+  s_2e1e73c861ea94::t_367590870b99bf 1-11
+src/components/app/routes/products/routes/:id/routes/edit/render.tsx
+  s_2e1e73c861ea94::t_3e0225f806df15 1-181
+src/components/app/routes/products/routes/:id/routes/edit/shortcuts.test.ts
+  s_2e1e73c861ea94::t_db967942a2b0aa 1-41
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  s_2e1e73c861ea94::t_494abb30896c8c 1-251
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  s_2e1e73c861ea94::t_0bfd7af4f042a4 1-96
+src/components/app/routes/products/routes/:id/routes/edit/style.ts
+  s_2e1e73c861ea94::t_a8759e551be534 1-52
+src/components/app/routes/products/routes/:id/routes/edit/types.ts
+  s_2e1e73c861ea94::t_6eee357e2b2c87 1-3
+src/components/app/routes/products/routes/new/props.ts
+  s_2e1e73c861ea94::t_29a61dd070f52b 1
+src/components/app/routes/products/routes/new/render.tsx
+  s_2e1e73c861ea94::t_14ca28c8bf5bf3 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "09b4b5500ce9227b98cd88131ddea3d988402435",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
