@@ -1,0 +1,103 @@
+e2e/fixtures/lab.ts
+  s_2e1e73c861ea94::t_4820249b28dadf 1-32
+e2e/lab.spec.ts
+  s_2e1e73c861ea94::t_9bd01de7b61254 1-261
+src/clients/dummyjson/index.ts
+  s_2e1e73c861ea94::t_1b03fad9331634 2,15
+src/clients/dummyjson/mocks.ts
+  s_2e1e73c861ea94::t_fe0b09744b2f87 164-182,187-188
+src/components/app/components/lab/components/panel/async.ts
+  s_2e1e73c861ea94::t_1170c057b7a369 1-26
+src/components/app/components/lab/components/panel/handlers.ts
+  s_2e1e73c861ea94::t_fb78f6f8567d63 1-51
+src/components/app/components/lab/components/panel/helpers/disclosure.ts
+  s_2e1e73c861ea94::t_3711fea028e86d 1-4
+src/components/app/components/lab/components/panel/helpers/entries.ts
+  s_2e1e73c861ea94::t_72ef4636e0fafa 1-47
+src/components/app/components/lab/components/panel/helpers/examples.ts
+  s_2e1e73c861ea94::t_944b9db13bcf08 1
+src/components/app/components/lab/components/panel/i18n.ts
+  s_2e1e73c861ea94::t_0f19858a0c6529 1-39
+src/components/app/components/lab/components/panel/i18n/pt-br.json
+  s_2e1e73c861ea94::t_46cbbded78c63f 1-31
+src/components/app/components/lab/components/panel/props.ts
+  s_2e1e73c861ea94::t_75c8ef652b4ec4 1-27
+src/components/app/components/lab/components/panel/render.tsx
+  s_2e1e73c861ea94::t_6b9644dccf4e62 1-198
+src/components/app/components/lab/components/panel/style.ts
+  s_2e1e73c861ea94::t_5c027a0119f646 1-79
+src/components/app/components/lab/components/panel/types.ts
+  s_2e1e73c861ea94::t_978ef0ccfb384b 1-3
+src/components/app/components/lab/helpers/content.ts
+  s_2e1e73c861ea94::t_3c566bc0b911e0 1-44
+src/components/app/components/lab/helpers/faults.ts
+  s_2e1e73c861ea94::t_b486db8a735e6d 1-4
+src/components/app/components/lab/helpers/panel.ts
+  s_2e1e73c861ea94::t_4da1522222cdfd 1
+src/components/app/components/lab/i18n.ts
+  s_2e1e73c861ea94::t_58566fee829480 1-6
+src/components/app/components/lab/i18n/pt-br.json
+  s_2e1e73c861ea94::t_ef749c078198a4 1-5
+src/components/app/components/lab/lab.test.tsx
+  s_2e1e73c861ea94::t_83dc78db383ef1 1-172
+src/components/app/components/lab/props.ts
+  s_2e1e73c861ea94::t_0f789b70a2351c 1
+src/components/app/components/lab/render.tsx
+  s_2e1e73c861ea94::t_5569f2196e7d92 1-28
+src/components/app/components/lab/style.ts
+  s_2e1e73c861ea94::t_0365c895c546a1 1-12
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_ed9e2ec066d8f0 5,50
+src/helpers/http/index.ts
+  s_2e1e73c861ea94::t_7f9dd1d3bb9e3f 2-8,11,81-82,91-92,96-97,105-106,110,115-132,226,233,242
+src/helpers/http/lab.test.ts
+  s_2e1e73c861ea94::t_ef18675539e4b4 1-181
+src/helpers/http/lab.ts
+  s_2e1e73c861ea94::t_35cfc0c44ec67e 1-92
+src/services/auth/auth.test.ts
+  s_2e1e73c861ea94::t_e2f431906d1bcf 1-2,6-8,14,45-52,79,82,94,97,122-124,179-182,210-252
+src/services/auth/helpers/session.ts
+  s_2e1e73c861ea94::t_bf9ae3e23c6aed 1-2,5,10
+src/services/auth/index.ts
+  s_2e1e73c861ea94::t_63fa238600e896 1-6,46-51,64-86
+src/services/auth/writes.ts
+  s_2e1e73c861ea94::t_f3b2aab08e8125 1,12-15
+src/services/lab/helpers/activity.ts
+  s_2e1e73c861ea94::t_de27976823265e 1-58
+src/services/lab/index.ts
+  s_2e1e73c861ea94::t_f471212be80cba 1-4
+src/services/lab/lab.test.ts
+  s_2e1e73c861ea94::t_9b8a84db7f8ca3 1-64
+src/store/slices/lab/entries/index.ts
+  s_2e1e73c861ea94::t_64b4cadc3f6f0c 1-3
+src/store/slices/lab/entries/reducers.ts
+  s_2e1e73c861ea94::t_67e171a5df6faa 1-7
+src/store/slices/lab/helpers/session.ts
+  s_2e1e73c861ea94::t_163aaf38aa762f 1-27
+src/store/slices/lab/helpers/settings.ts
+  s_2e1e73c861ea94::t_387bcdd9e281b2 1-33
+src/store/slices/lab/lab.test.ts
+  s_2e1e73c861ea94::t_026dec3178a7de 1-48
+src/store/slices/lab/settings/index.ts
+  s_2e1e73c861ea94::t_f5b49535c57c1b 1-10
+src/store/slices/lab/settings/reducers.ts
+  s_2e1e73c861ea94::t_ba9db1f66c9c1f 1-12
+src/store/slices/lab/types.ts
+  s_2e1e73c861ea94::t_e74594fa6d4c4a 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1bf91c665d692f609ace1b5cae118200e1adfeb5",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
