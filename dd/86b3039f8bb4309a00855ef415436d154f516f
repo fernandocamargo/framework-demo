@@ -1,0 +1,67 @@
+src/components/app/routes/products/components/delete-link/acl.ts
+  s_bdec65e97e02a8::t_cc076233bcf6b8 1-7
+src/components/app/routes/products/components/delete-link/i18n.ts
+  s_bdec65e97e02a8::t_83efb0198cfb6a 1
+src/components/app/routes/products/components/delete-link/i18n/pt-br.json
+  s_bdec65e97e02a8::t_68b8a2ea4a66f0 1-3
+src/components/app/routes/products/components/delete-link/props.ts
+  s_bdec65e97e02a8::t_1c136e6e24bb27 1-5
+src/components/app/routes/products/components/delete-link/render.tsx
+  s_bdec65e97e02a8::t_3af57d6c2a743c 1-8
+src/components/app/routes/products/components/delete-link/types.ts
+  s_bdec65e97e02a8::t_309ebd8efa0879 1
+src/components/app/routes/products/components/product-row/render.test.tsx
+  s_bdec65e97e02a8::t_b253240ce4ffd7 15,33-37,65-66
+src/components/app/routes/products/components/product-row/render.tsx
+  s_bdec65e97e02a8::t_881c35ff05d4d9 4-5,18,92-97
+src/components/app/routes/products/components/product-row/style.ts
+  s_bdec65e97e02a8::t_2aa3ed513ec344 25-32
+src/components/app/routes/products/routes/:id/dialog.test.ts
+  s_bdec65e97e02a8::t_f54d9c8ce64174 53
+src/components/app/routes/products/routes/:id/helpers/routes.ts
+  s_bdec65e97e02a8::t_4e6dcf4e367ea3 4-6
+src/components/app/routes/products/routes/:id/render.tsx
+  s_bdec65e97e02a8::t_49e0cf3d59ea81 1-2,19-25
+src/components/app/routes/products/routes/:id/routes/delete/acl.ts
+  s_bdec65e97e02a8::t_e2988b6842a8a4 1-7
+src/components/app/routes/products/routes/:id/routes/delete/async.ts
+  s_bdec65e97e02a8::t_c0e6187b618422 1-17
+src/components/app/routes/products/routes/:id/routes/delete/handlers.ts
+  s_bdec65e97e02a8::t_6cd816d2003539 1-10
+src/components/app/routes/products/routes/:id/routes/delete/helpers/product.ts
+  s_bdec65e97e02a8::t_9f4c223eeb73da 1-8
+src/components/app/routes/products/routes/:id/routes/delete/i18n.ts
+  s_bdec65e97e02a8::t_1b626ea0d59b38 1-11
+src/components/app/routes/products/routes/:id/routes/delete/i18n/pt-br.json
+  s_bdec65e97e02a8::t_988cb30934a4bd 1-13
+src/components/app/routes/products/routes/:id/routes/delete/props.ts
+  s_bdec65e97e02a8::t_61004d6b8072d5 1-10
+src/components/app/routes/products/routes/:id/routes/delete/render.tsx
+  s_bdec65e97e02a8::t_56e6ce2771658b 1-67
+src/components/app/routes/products/routes/:id/routes/delete/stage.tsx
+  s_bdec65e97e02a8::t_b05a491b3cdbb6 1-16
+src/components/app/routes/products/routes/:id/routes/delete/state.test.ts
+  s_bdec65e97e02a8::t_0dafee7bbdeb8c 1-132
+src/components/app/routes/products/routes/:id/routes/delete/state.ts
+  s_bdec65e97e02a8::t_c304d30d256ec6 1-96
+src/components/app/routes/products/routes/:id/routes/delete/style.ts
+  s_bdec65e97e02a8::t_aee98e7b27eb83 1-16
+src/components/app/routes/products/routes/:id/routes/edit/render.tsx
+  s_bdec65e97e02a8::t_f9a5d2714d059c 4,15,61,157-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dd86b3039f8bb4309a00855ef415436d154f516f",
+  "prompts": {},
+  "sessions": {
+    "s_bdec65e97e02a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241f2-1111-7740-8695-28db17746328",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
