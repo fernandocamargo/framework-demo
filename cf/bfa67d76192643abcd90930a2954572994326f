@@ -1,0 +1,39 @@
+src/components/app/components/modal/handlers.test.ts
+  s_2e1e73c861ea94::t_ab9fceffbb65cb 16
+src/components/app/components/modal/handlers.ts
+  s_2e1e73c861ea94::t_8eed27448f919a 4,6
+src/components/app/components/modal/helpers/navigation.ts
+  s_2e1e73c861ea94::t_f9504dbb24f3af 16,19
+src/components/app/components/modal/modal.test.tsx
+  s_2e1e73c861ea94::t_0d2c8007416cdf 13-16,182-236
+src/components/app/components/modal/props.ts
+  s_2e1e73c861ea94::t_035641ad3097da 3-25
+src/components/app/routes/orders/routes/:id/dialog.test.ts
+  s_2e1e73c861ea94::t_0abbfbe99c8a97 32,39
+src/components/app/routes/products/routes/:id/dialog.test.ts
+  s_2e1e73c861ea94::t_52ecadd944a0b7 30,35
+src/components/app/routes/products/routes/:id/routes/delete/state.test.ts
+  s_2e1e73c861ea94::t_74b8933fd50d28 165
+src/components/app/routes/products/routes/:id/routes/delete/state.ts
+  s_2e1e73c861ea94::t_1edeefbde22e72 37
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  s_2e1e73c861ea94::t_9cc1cd59b8e5b8 102
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  s_2e1e73c861ea94::t_adf2f78d77ea5d 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cfbfa67d76192643abcd90930a2954572994326f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
