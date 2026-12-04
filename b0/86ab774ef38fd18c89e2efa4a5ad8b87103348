@@ -1,0 +1,36 @@
+e2e/report-export.spec.ts
+  h_13ef50dd902405 1-102
+src/components/app/routes/report/components/export/bundle.test.ts
+  h_13ef50dd902405 1-81
+src/components/app/routes/report/components/export/handlers.ts
+  h_13ef50dd902405 1-14
+src/components/app/routes/report/components/export/helpers.test.ts
+  h_13ef50dd902405 1-149
+src/components/app/routes/report/components/export/helpers/index.ts
+  h_13ef50dd902405 1-65
+src/components/app/routes/report/components/export/i18n.ts
+  h_13ef50dd902405 1-11
+src/components/app/routes/report/components/export/i18n/pt-br.json
+  h_13ef50dd902405 1-9
+src/components/app/routes/report/components/export/props.ts
+  h_13ef50dd902405 1-28
+src/components/app/routes/report/components/export/render.tsx
+  h_13ef50dd902405 1-15
+src/components/app/routes/report/components/export/stage.tsx
+  h_13ef50dd902405 1-7
+src/components/app/routes/report/components/export/types.ts
+  h_13ef50dd902405 1-13
+src/components/app/routes/report/render.tsx
+  h_13ef50dd902405 1-2,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b086ab774ef38fd18c89e2efa4a5ad8b87103348",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
