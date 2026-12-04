@@ -1,0 +1,57 @@
+e2e/cancellation.spec.ts
+  s_2e1e73c861ea94::t_d35dccc1770924 1-121
+e2e/fixtures/cancellation-shared.html
+  s_2e1e73c861ea94::t_5891aa7d4c549f 1-49
+e2e/fixtures/cancellation.ts
+  s_2e1e73c861ea94::t_002f817050bc3b 1-39
+src/components/app/routes/orders/components/ledger/async.ts
+  s_2e1e73c861ea94::t_db9ab27cc58c50 8-9
+src/components/app/routes/orders/components/regions/async.ts
+  s_2e1e73c861ea94::t_21211e08fb93ab 7-8
+src/components/app/routes/orders/routes/:id/components/detail/async.ts
+  s_2e1e73c861ea94::t_d48493cb05d9d9 6-7
+src/components/app/routes/orders/routes/:id/dialog.test.ts
+  s_2e1e73c861ea94::t_ddae8e5f3691e8 15,20,22
+src/components/app/routes/products/async.ts
+  s_2e1e73c861ea94::t_6f29393491f403 8-9
+src/components/app/routes/products/components/results/async.ts
+  s_2e1e73c861ea94::t_e1b60fcb0dab0c 5-6
+src/components/app/routes/products/routes/:id/components/detail/async.ts
+  s_2e1e73c861ea94::t_4d09cd1833d8dd 6-7
+src/components/app/routes/products/routes/:id/components/reviews/async.ts
+  s_2e1e73c861ea94::t_5d8a88d32e6dae 6-7
+src/components/app/routes/products/routes/:id/routes/delete/state.test.ts
+  s_2e1e73c861ea94::t_09df27b83f2f5d 53,91-94
+src/components/app/routes/products/routes/:id/routes/edit/async.ts
+  s_2e1e73c861ea94::t_e53f0dd745c18d 10-11
+src/components/app/routes/products/routes/:id/routes/edit/components/category/async.ts
+  s_2e1e73c861ea94::t_00346da0ed1e34 5-6
+src/components/app/routes/stock/async.ts
+  s_2e1e73c861ea94::t_33e044670f78b1 5,7-10
+src/services/orders/index.ts
+  s_2e1e73c861ea94::t_3e5818aa86d195 13,17,21,34-37,41
+src/services/orders/orders.test.ts
+  s_2e1e73c861ea94::t_c50343308604c2 1,8-10,43-99
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_6e7f4880623dca 20,31,47,60,63,72,75,88,91,103-104
+src/services/products/products.test.ts
+  s_2e1e73c861ea94::t_2e1ce915934a3b 51-71
+src/services/products/reads.test.ts
+  s_2e1e73c861ea94::t_5e97a9bda6d9df 9-11,14,76-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dbc8f9277bf3fdc629f56006cfa7de1897517570",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
