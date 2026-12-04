@@ -1,0 +1,25 @@
+e2e/orders.spec.ts
+  s_2e1e73c861ea94::t_b00dfe5265a6de 177-179
+e2e/product-delete.spec.ts
+  s_2e1e73c861ea94::t_557e627f5ab61a 132
+e2e/products.spec.ts
+  s_2e1e73c861ea94::t_c98f26cd672a86 260
+src/components/app/components/flags/flags.test.tsx
+  s_2e1e73c861ea94::t_33aae0badadf33 14,29-30,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "381348c7ba3dbf188bd676107be8a10274f5bf95",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
