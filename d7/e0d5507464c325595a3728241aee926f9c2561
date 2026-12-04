@@ -1,0 +1,41 @@
+framework/plugin/forms.ts
+  s_2e1e73c861ea94::t_23a34d0c17b73a 2,50,58-65,72-73,87-116,121,152,355-373
+framework/runtime/__tests__/forms.test.ts
+  s_2e1e73c861ea94::t_aa181fea805ae9 2,5,8,100-146
+framework/runtime/forms.ts
+  s_2e1e73c861ea94::t_8b20c09482cdf4 86,91-94,192-207
+src/components/app/components/modal/handlers.ts
+  s_2e1e73c861ea94::t_8ddc7c89ad6d13 4,10
+src/components/app/components/modal/helpers/navigation.ts
+  s_2e1e73c861ea94::t_60ac04c31a13cf 7-11,15
+src/components/app/components/modal/types.ts
+  s_2e1e73c861ea94::t_6d25db9ffb9720 6
+src/components/app/routes/products/routes/:id/render.tsx
+  s_2e1e73c861ea94::t_c65c7bcca0dbb7 1
+src/services/products/helpers/stock.ts
+  s_2e1e73c861ea94::t_e2eaedafcb2924 1-7,11-12,14,19
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_758301bfec1af6 12,110-127
+src/services/products/types.ts
+  s_2e1e73c861ea94::t_34750e5a458c61 48-55
+src/services/products/writes.test.ts
+  s_2e1e73c861ea94::t_502e358982aa8e 2-4,7,20-27,56-136
+src/services/products/writes.ts
+  s_2e1e73c861ea94::t_6f60eeca34765f 2,12-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d7e0d5507464c325595a3728241aee926f9c2561",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
