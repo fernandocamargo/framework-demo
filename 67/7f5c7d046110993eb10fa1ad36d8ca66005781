@@ -1,0 +1,44 @@
+framework/typescript/check.test.cjs
+  s_0439194963a60d::t_bbf9a8ce1bf48c 1768
+  s_0439194963a60d::t_6ef1b439d15855 1761-1767,1769-1771,1773-1774
+  s_0439194963a60d::t_f45b2f7b69a27e 1772
+  s_0439194963a60d::t_9eb29740fbc6e8 1786-1794
+  s_0439194963a60d::t_7a4532075c1850 2889,2912,2917,2957,2959,2961,2963
+  s_0439194963a60d::t_ac2efb4396c023 1760,1785,1795,2882-2888,2890-2911,2913-2916,2918-2933,2938-2956,2958,2960,2962,2964-2969
+  s_0439194963a60d::t_b36c0e803eb4a1 2934-2937
+framework/typescript/check.cjs
+  s_0439194963a60d::t_ac2efb4396c023 118-121,123-125,205-206,209-212,263-277
+framework/shared/consumer-hook.cjs
+  s_0439194963a60d::t_961b35d1f5f33f 384-398
+  s_0439194963a60d::t_9eb29740fbc6e8 118-119,122,127-158,179,517,528-530
+  s_2e1e73c861ea94::t_292c8576f57e15 103-104,110-114,116,159-178,237,239-240,244,248,259-260,399,492,494,503,513
+framework/shared/diagnostics.cjs
+  s_0439194963a60d::t_ac2efb4396c023 98-102,104,106-113,121-130,132-148,567
+  s_0439194963a60d::t_9eb29740fbc6e8 65-86,306-309,311-313
+  s_0439194963a60d::t_7a4532075c1850 131
+  s_2e1e73c861ea94::t_4ee4f2a0bb50ac 49,52-64,89-92,95-97,149-150,239,304-305,314-316,539,564-565,570,578
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "677f5c7d046110993eb10fa1ad36d8ca66005781",
+  "prompts": {},
+  "sessions": {
+    "s_0439194963a60d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24038-175a-7b32-b157-d941d601b7c1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
