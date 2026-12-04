@@ -1,0 +1,21 @@
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  s_2e1e73c861ea94::t_312077fceac9ec 11,113,164-172,174,176-180,185,187-198,200,202-205,208-209,221-222
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  s_2e1e73c861ea94::t_e3df99da554ccd 3,17,21,40-46,82,87,103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b79679ae4c115d8d45fb104d1c2db2c180bc47b1",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
