@@ -1,0 +1,21 @@
+package-lock.json
+  s_2e1e73c861ea94::t_7c8efc66f342bd 25,51,5203-5212,7294,9414-9419
+package.json
+  s_2e1e73c861ea94::t_b519b896ce02ac 46,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b5aea7ff9698f23b279ca63cc8bb0038f065836e",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
