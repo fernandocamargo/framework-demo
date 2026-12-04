@@ -1,0 +1,16 @@
+framework/plugin/hot.test.ts
+  h_13ef50dd902405 24,1759-1784
+framework/plugin/index.ts
+  h_13ef50dd902405 19,27,43-48,2035-2086,2999-3004,3295-3298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "caa1a1d5a20eb8a78e9bef3058c06f870b064fd2",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
