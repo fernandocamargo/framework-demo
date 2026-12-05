@@ -1,0 +1,25 @@
+e2e/fixtures/microdata.ts
+  s_2e1e73c861ea94::t_d08f8335bec82c 1-32
+e2e/fixtures/tour.ts
+  s_2e1e73c861ea94::t_1d937aa0f96cec 1
+e2e/lab.spec.ts
+  s_2e1e73c861ea94::t_0418c765ff1634 5,215,220
+e2e/microdata.spec.ts
+  s_2e1e73c861ea94::t_5fbadc68e9b533 1-240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a6135b53bbae61e97ef9eb86bfdd999eea125cf7",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
