@@ -1,0 +1,26 @@
+framework/plugin/acl.ts
+  h_13ef50dd902405 5,9-15,43-48,58,60,73-74,79-80
+framework/runtime/__tests__/compiled-folder.test.tsx
+  h_13ef50dd902405 114,2792-2868
+framework/runtime/acl.ts
+  h_13ef50dd902405 3-4,7-9
+src/components/app/components/session/session.test.tsx
+  h_13ef50dd902405 3-4,12-13,118-213
+src/services/auth/auth.test.ts
+  h_13ef50dd902405 74-78,148,152,156,182
+src/services/auth/index.ts
+  h_13ef50dd902405 10,24-25
+src/services/auth/writes.ts
+  h_13ef50dd902405 1,6,10,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "133abc460fb315446827743b0a21711fd3e676f1",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
