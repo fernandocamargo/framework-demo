@@ -1,0 +1,41 @@
+.storybook/main.ts
+  s_2e1e73c861ea94::t_27c8cf065afd53 28-32
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_04433a0fb219ab 64,68,1135-1136,2130-2131,2143,2148,2204-2205,2212,2217,2254-2255,2258,2272,2332-2333,2345,2350,2383,2396,2441-2442,2458-2463,2468,2516-2517,2541,2546,2581,2601,2633-2634,2641,2646,2674,2693,3128,3131,3134,3139,3344-3345
+framework/runtime/__tests__/forms.test.ts
+  s_2e1e73c861ea94::t_2cc217d60b718d 88,90-92
+framework/runtime/__tests__/operations.test.tsx
+  s_2e1e73c861ea94::t_851042e02063d0 75,79,110,114,127
+framework/storybook/ready.ts
+  s_2e1e73c861ea94::t_6657bac0c2b9eb 1
+package-lock.json
+  s_2e1e73c861ea94::t_38acbd9bbbc128 50-53,55,81,709,722,734,3019-3021,3036-3038,3053-3055,3070-3072,3087-3089,3104-3106,3121-3123,3138-3140,3145-3147,3158-3160,3165-3167,3178-3180,3185-3187,3198-3200,3205-3207,3218-3220,3225-3227,3238-3240,3245-3247,3258-3260,3265-3267,3278-3280,3285-3287,3298-3300,3315-3317,3332-3334,3349-3351,4865-4881,4883-4885,4891-4892,4900-4901,4910-4912,4925,4941-4943,4951-4952,4973-4975,4983-4990,4999,5002,5008-5010,5014-5015,5022-5029,5032-5038,5123,5377-5378,6340,6366,6419-6428,7040-7043,7047-7049,7052,7073,7128-7129,9908,10497-10499,10503,10509,10512-10530,10534-10536,10540,11038,11285-11286,11875-11877,11884-11885,11895-11896
+package.json
+  s_2e1e73c861ea94::t_ea46913e09e62b 29,75-78,80,106
+src/components/app/components/session/session.test.tsx
+  s_2e1e73c861ea94::t_be05f5a36291dd 141,143
+src/components/app/routes/products/components/product-row/render.test.tsx
+  s_2e1e73c861ea94::t_a6f7c5dbf85dec 31,36
+src/components/app/routes/report/render.test.tsx
+  s_2e1e73c861ea94::t_5d2fe22b9dd110 40-41,44-45
+src/services/orders/orders.test.ts
+  s_2e1e73c861ea94::t_84154fd105b544 83-84
+tsconfig.json
+  s_2e1e73c861ea94::t_dec218690a2868 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bdca8cb1cdeb91076031b508155dba931dfbc2cc",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
