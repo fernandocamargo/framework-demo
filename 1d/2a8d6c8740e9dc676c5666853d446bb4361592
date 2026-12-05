@@ -1,0 +1,59 @@
+framework/plugin/acl.ts
+  s_2e1e73c861ea94::t_d2c8f9c867f472 5,9,44,55-63,87-97
+framework/plugin/bundle.test.ts
+  s_2e1e73c861ea94::t_a0696d07ca7058 1744-1819
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_70cc1f9ffac563 10,26
+framework/plugin/hot.test.ts
+  s_2e1e73c861ea94::t_0ed3362b60df4a 353
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_ba601e707d0fcb 74-78,1381,1425-1428,1464-1482,1809,1883-2014,2028,2035,2194-2212,2214,3423-3430,3880-3891,3899-3900,3904-3905
+framework/plugin/interim.ts
+  s_2e1e73c861ea94::t_a0f928daa097c6 1-575
+framework/plugin/services.ts
+  s_2e1e73c861ea94::t_b1c388ab5da374 24,738
+framework/plugin/types.ts
+  s_2e1e73c861ea94::t_a4c32139dd6850 62,83
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_ef5462505746a6 33,43,196,246-256,264,266,3285-3372
+framework/runtime/__tests__/skins.test.ts
+  s_2e1e73c861ea94::t_20bd0ccaf5d425 21,220-221
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_7e8ceaa36a1066 56
+framework/runtime/interim.ts
+  s_2e1e73c861ea94::t_ada61252feb6f4 1-31
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_f4d506a5b1dd72 14,16,29-30,32,61-62
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_74759020dc4c06 8,109-117,463,470
+src/components/app/components/session/mocks.ts
+  s_2e1e73c861ea94::t_ba3c0315744378 1
+src/components/app/components/session/placeholder.tsx
+  s_2e1e73c861ea94::t_dcf5945db4f410 1
+src/components/app/components/session/session.test.tsx
+  s_2e1e73c861ea94::t_1ad1cd250e0c06 24,35,51-53,217-246
+src/components/app/routes/products/components/results/placeholder.tsx
+  s_2e1e73c861ea94::t_4d9278b351f8c0 1
+src/components/app/routes/products/components/results/results.test.tsx
+  s_2e1e73c861ea94::t_4dde118eb21b22 21,35,55-57,64-68,116-156
+src/services/auth/mocks.ts
+  s_2e1e73c861ea94::t_0675bce96496ba 1-47
+src/services/products/mocks.ts
+  s_2e1e73c861ea94::t_bcaddafd49f85a 1-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1d2a8d6c8740e9dc676c5666853d446bb4361592",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
