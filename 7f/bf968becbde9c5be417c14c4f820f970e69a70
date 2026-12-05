@@ -1,0 +1,33 @@
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_2651751887f239 3379-3417
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_9e17cae5246d64 114
+src/services/earthquakes/mocks.test.ts
+  s_2e1e73c861ea94::t_9f657115023477 1-31
+src/services/earthquakes/mocks.ts
+  s_2e1e73c861ea94::t_41d9036340b46d 1-58
+src/services/trades/mocks.test.ts
+  s_2e1e73c861ea94::t_30ea5de9464156 1-11
+src/services/trades/mocks.ts
+  s_2e1e73c861ea94::t_9e54a4470f9847 1-18
+src/services/trams/mocks.test.ts
+  s_2e1e73c861ea94::t_c0f2915bf12331 1-11
+src/services/trams/mocks.ts
+  s_2e1e73c861ea94::t_fe4299790b3111 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7fbf968becbde9c5be417c14c4f820f970e69a70",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
