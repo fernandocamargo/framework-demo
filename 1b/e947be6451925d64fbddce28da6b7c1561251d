@@ -1,0 +1,79 @@
+e2e/fixtures/tour.ts
+  s_2e1e73c861ea94::t_9d7f9a25eaaf26 1-22
+e2e/tour.spec.ts
+  s_2e1e73c861ea94::t_571ecc036579c5 1-241
+src/components/app/components/tour/components/panel/async.ts
+  s_2e1e73c861ea94::t_c4e104f74d2072 1-15
+src/components/app/components/tour/components/panel/handlers.ts
+  s_2e1e73c861ea94::t_8b5f8161261873 1-14
+src/components/app/components/tour/components/panel/helpers/examples.ts
+  s_2e1e73c861ea94::t_5efa1f11203980 1
+src/components/app/components/tour/components/panel/helpers/flags.ts
+  s_2e1e73c861ea94::t_a95483dbd23cd9 1-5
+src/components/app/components/tour/components/panel/helpers/problem.ts
+  s_2e1e73c861ea94::t_d27560b3424d23 1-2
+src/components/app/components/tour/components/panel/helpers/restore.ts
+  s_2e1e73c861ea94::t_364e18a3235fe8 1-12
+src/components/app/components/tour/components/panel/helpers/step.ts
+  s_2e1e73c861ea94::t_4b67464b8819e8 1-16
+src/components/app/components/tour/components/panel/i18n.ts
+  s_2e1e73c861ea94::t_241c4145bf90e8 1-58
+src/components/app/components/tour/components/panel/i18n/pt-br.json
+  s_2e1e73c861ea94::t_b0795fe9fd54ea 1-34
+src/components/app/components/tour/components/panel/props.ts
+  s_2e1e73c861ea94::t_55b47e738bf3fa 1-32
+src/components/app/components/tour/components/panel/render.tsx
+  s_2e1e73c861ea94::t_6edbdf437d45a9 1-88
+src/components/app/components/tour/components/panel/shortcuts.ts
+  s_2e1e73c861ea94::t_ca3583a7601479 1-10
+src/components/app/components/tour/components/panel/state.test.ts
+  s_2e1e73c861ea94::t_afe664daa7ae45 1-250
+src/components/app/components/tour/components/panel/state.ts
+  s_2e1e73c861ea94::t_729b6649a741f8 1-219
+src/components/app/components/tour/components/panel/style.ts
+  s_2e1e73c861ea94::t_1e4b7043ff1b21 1-52
+src/components/app/components/tour/components/panel/types.ts
+  s_2e1e73c861ea94::t_5bdc49d79cee41 1-15
+src/components/app/components/tour/constants.ts
+  s_2e1e73c861ea94::t_889e6ccfd57626 1-2
+src/components/app/components/tour/handlers.ts
+  s_2e1e73c861ea94::t_68d285ce9d0dcd 1-15
+src/components/app/components/tour/i18n.ts
+  s_2e1e73c861ea94::t_354e6c72582d5c 1-4
+src/components/app/components/tour/i18n/pt-br.json
+  s_2e1e73c861ea94::t_a35a3532830722 1-4
+src/components/app/components/tour/props.ts
+  s_2e1e73c861ea94::t_f10943cf1b6aee 1-3
+src/components/app/components/tour/render.tsx
+  s_2e1e73c861ea94::t_4c2eb0df8624fe 1-17
+src/components/app/components/tour/shortcuts.ts
+  s_2e1e73c861ea94::t_bb8531f289e076 1-9
+src/components/app/components/tour/state.test.ts
+  s_2e1e73c861ea94::t_373fc19245d933 1-36
+src/components/app/components/tour/state.ts
+  s_2e1e73c861ea94::t_a54744d7883780 1-9
+src/components/app/components/tour/tour.test.tsx
+  s_2e1e73c861ea94::t_bbcebdc1c3958e 1-97
+src/components/app/render.tsx
+  s_2e1e73c861ea94::t_6ba8eb33954817 9,52
+tools/eslint/no-i18n-in-props.mjs
+  s_2e1e73c861ea94::t_6931a78e363293 14-31,56-61
+tools/eslint/no-i18n-in-props.test.mjs
+  s_2e1e73c861ea94::t_c16f19e3004a11 24-27,37-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1be947be6451925d64fbddce28da6b7c1561251d",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
