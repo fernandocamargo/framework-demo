@@ -1,0 +1,25 @@
+framework/plugin/hot.test.ts
+  s_2e1e73c861ea94::t_2e44c63b1ff182 325,409-416
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_fcc588226eabac 1459-1464
+framework/runtime/__tests__/boundary.test.tsx
+  s_2e1e73c861ea94::t_5a358c1d16a197 1-73
+framework/runtime/boundary.tsx
+  s_2e1e73c861ea94::t_9ba5810fd198ed 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9277eb1d67e0d2b1d555727e7d706ba19ee66c87",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
