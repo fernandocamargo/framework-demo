@@ -1,0 +1,39 @@
+e2e/cancellation.spec.ts
+  s_2e1e73c861ea94::t_06fcd327b30264 75-76,79,90
+framework/plugin/acl.ts
+  s_2e1e73c861ea94::t_17b4a2ae623aed 11,64,68-69
+framework/plugin/activation.test.ts
+  s_2e1e73c861ea94::t_bcd7dc19bebe04 790
+framework/plugin/services.test.ts
+  s_2e1e73c861ea94::t_17a64584f25685 12,23,29-114,703-710
+framework/plugin/services.ts
+  s_2e1e73c861ea94::t_66cf137b417fd2 99-167,396,500,572-611,708,746,761-763,1245,1253
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_1286091e19ec43 42,50-51,58-111,171,193,2904-2919,2988-2993
+framework/runtime/__tests__/operations.test.tsx
+  s_2e1e73c861ea94::t_4d4abcadc6b5c9 1-246
+framework/runtime/acl.ts
+  s_2e1e73c861ea94::t_fd5f4bd576497f 5
+framework/runtime/operations.ts
+  s_2e1e73c861ea94::t_1d2c71a679a444 1-54
+framework/runtime/queries.ts
+  s_2e1e73c861ea94::t_0d8b878057a0b3 28,31,33
+framework/runtime/writes.ts
+  s_2e1e73c861ea94::t_f4d994ee869f9d 24,43-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "997f62ee16f8bc3c03601e52c0c109f27ab0f7c5",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
