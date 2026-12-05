@@ -1,0 +1,99 @@
+e2e/bulk-price.spec.ts
+  s_2e1e73c861ea94::t_06cce8943cf01b 1-179
+src/components/app/routes/products/components/bulk-price-link/acl.ts
+  s_2e1e73c861ea94::t_b0dee85ac88cf8 1-5
+src/components/app/routes/products/components/bulk-price-link/i18n.ts
+  s_2e1e73c861ea94::t_e3f748e940bc46 1
+src/components/app/routes/products/components/bulk-price-link/i18n/pt-br.json
+  s_2e1e73c861ea94::t_27d89e15bbe06c 1-3
+src/components/app/routes/products/components/bulk-price-link/props.ts
+  s_2e1e73c861ea94::t_3e789a517db381 1-3
+src/components/app/routes/products/components/bulk-price-link/render.tsx
+  s_2e1e73c861ea94::t_917c0bbea38dba 1-8
+src/components/app/routes/products/components/bulk-price-link/types.ts
+  s_2e1e73c861ea94::t_532383439ed1af 1
+src/components/app/routes/products/components/results/render.tsx
+  s_2e1e73c861ea94::t_bafcc798532ff1 1,29-31
+src/components/app/routes/products/routes/bulk-price/acl.ts
+  s_2e1e73c861ea94::t_de3e2faa19ae8c 1-5
+src/components/app/routes/products/routes/bulk-price/async.ts
+  s_2e1e73c861ea94::t_d978b9aa08b08f 1-30
+src/components/app/routes/products/routes/bulk-price/components/action/handlers.ts
+  s_2e1e73c861ea94::t_20e293b6d73e07 1
+src/components/app/routes/products/routes/bulk-price/components/action/props.ts
+  s_2e1e73c861ea94::t_44af425e1ba605 1-7
+src/components/app/routes/products/routes/bulk-price/components/action/render.test.tsx
+  s_2e1e73c861ea94::t_a51845be5ace82 1-76
+src/components/app/routes/products/routes/bulk-price/components/action/render.tsx
+  s_2e1e73c861ea94::t_a6f3ca048218a7 1-11
+src/components/app/routes/products/routes/bulk-price/components/action/shortcuts.ts
+  s_2e1e73c861ea94::t_90bd863a1325ef 1-3
+src/components/app/routes/products/routes/bulk-price/components/action/types.ts
+  s_2e1e73c861ea94::t_1b5573bc78878e 1-7
+src/components/app/routes/products/routes/bulk-price/forms/change/index.ts
+  s_2e1e73c861ea94::t_4c24cc95212071 1-17
+src/components/app/routes/products/routes/bulk-price/forms/change/schema.ts
+  s_2e1e73c861ea94::t_dc0e750e0d7e45 1-17
+src/components/app/routes/products/routes/bulk-price/handlers.ts
+  s_2e1e73c861ea94::t_0eb1d7c87863c9 1-66
+src/components/app/routes/products/routes/bulk-price/helpers/flow.ts
+  s_2e1e73c861ea94::t_5da9f9bedaf061 1-135
+src/components/app/routes/products/routes/bulk-price/helpers/submission.ts
+  s_2e1e73c861ea94::t_e3ef6f8e33fd63 1-19
+src/components/app/routes/products/routes/bulk-price/helpers/view.ts
+  s_2e1e73c861ea94::t_681245fa0b07a7 1-85
+src/components/app/routes/products/routes/bulk-price/i18n.ts
+  s_2e1e73c861ea94::t_a0c14e59675ea2 1-65
+src/components/app/routes/products/routes/bulk-price/i18n/pt-br.json
+  s_2e1e73c861ea94::t_4c659358aadd31 1-48
+src/components/app/routes/products/routes/bulk-price/props.ts
+  s_2e1e73c861ea94::t_230e95e682cee8 1-9
+src/components/app/routes/products/routes/bulk-price/render.test.tsx
+  s_2e1e73c861ea94::t_a5c3a0a8bd8644 1-104
+src/components/app/routes/products/routes/bulk-price/render.tsx
+  s_2e1e73c861ea94::t_ef5db4cbebda62 1-301
+src/components/app/routes/products/routes/bulk-price/rule.test.ts
+  s_2e1e73c861ea94::t_cda1b4096692e4 1-47
+src/components/app/routes/products/routes/bulk-price/rule.ts
+  s_2e1e73c861ea94::t_881212373a659a 1-18
+src/components/app/routes/products/routes/bulk-price/state.test.ts
+  s_2e1e73c861ea94::t_ae138a59af467e 1-326
+src/components/app/routes/products/routes/bulk-price/state.ts
+  s_2e1e73c861ea94::t_d696ad8aab8a86 1-315
+src/components/app/routes/products/routes/bulk-price/style.ts
+  s_2e1e73c861ea94::t_aa3d46fddfd1f8 1-69
+src/components/app/routes/products/routes/bulk-price/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_2a6c3ca777b23c 1-12
+src/components/app/routes/products/routes/bulk-price/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_5f4102012fe007 1-7
+src/components/app/routes/products/routes/bulk-price/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_253f1f3cfce51b 1-7
+src/services/products/helpers/stock.ts
+  s_2e1e73c861ea94::t_560ccfe7565c9c 1-7,11,14,17
+src/services/products/index.ts
+  s_2e1e73c861ea94::t_2b7b5b10f65359 12,141-149
+src/services/products/reads.test.ts
+  s_2e1e73c861ea94::t_791da3e9ab655f 27,55
+src/services/products/types.ts
+  s_2e1e73c861ea94::t_2c1f640e25918a 56-57
+src/services/products/writes.test.ts
+  s_2e1e73c861ea94::t_d9a8d67a36d054 8-16,36-42,182-229
+src/services/products/writes.ts
+  s_2e1e73c861ea94::t_e38a70e7e92848 3-11,28-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1abcd59acaac273c5d8cb7d63d1fc47850cece5a",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
