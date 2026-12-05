@@ -1,0 +1,25 @@
+e2e/shortcuts.spec.ts
+  s_2e1e73c861ea94::t_32fd173c698b3b 9-14,16,47,70,90,116
+e2e/tour.spec.ts
+  s_2e1e73c861ea94::t_d58c57480a41a3 39-40
+framework/runtime/commands.tsx
+  s_2e1e73c861ea94::t_e131b5bd355cd4 5-6,33
+framework/runtime/shortcut-loader.tsx
+  s_2e1e73c861ea94::t_b1dd4cdebd1798 3,6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "582f4630522e684e306d81e7a7b9cabb59d4a260",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
