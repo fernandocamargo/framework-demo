@@ -1,0 +1,167 @@
+framework/plugin/dead.test.ts
+  s_2e1e73c861ea94::t_4b3f0054072f63 2,6-7,10,21,36,170-192
+framework/plugin/dead.ts
+  s_2e1e73c861ea94::t_50ce090c5fad11 8-15,21,334,336,346
+framework/plugin/interim.ts
+  s_2e1e73c861ea94::t_6bd1965dfe9b13 11-20,39,41-42,46-49,56,109,116,127,431,452
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_2270cee7a81638 109-123
+framework/shared/mocks.ts
+  s_2e1e73c861ea94::t_396b79827a0fee 1-75
+framework/storybook/config/main.ts
+  s_2e1e73c861ea94::t_1e01f23e6f35e0 56
+framework/storybook/config/manager.ts
+  s_2e1e73c861ea94::t_4ed18b0a043b7f 3
+framework/storybook/controls.stories.tsx
+  s_2e1e73c861ea94::t_685ffdb3c998fa 1-39
+framework/storybook/controls.test.tsx
+  s_2e1e73c861ea94::t_5c36e2b18cb337 1-37
+framework/storybook/labels.ts
+  s_2e1e73c861ea94::t_c7bb371078960e 1,3-8
+framework/storybook/router.stories.tsx
+  s_2e1e73c861ea94::t_8bb00efcab6887 7,16-17,31,45
+framework/storybook/router.tsx
+  s_2e1e73c861ea94::t_91dc67d3f22de5 1-2,11,16-20,51-55
+framework/storybook/stories.test.ts
+  s_2e1e73c861ea94::t_3644c021ad7196 23-24,26,33,50,52-54,56,69-77,90,92-97,99,152-153,165,170,212,229,291-292,326,344-349,380,383,385,400,498-499,652-653,667,678,690,779-781,829,838,862,872,927-928,933,942,1022-1097
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_6454929d4efd7c 22-28,216-222,273-279,428-436,477-485,487,526,536-537,554,561-567,570,577,587,624,626,648-661,674,676-678,682,687-689,692-694,697,701,706,716
+src/components/app/components/failure/mocks.ts
+  s_2e1e73c861ea94::t_e4bafff3245d49 1-2,5-11,13
+src/components/app/components/flags/flags.test.tsx
+  s_2e1e73c861ea94::t_b0273476ca44ea 20
+src/components/app/components/flags/root.test.tsx
+  s_2e1e73c861ea94::t_d26450e17c347a 9
+src/components/app/components/keyboard/mocks.ts
+  s_2e1e73c861ea94::t_13fbe3b59e2f81 1-2
+src/components/app/components/lab/components/panel/mocks.ts
+  s_2e1e73c861ea94::t_c73e01ba284b3d 1-2,6-13,16
+src/components/app/components/lab/mocks.ts
+  s_2e1e73c861ea94::t_a5214e6e957839 1-3
+src/components/app/components/modal/mocks.ts
+  s_2e1e73c861ea94::t_ed7d014f347d24 1-11
+src/components/app/components/palette/components/list/components/command/mocks.ts
+  s_2e1e73c861ea94::t_23b1a4dfb0e39f 1-13
+src/components/app/components/palette/components/list/components/key/mocks.ts
+  s_2e1e73c861ea94::t_66ad0512e78852 1-2,5-9,11-13,19,21
+src/components/app/components/palette/components/list/mocks.ts
+  s_2e1e73c861ea94::t_5e9798f318e4be 1-2,6-12,14-19,21
+src/components/app/components/palette/mocks.ts
+  s_2e1e73c861ea94::t_6784cc039edc4b 1-3
+src/components/app/components/session/mocks.ts
+  s_2e1e73c861ea94::t_36f29254700eb6 1-5
+src/components/app/components/settings/components/choice/mocks.ts
+  s_2e1e73c861ea94::t_ace58c7e0bac76 1-8
+src/components/app/components/tour/components/launcher/mocks.ts
+  s_2e1e73c861ea94::t_dbbf874439f865 1-3,6-13,15-16,18
+src/components/app/components/tour/components/panel/mocks.ts
+  s_2e1e73c861ea94::t_8287a3fb474a2a 1-8
+src/components/app/components/tour/components/panel/props.ts
+  s_2e1e73c861ea94::t_374089315012dd 1
+src/components/app/components/tour/mocks.ts
+  s_2e1e73c861ea94::t_5ce18822f6ce15 1-3
+src/components/app/routes/observatory/components/seismic/mocks.ts
+  s_2e1e73c861ea94::t_501a10b7e7b2f6 1-19
+src/components/app/routes/observatory/components/trams/components/pins/mocks.ts
+  s_2e1e73c861ea94::t_9c8a3bb2fe114b 1-9
+src/components/app/routes/orders/components/ledger/components/order/mocks.ts
+  s_2e1e73c861ea94::t_932e57e0628115 1-16
+src/components/app/routes/orders/components/ledger/mocks.ts
+  s_2e1e73c861ea94::t_c159d30dc434f2 1-3
+src/components/app/routes/orders/components/regions/components/map/map.test.ts
+  s_2e1e73c861ea94::t_e4fb7315c66f6d 3,8
+src/components/app/routes/orders/components/regions/components/map/mocks.ts
+  s_2e1e73c861ea94::t_d9ed80a7b26696 1-2,5-8,10-12,15-16,18-35,37
+src/components/app/routes/orders/components/regions/components/tile/mocks.ts
+  s_2e1e73c861ea94::t_fda7ab45be351c 1-30
+src/components/app/routes/orders/components/regions/mocks.ts
+  s_2e1e73c861ea94::t_b66714eadbb6b4 1-3
+src/components/app/routes/orders/mocks.ts
+  s_2e1e73c861ea94::t_7b4289dc7be594 1-3
+src/components/app/routes/orders/routes/:id/components/detail/mocks.ts
+  s_2e1e73c861ea94::t_ec8a335f82bc7e 1-3
+src/components/app/routes/orders/routes/:id/components/line/mocks.ts
+  s_2e1e73c861ea94::t_e44a667318ac8c 1-2,5-12,14
+src/components/app/routes/products/components/bulk-price-link/mocks.ts
+  s_2e1e73c861ea94::t_db918fb64200ae 1-3
+src/components/app/routes/products/components/create-link/mocks.ts
+  s_2e1e73c861ea94::t_e5eaaa26999e7a 1-2,5-7
+src/components/app/routes/products/components/delete-link/mocks.ts
+  s_2e1e73c861ea94::t_bf805ec74cff87 1-2,5-7
+src/components/app/routes/products/components/filters/mocks.ts
+  s_2e1e73c861ea94::t_62c6ebd0400dc9 2,6-14,17-19,21
+src/components/app/routes/products/components/product-row/handlers.test.ts
+  s_2e1e73c861ea94::t_0a2f03bb3d1f86 5
+src/components/app/routes/products/components/product-row/mocks.ts
+  s_2e1e73c861ea94::t_3f1d208421edab 1-18
+src/components/app/routes/products/components/product-row/props.test.ts
+  s_2e1e73c861ea94::t_e2eea5df92372c 3-4
+src/components/app/routes/products/components/product-row/render.test.tsx
+  s_2e1e73c861ea94::t_9a826975e38e31 26
+src/components/app/routes/products/components/results/mocks.ts
+  s_2e1e73c861ea94::t_903fdda6c75699 1-29
+src/components/app/routes/products/components/results/results.test.tsx
+  s_2e1e73c861ea94::t_febe9391b3b5fa 16,43
+src/components/app/routes/products/mocks.ts
+  s_2e1e73c861ea94::t_1dd91547351279 1-3
+src/components/app/routes/products/routes/:id/components/detail/mocks.ts
+  s_2e1e73c861ea94::t_7fd467a3f69772 1-3
+src/components/app/routes/products/routes/:id/components/reviews/mocks.ts
+  s_2e1e73c861ea94::t_ee544453e9a9d2 1-3
+src/components/app/routes/products/routes/:id/routes/delete/mocks.ts
+  s_2e1e73c861ea94::t_6b9af574dd8c7b 1-3
+src/components/app/routes/products/routes/:id/routes/edit/components/category/category.test.tsx
+  s_2e1e73c861ea94::t_f8844b3a490c25 16,25,50
+src/components/app/routes/products/routes/:id/routes/edit/components/category/mocks.ts
+  s_2e1e73c861ea94::t_45f680c7aa3fb4 1-8
+src/components/app/routes/products/routes/:id/routes/edit/components/save/mocks.ts
+  s_2e1e73c861ea94::t_89d9b90e1026be 1-13
+src/components/app/routes/products/routes/:id/routes/edit/mocks.ts
+  s_2e1e73c861ea94::t_28c62c46b345db 1-12
+src/components/app/routes/products/routes/bulk-price/components/action/mocks.ts
+  s_2e1e73c861ea94::t_782cedb1752b38 1-5
+src/components/app/routes/products/routes/bulk-price/mocks.ts
+  s_2e1e73c861ea94::t_a6613201acad90 1-3
+src/components/app/routes/products/routes/new/mocks.ts
+  s_2e1e73c861ea94::t_d98a9357eeaefd 1-3
+src/components/app/routes/report/components/export/helpers.test.ts
+  s_2e1e73c861ea94::t_8c3d6f0c27edde 4,105
+src/components/app/routes/report/components/export/mocks.ts
+  s_2e1e73c861ea94::t_45fc76c6f5efe9 1-2,5-24,26,28
+src/components/app/routes/report/components/quote/mocks.ts
+  s_2e1e73c861ea94::t_6d0fec394b244e 1-2,5-13,15
+src/components/app/routes/report/components/rates/mocks.ts
+  s_2e1e73c861ea94::t_88ee974c4fed7f 1-3
+src/components/app/routes/report/components/trades/components/trade/mocks.ts
+  s_2e1e73c861ea94::t_bf816c69c74f9d 1-2,5-12,14
+src/components/app/routes/report/components/trades/mocks.ts
+  s_2e1e73c861ea94::t_30af2fde8d7a25 1-19
+src/components/app/routes/report/mocks.ts
+  s_2e1e73c861ea94::t_ad4eca0d892267 1-3
+src/components/app/routes/stock/components/figure/mocks.ts
+  s_2e1e73c861ea94::t_263432f31e4c98 1-2,5-7
+src/components/app/routes/stock/components/product/mocks.ts
+  s_2e1e73c861ea94::t_28a9b9b46b478b 1-14
+src/components/app/routes/stock/components/row/mocks.ts
+  s_2e1e73c861ea94::t_69fc0e99876c5f 1-16
+src/components/app/routes/stock/mocks.ts
+  s_2e1e73c861ea94::t_f55217c2509d3c 1-3
+src/components/root/components/toasts/components/notification/mocks.ts
+  s_2e1e73c861ea94::t_74c38e15d91861 1-2,6-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "078e86cb1626c3f96548c624ebf1d80e72cdad0e",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
