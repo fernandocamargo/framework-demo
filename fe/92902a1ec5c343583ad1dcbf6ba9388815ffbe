@@ -1,0 +1,49 @@
+framework/plugin/identity.test.ts
+  s_2e1e73c861ea94::t_8c006efe455df5 266-273
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_9dd738704136c4 1634-1638,1641-1642,1736,1738-1739,1741-1750,1754-1758
+framework/plugin/virtual.test.ts
+  s_2e1e73c861ea94::t_a335a5da9e720e 101-106,127-136,142
+framework/runtime/__tests__/command-dialog.test.tsx
+  s_2e1e73c861ea94::t_bf21928c2f0480 21-24,128,147,165,193,236-242,248-253
+framework/runtime/__tests__/command-loading.test.tsx
+  s_2e1e73c861ea94::t_8f223756efbbf0 10,13-15,54-60,74,98,100,115-118,123,125-126,138-139
+framework/runtime/__tests__/shortcut-startup.test.tsx
+  s_2e1e73c861ea94::t_c8cca72c9780d2 1-114
+framework/runtime/__tests__/shortcut-wiring.test.ts
+  s_2e1e73c861ea94::t_a80901defc5463 31-35,37,42-44,47-50
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_2e1e73c861ea94::t_d35d5f29ba4ccd 1-8,17-21,25,34-45,101-117
+framework/runtime/command-bindings.tsx
+  s_2e1e73c861ea94::t_91248390b02ef5 1-215
+framework/runtime/command-panel.tsx
+  s_2e1e73c861ea94::t_d236cdb212c932 9
+framework/runtime/commands.tsx
+  s_2e1e73c861ea94::t_6003e8539d883c 31,33-34,36,39-40,42,44-45,47-48,51-52,67-80,83-90,95
+framework/runtime/shortcut-loader.tsx
+  s_2e1e73c861ea94::t_2025a3ebe7ff53 1-15
+framework/runtime/shortcut-scope.tsx
+  s_2e1e73c861ea94::t_aeaff38f445f02 1,7-16,19,22,24-27
+framework/runtime/shortcuts.ts
+  s_2e1e73c861ea94::t_0aebbae0c28112 6-13,100-116
+src/components/app/components/tour/tour.test.tsx
+  s_2e1e73c861ea94::t_4a45804c09e365 1-8,80-82,87
+src/components/app/routes/products/routes/bulk-price/components/action/render.test.tsx
+  s_2e1e73c861ea94::t_18c3caefc5266f 1-8,49-52,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fe92902a1ec5c343583ad1dcbf6ba9388815ffbe",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
