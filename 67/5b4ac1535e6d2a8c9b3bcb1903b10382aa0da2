@@ -1,0 +1,85 @@
+e2e/failures.spec.ts
+  s_2e1e73c861ea94::t_cb9b817b670432 1-74
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_edb3e519a4c337 12,22
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_b4d62769af3e0a 1805,2083
+framework/plugin/observers.ts
+  s_2e1e73c861ea94::t_ee65035a16bf70 1-91
+framework/plugin/providers.test.ts
+  s_2e1e73c861ea94::t_9098c2352d49ce 9-10,88,163,322,326,430-441,472-509
+framework/plugin/providers.ts
+  s_2e1e73c861ea94::t_75555ee05299df 11-14,137-138,145
+framework/plugin/routes.ts
+  s_2e1e73c861ea94::t_a39986863e6ee9 152,155,178-180,182,210,246,251,261
+framework/plugin/types.ts
+  s_2e1e73c861ea94::t_6fd031b7aa48b2 79
+framework/readme.md
+  s_2e1e73c861ea94::t_a95f7db052d0f3 560,961-994
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_c535f1a5505c33 29,38,47,53,195-197,3380-3386
+framework/runtime/__tests__/errors.test.tsx
+  s_2e1e73c861ea94::t_9cedee5ed80481 7-14,19,27-29,79-80,89,98,108,139-173
+framework/runtime/__tests__/failure.test.ts
+  s_2e1e73c861ea94::t_3e578dbfb174d1 9,13,19,23-24,53-54,61-62,65-66,70,219
+framework/runtime/__tests__/handlers.test.tsx
+  s_2e1e73c861ea94::t_1c0923410e0f97 5
+framework/runtime/__tests__/operations.test.tsx
+  s_2e1e73c861ea94::t_983538355aca0e 12
+framework/runtime/__tests__/pipeline.test.tsx
+  s_2e1e73c861ea94::t_8b9452ca73b305 1-475
+framework/runtime/__tests__/writes.test.tsx
+  s_2e1e73c861ea94::t_67c3f123fe43bc 6
+framework/runtime/boundary.tsx
+  s_2e1e73c861ea94::t_b6967b4f88d98d 1,4,7-8,25-41
+framework/runtime/errors.ts
+  s_2e1e73c861ea94::t_7f94e190b4d9b9 1,20-30,33-45,57-203,205-212,215-218
+framework/runtime/handlers.ts
+  s_2e1e73c861ea94::t_66918ebfd4bf21 8-9
+framework/runtime/index.ts
+  s_2e1e73c861ea94::t_697b42fba94379 20-22
+framework/runtime/platform.ts
+  s_2e1e73c861ea94::t_9f78f1387c3a1e 1-75
+framework/runtime/queries.ts
+  s_2e1e73c861ea94::t_0d020f3a7f1ea8 24,31-35,37-40,43-44,46,153-157
+framework/runtime/route.ts
+  s_2e1e73c861ea94::t_4848f889d317a2 1-9,13-27
+framework/runtime/snapshot-flags.ts
+  s_2e1e73c861ea94::t_28dd7cef2af5d1 1-9
+framework/runtime/snapshot.ts
+  s_2e1e73c861ea94::t_3509d52392604c 1-129
+framework/runtime/statechart.ts
+  s_2e1e73c861ea94::t_48d9de5059bb43 38,40,48,58,62,64-65,531,544-548,552-560,583-624
+src/components/root/components/toasts/render.tsx
+  s_2e1e73c861ea94::t_fc32b5a8b2e977 5,11
+src/components/root/components/toasts/toasts.test.tsx
+  s_2e1e73c861ea94::t_06f8d64138740e 6,13
+src/env.d.ts
+  s_2e1e73c861ea94::t_c84ef643ec9094 8,17
+src/environment.ts
+  s_2e1e73c861ea94::t_25bc59b6103e48 8
+src/observers/beacon/index.ts
+  s_2e1e73c861ea94::t_0c677b11381bae 1-23
+src/observers/console/index.ts
+  s_2e1e73c861ea94::t_a2f31d4f456f62 1-11
+src/observers/console/observers.test.ts
+  s_2e1e73c861ea94::t_738e1864dc2a00 1-62
+src/observers/lab/index.ts
+  s_2e1e73c861ea94::t_4944c09132680b 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "675b4ac1535e6d2a8c9b3bcb1903b10382aa0da2",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
