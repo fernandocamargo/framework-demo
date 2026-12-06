@@ -1,0 +1,27 @@
+e2e/cancellation.spec.ts
+  s_2e1e73c861ea94::t_2a5b8056b98671 51-53,69
+framework/plugin/acl.ts
+  s_2e1e73c861ea94::t_f380feb62307e2 83,86
+framework/plugin/providers.test.ts
+  s_2e1e73c861ea94::t_2a889c736cae07 409
+framework/plugin/routes.ts
+  s_2e1e73c861ea94::t_a1a65e50627ed1 278
+framework/runtime/route.ts
+  s_2e1e73c861ea94::t_cfd4e945d8d4f4 11-15,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "22f27a8118eee0b7579308c1f34ed034dc4c0b20",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
