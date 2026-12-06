@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, waitForElementToBeRemoved, within } from "storybook/test";
 
 import { ready } from "./ready.ts";
 
@@ -23,6 +23,11 @@ export const discard: NonNullable<StoryObj["play"]> = async ({
   await userEvent.click(page.getByRole("button", { name: "Cancel" }));
   await userEvent.click(
     await page.findByRole("button", { name: "Discard changes" }),
+  );
+  // The question closes as soon as the flow takes the event, and the navigation that the event
+  // starts is pending from then on, so the wait for idle covers it however long it takes.
+  await waitForElementToBeRemoved(
+    page.queryByRole("alertdialog", { name: "Discard unsaved changes?" }),
   );
   await ready({ canvasElement });
   await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
