@@ -48,7 +48,8 @@ export default defineConfig({
     ? undefined
     : {
         command: "npm run build && npm run preview",
-        env: { VITE_MAPBOX_TOKEN: "pk.fixture" },
+        // The fixture build: the app's API is the fixture backend the tests answer at /api.
+        env: { VITE_API_URL: "/api", VITE_MAPBOX_TOKEN: "pk.fixture" },
         reuseExistingServer: false,
         timeout: 120_000,
         url,
