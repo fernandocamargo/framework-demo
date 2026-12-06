@@ -98,10 +98,18 @@ export function resolveFrame(
   return resolve();
 }
 
+/**
+ * A busy browser can withhold idle periods indefinitely; the platform's own `timeout` option then
+ * runs the callback in the next idle period or after that time, whichever comes first.
+ */
+export const IDLE_DEADLINE = 1000;
+
 export function scheduleIdle(
   resolve: (value: PromiseLike<void> | void) => void,
 ) {
   if (typeof requestIdleCallback !== "undefined")
-    requestIdleCallback(resolveFrame.bind(undefined, resolve));
+    requestIdleCallback(resolveFrame.bind(undefined, resolve), {
+      timeout: IDLE_DEADLINE,
+    });
   else setTimeout(resolve, 0);
 }

@@ -1,4 +1,5 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
+import { find, prepare } from "framework-typescript-plugin/plugin/interim.ts";
 import { prepareRead } from "framework-typescript-plugin/plugin/services.ts";
 import { invoke } from "framework-typescript-plugin/runtime/operations.ts";
 import { readFileSync } from "node:fs";
@@ -29,11 +30,15 @@ export const isRead = (
   context: QueryFunctionContext,
 ) => Promise<Category[]> => typeof value === "function";
 
+// The build plans the app's reads once and hands each read its part, so the test does too.
+export const plan = prepare(path.resolve("src"));
+
 export const compile = (folder: string) => {
   const root = path.resolve("src");
   const file = path.join(root, folder, "async.ts");
 
   const { code } = prepareRead({
+    classification: { describeRead: find.bind(undefined, plan) },
     className: folder,
     code: readFileSync(file, "utf8"),
     file,

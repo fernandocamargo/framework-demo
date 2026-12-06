@@ -2,6 +2,7 @@ import { createMemoryRouter } from "react-router";
 import { onTestFinished } from "vitest";
 
 import {
+  IDLE_DEADLINE,
   ignore,
   isBusy,
   subscribe,
@@ -294,7 +295,10 @@ export async function verifyRestart() {
 test("library activity restarts the two quiet frames", verifyRestart);
 
 export async function verifyIdlePeriod() {
-  const period = vi.fn<(callback: () => void) => number>().mockReturnValue(0);
+  const period = vi
+    .fn<(callback: () => void, options?: IdleRequestOptions) => number>()
+    .mockReturnValue(0);
+
   vi.stubGlobal("requestIdleCallback", period);
   const idle = whenIdle();
   const settled = vi.fn<() => void>();
@@ -302,6 +306,9 @@ export async function verifyIdlePeriod() {
   await vi.advanceTimersByTimeAsync(32);
   expect(settled).not.toHaveBeenCalled();
   expect(period).toHaveBeenCalledOnce();
+
+  // A busy browser can withhold idle periods; the platform's deadline still runs the callback.
+  expect(period.mock.calls[0]?.[1]).toEqual({ timeout: IDLE_DEADLINE });
   period.mock.calls[0]?.[0]();
   await idle;
 }

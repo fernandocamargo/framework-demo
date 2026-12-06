@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitForElementToBeRemoved, within } from "storybook/test";
+import type { BoundFunctions, queries } from "@testing-library/dom";
+import { expect, within } from "storybook/test";
 
 import { ready } from "./ready.ts";
 
@@ -11,6 +12,21 @@ export const editor = Object.values(
 )[0];
 
 if (!editor) throw new Error("The editor story is missing");
+
+// The discard starts a navigation once the flow takes the event. Each round waits until the app is
+// idle; a round that ends before the navigation starts is followed by another, so the catalogue's
+// heading is looked for only when the app has settled, however long the navigation takes.
+export const settle = async (
+  canvasElement: HTMLElement,
+  page: BoundFunctions<typeof queries>,
+): Promise<HTMLElement> => {
+  await ready({ canvasElement });
+
+  return (
+    page.queryByRole("heading", { name: "Products" }) ??
+    settle(canvasElement, page)
+  );
+};
 
 export const discard: NonNullable<StoryObj["play"]> = async ({
   canvasElement,
@@ -24,13 +40,7 @@ export const discard: NonNullable<StoryObj["play"]> = async ({
   await userEvent.click(
     await page.findByRole("button", { name: "Discard changes" }),
   );
-  // The question closes as soon as the flow takes the event, and the navigation that the event
-  // starts is pending from then on, so the wait for idle covers it however long it takes.
-  await waitForElementToBeRemoved(
-    page.queryByRole("alertdialog", { name: "Discard unsaved changes?" }),
-  );
-  await ready({ canvasElement });
-  await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+  await expect(await settle(canvasElement, page)).toBeVisible();
   await expect(
     page.queryByRole("dialog", { name: "Edit product" }),
   ).not.toBeInTheDocument();
