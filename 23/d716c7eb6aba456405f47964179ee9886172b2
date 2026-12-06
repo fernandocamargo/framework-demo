@@ -1,0 +1,171 @@
+.env
+  s_2e1e73c861ea94::t_92f2a9e8e482cb 1,9
+.env.test
+  s_2e1e73c861ea94::t_7392f27486e761 1
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_b6202f4a0ca4bd 50
+e2e/cancellation.spec.ts
+  s_2e1e73c861ea94::t_42653600832421 52,96
+e2e/observatory.spec.ts
+  s_2e1e73c861ea94::t_e89bdedc1035b7 145,276
+e2e/report.spec.ts
+  s_2e1e73c861ea94::t_b375550d6efab2 144
+e2e/settings.spec.ts
+  s_2e1e73c861ea94::t_f31bf099c55666 232-233
+e2e/shortcuts.spec.ts
+  s_2e1e73c861ea94::t_3d9d0e6bcd72dc 9
+e2e/tour.spec.ts
+  s_2e1e73c861ea94::t_2a2b4a2e35b0d0 39
+eslint.config.mjs
+  s_2e1e73c861ea94::t_d55fadb28a5696 58
+framework/guide.md
+  s_2e1e73c861ea94::t_2e9be1b024316c 143,244,356,358,365,522,569
+framework/plugin/activation.test.ts
+  s_2e1e73c861ea94::t_9fc2545a00f391 205,425,585,805
+framework/plugin/bundle.test.ts
+  s_2e1e73c861ea94::t_7d9a2cf6f467ad 53,498,1640,2010
+framework/plugin/check-transforms.ts
+  s_2e1e73c861ea94::t_37bdf11dddf743 2
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_e69d67537b6539 2-4
+framework/plugin/dead-entries.ts
+  s_2e1e73c861ea94::t_f1cd9ee7849869 72
+framework/plugin/environment.ts
+  s_2e1e73c861ea94::t_c723b11e473e94 1,34,52,66
+framework/plugin/hot.test.ts
+  s_2e1e73c861ea94::t_52061a7ea87e9f 458,478,565,878,971,1062,1329,1768
+framework/plugin/identity.test.ts
+  s_2e1e73c861ea94::t_36622c47441857 65,133,163
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_b41a59124926ac 318-320,324,368-369,385,445,487,496,557,593-594,689,1608,1615,1692,2072,2110-2111,2123-2124,2295,2530,2642,2683-2684,2727,2744,2797,3224,3297,3311,3322,3402,3405,3514,3559,3812,4171
+framework/plugin/markers.test.ts
+  s_2e1e73c861ea94::t_92468185e7fae2 234,268
+framework/plugin/markers.ts
+  s_2e1e73c861ea94::t_ba0f6499174f12 1,16-18,20-21,352,381,548
+framework/plugin/providers.test.ts
+  s_2e1e73c861ea94::t_d3f62ffc4d6e7c 78
+framework/plugin/providers.ts
+  s_2e1e73c861ea94::t_c37d6c8951c25b 1-4,65,91
+framework/plugin/routes.ts
+  s_2e1e73c861ea94::t_e6f247d53e5514 435
+framework/plugin/services.ts
+  s_2e1e73c861ea94::t_471832af2f387a 1,3,57,880,1187
+framework/plugin/session.test.ts
+  s_2e1e73c861ea94::t_b6b7664745d3de 178,349,368
+framework/plugin/throttle.ts
+  s_2e1e73c861ea94::t_13753c56865b65 2,87
+framework/plugin/transformed.ts
+  s_2e1e73c861ea94::t_5f965878a624d4 1,7-8,171
+framework/plugin/types.ts
+  s_2e1e73c861ea94::t_66e9833ab5c112 39,54,66,72,81
+framework/plugin/virtual.test.ts
+  s_2e1e73c861ea94::t_b1e8c003b5ebab 12,63,68
+framework/readme.md
+  s_2e1e73c861ea94::t_7bddaa1099ed6b 26-27,56,70,72,97-98,107,158,206,267-270,275,277,280,283,333,335,351,353,377,380,382,414,425,438,452,458,561,565,567,664,706,788-789,794,797,807,811,847,863,865,1001
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_10e91888927a8d 171,558,1565
+framework/runtime/__tests__/i18n.test.tsx
+  s_2e1e73c861ea94::t_ef57da4a2d78e0 44,86
+framework/runtime/__tests__/session-devtools.test.ts
+  s_2e1e73c861ea94::t_a028f9211e1194 1
+framework/runtime/__tests__/statechart.test.ts
+  s_2e1e73c861ea94::t_1a12277f98cb73 73
+framework/runtime/clients.ts
+  s_2e1e73c861ea94::t_4b641c4e4321df 2-5
+framework/runtime/environment.ts
+  s_2e1e73c861ea94::t_10835725a7fb2b 2-4
+framework/runtime/errors.ts
+  s_2e1e73c861ea94::t_508048ab0553ec 39
+framework/runtime/failure.ts
+  s_2e1e73c861ea94::t_0e6ec1e3a40808 2
+framework/runtime/i18n.ts
+  s_2e1e73c861ea94::t_6129b3a15c5e3e 96,132,192-193,200
+framework/runtime/session.ts
+  s_2e1e73c861ea94::t_18cc47e386955e 30,50
+framework/runtime/statechart.ts
+  s_2e1e73c861ea94::t_99dd715cbef5bd 2-3,16,20,22,244,295,329,392,404,506
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_b260329662f66f 66,89,93,96,103,128,163,252,255,326-327,336,415,440,540-541
+framework/shared/consumer-hook.cjs
+  s_2e1e73c861ea94::t_4cf38bd23db931 581,592,609
+framework/shared/environment/environment.ts
+  s_2e1e73c861ea94::t_6362df39e34069 37,90,129,172,264,269
+framework/shared/environment/files.ts
+  s_2e1e73c861ea94::t_c576f7cc860c44 12
+framework/shared/environment/handmade.ts
+  s_2e1e73c861ea94::t_d37f7c127f86d1 57
+framework/shared/environment/modes.ts
+  s_2e1e73c861ea94::t_a306e0c1daf9fc 2,9
+framework/shared/environment/types.ts
+  s_2e1e73c861ea94::t_768b7ce7fce233 15-16
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_ce8bf3b4ab4e50 1020,1057,1975,1982
+framework/shared/folders.test.cjs
+  s_2e1e73c861ea94::t_6bb4ad0fd27aca 707-710,747-750,760,829,861,906,994-995,997-998,1060,1081
+framework/shared/i18n.test.cjs
+  s_2e1e73c861ea94::t_4987f51466510f 159-160
+framework/shared/routes-key.cjs
+  s_2e1e73c861ea94::t_9a56258935596d 100
+framework/storybook/parity.md
+  s_2e1e73c861ea94::t_70853e34d9fcb7 37
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_be65d3f7d55b2b 212,282,1583,1589
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_294fcea8383452 155,296,398-399,414,503
+package.json
+  s_2e1e73c861ea94::t_4cab3f9e24ac47 21,24
+perf/evidence.test.mjs
+  s_2e1e73c861ea94::t_96cc8a62dea0a2 131
+perf/gate.mjs
+  s_2e1e73c861ea94::t_a1b53360f1d4ce 20
+perf/maps.mjs
+  s_2e1e73c861ea94::t_029bf80b3143ab 113
+perf/readme.md
+  s_2e1e73c861ea94::t_61e553b144478e 17
+perf/steps.mjs
+  s_2e1e73c861ea94::t_47e50ee032a7ac 39
+perf/vite.config.ts
+  s_2e1e73c861ea94::t_77469e6b155e2a 34,53-54,189
+src/clients/sdk/helpers.ts
+  s_2e1e73c861ea94::t_641df33bf096d9 1
+src/clients/trpc/types.ts
+  s_2e1e73c861ea94::t_0e22f36d83343b 2
+src/components/app/components/session/session.test.tsx
+  s_2e1e73c861ea94::t_cd7cd303a789f7 71
+src/components/app/components/tour/components/panel/state.test.ts
+  s_2e1e73c861ea94::t_429d7cf1d00e96 215
+src/components/app/components/tour/components/panel/state.ts
+  s_2e1e73c861ea94::t_92bbba39f16afc 105
+src/components/app/components/tour/handlers.ts
+  s_2e1e73c861ea94::t_416f581f1cad08 8-9
+src/components/app/components/tour/opening.test.tsx
+  s_2e1e73c861ea94::t_0d8eba140a9313 104
+src/helpers/http/http.test.ts
+  s_2e1e73c861ea94::t_1794194cdc080e 115
+tools/check-references.test.ts
+  s_2e1e73c861ea94::t_1e66593ca9c049 1-117
+tools/check-references.ts
+  s_2e1e73c861ea94::t_fac50ca791dc7a 1-24
+tools/eslint/service-operations.mjs
+  s_2e1e73c861ea94::t_fad6f55e1ebd39 54
+tsconfig.json
+  s_2e1e73c861ea94::t_71648c28b60905 43
+vite.config.ts
+  s_2e1e73c861ea94::t_123c6789c303ed 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23d716c7eb6aba456405f47964179ee9886172b2",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
