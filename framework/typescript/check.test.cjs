@@ -1122,6 +1122,12 @@ const createDiagnosticEditor = (context, fixture) => {
     getScriptFileNames: readValue.bind(undefined, parsed.fileNames),
     getScriptSnapshot: readSnapshotOf.bind(undefined, fixture),
     getScriptVersion: readValue.bind(undefined, "1"),
+    // A language service host asks for case sensitivity through a function. The system object
+    // holds a boolean, which a case-sensitive file system (Linux) would call.
+    useCaseSensitiveFileNames: readValue.bind(
+      undefined,
+      typescript.sys.useCaseSensitiveFileNames,
+    ),
   };
 
   const service = typescript.createLanguageService(host);
