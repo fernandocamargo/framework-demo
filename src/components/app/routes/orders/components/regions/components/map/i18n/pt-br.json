@@ -1,0 +1,4 @@
+{
+  "components/app/routes/orders/components/regions/components/map/label": "Mapa de pedidos ao vivo",
+  "components/app/routes/orders/components/regions/components/map/tile": "{name}, {count, plural, one {# pedido} other {# pedidos}}"
+}

@@ -1,0 +1,5 @@
+{
+  "components/app/components/lab/loading": "Carregando o laboratório de rede…",
+  "components/app/components/lab/title": "Laboratório de rede",
+  "components/app/components/lab/toggle": "{faults, plural, =0 {Laboratório de rede} one {Laboratório de rede, # falha ligada} other {Laboratório de rede, # falhas ligadas}}"
+}

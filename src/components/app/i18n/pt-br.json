@@ -1,0 +1,12 @@
+{
+  "components/app/brand": "Stockroom",
+  "components/app/loading": "Carregando o Stockroom",
+  "components/app/failed/message": "A página não pôde começar: {message}",
+  "components/app/failed/retry": "Tentar de novo",
+  "components/app/report": "Relatório",
+  "components/app/observatory": "Mapas",
+  "components/app/stock": "Estoque",
+  "components/app/skip": "Ir para o conteúdo principal",
+  "components/app/products": "Produtos",
+  "components/app/orders": "Pedidos"
+}

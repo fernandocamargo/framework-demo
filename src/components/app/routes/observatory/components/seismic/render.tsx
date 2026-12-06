@@ -1,0 +1,204 @@
+import Failure from "@/components/app/components/failure";
+
+import { ARRIVAL_LIMIT, EARTH_IMAGE } from "./constants";
+import { describeQuake } from "./helpers/details";
+import { list, mark, read } from "./helpers/markers";
+
+export default ({
+  className,
+  feed: { catalogue, events, satellite, socket },
+  handlers,
+  handlers: { inspect },
+  i18n,
+  i18n: {
+    atlas,
+    capture,
+    coordinates,
+    depth,
+    detail,
+    eventCount,
+    failed,
+    feed,
+    loading,
+    noArrivals,
+    origin,
+    phase,
+    revised,
+    satelliteKey,
+    station,
+    status: { connecting, live, reconnecting },
+    title,
+  },
+  intl: { formatNumber, formatTime, locale },
+  state,
+  state: {
+    context: { arrivals, selected },
+  },
+}) => {
+  if (catalogue !== "ready")
+    return (
+      <section className={className} aria-labelledby="observatory-title">
+        <h3 id="observatory-title">{title}</h3>
+        {catalogue === "loading" ? (
+          <p>{loading}</p>
+        ) : (
+          <Failure
+            message={failed({ message: catalogue.message })}
+            retryLabel={i18n.retry}
+            onRetry={handlers.retry}
+          />
+        )}
+      </section>
+    );
+
+  const clock = (time: number | string) =>
+    formatTime(time, {
+      hour: "2-digit",
+      hour12: false,
+      minute: "2-digit",
+      second: "2-digit",
+      timeZone: "UTC",
+    });
+
+  const number = (value: number, digits = 1) =>
+    formatNumber(value, { maximumFractionDigits: digits });
+
+  const image = selected && satellite(selected);
+
+  const details =
+    selected && describeQuake(selected, { clock, locale, number });
+
+  const picks = arrivals?.slice(0, ARRIVAL_LIMIT) ?? [];
+
+  return (
+    <section className={className} aria-labelledby="observatory-title">
+      <header>
+        <div>
+          <h3 id="observatory-title">{title}</h3>
+          <p>{eventCount({ count: events.length })}</p>
+        </div>
+        <output data-socket={socket}>
+          {{ connecting, live, reconnecting }[socket]}
+        </output>
+      </header>
+
+      <div className="overview">
+        <figure className="atlas">
+          <figcaption>{atlas}</figcaption>
+          <div className="world">
+            <img
+              alt=""
+              fetchPriority="low"
+              height={1024}
+              loading="lazy"
+              src={EARTH_IMAGE}
+              width={2048}
+            />
+            {!!events.length && (
+              <div aria-hidden="true">
+                {events.map(mark.bind(undefined, selected?.id))}
+              </div>
+            )}
+          </div>
+          <small>
+            <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">
+              NASA Blue Marble
+            </a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+              CC BY-SA 3.0
+            </a>
+            {" · "}
+            <a href="https://www.seismicportal.eu/">EMSC · CC BY 4.0</a>
+          </small>
+        </figure>
+
+        {!!events.length && (
+          <section aria-labelledby="observatory-feed" className="catalogue">
+            <h4 id="observatory-feed">{feed}</h4>
+            <ol>
+              {events.map(
+                list.bind(undefined, {
+                  clock,
+                  inspect,
+                  locale,
+                  number,
+                  selected: selected?.id,
+                }),
+              )}
+            </ol>
+          </section>
+        )}
+      </div>
+
+      {details && (
+        <section aria-labelledby="observatory-event" className="details">
+          <div className="event">
+            <h4 id="observatory-event">{detail}</h4>
+            <h5>
+              <strong className="magnitude">M {details.magnitude}</strong>{" "}
+              {details.region}
+            </h5>
+            <dl>
+              <div>
+                <dt>{depth}</dt>
+                <dd>{details.depth} km</dd>
+              </div>
+              <div>
+                <dt>{coordinates}</dt>
+                <dd>{details.coordinates}</dd>
+              </div>
+              <div>
+                <dt>{origin}</dt>
+                <dd>
+                  <time dateTime={details.origin.date}>
+                    {details.origin.clock} UTC
+                  </time>
+                </dd>
+              </div>
+              <div>
+                <dt>{revised}</dt>
+                <dd>
+                  <time dateTime={details.revised.date}>
+                    {details.revised.clock} UTC
+                  </time>
+                </dd>
+              </div>
+            </dl>
+
+            {image ? (
+              <img
+                alt={capture}
+                className="satellite"
+                height={380}
+                src={image}
+                width={800}
+              />
+            ) : (
+              <p className="key">{satelliteKey}</p>
+            )}
+          </div>
+
+          <section aria-labelledby="observatory-arrivals" className="stations">
+            <h4 id="observatory-arrivals">{i18n.arrivals}</h4>
+            {!!picks.length && (
+              <table aria-labelledby="observatory-arrivals">
+                <thead>
+                  <tr>
+                    <th scope="col">{station}</th>
+                    <th scope="col">{phase}</th>
+                    <th scope="col">{i18n.time}</th>
+                  </tr>
+                </thead>
+                <tbody>{picks.map(read.bind(undefined, clock))}</tbody>
+              </table>
+            )}
+            {picks.length === 0 && (
+              <p>{state.picking ? i18n.picking : noArrivals}</p>
+            )}
+          </section>
+        </section>
+      )}
+    </section>
+  );
+};

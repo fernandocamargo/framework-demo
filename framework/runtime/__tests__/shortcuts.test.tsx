@@ -1,340 +1,280 @@
-import { act, fireEvent, render, renderHook } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { HotkeyManager } from "@tanstack/react-hotkeys";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
+import { vi } from "vitest";
 
-import { component } from '../component';
-import { createQueryClient } from '../data';
-import { type Interaction, pipeline } from '../pipeline';
-import { Root } from '../root';
-import { type Entry, type Keyboard, useKeyboard, useShortcuts } from '../shortcuts';
+import {
+  belongs,
+  read,
+  remains,
+  select,
+} from "#framework/runtime/command-bindings.tsx";
+import Scope, {
+  load as loadScope,
+} from "#framework/runtime/shortcut-scope.tsx";
+import { OPTIONS, prepare, Register } from "#framework/runtime/shortcuts";
 
-vi.mock('virtual:framework/clients', () => ({ default: [] }));
-vi.mock('virtual:framework/services', () => ({ default: [] }));
+export const runPage = vi.fn<() => void>();
+export const runDialog = vi.fn<() => void>();
+export const runNested = vi.fn<() => void>();
 
-type Props = Record<string, unknown>;
-const settle = () =>
-  act(async () => {
-    for (let i = 0; i < 8; i++) await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-const entity = { id: 'shop' } as never;
-
-/** A component with a chart and keys; its render shows the state it is in. */
-const Flow = component({
-  path: 'components/flow',
-  reads: { acl: [], chart: [], state: [], view: [] },
-  skins: {},
-  view: () =>
-    Promise.resolve({
-      async: undefined,
-      children: [],
-      form: undefined,
-      props: undefined,
-      render: ({ className, state }: Props) => {
-        const current = state as Record<string, unknown>;
-        return createElement(
-          'p',
-          { className },
-          Object.keys(current)
-            .filter((key) => current[key] === true)
-            .join(','),
-          createElement('input', { 'aria-label': 'Name' }),
-        );
-      },
-      shortcuts: {
-        // Its order matters: the list shows the keys in this order.
-        default: ({ when }: Props) => ({
-          s: { label: 'Start', send: 'start' },
-          'mod+s': { label: 'Save', send: 'save' },
-          '/': { focus: 'input', label: 'Name', when: when !== false },
-        }),
-      },
-      state: {
-        default: () => ({
-          idle: { on: { start: 'editing' } },
-          editing: { on: { save: 'saved' } },
-          saved: {},
-        }),
-      },
-    }),
-});
-
-/** A component that lists the keys on screen, as the framework gives them. */
-const Keys = component({
-  path: 'components/keys',
-  reads: { acl: [], chart: [], state: [], view: ['keyboard'] },
-  skins: {},
-  view: () =>
-    Promise.resolve({
-      async: undefined,
-      children: [],
-      form: undefined,
-      props: undefined,
-      render: ({ keyboard }: Props) => {
-        const { groups } = keyboard as {
-          groups: { path: string; shortcuts: { available: boolean; keys: string[]; label: string }[] }[];
-        };
-        return createElement(
-          'ul',
-          null,
-          groups.flatMap((group) =>
-            group.shortcuts.map((shortcut) =>
-              createElement(
-                'li',
-                { key: shortcut.label },
-                `${shortcut.keys.join('+')} ${shortcut.label}${shortcut.available ? '' : ' (not now)'}`,
-              ),
-            ),
-          ),
-        );
-      },
-      state: undefined,
-    }),
-});
-
-/** A component that keeps the keys it is given, to call them. */
-let listed: Keyboard | undefined;
-const ran = vi.fn();
-const skipped = vi.fn();
-const Runner = component({
-  path: 'components/runner',
-  reads: { acl: [], chart: [], state: [], view: ['keyboard'] },
-  skins: {},
-  view: () =>
-    Promise.resolve({
-      async: undefined,
-      children: [],
-      form: undefined,
-      props: undefined,
-      render: ({ keyboard }: Props) => {
-        listed = keyboard as Keyboard;
-        return createElement('p', null, 'runner');
-      },
-      shortcuts: {
-        default: () => ({
-          r: { label: 'Run', run: ran },
-          x: { label: 'Skipped', run: skipped, when: false },
-        }),
-      },
-      state: undefined,
-    }),
-});
-
-/** A component whose key says which instance ran it. */
-const who = vi.fn();
-const Named = component({
-  path: 'components/named',
-  reads: { acl: [], chart: [], state: [], view: [] },
-  skins: {},
-  view: () =>
-    Promise.resolve({
-      async: undefined,
-      children: [],
-      form: undefined,
-      props: undefined,
-      render: ({ name }: Props) => createElement('p', null, String(name)),
-      shortcuts: { default: ({ name }: Props) => ({ n: { label: 'Who', run: () => who(name) } }) },
-      state: undefined,
-    }),
-});
-
-async function show(element: ReactNode) {
-  let shown: ReturnType<typeof render> | undefined;
-  await act(async () => {
-    shown = render(createElement(Root, { client: createQueryClient(), entity }, element));
-  });
-  await settle();
-  return shown!.container;
+export function Bindings({
+  children,
+  run,
+}: {
+  children?: ReactNode;
+  run: () => void;
+}) {
+  return (
+    <>
+      <Register
+        handlers={{ run }}
+        path="probe"
+        shortcuts={{
+          "[": { label: "Previous page", run, when: false },
+          "]": { label: "Next page", run },
+        }}
+      />
+      {children}
+    </>
+  );
 }
 
-const press = (key: string, init: KeyboardEventInit = {}) =>
-  act(async () => {
-    fireEvent.keyDown(document.activeElement ?? document.body, { key, ...init });
+export function reset() {
+  cleanup();
+  HotkeyManager.resetInstance();
+  vi.clearAllMocks();
+}
+
+afterEach(reset);
+
+export function checkEntries() {
+  const entries = prepare(
+    "components/products",
+    {
+      "[": { label: "Anterior", run: runPage, when: false },
+      "]": { label: "Próxima página", run: runPage },
+    },
+    { runPage },
+  );
+
+  expect(entries[1]).toMatchObject({
+    callback: runPage,
+    hotkey: "]",
+    options: {
+      enabled: true,
+      meta: { group: "components/products", name: "Próxima página" },
+    },
+  });
+  expect(entries[0]?.options?.enabled).toBe(false);
+  expect(
+    prepare.bind(undefined, "probe", { X: { label: "Invalid", run: runPage } }),
+  ).toThrow("handler of this folder");
+  expect(OPTIONS).toMatchObject({
+    capture: false,
+    conflictBehavior: "error",
+    ignoreDefaultPrevented: true,
+  });
+  expect(
+    prepare.bind(undefined, "probe", {
+      Escape: { label: "Close", run: runPage },
+    }),
+  ).toThrow("React Aria");
+}
+
+test(
+  "bindings keep translated names, disabled entries and wrapped handlers",
+  checkEntries,
+);
+
+export async function checkScopes() {
+  const shown = render(<Bindings run={runPage} />);
+  fireEvent.keyDown(document, { key: "]" });
+  fireEvent.keyUp(document, { key: "]" });
+  expect(runPage).toHaveBeenCalledTimes(1);
+  shown.rerender(
+    <Bindings run={runPage}>
+      <Scope>
+        <Bindings run={runDialog}>
+          <Scope>
+            <Bindings run={runNested} />
+          </Scope>
+        </Bindings>
+      </Scope>
+    </Bindings>,
+  );
+  await act(loadScope);
+  fireEvent.keyDown(document, { key: "]" });
+  fireEvent.keyUp(document, { key: "]" });
+  expect(runNested).toHaveBeenCalledTimes(1);
+  expect(runDialog).not.toHaveBeenCalled();
+  expect(runPage).toHaveBeenCalledTimes(1);
+  shown.rerender(
+    <Bindings run={runPage}>
+      <Scope>
+        <Bindings run={runDialog} />
+      </Scope>
+    </Bindings>,
+  );
+  fireEvent.keyDown(document, { key: "]" });
+  fireEvent.keyUp(document, { key: "]" });
+  expect(runDialog).toHaveBeenCalledTimes(1);
+  expect(runPage).toHaveBeenCalledTimes(1);
+  shown.rerender(<Bindings run={runPage} />);
+  fireEvent.keyDown(document, { key: "]" });
+  expect(runPage).toHaveBeenCalledTimes(2);
+  shown.unmount();
+  expect(HotkeyManager.getInstance().getRegistrationCount()).toBe(0);
+}
+
+test(
+  "exclusive nested providers choose the dialog and release page bindings",
+  checkScopes,
+);
+
+export function checkDuplicate() {
+  const manager = HotkeyManager.getInstance();
+  manager.register("]", runPage, { ...OPTIONS, scope: "page" });
+  expect(
+    manager.register.bind(manager, "]", runDialog, {
+      ...OPTIONS,
+      scope: "page",
+    }),
+  ).toThrow("already registered");
+  expect(
+    manager.register.bind(manager, "]", runDialog, {
+      ...OPTIONS,
+      scope: "dialog",
+    }),
+  ).not.toThrow();
+}
+
+test(
+  "two equivalent keys in one scope fail, and separate scopes may reuse a key",
+  checkDuplicate,
+);
+
+export function prevent(event: KeyboardEvent) {
+  event.preventDefault();
+}
+
+export function checkWidgets() {
+  render(
+    <Bindings run={runPage}>
+      <button type="button">Widget</button>
+      <input aria-label="Search" />
+    </Bindings>,
+  );
+  const button = screen.getByRole("button");
+  button.addEventListener("keydown", prevent);
+  fireEvent.keyDown(button, { key: "]" });
+  fireEvent.keyDown(screen.getByRole("textbox"), { key: "]" });
+  fireEvent.keyDown(document, { key: "[" });
+  expect(runPage).not.toHaveBeenCalled();
+}
+
+test(
+  "widgets, inputs, and unavailable keys suppress the page action",
+  checkWidgets,
+);
+
+export function checkAvailability() {
+  const manager = HotkeyManager.getInstance();
+  manager.activateScope("page");
+
+  const handle = manager.register("]", runPage, {
+    meta: { name: "Next" },
+    scope: "page",
   });
 
-test('removing a mounted folder’s shortcuts unregisters its keys', () => {
-  type ShortcutProps = { entries: Entry[] | undefined };
+  const origin = read(manager.scopes.state);
+  manager.activateScope("palette", { exclusive: true });
+  const current = manager.registrations.state.get(handle.id);
 
-  const path = 'components/removing-keys';
-  const scope = { parent: null, path };
+  if (!current) throw new Error("Missing registration");
+  expect(belongs(origin, current)).toBe(true);
+  expect(remains(origin, manager.scopes.state, current)).toBe(true);
+  handle.setOptions({ enabled: false });
+  const close = vi.fn<() => void>();
+  select(origin, "palette", close, handle.id);
+  expect(close).not.toHaveBeenCalled();
+  expect(runPage).not.toHaveBeenCalled();
+  handle.unregister();
+  select(origin, "palette", close, handle.id);
+  expect(runPage).not.toHaveBeenCalled();
+}
 
-  const entry: Entry = {
-    act: () => undefined,
-    available: true,
-    combo: { alt: false, ctrl: false, key: 'z', mod: false, shift: false },
-    keys: 'z',
-    label: 'Remove me',
-  };
+test(
+  "the palette checks live registration availability before selection",
+  checkAvailability,
+);
 
-  const initialProps: ShortcutProps = { entries: [entry] };
-  const keyboard = renderHook(() => useKeyboard());
+export function checkOrigin() {
+  const manager = HotkeyManager.getInstance();
+  const page = manager.register("]", runPage, { meta: { name: "Page" } });
+  const release = manager.activateScope("dialog", { exclusive: true });
+  const origin = read(manager.scopes.state);
+  const current = manager.registrations.state.get(page.id);
 
-  const owner = renderHook(({ entries }: ShortcutProps) => useShortcuts(path, scope, entries), {
-    initialProps,
+  if (!current) throw new Error("Missing registration");
+  expect(belongs(origin, current)).toBe(false);
+
+  const dialog = manager.register("D", runDialog, {
+    meta: { name: "Dialog" },
+    scope: "dialog",
   });
 
-  expect(keyboard.result.current.groups.find((group) => group.path === path)?.shortcuts[0]?.label).toBe('Remove me');
+  manager.activateScope("palette", { exclusive: true });
+  release();
+  select(origin, "palette", vi.fn<() => void>(), dialog.id);
+  expect(runDialog).not.toHaveBeenCalled();
+}
 
-  owner.rerender({ entries: undefined });
-  expect(keyboard.result.current.groups.find((group) => group.path === path)).toBeUndefined();
+test(
+  "a palette over a dialog excludes the page and refuses a closed origin",
+  checkOrigin,
+);
 
-  owner.unmount();
-  keyboard.unmount();
-});
+export function checkFocus() {
+  render(
+    <>
+      <section aria-hidden="true" className="probe">
+        <input aria-label="Hidden" tabIndex={-1} type="search" />
+      </section>
+      <section className="probe">
+        <input aria-label="Catalogue" defaultValue="lamp" type="search" />
+      </section>
+    </>,
+  );
 
-test('a key sends its event only while the chart takes it, and the list of keys says which work now', async () => {
-  const shown = await show(createElement('div', null, createElement(Flow), createElement(Keys)));
-  const flow = () => shown.querySelector('p')!.textContent;
-  const list = () => [...shown.querySelectorAll('li')].map((item) => item.textContent);
+  const hidden = screen.getByLabelText("Hidden");
+  hidden.focus();
+  expect(document.activeElement).toBe(hidden);
 
-  expect(flow()).toBe('idle');
-  expect(list()).toEqual(['S Start', 'Ctrl+S Save (not now)', '/ Name']);
-
-  // `mod+s` in `idle`: the chart has no `save` there. The browser's own action is still held back.
-  const ignored = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ctrlKey: true, key: 's' });
-  await act(async () => {
-    document.body.dispatchEvent(ignored);
+  const [entry] = prepare("probe", {
+    "/": { focus: "input[type=search]", label: "Search" },
   });
-  expect(ignored.defaultPrevented).toBe(true);
-  expect(flow()).toBe('idle');
 
-  const interactions: Interaction[] = [];
-  const listen = (event: Event) => interactions.push((event as CustomEvent<Interaction>).detail);
-  pipeline.addEventListener('interaction', listen);
-  await press('s');
-  await settle();
-  pipeline.removeEventListener('interaction', listen);
-  expect(flow()).toBe('editing');
-  expect(list()).toEqual(['S Start (not now)', 'Ctrl+S Save', '/ Name']);
-  // The key ran as an interaction of the component, from its shortcuts.ts.
-  expect(interactions.map((interaction) => interaction.name)).toEqual(['components/flow#shortcuts.s']);
-  expect(interactions[0]!.chain).toEqual(['components/flow']);
-
-  await press('s', { ctrlKey: true });
-  expect(flow()).toBe('saved');
-});
-
-test('a key without a modifier is the field’s while one has the focus; a key with one still works', async () => {
-  const shown = await show(createElement(Flow));
-  const flow = () => shown.querySelector('p')!.textContent;
-
-  await press('/');
-  const input = shown.querySelector('input')!;
-  expect(document.activeElement).toBe(input);
-
-  await press('s');
-  expect(flow()).toBe('idle');
-  input.blur();
-  await press('s');
-  expect(flow()).toBe('editing');
-
-  input.focus();
-  await press('s', { ctrlKey: true });
-  expect(flow()).toBe('saved');
-});
-
-test('a component hidden behind a dialog answers no key', async () => {
-  const shown = await show(createElement('div', { 'aria-hidden': 'true' }, createElement(Flow)));
-  const flow = () => shown.querySelector('p')!.textContent;
-  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 's' });
-  await act(async () => {
-    document.body.dispatchEvent(event);
+  if (!entry) throw new Error("Missing focus binding");
+  entry.callback(new KeyboardEvent("keydown"), {
+    hotkey: "/",
+    kind: "chord",
+    parsedChord: {
+      alt: false,
+      ctrl: false,
+      key: "/",
+      meta: false,
+      modifiers: [],
+      shift: false,
+    },
   });
-  expect(flow()).toBe('idle');
-  // Not the app's while hidden: the page keeps the key.
-  expect(event.defaultPrevented).toBe(false);
-});
+  expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+}
 
-test('a listed key runs what its shortcut does, and only when it is available', async () => {
-  await show(createElement(Runner));
-  const shortcut = (label: string) =>
-    listed!.groups.flatMap((group) => group.shortcuts).find((item) => item.label === label)!;
-
-  shortcut('Run').run();
-  expect(ran).toHaveBeenCalledTimes(1);
-
-  shortcut('Skipped').run();
-  expect(skipped).not.toHaveBeenCalled();
-});
-
-test('a listed key does what pressing it does: the chart’s event only while the chart takes it, tracked where it was written', async () => {
-  const shown = await show(createElement('div', null, createElement(Flow), createElement(Runner)));
-  const flow = () => shown.querySelector('p')!.textContent;
-  const flowKey = (label: string) =>
-    listed!.groups.find((group) => group.path === 'components/flow')!.shortcuts.find((item) => item.label === label)!;
-
-  // `save` in `idle`: the chart has no `save` there, so the key runs nothing.
-  await act(async () => flowKey('Save').run());
-  expect(flow()).toBe('idle');
-
-  const interactions: Interaction[] = [];
-  const listen = (event: Event) => interactions.push((event as CustomEvent<Interaction>).detail);
-  pipeline.addEventListener('interaction', listen);
-  await act(async () => flowKey('Start').run());
-  await settle();
-  pipeline.removeEventListener('interaction', listen);
-  expect(flow()).toBe('editing');
-  expect(interactions.map((interaction) => interaction.name)).toEqual(['components/flow#shortcuts.s']);
-});
-
-test('of two instances of a folder, a listed key runs the last shown, as pressing does, and nothing once they leave', async () => {
-  const root = (children: ReactNode) => createElement(Root, { client: createQueryClient(), entity }, children);
-  let rendered: ReturnType<typeof render> | undefined;
-  await act(async () => {
-    rendered = render(
-      root(
-        createElement(
-          'div',
-          null,
-          createElement(Named, { name: 'first' }),
-          createElement(Named, { name: 'second' }),
-          createElement(Runner),
-        ),
-      ),
-    );
-  });
-  await settle();
-  const run = listed!.groups.find((group) => group.path === 'components/named')!.shortcuts[0]!.run;
-  who.mockClear();
-
-  await act(async () => run());
-  expect(who).toHaveBeenCalledWith('second');
-  await press('n');
-  expect(who).toHaveBeenLastCalledWith('second');
-
-  who.mockClear();
-  await act(async () => rendered!.rerender(root(createElement(Runner))));
-  await settle();
-  await act(async () => run());
-  expect(who).not.toHaveBeenCalled();
-});
-
-test('two Roots on a page each keep their own keys: one leaving takes only its own', async () => {
-  const root = (name: string) =>
-    createElement(
-      Root,
-      { client: createQueryClient(), entity },
-      createElement('div', null, createElement(Named, { name }), createElement(Runner)),
-    );
-  let first: ReturnType<typeof render> | undefined;
-  let second: ReturnType<typeof render> | undefined;
-  await act(async () => {
-    first = render(root('first'));
-    second = render(root('second'));
-  });
-  await settle();
-  const run = listed!.groups.find((group) => group.path === 'components/named')!.shortcuts[0]!.run;
-  who.mockClear();
-
-  await act(async () => run());
-  expect(who).toHaveBeenLastCalledWith('second');
-
-  await act(async () => second!.unmount());
-  await settle();
-  await act(async () => run());
-  expect(who).toHaveBeenLastCalledWith('first');
-
-  who.mockClear();
-  await act(async () => first!.unmount());
-  await settle();
-  await act(async () => run());
-  expect(who).not.toHaveBeenCalled();
-});
+test("focus bindings select the field in their folder", checkFocus);

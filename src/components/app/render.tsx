@@ -1,82 +1,60 @@
-import { Button, Link } from 'react-aria-components';
+import { NavLink } from "react-router";
 
-import BulkPrice from '@/components/bulk-price';
-import Catalogue from '@/components/catalogue';
-import Keyboard from '@/components/keyboard';
-import Lab from '@/components/lab';
-import Language from '@/components/language';
-import Modal from '@/components/modal';
-import Orders from '@/components/orders';
-import OrderDetail from '@/components/orders/detail';
-import Palette from '@/components/palette';
-import Detail from '@/components/product/detail';
-import Editor from '@/components/product/editor';
-import Remove from '@/components/product/remove';
-import Report from '@/components/report';
-import Session from '@/components/session';
-import Skin from '@/components/skin';
-import Tour from '@/components/tour';
+import Flags from "./components/flags";
+import Keyboard from "./components/keyboard";
+import Lab from "./components/lab";
+import Palette from "./components/palette";
+import Session from "./components/session";
+import Settings from "./components/settings";
+import Tour from "./components/tour";
 
-// The page, as schema.org names one: its name, the data it is based on (the world it reads), and the
-// catalogue in its main part.
+// The app-wide frame owns the navigation; route folders provide the main content.
 export default ({
-  askToSignIn,
-  brand,
   className,
-  dialogs,
-  handlers,
-  navigating,
-  section,
-  sections,
-  signInReason,
-  skip,
-  states,
-  world,
+  i18n: { brand, observatory, orders, products, report, skip, stock },
+  routes: {
+    navigation: { state },
+    outlet,
+  },
 }) => (
-  <div aria-busy={navigating} className={className} itemScope itemType="https://schema.org/WebPage">
-    <Button onPress={handlers.skipToContent}>{skip}</Button>
+  <div
+    aria-busy={state === "idle" ? undefined : true}
+    className={className}
+    itemType="https://schema.org/WebPage"
+    itemScope
+  >
     <header>
-      <hgroup>
-        <h1 itemProp="name">{brand}</h1>
-        <p itemProp="isBasedOn" itemScope itemType="https://schema.org/Dataset">
-          <span itemProp="name">{world}</span>
-        </p>
-      </hgroup>
-      <Tour />
+      <a className="skip" href="#main">
+        {skip}
+      </a>
+      <h1 itemProp="name">{brand}</h1>
       <nav>
-        {sections.map((item) => (
-          <Link aria-current={item.current ? 'page' : undefined} href={item.href} key={item.id}>
-            {item.label}
-          </Link>
-        ))}
-        <Link href="#/states">{states}</Link>
+        <NavLink className="react-aria-Link" to="/report">
+          {report}
+        </NavLink>
+        <NavLink className="react-aria-Link" to="/observatory">
+          {observatory}
+        </NavLink>
+        <NavLink className="react-aria-Link" to="/stock">
+          {stock}
+        </NavLink>
+        <NavLink className="react-aria-Link" to="/products">
+          {products}
+        </NavLink>
+        <NavLink className="react-aria-Link" to="/orders">
+          {orders}
+        </NavLink>
       </nav>
+      <Session />
+      <Settings />
+      <Flags />
       <Lab />
-      <Language />
-      <Skin />
-      <Palette />
+      <Tour />
       <Keyboard />
-      <Session asked={askToSignIn} reason={signInReason} />
+      <Palette />
     </header>
     <main id="main" tabIndex={-1}>
-      {section === 'products' && <Catalogue />}
-      {section === 'report' && <Report />}
-      {section === 'orders' && <Orders />}
+      {outlet}
     </main>
-    {/* The product's modal opens at once; the product's dialog waits for its read inside it. */}
-    {dialogs.view !== null && (
-      <Modal onClose={handlers.closeProduct}>
-        <Detail />
-      </Modal>
-    )}
-    {dialogs.cart !== null && (
-      <Modal onClose={handlers.closeOrder}>
-        <OrderDetail />
-      </Modal>
-    )}
-    {dialogs.edit !== null && <Editor key={`edit-${dialogs.edit}`} />}
-    {dialogs.create && <Editor key="create" />}
-    {dialogs.remove !== null && <Remove key={dialogs.remove} />}
-    {dialogs.bulk && <BulkPrice />}
   </div>
 );

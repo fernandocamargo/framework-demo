@@ -1,0 +1,17 @@
+{
+  "components/app/components/flags/components/list/admins": "Só administração",
+  "components/app/components/flags/components/list/deletions": "Exclusões",
+  "components/app/components/flags/components/list/everyone": "Todos",
+  "components/app/components/flags/components/list/intro": "O provedor em memória do OpenFeature serve estas flags. Escolha quem recebe cada valor. As mudanças são imediatas nesta aba e terminam quando ela recarrega.",
+  "components/app/components/flags/components/list/largeChangeAt": "A mudança em massa pergunta de novo acima de",
+  "components/app/components/flags/components/list/liveMap": "Mapa ao vivo",
+  "components/app/components/flags/components/list/moderators": "Moderação a 10%, os outros a 50%",
+  "components/app/components/flags/components/list/nobody": "Ninguém",
+  "components/app/components/flags/components/list/off": "desligada",
+  "components/app/components/flags/components/list/on": "ligada",
+  "components/app/components/flags/components/list/paused": "Pausadas",
+  "components/app/components/flags/components/list/soon": "Todos a 10%",
+  "components/app/components/flags/components/list/stockCount": "Contagem de estoque nas linhas",
+  "components/app/components/flags/components/list/usual": "Todos a 50%",
+  "components/app/components/flags/components/list/value": "Para você: {value}"
+}

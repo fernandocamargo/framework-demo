@@ -5,14 +5,35 @@
     "lib": ["ES2023", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "skipLibCheck": true,
     "noEmit": true,
+    // TypeScript keeps what it checked between runs, and checks again only what changed.
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/node.tsbuildinfo",
     "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
     "allowJs": true,
-    "types": ["node"]
+    "types": ["node"],
+    // The e2e fixtures import the app's types by the alias that the app uses.
+    "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "e2e", "perf/vite.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "oxlint.config.ts",
+    "playwright.config.ts",
+    "e2e",
+    "framework/microdata/write-vocabulary.ts",
+    "framework/plugin/**/*.ts",
+    "framework/shared/**/*.ts",
+    "framework/storybook/**/*.ts",
+    "framework/typescript/**/*.ts",
+    "perf/vite.config.ts",
+    "tools/**/*.ts"
+  ],
+  // Vendored, with its own upstream; Oxlint loads it.
+  "exclude": ["tools/oxlint/anti-slop"]
 }

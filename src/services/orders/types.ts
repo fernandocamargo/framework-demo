@@ -1,20 +1,27 @@
-// The orders' shapes: a cart of DummyJSON, as an order, with the customer it ships to.
-
 export type Address = {
   city: string;
   country: string;
   postalCode: string;
-  /** The state's code, as in `TX`. DummyJSON's coordinates are random, so this is what places an order. */
   region: string;
   street: string;
 };
 
-export type Customer = { address: Address; firstName: string; id: number; lastName: string };
+export type Customer = {
+  address: Address;
+  firstName: string;
+  id: number;
+  lastName: string;
+};
 
-/** One product of an order: what the customer pays for it, after the discount. */
-export type Line = { id: number; price: number; quantity: number; thumbnail: string; title: string; total: number };
+export type Line = {
+  id: number;
+  price: number;
+  quantity: number;
+  thumbnail: string;
+  title: string;
+  total: number;
+};
 
-/** A cart as an order. `total` is what the customer pays, after the discount. */
 export type Order = {
   customer: Customer;
   id: number;
@@ -24,3 +31,46 @@ export type Order = {
 };
 
 export type Detailed = Order & { lines: Line[] };
+
+export type Summary = {
+  discountedTotal: number;
+  id: number;
+  totalProducts: number;
+  totalQuantity: number;
+  userId: number;
+};
+
+export type Product = {
+  discountedTotal: number;
+  id: number;
+  price: number;
+  quantity: number;
+  thumbnail: string;
+  title: string;
+};
+
+export type Cart = Summary & { products: Product[] };
+
+export type User = {
+  address: {
+    address: string;
+    city: string;
+    country: string;
+    postalCode: string;
+    stateCode: string;
+  };
+  firstName: string;
+  id: number;
+  lastName: string;
+};
+
+export type Region = { code: string; lat: number; lng: number; name: string };
+
+export type Tally = {
+  code: string;
+  lat: null | number;
+  lng: null | number;
+  name: string;
+  orders: number;
+  value: number;
+};

@@ -1,7 +1,7 @@
-// Local replacements for the upstream helper imports. See UPSTREAM.md.
-import type { ESTree, SourceCode, Token as SyntaxToken, Comment, Location } from "@oxlint/plugins";
+// Local replacements for the upstream helper imports. See upstream.md.
+import type { ESTree, SourceCode, Location } from "@oxlint/plugins";
 
-type Token = SyntaxToken | Comment;
+import type { Token } from "./types.ts";
 
 /** Line terminators recognized by the upstream padding matcher. */
 export const LINEBREAKS = new Set(["\r\n", "\r", "\n", "\u2028", "\u2029"]);

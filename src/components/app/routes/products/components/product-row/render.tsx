@@ -1,0 +1,112 @@
+import { Button } from "react-aria-components";
+import { Link } from "react-router";
+
+import DeleteLink from "@/components/app/routes/products/components/delete-link";
+
+import { render } from "./helpers/buttons";
+
+export default ({
+  acl: { allowed },
+  brand,
+  category,
+  className,
+  currency,
+  flags: { stockCount },
+  handlers: { addOne, removeOne },
+  href,
+  i18n: { add, edit, rated, remove, stock: describe },
+  id,
+  pending: { addOne: adding, removeOne: removing },
+  price: { text: priceText, value: price },
+  query,
+  rating: { text: ratingText, value: rating },
+  stock: { availability, count, level },
+  thumbnail,
+  title,
+}) => (
+  <li
+    className={className}
+    itemProp="itemListElement"
+    itemType="https://schema.org/Product"
+    itemScope
+  >
+    {thumbnail && (
+      <img
+        alt=""
+        height="56"
+        itemProp="image"
+        loading="lazy"
+        src={thumbnail}
+        width="56"
+      />
+    )}
+    <hgroup>
+      <h3 itemProp="name">
+        <Link to={{ pathname: href, search: query }}>{title}</Link>
+      </h3>
+      <p>
+        {brand && (
+          <span itemProp="brand" itemType="https://schema.org/Brand" itemScope>
+            <span itemProp="name">{brand}</span>
+          </span>
+        )}
+        {brand && category && " · "}
+        {category && <span itemProp="category">{category}</span>}
+      </p>
+    </hgroup>
+    <div itemProp="offers" itemType="https://schema.org/Offer" itemScope>
+      <div>
+        <link href={availability} itemProp="availability" />
+        {stockCount && (
+          <Button
+            aria-label={remove}
+            isDisabled={count === 0}
+            isPending={adding || removing}
+            render={render}
+            onPress={removeOne}
+            type="button"
+          >
+            −
+          </Button>
+        )}
+        <data itemProp="inventoryLevel" value={count}>
+          {describe({ count, level })}
+        </data>
+        {stockCount && (
+          <Button
+            aria-label={add}
+            isPending={adding || removing}
+            render={render}
+            onPress={addOne}
+            type="button"
+          >
+            +
+          </Button>
+        )}
+      </div>
+      <data itemProp="price" value={price}>
+        {priceText}
+      </data>
+      <meta content={currency} itemProp="priceCurrency" />
+    </div>
+    <div className="actions">
+      {allowed && (
+        <Link to={{ pathname: `${href}/edit`, search: query }}>{edit}</Link>
+      )}
+      <DeleteLink id={id} query={query} title={title} />
+    </div>
+    {rating > 0 && (
+      <span
+        title={rated({ rating: ratingText })}
+        itemProp="aggregateRating"
+        itemType="https://schema.org/AggregateRating"
+        itemScope
+      >
+        <data itemProp="ratingValue" value={rating}>
+          {ratingText}
+        </data>
+        <meta content="5" itemProp="bestRating" />
+      </span>
+    )}
+  </li>
+);

@@ -1,0 +1,5 @@
+{
+  "components/app/routes/products/routes/:id/failed/retry": "Tentar de novo",
+  "components/app/routes/products/routes/:id/failed/title": "Não foi possível ler o produto",
+  "components/app/routes/products/routes/:id/close": "Fechar"
+}

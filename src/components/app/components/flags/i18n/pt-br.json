@@ -1,0 +1,5 @@
+{
+  "components/app/components/flags/close": "Fechar",
+  "components/app/components/flags/label": "Sinalizadores de recursos",
+  "components/app/components/flags/loading": "Carregando sinalizadores…"
+}

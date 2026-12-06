@@ -1,101 +1,62 @@
+import { createIntl } from "react-intl";
+
+import { SOURCE_LOCALE } from "./constants.ts";
+import { flatten, translate } from "./i18n";
+import type { I18n, MessageSource } from "./types.ts";
+
+/** The clients' context Root provides, so a test can render what reads the services with the clients it needs. */
+export { Clients } from "./clients";
+
+export { default as FlagProvider } from "./flag-provider";
+
+export { useBooleanFlagValue } from "./flags";
+
+export { Interim } from "./interim";
+
+export { queries, read } from "./queries";
+
 /**
- * For tests of a `state.ts`: the flow as the framework runs it, without React. The sources a
- * component would be given (`services`, `form`, `route`, `navigation`…) are whatever the test
- * passes, so a test states the world, sends events, and reads where the flow is.
- *
- *   const form = formOf(editorForm, product)
- *   const flow = startFlow(editor, { services: { products: { save } }, form })
- *   flow.send({ type: 'save' })
- *   await flow.settled()
- *   expect(flow.states).toEqual(['saved'])
+ * Makes a service's operation, or a folder's read, with only what it reads: a test gives the clients
+ * and services its destructuring names, as the framework's hooks give them.
  */
+export const make = <Made, Injection>(
+  factory: (injection: Injection) => Made,
+  given: { [Key in keyof Injection]?: Partial<Injection[Key]> },
+) =>
+  // SAFETY: the factory destructures only what the test gives; the rest of the injection is never read.
+  factory(given as Injection);
 
-import { createActor } from 'xstate';
+/** The provider Root renders, so a test can render a folder that reads or writes `session`. */
+export { Session } from "./session";
 
-import { build, intlFor } from './i18n';
-import type { I18n } from './i18n-types';
-import { buildMachine, type StateModule } from './machine';
+export { build } from "./statechart";
 
 /**
- * For tests of a `props.ts` or a `state.ts`: a folder's `i18n` as the component gets it, in the
- * source language, or in a locale with the translations given (`{ "components/x/title": "…" }`).
- *
- *   const i18n = messagesOf(catalogueI18n)
- *   shape({ i18n, intl: intlOf('en'), async: { default: answer } })
+ * Builds a folder's messages for tests in the source language or with the supplied
+ * translations, such as `{ "components/x/title": "…" }`.
  */
-export function messagesOf<Module extends { default: object }>(
+export function messagesOf<
+  Module extends { default: MessageSource },
+  Path extends string = "test",
+>(
   module: Module,
-  locale = 'en',
+  locale?: string,
+  translated?: Record<string, string>,
+  path?: Path,
+): I18n<Module, Path>;
+export function messagesOf(
+  module: { default: MessageSource },
+  locale = "en",
   translated: Record<string, string> = {},
-  path = 'test',
+  path = "test",
 ) {
-  return build({ i18n: module, path }, translated, intlFor(locale)) as unknown as I18n<Module>;
+  const spec = { i18n: module, path };
+
+  return translate(spec, createIntl(flatten(spec, locale, translated)));
 }
 
-/** react-intl's `intl` for a locale, as components get it. */
-export const intlOf = (locale = 'en') => intlFor(locale);
+/** react-intl's `intl` for a locale, as a layer gets it from its provider. */
+export const intlOf = (locale = "en") =>
+  createIntl({ defaultLocale: SOURCE_LOCALE, locale, messages: {} });
 
-type Sources = Record<string, unknown>;
-
-export function startFlow(module: object, sources: Sources = {}) {
-  // What a component gets when nothing above it says otherwise: everything allowed, nobody signed in.
-  sources = { acl: { allowed: true }, user: null, ...sources };
-  const live = { current: sources };
-  const { flags, machine } = buildMachine('test', module as StateModule, sources, live);
-  const actor = createActor(machine);
-  actor.start();
-  return {
-    /** What the flow remembers. */
-    get context() {
-      return actor.getSnapshot().context as Record<string, unknown>;
-    },
-    send: (event: Record<string, unknown> & { type: string }) => actor.send(event),
-    /** Resolves once the services the flow called have answered. */
-    settled: async () => {
-      for (let turn = 0; turn < 10; turn += 1) await new Promise((resolve) => setTimeout(resolve, 0));
-    },
-    /** The states the flow is in, outermost first. */
-    get states() {
-      const snapshot = actor.getSnapshot();
-      return flags.filter(({ path }) => snapshot.matches(path as never)).map(({ name }) => name);
-    },
-    stop: () => actor.stop(),
-  };
-}
-
-type FormModule<Data, Values, Payload, Props> = {
-  payload?: (values: Values) => Payload;
-  seed: (data: Data, props: Props) => Values;
-};
-
-/**
- * A component's form as its flow sees it, from its `form.ts`, without React: the values, `set`,
- * `seed`, `payload()` and `unsaved`, as the framework keeps them for a component. `props` are the
- * component's, for a seed that reads them.
- */
-export function formOf<Data, Values extends Record<string, unknown>, Payload, Props = Record<string, never>>(
-  module: FormModule<Data, Values, Payload, Props>,
-  data?: Data,
-  props: Props = {} as Props,
-) {
-  let initial = module.seed(data as Data, props);
-  let values = initial;
-  return {
-    get initial() {
-      return initial;
-    },
-    payload: () => (module.payload ? module.payload(values) : (values as unknown as Payload)),
-    seed(next: Data) {
-      initial = values = module.seed(next, props);
-    },
-    set<Name extends keyof Values>(name: Name, value: Values[Name]) {
-      values = { ...values, [name]: value };
-    },
-    get unsaved() {
-      return Object.keys({ ...initial, ...values }).some((key) => !Object.is(initial[key], values[key]));
-    },
-    get values() {
-      return values;
-    },
-  };
-}
+export { QueryClientProvider } from "@tanstack/react-query";

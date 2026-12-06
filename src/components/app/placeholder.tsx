@@ -1,10 +1,10 @@
-export default ({ className, i18n }) => (
-  <div aria-busy="true" className={className}>
+export default ({ className, i18n: { brand, loading } }) => (
+  <div className={className} aria-busy="true">
     <header>
       <hgroup>
-        <h1>{i18n.brand}</h1>
+        <h1>{brand}</h1>
       </hgroup>
     </header>
-    <main aria-label={i18n.loading} />
+    <main aria-label={loading} />
   </div>
 );

@@ -1,0 +1,9 @@
+{
+  "components/app/routes/report/components/export/columns/change": "Variação",
+  "components/app/routes/report/components/export/columns/code": "Código",
+  "components/app/routes/report/components/export/columns/high": "Máxima",
+  "components/app/routes/report/components/export/columns/low": "Mínima",
+  "components/app/routes/report/components/export/columns/name": "Nome",
+  "components/app/routes/report/components/export/columns/rate": "Última taxa",
+  "components/app/routes/report/components/export/label": "Exportar resultados atuais"
+}

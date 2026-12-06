@@ -1,0 +1,30 @@
+import { createFormControl } from "react-hook-form";
+
+import type { Props } from "@/components/app/routes/products/routes/:id/routes/edit/components/category/types";
+import defaults from "@/components/app/routes/products/routes/:id/routes/edit/forms/product";
+import type { Values } from "@/components/app/routes/products/routes/:id/routes/edit/types";
+import type { Changes } from "@/services/products/types";
+
+export const read = (form: Props["field"]["form"]) =>
+  form.getFieldState("category").invalid;
+
+export const observe = (form: Props["field"]["form"], callback: () => void) =>
+  form.subscribe({ callback, formState: { errors: true } });
+
+export const describe = (): Props => {
+  const form = createFormControl<Values, unknown, Changes>({
+    defaultValues: defaults({ routes: { data: { category: "lighting" } } }),
+  });
+
+  return {
+    choose: "Choose a category",
+    field: {
+      form,
+      name: "category",
+      read: read.bind(undefined, form),
+      subscribe: observe.bind(undefined, form),
+    },
+    label: "Category",
+    problem: "Choose a category.",
+  };
+};

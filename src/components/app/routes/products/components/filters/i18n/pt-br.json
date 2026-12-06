@@ -1,0 +1,16 @@
+{
+  "components/app/routes/products/components/filters/category/all": "Todas as categorias",
+  "components/app/routes/products/components/filters/category/label": "Categoria",
+  "components/app/routes/products/components/filters/search/label": "Buscar produtos",
+  "components/app/routes/products/components/filters/search/placeholder": "Busque produtos e tecle Enter",
+  "components/app/routes/products/components/filters/sort/label": "Ordenar",
+  "components/app/routes/products/components/filters/sort/price/asc": "Preço, do menor para o maior",
+  "components/app/routes/products/components/filters/sort/price/desc": "Preço, do maior para o menor",
+  "components/app/routes/products/components/filters/sort/title": "Título, de A a Z",
+  "components/app/routes/products/components/filters/sort/rating": "Avaliação, as melhores primeiro",
+  "components/app/routes/products/components/filters/sort/stock": "Estoque, o menor primeiro",
+  "components/app/routes/products/components/filters/apply": "Aplicar filtros",
+  "components/app/routes/products/components/filters/sort/ratingAscending": "Avaliação, as menores primeiro",
+  "components/app/routes/products/components/filters/sort/stockDescending": "Estoque, o maior primeiro",
+  "components/app/routes/products/components/filters/sort/titleDescending": "Título, de Z a A"
+}

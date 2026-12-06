@@ -4,121 +4,213 @@
  * filling in the app's own clients and services.
  */
 
-import type { ReactNode } from 'react';
+import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
+import type {
+  ConfigureStoreOptions,
+  Reducer,
+  UnknownAction,
+} from "@reduxjs/toolkit";
+import type {
+  QueryKey,
+  QueryObserver,
+  QueryObserverOptions,
+  QueryState,
+} from "@tanstack/query-core";
+import type { Schema } from "effect";
+import type { ComponentType, ContextType, ReactNode } from "react";
+import type { useErrorBoundary } from "react-error-boundary";
+import type {
+  FieldPath,
+  FieldValues,
+  UseFormHandleSubmit,
+  UseFormRegisterReturn,
+  UseFormReturn,
+} from "react-hook-form";
+import type { createIntl, MessageTag } from "react-intl";
+import type { RouterProviderProps } from "react-router";
+import type {
+  AnyActorLogic,
+  AnyInvokeConfig,
+  AnyStateMachine,
+  DoneActorEvent,
+  enqueueActions,
+  ErrorActorEvent,
+  SnapshotFrom,
+} from "xstate";
 
-import type { Update } from './data';
-import type { I18n, Intl } from './i18n-types';
-import type { Allowed, Entity, Env, Flags, Navigation, Route, User } from './index';
-import type { Keyboard } from './shortcuts';
+import type { RouteHooks } from "#framework/shared/route-hooks.ts";
 
-/** The page's URL, read when an operation runs. */
-export type Url = {
-  params: {
-    /** The page's search parameters, with `extra` set on top. */
-    merge: (extra: Record<string, boolean | number | string>) => URLSearchParams;
-  };
-};
+import type { whenIdle } from "./activity";
+import type { Clients as ReactClients } from "./clients";
+import type { persist } from "./session.ts";
 
-// The runtime handles the trees without knowing their shape.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Tree = any;
+export type {
+  RouteHooks,
+  Router,
+  RouteValue,
+} from "#framework/shared/route-hooks.ts";
 
-/** What a service receives. */
-export type Injection<Clients = Tree, Services = Tree> = {
+/** What clients receive as `env`. */
+export declare class Env {}
+
+/** The selected entity: a tenant, a market, or a workspace. */
+export declare class Entity {}
+
+declare global {
+  interface Window {
+    __framework?: { idle?: typeof whenIdle };
+  }
+}
+
+/**
+ * What a service receives from its hook: the clients Root holds, and the other
+ * services, through their hooks.
+ */
+export type Injection<Clients = object, Services = object> = {
   clients: Clients;
-  /** The selected entity, read when the service runs. */
-  entity: Entity;
-  env: Env;
   services: Services;
-  url: Url;
-};
-
-/** What the state and async layers read besides the services: the route, the flags and how to move. */
-export type Sources = {
-  flags: Flags;
-  navigation: Navigation;
-  route: Route;
 };
 
 /**
  * The locale on screen and what follows it: react-intl's `intl`, and the folder's messages when it
  * has an `i18n.ts`. A component that destructures any of them follows the locale.
  */
-export type Language<I18nModule = undefined> = ([I18nModule] extends [undefined]
+export type Language<I18nModule = undefined, Path extends string = string> = ([
+  I18nModule,
+] extends [undefined]
   ? unknown
-  : { i18n: I18n<I18nModule> }) & {
+  : { i18n: I18n<I18nModule, Path> }) & {
   /** react-intl's `intl` for that locale: `formatNumber`, `formatDate`, `formatList`, `formatRelativeTime`… */
   intl: Intl;
   /** The locale on screen, such as `pt-BR`. */
   locale: string;
 };
 
-/**
- * Who is signed in and what may be done, for a component's files. A component whose files read
- * `user` waits for Root's `user` read the first time, and renders again when the person changes.
- */
-export type Access = {
-  /**
-   * The backend's snapshot (Root's `acl` read), with `allowed`: what the nearest `acl.ts` at or
-   * above this component decided. A component follows only the parts of it it reads.
-   */
-  acl: Allowed;
-  /** The person signed in, or null: Root's `user` read. */
-  user: null | User;
+/** The services async exports receive through their hooks. */
+export type AsyncInjection<Clients = object, Services = object> = Access &
+  Pick<Injection<Clients, Services>, "services">;
+
+/** The decision of the nearest `acl.ts` above a folder, or `true` without one. */
+export type Access = { acl: { allowed: boolean } };
+
+/** What a folder's `acl.ts` receives: the snapshot `services.auth.permissions` answers. */
+export type AclInjection<Services> = Services extends {
+  auth: { permissions: (...parameters: never[]) => infer Snapshot };
+}
+  ? { acl: Awaited<Snapshot> }
+  : never;
+
+/** Named address inputs shared by reads and component layers. */
+export type AddressProps<Parameters extends string = never> = Access & {
+  params: Record<Parameters, string>;
+  search: Record<string, string | undefined>;
 };
 
-/**
- * What a chart's declaration (state.ts's default export) receives: the injection, and the sources
- * its shape may follow. When a part it read changes, the chart is declared again.
- */
-export type ChartInjection<Clients = Tree, Services = Tree, I18nModule = undefined> = Access &
-  Injection<Clients, Services> &
-  Language<I18nModule> & { flags: Flags };
-
-/** What an export of a component's `async.ts` receives: the injection, the sources, the locale, who is signed in, and a signal that aborts on unmount. */
-export type AsyncInjection<Clients = Tree, Services = Tree> = Injection<Clients, Services> &
-  Language &
-  Pick<Access, 'user'> &
-  Sources & { signal: AbortSignal };
+export type ReadInjection<
+  Clients = object,
+  Services = object,
+  Parameters extends string = never,
+> = AddressProps<Parameters> &
+  AsyncInjection<Clients, Services> & { signal: AbortSignal };
 
 /** What a client's factory receives. */
+/**
+ * The environment's values, decoded from the mode's .env files: what an `environment` marker gives.
+ * The framework's declaration (`.framework-types/framework.d.ts`) fills it in, as an app fills `Env`.
+ */
+export declare class Environment {}
+
+/** What an earlier client's factory receives: the configuration's `env`. */
 export type ClientInjection = { env: Env };
 
-type Created<F> = F extends (injection: never) => infer Created ? Created : never;
+/**
+ * What a client with markers destructures: `environment` and `session`, which the framework
+ * replaces with reads. Its default export is then a hook, evaluated in the clients' provider.
+ */
+export type ClientMarkers = ClientInjection & {
+  environment: Environment;
+  session: Session;
+};
+
+export type Created<F> = F extends (injection: never) => infer Created
+  ? Created
+  : never;
+
+/** Props variations, or resolved answers for each service operation, with typical required. */
+export type Mocks<Module> = keyof Module extends never
+  ? Record<string, Module> & { typical: Module }
+  : Module extends Record<
+        string,
+        (...parameters: never[]) => (...parameters: never[]) => void
+      >
+    ? {
+        [Name in keyof Module]: Created<Module[Name]> extends (
+          ...parameters: never[]
+        ) => infer Result
+          ? Record<string, ReadValue<Result>> & { typical: ReadValue<Result> }
+          : never;
+      }
+    : Record<string, Module> & { typical: Module };
 
 /**
  * Shows a type's members in editors' hovers, instead of the name and arguments of the helper
  * that computed it. The `infer` step is what keeps the helper's name out of the hover.
  */
-type Shown<T> = T extends infer Members ? { [Name in keyof Members]: Members[Name] } : never;
+export type Shown<T> = T extends infer Members
+  ? { [Name in keyof Members]: Members[Name] }
+  : never;
 
-type Named<Module> = { [Name in Exclude<keyof Module, 'default'>]: Created<Module[Name]> };
+/** Lint restricts service exports to operation factories. Keep this mapping lazy for services that read themselves. */
+export type Named<Module> = {
+  [Name in Exclude<keyof Module, "default">]: Extract<
+    Created<Module[Name]>,
+    (...parameters: never[]) => void
+  >;
+};
 
 /**
  * A service folder as services see it: its default export's operation, callable, and its named
  * exports' operations as properties (`services.singleFile.fetchSomething`). Hovers show the
  * operations themselves.
  */
-export type ServiceNode<Module> = Module extends { default: (injection: never) => infer Operation }
-  ? [Exclude<keyof Module, 'default'>] extends [never]
+export type ServiceNode<Module> = Module extends {
+  default: (
+    injection: never,
+  ) => infer Operation extends (...parameters: never[]) => void;
+}
+  ? [Exclude<keyof Module, "default">] extends [never]
     ? Operation
     : Operation & Shown<Named<Module>>
   : Shown<Named<Module>>;
 
 /** A client as services see it: what its factory returns. */
-export type Client<Module> = Module extends { default: (injection: never) => infer Created } ? Created : never;
+export type Client<Module> = Module extends {
+  default: (injection: never) => infer Created;
+}
+  ? Created
+  : never;
 
 /** `clients`, from `[name, module]` entries, one per client folder. Written by the TypeScript plugin. */
 export type Clients<Entries extends [string, unknown]> = Shown<{
   [Name in Entries[0]]: Client<Extract<Entries, [Name, unknown]>[1]>;
 }>;
 
-type Head<Path> = Path extends `${infer First}.${string}` ? First : Path;
-type Self<Entries, Key> = Entries extends [Key, infer Module] ? ServiceNode<Module> : never;
-type Below<Entries, Key extends string> = Entries extends [`${Key}.${infer Path}`, infer Module]
+export type Head<Path> = Path extends `${infer First}.${string}` ? First : Path;
+
+export type Self<Entries, Key> = Entries extends [Key, infer Module]
+  ? ServiceNode<Module>
+  : never;
+
+export type Below<Entries, Key extends string> = Entries extends [
+  `${Key}.${infer Path}`,
+  infer Module,
+]
   ? [Path, Module]
   : never;
-type NodeOf<Entries, Key extends string> = [Self<Entries, Key>] extends [never]
+
+export type NodeOf<Entries, Key extends string> = [Self<Entries, Key>] extends [
+  never,
+]
   ? ServiceTree<Below<Entries, Key>>
   : [Below<Entries, Key>] extends [never]
     ? Self<Entries, Key>
@@ -129,273 +221,755 @@ type NodeOf<Entries, Key extends string> = [Self<Entries, Key>] extends [never]
  * Written by the TypeScript plugin. Built here, rather than written out, so that hovers show
  * the operations and not the plugin's text.
  */
-export type ServiceTree<Entries extends [string, unknown]> = Shown<{ [Key in Head<Entries[0]>]: NodeOf<Entries, Key> }>;
+export type ServiceTree<Entries extends [string, unknown]> = Shown<{
+  [Key in Head<Entries[0]>]: NodeOf<Entries, Key>;
+}>;
 
-/** What an operation carries beside being callable. */
-export type OperationState<Data> = {
-  /** What the last successful run resolved to. */
-  data: Data | undefined;
-  /** The last run's failure, as an `Error` even when something else was thrown. */
-  error: Error | undefined;
-  /** True while a run is in flight. */
-  pending: boolean;
-};
+export type ReadValue<Value> =
+  Awaited<Value> extends AsyncIterable<infer Item> ? Item : Awaited<Value>;
 
-/**
- * An async operation as the render sees it, named after what it resolves to: call it to run it,
- * and read its state. `Operation<Saved>` takes no arguments.
- */
-export type Operation<Data = unknown> = (() => Promise<Data>) & OperationState<Data>;
+export type ReadResult<Module extends { default: unknown }> = Module extends {
+  query: { select: (...args: never[]) => infer Selected };
+}
+  ? Selected
+  : ReadValue<Created<Module["default"]>>;
 
-/** An async operation that takes arguments: `OperationWith<[id: string], Saved>`. */
-export type OperationWith<Args extends unknown[], Data = unknown> = ((...args: Args) => Promise<Data>) &
-  OperationState<Data>;
-
-/**
- * An export takes the injection and returns a promise (the operation takes no arguments), or
- * returns a function of the call's arguments that returns one.
- */
-type OperationOf<Export> =
-  Created<Export> extends (...args: infer Args) => infer Result
-    ? [] extends Args
-      ? Operation<Awaited<Result>>
-      : OperationWith<Args, Awaited<Result>>
-    : Operation<Awaited<Created<Export>>>;
-
-type Resolved<Export> =
-  Created<Export> extends (...args: never[]) => infer Result ? Awaited<Result> : Awaited<Created<Export>>;
-
-/** The `async` prop: each named export as an operation, and the default export's result as `default`. */
-export type AsyncProps<Module> = Shown<
-  (Module extends { default: infer Default } ? { default: Resolved<Default> } : unknown) & {
-    [Name in Exclude<keyof Module, 'default'>]: OperationOf<Module[Name]>;
+/** The default read's result and React Router's hook values. */
+export type RouteProps<
+  Module = undefined,
+  Outlet = false,
+  Parameters extends string = never,
+> = AddressProps<Parameters> &
+  (Module extends {
+    default: unknown;
   }
->;
-
-/** What a service folder's `meta.ts` says, by export (`default` for the default export). */
-export type ServiceMeta<Module> = {
-  [Name in keyof Module]?: {
-    /**
-     * For a read whose source can change outside the app (a flag provider's push, a socket): calls
-     * `stale` whenever it does, and the read is read again, with every component that read it.
-     * `(stale) => flags.changed(stale)`. What it returns, if anything, stops it.
-     */
-    follows?: (stale: () => void) => (() => void) | void;
-    /** For a read: how long, in milliseconds, an answer is served again without asking. */
-    freshFor?: number;
-    /** The operations this one makes stale when it succeeds, by reference. */
-    invalidates?: unknown[];
-    /**
-     * The reads this write changes when it is sent, before the server confirms it, each with how:
-     * `[update(products.get, (product, change) => …)]`. Shown at once; taken out if the write fails.
-     */
-    optimistic?: readonly Update<ArgsOf<Module[Name]>>[];
-    /** The operation reads: its results are cached and shared. */
-    reads?: boolean;
+    ? { routes: { data: ReadResult<Module> } }
+    : unknown) &
+  (Outlet extends true ? { routes: { outlet: ReactNode } } : unknown) & {
+    routes: RouteHooks;
   };
+
+// ---- The state layer, a draft ------------------------------------
+
+/**
+ * What state.ts receives: named async operations and the folder's prepared props.
+ */
+export type StateInjection<
+  Clients = object,
+  Services = object,
+  Props = Passed,
+  Operations = undefined,
+> = Access &
+  AsyncProps<Operations> &
+  Pick<Injection<Clients, Services>, "services"> & {
+    props: Props;
+  };
+
+/** What a state.ts's `context` receives: the props the component first rendered with. */
+export type StateStart<Props = Passed> = { input: Props };
+
+/** An event the flow receives: one the render sends, or XState's own when an invocation settles. */
+export type StateEvent = {
+  /** Why an invocation failed, on XState's `xstate.error.actor…` event. */
+  readonly error?: unknown;
+  /** The item an event names, such as the earthquake a person inspects. */
+  readonly id?: string;
+  /** What an invocation's operation answered, on XState's `xstate.done.actor…` event. */
+  readonly output?: unknown;
+  readonly type: string;
 };
 
-type ArgsOf<Export> = Created<Export> extends (...args: infer Args) => unknown ? Args : never;
+/** What the flow remembers: what its `context` export returns. */
+export type StateContext<Module> = Module extends {
+  context: (...args: never[]) => infer Context;
+}
+  ? Context
+  : undefined;
 
-// ---- The form stand-in (form.ts) ------------------------------------------------------------
-
-type FormValues<FormModule> = FormModule extends { seed: (...args: never[]) => infer Values }
-  ? Values
-  : Record<string, unknown>;
-type FormPayload<FormModule> = FormModule extends { payload: (...args: never[]) => infer Payload } ? Payload : unknown;
-type FormData<FormModule> = FormModule extends { seed: (data: infer Data, ...props: never[]) => unknown }
-  ? Data
-  : unknown;
-
-/** The form, as the render and the state layer see it (a stand-in for a form manager). */
-export type FormProps<FormModule> = Shown<FormShape<FormModule>>;
-
-type FormShape<FormModule> = {
-  /**
-   * The values as last seeded, for a field that holds what is typed (`defaultValue={form.initial.title}`):
-   * then a key renders that field alone. A field mounted again after a seed starts from it.
-   */
-  initial: FormValues<FormModule>;
-  /** The request the values make (`form.ts`'s `payload`). */
-  payload: () => FormPayload<FormModule>;
-  /** Starts the form over from server data (`form.ts`'s `seed`, which also gets the component's props). */
-  seed: (data: FormData<FormModule>) => void;
-  /** Sets one value. */
-  set: <Name extends keyof FormValues<FormModule>>(name: Name, value: FormValues<FormModule>[Name]) => void;
-  /** Whether the values changed since the form was last seeded. */
-  unsaved: boolean;
-  /**
-   * The form's values. A component follows those its files read: a field that reads its value
-   * (`value={form.values.title}`) renders the component as a key is pressed.
-   */
-  values: FormValues<FormModule>;
+/**
+ * What a state.ts's checks, changes and inputs receive: XState's context and event, and the folder's
+ * prepared props. A check or a change a transition names receives that transition's event: `on`'s
+ * events as the folder's `Events` type declares them, `onDone`'s and `onError`'s as XState sends
+ * them. Elsewhere, the loose event.
+ */
+export type StateArgs<Module, Props = Passed, Event = StateEvent> = {
+  context: StateContext<Module>;
+  event: Event;
+  props: Props;
 };
 
-// ---- The state layer (state.ts) ---------------------------------------------------------------
+/** The event XState sends when an invocation's operation answers. */
+export type StateDone = DoneActorEvent;
 
-type StatesOf<Module> = Module extends { default: (injection: never) => infer States }
-  ? States
-  : Module extends { default: infer States }
-    ? States
-    : never;
+/** The event XState sends when an invocation's operation fails. */
+export type StateError = ErrorActorEvent;
 
-type StateNames<States> = {
+/** The names of a chart's states, at every level. */
+export type StateNames<States> = {
   [Name in keyof States & string]:
     | Name
-    | (States[Name] extends { states: infer Children } ? StateNames<Children> : never);
+    | (States[Name] extends { states: infer Children }
+        ? StateNames<Children>
+        : never);
 }[keyof States & string];
 
-type EventNames<States> = {
+/** The events a chart's transitions name, at every level: what its flow can be sent. */
+export type EventNames<States> = {
   [Name in keyof States & string]:
     | (States[Name] extends { on: infer On } ? keyof On & string : never)
-    | (States[Name] extends { states: infer Children } ? EventNames<Children> : never);
+    | (States[Name] extends { states: infer Children }
+        ? EventNames<Children>
+        : never);
 }[keyof States & string];
 
-type EventOf<Name, Payloads> = Name extends keyof Payloads ? Payloads[Name] & { type: Name } : { type: Name };
-
-type ContextOf<Module> = Module extends { context: (...args: never[]) => infer Context }
-  ? Context
-  : Record<string, never>;
-
-type Merged<Union> = (Union extends unknown ? (value: Union) => void : never) extends (value: infer Both) => void
-  ? Both
+/**
+ * An event of this name, with what the folder's `Events` type says it carries; a name `Events`
+ * leaves out carries nothing.
+ */
+export type Received<Events, Name extends string> = Name extends string
+  ? (Name extends keyof Events ? Readonly<Events[Name]> : unknown) & {
+      readonly type: Name;
+    }
   : never;
 
 /**
- * What a `state.ts` function receives: XState's `context`, `event` and `self`, and the injected
- * sources. The event is any of the chart's: its `type`, the output of a finished service, and
- * the payloads the file's `Events` declares.
+ * An event the render or a handler sends: one its chart names, with what `Events` says it carries.
  */
-export type StateArgs<
-  Clients = Tree,
-  Services = Tree,
-  Module = unknown,
-  Payloads = object,
-  FormModule = undefined,
-  I18nModule = undefined,
-> = ([FormModule] extends [undefined] ? unknown : { form: FormProps<FormModule> }) &
-  Access &
-  Injection<Clients, Services> &
-  Language<I18nModule> &
-  Sources & {
-    context: ContextOf<Module>;
-    event: StateEvent<Payloads>;
-    self: unknown;
-  };
+export type SentEvent<
+  Module extends { default: (...args: never[]) => object },
+  Events = undefined,
+> = Received<Events, EventNames<ReturnType<Module["default"]>>>;
 
-/** Any event of a chart: its type, a finished service's output or error, and the declared payloads' fields. */
-type StateEvent<Payloads> = Shown<
-  ([keyof Payloads] extends [never] ? unknown : Partial<Merged<Payloads[keyof Payloads]>>) & {
-    error?: unknown;
-    output?: Tree;
-    type: string;
+/** What the render receives as `state`: one boolean per state, the context, and `send`. */
+export type StateProps<
+  Module extends { default: (...args: never[]) => object },
+  Events = undefined,
+> = {
+  readonly [Name in StateNames<ReturnType<Module["default"]>>]: boolean;
+} & {
+  context: Module extends {
+    view: { select: (...args: never[]) => infer Selected };
   }
->;
-
-/**
- * The `state` prop: one boolean per state of the chart (`state.editing`, `state.saving`), the
- * flow's context, and `send`, which takes the chart's events.
- */
-export type StateProps<Module, Payloads = object> = Shown<
-  { [Name in StateNames<StatesOf<Module>>]: boolean } & {
-    /** Whether the chart takes this event in the state it is in, its guards included. */
-    can: (event: EventOf<EventNames<StatesOf<Module>>, Payloads>) => boolean;
-    context: ContextOf<Module>;
-    send: (event: EventOf<EventNames<StatesOf<Module>>, Payloads>) => void;
-  }
->;
+    ? Selected
+    : StateContext<Module>;
+  send: (event: SentEvent<Module, Events>) => void;
+};
 
 // ---- What renders, placeholders and error files receive ---------------------------------------
 
-/** What a parent passes, when the folder's `props.ts` does not state it (`export type Props`). */
-type Passed = { [prop: string]: unknown; children?: ReactNode };
+/** What a parent passes, when the folder's `types.ts` does not state it (`export type Props`). */
+export type Passed = { children?: ReactNode };
 
 /** A component folder's layers, as the TypeScript plugin passes them to `RenderProps`. */
-type Layers = {
-  async?: unknown;
+export type Layers = {
+  /** What the events of the folder's flow carry: `state.ts`'s `Events` type, when it has one. */
   events?: unknown;
-  form?: unknown;
   handlers?: unknown;
   i18n?: unknown;
+  outlet?: boolean;
+  parameters?: string;
   passed?: unknown;
+  path?: string;
+  route?: unknown;
   state?: unknown;
 };
 
 /** Each named handler export reaches the render as the function it returns. */
 export type HandlerProps<Module> = Shown<{
-  [Name in Exclude<keyof Module, 'default'>]: Created<Module[Name]>;
+  [Name in Exclude<keyof Module, "default">]: Created<Module[Name]>;
 }>;
 
+export type PendingProps<Module> = {
+  pending: { [Name in keyof HandlerProps<Module>]: boolean };
+};
+
+/** Only the named async exports reach state and handlers, as the operations their factories return. */
+export type AsyncProps<Module> = [Module] extends [undefined]
+  ? unknown
+  : { async: HandlerProps<Omit<Module, "query" | "stream">> };
+
+/** The session's state, shaped like `src/store/slices`: what a layer's `session` marker names. */
 /**
- * What a render receives: the props (as `props.ts` states them with `export type Props`, when it
- * does), its `className` (the folder's path), and `async`, `state` and `form` when the folder has
- * `async.ts`, `state.ts` and `form.ts`.
+ * The session's state, shaped like `src/store/slices`: what a `session` marker names. The framework's
+ * declaration (`.framework-types/framework.d.ts`) fills it in.
  */
-export type RenderProps<Folder extends Layers = Layers> = ('async' extends keyof Folder
-  ? { async: AsyncProps<Folder['async']> }
-  : unknown) &
-  ('form' extends keyof Folder ? { form: FormProps<Folder['form']> } : unknown) &
-  ('handlers' extends keyof Folder ? { handlers: HandlerProps<Folder['handlers']> } : unknown) &
-  ('passed' extends keyof Folder ? Folder['passed'] : Passed) &
-  ('state' extends keyof Folder ? { state: StateProps<Folder['state'], Folder['events']> } : unknown) &
-  Access &
-  Language<'i18n' extends keyof Folder ? Folder['i18n'] : undefined> & { className: string } & {
-    flags: Flags;
-    keyboard: Keyboard;
-    route: Route;
-  };
+export declare class Session {}
 
-/** What each named export of handlers.ts receives when an event calls it. */
-export type HandlerArgs<Folder extends Layers = Layers, Clients = Tree, Services = Tree> = Pick<
-  Injection<Clients, Services>,
-  'entity' | 'services'
-> &
-  Pick<Sources, 'navigation'> &
-  RenderProps<Folder>;
+/** The Redux state, keyed by each slice's folder path. */
+export declare class FlatSession {}
+
+/** The `state` a folder with a `state.ts` gives its handlers and its render. */
+export type ChartedProps<Folder extends Layers = Layers> =
+  Folder["state"] extends { default: (...args: never[]) => object }
+    ? {
+        state: StateProps<
+          Folder["state"],
+          "events" extends keyof Folder ? Folder["events"] : undefined
+        >;
+      }
+    : unknown;
 
 /**
- * One key of a `shortcuts.ts`: what it says, and what it does. `send` takes the chart's events, so
- * a folder with no `state.ts` has only `focus` and `run`.
+ * What a render receives: the props (as `types.ts` states them with `export type Props`, when it
+ * does), its `className` (the folder's path), and the nearest route's `routes.data`. Its
+ * `session` is a marker: the paths it names become reads, and no object reaches it.
  */
-export type Shortcut<Events extends string = never> = {
-  /** What the key does, in the locale on screen: the list of keys shows it. */
-  label: string;
-  /** Whether the key may be used now; true when left out. */
-  when?: boolean;
-} & (
-  | { focus: string; run?: never; send?: never }
-  | { focus?: never; run: () => unknown; send?: never }
-  | { focus?: never; run?: never; send: Events | { type: Events } }
-);
+export type RenderProps<Folder extends Layers = Layers> =
+  ("handlers" extends keyof Folder
+    ? PendingProps<Folder["handlers"]> & {
+        handlers: HandlerProps<Folder["handlers"]>;
+      }
+    : unknown) &
+    ("passed" extends keyof Folder ? Folder["passed"] : Passed) &
+    ChartedProps<Folder> &
+    Language<
+      "i18n" extends keyof Folder ? Folder["i18n"] : undefined,
+      Folder["path"] & string
+    > &
+    RouteProps<
+      Folder["route"],
+      Folder["outlet"],
+      Extract<Folder["parameters"], string>
+    > & {
+      className: string;
+      environment: Environment;
+      session: Session;
+    };
 
-/** What a `shortcuts.ts` returns: keys (`mod+s`, `/`, `n`, `shift+?`) and what each does. */
-export type Shortcuts<StateModule = undefined> = Record<
-  string,
-  Shortcut<[StateModule] extends [undefined] ? never : EventNames<StatesOf<StateModule>>>
+/**
+ * What the props layer gives the rest of the folder: its output, `className` and the
+ * folder's messages; without a props layer, the render's own values. The flow, the handlers and the
+ * render all start from it.
+ */
+export type FolderProps<
+  Preparing,
+  Folder extends Layers = Layers,
+> = PreparedProps<
+  Preparing,
+  undefined,
+  RenderProps<Omit<Folder, "handlers" | "state">>
 >;
 
+/** What each named export of handlers.ts receives when an event calls it: the prepared props and the flow. */
+export type HandlerArgs<
+  Folder extends Layers = Layers,
+  _Clients = object,
+  _Services = object,
+  Preparing = undefined,
+  Operations = undefined,
+> = Access &
+  AsyncProps<Operations> &
+  ChartedProps<Folder> &
+  FolderProps<Preparing, Folder> &
+  RouteProps<
+    Folder["route"],
+    Folder["outlet"],
+    Extract<Folder["parameters"], string>
+  >;
+
 /**
- * What a render receives when its folder has a `props.ts`: what that file's default export returns,
- * and the `className`. `props.ts` receives what the render would have (`RenderProps`) and shapes
- * it, so the render only interpolates flags and markup.
+ * What a render receives when its folder has a `props.ts`: its prepared values,
+ * `className`, and the folder's messages.
  */
-export type ShapedProps<Module, Handlers = undefined> = ([Handlers] extends [undefined]
+export type PreparedProps<
+  Module,
+  Handlers = undefined,
+  DefaultProps = { className: string },
+> = ([Handlers] extends [undefined]
   ? unknown
-  : { handlers: HandlerProps<Handlers> }) &
-  (Module extends { default: (...args: never[]) => infer Shaped }
-    ? Shaped & { className: string }
-    : { className: string });
+  : PendingProps<Handlers> & { handlers: HandlerProps<Handlers> }) &
+  (Module extends { default: (...args: never[]) => infer Prepared }
+    ? Pick<DefaultProps, ("i18n" | "intl" | "locale") & keyof DefaultProps> &
+        Prepared & { className: string }
+    : DefaultProps);
 
 /** What a placeholder receives: the component's props and its `className`, and the folder's messages when it has an `i18n.ts`. */
-export type PlaceholderProps<I18nModule = undefined> = ([I18nModule] extends [undefined]
-  ? unknown
-  : Language<I18nModule>) &
-  Passed & { className: string };
+/**
+ * What a placeholder receives: the props its component's parent passed (`Caller`, the folder's
+ * declared `Props`), its `className`, and the language: `intl` and `locale` always, `i18n` when the
+ * folder has an `i18n.ts`.
+ */
+export type PlaceholderProps<
+  I18nModule = undefined,
+  Caller = unknown,
+  Path extends string = string,
+> = Access &
+  Caller &
+  Language<I18nModule, Path> &
+  Passed & { className: string; Render: ComponentType };
 
 /** What an error fallback receives: the component's props, its `className`, the error and a way to try again. */
-export type ErrorProps<I18nModule = undefined> = PlaceholderProps<I18nModule> & {
+export type ErrorProps<
+  I18nModule = undefined,
+  Caller = unknown,
+  Path extends string = string,
+> = Omit<PlaceholderProps<I18nModule, Caller, Path>, "Render"> & {
   /** What failed, as an `Error` even when something else was thrown. */
   error: Error;
+  /** Which part failed, its read or a file it loads; absent for an error thrown while rendering. */
+  part?: Part;
   /** Renders the component again; a failed `async.ts` default export runs again. */
   resetErrorBoundary: () => void;
 };
+
+/**
+ * Records how a promise settles on the promise itself, the way React's `use` reads it.
+ * React suspends on a promise it has not seen settle, even one that already has; once the
+ * promise says it is fulfilled, a render reads its value at once. So a view or a skin that
+ * started loading before its component first renders (a preload) costs that render nothing.
+ */
+export type Tracked<T> = Promise<T> & {
+  reason?: unknown;
+  status?: "fulfilled" | "pending" | "rejected";
+  value?: T;
+};
+
+export type ServiceOperation = (...args: never[]) => void;
+
+export type ServiceFactory = (injection: Injection) => ServiceOperation;
+
+export interface ServiceBranch {
+  [key: string]: ServiceBranch | undefined;
+}
+
+export type Message = MessageFormatElement[] | string;
+
+/** What a component folder's generated module carries about its messages. */
+export type MessagesSpec = {
+  i18n?: { default?: MessageSource };
+  // A folder without a placeholder imports every translation with its first load, so its messages
+  // for any locale are built synchronously and a switch never suspends it.
+  loaded?: Record<string, { default: Record<string, Message> }>;
+  path: string;
+  translations?: Record<
+    string,
+    () => Promise<{ default: Record<string, Message> }>
+  >;
+};
+
+export type Values = Parameters<Intl["formatMessage"]>[1];
+
+export interface Messages {
+  [key: string]: ((values: never) => ReactNode) | Messages | string;
+}
+
+/** The credential that the app's authenticated client uses. */
+
+/** Flag values come from the application's provider configuration. */
+export type FlagValue<Value> = Value extends boolean
+  ? boolean
+  : Value extends number
+    ? number
+    : Value extends string
+      ? string
+      : Value;
+
+export type FlagValues<Configuration> = {
+  [Name in keyof Configuration]: Configuration[Name] extends {
+    variants: infer Variants;
+  }
+    ? FlagValue<Variants[keyof Variants]>
+    : never;
+};
+
+export type Parent = {
+  match: (action: unknown) => action is UnknownAction;
+  reduce: (state: FlatSession, action: UnknownAction) => void;
+};
+
+export type Rules = { path: string; rules: string; skin?: string };
+
+export type Shortcut = (
+  | { focus: string; run?: never }
+  | { focus?: never; run: (event: KeyboardEvent) => void }
+) & { label: string; when?: boolean };
+
+export type Shortcuts = Record<string, Shortcut>;
+
+export type ShortcutProps = {
+  handlers: Record<string, (event: never) => void>;
+  path: string;
+  shortcuts: Shortcuts;
+};
+
+export type Origin = { exclusive: null | string; scopes: readonly string[] };
+
+export type Command = {
+  available: boolean;
+  id: string;
+  keys: string;
+  label: string;
+};
+
+export type CommandViewProps = {
+  commands: Command[];
+  onClose: () => void;
+  onSelect: (id: number | string) => void;
+  searchable: boolean;
+  title: string;
+};
+
+export type CommandProps = {
+  className: string;
+  getContainer: () => HTMLElement | null;
+  hotkey?: "?" | "Mod+K";
+  label: string;
+  searchable?: boolean;
+  view: ComponentType<CommandViewProps>;
+};
+
+/** What a check or an input receives from XState. */
+export type Given<Context> = {
+  readonly context: Context;
+  readonly event: StateEvent;
+};
+
+/** What a check, a change or an input receives: XState's context and event, and the props. */
+export type Args<Context, Props> = Given<Context> & { readonly props: Props };
+
+export type Check<Context, Props> = {
+  check(args: Args<Context, Props>): boolean;
+}["check"];
+
+/** A change returns what the context takes, or nothing. */
+export type StatechartChange<Context, Props> = {
+  change(args: Args<Context, Props>): Partial<Context> | undefined;
+}["change"];
+
+export type Input<Context, Props, Taken> = {
+  pick(args: Args<Context, Props>): Taken;
+}["pick"];
+
+export type StatechartOperation<Taken, Output> = {
+  run(input: Taken, signal: AbortSignal): Promise<Output>;
+}["run"];
+
+export type TransitionConfig<Context, Props> = {
+  readonly actions?: StatechartChange<Context, Props>;
+  readonly description?: string;
+  readonly guard?: Check<Context, Props>;
+  readonly reenter?: boolean;
+  readonly target?: string;
+};
+
+export type Invocation<Context, Props, Taken, Output> = {
+  readonly id?: string;
+  readonly input?: Input<Context, Props, Taken>;
+  readonly onDone?: Transition<Context, Props>;
+  readonly onError?: Transition<Context, Props>;
+  readonly src: AnyActorLogic | StatechartOperation<Taken, Output>;
+};
+
+export type StateConfig<Context, Props> = {
+  readonly always?: Transition<Context, Props>;
+  readonly description?: string;
+  readonly entry?: StatechartChange<Context, Props>;
+  readonly exit?: StatechartChange<Context, Props>;
+  readonly initial?: string;
+  readonly invoke?: Invocation<Context, Props, unknown, unknown>;
+  readonly on?: Events<Context, Props>;
+  readonly states?: States<Context, Props>;
+  readonly type?: "final" | "parallel";
+};
+
+/**
+ * Where a transition goes, as XState takes it: the target's name alone, the transition's config, or
+ * a list of configs, of which XState takes the first whose check passes.
+ */
+export type Transition<Context, Props> =
+  | readonly TransitionConfig<Context, Props>[]
+  | string
+  | TransitionConfig<Context, Props>;
+
+export type Events<Context, Props> = {
+  readonly [event: string]: Transition<Context, Props>;
+};
+
+export type States<Context, Props> = {
+  readonly [name: string]: StateConfig<Context, Props>;
+};
+
+/** What the enhanced `state.ts` hands the hook. */
+export type Chart<Context, Props, Services, View = Context> = {
+  async?: object;
+  context?: { start(args: { input: Props }): Context }["start"];
+  description?: string;
+  id: string;
+  invoke?: AnyInvokeConfig;
+  /** Whether the flow is saved for the tab and restored when the component comes back. */
+  persist?: boolean;
+  query?: QueryObserverOptions;
+  services: Services;
+  snapshot?: Parameters<AnyStateMachine["resolveState"]>[0];
+  states: {
+    describe(injection: {
+      async?: object;
+      props: Props;
+      services: Services;
+    }): States<Context, Props>;
+  }["describe"];
+  /** A hash of the `state.ts` the flow came from: a flow saved by an older file is not restored. */
+  version: string;
+  view?: { select: (context: NoInfer<Context>) => View };
+};
+
+export type Enqueued<Context> = Given<Context> & {
+  readonly enqueue: { assign(patch: Partial<Context>): void };
+};
+
+/** A change, as XState runs it. */
+export type Action = ReturnType<typeof enqueueActions>;
+
+export type Snapshot = SnapshotFrom<AnyStateMachine>;
+
+/** The name of every state, each once: the tags the machine's states carry. */
+export type Flags = readonly string[];
+
+/** How a failure outside rendering reaches the nearest error boundary: React Error Boundary's `showBoundary`. */
+export type Fail = ReturnType<typeof useErrorBoundary>["showBoundary"];
+
+export type QueryEvent = {
+  options: QueryObserverOptions | undefined;
+  type: "query";
+};
+
+export type Defaults = Parameters<
+  NonNullable<
+    ConfigureStoreOptions<ReturnType<ReturnType<typeof persist>>>["middleware"]
+  >
+>[0];
+
+export type Slice = { reducer: Reducer<unknown>; reducerPath: string };
+
+export type WriteOperation = (...parameters: never[]) => QueryState["data"];
+
+/**
+ * A read that a write makes stale. With `update`, the write also shows its change in the read's
+ * cached answers at once. With `reset`, the write drops the read's cached answers instead of
+ * marking them stale (TanStack Query's `resetQueries`): an answer that belongs to the previous
+ * identity, such as its grants, never renders again. With `invalidate: false`, settlement skips
+ * invalidation. An explicit `reset` still drops the cached answers.
+ */
+export type Read<Parameters extends unknown[]> = {
+  invalidate?: boolean;
+  operation: WriteOperation;
+  reset?: boolean;
+  update?(
+    value: QueryState["data"],
+    ...parameters: Parameters
+  ): QueryState["data"];
+};
+
+export type Location = readonly [WriteOperation, readonly string[], QueryKey?];
+
+export type WriteChange = readonly [QueryKey, unknown];
+
+/** A cached answer as it was before a write's update, and when the write's own update stored its change. */
+export type Kept = {
+  answer: unknown;
+  queryKey: QueryKey;
+  updatedAt?: number;
+};
+
+export type Control<Input extends FieldValues, Output = Input> = Omit<
+  UseFormReturn<Input, unknown, Output>,
+  "formState"
+>;
+
+export type Field<
+  Input extends FieldValues,
+  Name extends FieldPath<Input> = FieldPath<Input>,
+  Output = Input,
+> = {
+  form: Control<Input, Output>;
+  name: Name;
+  read: () => boolean;
+  subscribe: (callback: () => void) => () => void;
+};
+
+export type Fields<
+  Input extends FieldValues,
+  Output = Input,
+  Names extends FieldPath<Input> = FieldPath<Input>,
+> = {
+  [Name in Names]: Field<Input, Name, Output>;
+};
+
+export type Form<
+  Input extends FieldValues,
+  Output = Input,
+  Names extends FieldPath<Input> = FieldPath<Input>,
+> = {
+  fields: Fields<Input, Output, Names>;
+  submit: UseFormHandleSubmit<Input, Output>;
+};
+
+export type FormFromSchema<
+  Validation extends Schema.Top,
+  Defaults,
+> = Validation["Encoded"] extends FieldValues
+  ? Form<
+      Validation["Encoded"],
+      Validation["Type"],
+      Extract<
+        FieldPath<InitialValues<Defaults>>,
+        FieldPath<Validation["Encoded"]>
+      >
+    >
+  : never;
+
+export type NativeField = {
+  form: { register: (name: never) => UseFormRegisterReturn };
+  name: string;
+};
+
+export type InitialValues<Defaults> = Defaults extends (
+  ...arguments_: never[]
+) => infer Values
+  ? Values extends FieldValues
+    ? Values
+    : never
+  : Defaults extends FieldValues
+    ? Defaults
+    : never;
+
+export type Observed = Pick<QueryObserver, "getCurrentResult" | "subscribe">;
+
+/** Router owns these dependencies for one navigation. */
+export type Dependencies = ContextType<typeof ReactClients>;
+
+/** The catalog accepts formatter leaves with different argument shapes. */
+export type MessageFormatter = (values: never, intl: Intl) => ReactNode;
+
+export interface MessageSource {
+  [key: string]: Message | MessageFormatter | MessageSource;
+}
+
+/** React-intl's registry supplies values; tags receive React's rich text renderer. */
+export type I18nMessage<Id extends string> =
+  Id extends keyof FormatjsIntl.MessageArguments
+    ? keyof FormatjsIntl.MessageArguments[Id] extends never
+      ? string
+      : (values: {
+          [
+            Key in keyof FormatjsIntl.MessageArguments[Id]
+          ]: FormatjsIntl.MessageArguments[Id][Key] extends infer Value
+            ? Value extends MessageTag
+              ? (chunks: ReactNode[]) => ReactNode
+              : Value
+            : never;
+        }) => Extract<
+          FormatjsIntl.MessageArguments[Id][keyof FormatjsIntl.MessageArguments[Id]],
+          MessageTag
+        > extends never
+          ? string
+          : ReactNode
+    : string;
+
+/** A function leaf as the component gets it: called with its values, the locale's `intl` given by the framework. */
+export type FunctionLeaf<F> = F extends (
+  values: infer Given,
+  intl: Intl,
+) => infer Result
+  ? unknown extends Given
+    ? () => Result
+    : (values: Given) => Result
+  : never;
+
+export type MessagesOf<Tree, Path extends string> = {
+  -readonly [Key in keyof Tree]: Tree[Key] extends string
+    ? I18nMessage<`${Path}/${Key & string}`>
+    : Tree[Key] extends MessageFormatter
+      ? FunctionLeaf<Tree[Key]>
+      : MessagesOf<Tree[Key], `${Path}/${Key & string}`>;
+};
+
+/** A component's message tree, with leaves typed by react-intl's message registry. */
+export type I18n<Module, Path extends string = string> = Module extends {
+  default: infer Tree;
+}
+  ? MessagesOf<Tree, Path>
+  : never;
+
+/** The `intl` a component gets, for the locale on screen. */
+export type Intl = ReturnType<typeof createIntl>;
+
+export type Stream<Value> = {
+  reducer?: (previous: null | Value, current: Value) => Value;
+};
+
+/** The folder read or write that failed. */
+export type Part = "read" | "write";
+
+export type Surface =
+  | "chart"
+  | "handler"
+  | "promise"
+  | "render"
+  | "resource"
+  | "route"
+  | Part;
+
+export type Failure = CustomEvent<{
+  componentStack?: null | string;
+  data?: unknown;
+  error: Error;
+  folder?: string;
+  handled: boolean;
+  snapshot: () => Promise<Schema.JsonObject> | Schema.JsonObject;
+  status?: number;
+  statusText?: string;
+  surface: Surface;
+}>;
+
+export interface Failures extends EventTarget {
+  addEventListener(
+    type: "failure",
+    listener: (event: Failure) => void,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+  addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject | null,
+    options?: AddEventListenerOptions | boolean,
+  ): void;
+  removeEventListener(
+    type: "failure",
+    listener: (event: Failure) => void,
+    options?: boolean | EventListenerOptions,
+  ): void;
+  removeEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject | null,
+    options?: boolean | EventListenerOptions,
+  ): void;
+}
+
+export type Observers = { failures: Failures };
+
+export type Info = {
+  componentStack?: null | string;
+  errorBoundary?: { props: unknown };
+};
+
+export type Details = {
+  folder?: string;
+  snapshot?: Failure["detail"]["snapshot"];
+  surface?: "chart";
+};
+
+export type SnapshotRouter = RouterProviderProps["router"];
+
+declare module "react" {
+  interface InputHTMLAttributes<T> {
+    field?: NativeField;
+  }
+
+  interface SelectHTMLAttributes<T> {
+    field?: NativeField;
+  }
+
+  interface TextareaHTMLAttributes<T> {
+    field?: NativeField;
+  }
+}

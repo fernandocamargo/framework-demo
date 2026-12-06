@@ -1,0 +1,6 @@
+{
+  "components/app/routes/observatory/failed": "Não foi possível carregar os mapas. {message}",
+  "components/app/routes/observatory/loading": "Carregando os mapas…",
+  "components/app/routes/observatory/retry": "Tentar de novo",
+  "components/app/routes/observatory/title": "Mapas ao vivo"
+}

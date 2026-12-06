@@ -1,0 +1,4 @@
+{
+  "components/app/routes/orders/refused": "Você não tem permissão para ler pedidos.",
+  "components/app/routes/orders/title": "Pedidos"
+}

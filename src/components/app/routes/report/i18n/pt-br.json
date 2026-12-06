@@ -1,0 +1,5 @@
+{
+  "components/app/routes/report/deck": "Taxas de referência do dólar nos últimos {days, number} dias corridos. Cada taxa mostra quanto de outra moeda um dólar americano compra.",
+  "components/app/routes/report/source": "Taxas da Frankfurter",
+  "components/app/routes/report/title": "Taxas de câmbio"
+}

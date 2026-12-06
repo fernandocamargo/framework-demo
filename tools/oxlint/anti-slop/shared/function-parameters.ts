@@ -1,6 +1,6 @@
 import type { ESTree, SourceCode } from "@oxlint/plugins";
 
-export type FunctionParameter = ESTree.ParamPattern;
+import type { FunctionParameter } from "./types.ts";
 
 /** Return whether a type is or contains TypeScript's absorbing unknown top type. */
 export function containsUnknownType(type: ESTree.TSType): boolean {

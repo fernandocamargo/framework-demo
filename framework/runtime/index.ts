@@ -1,90 +1,77 @@
 /**
  * The framework's runtime, imported as `framework`. Its Vite
- * plugin is `framework/plugin/index.mjs`; its TypeScript plugin, which types what it injects,
+ * plugin is `framework/plugin/index.ts`; its TypeScript plugin, which types what it injects,
  * is `framework/typescript/`.
  *
  * An app declares the shape of what it injects by augmenting these interfaces:
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
-/** What clients receive as `env`. */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Env {}
-/** The selected entity: a tenant, a market, a workspace. Reads are cached under its `id`. */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Entity {}
-/** The current route's parameters (a stand-in for a routing layer). */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Route {}
-/** The feature flags. */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Flags {}
-/** The person signed in, as `Root`'s `user` read resolves it. */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface User {}
-/**
- * What the backend says may be done, as `Root`'s `acl` read resolves it: a snapshot the app does
- * not own. An app declares its shape (`interface Acl { grants: …; limits: … }`).
- */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Acl {}
-/** The snapshot as a component gets it: with `allowed`, the decision of the nearest `acl.ts` at or above it. */
-export type Allowed = Acl & { readonly allowed: boolean };
-/** How components move between routes (a stand-in for a routing layer). */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Navigation {}
+export { whenIdle } from "./activity";
 
-export { whenIdle } from './activity';
-export { bound } from './boundaries';
-export { component, type Spec } from './component';
-export { createQueryClient, update } from './data';
-export type { ServiceRule } from './data';
-export { type Chart, chartAt, charts, type ChartState } from './gallery';
-export type { I18n, Intl, Message } from './i18n-types';
-export { type Example, Pinned } from './pin';
-export {
-  connect,
-  consent,
-  type DataEvent,
-  type Destination,
-  type Failure,
-  type Interaction,
-  type Layer,
-  onData,
-  onFailure,
-  pipeline,
-  type Site,
-} from './pipeline';
-export { Root, type RootProps } from './root';
-export type { Keyboard } from './shortcuts';
-export { css, selector } from './style';
-export { interact, keep, track } from './track';
+export { default as Commands } from "./commands";
+
+export type { Command, CommandViewProps } from "./commands";
+
+export const css = String.raw;
+
+export { SOURCE_LOCALE } from "./constants";
+
+export { callbacks, failures, report, toasts } from "./errors";
+
+export type { Failure, Observers } from "./errors";
+
+export { FieldError } from "./forms";
+
+export type { Field, Fields, Form, FormFromSchema } from "./forms";
+
+export type { I18n, Intl, Message } from "./i18n-types";
+
+export { identify, queries } from "./queries";
+
+export { default as ShortcutScope } from "./shortcut-scope";
+
+export type { Shortcut, Shortcuts } from "./shortcuts";
+
 export type {
   Access,
+  AclInjection,
   AsyncInjection,
-  AsyncProps,
-  ChartInjection,
+  ChartedProps,
   Client,
   ClientInjection,
+  ClientMarkers,
   Clients,
+  Entity,
+  Env,
+  Environment,
   ErrorProps,
-  FormProps,
+  EventNames,
+  FlagValue,
+  FlagValues,
+  FlatSession,
+  FolderProps,
   HandlerArgs,
   HandlerProps,
   Injection,
   Language,
-  Operation,
-  OperationState,
-  OperationWith,
+  Mocks,
   PlaceholderProps,
+  PreparedProps,
+  ReadInjection,
+  Received,
   RenderProps,
-  ServiceMeta,
+  RouteProps,
+  SentEvent,
   ServiceNode,
   ServiceTree,
-  ShapedProps,
-  Shortcut,
-  Shortcuts,
+  Session,
   StateArgs,
+  StateContext,
+  StateDone,
+  StateError,
+  StateEvent,
+  StateInjection,
   StateProps,
-  Url,
-} from './types';
+  StateStart,
+} from "./types";

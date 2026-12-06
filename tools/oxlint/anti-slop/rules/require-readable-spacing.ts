@@ -2,12 +2,18 @@ import type { CreateRule, ESTree, SourceCode } from "@oxlint/plugins";
 
 import createPaddingLineRule from "../vendor/eslint-stylistic/padding-line-between-statements.ts";
 
-import type { NodeTestObject } from "../vendor/eslint-stylistic/padding-line-between-statements.ts";
+import type { NodeTestObject } from "../vendor/eslint-stylistic/types.ts";
 
 /** A `const`/`let`/`var`/`using` declaration, optionally exported, written on one line. */
 function isSinglelineBinding(node: ESTree.Node): boolean {
   const declaration = node.type === "ExportNamedDeclaration" ? node.declaration : node;
-  return declaration?.type === "VariableDeclaration" && node.loc.start.line === node.loc.end.line;
+  return (
+    declaration?.type === "VariableDeclaration" &&
+    node.loc.start.line === node.loc.end.line &&
+    declaration.declarations.every(
+      ({ init }) => init?.type !== "ArrowFunctionExpression" && init?.type !== "FunctionExpression",
+    )
+  );
 }
 
 /** Comments above a statement belong to it; a comment trailing the previous line does not. */
@@ -45,7 +51,7 @@ const paddingRule = createPaddingLineRule(
     },
     { blankLine: "always", prev: "*", next: ["return", "if", "switch", "try", "for", "while", "do"] },
     { blankLine: "always", prev: "block-like", next: "*" },
-    { blankLine: "any", prev: "import", next: "import" },
+    { blankLine: "any", prev: ["import", "cjs-import"], next: ["import", "cjs-import"] },
     // Consecutive single-line bindings form one group at any scope, including
     // module scope. A binding with its own leading comment starts a new group.
     { blankLine: "any", prev: "singleline-binding", next: "undocumented-singleline-binding" },

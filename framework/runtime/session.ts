@@ -1,0 +1,124 @@
+import type { Reducer } from "@reduxjs/toolkit";
+import {
+  combineSlices,
+  configureStore,
+  createListenerMiddleware,
+} from "@reduxjs/toolkit";
+import type { ReactNode } from "react";
+import { createElement } from "react";
+import { Provider } from "react-redux";
+import type { Storage } from "redux-persist";
+import {
+  createMigrate,
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  persistReducer,
+  persistStore,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+} from "redux-persist";
+import storage from "redux-persist/es/storage";
+import type { ModuleNamespace } from "vite/types/hot.d.ts";
+
+import type {} from "#framework/storybook/vite.d.ts";
+
+import { reducer } from "./reducers.ts";
+import type { Defaults, FlatSession, Slice } from "./types.ts";
+
+/** Where Redux Persist keeps the whole session, as the owner's store did. */
+export const key = "stockroom-session";
+
+export const ignoredActions = [
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+];
+
+export const listener = createListenerMiddleware();
+
+export const middleware = (getDefaultMiddleware: Defaults) =>
+  getDefaultMiddleware({ serializableCheck: { ignoredActions } }).prepend(
+    listener.middleware,
+  );
+
+/**
+ * Redux DevTools, through the browser extension, in development only:
+ * the extension shows this store by name, and where each action was dispatched from.
+ */
+export const devTools = import.meta.env.DEV && {
+  name: "Stockroom session",
+  trace: true,
+};
+
+/** Version 1 replaces the obsolete nested persistence format. */
+export const reset = () => undefined;
+
+export const migrate = createMigrate({ 1: reset });
+
+export const persist = (adapter: Storage, reducer: Reducer<FlatSession>) =>
+  persistReducer<FlatSession>(
+    { key, migrate, storage: adapter, version: 1 },
+    reducer,
+  );
+
+export const create = (
+  adapter: Storage,
+  reducer: Reducer<FlatSession> = combineSlices(),
+) =>
+  configureStore({
+    devTools,
+    middleware,
+    reducer: persist(adapter, reducer),
+  });
+
+export const store = create(storage, reducer);
+
+// Restores the stored session into the store, and stores it again as it changes.
+export const persistor = persistStore(store);
+
+export const configure = (reducer: Reducer<FlatSession>) => {
+  store.replaceReducer(persist(storage, reducer));
+  persistor.persist();
+};
+
+export const inject = (
+  reducer: ReturnType<typeof combineSlices>,
+  module: undefined | { frameworkSlice: Slice },
+) => {
+  if (module) reducer.inject(module.frameworkSlice, { overrideExisting: true });
+};
+
+export const refresh = (
+  reducer: ReturnType<typeof combineSlices>,
+  modules: Array<undefined | { frameworkSlice: Slice }>,
+) => {
+  modules.forEach(inject.bind(undefined, reducer));
+  store.dispatch({ type: "@@framework/session/update" });
+};
+
+/** The provider the framework renders around Root, so every layer's `session` read reaches the store. */
+export const Session = (props: { children: ReactNode }) =>
+  createElement(Provider, { ...props, store });
+
+export { combine } from "./reducers.ts";
+
+export type { Defaults, Slice } from "./types.ts";
+
+export const hasReducer = (
+  module: ModuleNamespace | undefined,
+): module is ModuleNamespace & { reducer: Reducer<FlatSession> } =>
+  typeof module === "object" &&
+  module !== null &&
+  "reducer" in module &&
+  typeof module.reducer === "function";
+
+export const replace = (module: ModuleNamespace | undefined) => {
+  if (hasReducer(module)) configure(module.reducer);
+};
+
+if (import.meta.hot) import.meta.hot.accept("./reducers.ts", replace);

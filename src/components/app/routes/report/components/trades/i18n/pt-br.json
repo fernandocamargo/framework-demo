@@ -1,0 +1,11 @@
+{
+  "components/app/routes/report/components/trades/buy": "Compra",
+  "components/app/routes/report/components/trades/price": "Preço (USD)",
+  "components/app/routes/report/components/trades/sell": "Venda",
+  "components/app/routes/report/components/trades/side": "Lado do agressor",
+  "components/app/routes/report/components/trades/size": "Quantidade (BTC)",
+  "components/app/routes/report/components/trades/source": "Kraken",
+  "components/app/routes/report/components/trades/time": "Hora (UTC)",
+  "components/app/routes/report/components/trades/title": "Últimas negociações BTC/USD",
+  "components/app/routes/report/components/trades/waiting": "Aguardando negociações da Kraken…"
+}

@@ -9,14 +9,15 @@
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": ["ES2022", "ES2024.Promise", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "skipLibCheck": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
     "jsx": "react-jsx",
     "strict": true,
     "noUnusedLocals": true,
@@ -27,6 +28,7 @@
     "types": ["vite/client", "vitest/globals"],
     "rootDirs": [".", "./.framework-types"],
     "paths": {
+      "#environment": ["./.framework-types/environment.d.ts"],
       "framework": ["./framework/runtime"],
       "framework/testing": ["./framework/runtime/testing"],
       "@/*": ["./src/*", "./.framework-types/src/*"]
@@ -38,7 +40,15 @@
     "framework/runtime",
     "framework/microdata",
     "framework/storybook",
-    ".storybook",
-    "framework-stories"
+    // Storybook's configuration. A folder whose name starts with a dot needs the star:
+    // TypeScript includes no file of `.storybook` named as a directory.
+    ".storybook/**/*",
+    "framework-stories",
+    // Includes every message registry augmentation, even for folders not imported by the app.
+    ".framework-types/src",
+    // The environment's declaration, written by the plugin from the .env files.
+    ".framework-types/environment.d.ts",
+    // The framework's Environment and Session, filled in from those declarations.
+    ".framework-types/framework.d.ts"
   ]
 }

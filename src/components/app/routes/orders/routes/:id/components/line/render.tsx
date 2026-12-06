@@ -1,0 +1,33 @@
+import { Link } from "react-router";
+
+export default ({
+  className,
+  id,
+  quantity,
+  quantityText,
+  thumbnail,
+  title,
+  total,
+}) => (
+  <li
+    className={className}
+    itemProp="orderedItem"
+    itemType="https://schema.org/OrderItem"
+    itemScope
+  >
+    <data itemProp="orderQuantity" value={quantity}>
+      {quantityText}
+    </data>
+    <span
+      itemProp="orderedItem"
+      itemType="https://schema.org/Product"
+      itemScope
+    >
+      <img alt="" itemProp="image" loading="lazy" src={thumbnail} />
+      <Link to={`/products/${id}`}>
+        <span itemProp="name">{title}</span>
+      </Link>
+    </span>
+    <span>{total}</span>
+  </li>
+);

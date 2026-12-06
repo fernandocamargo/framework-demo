@@ -1,0 +1,4 @@
+{
+  "components/app/routes/observatory/components/trams/components/pins/count": "{count, plural, one {# bonde no mapa} other {# bondes no mapa}}",
+  "components/app/routes/observatory/components/trams/components/pins/waiting": "Aguardando as posições dos bondes da HSL…"
+}

@@ -1,195 +1,386 @@
-// The orders page, in the memory world: who may see it, the map of the states, the ledger of one
-// state and an order's dialog, with what each role sees of the customer. Every step is: act, wait
-// for the framework to say it is idle, then look once.
+import { expect, test } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 
-import { expect, type Locator, type Page, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { disable, serve } from "./fixtures/map.ts";
+import { mockOrders } from "./fixtures/orders.ts";
+import { mockProducts } from "./fixtures/products.ts";
+import { API_URL, enter } from "./fixtures/session.ts";
+import { choose } from "./fixtures/settings.ts";
 
-import { checkMicrodata, type Vocabulary } from '../framework/microdata/check';
-
-const vocabulary = JSON.parse(
-  readFileSync(new URL('../framework/microdata/vocabulary.json', import.meta.url), 'utf8'),
-) as Vocabulary;
-
-declare global {
-  interface Window {
-    __framework: { fromTab(): Promise<void>; idle(): Promise<void> };
-  }
-}
-
-const idle = (page: Page) => page.evaluate(() => window.__framework.idle());
-/** Does something, then waits until the app has nothing pending. */
-const act = async (page: Page, action: () => Promise<unknown>) => {
-  await action();
-  await idle(page);
+export const prepare = async ({ page }: { page: Page }) => {
+  await mockOrders(page);
+  await page.goto("/orders");
+  await enter(page);
 };
-const open = (page: Page, hash: string) => act(page, () => page.goto(`./?world=memory${hash}`));
-const problems = (page: Page) => page.evaluate(checkMicrodata, vocabulary);
-const dialog = (page: Page, name: RegExp | string) => page.getByRole('dialog', { name });
-/** The map's tiles: its list's own items. */
-const tiles = (page: Page) => page.getByRole('list', { name: 'Orders by state' }).locator(':scope > li');
-/** The ledger's rows: its list's own items. */
-const ledger = (page: Page) => page.getByRole('list', { exact: true, name: 'Orders' }).locator(':scope > li');
-/** The address's fields: they follow the hash (`#/orders?region=TX`). */
-const fields = (page: Page) => new URLSearchParams(new URL(page.url()).hash.split('?')[1] ?? '');
-const summary = (page: Page) => page.getByRole('status').first().innerText();
 
-async function signIn(page: Page, account: string) {
-  await open(page, '#/orders?signin=1');
-  const form = dialog(page, 'Sign in');
-  await act(page, () => form.getByRole('button', { name: new RegExp(`^${account},`) }).click());
-  await act(page, () => form.getByRole('button', { name: 'Sign in' }).click());
-}
+export const checkMap = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?campaign=spring&tag=one&tag=two");
+  await expect(
+    page.getByRole("heading", { exact: true, name: "Orders" }),
+  ).toBeVisible();
+  const map = page.getByRole("list", { name: "Orders by state" });
+  const ledger = page.getByRole("region", { name: "Order ledger" });
+  const texas = map.getByRole("link", { name: "Texas, 3 orders" });
 
-test.beforeEach(({ page }) => {
-  page.on('pageerror', (error) => {
-    throw error;
-  });
-});
-
-test('as a guest, the orders page holds no map and no ledger, and asks to sign in', async ({ page }) => {
-  await open(page, '#/orders');
-  expect(await page.getByRole('note').innerText()).toContain('Orders are for admins and moderators.');
-  expect(await tiles(page).count()).toBe(0);
-  expect(await ledger(page).count()).toBe(0);
-  expect(await problems(page)).toEqual([]);
-});
-
-test('as a plain user, orders are told not to be theirs, and an order does not open even by its address', async ({
-  page,
-}) => {
-  await signIn(page, 'Avery');
-  await open(page, '#/orders');
-  expect(await page.getByRole('note').innerText()).toBe(
-    'Orders are for admins and moderators, and your account cannot see them.',
+  await expect(map.getByRole("listitem")).toHaveCount(51);
+  await expect(map.getByRole("meter")).toHaveCount(51);
+  await expect(ledger.getByRole("status")).toHaveText("40 orders");
+  await expect(ledger.getByRole("listitem")).toHaveCount(12);
+  await expect(texas).toHaveAttribute(
+    "href",
+    "/orders?campaign=spring&tag=one&tag=two&region=TX",
   );
-  expect(await tiles(page).count()).toBe(0);
+  await texas.click();
+  await expect(texas).toHaveAttribute("aria-current", "true");
+  await expect(page).toHaveURL(/region=TX/);
+  await expect(ledger.getByRole("status")).toHaveText("3 orders to Texas");
+  await expect(ledger.locator('[itemprop="orderNumber"]')).toHaveText([
+    "Order 12",
+    "Order 24",
+    "Order 36",
+  ]);
+  await expect(ledger.locator('[itemprop="name"]')).toHaveText([
+    "Alex R.",
+    "Alex R.",
+    "Alex R.",
+  ]);
+  await expect(ledger.getByRole("link")).toHaveCount(3);
+  await expect(
+    map.getByRole("link", { name: "Washington, 37 orders" }),
+  ).toBeVisible();
 
-  await open(page, '#/orders?cart=12');
-  expect(await dialog(page, 'Order 12').count()).toBe(0);
-});
+  await texas.click();
+  await expect(page).toHaveURL("/orders?campaign=spring&tag=one&tag=two");
+  await expect(texas).not.toHaveAttribute("aria-current");
+  await expect(ledger.getByRole("status")).toHaveText("40 orders");
+  await expect(ledger.getByRole("listitem")).toHaveCount(12);
+};
 
-test('as a moderator, the map counts the orders and a state filters the ledger and the address', async ({ page }) => {
-  await signIn(page, 'Olivia');
-  await open(page, '#/orders');
-  expect(await tiles(page).count()).toBe(51);
-  expect(await summary(page)).toBe('40 orders');
+export const checkPaging = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?region=WA&campaign=spring");
+  const ledger = page.getByRole("region", { name: "Order ledger" });
+  const navigation = ledger.getByRole("navigation", { name: "Pages" });
+  const previous = navigation.getByRole("link", { name: "Previous" });
+  const next = navigation.getByRole("link", { name: "Next" });
 
-  const texas = page.getByRole('link', { name: 'Texas, 3 orders' });
-  await act(page, () => texas.click());
-  expect(fields(page).get('region')).toBe('TX');
-  expect(await texas.getAttribute('aria-current')).toBe('true');
-  expect(await summary(page)).toBe('3 orders to Texas');
-  // Texas's orders are the carts of the two customers who live there (fixtures: customers 101 and 113).
-  expect(await ledger(page).locator('a').allInnerTexts()).toEqual(['Order 12', 'Order 24', 'Order 36']);
-
-  await act(page, () => page.getByRole('link', { exact: true, name: 'Order 12' }).click());
-  const order = dialog(page, 'Order 12');
-  expect(await order.getByRole('list', { name: 'Items' }).locator(':scope > li').count()).toBeGreaterThan(0);
-  expect(await order.locator('[itemprop="addressLocality"]').innerText()).toBe('Austin');
-  expect(await order.locator('[itemprop="addressRegion"]').innerText()).toBe('TX');
-  expect(await order.locator('[itemprop="streetAddress"]').count()).toBe(0);
-  expect(await problems(page)).toEqual([]);
-
-  await act(page, () => page.keyboard.press('Escape'));
-  expect(await dialog(page, 'Order 12').count()).toBe(0);
-  expect(fields(page).get('region')).toBe('TX');
-});
-
-test('as an admin, the same order shows its street and the customer in full', async ({ page }) => {
-  await signIn(page, 'Emily');
-  await open(page, '#/orders?region=TX&cart=12');
-  const order = dialog(page, 'Order 12');
-  expect(await order.locator('[itemprop="streetAddress"]').innerText()).toBe('304 Main Street');
-  expect(await order.locator('[itemprop="name"]').first().innerText()).toBe('Amara Alves');
-  expect(await problems(page)).toEqual([]);
-});
-
-test('ledger paging keeps the focused link when it reaches either end', async ({ page }) => {
-  await signIn(page, 'Olivia');
-  await open(page, '#/orders');
-  const nav = page.getByRole('navigation', { name: 'Pages' });
-  const previous = nav.getByRole('link', { name: 'Previous' });
-  const next = nav.getByRole('link', { name: 'Next' });
-  const mark = (link: Locator) =>
-    link.evaluate((element) => ((element as HTMLElement & { marked?: boolean }).marked = true));
-  const sameAndFocused = (link: Locator) =>
-    link.evaluate(
-      (element) =>
-        (element as HTMLElement & { marked?: boolean }).marked === true && document.activeElement === element,
-    );
-
-  await act(page, () => next.click());
-  expect(fields(page).get('page')).toBe('2');
+  await expect(navigation).toContainText("Page 1 of 4");
+  await expect(previous).toHaveAttribute("aria-disabled", "true");
+  await expect(previous).toHaveAttribute(
+    "href",
+    "/orders?region=WA&campaign=spring",
+  );
+  await next.click();
+  await expect(page).toHaveURL("/orders?region=WA&campaign=spring&page=2");
+  await expect(navigation).toContainText("Page 2 of 4");
   await previous.focus();
-  await mark(previous);
-  await act(page, () => page.keyboard.press('Enter'));
-  expect(fields(page).get('page')).toBeNull();
-  expect(await nav.innerText()).toContain('Page 1 of 4');
-  expect(await sameAndFocused(previous)).toBe(true);
-  expect(await previous.getAttribute('aria-disabled')).toBe('true');
-  expect(await previous.getAttribute('data-disabled')).toBe('true');
-  expect(await previous.getAttribute('href')).toBeNull();
-  await act(page, () => page.keyboard.press('Enter'));
-  expect(fields(page).get('page')).toBeNull();
+  await previous.press("Enter");
+  await expect(navigation).toContainText("Page 1 of 4");
+  await expect(previous).toBeFocused();
+  await expect(previous).toHaveAttribute("data-disabled", "true");
+  await previous.press("Enter");
+  await expect(page).toHaveURL("/orders?region=WA&campaign=spring");
 
-  for (const number of ['2', '3']) {
-    await act(page, () => next.click());
-    expect(fields(page).get('page')).toBe(number);
+  for (const number of [2, 3, 4]) {
+    await next.focus();
+    await next.press("Enter");
+    await expect(navigation).toContainText(`Page ${number} of 4`);
   }
-  await next.focus();
-  await mark(next);
-  await act(page, () => page.keyboard.press('Enter'));
-  expect(fields(page).get('page')).toBe('4');
-  expect(await nav.innerText()).toContain('Page 4 of 4');
-  expect(await sameAndFocused(next)).toBe(true);
-  expect(await next.getAttribute('aria-disabled')).toBe('true');
-  expect(await next.getAttribute('data-disabled')).toBe('true');
-  expect(await next.getAttribute('href')).toBeNull();
-  await act(page, () => page.keyboard.press('Enter'));
-  expect(fields(page).get('page')).toBe('4');
 
-  for (const skin of ['default', 'broadsheet', 'blueprint']) {
-    await act(page, () => page.goto(`./?world=memory&skin=${skin}#/orders?page=4`));
-    expect(await next.getAttribute('data-disabled')).toBe('true');
-    expect(await next.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.55');
-  }
-});
-
-test('the orders page is named by schema.org, and the same markup wears every skin', async ({ page }) => {
-  await signIn(page, 'Olivia');
-  await open(page, '#/orders?region=TX');
-  expect(await problems(page)).toEqual([]);
-
-  // The markup of the page with the pointer out of the way, the ids react-aria generates normalised.
-  const markup = async () => {
-    await page.mouse.move(0, 0);
-    const html = await page.locator('main').evaluate((main) => main.outerHTML);
-    return html.replace(/react-aria\d+-/g, 'react-aria-').replace(/_r_[a-z0-9]+_/g, '_r_');
-  };
-  const before = await markup();
-
-  await page.goto('./?world=memory&skin=broadsheet#/orders?region=TX');
-  await idle(page);
-  expect(await markup()).toBe(before);
-});
-
-test('the live map is off until the network lab turns it on, and the list of tiles stays', async ({ page }) => {
-  await signIn(page, 'Olivia');
-  await open(page, '#/orders');
-  expect(await page.locator('figure .maplibregl-map').count()).toBe(0);
-  expect(await tiles(page).count()).toBe(51);
-
-  await act(page, () => page.getByRole('button', { name: /Network lab/ }).click());
-  const flags = page.getByRole('complementary', { name: 'Network lab' }).getByRole('region', { name: 'Feature flags' });
-  await act(page, () => page.getByRole('tab', { name: 'Flags' }).click());
-  await act(page, () =>
-    flags
-      .getByRole('radiogroup', { name: /Live map/ })
-      .getByRole('radio', { name: 'On' })
-      .locator('xpath=ancestor::label')
-      .click(),
+  await expect(ledger.getByRole("listitem")).toHaveCount(1);
+  await expect(next).toBeFocused();
+  await expect(next).toHaveAttribute("aria-disabled", "true");
+  await expect(next).toHaveAttribute(
+    "href",
+    "/orders?region=WA&campaign=spring&page=4",
   );
-  expect(await tiles(page).count()).toBe(51);
-  expect(await problems(page)).toEqual([]);
-});
+  await next.press("Enter");
+  await expect(page).toHaveURL("/orders?region=WA&campaign=spring&page=4");
+};
+
+export const checkSearch = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?page=2&campaign=spring");
+  const texas = page.getByRole("link", { name: "Texas, 3 orders" });
+  const ledger = page.getByRole("region", { name: "Order ledger" });
+
+  await expect(ledger.locator('[itemprop="orderNumber"]').first()).toHaveText(
+    "Order 13",
+  );
+  await texas.click();
+  await expect(page).toHaveURL("/orders?page=2&campaign=spring&region=TX");
+  await expect(ledger.getByRole("listitem")).toHaveCount(3);
+  await texas.click();
+  await expect(page).toHaveURL("/orders?page=2&campaign=spring");
+  await expect(ledger.locator('[itemprop="orderNumber"]').first()).toHaveText(
+    "Order 13",
+  );
+  await page.goto("/orders?region=AK");
+  await expect(ledger).toContainText("No order ships to Alaska.");
+  await expect(ledger.getByRole("list")).toHaveCount(0);
+};
+
+export const checkSettings = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?region=TX");
+  await choose(page, "pt-BR", "dark");
+  await expect(
+    page.getByRole("heading", { exact: true, name: "Pedidos" }),
+  ).toBeVisible();
+  const ledger = page.getByRole("region", { name: "Livro de pedidos" });
+
+  await expect(ledger.getByRole("status")).toHaveText("3 pedidos para Texas");
+  await expect(
+    page.getByRole("list", { name: "Pedidos por estado" }).getByRole("meter"),
+  ).toHaveCount(51);
+  await expect(ledger.locator('[itemprop="orderNumber"]').first()).toHaveText(
+    "Pedido 12",
+  );
+  await expect(
+    page.locator('[itemtype="https://schema.org/CollectionPage"]'),
+  ).toHaveCSS("color-scheme", "dark");
+  await choose(page, "en-US", "default");
+  await expect(
+    page.getByRole("region", { name: "Order ledger" }).getByRole("status"),
+  ).toHaveText("3 orders to Texas");
+};
+
+test.beforeEach(prepare);
+
+test(
+  "an admin can use the 51 tiles to filter orders and return to all regions",
+  checkMap,
+);
+
+test(
+  "ledger paging preserves region, search parameters and focus at both ends",
+  checkPaging,
+);
+
+test(
+  "region links preserve the page and empty regions have no list",
+  checkSearch,
+);
+
+test("orders support Portuguese messages and both skins", checkSettings);
+
+export const enable = async (page: Page) => {
+  await page
+    .getByRole("button", { exact: true, name: "Feature flags" })
+    .click();
+  const panel = page.getByRole("dialog", { name: "Feature flags" });
+
+  await panel.getByRole("combobox", { name: "Live map" }).selectOption("on");
+  await panel.getByRole("button", { exact: true, name: "Close" }).click();
+};
+
+export const checkLiveMap = async ({ page }: { page: Page }) => {
+  await page.route("https://tiles.openfreemap.org/styles/positron", serve);
+  const map = page.getByRole("region", { name: "Live orders map" });
+  const tiles = page.getByRole("list", { name: "Orders by state" });
+
+  await expect(map).toHaveCount(0);
+  await enable(page);
+  await expect(map).toHaveAttribute("data-ready", "true");
+  await expect(map.locator("canvas")).toBeVisible();
+  await expect(tiles.getByRole("listitem")).toHaveCount(51);
+  await map.locator('a.circle[title="Texas, 3 orders"]').click();
+  await expect(page).toHaveURL(/region=TX/);
+  await expect(
+    map.locator('a.circle[title="Texas, 3 orders"]'),
+  ).toHaveAttribute("aria-current", "true");
+  await expect(
+    page.getByRole("region", { name: "Order ledger" }).getByRole("status"),
+  ).toHaveText("3 orders to Texas");
+  await page
+    .getByRole("button", { exact: true, name: "Feature flags" })
+    .click();
+  const panel = page.getByRole("dialog", { name: "Feature flags" });
+
+  await panel.getByRole("combobox", { name: "Live map" }).selectOption("off");
+  await panel.getByRole("button", { exact: true, name: "Close" }).click();
+  await expect(map).toHaveCount(0);
+  await expect(
+    tiles.getByRole("link", { name: "Texas, 3 orders" }),
+  ).toHaveAttribute("aria-current", "true");
+};
+
+export const checkWithoutWebGL = async ({ page }: { page: Page }) => {
+  await page.addInitScript(disable);
+  await page.reload();
+  await enable(page);
+  await expect(
+    page.getByRole("region", { name: "Live orders map" }),
+  ).toHaveCount(0);
+  const texas = page.getByRole("link", { name: "Texas, 3 orders" });
+
+  await texas.click();
+  await expect(page).toHaveURL(/region=TX/);
+};
+
+test(
+  "the live map flag shows selectable circles and retains the tiles",
+  checkLiveMap,
+);
+
+test("the state tiles remain usable without WebGL 2", checkWithoutWebGL);
+
+export const checkDialog = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?region=TX&page=2&tag=one&tag=two");
+  const order = page.getByRole("link", { exact: true, name: "Order 12" });
+  const dialog = page.getByRole("dialog", { exact: true, name: "Order 12" });
+
+  await expect(order).toHaveAttribute(
+    "href",
+    "/orders/12?region=TX&page=2&tag=one&tag=two",
+  );
+  await order.click();
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("list", { name: "Items" }).getByRole("listitem"),
+  ).toHaveCount(1);
+  await expect(dialog.locator('[itemprop="orderQuantity"]')).toHaveText("2 ×");
+  await expect(
+    dialog.getByRole("link", { exact: true, name: "Lamp A" }),
+  ).toHaveAttribute("href", "/products/1");
+  await expect(dialog.locator('[itemprop="price"]')).toHaveText("$54.00");
+  await expect(dialog.locator('[itemprop="priceCurrency"]')).toHaveAttribute(
+    "content",
+    "USD",
+  );
+  await expect(dialog.locator('[itemprop="customer"]')).toHaveText("Alex Reed");
+  await expect(dialog.locator('[itemprop="addressLocality"]')).toHaveText(
+    "Austin",
+  );
+  await expect(dialog.locator('[itemprop="addressRegion"]')).toHaveText("TX");
+  await expect(
+    dialog.locator('[itemprop="streetAddress"], [itemprop="postalCode"]'),
+  ).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL("/orders?region=TX&page=2&tag=one&tag=two");
+  await order.click();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL("/orders?region=TX&page=2&tag=one&tag=two");
+};
+
+export const checkDeepLink = async ({ page }: { page: Page }) => {
+  await page.goto("/orders/12");
+  const dialog = page.getByRole("dialog", { exact: true, name: "Order 12" });
+
+  await expect(dialog).toBeVisible();
+  await expect(
+    page.locator('[itemtype="https://schema.org/CollectionPage"]'),
+  ).toHaveCount(1);
+  await expect(page.locator('section[aria-label="Order ledger"]')).toHaveCount(
+    1,
+  );
+  await expect(
+    page.locator('ol[aria-label="Orders by state"] > li'),
+  ).toHaveCount(51);
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(page).toHaveURL("/orders");
+  await expect(dialog).toHaveCount(0);
+};
+
+export const checkOutside = async ({ page }: { page: Page }) => {
+  await page.goto("/orders/12?region=TX&page=2");
+  const dialog = page.getByRole("dialog", { exact: true, name: "Order 12" });
+
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(2, 2);
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL("/orders?region=TX&page=2");
+};
+
+export const checkDialogSettings = async ({ page }: { page: Page }) => {
+  await page.goto("/orders?region=TX");
+  await choose(page, "pt-BR", "dark");
+  await page.getByRole("link", { exact: true, name: "Pedido 12" }).click();
+  const dialog = page.getByRole("dialog", { exact: true, name: "Pedido 12" });
+
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("list", { name: "Itens" })).toBeVisible();
+  await expect(dialog.locator('[itemprop="streetAddress"]')).toBeVisible();
+  await expect(dialog).toHaveCSS("color-scheme", "dark");
+  await expect(dialog.locator('[itemprop="price"]')).toContainText("54,00");
+  await dialog.getByRole("button", { name: "Fechar" }).click();
+  await expect(page).toHaveURL("/orders?region=TX");
+};
+
+// React Aria makes the page behind a modal inert. The close must take that away before
+// React Aria gives the focus back to the opener, or the focus falls to the body.
+export const checkFocusReturn = async ({ page }: { page: Page }) => {
+  await page.goto("/orders");
+  const link = page.getByRole("link", { exact: true, name: "Order 1" });
+
+  await link.focus();
+  await link.press("Enter");
+  await expect(
+    page.getByRole("dialog", { exact: true, name: "Order 1" }),
+  ).toBeVisible();
+  await expect(page.locator("[inert]")).not.toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(link).toBeFocused();
+};
+
+test(
+  "rows open orders and both close actions preserve search parameters",
+  checkDialog,
+);
+
+test(
+  "an order deep link keeps the map and ledger behind the dialog",
+  checkDeepLink,
+);
+
+test(
+  "a press outside closes the order and retains the search parameters",
+  checkOutside,
+);
+
+test(
+  "order dialogs support Portuguese messages and the dark skin",
+  checkDialogSettings,
+);
+
+test(
+  "Escape gives the focus back to the row after the page goes inert",
+  checkFocusReturn,
+);
+
+export const holdAccess = (held: Route[], route: Route) => {
+  held.push(route);
+};
+
+export const countAccess = (held: Route[]) => held.length;
+
+export const checkRetainedAccess = async ({ page }: { page: Page }) => {
+  await mockProducts(page);
+  const held: Route[] = [];
+  await page.route(`${API_URL}/auth/me`, holdAccess.bind(undefined, held));
+  await page.goto("/stock");
+  const previous = page.getByRole("table", { name: "Stock by category" });
+  const frame = page.locator('[itemtype="https://schema.org/WebPage"]');
+  await expect(previous).toBeVisible();
+  await expect.poll(countAccess.bind(undefined, held)).toBe(1);
+  await page.getByRole("link", { exact: true, name: "Orders" }).click();
+  await expect(previous).toBeVisible();
+  await expect(frame).toHaveAttribute("aria-busy", "true");
+  await expect(
+    page.getByRole("heading", { exact: true, name: "Orders" }),
+  ).toHaveCount(0);
+  await held[0]?.fallback();
+  await expect(
+    page.getByRole("heading", { exact: true, name: "Orders" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("list", { name: "Orders by state" }).getByRole("listitem"),
+  ).toHaveCount(51);
+  await expect(previous).toHaveCount(0);
+  await expect(frame).not.toHaveAttribute("aria-busy");
+};
+
+test(
+  "Orders retains Stock and the busy frame until its access read completes",
+  checkRetainedAccess,
+);

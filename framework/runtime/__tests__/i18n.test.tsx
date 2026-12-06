@@ -1,558 +1,380 @@
-import { act, fireEvent, render } from '@testing-library/react';
-import { createContext, createElement, type ReactNode, startTransition, Suspense, use, useState } from 'react';
-import { useLocale } from 'react-aria';
-import { I18nProvider } from 'react-aria-components';
+import { useQuery, useSuspenseQueries } from "@tanstack/react-query";
+import { act, cleanup, render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
+import {
+  createContext,
+  Profiler,
+  startTransition,
+  Suspense,
+  use,
+  useState,
+} from "react";
+import type { ProfilerOnRenderCallback } from "react";
+import { I18nProvider, useLocale } from "react-aria-components";
+import { createIntl, IntlProvider, useIntl } from "react-intl";
 
-import { whenIdle } from '../activity';
-import { component } from '../component';
-import { createQueryClient } from '../data';
-import { loadMessages, preloadMessages } from '../i18n';
-import { onFailure } from '../pipeline';
-import { Root } from '../root';
+import { isBusy, whenIdle } from "#framework/runtime/activity";
+import {
+  flatten,
+  show as keep,
+  query,
+  remove,
+  translate,
+} from "#framework/runtime/i18n";
+import type { Intl } from "#framework/runtime/i18n-types";
+import {
+  messagesOf,
+  queries,
+  QueryClientProvider,
+} from "#framework/runtime/testing";
+import type { Message, MessagesSpec } from "#framework/runtime/types";
 
-vi.mock('virtual:framework/clients', () => ({ default: [] }));
-vi.mock('virtual:framework/services', () => ({ default: [] }));
+export const isText = (value: unknown): value is string =>
+  typeof value === "string";
 
-type Props = Record<string, unknown>;
-const view = (render: (props: Props) => ReactNode, shape?: (props: Props) => Props) => () =>
-  Promise.resolve({
-    async: undefined,
-    children: [],
-    form: undefined,
-    props: shape ? { default: shape } : undefined,
-    render,
-    state: undefined,
-  });
-const settle = () =>
-  act(async () => {
-    for (let i = 0; i < 5; i++) await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-async function show(element: ReactNode) {
-  let shown: ReturnType<typeof render> | undefined;
-  await act(async () => {
-    shown = render(element);
-  });
-  await settle();
-  return {
-    container: shown!.container,
-    rerender: async (next: ReactNode) => {
-      await act(() => startTransition(() => shown!.rerender(next)));
-      await settle();
-    },
-  };
-}
-const entity = { id: 'shop' } as never;
+/** What a folder's query holds for a locale: react-intl's `IntlProvider` props. */
+export type Loaded = ReturnType<typeof flatten>;
 
-const messages = {
-  default: {
-    found: '{count, plural, one {# product} other {# products}}',
-    title: 'Products',
-  },
-};
-const translations = {
-  'pt-BR': () =>
-    Promise.resolve({
-      default: {
-        'components/speaks/found': '{count, plural, one {# produto} other {# produtos}}',
-        'components/speaks/title': 'Produtos',
-      },
-    }),
-};
+/** One message of a folder's messages, formatted by react-intl. */
+export const textOf = (loaded: Loaded, id: string) =>
+  createIntl(loaded).formatMessage({ id });
 
-test('preloading two folders waits for both and leaves settled messages for a later mount', async () => {
-  let finish!: (value: { default: Record<string, string> }) => void;
-  const slow = new Promise<{ default: Record<string, string> }>((resolve) => {
-    finish = resolve;
-  });
-  const first = {
-    i18n: { default: { title: 'First' } },
-    path: 'components/preload-first',
-    translations: { 'pt-BR': () => Promise.resolve({ default: { 'components/preload-first/title': 'Primeiro' } }) },
-  };
-  const second = {
-    i18n: { default: { title: 'Second' } },
-    path: 'components/preload-second',
-    translations: { 'pt-BR': () => slow },
-  };
-  let finished = false;
-  const loading = preloadMessages([first, second], 'pt-BR').then(() => {
-    finished = true;
-  });
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
-  });
-  expect(finished).toBe(false);
-  await act(async () => finish({ default: { 'components/preload-second/title': 'Segundo' } }));
-  await loading;
+// A folder, as the plugin generates it: react-intl's provider, given the folder's messages, around a
+// layer that takes react-intl's `intl`.
+export function Read({ spec }: { spec: MessagesSpec }) {
+  const { locale } = useLocale();
+  const [loaded] = useSuspenseQueries({ queries: [query(spec, locale)] });
 
-  // SAFETY: Both folders declare title in their source messages.
-  const Reader = ({ spec }: { spec: typeof first | typeof second }) =>
-    createElement('span', null, (use(loadMessages(spec, 'pt-BR')) as { title: string }).title);
-  const { container, rerender } = render(
-    createElement(
-      Suspense,
-      { fallback: createElement('span', null, 'Waiting') },
-      createElement(Reader, { spec: first }),
-    ),
+  return (
+    <IntlProvider {...loaded.data}>
+      <Labeled spec={spec} />
+    </IntlProvider>
   );
-  expect(container.textContent).toBe('Primeiro');
-  await act(async () => {
-    // A folder mounted after the switch reads the same settled cache.
-    rerender(createElement(Reader, { spec: second }));
-  });
-  expect(container.textContent).toBe('Segundo');
+}
+
+export function Labeled({ spec }: { spec: MessagesSpec }) {
+  const intl = useIntl();
+  const i18n = translate(spec, intl);
+
+  if (!isText(i18n.title)) throw new Error("Expected a translated title.");
+
+  return (
+    <p>
+      {i18n.title}:{intl.locale}
+    </p>
+  );
+}
+
+export function Title({ spec }: { spec: MessagesSpec }) {
+  const i18n = translate(spec, useIntl());
+
+  return <p>{isText(i18n.title) ? i18n.title : ""}</p>;
+}
+
+export const show = (spec: MessagesSpec, locale: string) => (
+  <QueryClientProvider client={queries}>
+    <I18nProvider locale={locale}>
+      <Suspense fallback={<span>Waiting</span>}>
+        <Read spec={spec} />
+      </Suspense>
+    </I18nProvider>
+  </QueryClientProvider>
+);
+
+// A folder's boundary, as the plugin generates it: it reads the messages its placeholder showed and
+// shows the title they hold; a Profiler counts its renders.
+export function Boundary({ spec }: { spec: MessagesSpec }) {
+  const { locale } = useLocale();
+  const shown = useQuery(keep(spec, locale));
+
+  return shown.data ? (
+    <IntlProvider {...shown.data}>
+      <Title spec={spec} />
+    </IntlProvider>
+  ) : (
+    <p />
+  );
+}
+
+export const showBoundary = (
+  spec: MessagesSpec,
+  locale: string,
+  report: ProfilerOnRenderCallback,
+) => (
+  <QueryClientProvider client={queries}>
+    <I18nProvider locale={locale}>
+      <Profiler id="boundary" onRender={report}>
+        <Boundary spec={spec} />
+      </Profiler>
+    </I18nProvider>
+  </QueryClientProvider>
+);
+
+afterEach(() => {
+  cleanup();
+  queries.clear();
 });
 
-test('two folders and react-aria change once together after the slower translation', async () => {
-  let finish!: (value: { default: Record<string, string> }) => void;
-  const slow = new Promise<{ default: Record<string, string> }>((resolve) => {
-    finish = resolve;
-  });
-  const first = {
-    i18n: { default: { title: 'First' } },
-    path: 'components/paired-first',
-    translations: { 'pt-BR': () => Promise.resolve({ default: { 'components/paired-first/title': 'Primeiro' } }) },
+test("an empty translation falls back to the source in both catalog formats", () => {
+  const spec = {
+    i18n: { default: { title: "Inventory" } },
+    path: "components/empty-translation",
   };
-  const second = {
-    i18n: { default: { title: 'Second' } },
-    path: 'components/paired-second',
-    translations: { 'pt-BR': () => slow },
-  };
-  const First = component({
-    ...first,
-    skins: {},
-    // SAFETY: This folder declares title in its source messages.
-    view: view(({ i18n }) => createElement('span', null, (i18n as { title: string }).title)),
-  });
-  const Second = component({
-    ...second,
-    skins: {},
-    // SAFETY: This folder declares title in its source messages.
-    view: view(({ i18n }) => createElement('span', null, (i18n as { title: string }).title)),
-  });
-  const client = createQueryClient();
-  function AriaLocale() {
-    return createElement('span', null, useLocale().locale);
-  }
-  function Page() {
-    const [locale, setLocale] = useState('en');
-    const switchLocale = () =>
-      startTransition(async () => {
-        await preloadMessages([first, second], 'pt-BR');
-        startTransition(() => setLocale('pt-BR'));
-      });
-    return createElement(I18nProvider, {
-      children: createElement(
-        Root,
-        { client, entity, locale },
-        createElement('button', { onClick: switchLocale }, 'Switch'),
-        createElement(First),
-        createElement(Second),
-        createElement(AriaLocale),
-      ),
-      locale,
-    });
-  }
 
-  const { container } = await show(createElement(Page));
-  expect(container.textContent).toBe('SwitchFirstSeconden');
-  const changes: string[] = [];
-  const observer = new MutationObserver(() => changes.push(container.textContent ?? ''));
-  observer.observe(container, { characterData: true, childList: true, subtree: true });
-  await act(() => fireEvent.click(container.querySelector('button')!));
-  expect(container.textContent).toBe('SwitchFirstSeconden');
-  await act(async () => finish({ default: { 'components/paired-second/title': 'Segundo' } }));
-  await settle();
-  observer.disconnect();
-  expect(container.textContent).toBe('SwitchPrimeiroSegundopt-BR');
-  expect(changes).toEqual(['SwitchPrimeiroSegundopt-BR']);
+  const id = `${spec.path}/title`;
+
+  expect(textOf(flatten(spec, "en", { [id]: "Stock" }), id)).toBe("Stock");
+  expect(textOf(flatten(spec, "en", { [id]: "" }), id)).toBe("Inventory");
+  expect(textOf(flatten(spec, "en", { [id]: [] }), id)).toBe("Inventory");
 });
 
-test('a sibling reads the new context after another consumer suspends in a transition', async () => {
-  const Language = createContext('en');
-  let finish!: (value: string) => void;
+test("a custom message receives its typed values and the locale formatter", () => {
+  const messages = messagesOf({ default: { total: format } });
 
-  const pending = new Promise<string>((resolve) => {
-    finish = resolve;
-  });
-
-  function Reader({ delayed }: { delayed: boolean }) {
-    const locale = use(Language);
-
-    if (delayed && locale === 'pt-BR') use(pending);
-
-    return createElement('span', null, `${delayed ? 'delayed' : 'sibling'}:${locale}`);
-  }
-
-  function Page() {
-    const [locale, setLocale] = useState('en');
-
-    return createElement(
-      Language,
-      { value: locale },
-      createElement('button', { onClick: () => startTransition(() => setLocale('pt-BR')) }, 'Switch'),
-      createElement(Reader, { delayed: true }),
-      createElement(Reader, { delayed: false }),
-    );
-  }
-
-  const { container, getByRole } = render(createElement(Page));
-  expect(container.textContent).toBe('Switchdelayed:ensibling:en');
-  await act(() => fireEvent.click(getByRole('button')));
-  expect(container.textContent).toBe('Switchdelayed:ensibling:en');
-  await act(async () => finish('ready'));
-  expect(container.textContent).toBe('Switchdelayed:pt-BRsibling:pt-BR');
+  expect(messages.total({ count: 1234 })).toBe("1,234");
 });
 
-test('framework siblings receive a changed locale after a translation suspends in a transition', async () => {
-  let finish!: (value: { default: Record<string, string> }) => void;
+export const format = ({ count }: { count: number }, intl: Intl) =>
+  intl.formatNumber(count);
 
-  const pending = new Promise<{ default: Record<string, string> }>((resolve) => {
-    finish = resolve;
-  });
+test("switching to uncached messages shows the placeholder, then updates messages and formatting together", async () => {
+  const pending = defer<{ default: Record<string, Message> }>();
 
-  const Speaks = component({
-    i18n: { default: { title: 'Products' } },
-    path: 'components/transition-speaks',
-    skins: {},
-    translations: { 'pt-BR': () => pending },
-    view: view(({ i18n }) => {
-      // SAFETY: This folder declares title in its source messages.
-      return createElement('span', null, (i18n as { title: string }).title);
-    }),
-  });
+  const load = vi
+    .fn<() => typeof pending.promise>()
+    .mockReturnValue(pending.promise);
 
-  const Formats = component({
-    path: 'components/transition-formats',
-    reads: { view: ['intl'] },
-    skins: {},
-    view: view(({ intl }) => {
-      // SAFETY: The declared intl read supplies the framework's formatter.
-      return createElement('span', null, (intl as { formatNumber: (value: number) => string }).formatNumber(1234.5));
-    }),
-  });
-
-  const client = createQueryClient();
-
-  function Page() {
-    const [locale, setLocale] = useState('en');
-
-    return createElement(
-      Root,
-      { client, entity, locale },
-      createElement('button', { onClick: () => startTransition(() => setLocale('pt-BR')) }, 'Switch'),
-      createElement(Speaks),
-      createElement(Formats),
-    );
-  }
-
-  const { container } = await show(createElement(Page));
-  expect(container.textContent).toBe('SwitchProducts1,234.5');
-  await act(() => fireEvent.click(container.querySelector('button')!));
-  expect(container.textContent).toBe('SwitchProducts1,234.5');
-  await act(async () => finish({ default: { 'components/transition-speaks/title': 'Produtos' } }));
-  await settle();
-  expect(container.textContent).toBe('SwitchProdutos1.234,5');
-});
-
-test('react-aria and a folder change together after delayed messages settle', async () => {
-  let finish!: (value: { default: Record<string, string> }) => void;
-
-  const pending = new Promise<{ default: Record<string, string> }>((resolve) => {
-    finish = resolve;
-  });
-
-  const Speaks = component({
-    i18n: { default: { title: 'Products' } },
-    path: 'components/paired-speaks',
-    skins: {},
-    translations: { 'pt-BR': () => pending },
-    view: view(({ i18n }) => {
-      // SAFETY: This folder declares title in its source messages.
-      return createElement('span', null, (i18n as { title: string }).title);
-    }),
-  });
-
-  function AriaLocale() {
-    return createElement('span', null, useLocale().locale);
-  }
-
-  const client = createQueryClient();
-
-  function Page() {
-    const [locale, setLocale] = useState('en');
-
-    return createElement(I18nProvider, {
-      children: createElement(
-        Root,
-        { client, entity, locale },
-        createElement(
-          'button',
-          { onClick: () => startTransition(() => setLocale(locale === 'en' ? 'pt-BR' : 'en')) },
-          'Switch',
-        ),
-        createElement(Speaks),
-        createElement(AriaLocale),
-      ),
-      locale,
-    });
-  }
-
-  const { container } = await show(createElement(Page));
-  expect(container.textContent).toBe('SwitchProductsen');
-
-  const changes: string[] = [];
-  const observer = new MutationObserver(() => changes.push(container.textContent ?? ''));
-  observer.observe(container, { characterData: true, childList: true, subtree: true });
-
-  await act(() => fireEvent.click(container.querySelector('button')!));
-  expect(container.textContent).toBe('SwitchProductsen');
-
-  let idle = false;
-  const waiting = whenIdle().then(() => {
-    idle = true;
-  });
-
-  await settle();
-  expect(idle).toBe(false);
-  await act(async () => finish({ default: { 'components/paired-speaks/title': 'Produtos' } }));
-  await settle();
-  await waiting;
-  observer.disconnect();
-  expect(container.textContent).toBe('SwitchProdutospt-BR');
-  expect(changes).toEqual(['SwitchProdutospt-BR']);
-
-  await act(() => fireEvent.click(container.querySelector('button')!));
-  expect(container.textContent).toBe('SwitchProductsen');
-  await act(() => fireEvent.click(container.querySelector('button')!));
-  expect(container.textContent).toBe('SwitchProdutospt-BR');
-});
-
-test('rapid switches show the last requested locale', async () => {
-  const finishes: Record<string, (value: { default: Record<string, string> }) => void> = {};
-  const translation = (locale: string) =>
-    new Promise<{ default: Record<string, string> }>((resolve) => {
-      finishes[locale] = resolve;
-    });
-
-  const Speaks = component({
-    i18n: { default: { title: 'Products' } },
-    path: 'components/rapid-speaks',
-    skins: {},
-    translations: { de: () => translation('de'), 'pt-BR': () => translation('pt-BR') },
-    view: view(({ i18n }) => {
-      // SAFETY: This folder declares title in its source messages.
-      return createElement('span', null, (i18n as { title: string }).title);
-    }),
-  });
-
-  const client = createQueryClient();
-
-  function Page() {
-    const [locale, setLocale] = useState('en');
-
-    return createElement(
-      Root,
-      { client, entity, locale },
-      createElement('button', { onClick: () => startTransition(() => setLocale('pt-BR')) }, 'Portuguese'),
-      createElement('button', { onClick: () => startTransition(() => setLocale('de')) }, 'German'),
-      createElement(Speaks),
-    );
-  }
-
-  const { container } = await show(createElement(Page));
-  await act(() => fireEvent.click(container.querySelectorAll('button')[0]!));
-  await act(() => fireEvent.click(container.querySelectorAll('button')[1]!));
-  expect(container.textContent).toBe('PortugueseGermanProducts');
-  await act(async () => finishes['de']!({ default: { 'components/rapid-speaks/title': 'Produkte' } }));
-  await settle();
-  expect(container.textContent).toBe('PortugueseGermanProdukte');
-  await act(async () => finishes['pt-BR']!({ default: { 'components/rapid-speaks/title': 'Produtos' } }));
-  await settle();
-  expect(container.textContent).toBe('PortugueseGermanProdukte');
-});
-
-test('a failed translation shows source words and reports once', async () => {
-  let fail!: (error: Error) => void;
-
-  const pending = new Promise<{ default: Record<string, string> }>((_, reject) => {
-    fail = reject;
-  });
+  const warn = vi.spyOn(console, "error");
 
   const spec = {
-    i18n: { default: { title: 'Products' } },
-    path: 'components/failed-speaks',
-    skins: {},
-    translations: { 'pt-BR': () => pending },
-    view: view(({ i18n, locale }) => {
-      // SAFETY: This folder declares title in its source messages.
-      return createElement('span', null, `${(i18n as { title: string }).title}:${String(locale)}`);
-    }),
+    i18n: { default: { title: "English" } },
+    path: "components/deferred",
+    translations: { "pt-BR": load },
   };
-  const Speaks = component(spec);
 
-  const failures: string[] = [];
-  const stop = onFailure((failure) =>
-    failures.push(`${failure.layer}:${failure.path}:${failure.during}:${failure.error.message}`),
+  await queries.ensureQueryData(query(spec, "en-US"));
+  const shown = render(show(spec, "en-US"));
+  const paragraph = shown.container.querySelector("p");
+
+  await act(async () => shown.rerender(show(spec, "pt-BR")));
+  expect(load).toHaveBeenCalledTimes(1);
+  expect(shown.getByText("Waiting")).toBeDefined();
+  expect(paragraph?.style.display).toBe("none");
+  expect(isBusy()).toBe(true);
+  const idle = whenIdle();
+
+  await act(async () =>
+    pending.resolve({ default: { "components/deferred/title": "Português" } }),
   );
-  const client = createQueryClient();
+  await idle;
+  expect(isBusy()).toBe(false);
+  expect(shown.container.querySelector("p")).toBe(paragraph);
+  expect(shown.container.textContent).toBe("Português:pt-BR");
+  expect(paragraph?.hasAttribute("aria-busy")).toBe(false);
+  expect(shown.queryByText("Waiting")).toBeNull();
+  expect(warn).not.toHaveBeenCalled();
+  warn.mockRestore();
+
+  await act(async () => shown.rerender(show(spec, "en-US")));
+  await act(async () => shown.rerender(show(spec, "pt-BR")));
+  expect(load).toHaveBeenCalledTimes(1);
+});
+
+test("a boundary keeps previous messages while loading and publishes arriving messages", async () => {
+  const pending = defer<{ default: Record<string, Message> }>();
+  const report = vi.fn<ProfilerOnRenderCallback>();
+
+  const spec = {
+    i18n: { default: { title: "English" } },
+    path: "components/kept",
+    translations: {
+      "pt-BR": vi
+        .fn<() => typeof pending.promise>()
+        .mockReturnValue(pending.promise),
+    },
+  };
+
+  const shown = render(showBoundary(spec, "en-US", report));
+
+  await act(async () => shown.rerender(showBoundary(spec, "pt-BR", report)));
+  expect(shown.container.textContent).toBe("English");
+  const renders = report.mock.calls.length;
+
+  // The observer publishes arriving messages normally.
+  await act(async () =>
+    pending.resolve({ default: { "components/kept/title": "Português" } }),
+  );
+  // TanStack Query tells its observers on a later task.
+  await act(() => sleep(20));
+  expect(queries.getQueryData(query(spec, "pt-BR").queryKey)).toBeDefined();
+  expect(report.mock.calls.length).toBeGreaterThan(renders);
+  expect(shown.container.textContent).toBe("Português");
+
+  // A later render retains the same messages.
+  await act(async () => shown.rerender(showBoundary(spec, "pt-BR", report)));
+  expect(shown.container.textContent).toBe("Português");
+});
+
+test("queries retain each folder's messages until only that folder is removed", async () => {
+  const before = {
+    i18n: { default: { title: "Before" } },
+    path: "components/edited",
+  };
+
+  const after = { i18n: { default: { title: "After" } }, path: before.path };
+  const other = { ...before, path: "components/other" };
+  const first = await queries.ensureQueryData(query(before, "en"));
+  const sibling = await queries.ensureQueryData(query(other, "en"));
+
+  expect(await queries.ensureQueryData(query(after, "en"))).toBe(first);
+  expect(first.messages).not.toBe(sibling.messages);
+  expect(textOf(first, "components/edited/title")).toBe("Before");
+  await queries.ensureQueryData(query(before, "pt-BR"));
+  remove(before.path);
+  expect(queries.getQueryData(query(before, "pt-BR").queryKey)).toBeUndefined();
+  expect(
+    textOf(
+      await queries.ensureQueryData(query(after, "en")),
+      "components/edited/title",
+    ),
+  ).toBe("After");
+  expect(await queries.ensureQueryData(query(other, "en"))).toBe(sibling);
+});
+
+test("a region chooses its file before its language, missing and failed files show the source messages", async () => {
+  const spec = {
+    i18n: { default: { title: "Source" } },
+    path: "components/selection",
+    translations: { fr: fail, pt: generalize, "pt-BR": localize },
+  };
+
+  const id = "components/selection/title";
+
+  expect(textOf(await queries.ensureQueryData(query(spec, "pt-BR")), id)).toBe(
+    "Region",
+  );
+  expect(textOf(await queries.ensureQueryData(query(spec, "pt-PT")), id)).toBe(
+    "Language",
+  );
+  expect(textOf(await queries.ensureQueryData(query(spec, "en-US")), id)).toBe(
+    "Source",
+  );
+  expect(textOf(await queries.ensureQueryData(query(spec, "fr")), id)).toBe(
+    "Source",
+  );
+});
+
+export const generalize = () =>
+  Promise.resolve({ default: { "components/selection/title": "Language" } });
+
+export const localize = () =>
+  Promise.resolve({ default: { "components/selection/title": "Region" } });
+
+export const fail = () => Promise.reject(new Error("Unavailable translation"));
+
+test("the i18n runtime keeps no module-level Map or registry", () => {
+  const source = readFileSync("framework/runtime/i18n.ts", "utf8");
+
+  expect(source).not.toMatch(
+    /\b(?:Map|WeakMap|Set|WeakSet|let|useRef|useEffect|tracked)\b/,
+  );
+  expect(queries.getDefaultOptions().queries).toBeUndefined();
+  expect(query({ path: "defaults" }, "en")).not.toHaveProperty("gcTime");
+  expect(show({ path: "defaults" }, "en")).not.toHaveProperty(
+    "notifyOnChangeProps",
+  );
+});
+
+export function defer<Value>() {
+  const receive =
+    vi.fn<(resolve: (value: PromiseLike<Value> | Value) => void) => void>();
+
+  const promise = new Promise<Value>(receive);
+  const [resolve] = receive.mock.calls[0] ?? [];
+
+  if (!resolve) throw new Error("Expected the promise resolver.");
+
+  return { promise, resolve };
+}
+
+test("ensuring two folders waits for both and leaves their messages ready for later mounts", async () => {
+  const pending = defer<{ default: Record<string, Message> }>();
+
+  const first = {
+    i18n: { default: { title: "First" } },
+    path: "components/first",
+    translations: { "pt-BR": complete },
+  };
+
+  const second = {
+    i18n: { default: { title: "Second" } },
+    path: "components/second",
+    translations: {
+      "pt-BR": vi
+        .fn<() => typeof pending.promise>()
+        .mockReturnValue(pending.promise),
+    },
+  };
+
+  const finished = vi.fn<() => void>();
+
+  const loading = Promise.all([
+    queries.ensureQueryData(query(first, "pt-BR")),
+    queries.ensureQueryData(query(second, "pt-BR")),
+  ]).then(finished);
+
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(finished).not.toHaveBeenCalled();
+  pending.resolve({ default: { "components/second/title": "Segundo" } });
+  await loading;
+  const shown = render(show(first, "pt-BR"));
+
+  expect(shown.container.textContent).toBe("Primeiro:pt-BR");
+  shown.rerender(show(second, "pt-BR"));
+  expect(shown.container.textContent).toBe("Segundo:pt-BR");
+});
+
+export const complete = () =>
+  Promise.resolve({ default: { "components/first/title": "Primeiro" } });
+
+test("a sibling reads the new context after another consumer suspends in a transition", async () => {
+  const Language = createContext("en");
+  const pending = defer<string>();
+
+  function Read({ delayed }: { delayed: boolean }) {
+    const locale = use(Language);
+
+    if (delayed && locale === "pt-BR") use(pending.promise);
+
+    return <span>{`${delayed ? "delayed" : "sibling"}:${locale}`}</span>;
+  }
 
   function Page() {
-    const [locale, setLocale] = useState('en');
+    const [locale, setLocale] = useState("en");
 
-    return createElement(
-      Root,
-      { client, entity, locale },
-      createElement(
-        'button',
-        {
-          onClick: () =>
-            startTransition(async () => {
-              await preloadMessages([spec], 'pt-BR');
-              startTransition(() => setLocale('pt-BR'));
-            }),
-        },
-        'Switch',
-      ),
-      createElement(Speaks),
-      createElement(Speaks),
+    function change() {
+      startTransition(setLocale.bind(undefined, "pt-BR"));
+    }
+
+    return (
+      <Language value={locale}>
+        <button onClick={change} type="button">
+          Switch
+        </button>
+        <Read delayed />
+        <Read delayed={false} />
+      </Language>
     );
   }
 
-  try {
-    const { container } = await show(createElement(Page));
-    expect(container.textContent).toBe('SwitchProducts:enProducts:en');
-    await act(() => fireEvent.click(container.querySelector('button')!));
-    expect(container.textContent).toBe('SwitchProducts:enProducts:en');
-    await act(async () => fail(new Error('Translation unavailable')));
-    await settle();
-    expect(container.textContent).toBe('SwitchProducts:pt-BRProducts:pt-BR');
-    expect(failures).toEqual(['i18n:components/failed-speaks:pt-BR:Translation unavailable']);
-  } finally {
-    stop();
-  }
-});
+  const { container, getByRole } = render(<Page />);
 
-test('a loaded view starts its child messages in the locale it rendered', async () => {
-  let finishView!: () => void;
-  let finishTranslation!: (value: { default: Record<string, string> }) => void;
-  let loads = 0;
-
-  const loadingView = new Promise<void>((resolve) => {
-    finishView = resolve;
-  });
-  const loadingTranslation = new Promise<{ default: Record<string, string> }>((resolve) => {
-    finishTranslation = resolve;
-  });
-
-  const Child = component({
-    i18n: { default: { title: 'Child' } },
-    path: 'components/preloaded-child',
-    skins: {},
-    translations: {
-      'pt-BR': () => {
-        loads++;
-        return loadingTranslation;
-      },
-    },
-    view: view(({ i18n }) => {
-      // SAFETY: This folder declares title in its source messages.
-      return createElement('span', null, (i18n as { title: string }).title);
-    }),
-  });
-
-  const Parent = component({
-    path: 'components/preloading-parent',
-    skins: {},
-    view: () =>
-      loadingView.then(() => ({
-        async: undefined,
-        children: [Child],
-        form: undefined,
-        props: undefined,
-        render: () => createElement('span', null, 'parent'),
-        state: undefined,
-      })),
-  });
-
-  const client = createQueryClient();
-  let shown!: ReturnType<typeof render>;
-  await act(async () => {
-    shown = render(createElement(Root, { client, entity, locale: 'pt-BR' }, createElement(Parent)));
-  });
-  expect(loads).toBe(0);
-  await act(async () => finishView());
-  expect(shown.container.textContent).toBe('parent');
-  expect(loads).toBe(1);
-  await act(async () => finishTranslation({ default: { 'components/preloaded-child/title': 'Filho' } }));
-});
-
-test('a component with messages shows them in the locale on screen, and only components that read the locale render again', async () => {
-  const calls: string[] = [];
-  const Speaks = component({
-    i18n: messages,
-    path: 'components/speaks',
-    skins: {},
-    translations,
-    view: view(
-      ({ found, title }) => {
-        calls.push('speaks');
-        return createElement('p', null, `${String(title)}: ${String(found)}`);
-      },
-      ({ i18n }) => {
-        const words = i18n as { found: (values: { count: number }) => string; title: string };
-        return { found: words.found({ count: 2 }), title: words.title };
-      },
-    ),
-  });
-  const Formats = component({
-    path: 'components/formats',
-    reads: { view: ['intl'] },
-    skins: {},
-    view: view(({ intl }) => {
-      calls.push('formats');
-      return createElement('p', null, (intl as { formatNumber: (value: number) => string }).formatNumber(1234.5));
-    }),
-  });
-  const Silent = component({
-    path: 'components/silent',
-    skins: {},
-    view: view(() => {
-      calls.push('silent');
-      return createElement('p', null, 'silent');
-    }),
-  });
-  const client = createQueryClient();
-  const page = (locale: string) =>
-    createElement(
-      Root,
-      { client, entity, locale },
-      createElement(Speaks),
-      createElement(Formats),
-      createElement(Silent),
-    );
-  const { container, rerender } = await show(page('en'));
-  expect(container.textContent).toBe('Products: 2 products1,234.5silent');
-  calls.length = 0;
-
-  await rerender(page('pt-BR'));
-  expect(container.textContent).toBe('Produtos: 2 produtos1.234,5silent');
-  expect(calls.sort()).toEqual(['formats', 'speaks']);
-});
-
-test("a locale with no translation file shows the source, and a region falls back to its language's file", async () => {
-  const Speaks = component({
-    i18n: messages,
-    path: 'components/speaks',
-    skins: {},
-    translations: { pt: translations['pt-BR'] },
-    view: view(({ i18n }) => createElement('p', null, (i18n as { title: string }).title)),
-  });
-  const client = createQueryClient();
-  const page = (locale: string) => createElement(Root, { client, entity, locale }, createElement(Speaks));
-  const { container, rerender } = await show(page('de'));
-  expect(container.textContent).toBe('Products');
-  await rerender(page('pt-PT'));
-  expect(container.textContent).toBe('Produtos');
+  expect(container.textContent).toBe("Switchdelayed:ensibling:en");
+  await act(async () => getByRole("button").click());
+  expect(container.textContent).toBe("Switchdelayed:ensibling:en");
+  await act(async () => pending.resolve("ready"));
+  expect(container.textContent).toBe("Switchdelayed:pt-BRsibling:pt-BR");
 });

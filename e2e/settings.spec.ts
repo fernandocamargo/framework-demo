@@ -1,0 +1,364 @@
+import { expect, test } from "@playwright/test";
+import type { Page, Request, Route, TestInfo } from "@playwright/test";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import {
+  BASE_URL,
+  EVENTS_PATH,
+  SOCKET_URL,
+} from "../src/clients/emsc/constants.ts";
+import LOCALES from "../src/store/slices/settings/i18n/locale/options.ts";
+import SKINS from "../src/store/slices/settings/style/skin/options.ts";
+import { mockOrders } from "./fixtures/orders.ts";
+import { mockProducts } from "./fixtures/products.ts";
+import { mockReport } from "./fixtures/report.ts";
+import { enter } from "./fixtures/session.ts";
+import { choose } from "./fixtures/settings.ts";
+import { mockStock } from "./fixtures/stock.ts";
+import { mockTrams } from "./fixtures/trams.ts";
+
+// Each skin is selected in both languages, then the original settings are restored.
+export const describe = (
+  skin: (typeof SKINS)[number],
+  locale: (typeof LOCALES)[number],
+) => ({
+  locale,
+  report: locale === "pt-BR" ? "Relatório" : "Report",
+  skin,
+});
+
+export const create = (skin: (typeof SKINS)[number]) =>
+  [...LOCALES].reverse().map(describe.bind(undefined, skin));
+
+export const CHOICES = [...SKINS.slice(1), SKINS[0]].flatMap(create);
+
+export const ROUTES = [
+  { name: "the report", path: "/report" },
+  { name: "the maps", path: "/observatory" },
+  { name: "the stock", path: "/stock" },
+  { name: "the products", path: "/products" },
+  { name: "the orders", path: "/orders" },
+] as const;
+
+export const isSkin = (file: string) =>
+  file.endsWith("/style/skins/broadsheet/index.ts");
+
+export const locate = (file: string) =>
+  `components/${file.replace("/style/skins/broadsheet/index.ts", "")}`;
+
+export const FOLDERS = readdirSync("src/components", {
+  encoding: "utf8",
+  recursive: true,
+})
+  .filter(isSkin)
+  .map(locate);
+
+export const countRules = (element: HTMLStyleElement) =>
+  element.sheet?.cssRules.length ?? 0;
+
+export const verifySheets = async (page: Page, skin: string) => {
+  for (const folder of FOLDERS) {
+    const element = page.locator(`[class~="${folder}"]`).first();
+
+    if (!(await element.count())) continue;
+
+    const available = existsSync(`src/${folder}/style/skins/${skin}/index.ts`);
+    const selected = available ? skin : "default";
+
+    const sheets = page.locator(
+      `head style[data-component="${folder}"][data-skin][media="all"]`,
+    );
+
+    await expect(sheets).toHaveCount(1);
+    await expect(sheets).toHaveAttribute("data-skin", selected);
+
+    if (available) {
+      const content = await sheets.textContent();
+
+      expect(content).not.toBe("");
+      expect(content).toContain(
+        folder.replaceAll("/", String.raw`\/`).replaceAll(":", String.raw`\:`),
+      );
+      expect(await sheets.evaluate(countRules)).toBeGreaterThan(0);
+    }
+  }
+};
+
+export async function mockObservatory(page: Page) {
+  await mockTrams(page);
+  await page.routeWebSocket(SOCKET_URL, () => {});
+  await page.route(
+    (url) => url.origin === BASE_URL && url.pathname === EVENTS_PATH,
+    (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*" },
+        json: { features: [] },
+      }),
+  );
+}
+
+test.beforeEach(async ({ page }) => {
+  await mockReport(page);
+  await mockObservatory(page);
+  await mockStock(page);
+  await mockProducts(page);
+  await mockOrders(page);
+  await page.goto("/report");
+  await enter(page);
+});
+
+export const checkNavigation = async ({ page }: { page: Page }) => {
+  await page.goto("/report");
+  const navigation = page.getByRole("navigation");
+
+  for (const name of ["Report", "Maps", "Stock", "Products", "Orders"]) {
+    const link = navigation.getByRole("link", { exact: true, name });
+
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+    await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
+  }
+};
+
+// WebKit, as Safari, moves to links with Option+Tab: Tab alone skips them.
+export const chooseLinkKey = (browserName: string) =>
+  browserName === "webkit" ? "Alt+Tab" : "Tab";
+
+export const checkSkip = async ({
+  browserName,
+  page,
+}: {
+  browserName: string;
+  page: Page;
+}) => {
+  await page.goto("/report");
+  const main = page.getByRole("main");
+  const skip = page.getByRole("banner").getByRole("link").first();
+
+  await expect(skip).toHaveAttribute("href", "#main");
+  await page.keyboard.press(chooseLinkKey(browserName));
+  await expect(skip).toBeFocused();
+
+  for (const choice of CHOICES) {
+    await choose(page, choice.locale, choice.skin);
+    await expect(skip).toHaveText(
+      choice.locale === "pt-BR"
+        ? "Ir para o conteúdo principal"
+        : "Skip to main content",
+    );
+    await expect(skip).toHaveCSS("clip-path", "inset(50%)");
+    await skip.focus();
+    await expect(skip).toHaveCSS("clip-path", "none");
+    await expect(skip).toBeInViewport();
+    await skip.press("Enter");
+    await expect(main).toBeFocused();
+    await expect(page).toHaveURL(/\/report#main$/);
+  }
+};
+
+test("only the current page has aria-current in the header", checkNavigation);
+
+test(
+  "the first header link moves focus to main in each skin and language",
+  checkSkip,
+);
+
+export const recordError = (errors: string[], error: Error) =>
+  errors.push(error.message);
+
+export const isRoute = (name: string, route: (typeof ROUTES)[number]) =>
+  route.name === name;
+
+export const checkChoices = async (
+  { page }: { page: Page },
+  information: TestInfo,
+) => {
+  const route = ROUTES.find(isRoute.bind(undefined, information.title));
+
+  if (!route) throw new Error("Missing settings test route");
+  const errors: string[] = [];
+
+  page.on("pageerror", recordError.bind(undefined, errors));
+  await page.goto(route.path);
+  await page.evaluate("window.__framework.idle()");
+
+  for (const choice of CHOICES) {
+    await choose(page, choice.locale, choice.skin);
+    await verifySheets(page, choice.skin);
+    await expect(
+      page.getByRole("group", {
+        exact: true,
+        name: choice.locale === "pt-BR" ? "Idioma" : "Language",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("group", {
+        exact: true,
+        name: choice.locale === "pt-BR" ? "Visual" : "Skin",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { exact: true, name: choice.report }),
+    ).toBeVisible();
+
+    if (route.path === "/products" || route.path === "/orders") {
+      const opener = page.getByRole("link", {
+        exact: true,
+        name:
+          route.path === "/products"
+            ? "Lamp A"
+            : choice.locale === "pt-BR"
+              ? "Pedido 1"
+              : "Order 1",
+      });
+
+      await opener.focus();
+      await opener.press("Enter");
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.evaluate("window.__framework.idle()");
+      await verifySheets(page, choice.skin);
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(opener).toBeFocused();
+    }
+  }
+
+  expect(errors).toEqual([]);
+};
+
+for (const route of ROUTES) test(route.name, checkChoices);
+
+// A failure shows the nearest error layer, its folder's or its parents', up to
+// the app's, which the framework provides. Every skin arrives with its module, so a switch
+// fetches nothing. With the server gone, a route never opened cannot be fetched, and the failure
+// shows an error layer: an error on screen, never a blank page.
+test("a route that cannot be fetched shows an error layer, never a blank page", async ({
+  page,
+}) => {
+  const server = { gone: false };
+
+  await page.route(
+    (url) => ["127.0.0.1", "localhost"].includes(url.hostname),
+    (route) =>
+      server.gone ? route.abort("connectionrefused") : route.fallback(),
+  );
+  await page.goto("/report");
+  await expect(
+    page.getByRole("heading", { name: "The dollar fell 4% against BRL" }),
+  ).toBeVisible();
+  await page.evaluate("window.__framework.idle()");
+  server.gone = true;
+  await choose(page, "en-US", "dark");
+  await expect(page.getByRole("article")).toHaveCSS("color-scheme", "dark");
+  await page.getByRole("link", { exact: true, name: "Maps" }).click();
+  await expect(page.getByRole("banner")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Live maps" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ has: page.getByRole("button", { name: "Try again" }) }),
+  ).toContainText("The maps could not be loaded.");
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ has: page.getByRole("button", { name: "Try again" }) })
+      .getByRole("button", { name: "Try again" }),
+  ).toBeVisible();
+});
+
+export const isMapsModule = (file: string) =>
+  file.endsWith(".js") &&
+  readFileSync(path.resolve("dist/assets", file), "utf8").includes(
+    "Seismic observatory",
+  );
+
+export const refuse = (route: Route) => route.abort("connectionrefused");
+
+export const record = (requests: string[], asset: string, request: Request) => {
+  if (new URL(request.url()).pathname === asset) requests.push(request.url());
+};
+
+export const verifyRecovery = async ({ page }: { page: Page }) => {
+  const modules = readdirSync("dist/assets").filter(isMapsModule);
+
+  expect(modules).toHaveLength(1);
+  const asset = `/assets/${modules[0]}`;
+  const pattern = `**${asset}`;
+  const requests: string[] = [];
+
+  page.on("request", record.bind(undefined, requests, asset));
+  await page.route(pattern, refuse);
+  await page.goto("/report");
+  await expect(
+    page.getByRole("heading", { name: "The dollar fell 4% against BRL" }),
+  ).toBeVisible();
+  await page.getByRole("link", { exact: true, name: "Maps" }).click();
+  await expect(page.getByRole("banner")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Live maps" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ has: page.getByRole("button", { name: "Try again" }) }),
+  ).toContainText("The maps could not be loaded.");
+  expect(requests).toHaveLength(1);
+
+  await page.unroute(pattern, refuse);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Seismic observatory" }),
+  ).toBeVisible();
+  await expect(page.getByRole("banner")).toBeVisible();
+  expect(requests).toHaveLength(2);
+};
+
+test(
+  "a failed Maps chunk recovers under the header with a second request",
+  verifyRecovery,
+);
+
+export const measure = () => ({
+  page: document.documentElement.scrollWidth,
+  viewport: window.innerWidth,
+});
+
+export const checkWidth = async (page: Page) => {
+  const { page: width, viewport } = await page.evaluate(measure);
+
+  expect(width).toBeLessThanOrEqual(viewport);
+};
+
+export const checkMobile = async ({ page }: { page: Page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/report");
+
+  for (const skin of SKINS) await checkSkinWidth(page, skin);
+};
+
+export const checkSkinWidth = async (page: Page, skin: string) => {
+  await choose(page, "en-US", skin);
+
+  for (const route of ROUTES) {
+    await page.goto(route.path);
+    await page.evaluate("window.__framework.idle()");
+    await checkWidth(page);
+
+    if (route.path === "/products" || route.path === "/orders") {
+      await page
+        .getByRole("link", {
+          exact: true,
+          name: route.path === "/products" ? "Lamp A" : "Order 1",
+        })
+        .click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.evaluate("window.__framework.idle()");
+      await checkWidth(page);
+      await page.keyboard.press("Escape");
+    }
+  }
+};
+
+test(
+  "each skin contains every page and both dialogs at 390 pixels",
+  checkMobile,
+);

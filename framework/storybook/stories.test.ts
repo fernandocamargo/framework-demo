@@ -1,0 +1,1424 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { on, once } from "node:events";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import type { TestContext } from "node:test";
+import { setInterval } from "node:timers/promises";
+import { promisify, stripVTControlCharacters } from "node:util";
+import { matchRoutes } from "react-router";
+import type { RouteObject } from "react-router";
+import ts from "typescript";
+import { build, createServer, resolveConfig } from "vite";
+
+import type { Mocks } from "#framework/runtime/types";
+
+import { read } from "./head.ts";
+import { render as renderLabel } from "./labels.ts";
+import {
+  componentPath,
+  isUsedImport,
+  listComponentFolders,
+  markFallbacks,
+  nameSegment,
+  readStates,
+  readVariations,
+  resolveStoriesOptions,
+  storiesPlugin,
+  writeStories,
+} from "./stories.ts";
+
+await test("each example's props are written as they are, so the type check compares them with the component's", (t) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-stories-"));
+  const dir = path.join(cwd, "src/components/notice");
+
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    path.join(dir, "render.tsx"),
+    "export default ({ message }) => <p>{message}</p>;\n",
+  );
+  writeFileSync(
+    path.join(dir, "mocks.ts"),
+    [
+      "export default {",
+      '  typical: { message: "Hello" },',
+      "  Bare: {},",
+      "};",
+
+      "",
+    ].join("\n"),
+  );
+
+  writeStories(resolveStoriesOptions({ cwd, root: "src" }));
+
+  const story = readFileSync(
+    path.join(cwd, ".cache/framework/stories/components/notice.stories.tsx"),
+    "utf8",
+  );
+
+  assert.ok(
+    story.includes(
+      'args: propVariations["typical"] satisfies ComponentProps<typeof Component>',
+    ),
+  );
+  assert.ok(story.includes('name: "Bare", args: propVariations["Bare"]'));
+  assert.ok(
+    story.includes(
+      "render: (args: ComponentProps<typeof Component>) => <Component {...args} />",
+    ),
+  );
+  assert.ok(!story.includes("as ComponentProps"));
+});
+
+/** Writes a folder with a flow, a placeholder and an error layer, and examples named after words a module cannot declare. */
+export const writeCharted = (dir: string) => {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    path.join(dir, "render.tsx"),
+    "export default ({ message }) => <p>{message}</p>;\n",
+  );
+  writeFileSync(
+    path.join(dir, "mocks.ts"),
+    [
+      "export default {",
+      '  typical: { message: "Default" },',
+      '  "break": { message: "Break" },',
+      '  "eval": { message: "Eval" },',
+      '  "let": { message: "Let" },',
+      '  "type": { message: "Type" },',
+      "};",
+
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    path.join(dir, "state.ts"),
+    "export default () => ({ shown: {} });\n",
+  );
+  writeFileSync(
+    path.join(dir, "placeholder.tsx"),
+    "export default () => <p>Loading</p>;\n",
+  );
+  writeFileSync(
+    path.join(dir, "error.tsx"),
+    "export default () => <p>Failed</p>;\n",
+  );
+};
+
+// Fundamentals, the slop scan's bugs 5 and 8: every layer is named as such in the docs, and a story
+// named after a reserved word, `eval` or `arguments` is still a valid export.
+await test("a folder's flow, placeholder and error are listed as layers, and every example's export is declarable", (t) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-stories-"));
+
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  writeCharted(path.join(cwd, "src/components/charted"));
+  writeStories(resolveStoriesOptions({ cwd, root: "src" }));
+
+  const story = readFileSync(
+    path.join(cwd, ".cache/framework/stories/components/charted.stories.tsx"),
+    "utf8",
+  );
+
+  for (const layer of ["state", "placeholder", "error"])
+    assert.ok(story.includes(`"layer": "${layer}"`), layer);
+
+  assert.ok(!story.includes('"layer": "module"'));
+  assert.ok(story.includes("export const break_ = "));
+  assert.ok(story.includes("export const eval_ = "));
+  assert.ok(story.includes("export const let_ = "));
+  assert.ok(story.includes("export const type = "));
+});
+
+export const verifyRoutes = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-routes-"));
+  const directory = path.join(cwd, "src/components/trades");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    path.join(directory, "render.tsx"),
+    "export default () => null;",
+  );
+  writeFileSync(
+    path.join(directory, "mocks.ts"),
+    'export default { typical: {}, Both: { label: "trade" } }; export const routes = { typical: { data: { trades: [] } }, Both: { data: { trades: [] } } };',
+  );
+  writeStories(resolveStoriesOptions({ cwd, root: "src" }));
+
+  const story = readFileSync(
+    path.join(cwd, ".cache/framework/stories/components/trades.stories.tsx"),
+    "utf8",
+  );
+
+  assert.match(story, /import \{ RouteData \} from/);
+  assert.ok(
+    story.includes(
+      '<RouteData value={routeExamples["typical"].data}><Component {...args} /></RouteData>',
+    ),
+  );
+  assert.ok(
+    story.includes(
+      '<RouteData value={routeExamples["Both"].data}><Component {...args} /></RouteData>',
+    ),
+  );
+};
+
+await test(
+  "route data examples provide context beside or instead of component props",
+  verifyRoutes,
+);
+
+export const verifyProviders = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-providers-"));
+  const root = path.join(cwd, "src/components/root");
+  const child = path.join(cwd, "src/components/notice");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(root, { recursive: true });
+  mkdirSync(child, { recursive: true });
+  writeFileSync(path.join(root, "render.tsx"), "export default () => null;");
+  writeFileSync(path.join(child, "render.tsx"), "export default () => null;");
+
+  writeStories(resolveStoriesOptions({ cwd, root: "src" }));
+
+  const story = readFileSync(
+    path.join(cwd, ".cache/framework/stories/components/notice.stories.tsx"),
+    "utf8",
+  );
+
+  const rootStory = readFileSync(
+    path.join(cwd, ".cache/framework/stories/components/root.stories.tsx"),
+    "utf8",
+  );
+
+  assert.match(story, /import \{ FrameworkProviders \} from/);
+  assert.match(
+    story,
+    /import \{ OpenFeatureProvider \} from "@openfeature\/react-sdk"/,
+  );
+  assert.doesNotMatch(story, /framework\/storybook\/flags|clients\/flags/);
+  assert.doesNotMatch(rootStory, /framework\/storybook\/flags|clients\/flags/);
+  assert.ok(
+    story.includes(
+      `<FrameworkProviders><OpenFeatureProvider><WithLocale><WithRoutes initialEntries={["/"]} routes={[{ path: "/", element: <Render /> }]}><Story /></WithRoutes></WithLocale></OpenFeatureProvider></FrameworkProviders>`,
+    ),
+  );
+  assert.match(story, /decorators: \[provide\]/);
+  assert.match(story, /Story: ComponentType/);
+  assert.match(story, /import \{ synchronize \} from/);
+  assert.match(story, /beforeEach: synchronize/);
+  assert.doesNotMatch(story, /@storybook\//);
+  assert.match(story, /excludeStories: \["provide","loadSource0"\]/);
+  assert.match(rootStory, /import \{ FrameworkLayout as Component \} from/);
+  assert.match(rootStory, /import \{ synchronize \} from/);
+  assert.match(rootStory, /beforeEach: synchronize/);
+  assert.doesNotMatch(rootStory, /@storybook\//);
+  assert.doesNotMatch(rootStory, /FrameworkProviders|WithLocale/);
+  assert.match(rootStory, /decorators: \[provide\]/);
+  assert.ok(
+    rootStory.includes(
+      `<WithRoutes initialEntries={["/"]} routes={[{ path: "/", element: <Render /> }]}><Story /></WithRoutes>`,
+    ),
+  );
+};
+
+await test(
+  "folder stories get Root's providers and Root's story gets them once",
+  verifyProviders,
+);
+
+export const verifyStorage = async () => {
+  const storybook = await resolveConfig(
+    {
+      configFile: false,
+      plugins: [storiesPlugin(resolveStoriesOptions({ root: "src" }))],
+    },
+    "serve",
+  );
+
+  const app = await resolveConfig({ configFile: false }, "serve");
+  const importer = path.resolve("framework/runtime/session.ts");
+
+  const storybookStorage = await storybook.createResolver()(
+    "redux-persist/es/storage",
+    importer,
+  );
+
+  const appStorage = await app.createResolver()(
+    "redux-persist/es/storage",
+    importer,
+  );
+
+  assert.equal(
+    storybookStorage,
+    path.resolve("node_modules/redux-persist/es/storage/session.js"),
+  );
+  assert.equal(
+    appStorage,
+    path.resolve("node_modules/redux-persist/es/storage/index.js"),
+  );
+};
+
+await test(
+  "only Storybook replaces the local storage adapter with session storage",
+  verifyStorage,
+);
+
+export const execute = promisify(execFile);
+
+export const readName = ({ name }: { name: string }) => name;
+
+export const verifyStages = async (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-stages-"));
+  const directory = path.join(cwd, "src/components/row");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    path.join(directory, "render.tsx"),
+    "export default ({ label }) => <tr><td>{label}</td></tr>;",
+  );
+  writeFileSync(
+    path.join(directory, "mocks.ts"),
+    'export default { typical: { label: "Hello" }, stage: { label: "Hello" }, Stage: { label: "Other" } } satisfies Mocks<{ label: string }>;',
+  );
+
+  const configuration = path.join(cwd, ".storybook");
+  mkdirSync(configuration);
+  symlinkSync(path.resolve("node_modules"), path.join(cwd, "node_modules"));
+  writeFileSync(
+    path.join(configuration, "main.js"),
+    'export default { framework: "@storybook/react-vite", stories: ["../.cache/framework/stories/**/*.stories.tsx"] };',
+  );
+
+  for (const file of ["stage.tsx", "stage/index.tsx"]) {
+    const stage = path.join(directory, file);
+    mkdirSync(path.dirname(stage), { recursive: true });
+    writeFileSync(
+      stage,
+      "export default ({ children }) => <table><tbody>{children}</tbody></table>;",
+    );
+    writeStories(resolveStoriesOptions({ cwd, root: "src" }));
+
+    const story = readFileSync(
+      path.join(cwd, ".cache/framework/stories/components/row.stories.tsx"),
+      "utf8",
+    );
+
+    assert.match(story, /import Stage from .*stage/);
+    assert.match(
+      story,
+      /export const stage = \(Story: ComponentType\) => <Stage><Story \/><\/Stage>/,
+    );
+    assert.match(story, /decorators: \[stage, provide\]/);
+    assert.match(
+      story,
+      /excludeStories: \["stage","provide","loadSource0","loadSource1","loadSource2"\]/,
+    );
+    assert.ok(story.includes('"layer": "stage"'));
+    assert.ok(story.includes(`"name": "${file}"`));
+    assert.ok(story.includes('args: propVariations["stage"]'));
+    assert.match(story, /export const stage_1 =/);
+    assert.match(story, /export const Stage_2 =/);
+    assert.doesNotMatch(story, /name: 'Live'|as ComponentProps|@storybook\//);
+
+    const output = await execute(process.execPath, [
+      "--input-type=module",
+      "-e",
+      `import { buildIndex } from "storybook/internal/core-server";
+       console.log(JSON.stringify(await buildIndex({ configDir: ${JSON.stringify(configuration)}, ignorePreview: true })));`,
+    ]);
+
+    const index: { entries: Record<string, { name: string }> } = JSON.parse(
+      output.stdout,
+    );
+
+    const entries = Object.values(index.entries);
+
+    assert.equal(entries.length, 3);
+    assert.deepEqual(entries.map(readName).sort(), [
+      "Stage",
+      "stage",
+      "typical",
+    ]);
+    rmSync(stage);
+  }
+};
+
+await test(
+  "folder stages decorate typed parent examples and appear in docs",
+  verifyStages,
+);
+
+export const verifyWatchedLayers = async (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-watch-"));
+  const directory = path.join(cwd, "src/components/notice");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    path.join(directory, "render.tsx"),
+    "export default () => null;",
+  );
+
+  const server = await createServer({
+    configFile: false,
+    plugins: [storiesPlugin(options)],
+    root: cwd,
+    server: { watch: null, ws: false },
+  });
+
+  context.after(server.close.bind(server));
+
+  for (const layer of ["mocks.ts", "mocks/index.ts"]) {
+    const file = path.join(directory, layer);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, "export default { typical: {}, First: {} };");
+    writeStories(options);
+    writeFileSync(file, "export default { typical: {}, Updated: {} };");
+    server.watcher.emit("change", file);
+
+    const story = readFileSync(
+      path.join(options.out, "components/notice.stories.tsx"),
+      "utf8",
+    );
+
+    assert.match(story, /name: "Updated"/);
+    assert.doesNotMatch(story, /name: "First"/);
+    rmSync(file);
+  }
+};
+
+await test(
+  "mock variations follow edits to both mocks layer forms",
+  verifyWatchedLayers,
+);
+
+export const verifyDependencies = async () => {
+  const configuration = await resolveConfig(
+    {
+      configFile: false,
+      plugins: [storiesPlugin(resolveStoriesOptions({ root: "src" }))],
+    },
+    "serve",
+  );
+
+  for (const dependency of [
+    "@formatjs/icu-messageformat-parser",
+    "@hookform/resolvers/effect-ts",
+    "@tanstack/query-core",
+    "@tanstack/react-query",
+    "@xstate/react",
+    "effect/Predicate",
+    "react-error-boundary",
+    "react-hook-form",
+    "react-intl",
+    "react-router/dom",
+    "rxjs",
+    "xstate",
+  ])
+    assert.ok(
+      configuration.optimizeDeps.include?.includes(dependency),
+      dependency,
+    );
+
+  for (const dependency of ["mqtt", "effect"])
+    assert.ok(
+      !configuration.optimizeDeps.include?.includes(dependency),
+      dependency,
+    );
+  assert.ok(
+    configuration.optimizeDeps.entries?.includes(
+      path.resolve("src/clients/hsl/index.ts"),
+    ),
+  );
+};
+
+await test(
+  "Storybook prebundles the dependencies imported by framework transforms",
+  verifyDependencies,
+);
+
+/** The local name of the index route's lazy loader in a generated shell story. */
+export const INDEX_ROUTE =
+  /export const (loadRoute\d+) = async \(\) => \(\{ Component: \(await import\("[^"]*\/routes\/index"\)\)\.default/;
+
+export const verifyFixtures = () => {
+  const options = resolveStoriesOptions({ root: "src" });
+  writeStories(options);
+
+  for (const component of [
+    "root",
+    "app",
+    "app/routes/report",
+    "app/routes/index",
+  ]) {
+    const source = readFileSync(
+      path.join(options.out, `components/${component}.stories.tsx`),
+      "utf8",
+    );
+
+    for (const client of [
+      "countries",
+      "dummyjson",
+      "emsc",
+      "frankfurter",
+      "hsl",
+      "kraken",
+    ])
+      assert.ok(source.includes(`/clients/${client}/mocks`), client);
+    assert.match(source, /play: ready/);
+    assert.match(
+      source,
+      /import \{ mswLoader \} from 'msw-storybook-addon\/csf3'/,
+    );
+    assert.match(source, /import \{ start \} from .*storybook\/network/);
+    assert.match(source, /loaders: \[mswLoader\(start\)\]/);
+    assert.match(source, /msw: \[\.\.\.handlers0/);
+    assert.doesNotMatch(source, /@storybook\//);
+    assert.doesNotMatch(source, /frameworkRouter/);
+    assert.doesNotMatch(source, /import Route\d+ from/);
+
+    if (component !== "root") {
+      assert.match(source, /lazy: loadRoute\d+/);
+      assert.match(
+        source,
+        /export const loadRoute\d+ = async \(\) => \(\{ Component: \(await import\(/,
+      );
+      assert.match(source, /excludeStories: .*loadRoute/);
+    }
+
+    if (component === "app/routes/report") {
+      assert.match(source, /initialEntries=\{\["\/report"\]\}/);
+      assert.match(source, /element: <Application \/>/);
+
+      continue;
+    }
+
+    assert.doesNotMatch(source, /MemoryRouter/);
+
+    if (component === "app/routes/index") continue;
+
+    assert.ok(source.includes('name: "index"'));
+    assert.match(source, /<Component .*args/);
+
+    for (const route of [
+      "observatory",
+      "orders",
+      "products",
+      "report",
+      "stock",
+    ])
+      assert.ok(!source.includes(`name: "${route}", render: render${route}`));
+
+    if (component === "root") {
+      assert.match(source, /FrameworkRouter as Component/);
+      assert.match(
+        source,
+        /renderindex = .*createRouter=\{createAt.bind\(undefined, \["\/"\]\)\}/,
+      );
+      assert.doesNotMatch(
+        source,
+        /import Route\d+ from|element: <Route\d+|OpenFeatureProvider/,
+      );
+
+      continue;
+    }
+
+    assert.match(source, /WithRoutes initialEntries/);
+
+    const [, index] = INDEX_ROUTE.exec(source) ?? [];
+
+    // Loaders retain path order, including routes before the index.
+    assert.ok(index, "the index route's lazy loader");
+    assert.ok(source.includes(`{ index: true, lazy: ${index} }`), index);
+  }
+
+  assert.doesNotMatch(
+    readFileSync(
+      path.resolve("framework/storybook/config/preview.tsx"),
+      "utf8",
+    ),
+    /msw|react-router|frameworkRouter|loaders:/,
+  );
+};
+
+await test(
+  "every story receives handlers and ready checks, and shells keep only their own entry",
+  verifyFixtures,
+);
+
+export const verifyFallbacks = () => {
+  const options = resolveStoriesOptions({ root: "src" });
+  const code = 'import { Suspense as Boundary, memo } from "react";';
+  const file = path.resolve("src/components/root/render.tsx");
+  const marked = markFallbacks(options, code, file)?.code;
+  assert.ok(marked);
+  assert.match(marked, /Suspense as Boundary.*storybook\/react.ts/);
+  assert.match(marked, /import \{ memo \} from "react"/);
+  assert.match(
+    markFallbacks(
+      options,
+      code,
+      path.resolve(
+        ".framework-types/routes/components/app/routes/observatory/start.js",
+      ),
+    )?.code ?? "",
+    /Suspense as Boundary.*storybook\/react.ts/,
+  );
+  assert.equal(markFallbacks(options, code, `${file}?raw`), null);
+  assert.equal(
+    markFallbacks(options, code, path.resolve("src/clients/probe/index.ts")),
+    null,
+  );
+
+  for (const imports of [
+    "Suspense",
+    "memo, Suspense",
+    "memo, Suspense, useState",
+  ])
+    assert.ok(
+      markFallbacks(options, `import { ${imports} } from "react";`, file),
+    );
+};
+
+await test(
+  "only Storybook marks generated Suspense fallbacks without replacing other React imports",
+  verifyFallbacks,
+);
+
+export const verifyProduction = async () => {
+  const result = await build({ build: { write: false }, logLevel: "silent" });
+  assert.ok("output" in result);
+
+  for (const output of result.output) {
+    assert.doesNotMatch(output.fileName, /mockServiceWorker/);
+
+    if (output.type !== "chunk") continue;
+
+    for (const identifier of Object.keys(output.modules))
+      assert.doesNotMatch(
+        identifier,
+        /node_modules\/(msw|msw-storybook-addon)\/|\/mocks\.ts|framework\/storybook/,
+      );
+    assert.doesNotMatch(output.code, /mockServiceWorker|Mock Service Worker/);
+  }
+};
+
+await test(
+  "the production app contains neither MSW code nor a worker file",
+  verifyProduction,
+);
+
+export const verifyWorker = async (context: TestContext) => {
+  const options = resolveStoriesOptions({ root: "src" });
+
+  const server = await createServer({
+    configFile: false,
+    plugins: [storiesPlugin(options)],
+    server: { host: "127.0.0.1", port: 0, watch: null, ws: false },
+  });
+
+  context.after(server.close.bind(server));
+  await server.listen();
+  const address = server.resolvedUrls?.local[0];
+  assert.ok(address);
+  const response = await fetch(new URL("mockServiceWorker.js", address));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Mock Service Worker/);
+};
+
+await test(
+  "the story server serves MSW's installed worker without a public file",
+  verifyWorker,
+);
+
+export const verifyDynamicRoutes = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-parameters-"));
+  const root = path.join(cwd, "src/components/app");
+  const catalogue = path.join(root, "routes/products");
+  const product = path.join(catalogue, "routes/:id");
+  const reviews = path.join(product, "components/reviews");
+  const index = path.join(product, "routes/index");
+  const edit = path.join(product, "routes/edit");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+
+  for (const directory of [root, catalogue, product, reviews, index, edit]) {
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(
+      path.join(directory, "render.tsx"),
+      "export default () => null;",
+    );
+  }
+
+  writeFileSync(
+    path.join(catalogue, "mocks.ts"),
+    "export default { typical: {} };",
+  );
+  writeStories(options);
+
+  for (const folder of ["/components/reviews"]) {
+    const source = readFileSync(
+      path.join(
+        options.out,
+        `components/app/routes/products/routes/param-id${folder}.stories.tsx`,
+      ),
+      "utf8",
+    );
+
+    assert.match(source, /initialEntries=\{\["\/products\/1"\]\}/);
+    assert.match(
+      source,
+      /path: "\/products\/1", element: <Render pattern="\/products\/:id" \/>/,
+    );
+    assert.match(source, /element: <Application \/>/);
+  }
+
+  const source = readFileSync(
+    path.join(options.out, "components/app/routes/products.stories.tsx"),
+    "utf8",
+  );
+
+  assert.doesNotMatch(source, /initialEntries=\{\["\/products\/1"\]\}/);
+  assert.match(source, /path: ":id"/);
+  assert.match(source, /name: "typical"/);
+  assert.match(source, /initialEntries=\{\["\/products"\]\}/);
+
+  const parent = readFileSync(
+    path.join(
+      options.out,
+      "components/app/routes/products/routes/param-id.stories.tsx",
+    ),
+    "utf8",
+  );
+
+  assert.match(parent, /initialEntries=\{\["\/products\/1"\]\}/);
+  assert.match(
+    parent,
+    /path: "\/products\/1", element: <Render pattern="\/products\/:id" \/>/,
+  );
+
+  const indexLoader = parent.match(
+    /index: true, lazy: loadWithParameters\.bind\(undefined, "\/products\/:id", (loadRoute\d+)\)/,
+  );
+
+  assert.ok(indexLoader?.[1]);
+  assert.ok(parent.includes(`export const ${indexLoader[1]} =`));
+  assert.match(
+    parent,
+    /path: "edit", lazy: loadWithParameters\.bind\(undefined, "\/products\/:id", loadRoute\d+\)/,
+  );
+
+  const nested = readFileSync(
+    path.join(
+      options.out,
+      "components/app/routes/products/routes/param-id/routes/index.stories.tsx",
+    ),
+    "utf8",
+  );
+
+  assert.match(nested, /initialEntries=\{\["\/products\/1\/"\]\}/);
+  assert.match(nested, /routes=\{\[\{ path: "\/products\/1\/", children:/);
+};
+
+await test(
+  "dynamic route folders and their children receive matched fixture parameters",
+  verifyDynamicRoutes,
+);
+
+export const verifyHead = () => {
+  const document = readFileSync(
+    new URL("../../index.html", import.meta.url),
+    "utf8",
+  );
+
+  const reset = document.match(
+    /<style id="document-reset">[\s\S]*?<\/style>/,
+  )?.[0];
+
+  assert.ok(reset);
+  assert.equal(read(document), reset);
+  assert.throws(read.bind(undefined, ""), /document reset/);
+  assert.match(reset, /@layer reset, styles;/);
+  assert.doesNotMatch(document, /framework:style|installStyle/);
+};
+
+await test("the preview copies only the layered document reset", verifyHead);
+
+export const verifyStates = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-states-"));
+  const directory = path.join(cwd, "src/components/flow");
+  const state = path.join(directory, "state.ts");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    path.join(directory, "render.tsx"),
+    "export default () => null;",
+  );
+  writeFileSync(
+    state,
+    `
+    export const context = () => ({ message: "Initial", count: 1 });
+    export const examples = { "following.ready": { context: { message: "Example" } } };
+    export default () => ({
+      following: {
+        states: {
+          waiting: {},
+          ready: { invoke: { src: read, onDone: "waiting" } },
+          ...(allowed && { conditional: {} }),
+        },
+      },
+      finished: { type: "final" },
+    });
+  `,
+  );
+  assert.deepEqual(readStates(state), [
+    "following",
+    "following.waiting",
+    "following.ready",
+    "following.conditional",
+    "finished",
+  ]);
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  writeStories(options);
+
+  const story = readFileSync(
+    path.join(options.out, "components/flow.stories.tsx"),
+    "utf8",
+  );
+
+  for (const name of readStates(state)) {
+    assert.equal(story.split(`name: ${JSON.stringify(name)},`).length - 1, 1);
+    assert.ok(story.includes(`state=${JSON.stringify(name)}`));
+  }
+
+  assert.ok(
+    story.includes('context={stateExamples["following.ready"].context}'),
+  );
+  assert.ok(
+    story.includes('state="following.waiting"><Component {...args} />'),
+  );
+  assert.match(story, /name: 'Live'/);
+  assert.match(story, /import \{ examples as stateExamples \} from/);
+};
+
+await test(
+  "each chart state has one held story, including nested states and example context",
+  verifyStates,
+);
+
+export const verifyStateAdapter = () => {
+  const options = resolveStoriesOptions({ root: "src" });
+  const file = path.resolve("src/components/flow/state.ts");
+  const source = `import { useStatechart as useFrameworkStatechart, follow as followFrameworkRead } from ${JSON.stringify(path.resolve("framework/runtime/statechart.ts"))};`;
+  const output = markFallbacks(options, source, file)?.code;
+
+  assert.ok(output);
+  assert.ok(output.includes(path.resolve("framework/storybook/statechart.ts")));
+  assert.match(output, /follow as followFrameworkRead/);
+  assert.equal(
+    markFallbacks(
+      options,
+      source,
+      path.resolve("framework/runtime/statechart.ts"),
+    ),
+    null,
+  );
+};
+
+await test(
+  "only Storybook redirects compiled chart hooks to its snapshot adapter",
+  verifyStateAdapter,
+);
+
+export const hasWatched = (
+  server: Awaited<ReturnType<typeof createServer>>,
+  directory: string,
+  file: string,
+) => server.watcher.getWatched()[directory]?.includes(file);
+
+export const verifyCacheWatcher = async (context: TestContext) => {
+  const cwd = realpathSync(
+    mkdtempSync(path.join(tmpdir(), "framework-story-cache-")),
+  );
+
+  const directory = path.join(cwd, "src/components/notice");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  symlinkSync(path.resolve("node_modules"), path.join(cwd, "node_modules"));
+  const props = path.join(directory, "mocks.ts");
+  const story = path.join(options.out, "components/notice.stories.tsx");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    path.join(directory, "render.tsx"),
+    "export default () => null;",
+  );
+  writeFileSync(props, "export default { typical: {}, First: {} };");
+  writeStories(options);
+
+  const server = await createServer({
+    configFile: false,
+    plugins: [storiesPlugin(options)],
+    root: cwd,
+    server: {
+      host: "127.0.0.1",
+      port: 0,
+      watch: { interval: 20, usePolling: true },
+      ws: false,
+    },
+  });
+
+  context.after(server.close.bind(server));
+  const watching = once(server.watcher, "ready");
+  await server.listen();
+  await watching;
+
+  for await (const _tick of setInterval(20, undefined, {
+    signal: AbortSignal.timeout(10_000),
+  })) {
+    if (
+      server.watcher.getWatched()[directory]?.includes("mocks.ts") &&
+      hasWatched(server, path.dirname(story), path.basename(story))
+    )
+      break;
+  }
+
+  const changes = on(server.watcher, "all", {
+    signal: AbortSignal.timeout(10_000),
+  });
+
+  writeFileSync(props, "export default { typical: {}, Updated: {} };");
+
+  for await (const [, file] of changes) {
+    if (file === story) break;
+  }
+
+  assert.match(readFileSync(story, "utf8"), /name: "Updated"/);
+};
+
+await test(
+  "Vite watches generated stories in the hidden cache after a real source edit",
+  verifyCacheWatcher,
+);
+
+export const isCanonical = (entry: { tags: string[] }) =>
+  entry.tags.includes("canonical");
+
+export const verifyTree = async () => {
+  const options = resolveStoriesOptions({ root: "src" });
+  writeStories(options);
+
+  const output = await execute(process.execPath, [
+    "--input-type=module",
+    "-e",
+    'import { buildIndex } from "storybook/internal/core-server"; console.log(JSON.stringify(await buildIndex({ configDir: "framework/storybook/config", ignorePreview: true })));',
+  ]);
+
+  const index: {
+    entries: Record<string, { tags: string[]; title: string; type: string }>;
+  } = JSON.parse(output.stdout);
+
+  const entries = Object.values(index.entries);
+  const canonical = entries.filter(isCanonical);
+  assert.equal(canonical.length, listComponentFolders(options.root).length);
+
+  for (const directory of listComponentFolders(options.root)) {
+    const title = componentPath(options.root, directory);
+    assert.equal(
+      canonical.filter(matchesTitle.bind(undefined, title)).length,
+      1,
+      title,
+    );
+  }
+
+  for (const entry of entries) {
+    assert.equal(entry.type, "story");
+    assert.ok(entry.tags.includes("test"));
+    assert.ok(
+      entry.tags.includes("canonical") !== entry.tags.includes("variant"),
+    );
+  }
+
+  for (const identifier of [
+    "components-app--index",
+    "components-root--index",
+    "components-app-routes-products--typical",
+    "components-app-routes-products-routes-id-routes-edit--typical",
+  ])
+    assert.ok(index.entries[identifier], identifier);
+  assert.ok(
+    index.entries[
+      "components-app-routes-products-routes-id-routes-edit--typical"
+    ]?.tags.includes("canonical"),
+  );
+};
+
+export const matchesTitle = (title: string, entry: { title: string }) =>
+  entry.title === title;
+
+await test(
+  "each exact source folder has one canonical render and retains tested variants",
+  verifyTree,
+);
+
+export const verifyLifecycle = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-tree-"));
+  const parent = path.join(cwd, "src/components/app");
+  const child = path.join(parent, "routes/:id");
+  const renamed = path.join(parent, "routes/:key");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(child, { recursive: true });
+  writeFileSync(path.join(parent, "render.tsx"), "export default () => null;");
+  writeFileSync(path.join(child, "render.tsx"), "export default () => null;");
+  assert.equal(writeStories(options), 2);
+  assert.match(
+    readFileSync(
+      path.join(options.out, "components/app/routes/param-id.stories.tsx"),
+      "utf8",
+    ),
+    /title: "components\/app\/routes\/:id"/,
+  );
+  renameSync(child, renamed);
+  assert.equal(writeStories(options), 2);
+  assert.equal(
+    existsSync(
+      path.join(options.out, "components/app/routes/param-id.stories.tsx"),
+    ),
+    false,
+  );
+  assert.match(
+    readFileSync(
+      path.join(options.out, "components/app/routes/param-key.stories.tsx"),
+      "utf8",
+    ),
+    /title: "components\/app\/routes\/:key"/,
+  );
+  rmSync(renamed, { recursive: true });
+  assert.equal(writeStories(options), 1);
+  assert.equal(
+    existsSync(
+      path.join(options.out, "components/app/routes/param-key.stories.tsx"),
+    ),
+    false,
+  );
+};
+
+await test(
+  "the folder tree follows source creation, rename and removal without stale entries",
+  verifyLifecycle,
+);
+
+export const verifyDiscovery = async () => {
+  const options = resolveStoriesOptions({ root: "src" });
+
+  const output = await execute(process.execPath, [
+    path.resolve("node_modules/vitest/vitest.mjs"),
+    "list",
+    "--project",
+    "storybook",
+    "--filesOnly",
+  ]);
+
+  for (const browser of ["chromium", "firefox", "webkit"]) {
+    for (const directory of listComponentFolders(options.root)) {
+      const file = `${componentPath(options.root, directory).split("/").map(nameSegment).join("/")}.stories.tsx`;
+      assert.ok(
+        output.stdout.includes(
+          `[storybook (${browser})] .cache/framework/stories/${file}`,
+        ),
+        `${browser}: ${file}`,
+      );
+    }
+  }
+};
+
+await test(
+  "the story project discovers every cached CSF file in all three engines without starting browsers",
+  verifyDiscovery,
+);
+
+await test("mock variations share the literal and shorthand reader", (context) => {
+  const directory = mkdtempSync(path.join(tmpdir(), "framework-mocks-"));
+  context.after(() => rmSync(directory, { force: true, recursive: true }));
+  const file = path.join(directory, "mocks.ts");
+  writeFileSync(
+    file,
+    'const empty = {}; export default { typical: { text: "240" }, empty } satisfies Mocks<Props>;',
+  );
+  assert.deepEqual(readVariations(file), ["typical", "empty"]);
+});
+
+await test("a single canonical entry shows its folder name", () => {
+  const entry = {
+    depth: 4,
+    exportName: "index",
+    id: "components-app-routes-index--index",
+    importPath: "./index.stories.tsx",
+    name: "index",
+    parent: "components-app-routes-index",
+    prepared: false,
+    subtype: "story",
+    tags: ["canonical", "single"],
+    title: "components/app/routes/index",
+    type: "story",
+  } as const;
+
+  assert.equal(renderLabel({ ...entry, tags: [...entry.tags] }), "index");
+  assert.equal(renderLabel({ ...entry, tags: ["canonical"] }), "render.tsx");
+  assert.equal(
+    renderLabel({ ...entry, name: "zero", tags: ["variant"] }),
+    "zero",
+  );
+});
+
+await test("component mocks require typical for empty props and callback props", () => {
+  const empty: Record<never, never> extends Mocks<Record<never, never>>
+    ? true
+    : false = false;
+
+  const callbacks: Record<never, never> extends Mocks<{ close: () => void }>
+    ? true
+    : false = false;
+
+  const missing: { empty: { label: string } } extends Mocks<{ label: string }>
+    ? true
+    : false = false;
+
+  assert.equal(empty, false);
+  assert.equal(callbacks, false);
+  assert.equal(missing, false);
+});
+
+export const verifyControls = async () => {
+  const source = [
+    `import configuration from ${JSON.stringify(path.resolve("vite.config.ts"))};`,
+    'import { startVitest } from "vitest/node";',
+    'const runner = await startVitest("test", [], { config: false, run: true }, { ...configuration, resolve: { ...configuration.resolve, alias: [...configuration.resolve.alias, { find: "@", replacement: process.cwd() + "/src" }] }, test: { environment: "jsdom", globals: true, include: ["framework/storybook/controls.test.tsx", "framework/storybook/docs.test.tsx"], setupFiles: ["framework/runtime/__tests__/setup.ts"] } });',
+    "const failed = runner.state.getCountOfFailedTests() || runner.state.getUnhandledErrors().length;",
+    "await runner.close();",
+    "if (failed) process.exitCode = 1;",
+  ].join("\n");
+
+  const output = await execute(process.execPath, [
+    "--input-type=module",
+    "-e",
+    source,
+  ]);
+
+  // A run may print colours, by its environment. The match reads the text only.
+  assert.match(stripVTControlCharacters(output.stdout), /Tests\s+5 passed/);
+};
+
+await test(
+  "native args cross the router boundary and preserve navigation",
+  verifyControls,
+);
+
+// A component's story starts at its address. React Router ranks the app's index route there above
+// the story's own route, so that index route stays out and the story shows its component.
+export const verifyOwnRender = () => {
+  const options = resolveStoriesOptions({ root: "src" });
+  writeStories(options);
+
+  const palette = readFileSync(
+    path.join(options.out, "components/app/components/palette.stories.tsx"),
+    "utf8",
+  );
+
+  assert.match(palette, /\{ path: "\/", element: <Render \/> \}/);
+  assert.doesNotMatch(palette, /<Application \/>, children: \[\{ index: true/);
+
+  const detail = readFileSync(
+    path.join(
+      options.out,
+      "components/app/routes/products/routes/param-id/components/detail.stories.tsx",
+    ),
+    "utf8",
+  );
+
+  assert.match(detail, /parameters: \{ storyAddress = "\/products\/1" \}/);
+  assert.match(
+    detail,
+    /initialEntries=\{\[storyAddress\]\} routes=\{\[\{ path: storyAddress, element: <Render pattern="\/products\/:id" \/> \}/,
+  );
+  assert.match(
+    detail,
+    /export const typical = \{[^\n]*parameters: \{ storyAddress: addressExamples\["typical"\] satisfies string \}/,
+  );
+  assert.doesNotMatch(detail, /export const outOfStock = \{[^\n]*parameters:/);
+  assert.doesNotMatch(
+    detail,
+    /path: ":id", lazy: loadRoute\d+, children: \[[^\]]*index: true/,
+  );
+};
+
+await test(
+  "a component's story renders its component, not the app's index page at its address",
+  verifyOwnRender,
+);
+
+export const verifySiblings = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-siblings-"));
+  const parent = path.join(cwd, "src/components/app");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(parent, { recursive: true });
+  writeFileSync(path.join(parent, "render.tsx"), "export default () => null;");
+
+  for (const segment of [":id", "param-id", "literal-param-id"]) {
+    const folder = path.join(parent, "routes", segment);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(
+      path.join(folder, "render.tsx"),
+      "export default () => null;",
+    );
+  }
+
+  assert.equal(writeStories(options), 4);
+
+  for (const segment of [":id", "param-id", "literal-param-id"]) {
+    const file = path.join(
+      options.out,
+      "components/app/routes",
+      `${nameSegment(segment)}.stories.tsx`,
+    );
+
+    assert.ok(
+      readFileSync(file, "utf8").includes(
+        `title: "components/app/routes/${segment}"`,
+      ),
+    );
+  }
+
+  assert.equal(nameSegment(":id"), "param-id");
+  assert.equal(nameSegment("param-id"), "literal-param-id");
+  assert.equal(nameSegment("literal-param-id"), "literal-literal-param-id");
+  rmSync(path.join(parent, "routes/param-id"), { recursive: true });
+  assert.equal(writeStories(options), 3);
+  assert.equal(
+    existsSync(
+      path.join(
+        options.out,
+        "components/app/routes/literal-param-id.stories.tsx",
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    existsSync(
+      path.join(options.out, "components/app/routes/param-id.stories.tsx"),
+    ),
+    true,
+  );
+};
+
+await test(
+  "parameter and literal sibling folders keep separate story files and titles",
+  verifySiblings,
+);
+
+await test("lazy loader filtering uses the complete loader name", () => {
+  assert.equal(
+    isUsedImport(
+      "{ path: '/other', lazy: loadRoute10 }",
+      "export const loadRoute1 = async () => ({})",
+    ),
+    false,
+  );
+  assert.equal(
+    isUsedImport(
+      "{ path: '/own', lazy: loadRoute1 }",
+      "export const loadRoute1 = async () => ({})",
+    ),
+    true,
+  );
+});
+
+export const matchesProperty = (
+  name: string,
+  property: ts.ObjectLiteralElementLike,
+) =>
+  ts.isPropertyAssignment(property) &&
+  (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) &&
+  property.name.text === name;
+
+export const readProperty = (
+  node: ts.ObjectLiteralExpression,
+  name: string,
+) => {
+  const property = node.properties.find(matchesProperty.bind(undefined, name));
+
+  return property && ts.isPropertyAssignment(property)
+    ? property.initializer
+    : undefined;
+};
+
+export const readFixtureRoutes = (expression: ts.Expression): RouteObject[] => {
+  assert.ok(ts.isArrayLiteralExpression(expression));
+
+  return expression.elements.map(readFixtureRoute);
+};
+
+export const readFixtureRoute = (expression: ts.Expression): RouteObject => {
+  assert.ok(ts.isObjectLiteralExpression(expression));
+  const element = readProperty(expression, "element");
+  const path = readProperty(expression, "path");
+  const children = readProperty(expression, "children");
+
+  const rendered =
+    element && ts.isJsxSelfClosingElement(element)
+      ? element.tagName.getText()
+      : undefined;
+
+  if (readProperty(expression, "index"))
+    return { element: rendered, index: true };
+
+  if (path) assert.ok(ts.isStringLiteral(path));
+
+  return {
+    children: children ? readFixtureRoutes(children) : undefined,
+    element: rendered,
+    path: path?.text,
+  };
+};
+
+export const collectFixtureRoutes = (
+  trees: RouteObject[][],
+  node: ts.Node,
+): void => {
+  if (
+    ts.isJsxAttribute(node) &&
+    node.name.getText() === "routes" &&
+    node.initializer &&
+    ts.isJsxExpression(node.initializer) &&
+    node.initializer.expression
+  )
+    trees.push(readFixtureRoutes(node.initializer.expression));
+  ts.forEachChild(node, collectFixtureRoutes.bind(undefined, trees));
+};
+
+export const readFixtureTree = (source: string) => {
+  const trees: RouteObject[][] = [];
+  collectFixtureRoutes(
+    trees,
+    ts.createSourceFile(
+      "story.tsx",
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    ),
+  );
+  assert.equal(trees.length, 1);
+  assert.ok(trees[0]);
+
+  return trees[0];
+};
+
+export const verifyFixtureRoute = (
+  options: ReturnType<typeof resolveStoriesOptions>,
+  file: string,
+  address: string,
+) => {
+  const source = readFileSync(path.join(options.out, file), "utf8");
+  const matches = matchRoutes(readFixtureTree(source), address);
+  assert.equal(matches?.at(-1)?.route.element, "Render", file);
+};
+
+export const verifyRoutePriority = async (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-priority-"));
+  const root = path.join(cwd, "src");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+
+  for (const folder of [
+    "components/app",
+    "components/app/routes/index",
+    "components/app/routes/index/components/notice",
+    "components/app/routes/products",
+    "components/app/routes/products/routes/:id",
+    "components/app/routes/products/routes/:id/routes/index",
+    "components/app/routes/products/routes/:id/components/detail",
+    "components/app/routes/products/routes/1",
+  ]) {
+    mkdirSync(path.join(root, folder), { recursive: true });
+    writeFileSync(
+      path.join(root, folder, "render.tsx"),
+      "export default () => null;",
+    );
+  }
+
+  writeStories(options);
+
+  for (const [file, address] of [
+    ["components/app/routes/index/components/notice.stories.tsx", "/"],
+    [
+      "components/app/routes/products/routes/param-id/components/detail.stories.tsx",
+      "/products/1",
+    ],
+  ]) {
+    assert.ok(file && address);
+    await context.test(
+      file,
+      verifyFixtureRoute.bind(undefined, options, file, address),
+    );
+  }
+};
+
+await test(
+  "stories win against index ancestors and literal parameter siblings",
+  verifyRoutePriority,
+);
+
+export const verifySourceLoading = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-sources-"));
+  const folder = path.join(cwd, "src/components/example");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(path.join(folder, "render.tsx"), "export default () => null;");
+  writeFileSync(
+    path.join(folder, "mocks.ts"),
+    "export default { typical: {}, loadSource0: {} };",
+  );
+  writeStories(options);
+
+  const source = readFileSync(
+    path.join(options.out, "components/example.stories.tsx"),
+    "utf8",
+  );
+
+  assert.doesNotMatch(source, /^import .*\?raw/m);
+  assert.match(
+    source,
+    /export const loadSource0 = \(\) => import\("[^"]+\?raw"\)/,
+  );
+  assert.match(source, /const sources = \[loadSource0, loadSource1\]/);
+  assert.match(source, /excludeStories: .*"loadSource0"/);
+  assert.match(source, /export const loadSource0_1 =/);
+  assert.match(source, /<FolderDocs key=\{folder.path\}/);
+};
+
+await test(
+  "folder source imports remain deferred and outside the story catalogue",
+  verifySourceLoading,
+);

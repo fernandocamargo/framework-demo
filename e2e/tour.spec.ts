@@ -1,124 +1,243 @@
-// The guided tour, in the memory world: each step performs what it says, and the panel is there
-// over the page. Every step is: act, wait for the framework to say it is idle, then look once.
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-import { expect, type Locator, type Page, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { checkMicrodata } from "../framework/microdata/check.ts";
+import { mockFaults } from "./fixtures/lab.ts";
+import { mockOrders } from "./fixtures/orders.ts";
+import { mockProducts } from "./fixtures/products.ts";
+import { mockSession } from "./fixtures/session.ts";
+import { choose } from "./fixtures/settings.ts";
+import { vocabulary } from "./fixtures/tour.ts";
 
-import { checkMicrodata, type Vocabulary } from '../framework/microdata/check';
+export const panel = (page: Page) =>
+  page.getByRole("complementary", { name: /^(Guided tour|Tour guiado)$/ });
 
-const vocabulary = JSON.parse(
-  readFileSync(new URL('../framework/microdata/vocabulary.json', import.meta.url), 'utf8'),
-) as Vocabulary;
+export const forward = (page: Page) =>
+  panel(page).locator("menu li").last().getByRole("button");
 
-declare global {
-  interface Window {
-    __framework: { fromTab(): Promise<void>; idle(): Promise<void> };
-  }
+export const rows = (page: Page) =>
+  page
+    .getByRole("list", { name: /^(Products|Produtos)$/ })
+    .getByRole("listitem");
+
+export const lab = (page: Page) =>
+  page.getByRole("button", { name: /^(Network lab|Laboratório de rede)/ });
+
+export const open = async (
+  page: Page,
+  pathname = "/products",
+  refuses = false,
+) => {
+  await mockProducts(page);
+  await mockOrders(page);
+  await mockSession(page, refuses);
+  await mockFaults(page);
+  await page.goto(pathname);
+  await expect(
+    page.getByRole("button", { name: "Take the tour" }),
+  ).toBeVisible();
+  // The shortcuts load after the first paint, and idle() waits for them.
+  await page.evaluate("window.__framework.idle()");
+};
+
+export async function verifyStarting({ page }: { page: Page }) {
+  await open(page, "/orders");
+  await expect(rows(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await expect(panel(page)).toBeVisible();
+  await expect(
+    panel(page).getByRole("heading", { name: "The address holds the filters" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/products\?sort=price:desc$/);
+  await expect(rows(page)).toHaveCount(12);
+  await expect(
+    panel(page).getByRole("button", { exact: true, name: "Back" }),
+  ).toBeDisabled();
+  await panel(page).getByRole("button", { name: "Close the tour" }).click();
+  await expect(panel(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/products$/);
 }
 
-const act = async (page: Page, action: () => Promise<unknown>) => {
-  await action();
-  await page.evaluate(() => window.__framework.idle());
-};
-const open = (page: Page, hash = '#/products') => act(page, () => page.goto(`./?world=memory${hash}`));
-const rows = (page: Page) => page.getByRole('list', { name: 'Products' }).locator(':scope > li');
-const dialog = (page: Page, name: string) =>
-  page.getByRole('dialog', { name }).or(page.getByRole('alertdialog', { name }));
-const problems = (page: Page) => page.evaluate(checkMicrodata, vocabulary);
-/** The tour's panel, wherever the locale puts its words. */
-const panel = (page: Page) => page.getByRole('complementary', { name: /^(Guided tour|Tour guiado)$/ });
-/** The step forward is the last command of the panel's menu, whatever its words. */
-const forward = (page: Page) => panel(page).locator('menu li').last().getByRole('button');
-/** The lab's toggle: it counts the faults on, as a `data` element inside it. */
-const labToggle = (page: Page) => page.getByRole('button', { name: /^(Network lab|Laboratório de rede)/ });
-const faults = (page: Page) => labToggle(page).locator('data').count();
-const visible = (locator: Locator) => locator.isVisible();
-const htmlAttribute = (page: Page, name: string) =>
-  page.evaluate((attribute) => document.documentElement.getAttribute(attribute), name);
-
-test.beforeEach(({ page }) => {
-  page.on('pageerror', (error) => {
-    throw error;
-  });
-});
-
-test('starting on orders shows the catalogue at the first step', async ({ page }) => {
-  await open(page, '#/orders');
-  expect(await rows(page).count()).toBe(0);
-
-  await act(page, () => page.getByRole('button', { name: 'Take the tour' }).click());
-  expect(await visible(panel(page))).toBe(true);
-  expect(await panel(page).getByRole('heading', { name: 'The address holds the filters' }).count()).toBe(1);
-  expect(new URL(page.url()).hash).toContain('#/products?');
-  expect(await rows(page).count()).toBeGreaterThan(0);
-
-  await act(page, () => panel(page).locator('header button').click());
-  expect(await panel(page).count()).toBe(0);
-  expect(new URL(page.url()).hash).toContain('#/products?');
-});
-
-test('the tour walks every step, does each one, and finishing it tidies the lab', async ({ page }) => {
+export async function verifyWalking({ page }: { page: Page }) {
   await open(page);
-  await act(page, () => page.getByRole('button', { name: 'Take the tour' }).click());
-  expect(await visible(panel(page))).toBe(true);
-  // Address: the list is sorted by price.
-  expect(page.url()).toContain('sort=price');
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await expect(page).toHaveURL(/sort=price:desc/);
+  await expect(rows(page)).toHaveCount(12);
+  await forward(page).click();
+  await expect(
+    page.getByRole("dialog", { exact: true, name: "Desk" }),
+  ).toBeVisible();
+  await expect(panel(page)).toBeVisible();
+  await forward(page).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/page=2/);
+  await expect(lab(page).locator("data")).toHaveText("1");
+  await expect(rows(page)).toHaveCount(12);
+  await forward(page).click();
+  await expect(page).toHaveURL(/page=3/);
+  await expect(
+    page.getByRole("alert").getByRole("button", { name: "Try again" }),
+  ).toBeVisible();
+  await forward(page).click();
+  await expect(rows(page)).toHaveCount(12);
+  await forward(page).click();
+  await expect(page.getByRole("banner")).toContainText("Emily");
+  await forward(page).click();
+  await expect(
+    rows(page).getByRole("button", { name: "Add one to stock" }),
+  ).toHaveCount(12);
+  await page
+    .getByRole("button", { exact: true, name: "Feature flags" })
+    .click();
+  const flags = page.getByRole("dialog", { name: "Feature flags" });
+  await expect(
+    flags.getByRole("combobox", { name: "Stock count in the rows" }),
+  ).toHaveValue("everyone");
+  await flags.getByRole("button", { exact: true, name: "Close" }).click();
+  expect(await page.evaluate(checkMicrodata, vocabulary)).toEqual([]);
+  await forward(page).click();
+  await expect(
+    page
+      .getByRole("group", { name: /^(Skin|Visual)$/ })
+      .getByRole("button", { exact: true, name: "broadsheet" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await forward(page).click();
+  await expect(
+    panel(page).getByRole("heading", { name: "O idioma muda no lugar" }),
+  ).toBeVisible();
+  await forward(page).click();
+  await expect(
+    panel(page).getByRole("heading", { name: "Fim do tour" }),
+  ).toBeVisible();
+  await forward(page).click();
+  await expect(panel(page)).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("group", { name: /^(Skin|Visual)$/ })
+      .getByRole("button", { exact: true, name: "default" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "Take the tour" }),
+  ).toBeVisible();
+  await expect(lab(page).locator("data")).toHaveCount(0);
+  await expect(page.getByRole("banner")).toContainText("Emily");
+}
 
-  await act(page, () => forward(page).click());
-  // Product: its dialog opens over the list.
-  expect(await visible(dialog(page, 'Audio Interface'))).toBe(true);
+export async function verifyLeaving({ page }: { page: Page }) {
+  await open(page);
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await expect(lab(page).locator("data")).toHaveText("1");
+  await panel(page).getByRole("button", { name: "Close the tour" }).click();
+  await expect(panel(page)).toHaveCount(0);
+  await expect(lab(page).locator("data")).toHaveCount(0);
+  await expect(rows(page)).toHaveCount(12);
+  await expect(page).toHaveURL(/\/products$/);
+}
 
-  await act(page, () => forward(page).click());
-  // Slow: the address is on page 2.
-  expect(page.url()).toContain('page=2');
+export async function verifyKeys({ page }: { page: Page }) {
+  await open(page);
+  await page.keyboard.press(".");
+  await expect(panel(page)).toHaveCount(0);
+  await page.keyboard.press("t");
+  await expect(panel(page)).toBeVisible();
+  await page.keyboard.press(",");
+  await expect(
+    panel(page).getByRole("heading", { name: "The address holds the filters" }),
+  ).toBeVisible();
+  await page.keyboard.press(".");
+  await expect(
+    page.getByRole("dialog", { exact: true, name: "Desk" }),
+  ).toBeVisible();
+  await page.keyboard.press(".");
+  await expect(page).toHaveURL(/\/products\/4\?sort=price:desc$/);
+  await expect(
+    panel(page).getByRole("heading", { name: "A product opens over the list" }),
+  ).toBeVisible();
+  await page.keyboard.press(",");
+  await expect(page).toHaveURL(/\/products\/4\?sort=price:desc$/);
+  await forward(page).click();
+  await expect(page).toHaveURL(/page=2/);
+  await page.keyboard.press(",");
+  await expect(
+    page.getByRole("dialog", { exact: true, name: "Desk" }),
+  ).toBeVisible();
+  await panel(page).getByRole("button", { name: "Close the tour" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("searchbox", { name: "Search products" }).fill("t");
+  await expect(panel(page)).toHaveCount(0);
+}
 
-  await act(page, () => forward(page).click());
-  // Failing: the catalogue offers to try again.
-  expect(await visible(page.getByRole('alert').getByRole('button', { name: /^(Try again|Tentar de novo)$/ }))).toBe(
-    true,
+export async function verifyRestoration({ page }: { page: Page }) {
+  await open(page);
+  await choose(page, "pt-BR", "dark");
+  await page.getByRole("button", { name: "Fazer o tour" }).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await expect(
+    page
+      .getByRole("group", { name: /^(Skin|Visual)$/ })
+      .getByRole("button", { exact: true, name: "broadsheet" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await panel(page).getByRole("button", { name: "Fechar o tour" }).click();
+  await expect(
+    page
+      .getByRole("group", { name: /^(Skin|Visual)$/ })
+      .getByRole("button", { exact: true, name: "dark" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "Fazer o tour" }),
+  ).toBeVisible();
+}
+
+export async function verifySignInFailure({ page }: { page: Page }) {
+  await open(page, "/products", true);
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await forward(page).click();
+  await expect(panel(page).getByRole("alert")).toContainText(
+    "Could not sign in:",
   );
+  await expect(
+    panel(page).getByRole("heading", { name: "An admin signs in" }),
+  ).toBeVisible();
+  await panel(page).getByRole("button", { name: "Close the tour" }).click();
+  await expect(panel(page)).toHaveCount(0);
+}
 
-  await act(page, () => forward(page).click());
-  // Healed: the list has its rows again.
-  expect(await rows(page).count()).toBeGreaterThan(0);
+test("starting on orders shows the filtered catalogue", verifyStarting);
 
-  await act(page, () => forward(page).click());
-  // Person: an admin is signed in, and the header names her.
-  expect(await page.getByRole('banner').innerText()).toContain('Emily');
+test(
+  "each tour step performs its action and Finish restores the page",
+  verifyWalking,
+);
 
-  await act(page, () => forward(page).click());
-  // Flag: every row of an admin has the stepper's "+".
-  expect(await rows(page).getByRole('button', { name: 'One more in stock' }).count()).toBeGreaterThan(0);
-  expect(await problems(page)).toEqual([]);
+test(
+  "leaving during faults disables the lab and closes the panel",
+  verifyLeaving,
+);
 
-  await act(page, () => forward(page).click());
-  // Skin: the page wears the broadsheet.
-  expect(await htmlAttribute(page, 'data-skin')).toBe('broadsheet');
+test(
+  "tour shortcuts pause in product dialogs and ignore text input",
+  verifyKeys,
+);
 
-  await act(page, () => forward(page).click());
-  // Language: the page speaks Brazilian Portuguese.
-  expect(await htmlAttribute(page, 'lang')).toBe('pt-BR');
+test(
+  "leaving restores the appearance selected before Start",
+  verifyRestoration,
+);
 
-  await act(page, () => forward(page).click());
-  // Finished: the page keeps the broadsheet until the tour is finished.
-  expect(await htmlAttribute(page, 'data-skin')).toBe('broadsheet');
-
-  await act(page, () => forward(page).click());
-  // Finishing closes the panel, tidies the lab, and puts back the skin and the language.
-  expect(await panel(page).count()).toBe(0);
-  expect(await htmlAttribute(page, 'data-skin')).toBe('default');
-  expect(await htmlAttribute(page, 'lang')).toBe('en');
-  expect(await faults(page)).toBe(0);
-});
-
-test("leaving the tour mid-way switches the lab's faults off and closes the panel", async ({ page }) => {
-  await open(page);
-  await act(page, () => page.getByRole('button', { name: 'Take the tour' }).click());
-  // Address, product, slow, failing: the faults are on by the failing step.
-  for (let step = 0; step < 3; step += 1) await act(page, () => forward(page).click());
-  expect(await faults(page)).toBeGreaterThan(0);
-
-  await act(page, () => panel(page).locator('header button').click());
-  expect(await panel(page).count()).toBe(0);
-  expect(await faults(page)).toBe(0);
-});
+test(
+  "a refused demo sign-in reports its reason and permits leaving",
+  verifySignInFailure,
+);

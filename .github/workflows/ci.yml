@@ -3,16 +3,22 @@ name: CI
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name == 'schedule' }}
   cancel-in-progress: true
 
 jobs:
   check:
+    if: github.event_name != 'schedule'
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +32,9 @@ jobs:
       # and a build.
       - run: npm run check
 
-      # The main flows, in the production build, on the memory client: no network.
-      - run: npx playwright install --with-deps chromium webkit
+      # The main flows, in the production build, with fixture rates.
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm run test-storybook
       - run: npm run e2e
 
       # The build GitHub Pages serves, under the repository's name, whatever that is.
@@ -37,17 +44,26 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
       # Storybook beside it, at storybook/: its build links its files relatively, so it needs no base.
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: npx storybook build --output-dir dist/storybook --quiet
+        run: npx storybook build --config-dir framework/storybook/config --output-dir dist/storybook --quiet
         env:
           STORYBOOK_DISABLE_TELEMETRY: 1
+      # Each Pages artifact carries earlier assets for pages that remain open.
+      # Only a successful deploy supplies them. The new build always takes priority.
+      - name: Retain earlier Pages assets
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/retain-assets.sh
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          retention-days: 90
 
-  # The framework's re-renders, counted over both visits of perf/steps.mjs in both engines, against
-  # perf/baseline.json: more of them fails (perf/README.md, "The gate").
+  # Navigation within the report keeps the report mounted without framework rerenders.
   renders:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,12 +72,45 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run perf:gate
+
+  dead-code:
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Read the previous report artifact
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEAD_CODE_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          previous_run=$(gh run list --workflow ci.yml --branch "$DEAD_CODE_BRANCH" --status completed --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$previous_run" ]; then
+            gh run download "$previous_run" --name dead-code --dir reports/dead-code
+          fi
+      - run: npm run dead
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dead-code
+          path: |
+            reports/dead-code/report.json
+            reports/dead-code/report.md
+          if-no-files-found: warn
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
+    needs: [check, renders]
     runs-on: ubuntu-latest
     permissions:
       pages: write

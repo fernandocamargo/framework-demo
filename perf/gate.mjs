@@ -1,162 +1,179 @@
-// Fails when the framework's re-renders grow. Builds the perf build, plays both visits of
-// perf/steps.mjs in Chromium and in WebKit (perf/cycles.mjs), and compares, per engine and visit,
-// with perf/baseline.json:
-// - the framework components rendered again, and those of them that changed nothing in the page:
-//   more than the baseline fails;
-// - react-aria's and the shell's re-renders, and the renders React threw away: reported only. They
-//   move with timing from one run to the next.
-// Timing moves a visit's figures from one run to the next, by one in the runs on record (a commit
-// that lands apart from another, or with another), and further on a busy machine. The baseline is
-// the figure most runs give; a visit is played until its least figures are within it, RUNS times
-// at most, which is once in most runs. Code that renders two more is over the baseline in every
-// run on record and fails after RUNS of them; one more can pass, when a run comes in one under
-// the usual. Writing the baseline plays every visit five times and keeps the figure most of them
-// give, the higher of two as common.
-// A run with a failed check in the visit or further steps, or a page error, did not play the
-// whole visit, and is left out; a visit with no clean run fails. Further counts have no ceiling.
-//
-//   npm run perf:gate                 compares with the baseline
-//   npm run perf:baseline             writes the baseline (perf/README.md says when)
-//   [RUNS=10] [PORT=5190] [CHROMIUM=…] [WEBKIT=…]
-//   node perf/gate.mjs --no-build     compares the last perf build
+// Gate the routes on consumer renders and component identity.
 
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
-import { gateLabel } from './evidence.mjs';
-import { played as clean } from './totals.mjs';
+import { gateLabel } from "./evidence.mjs";
+import { MAP_STEPS } from "./maps.mjs";
+import { isUnexpectedRender } from "./stock.mjs";
+import { played } from "./totals.mjs";
+import { select } from "./visits.mjs";
 
 const here = (file) => path.join(import.meta.dirname, file);
-const root = path.join(import.meta.dirname, '..');
-const BASELINE = here('baseline.json');
-const ENGINES = ['chromium', 'webkit'];
-const VISITS = ['visit', 'features'];
-// What fails the gate when it grows, and what is only reported.
-const GATED = { frameworkAgain: 'framework rendered again', frameworkUnchanged: 'with no change' };
-const REPORTED = { otherAgain: 'other rendered again', otherUnchanged: 'with no change', thrown: 'thrown away' };
-const write = process.argv.includes('--write');
-const runs = Number(process.env.RUNS ?? (write ? 5 : 10));
-const started = Date.now();
+
+const root = path.join(import.meta.dirname, "..");
+const engines = ["chromium", "webkit", "firefox"];
+const runs = Number(process.env.RUNS ?? 3);
+const routes = select(process.env.VISIT);
+
+// Each route also as a first visit in Portuguese and dark, where thrown
+// away renders showed and English visits never did.
+const visits = [
+  ...routes.map((visit) => ({ seed: undefined, visit })),
+  ...routes.map((visit) => ({ seed: "pt-BR/dark", visit })),
+];
 
 const node = (args, env = {}) =>
-  spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } });
-const fail = (message, output = '') => {
+  spawnSync(process.execPath, args, {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+  });
+
+const fail = (message, output = "") => {
   console.error(`${output}\n${message}`.trim());
-  process.exit(1);
+  process.exitCode = 1;
 };
 
-if (!process.argv.includes('--no-build')) {
-  const vite = path.join(root, 'node_modules/vite/bin/vite.js');
-  const built = node([vite, 'build', '--config', 'perf/vite.config.ts', '--logLevel', 'warn']);
-  if (built.status !== 0) fail('The perf build failed.', built.stdout + built.stderr);
-}
+if (!process.argv.includes("--no-build")) {
+  const vite = path.join(root, "node_modules/vite/bin/vite.js");
 
-const least = (clean, key) => Math.min(...clean.map((run) => run[key]));
-// The figure most runs give, the higher of two as common: what a baseline records.
-const usual = (clean, key) => {
-  const counts = new Map();
-  for (const run of clean) counts.set(run[key], (counts.get(run[key]) ?? 0) + 1);
-  return [...counts].sort(([a, m], [b, n]) => n - m || b - a)[0][0];
-};
-// One baseline per platform: fonts and timers differ between them (WebKit on Linux renders a component
-// or two more in the visit than on macOS), and each is compared with its own.
-const PLATFORM = process.platform;
-const baselines = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {};
-const baseline = baselines[PLATFORM];
-if (!write && !baseline)
-  fail(`No baseline for ${PLATFORM} in perf/baseline.json: \`npm run perf:baseline\` writes it.`);
-const measured = {};
-for (const engine of ENGINES) {
-  measured[engine] = {};
-  for (const visit of VISITS) {
-    const within = (clean) =>
-      clean.length > 0 && Object.keys(GATED).every((key) => least(clean, key) <= baseline?.[engine]?.[visit]?.[key]);
-    const all = [];
-    let output = '';
-    // One run at a time: when comparing, the first that brings the figures within the baseline is the last.
-    while (all.length < runs && (write || !within(all.filter(clean)))) {
-      const label = gateLabel(engine, visit, all.length + 1);
+  const built = node([
+    vite,
+    "build",
+    "--config",
+    "perf/vite.config.ts",
+    "--logLevel",
+    "warn",
+  ]);
 
-      const played = node([here('cycles.mjs')], {
-        DETAIL: '',
-        ENGINE: engine,
-        LABEL: label,
-        RUNS: '1',
-        VISIT: visit === 'features' ? 'features' : '',
-      });
-      output = played.stdout + played.stderr;
-      if (played.status !== 0) fail(`${engine}, ${visit}: the visit did not run.`, output);
-      all.push(...JSON.parse(readFileSync(here(`out/${label}/runs.json`), 'utf8')));
-    }
-    if (all.some((run) => run.further.steps > 0))
-      console.log(
-        `${engine}, ${visit}, further: ${all
-          .map(
-            (run, index) =>
-              `run ${index + 1}: render calls ${run.further.calls}, framework rendered again ${run.further.frameworkAgain}, with no change ${run.further.frameworkUnchanged}, other rendered again ${run.further.otherAgain}, with no change ${run.further.otherUnchanged}, thrown away ${run.further.thrown}, misses ${run.further.misses}`,
-          )
-          .join('; ')}`,
-      );
-    const whole = all.filter(clean);
-    if (!whole.length)
-      fail(
-        `${engine}, ${visit}: no run of ${all.length} played the whole visit (a failed check or a page error).`,
-        output,
-      );
-    const figures = Object.fromEntries(Object.keys({ ...GATED, ...REPORTED }).map((key) => [key, least(whole, key)]));
-    measured[engine][visit] = {
-      ...figures,
-      usual: Object.fromEntries(Object.keys(GATED).map((key) => [key, usual(whole, key)])),
-    };
-    const each = (key) => (all.length > 1 ? ` (${all.map((run) => run[key]).join(', ')})` : '');
-    const list = (names) =>
-      Object.entries(names)
-        .map(([key, name]) => `${name} ${figures[key]}${each(key)}`)
-        .join(', ');
-    console.log(
-      `${engine}, ${visit}, ${all.length} run(s): ${list(GATED)}; ${list(REPORTED)}${whole.length < all.length ? `; ${all.length - whole.length} run(s) left out` : ''}`,
-    );
+  if (built.status !== 0) {
+    fail("The perf build failed.", built.stdout + built.stderr);
+    process.exit();
   }
 }
-const seconds = Math.round((Date.now() - started) / 1000);
 
-if (write) {
-  baselines[PLATFORM] = Object.fromEntries(
-    ENGINES.map((engine) => [
-      engine,
-      Object.fromEntries(
-        VISITS.map((visit) => [
-          visit,
-          Object.fromEntries(Object.keys(GATED).map((key) => [key, measured[engine][visit].usual[key]])),
-        ]),
-      ),
-    ]),
-  );
-  writeFileSync(BASELINE, `${JSON.stringify(baselines, null, 2)}\n`);
-  console.log(
-    `Wrote ${PLATFORM}'s figures in perf/baseline.json (${seconds} s). The commit that holds it says why they changed.`,
-  );
-  process.exit(0);
+for (const { seed, visit } of visits) {
+  const route = visit === "maps" ? "observatory" : visit;
+  const name = seed ? `${visit} ${seed}` : visit;
+  const owner = `components/app/routes/${route}`;
+
+  const cold =
+    visit === "maps"
+      ? "open Maps"
+      : visit === "stock"
+        ? "open Stock"
+        : "open the exchange-rate report";
+
+  for (const engine of engines)
+    for (let ordinal = 1; ordinal <= runs; ordinal++) {
+      const label = gateLabel(
+        engine,
+        seed ? `${visit}-${seed.replace("/", "-")}` : visit,
+        ordinal,
+      );
+
+      const settings = {
+        ENGINE: engine,
+        LABEL: label,
+        RUNS: "1",
+        VISIT: visit,
+      };
+
+      if (seed) settings.SEED = seed;
+
+      const result = node([here("cycles.mjs")], settings);
+
+      const output = result.stdout + result.stderr;
+
+      if (result.status !== 0) {
+        fail(
+          `${engine} ${name}, run ${ordinal}: the flow did not run.`,
+          output,
+        );
+        continue;
+      }
+
+      const [run] = JSON.parse(
+        readFileSync(here(`out/${label}/runs.json`), "utf8"),
+      );
+
+      const trace = JSON.parse(
+        readFileSync(here(`out/${label}/cycles.json`), "utf8"),
+      );
+
+      if (!played(run)) {
+        fail(
+          `${engine} ${name}, run ${ordinal}: a check failed or the page raised an error.`,
+          output,
+        );
+        continue;
+      }
+
+      if (
+        !trace.calls.some((call) => call.path === owner && call.kept) ||
+        !trace.commits.some(({ components }) =>
+          components.some(
+            ({ frameworkRender, name }) => frameworkRender && name === owner,
+          ),
+        )
+      ) {
+        fail(
+          `${engine} ${name}, run ${ordinal}: the route render was not recorded.`,
+          output,
+        );
+        continue;
+      }
+
+      const routeUnmounts = trace.unmounts.filter(
+        ({ phase }) => phase !== cold,
+      );
+
+      console.log(
+        `${engine} ${name}, run ${ordinal}/${runs}: ${run.misses} misses; ${run.frameworkAgain} consumer rerenders, ${run.frameworkUnchanged} unchanged; ${run.thrown} discarded calls; ${routeUnmounts.length} component unmounts after startup`,
+      );
+
+      if (run.thrown !== 0) {
+        const discarded = trace.calls.filter(
+          (call) => !call.kept && !call.suspend,
+        );
+
+        fail(
+          `${engine} ${name}, run ${ordinal}: discarded render calls: ${discarded.map(({ path }) => path).join(", ")}.`,
+          output,
+        );
+      }
+
+      if (
+        run.frameworkUnchanged !== 0 ||
+        (visit === "report" && run.frameworkAgain !== 0) ||
+        (visit === "stock" &&
+          trace.calls.some(isUnexpectedRender.bind(undefined, cold))) ||
+        (visit === "maps" &&
+          trace.calls.some(
+            (call) =>
+              call.kept &&
+              call.phase !== cold &&
+              call.path !==
+                MAP_STEPS.find((step) => step.name === call.phase)?.render,
+          ))
+      )
+        fail(
+          `${engine} ${name}, run ${ordinal}: a consumer rendered unexpectedly.`,
+          output,
+        );
+
+      if (routeUnmounts.length)
+        fail(
+          `${engine} ${name}, run ${ordinal}: the in-page flow unmounted components: ${routeUnmounts.map(({ name }) => name).join(", ")}.`,
+          output,
+        );
+    }
 }
 
-const grown = [];
-const shrunk = [];
-for (const engine of ENGINES)
-  for (const visit of VISITS)
-    for (const [key, name] of Object.entries(GATED)) {
-      const before = baseline[engine]?.[visit]?.[key];
-      const now = measured[engine][visit][key];
-      if (before === undefined) grown.push(`${engine}, ${visit}: the baseline has no "${key}"`);
-      else if (now > before) grown.push(`${engine}, ${visit}: ${name} ${before} → ${now}`);
-      else if (now < before) shrunk.push(`${engine}, ${visit}: ${name} ${before} → ${now}`);
-    }
-if (shrunk.length)
-  console.log(`Fewer than the baseline:\n  ${shrunk.join('\n  ')}\n\`npm run perf:baseline\` keeps the gain.`);
-if (grown.length)
-  fail(
-    `The framework renders more than the baseline (perf/baseline.json):\n  ${grown.join('\n  ')}\n` +
-      '`DETAIL=1 node perf/cycles.mjs` says which components, and why. If the cost is meant, ' +
-      '`npm run perf:baseline`, in a commit that says why.',
-  );
-console.log(`The framework renders no more than the baseline (${seconds} s).`);
+if (process.exitCode) process.exit();
+
+console.log(
+  `All ${engines.length * runs * visits.length} route runs passed with zero unexpected renders, discarded calls, and navigation unmounts.`,
+);

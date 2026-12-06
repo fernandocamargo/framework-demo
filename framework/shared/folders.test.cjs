@@ -1,241 +1,1161 @@
-// The convention checks: every component is a component folder's render (or placeholder, or
-// error), one component per file, so the plugin tracks every handler.
-const assert = require('node:assert/strict');
-const { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { after, before, test } = require('node:test');
+// The convention checks that a component folder has one render component and puts its handlers in handlers.ts.
+const assert = require("node:assert/strict");
+const {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { after, before, test } = require("node:test");
 
-const { declaredProps, problems, readsOf } = require('./folders.cjs');
+const exportsOf = require("./exports.cjs");
+const {
+  declaredEvents,
+  declaredProps,
+  exportProblems,
+  fileProblems,
+  FUNCTION_LAYERS,
+  listForms,
+  problems,
+  problemsIn,
+  readsOf,
+  typescriptFor,
+} = require("./folders.cjs");
+const session = require("./session.cjs");
 
 let root;
+
 const write = (relative, text) => {
   const file = path.join(root, relative);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, text);
 };
-const about = (prefix) => problems(root).filter((problem) => problem.file.startsWith(prefix));
+
+const about = (prefix) =>
+  problems(root).filter((problem) => problem.file.startsWith(prefix));
 
 before(() => {
-  root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'framework-folders-')));
-  write(
-    'components/clean/render.tsx',
-    'export default ({ items }) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>;\n',
+  root = realpathSync(
+    mkdtempSync(path.join(os.tmpdir(), "framework-folders-")),
   );
-  write('components/clean/placeholder.tsx', 'export default () => <p>Loading</p>;\n');
-  write('components/named/render.tsx', 'const View = () => <div />;\nexport default View;\n');
   write(
-    'components/alias/render.tsx',
+    "components/clean/render.tsx",
+    "export default ({ items }) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>;\n",
+  );
+  write(
+    "components/named/render.tsx",
+    "const View = () => <div />;\nexport default View;\n",
+  );
+  write(
+    "components/alias/render.tsx",
     "import { Up, Down } from 'icons';\nexport default ({ open }) => {\n  const Icon = open ? Up : Down;\n  return <Icon />;\n};\n",
   );
   write(
-    'components/second/render.tsx',
-    'const Row = () => <tr />;\nexport default () => (\n  <table>\n    <Row />\n  </table>\n);\n',
+    "components/second/render.tsx",
+    "const Row = () => <tr />;\nexport default () => (\n  <table>\n    <Row />\n  </table>\n);\n",
   );
-  write('components/nested/render.tsx', 'export default () => {\n  const Row = () => <tr />;\n  return <Row />;\n};\n');
   write(
-    'components/helper/render.tsx',
-    'const cell = (value) => <td>{value}</td>;\nexport default () => <tr>{cell(1)}</tr>;\n',
+    "components/nested/render.tsx",
+    "export default () => {\n  const Row = () => <tr />;\n  return <Row />;\n};\n",
   );
-  write('components/cells.tsx', 'export const Cell = () => <td />;\n');
-  write('components/folder/render/index.tsx', 'export default () => <div />;\n');
-  write('services/demo/index.tsx', 'export const list = () => () => Promise.resolve(<div />);\n');
-  write('services/demo/types.ts', 'export type Item = { id: string };\n');
+  write(
+    "components/helper/render.tsx",
+    "const cell = (value) => <td>{value}</td>;\nexport default () => <tr>{cell(1)}</tr>;\n",
+  );
+  write("components/cells.tsx", "export const Cell = () => <td />;\n");
+  write(
+    "components/folder/render/index.tsx",
+    "export default () => <div />;\n",
+  );
+  write(
+    "services/demo/index.tsx",
+    "export const list = () => () => Promise.resolve(<div />);\n",
+  );
+  write("services/demo/types.ts", "export type Item = { id: string };\n");
 });
 
 after(() => rmSync(root, { force: true, recursive: true }));
 
-test('a component folder whose rendering files each hold one component passes', () => {
-  assert.deepEqual(about('components/clean'), []);
-  assert.deepEqual(about('components/named'), []);
-  assert.deepEqual(about('components/alias'), []);
+const checkEvents = () => {
+  const directory = "components/event-types";
+  const folder = path.join(root, directory);
+
+  write(`${directory}/state.ts`, "export type Events = { obsolete: object };");
+  write(`${directory}/props.ts`, "export type Events = { ignored: object };");
+  assert.equal(declaredEvents(folder), null);
+
+  for (const declaration of [
+    "export type Events = { open: { id: string } };",
+    "export interface Events { open: { id: string } }",
+    "type Events = { open: object }; export type { Events };",
+  ]) {
+    write(`${directory}/types.ts`, declaration);
+    assert.equal(declaredEvents(folder), path.join(folder, "types.ts"));
+  }
+
+  for (const declaration of [
+    "export type Props = { label: string };",
+    "type Events = { open: object };",
+    '// export type Events = { open: object };\nexport const text = "export interface Events {}";',
+  ]) {
+    write(`${directory}/types.ts`, declaration);
+    assert.equal(declaredEvents(folder), null);
+  }
+};
+
+test("flow event declarations come only from the types layer", checkEvents);
+
+module.exports.checkEvents = checkEvents;
+
+test("a component folder whose rendering files each hold one component passes", () => {
+  assert.deepEqual(about("components/clean"), []);
+  assert.match(
+    about("components/named")[0].message,
+    /export default View.*write `export default/,
+  );
+  assert.deepEqual(about("components/alias"), []);
 });
 
-test('a second component beside the default export is named, with its line', () => {
-  const found = about('components/second');
+test("a folder can render a component imported from a sibling folder", () => {
+  write(
+    "components/composed/render.tsx",
+    ["import Row from '../clean';", "export default () => <Row />;", ""].join(
+      "\n",
+    ),
+  );
+  assert.deepEqual(about("components/composed"), []);
+});
+
+test("a second component beside the default export is named, with its line", () => {
+  const found = about("components/second");
   assert.deepEqual(
     found.map((problem) => problem.file),
-    ['components/second/render.tsx:1', 'components/second/render.tsx:4'],
+    ["components/second/render.tsx:1", "components/second/render.tsx:4"],
   );
   assert.match(found[0].message, /JSX outside the default export \(Row\)/);
   assert.match(found[1].message, /<Row>, a component declared in this file/);
 });
 
-test('a component declared inside the render, and rendered, is a second component', () => {
+test("a component declared inside the render, and rendered, is a second component", () => {
   assert.deepEqual(
-    about('components/nested').map((problem) => problem.file),
-    ['components/nested/render.tsx:3'],
+    about("components/nested").map((problem) => problem.file),
+    ["components/nested/render.tsx:3"],
   );
 });
 
-test('JSX in a helper outside the default export is named too', () => {
+test("JSX in a helper outside the default export is named too", () => {
   assert.deepEqual(
-    about('components/helper').map((problem) => problem.file),
-    ['components/helper/render.tsx:1'],
+    about("components/helper").map((problem) => problem.file),
+    ["components/helper/render.tsx:1"],
   );
 });
 
-test('JSX outside a component folder, or in a render grown into a folder, is named', () => {
-  assert.deepEqual(about('components/cells.tsx').length, 1);
-  assert.match(about('components/cells.tsx')[0].message, /handlers are not tracked/);
-  assert.deepEqual(about('components/folder/render').length, 1);
+test("JSX outside a component folder is named, and a render grown into a folder passes", () => {
+  assert.deepEqual(about("components/cells.tsx").length, 1);
+  assert.match(
+    about("components/cells.tsx")[0].message,
+    /outside a component folder's render/,
+  );
+  assert.deepEqual(about("components/folder/render"), []);
   assert.deepEqual(
-    about('services/demo').map((problem) => problem.file),
-    ['services/demo/index.tsx'],
+    about("services/demo").map((problem) => problem.file),
+    ["services/demo/index.tsx"],
   );
 });
 
-test('a props file that exports a type named Props states what a parent passes', () => {
-  write('components/typed/render.tsx', 'export default ({ label }) => <p>{label}</p>;\n');
+test("types.ts or props.ts can declare what a parent passes", () => {
   write(
-    'components/typed/props.ts',
-    'export type Props = { label: string }\nexport default ({ label }) => ({ label });\n',
+    "components/typed/render.tsx",
+    "export default ({ label }) => <p>{label}</p>;\n",
   );
-  write('components/untyped/render.tsx', 'export default ({ label }) => <p>{label}</p>;\n');
   write(
-    'components/untyped/props.ts',
-    'type Props = { label: string }\nexport default ({ label }: Props) => ({ label });\n',
+    "components/typed/props.ts",
+    "export type Props = { label: string }\nexport default ({ label }) => ({ label });\n",
   );
-  assert.equal(declaredProps(path.join(root, 'components/typed')), path.join(root, 'components/typed/props.ts'));
-  assert.equal(declaredProps(path.join(root, 'components/untyped')), null);
-  assert.equal(declaredProps(path.join(root, 'components/clean')), null);
+  write(
+    "components/untyped/render.tsx",
+    "export default ({ label }) => <p>{label}</p>;\n",
+  );
+  write(
+    "components/untyped/props.ts",
+    "type Props = { label: string }\nexport default ({ label }: Props) => ({ label });\n",
+  );
+  write(
+    "components/sibling-types/render.tsx",
+    "export default ({ label }) => <p>{label}</p>;\n",
+  );
+  write(
+    "components/sibling-types/types.ts",
+    "export type Props = { label: string };\n",
+  );
+  assert.equal(
+    declaredProps(path.join(root, "components/sibling-types")),
+    path.join(root, "components/sibling-types/types.ts"),
+  );
+  assert.equal(
+    declaredProps(path.join(root, "components/typed")),
+    path.join(root, "components/typed/props.ts"),
+  );
+  assert.equal(declaredProps(path.join(root, "components/untyped")), null);
+  assert.equal(declaredProps(path.join(root, "components/clean")), null);
 });
 
-test('an inline event function in any render is a mistake: it belongs in handlers.ts', () => {
-  write('components/with-handlers/handlers.ts', 'export const press = () => () => {};\n');
+test("an inline event function in any render is a mistake: it belongs in handlers.ts", () => {
   write(
-    'components/with-handlers/render.tsx',
+    "components/with-handlers/handlers.ts",
+    "export const press = () => () => {};\n",
+  );
+  write(
+    "components/with-handlers/render.tsx",
     'export default () => <><Button onPress={() => {}} onClick={function () {}} className={() => "x"} /></>;\n',
   );
-  write('components/without-handlers/render.tsx', 'export default () => <Button onPress={() => {}} />;\n');
-  const found = about('components/with-handlers');
+  write(
+    "components/without-handlers/render.tsx",
+    "export default () => <Button onPress={() => {}} />;\n",
+  );
+  const found = about("components/with-handlers");
   assert.equal(found.length, 2);
   assert.deepEqual(
     found.map((problem) => problem.file),
-    ['components/with-handlers/render.tsx:1', 'components/with-handlers/render.tsx:1'],
-  );
-  assert.ok(found.every((problem) => problem.message.includes('handlers.ts')));
-  const without = about('components/without-handlers');
-  assert.equal(without.length, 1);
-  assert.ok(without[0].message.includes('handlers.ts'));
-});
-
-test('named handlers count as reads even when props.ts shapes the render', () => {
-  write('components/handler-reads/render.tsx', 'export default ({ press }) => <Button onPress={press} />;\n');
-  write('components/handler-reads/props.ts', 'export default () => ({ label: "Press" });\n');
-  write('components/handler-reads/handlers.ts', 'export const press = ({ user, route }) => () => [user, route];\n');
-  const reads = readsOf(root, path.join(root, 'components/handler-reads'));
-  assert.deepEqual(reads.byLayer.handlers, ['user', 'route']);
-  assert.deepEqual(reads.names.handlers, ['route', 'user']);
-});
-
-test('handler exports name the action, not the event', () => {
-  write('components/handler-names/render.tsx', 'export default () => <p />;\n');
-  write(
-    'components/handler-names/handlers.ts',
-    'export const onPress = () => () => {};\nexport function handleClick() { return () => {}; }\nconst move = () => () => {};\nexport { move as onChange };\nexport const goTo = () => () => {};\n',
-  );
-  const found = about('components/handler-names');
-  assert.deepEqual(
-    found.map((problem) => problem.file),
     [
-      'components/handler-names/handlers.ts:1',
-      'components/handler-names/handlers.ts:2',
-      'components/handler-names/handlers.ts:4',
+      "components/with-handlers/render.tsx:1",
+      "components/with-handlers/render.tsx:1",
     ],
   );
-  assert.ok(found.every((problem) => problem.message.includes('name it for what it does')));
+  assert.ok(found.every((problem) => problem.message.includes("handlers.ts")));
+  const without = about("components/without-handlers");
+  assert.equal(without.length, 1);
+  assert.ok(without[0].message.includes("handlers.ts"));
 });
 
-test('a handler whose dependencies cannot be read is named, with what to write', () => {
-  write('components/handler-reads-all/render.tsx', 'export default () => <p />;\n');
+test("named handlers count as reads even when props.ts shapes the render", () => {
   write(
-    'components/handler-reads-all/handlers.ts',
+    "components/handler-reads/render.tsx",
+    "export default ({ press }) => <Button onPress={press} />;\n",
+  );
+  write(
+    "components/handler-reads/props.ts",
+    'export default () => ({ label: "Press" });\n',
+  );
+  write(
+    "components/handler-reads/handlers.ts",
+    "export const press = ({ locale }) => () => locale;\n",
+  );
+  const reads = readsOf(root, path.join(root, "components/handler-reads"));
+  assert.deepEqual(reads.byLayer.handlers, ["locale"]);
+  assert.deepEqual(reads.names.handlers, ["locale"]);
+});
+
+test("handler exports name the action, not the event", () => {
+  write("components/handler-names/render.tsx", "export default () => <p />;\n");
+  write(
+    "components/handler-names/handlers.ts",
+    "export const onPress = () => () => {};\nexport const handleClick = () => () => {};\nconst move = () => () => {};\nexport const onChange = () => () => {};\nexport const goTo = () => () => {};\n",
+  );
+  const found = about("components/handler-names");
+  assert.deepEqual(
+    found.map((problem) => problem.file),
+    [
+      "components/handler-names/handlers.ts:1",
+      "components/handler-names/handlers.ts:2",
+      "components/handler-names/handlers.ts:4",
+    ],
+  );
+  assert.ok(
+    found.every((problem) =>
+      problem.message.includes("name it for what it does"),
+    ),
+  );
+});
+
+test("a handler whose dependencies cannot be read is named, with what to write", () => {
+  write(
+    "components/handler-reads-all/render.tsx",
+    "export default () => <p />;\n",
+  );
+  write(
+    "components/handler-reads-all/handlers.ts",
     [
       'export const passOn = (given) => () => given.state.send({ type: "go" });',
-      'export const rest = ({ state, ...others }) => () => others;',
+      "export const rest = ({ state, ...others }) => () => others;",
       'export const made = make("next");',
-      'export { other } from "./other";',
       'export const fine = ({ state: { send } }) => () => send({ type: "go" });',
-      'export const none = () => () => {};',
-      '',
-    ].join('\n'),
+      "export const none = () => () => {};",
+      "",
+    ].join("\n"),
   );
-  const found = about('components/handler-reads-all');
+  const found = about("components/handler-reads-all");
   assert.deepEqual(
     found.map((problem) => problem.file),
-    [1, 2, 3, 4].map((line) => `components/handler-reads-all/handlers.ts:${line}`),
+    [1, 2, 3].map((line) => `components/handler-reads-all/handlers.ts:${line}`),
   );
-  assert.match(found[0].message, /handler passOn takes a parameter that is not destructured/);
-  assert.match(found[1].message, /handler rest takes the rest of what it is given/);
-  assert.match(found[2].message, /handler made is not a function written in this file/);
-  assert.ok(found.every((problem) => problem.message.includes('destructuring what it uses')));
+  assert.match(
+    found[0].message,
+    /handler passOn takes a parameter that is not destructured/,
+  );
+  assert.match(
+    found[1].message,
+    /handler rest takes the rest of what it is given/,
+  );
+  assert.match(
+    found[2].message,
+    /handler made is not a function written in this file/,
+  );
+  assert.ok(
+    found.every((problem) =>
+      problem.message.includes("destructuring what it uses"),
+    ),
+  );
 });
 
-test("a folder's element gets its boundaries only as a JSX tag of a default import: any other use is named", () => {
-  write('components/page/components/row/render.tsx', 'export default () => <li />;\n');
-  write('components/page/components/other/render.tsx', 'export default () => <li />;\n');
+test("a render can pass props to a component imported from a child folder", () => {
   write(
-    'components/page/render.tsx',
+    "components/page/components/row/render.tsx",
+    "export default () => <li />;\n",
+  );
+  write(
+    "components/page/render.tsx",
     [
       "import Row from './components/row';",
-      "import Other from '@/components/page/components/other';",
-      "import { Up, Down } from 'icons';",
-      "import type Typed from './components/row';",
-      'export default ({ items, open, wide }) => {',
-      '  const Icon = open ? Up : Down;',
-      '  return (',
-      '    <ul>',
-      '      {wide ? <Row /> : <Other>text</Other>}',
-      '      {items.map((item) => <Row key={item} />)}',
-      '      <Icon side={<Row />} />',
-      '    </ul>',
-      '  );',
-      '};',
-      '',
-    ].join('\n'),
+      'export default () => <Row id="row" />;',
+      "",
+    ].join("\n"),
   );
-  assert.deepEqual(about('components/page'), []);
-
-  write(
-    'components/values/render.tsx',
-    [
-      "import { createElement } from 'react';",
-      "import Row from '../page/components/row';",
-      "import Other from '../page/components/other';",
-      "import { default as Named } from '../page/components/row';",
-      "import * as All from '../page/components/other';",
-      "import { Box } from 'library';",
-      'export default ({ wide }) => {',
-      '  const Chosen = wide ? Row : Other;',
-      '  return (',
-      '    <Box as={Row} slots={{ row: Other }}>',
-      '      <Chosen />',
-      '      {createElement(Row, { id: 1 })}',
-      '    </Box>',
-      '  );',
-      '};',
-      '',
-    ].join('\n'),
-  );
-  const found = about('components/values');
-  assert.deepEqual(
-    found.map((problem) => problem.file),
-    [4, 5, 8, 8, 10, 10, 12].map((line) => `components/values/render.tsx:${line}`),
-  );
-  assert.match(found[0].message, /imports the component .* by another name than its default/);
-  assert.match(found[2].message, /uses the component Row as a value: write it as a JSX tag, `<Row … \/>`/);
-
-  write('components/shaped/render.tsx', 'export default ({ row }) => <ul>{row}</ul>;\n');
-  write(
-    'components/shaped/props.ts',
-    "import Row from '../page/components/row';\nexport default () => ({ row: Row });\n",
-  );
-  write('components/shaped/style/skins/plain/index.ts', "import Row from '../../../../page/components/row';\n");
-  const shaped = about('components/shaped');
-  assert.deepEqual(
-    shaped.map((problem) => problem.file),
-    ['components/shaped/props.ts:1'],
-  );
-  assert.match(shaped[0].message, /a component is written in a render, placeholder or error file, as a JSX tag/);
+  assert.deepEqual(about("components/page"), []);
 });
+
+test("problemsIn finds what problems finds, folder by folder, and nothing in a folder that is gone", () => {
+  const every = (dir) => [
+    dir,
+    ...require("node:fs")
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => every(path.join(dir, entry.name))),
+  ];
+
+  const sorted = (found) =>
+    found.map((problem) => JSON.stringify(problem)).sort();
+
+  assert.deepEqual(
+    sorted(problemsIn(root, every(root))),
+    sorted(problems(root)),
+  );
+  assert.deepEqual(
+    problemsIn(root, [path.join(root, "components/second")]),
+    about("components/second"),
+  );
+  assert.deepEqual(
+    problemsIn(root, [path.join(root, "components/missing")]),
+    [],
+  );
+});
+
+test("sibling services or clients that would share one name in the injection are named", () => {
+  const isolated = realpathSync(
+    mkdtempSync(path.join(os.tmpdir(), "framework-names-")),
+  );
+
+  const put = (relative, text) => {
+    const file = path.join(isolated, relative);
+
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  };
+
+  try {
+    put("services/one-two/index.ts", "export const read = () => () => 1;\n");
+    put("services/one_two/index.ts", "export const read = () => () => 2;\n");
+    put(
+      "services/one-two/deeper/index.ts",
+      "export const read = () => () => 3;\n",
+    );
+    put("clients/rest-api/index.ts", "export default () => ({});\n");
+    put("clients/rest_api/index.ts", "export default () => ({});\n");
+    const found = problems(isolated).map((problem) => problem.message);
+
+    assert.ok(
+      found.some(
+        (message) => /oneTwo/.test(message) && /one-two, one_two/.test(message),
+      ),
+    );
+    assert.ok(
+      found.some(
+        (message) =>
+          /"restApi"/.test(message) && /rest-api, rest_api/.test(message),
+      ),
+    );
+    assert.deepEqual(
+      problemsIn(isolated, [path.join(isolated, "services")]).map(
+        (problem) => problem.file,
+      ),
+      ["services"],
+    );
+  } finally {
+    rmSync(isolated, { force: true, recursive: true });
+  }
+});
+
+test("Props is read from the code, not from text that looks like it", () => {
+  const isolated = realpathSync(
+    mkdtempSync(path.join(os.tmpdir(), "framework-props-")),
+  );
+
+  const folder = (name, text) => {
+    const dir = path.join(isolated, name);
+
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "types.ts"), text);
+
+    return dir;
+  };
+
+  try {
+    const commented = folder(
+      "commented",
+      "export /* public */ type Props = { label: string };\n",
+    );
+
+    const listed = folder(
+      "listed",
+      "type Props = { label: string };\nexport type { Props };\n",
+    );
+
+    const fake = folder(
+      "fake",
+      "/*\nexport type Props = { fake: string };\n*/\nexport type Other = string;\n",
+    );
+
+    const generic = folder(
+      "generic",
+      "export interface Props<Value> { value: Value }\n",
+    );
+
+    assert.equal(declaredProps(commented), path.join(commented, "types.ts"));
+    assert.equal(declaredProps(listed), path.join(listed, "types.ts"));
+    assert.equal(declaredProps(fake), null);
+    assert.equal(declaredProps(generic), path.join(generic, "types.ts"));
+  } finally {
+    rmSync(isolated, { force: true, recursive: true });
+  }
+});
+
+const refused = [
+  [
+    "export default function read() {}",
+    "export default function read",
+    "export default (...) => …",
+  ],
+  [
+    "export default async function read() {}",
+    "export default async function read",
+    "export default (...) => …",
+  ],
+  [
+    "const read = () => 1;\nexport default read;",
+    "export default read",
+    "export default (...) => …",
+  ],
+  [
+    "const read = () => 1;\nexport { read as default };",
+    "export { read as default }",
+    "export default (...) => …",
+  ],
+  [
+    "export default (() => 1);",
+    "export default (() => 1)",
+    "export default (...) => …",
+  ],
+  [
+    "export default function () {};",
+    "export default function",
+    "export default (...) => …",
+  ],
+  ["export default {};", "export default {}", "export default (...) => …"],
+  [
+    "export default create();",
+    "export default create()",
+    "export default (...) => …",
+  ],
+  ["export default 1;", "export default 1", "export default (...) => …"],
+  [
+    "export default (() => 1) satisfies Read;",
+    "satisfies Read",
+    "export default (...) => …",
+  ],
+  ["export default (() => 1) as Read;", "as Read", "export default (...) => …"],
+  [
+    "export function read() {}",
+    "export function read",
+    "export const name = …",
+  ],
+  [
+    "export async function read() {}",
+    "export async function read",
+    "export const name = …",
+  ],
+  [
+    "const read = () => 1;\nexport { read };",
+    "export { read }",
+    "export const name = …",
+  ],
+  [
+    'export { read } from "./other";',
+    'export { read } from "./other"',
+    "export const name = …",
+  ],
+  [
+    'export { read as default } from "./other";',
+    "read as default",
+    "export default (...) => …",
+  ],
+  ["export let read = () => 1;", "export let read", "export const name = …"],
+  ["export var read = () => 1;", "export var read", "export const name = …"],
+  ['export * from "./other";', "export *", "export const name = …"],
+  [
+    'export * as reads from "./other";',
+    "export * as reads",
+    "export const name = …",
+  ],
+  ["export class Read {}", "export class Read", "export const name = …"],
+  [
+    "export enum Status { Ready }",
+    "export enum Status",
+    "export const name = …",
+  ],
+];
+
+const checkRefused = () => {
+  const file = "components/export-forms/async.ts";
+
+  write("components/export-forms/render.tsx", "export default () => null;");
+
+  for (const [source, form, replacement] of refused) {
+    write(file, source);
+    const found = about(file);
+
+    assert.equal(found.length, 1, source);
+    assert.ok(found[0].message.includes(form), source);
+    assert.ok(found[0].message.includes(`write \`${replacement}\``), source);
+    assert.equal(found[0].file, `${file}:${source.split("\n").length}`);
+    const parsed = session.parse(path.join(root, file));
+
+    assert.deepEqual(
+      exportsOf.read(typescriptFor(root), parsed, true),
+      [],
+      source,
+    );
+    assert.equal(session.defaultFunction(parsed), undefined, source);
+    assert.deepEqual(session.reducerFunctions(parsed), [], source);
+  }
+};
+
+test(
+  "each refused runtime export is named with the form to write, including the listed async read",
+  checkRefused,
+);
+
+const checkAllowed = () => {
+  const file = "components/allowed-exports/async.ts";
+
+  write("components/allowed-exports/render.tsx", "export default () => null;");
+  write(
+    file,
+    [
+      "export default async ({ services }) => services.read();",
+      "export const read = ({ services }) => services.read();",
+      "export const limit = 3, timeout = 100;",
+      "export type Props = { label: string };",
+      "export interface Read { label: string }",
+      "export type { Other } from './other';",
+      "export { type Another } from './another';",
+      "export type * from './types';",
+      "export const { value } = { value: 1 };",
+    ].join("\n"),
+  );
+  assert.deepEqual(about("components/allowed-exports"), []);
+  const parsed = session.parse(path.join(root, file));
+
+  assert.equal(exportsOf.read(typescriptFor(root), parsed, true).length, 2);
+  assert.ok(session.defaultFunction(parsed));
+  assert.deepEqual(session.reducerFunctions(parsed), [{ name: "read" }]);
+};
+
+test(
+  "default async arrows, named constants and type exports remain allowed",
+  checkAllowed,
+);
+
+const checkScope = () => {
+  const component = "components/export-scope";
+
+  write(`${component}/render.tsx`, "export default () => null;");
+
+  const files = [
+    ...FUNCTION_LAYERS.flatMap(layerFiles),
+    "clients/export-scope/index.ts",
+    "clients/export-scope-group/nested/index.ts",
+    "services/export-scope/index.ts",
+    "services/export-scope/nested/index.ts",
+    "store/slices/index.ts",
+    "store/slices/reducers.ts",
+    "store/slices/settings/index.ts",
+    "store/slices/settings/reducers.ts",
+    "store/slices/settings/locale/index/index.ts",
+    "store/slices/settings/locale/reducers/index.ts",
+  ];
+
+  for (const file of files) {
+    if (file.startsWith("components/")) prepareLayer(file);
+    write(file, "export function read() {}");
+    const found = exportProblems(root, path.join(root, file));
+
+    assert.equal(found.length, 1, file);
+    assert.ok(
+      fileProblems(root, path.join(root, file)).some(namesReplacement),
+      file,
+    );
+    assert.ok(problems(root).some(namesFile.bind(undefined, file)), file);
+    assert.ok(
+      problemsIn(root, [path.join(root, path.dirname(file))]).some(
+        namesFile.bind(undefined, file),
+      ),
+      file,
+    );
+    write(file, "export default async () => null;");
+    assert.deepEqual(exportProblems(root, path.join(root, file)), []);
+  }
+
+  const ignored = [
+    `${component}/i18n.ts`,
+    `${component}/style.ts`,
+    `${component}/style/skins/default/index.ts`,
+    `${component}/helpers/index.ts`,
+    `${component}/other.ts`,
+    "environment/types.ts",
+    "helpers/index.ts",
+    "clients/export-scope/helpers/index.ts",
+    "services/export-scope/helpers/index.ts",
+    "store/slices/settings/helpers/index.ts",
+    "store/slices/settings/selectors/index.ts",
+  ];
+
+  for (const file of ignored) {
+    write(file, "export function read() {}");
+    assert.deepEqual(fileProblems(root, path.join(root, file)), [], file);
+  }
+};
+
+const layerFiles = (layer) => [
+  `components/export-scope-${layer}-file/${layer}.ts`,
+  `components/export-scope-${layer}-folder/${layer}/index.ts`,
+];
+
+const prepareLayer = (file) => {
+  const directory = file.endsWith("/index.ts")
+    ? path.dirname(path.dirname(file))
+    : path.dirname(file);
+
+  write(`${directory}/render.tsx`, "export default () => null;");
+};
+
+const namesReplacement = (problem) =>
+  problem.message.includes("write `export const");
+
+const namesFile = (file, problem) =>
+  problem.file === `${file}:1` && namesReplacement(problem);
+
+test(
+  "the convention covers file and folder layers, nested services and clients, and session slices only",
+  checkScope,
+);
+
+module.exports = {
+  about,
+  checkAllowed,
+  checkRefused,
+  checkScope,
+  layerFiles,
+  namesFile,
+  namesReplacement,
+  prepareLayer,
+  refused,
+  root,
+  write,
+};
+
+const checkBoundaries = () => {
+  const directory = "components/async-boundary";
+  const file = `${directory}/async.ts`;
+
+  write(`${directory}/render.tsx`, "export default () => null;");
+
+  for (const source of [
+    "export default () => ({ feed: [] });",
+    "export default () => [];",
+    "export default () => { if (true) return []; return Promise.resolve([]); };",
+    "export default () => { Promise.resolve([]); };",
+    "export default (): Promise<string> | string => Math.random() ? Promise.resolve('ready') : 'ready';",
+  ]) {
+    write(file, source);
+    const found = fileProblems(root, path.join(root, file));
+
+    assert.equal(found.length, 1, source);
+    assert.match(
+      found[0].message,
+      /a read must return a promise.*export default async/,
+    );
+  }
+
+  for (const source of [
+    "export default async ({ services: { read } }) => read();",
+    "export default () => Promise.resolve([]);",
+    "export default () => { return Promise.all([]); };",
+    "const read = () => Promise.resolve([]); export default () => read();",
+    "export default () => Promise.resolve([]).then(Array.from);",
+    "export default () => new Promise(resolve => resolve([]));",
+    "export const save = ({ services: { save } }) => save;",
+  ]) {
+    write(file, source);
+    assert.deepEqual(fileProblems(root, path.join(root, file)), [], source);
+  }
+
+  for (const layer of [
+    "handlers",
+    "props",
+    "render",
+    "state",
+    "error",
+    "placeholder",
+    "i18n",
+    "style",
+  ]) {
+    const source =
+      layer === "handlers"
+        ? "export const save = ({ services: { products } }) => () => products.save();"
+        : "export default ({ services: { products } }) => products;";
+
+    const layerFile = `${directory}/${layer}.ts`;
+
+    write(layerFile, source);
+    const found = fileProblems(root, path.join(root, layerFile));
+
+    assert.equal(found.length, 1, layer);
+    assert.match(
+      found[0].message,
+      /only async\.ts reads services.*async: \{ name \}.*routes.data/,
+    );
+    write(layerFile, "export default () => null;");
+  }
+
+  write(
+    `${directory}/props/index.ts`,
+    "export default (input) => input.services.products;",
+  );
+  assert.match(
+    fileProblems(root, path.join(root, directory, "props/index.ts"))[0].message,
+    /only async\.ts reads services/,
+  );
+  write(
+    `${directory}/props/index.ts`,
+    "export default () => ({ services: 'a plain property' });",
+  );
+  assert.deepEqual(
+    fileProblems(root, path.join(root, directory, "props/index.ts")),
+    [],
+  );
+};
+
+test(
+  "folder checks require promise reads and keep service access in async.ts",
+  checkBoundaries,
+);
+
+module.exports.checkBoundaries = checkBoundaries;
+
+const checkTypes = () => {
+  const directory = "components/typed-boundary";
+  const read = `${directory}/async.ts`;
+  const layer = `${directory}/state.ts`;
+
+  write(`${directory}/render.tsx`, "export default () => null;");
+  write(
+    "services/accounts/index.ts",
+    "export const current = () => () => Promise.resolve('ready');",
+  );
+  write("services/accounts/constants.ts", "export const TIMEOUT = 100;");
+  write("services/accounts/types.ts", "export type Account = string;");
+  write(
+    read,
+    "export default ({ services: { accounts: { current } } }) => current();",
+  );
+  assert.deepEqual(fileProblems(root, path.join(root, read)), []);
+
+  write(
+    "helpers/accounts.ts",
+    'export { current as load } from "../services/accounts";',
+  );
+  write("helpers/re-export.ts", 'export * from "./accounts";');
+  write(
+    "helpers/namespace.ts",
+    'export * as accounts from "../services/accounts";',
+  );
+  write(
+    "helpers/default.ts",
+    'export { current as default } from "../services/accounts";',
+  );
+  write(
+    "services/accounts/helpers/format.ts",
+    "export const format = (value: string) => value;",
+  );
+
+  for (const imported of [
+    'import { current } from "@/services/accounts";',
+    'import { current as load } from "../../services/accounts";',
+    'import * as accounts from "@/services/accounts";',
+    'import { load } from "@/helpers/accounts";',
+    'import { load as read } from "../../helpers/re-export";',
+    'import * as accounts from "@/helpers/re-export";',
+    'import load from "@/helpers/default";',
+    'import { accounts } from "@/helpers/namespace";',
+    'import * as facade from "@/helpers/namespace";',
+  ]) {
+    write(layer, `${imported} export default () => ({});`);
+    assert.match(
+      fileProblems(root, path.join(root, layer))[0]?.message ?? "",
+      /only async\.ts reads services/,
+      imported,
+    );
+  }
+
+  for (const imported of [
+    'import type { Account } from "@/services/accounts/types";',
+    'import { TIMEOUT } from "@/services/accounts/constants";',
+    'import { type current } from "@/services/accounts";',
+    'import type { load } from "@/helpers/accounts";',
+    'import { format } from "@/services/accounts/helpers/format";',
+  ]) {
+    write(layer, `${imported} export default () => ({});`);
+    assert.deepEqual(fileProblems(root, path.join(root, layer)), [], imported);
+  }
+
+  for (const source of [
+    "export default (input) => { const read = (input) => input.services; return read({ services: 'local' }); };",
+    "export default (input) => [1].map((input) => input.services);",
+  ]) {
+    write(layer, source);
+    assert.deepEqual(fileProblems(root, path.join(root, layer)), [], source);
+  }
+
+  for (const source of [
+    "export default (input) => input.services.accounts;",
+    "export default (input) => input['services'].accounts;",
+    "export default (input) => { const read = () => input.services.accounts; return read(); };",
+  ]) {
+    write(layer, source);
+    assert.match(
+      fileProblems(root, path.join(root, layer))[0]?.message ?? "",
+      /only async\.ts reads services/,
+      source,
+    );
+  }
+};
+
+test(
+  "return types accept delegated service promises and layer imports exclude service operations",
+  checkTypes,
+);
+
+module.exports.checkTypes = checkTypes;
+
+const checkDynamicImports = () => {
+  const directory = "components/dynamic-boundary";
+  const handler = `${directory}/handlers.ts`;
+  const read = `${directory}/async.ts`;
+
+  write(`${directory}/render.tsx`, "export default () => null;");
+  write(
+    "services/dynamic/index.ts",
+    "export const current = () => () => Promise.resolve('ready');",
+  );
+  write("services/dynamic/constants.ts", "export const TIMEOUT = 100;");
+  write(
+    "services/dynamic/helpers/format.ts",
+    "export const format = (value: string) => value;",
+  );
+  write("helpers/dynamic.ts", 'export { current } from "../services/dynamic";');
+
+  for (const specifier of [
+    '"@/services/dynamic"',
+    '"../../services/dynamic"',
+    '"@/helpers/dynamic"',
+    "`@/services/dynamic`",
+    "`../../services/dynamic`",
+    "`@/helpers/dynamic`",
+  ]) {
+    write(
+      handler,
+      `export const load = () => async () => { const operations = await import(${specifier}); return operations.current(); };`,
+    );
+    const found = fileProblems(root, path.join(root, handler));
+
+    assert.equal(found.length, 1, specifier);
+    assert.match(found[0].message, /only async\.ts reads services/, specifier);
+  }
+
+  write(
+    read,
+    'export default async () => { const { current } = await import("@/services/dynamic"); return current(); };',
+  );
+  assert.deepEqual(fileProblems(root, path.join(root, read)), []);
+
+  for (const specifier of [
+    '"@/services/dynamic/constants"',
+    '"@/services/dynamic/helpers/format"',
+    '"@/missing"',
+    "specifier",
+    "`@/services/${name}`",
+  ]) {
+    write(
+      handler,
+      `const specifier = "@/services/dynamic", name = "dynamic"; export const load = () => async () => import(${specifier});`,
+    );
+    assert.deepEqual(
+      fileProblems(root, path.join(root, handler)),
+      [],
+      specifier,
+    );
+  }
+};
+
+test(
+  "literal dynamic imports keep service operations in the async layer",
+  checkDynamicImports,
+);
+
+module.exports.checkDynamicImports = checkDynamicImports;
+
+const checkShared = () => {
+  const {
+    CHECKED_LAYERS,
+    checkFile,
+    inspectFiles,
+    readFiles,
+  } = require("./folders.cjs");
+
+  write("components/shared-valid/render.tsx", "export default () => null;");
+  write(
+    "components/shared-valid/async.ts",
+    "export default ({ services: { accounts: { current } } }) => current();",
+  );
+  write("components/shared-invalid/render.tsx", "export default () => null;");
+  write(
+    "components/shared-invalid/async.ts",
+    "export default (): Promise<string> | string => Math.random() ? Promise.resolve('ready') : 'ready';",
+  );
+  write(
+    "components/shared-invalid/props.ts",
+    "export default (input) => input.services.accounts;",
+  );
+  write(
+    "components/shared-invalid/handlers.ts",
+    'import { load } from "@/helpers/re-export"; export const read = () => load();',
+  );
+  write("components/shared-dynamic/render.tsx", "export default () => null;");
+  write(
+    "components/shared-dynamic/handlers.ts",
+    'export const read = () => import("@/services/accounts");',
+  );
+
+  const files = CHECKED_LAYERS.flatMap(readFiles.bind(undefined, root));
+  const individual = files.flatMap(checkFile.bind(undefined, root, undefined));
+  const shared = inspectFiles(root, files);
+
+  assert.ok(shared.some(namesPromise));
+  assert.ok(shared.some(namesService));
+  assert.deepEqual(shared, individual);
+  assert.deepEqual(inspectFiles(root, files), individual);
+
+  write(
+    "components/shared-invalid/async.ts",
+    "export default async () => 'ready';",
+  );
+  write("components/shared-invalid/props.ts", "export default () => ({});");
+
+  assert.deepEqual(
+    inspectFiles(root, files),
+    files.flatMap(checkFile.bind(undefined, root, undefined)),
+  );
+};
+
+const namesPromise = ({ message }) =>
+  message.includes("a read must return a promise");
+
+const namesService = ({ message }) =>
+  message.includes("only async.ts reads services");
+
+test(
+  "one compiler program preserves every per-file diagnostic and read changed sources",
+  checkShared,
+);
+
+module.exports.checkShared = checkShared;
+
+module.exports.namesPromise = namesPromise;
+
+module.exports.namesService = namesService;
+
+const putOption = (directory, relative, text) => {
+  const file = path.join(directory, relative);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, text);
+};
+
+const createOptions = (context) => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), "framework-options-"));
+  context.after(
+    rmSync.bind(undefined, directory, { force: true, recursive: true }),
+  );
+
+  for (const slice of ["i18n/locale", "style/skin"])
+    putOption(
+      directory,
+      `store/slices/settings/${slice}/options.ts`,
+      readFileSync(
+        path.resolve(
+          __dirname,
+          `../../src/store/slices/settings/${slice}/options.ts`,
+        ),
+        "utf8",
+      ),
+    );
+
+  return directory;
+};
+
+const verifyUnknownLocale = (context) => {
+  const directory = createOptions(context);
+  putOption(directory, "components/probe/i18n/fr-fr.json", "{}");
+  const found = require("./folders.cjs").checkNames(directory);
+
+  assert.equal(found.length, 1);
+  assert.equal(found[0].file, "components/probe/i18n/fr-fr.json");
+  assert.match(
+    found[0].message,
+    /fr-FR.*store\/slices\/settings\/i18n\/locale\/options.ts/,
+  );
+  assert.ok(problems(directory).some(matchesProblem.bind(undefined, found[0])));
+  assert.ok(
+    problemsIn(directory, []).some(matchesProblem.bind(undefined, found[0])),
+  );
+};
+
+const matchesProblem = (expected, actual) =>
+  expected.file === actual.file && expected.message === actual.message;
+
+test(
+  "an unlisted language diagnostic names its file and the canonical list",
+  verifyUnknownLocale,
+);
+
+const verifyUnknownSkin = (context) => {
+  const directory = createOptions(context);
+  mkdirSync(path.join(directory, "components/probe/style/skins/misspelled"), {
+    recursive: true,
+  });
+  const found = require("./folders.cjs").checkNames(directory);
+
+  assert.equal(found.length, 1);
+  assert.equal(found[0].file, "components/probe/style/skins/misspelled");
+  assert.match(
+    found[0].message,
+    /misspelled.*store\/slices\/settings\/style\/skin\/options.ts/,
+  );
+  assert.ok(problems(directory).some(matchesProblem.bind(undefined, found[0])));
+};
+
+test(
+  "an unlisted skin folder is rejected even without an index",
+  verifyUnknownSkin,
+);
+
+const verifyListedOptions = (context) => {
+  const directory = createOptions(context);
+
+  const locales = require(
+    path.resolve(
+      __dirname,
+      "../../src/store/slices/settings/i18n/locale/options.ts",
+    ),
+  ).default;
+  const skins = require(
+    path.resolve(
+      __dirname,
+      "../../src/store/slices/settings/style/skin/options.ts",
+    ),
+  ).default;
+
+  for (const locale of locales)
+    putOption(
+      directory,
+      `components/probe/i18n/${locale.toLowerCase()}.json`,
+      "{}",
+    );
+
+  for (const skin of skins)
+    putOption(
+      directory,
+      `components/probe/style/skins/${skin}/index.ts`,
+      'export default "";',
+    );
+
+  assert.deepEqual(require("./folders.cjs").checkNames(directory), []);
+  putOption(directory, "components/probe/i18n/not_a_locale.json", "{}");
+  assert.match(
+    require("./folders.cjs").checkNames(directory)[0].message,
+    /not_a_locale/,
+  );
+};
+
+test(
+  "listed names pass and a malformed locale receives the same diagnostic",
+  verifyListedOptions,
+);
+
+module.exports.createOptions = createOptions;
+
+module.exports.matchesProblem = matchesProblem;
+
+module.exports.putOption = putOption;
+
+module.exports.verifyListedOptions = verifyListedOptions;
+
+module.exports.verifyUnknownLocale = verifyUnknownLocale;
+
+module.exports.verifyUnknownSkin = verifyUnknownSkin;
+
+const verifyFormCollision = () => {
+  const directory = "components/form-collision";
+
+  for (const name of ["first-name", "first--name"]) {
+    write(
+      `${directory}/forms/${name}/index.ts`,
+      'export default { name: "" };',
+    );
+    write(`${directory}/forms/${name}/schema.ts`, "export default schema;");
+  }
+
+  assert.throws(listForms.bind(undefined, path.join(root, directory)), {
+    message: /forms\/first--name.*forms\/first-name.*firstName/,
+  });
+};
+
+module.exports.verifyFormCollision = verifyFormCollision;
+
+test(
+  "form discovery rejects both folders with the same identifier",
+  verifyFormCollision,
+);

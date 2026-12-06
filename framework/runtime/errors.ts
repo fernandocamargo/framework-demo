@@ -1,0 +1,200 @@
+import { UNSTABLE_ToastQueue } from "react-aria-components";
+import type { FallbackProps } from "react-error-boundary";
+import { isRouteErrorResponse } from "react-router";
+
+import type { Details, Failure, Failures, Info, Part } from "./types.ts";
+
+export type {
+  Details,
+  Failure,
+  Failures,
+  Info,
+  Observers,
+  Part,
+  Surface,
+} from "./types.ts";
+
+/** A thrown value as an Error, whatever was thrown. */
+export const toError = (thrown: FallbackProps["error"]) =>
+  thrown instanceof Error
+    ? thrown
+    : new Error(
+        isRouteErrorResponse(thrown)
+          ? `${thrown.status} ${thrown.statusText || "Route failed"}`
+          : String(thrown).replace(
+              /^\[object Object\]$/,
+              "An object was thrown",
+            ),
+        { cause: thrown },
+      );
+
+export const isObject = (value: unknown): value is object =>
+  typeof value === "object" && value !== null;
+
+export const isText = (value: unknown): value is string =>
+  typeof value === "string";
+
+/**
+ * The key under which the framework notes, on the error itself and out of sight, which part it came
+ * from: the error stays the same object, so a consumer's own error types still hold.
+ */
+export const PART = Symbol.for("framework.part");
+
+/** The originating read folder, even when an ancestor handles its failure. */
+export const FOLDER = Symbol.for("framework.folder");
+
+export const ORIGIN = Symbol.for("framework.origin");
+
+export const mark = (
+  part: Part,
+  error: FallbackProps["error"],
+  folder?: string,
+) => {
+  if (error instanceof Error && Object.isExtensible(error)) {
+    Object.defineProperty(error, PART, { configurable: true, value: part });
+
+    if (folder)
+      Object.defineProperty(error, FOLDER, {
+        configurable: true,
+        value: folder,
+      });
+  }
+
+  return error;
+};
+
+/** Notes which part an error came from, and rejects with that same error. */
+export function markFailure(part: Part, error: FallbackProps["error"]): never {
+  throw mark(part, error);
+}
+
+/** Which part an error came from, when the framework saw it fail; none for an error thrown while rendering. */
+export function partOf(error: FallbackProps["error"]) {
+  return error instanceof Error &&
+    PART in error &&
+    (error[PART] === "read" || error[PART] === "write")
+    ? error[PART]
+    : undefined;
+}
+
+export class Dispatch extends EventTarget {
+  declare addEventListener: Failures["addEventListener"];
+  declare removeEventListener: Failures["removeEventListener"];
+}
+
+export const failures = new Dispatch();
+
+export const toasts = new UNSTABLE_ToastQueue<Error>({ maxVisibleToasts: 3 });
+
+export const REPORTED = Symbol.for("framework.reported");
+
+export const snapshot = () => ({});
+
+export const notify = ({ detail: { error, handled, surface } }: Failure) => {
+  if (
+    ["chart", "read", "render", "write"].includes(surface) ||
+    (surface === "handler" && handled)
+  )
+    toasts.add(error, { timeout: 8000 });
+};
+
+failures.addEventListener("failure", notify);
+
+export const respond = (cause: unknown) => {
+  if (!isRouteErrorResponse(cause)) return undefined;
+
+  const data: unknown = cause.data;
+
+  return { data, status: cause.status, statusText: cause.statusText };
+};
+
+export const report = (
+  cause: unknown,
+  detail: Partial<Omit<Failure["detail"], "error">> = {},
+) => {
+  if (isObject(cause) && REPORTED in cause) return;
+
+  const error = toError(cause);
+
+  if (REPORTED in error) return;
+
+  if (isRouteErrorResponse(cause) && Object.isExtensible(cause))
+    Object.defineProperty(cause, REPORTED, { value: true });
+
+  const origin = inspect(error);
+  Reflect.deleteProperty(error, ORIGIN);
+
+  // shortcut: Non-extensible errors cannot carry the delivery mark. Change the tracking rule before supporting them.
+  if (Object.isExtensible(error))
+    Object.defineProperty(error, REPORTED, { value: true });
+
+  failures.dispatchEvent(
+    new CustomEvent("failure", {
+      detail: {
+        error,
+        handled: true,
+        ...respond(cause),
+        ...detail,
+        folder: origin.folder ?? read(error) ?? detail.folder,
+        snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,
+        surface: origin.surface ?? detail.surface ?? partOf(error) ?? "render",
+      },
+    }),
+  );
+};
+
+/** React returns the boundary's props, including the framework's snapshot callback. */
+export const contains = (value: unknown): value is Details =>
+  typeof value === "object" &&
+  value !== null &&
+  (!("folder" in value) ||
+    value.folder === undefined ||
+    typeof value.folder === "string") &&
+  (!("snapshot" in value) ||
+    value.snapshot === undefined ||
+    typeof value.snapshot === "function") &&
+  (!("surface" in value) ||
+    value.surface === undefined ||
+    value.surface === "chart");
+
+export const describe = ({ errorBoundary }: Info): Details =>
+  contains(errorBoundary?.props) ? errorBoundary.props : {};
+
+export const locate = (info: Info) => describe(info).folder;
+
+export const capture = (info: Info) => describe(info).snapshot;
+
+export const caught = (cause: unknown, info: Info = {}) =>
+  report(cause, {
+    componentStack: info.componentStack,
+    folder: locate(info),
+    handled: true,
+    snapshot: capture(info),
+  });
+
+export const uncaught = (
+  cause: unknown,
+  info: { componentStack?: null | string } = {},
+) => report(cause, { componentStack: info.componentStack, handled: false });
+
+export const callbacks = { onCaughtError: caught, onUncaughtError: uncaught };
+
+export const read = (cause: unknown) =>
+  isObject(cause) && FOLDER in cause && isText(cause[FOLDER])
+    ? cause[FOLDER]
+    : undefined;
+
+/** Initial actor errors carry their detail until React reports them after rendering. */
+export const note = (cause: unknown, detail: Details) => {
+  if (
+    cause instanceof Error &&
+    Object.isExtensible(cause) &&
+    !(REPORTED in cause)
+  )
+    Object.defineProperty(cause, ORIGIN, { configurable: true, value: detail });
+};
+
+export const inspect = (cause: unknown): Details =>
+  isObject(cause) && ORIGIN in cause && contains(cause[ORIGIN])
+    ? cause[ORIGIN]
+    : {};

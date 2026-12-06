@@ -1,0 +1,139 @@
+import type { Mutation, Query } from "@tanstack/query-core";
+
+import { failures, partOf, report } from "./errors";
+import type { Failure, SnapshotRouter as Router } from "./types.ts";
+
+export type { SnapshotRouter as Router } from "./types.ts";
+
+export const omit = <Value>(key: string, value: Value) => {
+  if (/(?:tokens?|password|authorization|cookies?|secret)$/i.test(key))
+    return undefined;
+
+  if (value instanceof Error)
+    return {
+      message: value.message,
+      name: value.name,
+      stack: value.stack,
+    };
+
+  return value;
+};
+
+export const sanitize = async <Value>(value: Value) => {
+  const { formatJson } = await import("effect/Formatter");
+  const { decodeUnknownSync, JsonObject } = await import("effect/Schema");
+
+  return decodeUnknownSync(JsonObject)(JSON.parse(formatJson(value), omit));
+};
+
+export const describe = ({ queryKey, state: { error, status } }: Query) => ({
+  error: omit("", error),
+  key: queryKey,
+  status,
+});
+
+export const summarize = ({
+  options: { mutationKey },
+  state: { error, status },
+}: Mutation) => ({ error: omit("", error), key: mutationKey, status });
+
+export const read = async () => {
+  const [{ queries }, { store }] = await Promise.all([
+    import("./queries"),
+    import("./session"),
+  ]);
+
+  return {
+    reads: queries.getQueryCache().getAll().map(describe),
+    session: store.getState(),
+    writes: queries.getMutationCache().getAll().map(summarize),
+  };
+};
+
+export const complete = async (previous: Failure["detail"]["snapshot"]) =>
+  sanitize(Object.assign({}, await read(), await previous()));
+
+export const capture = ({ detail }: Failure) => {
+  detail.snapshot = complete.bind(undefined, detail.snapshot);
+};
+
+export const redact = (search: string) => {
+  const parameters = new URLSearchParams(search);
+
+  // Keep the keys stable while deleting parameters.
+  const keys = [...parameters.keys()];
+
+  for (const key of keys) {
+    if (/(?:tokens?|password|authorization|cookies?|secret)$/i.test(key))
+      parameters.delete(key);
+  }
+
+  const text = parameters.toString();
+
+  return text ? `?${text}` : "";
+};
+
+export const locate = (location: Router["state"]["location"]) => ({
+  hash: location.hash,
+  key: location.key,
+  pathname: location.pathname,
+  search: redact(location.search),
+});
+
+export const navigate = (router: Router) => ({
+  router: {
+    location: locate(router.state.location),
+    navigation: {
+      location: router.state.navigation.location
+        ? locate(router.state.navigation.location)
+        : null,
+      state: router.state.navigation.state,
+    },
+  },
+});
+
+export const include = async (
+  router: Router,
+  previous: Failure["detail"]["snapshot"],
+) => Object.assign({}, await previous(), navigate(router));
+
+export const extend = (router: Router, { detail }: Failure) => {
+  detail.snapshot = include.bind(undefined, router, detail.snapshot);
+};
+
+/** The platform owns the listener and React owns its subscription lifetime. */
+export const subscribe = (router: Router, _receive: () => void) => {
+  const listener = extend.bind(undefined, router);
+  failures.addEventListener("failure", listener, true);
+
+  const unsubscribe = router.subscribe(recover.bind(undefined, router));
+  recover(router, router.state);
+
+  return close.bind(undefined, listener, unsubscribe);
+};
+
+export const ignore = () => undefined;
+
+export const recover = (
+  router: Router,
+  { errors, initialized, navigation }: Router["state"],
+) => {
+  if (!initialized || navigation.state !== "idle") return;
+
+  for (const [folder, error] of Object.entries(errors ?? {})) {
+    report(error, {
+      folder: folder.startsWith("components/") ? folder : undefined,
+      handled: true,
+      snapshot: navigate.bind(undefined, router),
+      surface: partOf(error) ?? "route",
+    });
+  }
+};
+
+export const close = (
+  listener: (event: Failure) => void,
+  unsubscribe: () => void,
+) => {
+  failures.removeEventListener("failure", listener, true);
+  unsubscribe();
+};

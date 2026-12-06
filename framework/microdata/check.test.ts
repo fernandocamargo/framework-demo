@@ -1,13 +1,15 @@
-import { checkMicrodata, type Vocabulary } from './check';
-import vocabulary from './vocabulary.json';
+import { checkMicrodata } from "./check";
+import type { Vocabulary } from "./types.ts";
+import vocabulary from "./vocabulary.json";
 
-const check = (html: string) => {
-  const root = document.createElement('div');
+export const check = (html: string) => {
+  const root = document.createElement("div");
   root.innerHTML = html;
-  return checkMicrodata(vocabulary as Vocabulary, root);
+
+  return checkMicrodata(vocabulary satisfies Vocabulary, root);
 };
 
-test('a product, its offer and its rating, as schema.org names them, are right', () => {
+test("a product, its offer and its rating, as schema.org names them, are right", () => {
   expect(
     check(`
       <li itemscope itemtype="https://schema.org/Product">
@@ -24,7 +26,7 @@ test('a product, its offer and its rating, as schema.org names them, are right',
   ).toEqual([]);
 });
 
-test('names schema.org does not have, or a type does not take, are each said', () => {
+test("names schema.org does not have, or a type does not take, are each said", () => {
   expect(
     check(`
       <li itemscope itemtype="https://schema.org/Product">

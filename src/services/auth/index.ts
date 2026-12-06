@@ -1,44 +1,77 @@
-// The session. The client holds the tokens and refreshes them when a request meets a 401;
-// these operations are what the app's flows call.
+import {
+  expire as expireAccess,
+  read as readLab,
+  restore,
+} from "@/store/slices/lab/helpers/session";
 
-import type { Credentials } from '@/clients/dummyjson/http';
-import type { Acl, User } from 'framework';
+import { read as readPermissions } from "./helpers/permissions";
+import { isProfile, read, recover, refuse, reject } from "./helpers/profile";
+import { enter, isSignedOut, leave } from "./helpers/session";
+import type { Credentials, Profile } from "./types";
 
-/** Who is signed in, and until when the access token is good; null when nobody is. */
-export const session =
-  ({ clients: { api } }) =>
-  async () =>
-    api.session.current();
-
-/** The signed-in person's profile: who they are, from `/auth/me`, with the access token. */
 export const profile =
-  ({ clients: { api } }) =>
-  async () => {
-    const { firstName, id, image, lastName, username } = await api.get<User>('/auth/me', { auth: true });
-    return { firstName, id, image, lastName, username } satisfies User;
+  ({
+    clients: {
+      dummyjson: { get },
+    },
+  }) =>
+  async (signal?: AbortSignal) => {
+    if (isSignedOut()) return null;
+
+    return get("/auth/me", isProfile, { signal }).then(read).catch(recover);
   };
 
-/**
- * What the backend says this person may do: grants by resource, and limits. The app does not own
- * it; Root carries it to every component as `acl`. Without a session, a guest's.
- */
-export const permissions =
-  ({ clients: { api } }) =>
-  async () =>
-    api.get<Acl>('/auth/permissions', { auth: api.session.current() !== null });
+export const permissions = () => (person: null | Profile) =>
+  readPermissions(person?.role ?? "guest");
 
 export const signIn =
-  ({ clients: { api } }) =>
-  (credentials: Credentials) =>
-    api.session.signIn(credentials);
+  ({
+    clients: {
+      dummyjson: { get, post },
+    },
+  }) =>
+  async (
+    credentials: Credentials,
+    messages: { cookiesBlocked: string; refused: string },
+  ) => {
+    await post("/auth/login", {
+      ...credentials,
+      expiresInMins: readLab().settings.tokenMinutes,
+    }).catch(reject.bind(undefined, messages.refused));
 
-/** A new access token, ahead of the old one's expiry. Rejects with a `SessionError` when the session is over. */
-export const refresh =
-  ({ clients: { api } }) =>
-  () =>
-    api.session.refresh();
+    restore();
 
-export const signOut =
-  ({ clients: { api } }) =>
-  async () =>
-    api.session.signOut();
+    const person = await get("/auth/me", isProfile).catch(
+      refuse.bind(undefined, messages.cookiesBlocked),
+    );
+
+    if (person.username !== credentials.username)
+      throw new Error(messages.cookiesBlocked);
+
+    enter();
+  };
+
+export const signOut = () => () => leave();
+
+// Cookie-backed refresh handles the next simulated 401 without exposing either token.
+export const expire =
+  ({
+    services: {
+      auth: { profile },
+    },
+  }) =>
+  async () => {
+    if ((await profile()) && !isSignedOut()) expireAccess();
+  };
+
+// shortcut: logout clears both cookies, use selective revocation when the API supports it.
+export const revoke =
+  ({
+    clients: {
+      dummyjson: { post },
+    },
+  }) =>
+  async () => {
+    await post("/auth/logout", {}).catch(recover);
+    await leave();
+  };

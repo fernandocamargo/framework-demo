@@ -1,0 +1,8 @@
+{
+  "components/app/components/palette/components/list/available": "Disponível",
+  "components/app/components/palette/components/list/close": "Fechar",
+  "components/app/components/palette/components/list/field": "Pesquisar comandos",
+  "components/app/components/palette/components/list/intro": "As teclas desta tela. Comandos indisponíveis continuam na lista.",
+  "components/app/components/palette/components/list/none": "Nenhum comando encontrado.",
+  "components/app/components/palette/components/list/unavailable": "Indisponível"
+}

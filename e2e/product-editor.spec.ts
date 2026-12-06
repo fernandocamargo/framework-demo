@@ -1,0 +1,392 @@
+import { expect, test } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
+import { firstValueFrom, Subject } from "rxjs";
+
+import { mockEditor } from "./fixtures/product-editor.ts";
+import { enter } from "./fixtures/session.ts";
+
+export const prepare = ({ page }: { page: Page }) => mockEditor(page);
+
+export const rows = (page: Page) =>
+  page
+    .getByRole("list", { exact: true, name: "Products" })
+    .getByRole("listitem");
+
+export const isUpdate = (request: Request) =>
+  request.method() === "PATCH" && request.url().endsWith("/products/1");
+
+export const isCreate = (request: Request) =>
+  request.method() === "POST" && request.url().endsWith("/products/add");
+
+export const checkEditing = async ({ page }: { page: Page }) => {
+  const writing = new Subject<void>();
+  await mockEditor(page, firstValueFrom(writing));
+  await page.goto("/products?q=lamp&category=lighting&extra=keep");
+  await enter(page);
+  const row = rows(page).filter({ hasText: "Lamp A" });
+  await row.getByRole("link", { exact: true, name: "Edit" }).click();
+  await expect(page).toHaveURL(
+    /\/products\/1\/edit\?q=lamp&category=lighting&extra=keep$/,
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("Lamp A");
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("Lamp revised");
+  await editor
+    .getByRole("spinbutton", { exact: true, name: "Price" })
+    .fill("44.50");
+  const request = page.waitForRequest(isUpdate);
+  await editor
+    .getByRole("button", { exact: true, name: "Save product" })
+    .click();
+  expect((await request).postDataJSON()).toMatchObject({
+    price: 44.5,
+    title: "Lamp revised",
+  });
+  // The pending request proves that the write updates the row before its answer arrives.
+  await expect(
+    page
+      .locator('[itemtype="https://schema.org/OfferCatalog"] > ul > li')
+      .filter({ hasText: "Lamp revised" }),
+  ).toContainText("$44.50");
+  writing.next();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(
+    /\/products\?q=lamp&category=lighting&extra=keep$/,
+  );
+  await expect(rows(page).filter({ hasText: "Lamp revised" })).toContainText(
+    "$44.50",
+  );
+};
+
+export const checkValidation = async ({ page }: { page: Page }) => {
+  await page.goto("/products");
+  await enter(page);
+  await rows(page)
+    .filter({ hasText: "Lamp A" })
+    .getByRole("link", { exact: true, name: "Edit" })
+    .click();
+  const requests: Request[] = [];
+  page.on("request", requests.push.bind(requests));
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await editor.getByRole("textbox", { exact: true, name: "Title" }).fill("");
+  await editor
+    .getByRole("button", { exact: true, name: "Save product" })
+    .click();
+  await expect(editor.getByRole("alert")).toHaveText("Enter a title.");
+  expect(requests.filter(isUpdate)).toHaveLength(0);
+};
+
+export const checkDiscard = async ({ page }: { page: Page }) => {
+  await page.goto("/products/1/edit?q=lamp");
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("Unsaved lamp");
+  await editor.getByRole("button", { exact: true, name: "Close" }).click();
+
+  const question = page.getByRole("alertdialog", {
+    name: "Discard unsaved changes?",
+  });
+
+  await expect(question).toBeVisible();
+  await question.getByRole("button", { name: "Keep editing" }).click();
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("Unsaved lamp");
+  await editor
+    .getByRole("button", { exact: true, name: "Close" })
+    .evaluate((button) => button.remove());
+  await editor.getByRole("textbox", { exact: true, name: "Title" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(question).toBeVisible();
+  await question.getByRole("button", { name: "Discard changes" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/products\?q=lamp$/);
+};
+
+export const checkCreating = async ({ page }: { page: Page }) => {
+  await page.goto("/products");
+  await enter(page);
+  await page.getByRole("link", { exact: true, name: "New product" }).click();
+  await expect(page).toHaveURL(/\/products\/new$/);
+  const editor = page.getByRole("dialog", { exact: true, name: "New product" });
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("A new lamp");
+  await editor
+    .getByRole("textbox", { exact: true, name: "Description" })
+    .fill("A new reading light.");
+  await editor
+    .getByRole("combobox", { exact: true, name: "Category" })
+    .selectOption("lighting");
+  await editor
+    .getByRole("textbox", { exact: true, name: "Brand" })
+    .fill("North");
+  await editor
+    .getByRole("spinbutton", { exact: true, name: "Price" })
+    .fill("55");
+  await editor
+    .getByRole("spinbutton", { exact: true, name: "Stock" })
+    .fill("3");
+  const request = page.waitForRequest(isCreate);
+  await editor
+    .getByRole("button", { exact: true, name: "Save product" })
+    .click();
+  expect((await request).postDataJSON()).toMatchObject({
+    category: "lighting",
+    price: 55,
+    stock: 3,
+    title: "A new lamp",
+  });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(rows(page).filter({ hasText: "A new lamp" })).toBeVisible();
+};
+
+export const checkReadOnly = async ({ page }: { page: Page }) => {
+  await page.goto("/products");
+  await enter(page, "Avery (user)");
+  await expect(
+    rows(page).getByRole("link", { exact: true, name: "Edit" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { exact: true, name: "New product" }),
+  ).toHaveCount(0);
+  await page.goto("/products/1/edit");
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("Lamp A");
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toBeDisabled();
+  await expect(
+    editor.getByRole("button", { exact: true, name: "Save product" }),
+  ).toHaveCount(0);
+  await expect(editor.getByRole("note")).toContainText(
+    "You do not have permission",
+  );
+  await page.goto("/products/new");
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("button", { exact: true, name: "Save product" }),
+  ).toHaveCount(0);
+};
+
+export const checkFocus = async ({ page }: { page: Page }) => {
+  const writing = new Subject<void>();
+  await mockEditor(page, firstValueFrom(writing));
+  await page.goto("/products?q=lamp");
+  await enter(page);
+  const row = rows(page).filter({ hasText: "Lamp A" });
+
+  const add = row.getByRole("button", {
+    exact: true,
+    name: "Add one to stock",
+  });
+
+  await add.focus();
+  await page.keyboard.press("Enter");
+  await expect(add).toHaveAttribute("aria-busy", "true");
+  await expect(add).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(row.locator('[itemprop="inventoryLevel"]')).toHaveAttribute(
+    "value",
+    "1",
+  );
+  writing.next();
+  await expect(add).toHaveAttribute("aria-busy", "false");
+  await expect(add).toBeFocused();
+};
+
+export const checkFailure = async ({ page }: { page: Page }) => {
+  await mockEditor(page, Promise.resolve(), true);
+  await page.goto("/products/1/edit");
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("My unsaved lamp");
+  await editor
+    .getByRole("button", { exact: true, name: "Save product" })
+    .click();
+  await expect(editor.getByRole("alert")).toContainText("Save refused.");
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("My unsaved lamp");
+  await expect(
+    editor.getByRole("button", { exact: true, name: "Save product" }),
+  ).toBeEnabled();
+};
+
+test.beforeEach(prepare);
+
+test(
+  "an admin edits a product and sees the row change before the request completes",
+  checkEditing,
+);
+
+test("an empty title shows a problem and sends no update", checkValidation);
+
+test("unsaved changes require confirmation for Close and Escape", checkDiscard);
+
+test("an admin creates a product", checkCreating);
+
+test(
+  "a person without permission sees no edit links and receives a read-only editor",
+  checkReadOnly,
+);
+
+test(
+  "the stock add button retains keyboard focus during its write",
+  checkFocus,
+);
+
+test("a failed save retains the person's changes", checkFailure);
+
+export const observeDialog = () => {
+  const root = document.querySelector<HTMLElement>(
+    '[class~="components/root"]',
+  );
+
+  if (!root) throw new Error("Missing themed root.");
+
+  const isElement = (node: Node): node is Element =>
+    node.nodeType === Node.ELEMENT_NODE;
+
+  performance.clearMarks("product-dialog-mount");
+
+  const observer = new MutationObserver((records) => {
+    for (const record of records)
+      for (const node of Array.from(record.addedNodes))
+        if (isElement(node) && node.querySelector('[role="dialog"]'))
+          performance.mark("product-dialog-mount");
+  });
+
+  observer.observe(root, { childList: true });
+};
+
+export const countDialogs = () =>
+  performance.getEntriesByName("product-dialog-mount").length;
+
+export const checkShell = async ({ page }: { page: Page }) => {
+  await page.goto("/products?q=lamp");
+  const row = rows(page).filter({ hasText: "Lamp A" });
+  await expect(row).toBeVisible();
+  await page.evaluate(observeDialog);
+  await row.getByRole("link", { exact: true, name: "Edit" }).click();
+
+  const dialog = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await expect(
+    dialog.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("Lamp A");
+  expect(await page.evaluate(countDialogs)).toBe(1);
+  await dialog.evaluate((element) =>
+    element.setAttribute("data-instance", "retained"),
+  );
+  await row
+    .locator('a[href^="/products/1?"]')
+    .evaluate((element: HTMLAnchorElement) => element.click());
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("heading", { exact: true, name: "Lamp A" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveAttribute(
+    "data-instance",
+    "retained",
+  );
+  await row
+    .getByRole("link", { exact: true, includeHidden: true, name: "Edit" })
+    .evaluate((element: HTMLAnchorElement) => element.click());
+  await expect(
+    dialog.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveValue("Lamp A");
+  await expect(dialog).toHaveAttribute("data-instance", "retained");
+  await dialog
+    .getByRole("link", { exact: true, name: "Delete Lamp A" })
+    .click();
+  const deletion = page.getByRole("dialog", { name: "Delete Lamp A?" });
+
+  await expect(deletion).toBeVisible();
+  await expect(deletion).toHaveAttribute("data-instance", "retained");
+  await row
+    .locator('a[href^="/products/1?"]')
+    .evaluate((element: HTMLAnchorElement) => element.click());
+  await expect(
+    page.getByRole("dialog", { exact: true, name: "Lamp A" }),
+  ).toHaveAttribute("data-instance", "retained");
+  expect(await page.evaluate(countDialogs)).toBe(1);
+};
+
+export const isProductRead = (request: Request) =>
+  request.method() === "GET" &&
+  new URL(request.url()).pathname.startsWith("/api/products");
+
+export const readPath = (request: Request) =>
+  isProductRead(request) ? [new URL(request.url()).pathname] : [];
+
+export const checkReads = async ({ page }: { page: Page }) => {
+  await page.goto("/products/1/edit");
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await expect(
+    editor.getByRole("combobox", { exact: true, name: "Category" }),
+  ).toHaveValue("lighting");
+  const requests: Request[] = [];
+  page.on("request", requests.push.bind(requests));
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("Changed lamp");
+  await editor
+    .getByRole("button", { exact: true, name: "Save product" })
+    .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(requests.filter(isUpdate)).toHaveLength(1);
+  expect(requests.flatMap(readPath).sort()).toEqual([
+    "/api/products",
+    "/api/products/1",
+  ]);
+};
+
+test("one dialog mount survives editor and detail navigation", checkShell);
+
+test("one PATCH reads search and detail without categories", checkReads);

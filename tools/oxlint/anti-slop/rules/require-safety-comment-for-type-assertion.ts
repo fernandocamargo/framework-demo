@@ -2,7 +2,7 @@ import { defineRule } from "@oxlint/plugins";
 
 import type { ESTree, SourceCode } from "@oxlint/plugins";
 
-type TypeAssertion = ESTree.TSAsExpression | ESTree.TSTypeAssertion;
+import type { TypeAssertion } from "./types.ts";
 
 const DEFAULT_SAFETY_MARKERS = ["SAFETY"] as const;
 

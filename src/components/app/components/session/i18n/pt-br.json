@@ -1,0 +1,16 @@
+{
+  "components/app/components/session/admin": "Entrar como Emily (administradora)",
+  "components/app/components/session/moderator": "Entrar como Olivia (moderadora)",
+  "components/app/components/session/user": "Entrar como Avery (usuário)",
+  "components/app/components/session/guest": "Conta",
+  "components/app/components/session/signOut": "Sair",
+  "components/app/components/session/cookiesBlocked": "Os cookies de acesso estão indisponíveis. Permita os cookies da API e tente novamente.",
+  "components/app/components/session/refused": "O acesso foi recusado. Tente novamente.",
+  "components/app/components/session/failed": "Não foi possível consultar a conta: {message}",
+  "components/app/components/session/retry": "Consultar a conta novamente",
+  "components/app/components/session/password": "Senha",
+  "components/app/components/session/required": "Este campo é obrigatório.",
+  "components/app/components/session/signIn": "Entrar",
+  "components/app/components/session/title": "Entre na sua conta",
+  "components/app/components/session/username": "Nome de usuário"
+}

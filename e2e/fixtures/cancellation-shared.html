@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Shared cancellation</title>
+  </head>
+  <body>
+    <script type="module">
+      import { QueryClient, QueryObserver } from "@tanstack/react-query";
+      import { createHttp } from "../../src/helpers/http/index.ts";
+      import { isCategories } from "../../src/services/products/helpers/validation.ts";
+      export const client = createHttp({
+        baseUrl: `${location.origin}/api`,
+        wire: fetch,
+      });
+      export const read = ({ signal }) =>
+        client.get("/products/categories", isCategories, { signal });
+      export const show = (output, { status }) => {
+        output.textContent = status;
+      };
+      export const leave = (stop, button) => {
+        stop();
+        button.remove();
+      };
+      export const observe = (queries, name) => {
+        const output = document.createElement("output");
+        output.setAttribute("aria-label", name);
+        const observer = new QueryObserver(queries, {
+          queryFn: read,
+          queryKey: ["categories"],
+          retry: false,
+        });
+        const stop = observer.subscribe(show.bind(undefined, output));
+        show(output, observer.getCurrentResult());
+        const button = document.createElement("button");
+        button.textContent = `Leave ${name}`;
+        button.addEventListener("click", leave.bind(undefined, stop, button), {
+          once: true,
+        });
+        document.body.append(output, button);
+      };
+      export const start = () => {
+        const queries = new QueryClient();
+        observe(queries, "First observer");
+        observe(queries, "Second observer");
+      };
+      start();
+    </script>
+  </body>
+</html>

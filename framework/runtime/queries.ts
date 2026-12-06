@@ -1,0 +1,122 @@
+import type {
+  QueryFunctionContext,
+  QueryKey,
+  QueryMeta,
+  QueryObserverOptions,
+} from "@tanstack/query-core";
+import {
+  experimental_streamedQuery,
+  MutationCache,
+  QueryCache,
+  QueryClient,
+} from "@tanstack/query-core";
+import { Predicate } from "effect";
+
+import { mark, markFailure, report as notify } from "./errors";
+import type { Stream } from "./types.ts";
+
+export type { Stream } from "./types.ts";
+
+export { unsubscribe } from "./unsubscribe";
+
+/** Folder queries report their operation failures. The cache reports other background failures. */
+export const report = (
+  cause: Error,
+  {
+    meta,
+    queryKey,
+    state: { data },
+  }: { meta?: QueryMeta; queryKey?: QueryKey; state: { data: unknown } },
+) => {
+  mark("read", cause, locate(queryKey));
+
+  if (data !== undefined && !meta?.frameworkOperation)
+    notify(cause, { folder: locate(queryKey), surface: "read" });
+};
+
+export const reject = (cause: Error) => notify(cause, { surface: "write" });
+
+export const queries = new QueryClient({
+  mutationCache: new MutationCache({ onError: reject }),
+  queryCache: new QueryCache({ onError: report }),
+});
+
+/** The compiler replaces this marker with the imported read's query options. */
+export const identify = <Value>(
+  _source: (...parameters: never[]) => Value,
+): Value extends CallableFunction
+  ? { queryKey: QueryKey }
+  : QueryObserverOptions<Awaited<Value>> => {
+  throw new Error("identify needs the framework compiler.");
+};
+
+export const take = <Value>(_previous: null | Value, current: Value) => current;
+
+export const open = <Value>(
+  source: AsyncIterable<Value>,
+  { signal }: QueryFunctionContext,
+) => {
+  signal.throwIfAborted();
+
+  return source;
+};
+
+export const isStreaming = <Value>(
+  value: AsyncIterable<Value> | Value,
+): value is AsyncIterable<Value> =>
+  Predicate.hasProperty(value, Symbol.asyncIterator) &&
+  Predicate.isFunction(value[Symbol.asyncIterator]);
+
+export const resolve = <Value>(
+  context: QueryFunctionContext,
+  stream: Stream<Value>,
+  value: AsyncIterable<Value> | Value,
+) =>
+  isStreaming(value)
+    ? experimental_streamedQuery<Value, null | Value>({
+        initialValue: null,
+        reducer: stream.reducer ?? take,
+        refetchMode: "append",
+        streamFn: (open<Value>).bind(undefined, value),
+      })(context)
+    : value;
+
+export const run = <Value>(
+  stream: Stream<Value>,
+  load: (
+    context: QueryFunctionContext,
+  ) => Promise<AsyncIterable<Value> | Value>,
+  context: QueryFunctionContext,
+) =>
+  load(context)
+    .then((resolve<Value>).bind(undefined, context, stream))
+    .catch(markFailure.bind(undefined, "read"));
+
+export const read = <Value, Selected = null | Value>(
+  queryKey: QueryKey,
+  load: (
+    context: QueryFunctionContext,
+  ) => Promise<AsyncIterable<Value> | Value>,
+  stream: Stream<Value> = {},
+  options: {
+    meta?: QueryMeta;
+    select?: (value: null | Value) => Selected;
+  } = {},
+  live = false,
+) => {
+  const prepared = {
+    ...options,
+    queryFn: (run<Value>).bind(undefined, stream, load),
+    queryKey,
+    retry: false as const,
+  };
+
+  return live
+    ? { ...prepared, meta: { ...options.meta, frameworkLive: true } }
+    : prepared;
+};
+
+export const locate = (key: QueryKey | undefined) =>
+  key?.[0] === "framework" && key[1] === "read" && Predicate.isString(key[2])
+    ? key[2]
+    : undefined;

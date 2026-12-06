@@ -1,11 +1,8 @@
-// Vendored from ESLint Stylistic; see UPSTREAM.md and LICENSE in this directory.
-import type { ESTree, Context as RuleContext, SourceCode, Token as SyntaxToken, Comment, CreateRule, Location } from '@oxlint/plugins'
-type ASTNode = ESTree.Node
-type Token = SyntaxToken | Comment
+// Vendored from ESLint Stylistic. See upstream.md and license in this directory.
+import type { Context as RuleContext, SourceCode, CreateRule, Location } from '@oxlint/plugins'
+
 import type {
-  PaddingType,
   SelectorOption,
-  StatementMatcher,
 } from './padding-line-options.d.ts'
 import {
   isClosingBraceToken,
@@ -20,46 +17,10 @@ import {
   skipChainExpression,
 } from './padding-line-ast.ts'
 
+import type { ASTNode, Token, NodeTestObject, PolicyStatementOption, PolicyOptions } from "./types.ts";
+
 const CJS_EXPORT = /^(?:module\s*\.\s*)?exports(?:\s*\.|\s*\[|$)/u
 const CJS_IMPORT = /^require\(/u
-
-/**
- * This rule is a replica of padding-line-between-statements.
- *
- * Ideally we would want to extend the rule support typescript specific support.
- * But since not all the state is exposed by the eslint and eslint has frozen stylistic rules,
- * (see - https://eslint.org/blog/2020/05/changes-to-rules-policies for details.)
- * we are forced to re-implement the rule here.
- *
- * We have tried to keep the implementation as close as possible to the eslint implementation, to make
- * patching easier for future contributors.
- *
- * Reference rule - https://github.com/eslint/eslint/blob/main/lib/rules/padding-line-between-statements.js
- */
-
-type NodeTest = (
-  node: ASTNode,
-  sourceCode: SourceCode,
-) => boolean
-
-export interface NodeTestObject {
-  test: NodeTest
-}
-
-/**
- * A policy entry may name a caller-defined statement type (registered through
- * `createPaddingLineRule`) anywhere the upstream statement types are accepted.
- */
-export type PolicyStatementOption<Extra extends string = never> =
-  | StatementMatcher
-  | Extra
-  | [StatementMatcher | Extra, ...(StatementMatcher | Extra)[]]
-
-export type PolicyOptions<Extra extends string = never> = {
-  blankLine: PaddingType
-  prev: PolicyStatementOption<Extra>
-  next: PolicyStatementOption<Extra>
-}[]
 
 const LT = `[${Array.from(LINEBREAKS).join('')}]`
 const PADDING_LINE_SEQUENCE = new RegExp(

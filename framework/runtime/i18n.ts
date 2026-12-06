@@ -1,128 +1,203 @@
 /**
- * The i18n layer: a component folder's `i18n.ts` and its translations.
- *
- * - `i18n.ts` default-exports an object of any shape. Its leaves are ICU messages, in the
- *   source language, or functions.
- * - Translations live beside it, in `i18n/<locale>.json`: flat objects keyed by the folder's
- *   path and the message's path (`"components/catalogue/empty/title": "Nada encontrado"`), each
- *   loaded on demand, the first time a component of that folder shows in that locale.
- * - The component gets `i18n`, the same shape: a message with no arguments is its string; one
- *   with arguments or tags is a function of their values (`i18n.found({ count })`); a function
- *   leaf is called with the values and the locale's `intl`.
- * - `intl` is react-intl's, one per locale, for anything the messages do not cover
- *   (`intl.formatNumber`, `intl.formatList`, `intl.formatRelativeTime`).
- *
- * The messages of a folder in a locale are built once and shared by every instance, so a
- * component's `i18n` keeps its identity until the locale changes.
+ * A folder's messages live in the query cache, by folder and locale, as react-intl's `IntlProvider`
+ * takes them. react-intl makes the `intl`; a layer reads it with react-intl's `useIntl()`.
  */
 
-import { parse } from '@formatjs/icu-messageformat-parser';
-import { createContext } from 'react';
-import { createIntl, createIntlCache, type IntlShape } from 'react-intl';
+import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
+import { parse } from "@formatjs/icu-messageformat-parser";
+import { keepPreviousData } from "@tanstack/query-core";
+import { queryOptions } from "@tanstack/react-query";
+import type { MessageDescriptor } from "react-intl";
 
-import { hold } from './activity';
-import { report } from './pipeline';
-import { tracked } from './thenable';
+import { SOURCE_LOCALE } from "./constants.ts";
+import { queries } from "./queries";
+import type {
+  Intl,
+  Message,
+  MessageFormatter,
+  Messages,
+  MessageSource,
+  MessagesSpec,
+  Values,
+} from "./types.ts";
 
-/** The language `i18n.ts` files are written in. */
-export const SOURCE_LOCALE = 'en';
+export const messageAst = (message: Message) =>
+  Array.isArray(message) ? message : parse(message);
 
-/** What a component folder's generated module carries about its messages. */
-export type MessagesSpec = {
-  i18n?: { default?: unknown };
-  path: string;
-  translations?: Record<string, () => Promise<{ default: Record<string, string> }>>;
+export const format = (intl: Intl, message: MessageFormatter, values: never) =>
+  message(values, intl);
+
+export const render = (
+  intl: Intl,
+  descriptor: MessageDescriptor,
+  values?: Values,
+) => intl.formatMessage(descriptor, values);
+
+export const hasArguments = (element: MessageFormatElement) =>
+  element.type !== 0;
+
+export const collect = (
+  translated: Record<string, Message>,
+  path: string,
+  [key, value]: [string, MessageSource[string]],
+): [string, MessageFormatElement[]][] => {
+  const id = `${path}/${key}`;
+
+  if (value instanceof Function) return [];
+
+  if (!Array.isArray(value) && value instanceof Object)
+    return Object.entries(value).flatMap(
+      collect.bind(undefined, translated, id),
+    );
+  const translation = messageAst(translated[id] ?? value);
+
+  // An empty translation falls back to the source, including precompiled empty ASTs, so react-intl
+  // finds every id and reports no missing message.
+  const message = translation.length ? translation : messageAst(value);
+
+  return message.length ? [[id, message]] : [];
 };
 
-/** The locale being shown. Only components that read it subscribe, so the others never re-render for it. */
-export const LocaleContext = createContext<string>(SOURCE_LOCALE);
-LocaleContext.displayName = 'Locale';
+export const describe = (
+  intl: Intl,
+  path: string,
+  [key, value]: [string, MessageSource[string]],
+): [string, Messages[string]] => {
+  const id = `${path}/${key}`;
 
-const cache = createIntlCache();
-/** Per locale, every message of the folders loaded so far, by id. react-intl reads it at call time. */
-const catalogs = new Map<string, Record<string, string>>();
-const intls = new Map<string, IntlShape>();
+  if (value instanceof Function)
+    return [key, format.bind(undefined, intl, value)];
 
-/** react-intl's `intl` for a locale: one per locale, so it keeps its identity. */
-export function intlFor(locale: string): IntlShape {
-  let intl = intls.get(locale);
-  if (!intl) {
-    const messages: Record<string, string> = {};
-    catalogs.set(locale, messages);
-    intl = createIntl({ defaultLocale: SOURCE_LOCALE, locale, messages }, cache);
-    intls.set(locale, intl);
-  }
-  return intl;
+  if (!Array.isArray(value) && value instanceof Object)
+    return [key, walk(intl, id, value)];
+  const source = messageAst(value);
+  const descriptor = { defaultMessage: source.length ? source : undefined, id };
+
+  return [
+    key,
+    source.some(hasArguments)
+      ? render.bind(undefined, intl, descriptor)
+      : intl.formatMessage(descriptor),
+  ];
+};
+
+export const walk = (
+  intl: Intl,
+  path: string,
+  source: MessageSource,
+): Messages =>
+  Object.fromEntries(
+    Object.entries(source).map(describe.bind(undefined, intl, path)),
+  );
+
+/**
+ * A folder's messages for a locale, as react-intl's `IntlProvider` takes them: flat ids, the
+ * folder's only, each a translation or else the source.
+ */
+export function flatten(
+  spec: MessagesSpec,
+  locale: string,
+  translated: Record<string, Message> = {},
+) {
+  const messages = Object.fromEntries(
+    Object.entries(spec.i18n?.default ?? {}).flatMap(
+      collect.bind(undefined, translated, spec.path),
+    ),
+  );
+
+  return { defaultLocale: SOURCE_LOCALE, locale, messages };
 }
 
-/** Whether an ICU message takes values: an argument, a plural, a tag. */
-const takesValues = (message: string) => parse(message).some((element) => element.type !== 0);
+/** The folder's `i18n` for a layer: its source's shape, formatted by react-intl's `intl`. */
+export const translate = (spec: MessagesSpec, intl: Intl) =>
+  walk(intl, spec.path, spec.i18n?.default ?? {});
 
-type Tree = { [key: string]: unknown };
+export const read = (module: { default: Record<string, Message> }) =>
+  module.default;
 
-/** A folder's messages, built at once from its translations: what `loadMessages` resolves to. */
-export function build(spec: MessagesSpec, translated: Record<string, string>, intl: IntlShape): Tree {
-  const catalog = catalogs.get(intl.locale) ?? {};
-  const walk = (node: Tree, at: string[]): Tree =>
-    Object.fromEntries(
-      Object.entries(node).map(([key, value]) => {
-        const id = `${spec.path}/${[...at, key].join('/')}`;
-        if (typeof value === 'function')
-          return [key, (values?: unknown) => (value as (values: unknown, intl: IntlShape) => unknown)(values, intl)];
-        if (value && typeof value === 'object') return [key, walk(value as Tree, [...at, key])];
-        const source = String(value);
-        catalog[id] = translated[id] ?? source;
-        // Whether a message is a string or a function of values is the source's, as its type is.
-        return [
-          key,
-          takesValues(source)
-            ? (values?: Record<string, unknown>) => intl.formatMessage({ defaultMessage: source, id }, values as never)
-            : intl.formatMessage({ defaultMessage: source, id }),
-        ];
-      }),
-    );
-  return walk((spec.i18n?.default ?? {}) as Tree, []);
-}
+export const recover = (): Record<string, Message> => ({});
 
-const loaded = new Map<string, Promise<Tree>>();
+/** The file a locale's messages come from: its region's, else its language's; none for the source. */
+export function fileOf(spec: MessagesSpec, locale: string) {
+  const language = locale.split("-")[0] ?? locale;
 
-/** Under the dev server: a folder's messages are built again, from its `i18n.ts` as it is now. */
-export function forgetMessages(path: string) {
-  for (const key of loaded.keys()) if (key.startsWith(`${path}\0`)) loaded.delete(key);
+  return locale === SOURCE_LOCALE
+    ? undefined
+    : (spec.translations?.[locale] ?? spec.translations?.[language]);
 }
 
 /**
- * A folder's messages in a locale, built once: `pt-BR` reads `i18n/pt-BR.json`, or `i18n/pt.json`
- * when there is no file for the region; the source locale, or one with no file, shows the source.
- * Counted as pending for `whenIdle()` while its file loads.
+ * The source's messages in place of a translation that failed to load, marked so its query is stale
+ * at once: the next use of that locale loads the translation again.
  */
-export function loadMessages(spec: MessagesSpec, locale: string): Promise<Tree> {
-  const key = `${spec.path}\0${locale}`;
-  let messages = loaded.get(key);
-  if (!messages) {
-    const language = locale.split('-')[0] ?? locale;
-
-    const file = locale === SOURCE_LOCALE ? undefined : (spec.translations?.[locale] ?? spec.translations?.[language]);
-
-    const translated = file
-      ? Promise.resolve()
-          .then(file)
-          .then((module) => module.default)
-          .catch((error) => {
-            report(error, { during: locale, layer: 'i18n', path: spec.path });
-
-            return {};
-          })
-      : Promise.resolve({});
-
-    messages = tracked(hold(translated.then((words) => build(spec, words, intlFor(locale)))));
-    loaded.set(key, messages);
-  }
-
-  return messages;
+export function fallBack(spec: MessagesSpec, locale: string) {
+  return { ...flatten(spec, locale), fallback: true };
 }
 
-/** Settle every folder's messages before publishing a new locale to the page. */
-export async function preloadMessages(specs: readonly MessagesSpec[], locale: string): Promise<void> {
-  await Promise.all(specs.map((spec) => loadMessages(spec, locale)));
+export function load(spec: MessagesSpec, locale: string) {
+  const file = fileOf(spec, locale);
+
+  return file
+    ? Promise.resolve()
+        .then(file)
+        .then(read)
+        .then(
+          flatten.bind(undefined, spec, locale),
+          fallBack.bind(undefined, spec, locale),
+        )
+    : flatten(spec, locale);
 }
+
+/** Messages are fresh for good, except a fallback, which the next use loads again. */
+export function decideStaleTime(query: { state: { data: unknown } }) {
+  const loaded = query.state.data;
+
+  return loaded instanceof Object && "fallback" in loaded ? 0 : Infinity;
+}
+
+/** A translation a folder imported with its first load: its region's, else its language's. */
+export function loadedOf(spec: MessagesSpec, locale: string) {
+  const language = locale.split("-")[0] ?? locale;
+
+  return spec.loaded?.[locale] ?? spec.loaded?.[language];
+}
+
+/** The messages a render can read without suspending: the source's, or a translation already imported. */
+export function initialOf(spec: MessagesSpec, locale: string) {
+  if (!fileOf(spec, locale)) return flatten.bind(undefined, spec, locale, {});
+  const loaded = loadedOf(spec, locale);
+
+  return loaded
+    ? flatten.bind(undefined, spec, locale, read(loaded))
+    : undefined;
+}
+
+// Messages with no file to load, the source's, and messages a folder imported with its first load
+// are the query's initial data, built synchronously, so a render reads them without suspending; only
+// a translation's file still to load makes a render wait.
+export const query = (spec: MessagesSpec, locale: string) =>
+  queryOptions({
+    initialData: initialOf(spec, locale),
+    queryFn: load.bind(undefined, spec, locale),
+    queryKey: ["framework", "messages", spec.path, locale],
+    retry: false,
+    staleTime: decideStaleTime,
+  });
+
+// The messages a placeholder shows. Its boundary stays mounted across a switch and reads them with
+// TanStack Query's previous data, so on a locale not loaded yet the placeholder keeps the messages it
+// showed. With none shown yet there is no data, and the placeholder waits for
+// its messages, reading them itself. The observer publishes arriving messages normally.
+export const show = (spec: MessagesSpec, locale: string) =>
+  queryOptions({
+    ...query(spec, locale),
+    placeholderData: keepPreviousData,
+  });
+
+/** A hot update of a folder's messages: every locale it holds loads again from the updated spec. */
+export const refresh = (spec: MessagesSpec) =>
+  queries.refetchQueries({ queryKey: ["framework", "messages", spec.path] });
+
+/** A hot update removes only this folder's messages, across its loaded locales. */
+export const remove = (path: string) =>
+  queries.removeQueries({ queryKey: ["framework", "messages", path] });

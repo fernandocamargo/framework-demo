@@ -1,0 +1,18 @@
+{
+  "components/app/routes/products/title": "Produtos",
+  "components/app/routes/products/summary": "{count, plural, one {# produto} other {# produtos}}{filter, select, q { com “{q}”} category { em {category}} both { com “{q}” em {category}} other {}}",
+  "components/app/routes/products/list": "Produtos",
+  "components/app/routes/products/empty/clear": "Limpar os filtros",
+  "components/app/routes/products/empty/narrowed": "Nenhum produto atende a estes filtros.",
+  "components/app/routes/products/empty/none": "O catálogo está vazio.",
+  "components/app/routes/products/paging/label": "Páginas",
+  "components/app/routes/products/paging/previous": "Anterior",
+  "components/app/routes/products/paging/next": "Próxima",
+  "components/app/routes/products/paging/page": "Página {page, number} de {pages, number}",
+  "components/app/routes/products/loading": "Lendo o catálogo…",
+  "components/app/routes/products/failed/message": "Não foi possível ler o catálogo: {message}",
+  "components/app/routes/products/failed/retry": "Tentar de novo",
+  "components/app/routes/products/keys/search": "Pesquisar no catálogo",
+  "components/app/routes/products/keys/next": "Próxima página",
+  "components/app/routes/products/keys/previous": "Página anterior"
+}
