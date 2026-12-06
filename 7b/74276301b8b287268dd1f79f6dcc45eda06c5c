@@ -1,0 +1,19 @@
+public/explainer/index.html
+  s_2e1e73c861ea94::t_5a9b07d85596ee 1-5,7-19,22,24-26,28-40,42-49,51-69,71-81,83-90,92-119,121-177,181-307,309-340,342-887,936-937
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7b74276301b8b287268dd1f79f6dcc45eda06c5c",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
