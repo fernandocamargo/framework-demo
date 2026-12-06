@@ -1,0 +1,23 @@
+package.json
+  s_2e1e73c861ea94::t_299e814d71617c 21-22
+tools/check-initial-entry.test.ts
+  s_2e1e73c861ea94::t_11182bcad8c961 1-235
+tools/check-initial-entry.ts
+  s_2e1e73c861ea94::t_7f1822eb45c221 1-448
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3de53b900fbe46446a3686009d6c60fce10d87e9",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
