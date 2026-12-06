@@ -87,21 +87,22 @@
     border-inline: 1px solid var(--ink);
   }
   .band { position: relative; }
-  /* Paper stock, one per sheet: eleven hues at one OKLCH lightness (0.95) and one chroma (0.032; yellow 0.045),
+  /* Paper stock, one per sheet: twelve hues, evenly spaced, at one OKLCH lightness (0.95) and one chroma (0.032 or the most the gamut allows; yellow 0.045),
      so no sheet is heavier than the next. The title block is printed on the first stock, the foot on the last. */
   .title-block { --paper: #f8efcd; }
-  footer.end { --paper: #e2f5e2; position: relative; }
-  .title-block::before, footer.end::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--paper); }
+  footer.end, .partners { --paper: #e2f5e2; position: relative; }
+  .title-block::before, footer.end::before, .partners::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--paper); }
   section[aria-labelledby="hook"] { --paper: #f8efcd; }
-  section[aria-labelledby="review"] { --paper: #fdebd8; }
-  section[aria-labelledby="feature"] { --paper: #ffe7e3; }
-  section[aria-labelledby="layers"] { --paper: #ffe6f2; }
-  section[aria-labelledby="flow"] { --paper: #f6e9ff; }
-  section[aria-labelledby="code"] { --paper: #ececff; }
-  section[aria-labelledby="how"] { --paper: #e2f0ff; }
-  section[aria-labelledby="rails"] { --paper: #daf3ff; }
-  section[aria-labelledby="principles"] { --paper: #d7f5f9; }
-  section[aria-labelledby="elsewhere"] { --paper: #daf6ec; }
+  section[aria-labelledby="review"] { --paper: #feebd8; }
+  section[aria-labelledby="models"] { --paper: #fee9e2; }
+  section[aria-labelledby="feature"] { --paper: #ffe8ea; }
+  section[aria-labelledby="layers"] { --paper: #ffe7f4; }
+  section[aria-labelledby="flow"] { --paper: #f7e9fe; }
+  section[aria-labelledby="code"] { --paper: #ededfe; }
+  section[aria-labelledby="how"] { --paper: #e5effe; }
+  section[aria-labelledby="rails"] { --paper: #dcf3fe; }
+  section[aria-labelledby="principles"] { --paper: #d7f5f7; }
+  section[aria-labelledby="elsewhere"] { --paper: #daf6ed; }
   section[aria-labelledby="proof"] { --paper: #e2f5e2; }
   main > section { position: relative; }
   /* The stock runs edge to edge, under the sheet's construction lines. */
@@ -135,6 +136,7 @@
     font-weight: 700;
     letter-spacing: -0.045em;
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .display .hatched, .display.hatched { outline: 1px solid var(--spot); }
   .num { display: block; font-size: var(--display); line-height: 1; font-weight: 700; letter-spacing: -0.045em; margin-bottom: 14px; white-space: nowrap; }
@@ -159,7 +161,7 @@
   .intro p + p { margin-top: 10px; }
   .actions { display: flex; flex-wrap: wrap; margin-top: 28px; }
   .date-note { margin-top: 12px; max-width: 60ch; color: #555; }
-  .actions a, .play {
+  .actions a {
     padding: 12px 18px;
     border: 1px solid var(--ink);
     font-weight: 700;
@@ -167,10 +169,9 @@
     margin: 0 -1px -1px 0;
     background: var(--paper);
     color: var(--ink);
-    cursor: pointer;
   }
-  .actions a:first-child, .play { background: var(--ink); color: var(--paper); }
-  .actions a:first-child:hover, .play:hover { background: var(--paper); color: var(--ink); }
+  .actions a:first-child { background: var(--ink); color: var(--paper); }
+  .actions a:first-child:hover { background: var(--paper); color: var(--ink); }
   .actions a:not(:first-child):hover { background: var(--ink); color: var(--paper); }
   .facts { margin: auto calc(var(--pad) * -1) 0; padding-top: 40px; display: grid; grid-template-columns: 0.8fr 1.2fr 1.4fr; }
   .facts > div { border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); padding: 14px var(--pad) 18px; }
@@ -357,16 +358,50 @@
   .record td:nth-child(3).field { color: var(--dim); white-space: nowrap; }
   .record .here td.field { color: var(--paper); }
 
-  /* One save */
-  .flow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--ink); counter-reset: step; }
-  .flow li { background: var(--paper); padding: 14px 14px 16px; display: flex; flex-direction: column; min-height: 230px; min-width: 0; }
-  .flow li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-weight: 700; margin-bottom: 28px; }
-  .flow li b { display: block; margin-bottom: 6px; }
-  .flow li > code { display: block; margin-top: auto; padding-top: 16px; overflow-wrap: anywhere; }
-  .flow li.on { background: var(--ink); color: var(--paper); }
-  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 20px var(--pad) 24px; }
-  .controls .play { margin: 0; }
-  .controls span { max-width: 64ch; }
+  /* One save: a branching graph, read from the top. A lane is a library or a part of the folder, a dot is a step.
+     The rails are drawn per row from straight pieces and turns, so a row can grow with its text.
+     --w is a lane's width, --lane the lane of a row's dot, --at, --from and --to the lanes of a piece. */
+  .graph { --w: 120px; --line: 3px; --bend: 16px; --mid: 50%; --inset: 0px; --guide: color-mix(in srgb, var(--ink) 28%, var(--paper)); }
+  .lanes { display: grid; grid-template-columns: calc(5 * var(--w)) minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
+  .lanes .names { display: grid; grid-template-columns: repeat(5, var(--w)); align-items: end; }
+  .lanes .names span { padding: 12px 14px 10px; text-align: center; font-weight: 700; text-wrap: balance; }
+  .key { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 28px; padding: 12px var(--pad) 10px; }
+  .key i, .failure::before { content: ""; display: inline-block; width: 34px; border-top: var(--line) solid var(--ink); vertical-align: middle; margin: -2px 10px 0 0; }
+  .key .dashed, .failure::before { border-top-style: dashed; }
+  .failure::before { width: 22px; margin-right: 8px; }
+  .flow {
+    counter-reset: step;
+    padding-left: var(--inset);
+  }
+  .flow li { display: grid; grid-template-columns: calc(5 * var(--w)) 3ch 10ch minmax(0, 1fr) 19ch; column-gap: 20px; align-items: center; min-height: 72px; padding: 14px var(--pad) 14px 0; }
+  .flow li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-weight: 700; grid-column: 2; }
+  .flow li > b { grid-column: 3; }
+  .flow .what { grid-column: 4; max-width: 52ch; }
+  .flow li > code { grid-column: 5; overflow-wrap: anywhere; }
+  /* The lane's name stays in the text of each step: the lane heads above are drawing. */
+  .flow .by { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The lanes: a faint line down the middle of each, tiled once per lane. */
+  .rail {
+    grid-column: 1; grid-row: 1 / span 4; align-self: stretch; position: relative; margin-block: -14px;
+    background: linear-gradient(90deg, transparent 50%, var(--guide) 50%, var(--guide) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / var(--w) 100% repeat-x;
+  }
+  .rail i { position: absolute; border: 0 solid var(--ink); }
+  .rail .v { left: calc((var(--at) + 0.5) * var(--w) - 1px); border-left-width: var(--line); }
+  .rail .v.t { top: 0; height: var(--mid); }
+  .rail .v.b { top: var(--mid); bottom: 0; }
+  .rail .turn { left: calc((var(--from) + 0.5) * var(--w) - 1px); width: calc((var(--to) - var(--from)) * var(--w) + var(--line)); }
+  /* tr leaves its row's dot to the right and goes down. bl and br come from above and turn into the dot. */
+  .rail .tr { top: calc(var(--mid) - 1px); bottom: 0; border-top-width: var(--line); border-right-width: var(--line); border-top-right-radius: var(--bend); }
+  .rail .bl { top: 0; height: calc(var(--mid) + 2px); border-left-width: var(--line); border-bottom-width: var(--line); border-bottom-left-radius: var(--bend); }
+  .rail .br { top: 0; height: calc(var(--mid) + 2px); border-right-width: var(--line); border-bottom-width: var(--line); border-bottom-right-radius: var(--bend); }
+  /* The exception path: dashed, and it points back up to the flow. */
+  .rail .fail { border-style: dashed; }
+  .rail .v.b.fail { top: calc(var(--mid) + 20px); }
+  .rail .head { left: calc((var(--at) + 0.5) * var(--w) - 6px); top: calc(var(--mid) + 11px); border-inline: 7px solid transparent; border-bottom: 10px solid var(--ink); }
+  .rail .dot { left: calc((var(--lane) + 0.5) * var(--w) - 6px); top: calc(var(--mid) - 6px); width: 13px; height: 13px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+  /* A leader runs from the dot to its words, as in Fig. 1. */
+  .rail::after { content: ""; position: absolute; top: var(--mid); left: calc((var(--lane) + 0.5) * var(--w)); right: -12px; border-top: 1px solid var(--ink); }
+  .graph figcaption { padding: 10px var(--pad); border-top: 1px solid var(--ink); }
 
   /* File by file */
   .browser { display: grid; grid-template-columns: 22rem minmax(0, 1fr); }
@@ -390,6 +425,29 @@
   .pull { padding: 28px var(--pad) 36px; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
   .pull p { max-width: 62ch; font-weight: 700; }
 
+  /* Sheet 3: the two trials. */
+  /* The cells share their rows, so the two rules sit on one line. */
+  .trials .cell { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+  .trials .num { margin-top: 20px; }
+  .trials .dash { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ink); }
+  .trials .dash li:last-child { margin-bottom: 0; }
+
+  /* Principles sheet: two ledgers, set like the table of parts. */
+  .foundations .cell { padding: 0; }
+  .foundations h3 { margin: 0; padding: 28px var(--pad) 14px; border-bottom: 1px solid var(--ink); }
+  .foundations dl > div { display: grid; grid-template-columns: 34ch minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
+  .foundations dl > div:last-child { border-bottom: 0; }
+  .foundations dt { padding: 12px var(--pad); font-weight: 700; border-right: 1px solid var(--ink); }
+  .foundations dd { padding: 12px var(--pad); }
+  .foundations .aside { max-width: none; padding: 10px var(--pad); border-top: 1px solid var(--ink); color: var(--dim); }
+
+  /* The partnership foot. */
+  .partners .cell { padding-block: 28px 36px; }
+  .partners h2 { margin-bottom: 12px; }
+  .contacts li { display: grid; grid-template-columns: 8ch minmax(0, 1fr); padding-block: 8px; border-top: 1px solid var(--ink); }
+  .contacts li:last-child { border-bottom: 1px solid var(--ink); }
+  .contacts a { font-weight: 700; overflow-wrap: anywhere; width: fit-content; }
+
   footer.end { display: grid; grid-template-columns: 1fr auto auto; }
   footer.end > * { padding: 10px var(--pad) 60px; border-right: 1px solid var(--ink); }
   footer.end > :last-child { border-right: 0; }
@@ -404,10 +462,16 @@
     .title-block > :nth-child(2) { display: none; }
     .title-block > :nth-child(3) { border-right: 0; }
     .title-block > :nth-child(4) { grid-column: 1 / -1; border-top: 1px solid var(--ink); }
-    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .flow li { min-height: 0; }
-    .flow li:last-child { grid-column: 1 / -1; }
-    .flow li::before { margin-bottom: 12px; }
+    /* The graph narrows: the lane heads go, and each step names its lane beside it. */
+    .graph { --w: 44px; --bend: 14px; --mid: 25px; }
+    .lanes { grid-template-columns: minmax(0, 1fr); }
+    .lanes .names { display: none; }
+    .flow li { grid-template-columns: calc(5 * var(--w)) 3ch minmax(0, 1fr); column-gap: 12px; align-content: center; min-height: 0; }
+    .flow li > b, .flow .by, .flow .what, .flow li > code { grid-column: 3; }
+    .flow li::before { grid-row: 1; }
+    .flow .by { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--dim); }
+    .flow .what { margin-block: 4px; }
+    .rail::after { right: -6px; }
     .files { border-right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 0; }
     .files .folder { grid-column: 1 / -1; }
     .files .folder:not(:first-child) { margin-top: 0; }
@@ -424,7 +488,10 @@
     .facts .legend { grid-column: 1 / -1; }
     .hook-words { padding-top: 28px; }
     .lead-in { padding-block: 36px 32px; }
-    .c2, .c3, .c4, .flow { grid-template-columns: minmax(0, 1fr); }
+    .c2, .c3, .c4 { grid-template-columns: minmax(0, 1fr); }
+    .graph { --w: 20px; --bend: 9px; --inset: 6px; }
+    .foundations dl > div { grid-template-columns: minmax(0, 1fr); padding-block: 10px 12px; }
+    .foundations dt, .foundations dd { padding-block: 0; border-right: 0; }
     .head .w { display: none; }
     .screens .pair { grid-template-columns: minmax(0, 1fr); padding: 24px 12px 28px 12px; }
     .screen { margin-right: 8px; }
@@ -456,7 +523,7 @@
   <header class="band title-block">
     <div><strong>Fragments, Not Plumbing</strong></div>
     <div>A React framework · December 2026</div>
-    <div>Sheet 1 of 11</div>
+    <div>Sheet 1 of 12</div>
     <div><a href="https://github.com/fernandocamargo/framework-demo">github.com/fernandocamargo/framework-demo</a></div>
   </header>
 
@@ -566,7 +633,7 @@
       <div class="band head">
         <div><strong>§ 2</strong></div>
         <div>Reviewing a change</div>
-        <div><span class="w">Sheet </span>2 of 11</div>
+        <div><span class="w">Sheet </span>2 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="review" class="display">The diff is the decision</h2>
@@ -631,11 +698,61 @@
     <div class="band ruler" aria-hidden="true"></div>
 
     <!-- Sheet 3 -->
-    <section aria-labelledby="feature">
+    <section aria-labelledby="models">
       <div class="band head">
         <div><strong>§ 3</strong></div>
+        <div>Tokens and models</div>
+        <div><span class="w">Sheet </span>3 of 12</div>
+      </div>
+      <div class="band lead-in">
+        <h2 id="models" class="display">Fewer decisions, smaller models</h2>
+        <p>A model that builds a screen here has less to decide. It does not choose how to fetch, cache, show progress or wire a handler. It fills in declarations, and the checks refuse many wrong shapes, though not yet all of them.</p>
+        <p>Our hypothesis: with so few choices left, a smaller and cheaper model can do much of the feature work of a medium to complex web application. The largest models then write the specification and review the result. It is a hypothesis. Here is what we have measured so far.</p>
+      </div>
+      <div class="band grid c3">
+        <div class="cell"><span class="no" aria-hidden="true">01</span><h3>Less to invent</h3><p>A screen names a service’s operation. Caching, progress and the routing of errors come from the framework and its libraries.</p></div>
+        <div class="cell"><span class="no" aria-hidden="true">02</span><h3>One file per concern</h3><p>Each file of a folder declares one thing, by its name. A change to a concern has one place to go.</p></div>
+        <div class="cell"><span class="no" aria-hidden="true">03</span><h3>A refusal names the repair</h3><p>When a model reaches for a hook, the build and the type checker stop it. For a router hook, they name the value to read instead (Fig. 18).</p></div>
+      </div>
+      <div class="band grid c2 trials">
+        <div class="cell">
+          <h3>Haiku 5.5, November 2026</h3>
+          <b class="num">84.7%</b>
+          <p>of the lines that five demo features added came from seven runs of Claude Haiku 5.5. Fable 5.2 wrote their briefs, and Opus 5.5 added notes on the repository. Opus 5.5 checked every change before it landed.</p>
+          <ul class="dash">
+            <li>Four of the seven runs passed the checks at their first report. All seven passed at their last: the check, and every end-to-end test in Chromium and WebKit.</li>
+            <li>Three runs stopped at a failing test and asked, as their instructions said.</li>
+            <li>A Sonnet 5.5 run wrote 9.5% of the lines. Opus 5.5 wrote the last 5.8% after the runs, with most of the two framework changes that the features needed.</li>
+            <li>Briefs and supervision were not free. The larger models wrote 58% as many output tokens as the smaller ones, and read twice as much cached input.</li>
+            <li>These runs used the November version, the public one. The repository’s README lists each run: <a href="https://github.com/fernandocamargo/framework-demo#who-wrote-them">who wrote them</a>.</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <h3>Open-weight models on one Mac, December 2026</h3>
+          <b class="num">4 / 5</b>
+          <p>runs of Qwen3-Coder 30B passed the project’s check (lint, types, unit tests and build), on a Mac with 32 GB of memory, when the specification gave the exact code, step by step. Over all eight of its runs, four passed.</p>
+          <ul class="dash">
+            <li>The tasks were small: 8 to 20 lines in 1 to 5 files. Two runs passed as the model left them, and two after the project’s own fixers.</li>
+            <li>One of them, ten lines in one file, passed every check in three browsers and landed unchanged.</li>
+            <li>On a larger feature, judged by its reference’s own tests, the model’s code passed its 4 unit tests and its bundle test, and failed both end-to-end tests in all three browsers. It missed the framework’s contract for a handler, which the specification stated. It also failed the project’s check.</li>
+            <li>gpt-oss 20B, on one task without a step-by-step specification, passed in none of three tries.</li>
+            <li>The models reported success even when the check failed. Only the checks count. These are small samples, on the current code, not yet public.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="band note">
+        <p><b>Next.</b> More runs of open-weight models, on fixed tasks with reference solutions. Then we plan to train an open model on checked examples, on rented hardware. Both take tokens and compute: <a href="#partners">see partnerships and sponsorship</a>.</p>
+      </div>
+    </section>
+
+    <div class="band ruler" aria-hidden="true"></div>
+
+    <!-- Sheet 4 -->
+    <section aria-labelledby="feature">
+      <div class="band head">
+        <div><strong>§ 4</strong></div>
         <div>Writing a feature</div>
-        <div><span class="w">Sheet </span>3 of 11</div>
+        <div><span class="w">Sheet </span>4 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="feature" class="display">Two buttons, seventeen lines</h2>
@@ -675,12 +792,12 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 4 -->
+    <!-- Sheet 5 -->
     <section aria-labelledby="layers">
       <div class="band head">
-        <div><strong>§ 4</strong></div>
+        <div><strong>§ 5</strong></div>
         <div>The model</div>
-        <div><span class="w">Sheet </span>4 of 11</div>
+        <div><span class="w">Sheet </span>5 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="layers" class="display">The folder is the API</h2>
@@ -753,32 +870,54 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 5 -->
+    <!-- Sheet 6 -->
     <section aria-labelledby="flow">
       <div class="band head">
-        <div><strong>§ 5</strong></div>
+        <div><strong>§ 6</strong></div>
         <div>In motion</div>
-        <div><span class="w">Sheet </span>5 of 11</div>
+        <div><span class="w">Sheet </span>6 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="flow" class="display">One save, end to end</h2>
         <p>Someone renames a product and saves.</p>
       </div>
-      <div class="band">
-        <ol class="flow" id="steps">
-          <li><b>Route</b><span>The path opens the editor, as a dialog over the list.</span><code>/products/42/edit</code></li>
-          <li><b>Read</b><span>The page waits for the product and the permission check.</span><code>async.ts</code></li>
-          <li><b>Form</b><span>The product becomes the form’s defaults.</span><code>forms/product/</code></li>
-          <li><b>Handler</b><span>The form validates, and hands the changes to the flow.</span><code>handlers.ts</code></li>
-          <li><b>Flow</b><span>The chart saves. A failure keeps the draft for another try.</span><code>state.ts</code></li>
-          <li><b>Write</b><span>The folder’s <code>save</code> calls the service, and the client sends it.</span><code>PATCH /products/42</code></li>
-          <li><b>Refresh</b><span>The reads the save touched go stale, and are read again.</span><code>writes.ts</code></li>
+      <figure class="band graph">
+        <div class="lanes" aria-hidden="true">
+          <div class="names"><span>React Router</span><span>TanStack Query</span><span>React Hook Form</span><span>XState</span><span>Service and client</span></div>
+          <ul class="key"><li><i class="solid"></i>The save</li><li><i class="dashed"></i>A failure</li></ul>
+        </div>
+        <ol class="flow">
+          <li style="--lane:0">
+            <span class="rail" aria-hidden="true"><i class="turn tr" style="--from:0;--to:1"></i><i class="dot"></i></span>
+            <b>Route</b><span class="by">React Router</span><span class="what">The path opens the editor, as a dialog over the list.</span><code>/products/42/edit</code>
+          </li>
+          <li style="--lane:1">
+            <span class="rail" aria-hidden="true"><i class="v t" style="--at:1"></i><i class="turn tr" style="--from:1;--to:2"></i><i class="dot"></i></span>
+            <b>Read</b><span class="by">TanStack Query</span><span class="what">The page waits for the product and the permission check.</span><code>async.ts</code>
+          </li>
+          <li style="--lane:2">
+            <span class="rail" aria-hidden="true"><i class="v t" style="--at:2"></i><i class="v b" style="--at:2"></i><i class="dot"></i></span>
+            <b>Form</b><span class="by">React Hook Form</span><span class="what">The product becomes the form’s defaults.</span><code>forms/product/</code>
+          </li>
+          <li style="--lane:2">
+            <span class="rail" aria-hidden="true"><i class="v t" style="--at:2"></i><i class="v b" style="--at:2"></i><i class="dot"></i></span>
+            <b>Handler</b><span class="by">React Hook Form</span><span class="what">The form validates, and hands the changes to the flow.</span><code>handlers.ts</code>
+          </li>
+          <li style="--lane:3">
+            <span class="rail" aria-hidden="true"><i class="turn bl" style="--from:2;--to:3"></i><i class="turn tr" style="--from:3;--to:4"></i><i class="v b fail" style="--at:3"></i><i class="head" style="--at:3"></i><i class="dot"></i></span>
+            <b>Flow</b><span class="by">XState</span><span class="what">The chart saves. <span class="failure">A failure keeps the draft for another try.</span></span><code>state.ts</code>
+          </li>
+          <li style="--lane:4">
+            <span class="rail" aria-hidden="true"><i class="v t" style="--at:4"></i><i class="v b" style="--at:4"></i><i class="turn bl fail" style="--from:3;--to:4"></i><i class="dot"></i></span>
+            <b>Write</b><span class="by">Service and client</span><span class="what">The folder’s <code>save</code> calls the service, and the client sends it.</span><code>PATCH /products/42</code>
+          </li>
+          <li style="--lane:1">
+            <span class="rail" aria-hidden="true"><i class="turn br" style="--from:1;--to:4"></i><i class="dot"></i></span>
+            <b>Refresh</b><span class="by">TanStack Query</span><span class="what">The reads the save touched go stale, and are read again.</span><code>writes.ts</code>
+          </li>
         </ol>
-      </div>
-      <div class="band controls">
-        <button type="button" class="play" id="play">Play the save</button>
-        <span><b>Fig. 16</b> — The screen declares each step. React Router, React Hook Form, XState and TanStack Query carry them out.</span>
-      </div>
+        <figcaption><b>Fig. 16</b> — The screen declares each step. React Router, React Hook Form, XState and TanStack Query carry them out.</figcaption>
+      </figure>
     </section>
 
     <div class="band ruler" aria-hidden="true"></div>
@@ -786,9 +925,9 @@
     <!-- code:start -->
     <section aria-labelledby="code">
       <div class="band head">
-        <div><strong>§ 6</strong></div>
+        <div><strong>§ 7</strong></div>
         <div>The code</div>
-        <div><span class="w">Sheet </span>6 of 11</div>
+        <div><span class="w">Sheet </span>7 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="code" class="display">File by file</h2>
@@ -801,12 +940,12 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 7 -->
+    <!-- Sheet 8 -->
     <section aria-labelledby="how">
       <div class="band head">
-        <div><strong>§ 7</strong></div>
+        <div><strong>§ 8</strong></div>
         <div>How it works</div>
-        <div><span class="w">Sheet </span>7 of 11</div>
+        <div><span class="w">Sheet </span>8 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="how" class="display">The build writes what the screen leaves out</h2>
@@ -826,12 +965,12 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 8 -->
+    <!-- Sheet 9 -->
     <section aria-labelledby="rails">
       <div class="band head">
-        <div><strong>§ 8</strong></div>
+        <div><strong>§ 9</strong></div>
         <div>Keeping agents in check</div>
-        <div><span class="w">Sheet </span>8 of 11</div>
+        <div><span class="w">Sheet </span>9 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="rails" class="display">Less room to drift</h2>
@@ -857,12 +996,12 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 9 -->
+    <!-- Sheet 10 -->
     <section aria-labelledby="principles">
       <div class="band head">
-        <div><strong>§ 9</strong></div>
-        <div>Principles</div>
-        <div><span class="w">Sheet </span>9 of 11</div>
+        <div><strong>§ 10</strong></div>
+        <div>Principles and stack</div>
+        <div><span class="w">Sheet </span>10 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="principles" class="display">Six rules of the project</h2>
@@ -875,16 +1014,49 @@
         <div class="cell"><span class="no" aria-hidden="true">05</span><h3>Flows are charts</h3><p>Not effects. A chart can be read, tested and diffed.</p></div>
         <div class="cell"><span class="no" aria-hidden="true">06</span><h3>The diff is the decision</h3><p>If a reviewer has to read plumbing, the framework has failed.</p></div>
       </div>
+      <div class="band foundations">
+        <div class="cell">
+          <h3>Engineering principles it relies on</h3>
+          <dl class="terms">
+            <div><dt>Separation of concerns</dt><dd>One file per concern. In Fig. 3, a change to the flow touches no markup.</dd></div>
+            <div><dt>Single source of truth</dt><dd>The flow lives in its chart. Which reads a write changes lives in the service’s <code>writes.ts</code>.</dd></div>
+            <div><dt>Don’t repeat yourself</dt><dd>Caching, progress and failure handling are written once, in the framework and its libraries. Each request is written once, in its service.</dd></div>
+            <div><dt>Convention over configuration</dt><dd>Folder and file names are the wiring. No component, route, service or client is registered by hand.</dd></div>
+            <div><dt>Explicit over implicit</dt><dd>Flows are statecharts, not effects. A read names its operation. No component writes a cache key.</dd></div>
+            <div><dt>Dependency injection</dt><dd>Each file receives what it asks for by name: services, the address, the session, messages, permissions and flags.</dd></div>
+            <div><dt>Fail fast</dt><dd>A misspelt event or message key is a type error before anything runs.</dd></div>
+            <div><dt>One path for failures</dt><dd>Every failure reaches one event target. A failed first read shows its folder’s <code>error.tsx</code>. A failed write or refresh reaches the toast queue.</dd></div>
+            <div><dt>Testability</dt><dd>A flow’s checks and changes are exported functions. Its test drives the chart without React or a request.</dd></div>
+            <div><dt>Open for extension</dt><dd>A new concern is a new file beside the others. The other files change only to use what it gives.</dd></div>
+            <div><dt>Platform first</dt><dd>Native elements and events, plain CSS and the browser’s own APIs, before a library.</dd></div>
+          </dl>
+          <p class="aside">Checks enforce some of them: the hook refusal, the rules for layer files, events and message keys, a test for each chart, and style ownership.</p>
+        </div>
+      </div>
+      <div class="band foundations">
+        <div class="cell">
+          <h3>Built on</h3>
+          <dl class="stack">
+            <div><dt>Rendering</dt><dd>React 19.3 with React Compiler · React Router 8 · React Aria Components</dd></div>
+            <div><dt>Data and state</dt><dd>TanStack Query 5 · XState 5 · Redux Toolkit 2 · React Hook Form 7 · Effect Schema</dd></div>
+            <div><dt>Across the app</dt><dd>FormatJS for messages · OpenFeature for flags · react-error-boundary · TanStack Hotkeys</dd></div>
+            <div><dt>Clients</dt><dd>A client folder wraps a library. The current code has client folders for ky, axios, Apollo Client, tRPC, Socket.IO, MQTT and Firebase. Its features use ky and MQTT.</dd></div>
+            <div><dt>Build</dt><dd>Vite 8 · TypeScript 5.9 · a Vite plugin and a TypeScript plugin of the framework’s own</dd></div>
+            <div><dt>Checks</dt><dd>Vitest 5 · Playwright in Chromium, Firefox and WebKit · Storybook 11 · Mock Service Worker · Testing Library · ESLint · Oxlint · Knip</dd></div>
+          </dl>
+          <p class="aside">Versions of the current code, not yet public.</p>
+        </div>
+      </div>
     </section>
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 10 -->
+    <!-- Sheet 11 -->
     <section aria-labelledby="elsewhere">
       <div class="band head">
-        <div><strong>§ 10</strong></div>
+        <div><strong>§ 11</strong></div>
         <div>The same model, elsewhere</div>
-        <div><span class="w">Sheet </span>10 of 11</div>
+        <div><span class="w">Sheet </span>11 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="elsewhere" class="display">Declare what the code needs. The tools supply it.</h2>
@@ -916,12 +1088,12 @@
 
     <div class="band ruler" aria-hidden="true"></div>
 
-    <!-- Sheet 11 -->
+    <!-- Sheet 12 -->
     <section aria-labelledby="proof">
       <div class="band head">
-        <div><strong>§ 11</strong></div>
+        <div><strong>§ 12</strong></div>
         <div>Where it stands</div>
-        <div><span class="w">Sheet </span>11 of 11</div>
+        <div><span class="w">Sheet </span>12 of 12</div>
       </div>
       <div class="band lead-in">
         <h2 id="proof" class="display">December 2026: a working draft</h2>
@@ -957,8 +1129,24 @@
     </section>
   </main>
 
+  <div class="band ruler" aria-hidden="true"></div>
+
+  <aside class="band grid split partners" id="partners" aria-labelledby="partners-title">
+    <div class="cell">
+      <h2 id="partners-title">Partnerships and sponsorship</h2>
+      <p>Tokens and compute would let us run the trials of <a href="#models">§ 3</a> at scale, and train an open model on checked examples. We also welcome teams that want to try the framework on a real application, and reviewers of any of its parts.</p>
+    </div>
+    <div class="cell">
+      <h3>Contact</h3>
+      <ul class="contacts">
+        <li><span>Email</span> <a href="mailto:camargodelbuono@gmail.com">camargodelbuono@gmail.com</a></li>
+        <li><span>GitHub</span> <a href="https://github.com/fernandocamargo">fernandocamargo</a></li>
+      </ul>
+    </div>
+  </aside>
+
   <footer class="end">
-    <div><strong>Fragments, Not Plumbing</strong> · Sheet 11 of 11</div>
+    <div><strong>Fragments, Not Plumbing</strong> · Sheet 12 of 12</div>
     <div><a href="https://fernandocamargo.github.io/framework-demo/">Open the demo</a></div>
     <div><a href="https://github.com/fernandocamargo/framework-demo">Repository</a></div>
   </footer>
@@ -986,28 +1174,6 @@
         select(to);
         to.focus();
       });
-    });
-  })();
-  (() => {
-    const steps = [...document.querySelectorAll('#steps li')];
-    const play = document.getElementById('play');
-    let timer = null;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    play.addEventListener('click', () => {
-      clearInterval(timer);
-      steps.forEach((step) => step.classList.remove('on'));
-      let index = 0;
-      const next = () => {
-        steps.forEach((step, at) => step.classList.toggle('on', at === index));
-        index += 1;
-        if (index > steps.length) {
-          clearInterval(timer);
-          steps.forEach((step) => step.classList.remove('on'));
-          play.textContent = 'Play again';
-        }
-      };
-      next();
-      timer = setInterval(next, reduce ? 1600 : 1100);
     });
   })();
 </script>
