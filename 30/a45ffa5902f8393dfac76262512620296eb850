@@ -1,0 +1,297 @@
+eslint.config.mjs
+  s_2e1e73c861ea94::t_84e1121a3f12bf 26,125,182-193
+framework/cli/dead.ts
+  s_2e1e73c861ea94::t_9aed235b6607e5 10,12-14
+framework/cli/index.ts
+  s_2e1e73c861ea94::t_8b86a455234c3b 9,13-15
+framework/cli/knip.ts
+  s_2e1e73c861ea94::t_84cb83fa8503a8 4
+framework/cli/types.ts
+  s_2e1e73c861ea94::t_e11b873c9f9d0d 1-19
+framework/guide.md
+  s_2e1e73c861ea94::t_096dfc5784a9b4 400-405,410,426
+framework/plugin/acl.ts
+  s_2e1e73c861ea94::t_adaf3413834daa 17
+framework/plugin/activation.test.ts
+  s_2e1e73c861ea94::t_a1ab4d0d0750f0 140-141,143-146,148
+framework/plugin/bundle.test.ts
+  s_2e1e73c861ea94::t_73ef53691e8ad4 857,859,871,873
+framework/plugin/check-transforms.ts
+  s_2e1e73c861ea94::t_be4c630987b36f 9
+framework/plugin/core.ts
+  s_2e1e73c861ea94::t_31b7852bbeaddb 5,19,21
+framework/plugin/dead.ts
+  s_2e1e73c861ea94::t_344a36f40316d7 16,26-32,34-40
+framework/plugin/environment.ts
+  s_2e1e73c861ea94::t_f6c4c79dd676ca 3,6,18-32
+framework/plugin/explain.ts
+  s_2e1e73c861ea94::t_96b50a259d0b94 36-54
+framework/plugin/fixture.ts
+  s_2e1e73c861ea94::t_8c30332f05fcf0 3,19
+framework/plugin/flags.ts
+  s_2e1e73c861ea94::t_dde28870dfcb2e 25,27
+framework/plugin/index.ts
+  s_2e1e73c861ea94::t_ff35854854ea4f 20,42,107,113-114
+framework/plugin/inputs.ts
+  s_2e1e73c861ea94::t_490a35b6f94dc1 3,5-8
+framework/plugin/interim.ts
+  s_2e1e73c861ea94::t_331d8c5b0b5b18 2,8,21,37-51
+framework/plugin/markers.ts
+  s_2e1e73c861ea94::t_899981ba23877e 26,56-79
+framework/plugin/pages.ts
+  s_2e1e73c861ea94::t_385ac353889514 18
+framework/plugin/providers.ts
+  s_2e1e73c861ea94::t_07b8589eb0b16b 16,18
+framework/plugin/read-options.ts
+  s_2e1e73c861ea94::t_03cf49cd7d884d 20,22
+framework/plugin/registry.ts
+  s_2e1e73c861ea94::t_badf8c21dc73fb 7-10
+framework/plugin/route-data.ts
+  s_2e1e73c861ea94::t_6eacfa47dfd22c 34,36
+framework/plugin/routes.ts
+  s_2e1e73c861ea94::t_181ebe0b3259c1 17-21,23
+framework/plugin/services.ts
+  s_2e1e73c861ea94::t_1a28dbd99bef6b 5,12,35-49
+framework/plugin/session.ts
+  s_2e1e73c861ea94::t_08a29e6c2d44a1 2,5,13,15
+framework/plugin/throttle.ts
+  s_2e1e73c861ea94::t_d43e3399078461 9,12,14-16
+framework/plugin/transformed.ts
+  s_2e1e73c861ea94::t_883dcfb11cc915 17,25-30,32-37
+framework/plugin/types.ts
+  s_2e1e73c861ea94::t_15e4f617961ceb 1-14,17,164-384
+framework/readme.md
+  s_2e1e73c861ea94::t_49a90ffaeac01c 429-430
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_2e1e73c861ea94::t_a9f781387d35a3 1720,1723
+framework/runtime/boundary.tsx
+  s_2e1e73c861ea94::t_55389ca5836af6 3,7
+framework/runtime/command-bindings.tsx
+  s_2e1e73c861ea94::t_f72d8f44f25b43 1-4,13,18-23
+framework/runtime/command-panel.tsx
+  s_2e1e73c861ea94::t_1368ca887aa8f0 10-14
+framework/runtime/commands.tsx
+  s_2e1e73c861ea94::t_bca28e78687291 1,6-13
+framework/runtime/errors.ts
+  s_2e1e73c861ea94::t_996ff6028b71f4 5-16
+framework/runtime/forms.ts
+  s_2e1e73c861ea94::t_009da67d476f28 2,4,11-13,15-23
+framework/runtime/i18n-types.ts
+  s_2e1e73c861ea94::t_cabc1847b96b1d 1-9
+framework/runtime/i18n.ts
+  s_2e1e73c861ea94::t_9d88052934ab0a 5,7,15-23
+framework/runtime/loader.ts
+  s_2e1e73c861ea94::t_78e2380eecdb2e 5,10,12
+framework/runtime/observe.ts
+  s_2e1e73c861ea94::t_870002113238e1 1,12,15
+framework/runtime/queries.ts
+  s_2e1e73c861ea94::t_5e879e3fb16dae 7-12,16-18
+framework/runtime/reducers.ts
+  s_2e1e73c861ea94::t_e212024c4e73b0 1,4,6
+framework/runtime/session.ts
+  s_2e1e73c861ea94::t_fc8af96aeab2a2 1,8,10,25-26,28,110-111
+framework/runtime/shortcut-loader.tsx
+  s_2e1e73c861ea94::t_cadba03926779f 4
+framework/runtime/shortcuts.ts
+  s_2e1e73c861ea94::t_a7058060993461 14,16
+framework/runtime/snapshot-flags.ts
+  s_2e1e73c861ea94::t_9a436f7544e825 5
+framework/runtime/snapshot.ts
+  s_2e1e73c861ea94::t_de2f931020a5ac 4,6
+framework/runtime/statechart.ts
+  s_2e1e73c861ea94::t_c000a0a920b07e 34,36,54-59,66-108
+framework/runtime/style.ts
+  s_2e1e73c861ea94::t_48f64fd799336e 1-3
+framework/runtime/testing.ts
+  s_2e1e73c861ea94::t_48237053d351e7 5
+framework/runtime/types.ts
+  s_2e1e73c861ea94::t_0aae0e4a25f92f 8-39,43-46,575-976
+framework/runtime/writes.ts
+  s_2e1e73c861ea94::t_6fae7821f6c2e1 1,7-21
+framework/shared/environment/environment.ts
+  s_2e1e73c861ea94::t_d3cd37004a1b6f 26-33,35-37
+framework/shared/environment/files.ts
+  s_2e1e73c861ea94::t_a258e5d989ff96 8-10,12
+framework/shared/environment/handmade.ts
+  s_2e1e73c861ea94::t_4710ac27e6ff68 7-11
+framework/shared/environment/types.ts
+  s_2e1e73c861ea94::t_c9139c10899745 1-43
+framework/shared/folders.cjs
+  s_2e1e73c861ea94::t_9115887aa67f76 170-171,175
+framework/shared/folders.test.cjs
+  s_2e1e73c861ea94::t_92cd394e5961ff 17,83-113
+framework/shared/mocks.ts
+  s_2e1e73c861ea94::t_a86a1b8912e956 4-7
+framework/shared/route-hooks.ts
+  s_2e1e73c861ea94::t_bbe89204bbfe24 1
+framework/shared/routes-key.cjs
+  s_2e1e73c861ea94::t_09445d26b2848b 12
+framework/shared/types.ts
+  s_2e1e73c861ea94::t_39809cc98adf99 1,4-5,31-57
+framework/storybook/parity.ts
+  s_2e1e73c861ea94::t_f02373079d01a9 9-11
+framework/storybook/router.tsx
+  s_2e1e73c861ea94::t_c70f8d70a6c4ec 2,9-14,20-22
+framework/storybook/statechart.ts
+  s_2e1e73c861ea94::t_e47fa8c29ca223 2,6-8,12
+framework/storybook/stories.ts
+  s_2e1e73c861ea94::t_64ee843bcede69 19,30
+framework/storybook/types.ts
+  s_2e1e73c861ea94::t_c1bd99542f691f 1-2,33-74
+framework/typescript/check.test.cjs
+  s_2e1e73c861ea94::t_1cd9843cfa5217 282,319-323,327
+framework/typescript/transform.cjs
+  s_2e1e73c861ea94::t_c3a1f3807b5d72 299,464-467
+framework/typescript/transform.test.cjs
+  s_2e1e73c861ea94::t_5d019c3152dace 64-112
+package.json
+  s_2e1e73c861ea94::t_c17220866e99ba 19
+src/clients/dummyjson/helpers/mocks.ts
+  s_2e1e73c861ea94::t_1d86cb0e44f63f 1
+src/clients/dummyjson/types.ts
+  s_2e1e73c861ea94::t_016748e1423783 1-7
+src/clients/flags/configuration.ts
+  s_2e1e73c861ea94::t_390ad8a296f70a 5
+src/clients/flags/context.ts
+  s_2e1e73c861ea94::t_4b3b02b3f29dc9 12-13
+src/clients/flags/definitions.ts
+  s_2e1e73c861ea94::t_7a5b044c06eda4 6
+src/clients/flags/types.ts
+  s_2e1e73c861ea94::t_2899c03571ca74 1-17
+src/clients/rest/fetch/helpers.ts
+  s_2e1e73c861ea94::t_9f453abfb3cdd4 1
+src/clients/rest/fetch/types.ts
+  s_2e1e73c861ea94::t_f7c660a2ddec1b 1-5
+src/clients/sdk/helpers.ts
+  s_2e1e73c861ea94::t_f82b3472b1ef3f 9
+src/clients/sdk/index.ts
+  s_2e1e73c861ea94::t_f763bd38315491 2
+src/clients/sdk/types.ts
+  s_2e1e73c861ea94::t_dfe6c9db438284 1-26
+src/components/app/components/lab/helpers/content.ts
+  s_2e1e73c861ea94::t_af3ad0a478ce55 8
+src/components/app/components/lab/types.ts
+  s_2e1e73c861ea94::t_f9476f7d2874df 1-6
+src/components/app/components/modal/helpers/listener.ts
+  s_2e1e73c861ea94::t_9389aacb59f425 4
+src/components/app/components/modal/types.ts
+  s_2e1e73c861ea94::t_24f8af62ae3535 11-14
+src/components/app/components/session/helpers/enter.ts
+  s_2e1e73c861ea94::t_929233b9b33484 2
+src/components/app/components/session/types.ts
+  s_2e1e73c861ea94::t_cc6382a1ebec5d 1
+src/components/app/components/tour/components/panel/state.ts
+  s_2e1e73c861ea94::t_a69b062e0c5d7a 5
+src/components/app/components/tour/components/panel/types.ts
+  s_2e1e73c861ea94::t_594a8e75fd6d4a 16-27
+src/components/app/routes/observatory/components/seismic/helpers/details.ts
+  s_2e1e73c861ea94::t_09781278836be8 1
+src/components/app/routes/observatory/components/seismic/helpers/markers.ts
+  s_2e1e73c861ea94::t_98ff881ea1f896 3-6
+src/components/app/routes/observatory/components/seismic/helpers/view.ts
+  s_2e1e73c861ea94::t_e3eaf0fb16df79 1
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_2e1e73c861ea94::t_74c40c44bc41fa 3,15
+src/components/app/routes/observatory/components/seismic/types.ts
+  s_2e1e73c861ea94::t_929752f2fddb3e 1-27
+src/components/app/routes/observatory/components/trams/trams.test.tsx
+  s_2e1e73c861ea94::t_73f3fbe43339df 8
+src/components/app/routes/observatory/components/trams/types.ts
+  s_2e1e73c861ea94::t_579b4b7e8c8052 1-6
+src/components/app/routes/orders/components/regions/components/map/types.ts
+  s_2e1e73c861ea94::t_12d30dff59a92c 13-14
+src/components/app/routes/products/routes/:id/components/reviews/helpers/markup.ts
+  s_2e1e73c861ea94::t_d5505f81d4b533 4,6
+src/components/app/routes/products/routes/:id/components/reviews/types.ts
+  s_2e1e73c861ea94::t_9fbfbbdf785a4e 1-3
+src/components/app/routes/products/routes/:id/routes/delete/state.ts
+  s_2e1e73c861ea94::t_98f1ad9e63d188 5
+src/components/app/routes/products/routes/:id/routes/delete/types.ts
+  s_2e1e73c861ea94::t_89ce39245a8bac 2-5
+src/components/app/routes/products/routes/:id/routes/edit/components/category/helpers/examples.ts
+  s_2e1e73c861ea94::t_cb48f748d2fa86 5
+src/components/app/routes/products/routes/:id/routes/edit/components/category/types.ts
+  s_2e1e73c861ea94::t_2bb59c287ebc25 1
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  s_2e1e73c861ea94::t_6793b6ada99690 8
+src/components/app/routes/products/routes/:id/routes/edit/types.ts
+  s_2e1e73c861ea94::t_b70019f8f5bf2a 1,6-19
+src/components/app/routes/products/routes/bulk-price/forms/change/index.ts
+  s_2e1e73c861ea94::t_bdd942380678c3 1
+src/components/app/routes/products/routes/bulk-price/forms/change/schema.ts
+  s_2e1e73c861ea94::t_9ab28dd3d9c1c9 4
+src/components/app/routes/products/routes/bulk-price/forms/change/types.ts
+  s_2e1e73c861ea94::t_5214828ad506f3 1-8
+src/components/app/routes/products/routes/bulk-price/helpers/flow.ts
+  s_2e1e73c861ea94::t_840ef5717079f2 7,9-10,14
+src/components/app/routes/products/routes/bulk-price/helpers/submission.ts
+  s_2e1e73c861ea94::t_d5794f4b754bba 1
+src/components/app/routes/products/routes/bulk-price/helpers/view.ts
+  s_2e1e73c861ea94::t_aee056af3f63bf 5-8
+src/components/app/routes/products/routes/bulk-price/rule.ts
+  s_2e1e73c861ea94::t_9efb157371363a 1
+src/components/app/routes/products/routes/bulk-price/state.test.ts
+  s_2e1e73c861ea94::t_80917f8cb22305 17
+src/components/app/routes/products/routes/bulk-price/state.ts
+  s_2e1e73c861ea94::t_b590ff71e69bcf 21
+src/components/app/routes/products/routes/bulk-price/types.ts
+  s_2e1e73c861ea94::t_b2bab5f7398a4d 1-47
+src/components/app/routes/report/components/rates/helpers/places.ts
+  s_2e1e73c861ea94::t_74e6f0868d61cd 1
+src/components/app/routes/report/components/rates/helpers/quotes.ts
+  s_2e1e73c861ea94::t_09911db6b515d6 1
+src/components/app/routes/report/components/rates/helpers/rows.ts
+  s_2e1e73c861ea94::t_3980d98cd2e8d1 4-7
+src/components/app/routes/report/components/rates/helpers/summary/rows.ts
+  s_2e1e73c861ea94::t_b6eab21310523d 1
+src/components/app/routes/report/components/rates/types.ts
+  s_2e1e73c861ea94::t_71a6baafa39a66 1-16
+src/components/app/routes/stock/helpers/format.ts
+  s_2e1e73c861ea94::t_6618b70c6e073e 1
+src/components/app/routes/stock/helpers/rows.ts
+  s_2e1e73c861ea94::t_90484ef0c990a8 6
+src/components/app/routes/stock/summary.ts
+  s_2e1e73c861ea94::t_8195c50b67fe27 4,6,8
+src/components/app/routes/stock/types.ts
+  s_2e1e73c861ea94::t_ac36b47e8edb52 1-27
+src/components/root/components/toasts/helpers/notifications.ts
+  s_2e1e73c861ea94::t_f2742c6837293c 4
+src/components/root/components/toasts/types.ts
+  s_2e1e73c861ea94::t_877d7feb5f41be 1-6
+src/services/earthquakes/helpers/feed.ts
+  s_2e1e73c861ea94::t_e51ffd1c563268 23-28
+src/services/earthquakes/helpers/origins.ts
+  s_2e1e73c861ea94::t_c6bf1f45d02785 1
+src/services/earthquakes/types.ts
+  s_2e1e73c861ea94::t_b2af3759a45d1b 56-59
+tools/check-initial-entry.ts
+  s_2e1e73c861ea94::t_35ef60b79387fc 8-26
+tools/eslint/types-in-types-file.mjs
+  s_2e1e73c861ea94::t_7f1695413f8cd9 1-30
+tools/eslint/types-in-types-file.test.mjs
+  s_2e1e73c861ea94::t_b07c1a9fc23c88 1-69
+tools/oxlint/strictness.test.mjs
+  s_2e1e73c861ea94::t_88579f76861adb 1-424
+tools/style-ownership.ts
+  s_2e1e73c861ea94::t_3597f44f0396ee 3,7,16,18
+tools/types.ts
+  s_2e1e73c861ea94::t_2840f80eaa56a8 1-61
+tsconfig.node.json
+  s_2e1e73c861ea94::t_a45aa6842ba73f 20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "30a45ffa5902f8393dfac76262512620296eb850",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
