@@ -1,0 +1,71 @@
+framework/storybook/ready.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 20
+  s_dc2813bb9902f9::t_83e21dcf60558d 12
+framework/runtime/__tests__/failure.test.ts
+  s_dc2813bb9902f9::t_6c4ddca1db1b1e 27-30,67-68
+framework/plugin/routes.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 408,445
+framework/plugin/services.ts
+  s_dc2813bb9902f9::t_aed774f60f50a5 821
+framework/runtime/shortcut-loader.tsx
+  s_dc2813bb9902f9::t_a92fba3affd31d 3,7-15
+framework/storybook/router.stories.tsx
+  s_dc2813bb9902f9::t_a92fba3affd31d 2,27-28
+framework/readme.md
+  s_dc2813bb9902f9::t_a92fba3affd31d 256-257
+  s_dc2813bb9902f9::t_83e21dcf60558d 258
+framework/runtime/__tests__/activity.test.ts
+  s_dc2813bb9902f9::t_2d18ce69353795 21,25,36,39,44,48,50,58,70,77,96,103,105,113,126,130,133,135,139,147,151,154,156,158,167,171,175,179-180,184,187,191,193,197,203,207-208,211,218,225,227,235,242,250,257,269,276,292
+  s_dc2813bb9902f9::t_6967fcc5d4e557 16
+  s_dc2813bb9902f9::t_4949a399ad0f0d 72-75,98-101,220-223,252-255,271-274,294-297
+  s_dc2813bb9902f9::t_c9d72f5e1efcaf 1-2,4-10,12,14-15,17,20,22-24,26-35,38,40-43,45-47,49,51-52,57,59-69,71,78,80,85,87-95,97,102,104,106-107,112,114-125,127-128,131-132,134,136-138,140,142-146,148-150,152-153,155,157,159,161-164,166,169,172,174,176-178,182-183,186,188-190,192,194-196,198-202,204-205,209-210,212-217,219,224,226,228-229,234,236-241,243-248,256,258-267,270,275,277-291,293
+  s_dc2813bb9902f9::t_daa16cce52fd1a 53-56,81-84,108-111,230-233
+  s_dc2813bb9902f9::t_a08e566f335d64 129,251,268
+framework/plugin/activation.test.ts
+  s_dc2813bb9902f9::t_aed774f60f50a5 947-948
+framework/runtime/acl.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 10
+framework/storybook/router.tsx
+  s_dc2813bb9902f9::t_a92fba3affd31d 2,17,92,101
+framework/runtime/activity.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 1-16,19-23,27-29,36-73,75-76
+  s_dc2813bb9902f9::t_4949a399ad0f0d 24-26
+framework/runtime/__tests__/storybook.test.ts
+  s_dc2813bb9902f9::t_2d18ce69353795 151,157
+  s_dc2813bb9902f9::t_64a41999b90d42 15-16,82,85,92,152-156
+framework/plugin/services.test.ts
+  s_dc2813bb9902f9::t_aed774f60f50a5 532,545
+framework/runtime/i18n.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 141-147
+framework/plugin/bundle.test.ts
+  s_dc2813bb9902f9::t_a92fba3affd31d 1698
+framework/plugin/providers.test.ts
+  s_dc2813bb9902f9::t_64a41999b90d42 121-122
+  s_d51755a1dd2661::t_3033c53808671e 119-120
+framework/runtime/commands.tsx
+  s_dc2813bb9902f9::t_a92fba3affd31d 5,15-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d8891a9f3579ae6b6334bb338e0ab9c234176499",
+  "prompts": {},
+  "sessions": {
+    "s_d51755a1dd2661": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24c24-f24f-7143-aee9-28919c64c421",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_dc2813bb9902f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24c3b-5e32-7243-bdca-7fe4bf1be690",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
