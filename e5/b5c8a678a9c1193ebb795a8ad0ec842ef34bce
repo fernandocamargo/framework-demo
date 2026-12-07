@@ -1,0 +1,40 @@
+framework/runtime/command-bindings.tsx
+  s_4349d896a2bbf9::t_c370457b01993f 201,205,210
+framework/runtime/__tests__/shortcuts.test.tsx
+  s_4349d896a2bbf9::t_73a130a9cdf242 342-346
+  s_4349d896a2bbf9::t_e9c51c85d32fa1 298,300,310-311,314,372
+  s_4349d896a2bbf9::t_bdb9c54ff2e80d 10-11,283-297,299,301-309,312-313,315-319,321-325,327-341,347-371,373-387
+  s_399db9786b92e9::t_abef52bd808994 320,326
+framework/runtime/shortcut-scope.tsx
+  s_4349d896a2bbf9::t_b24656972dbb8e 28-31
+  s_4349d896a2bbf9::t_e9c51c85d32fa1 43
+  s_4349d896a2bbf9::t_5f828ee2917f84 34-36,44-45,47-48
+  s_4349d896a2bbf9::t_c370457b01993f 1-8,10-11,26-27,32-33,37,41-42,46,49,55
+framework/readme.md
+  s_4349d896a2bbf9::t_73a130a9cdf242 147
+  s_4349d896a2bbf9::t_3e41d78323feb9 145-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e5b5c8a678a9c1193ebb795a8ad0ec842ef34bce",
+  "prompts": {},
+  "sessions": {
+    "s_399db9786b92e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251ba-ab6e-7cb2-8d1d-0feccd73162e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_4349d896a2bbf9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251ce-9078-7bd1-8edc-4ad4e4401158",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
