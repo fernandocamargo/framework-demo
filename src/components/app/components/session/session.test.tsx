@@ -8,6 +8,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { act, Suspense } from "react";
 import { MemoryRouter } from "react-router";
@@ -48,7 +49,7 @@ export const show = (wire: Wire, interim = false) =>
             <MemoryRouter>
               <Suspense fallback={null}>
                 <Interim value={interim}>
-                  <Account />
+                  <Account popoverId="account" />
                 </Interim>
               </Suspense>
             </MemoryRouter>
@@ -57,6 +58,32 @@ export const show = (wire: Wire, interim = false) =>
       </Session>
     </OpenFeatureProvider>,
   );
+
+export const inspect = () => {
+  const panel = document.getElementById("account");
+
+  if (!panel) throw new Error("Missing account panel.");
+
+  return within(panel);
+};
+
+export const open = async () => {
+  const region = await screen.findByRole("region", { name: "Account" });
+
+  const trigger = region.querySelector<HTMLButtonElement>(
+    "button[popovertarget]",
+  );
+
+  const panel = region.querySelector<HTMLElement>("[popover]");
+
+  if (!trigger || !panel) throw new Error("Missing native account controls.");
+
+  expect(trigger.getAttribute("popovertarget")).toBe(panel.id);
+  fireEvent.click(trigger);
+
+  // JSDOM has no popover activation. Browser scenarios exercise the native behavior.
+  panel.removeAttribute("popover");
+};
 
 export const reset = () => {
   cleanup();
@@ -74,8 +101,9 @@ test("sign-in verifies the profile once and invalidation refreshes its context o
   const wire = vi.fn<Wire>().mockImplementation(respond);
 
   show(wire);
+  await open();
 
-  const signIn = await screen.findByRole("button", {
+  const signIn = await inspect().findByRole("button", {
     name: "Sign in as Emily (admin)",
   });
 
@@ -85,7 +113,7 @@ test("sign-in verifies the profile once and invalidation refreshes its context o
   });
   expect(wire.mock.calls.filter(isProfileRequest)).toHaveLength(0);
   fireEvent.click(signIn);
-  const signOut = await screen.findByRole("button", { name: "Sign out" });
+  const signOut = await inspect().findByRole("button", { name: "Sign out" });
 
   await waitFor(() => expect(signOut.hasAttribute("data-pending")).toBe(false));
   await waitFor(() => expect(queries.isFetching()).toBe(0));
@@ -95,7 +123,7 @@ test("sign-in verifies the profile once and invalidation refreshes its context o
   });
   expect(wire.mock.calls.filter(isProfileRequest)).toHaveLength(2);
   fireEvent.click(signOut);
-  await screen.findByRole("button", { name: "Sign in as Emily (admin)" });
+  await inspect().findByRole("button", { name: "Sign in as Emily (admin)" });
   expect(OpenFeature.getContext()).toEqual({
     role: "guest",
     targetingKey: "guest",
@@ -109,7 +137,8 @@ test("a restored session sets the context from its single profile read", async (
   const wire = vi.fn<Wire>().mockImplementation(respond);
 
   show(wire);
-  await screen.findByRole("button", { name: "Sign out" });
+  await open();
+  await inspect().findByRole("button", { name: "Sign out" });
   await waitFor(() => expect(queries.isFetching()).toBe(0));
   expect(OpenFeature.getContext()).toEqual({
     role: "admin",
@@ -143,8 +172,9 @@ export async function verifyRefusedFocus(label: string) {
   const wire = vi.fn<Wire>().mockReturnValue(request.promise);
 
   show(wire);
+  await open();
 
-  const button = await screen.findByRole("button", { name: label });
+  const button = await inspect().findByRole("button", { name: label });
 
   const username = screen.getByLabelText<HTMLInputElement>("Username", {
     exact: true,
@@ -186,7 +216,7 @@ export async function verifyRefusedFocus(label: string) {
     await waitFor(() => expect(queries.isFetching()).toBe(0));
     await waitFor(() =>
       expect(
-        screen
+        inspect()
           .getByRole("button", { name: label })
           .hasAttribute("data-pending"),
       ).toBe(false),
@@ -194,7 +224,7 @@ export async function verifyRefusedFocus(label: string) {
     expect(screen.getByRole("form", { name: "Sign in to your account" })).toBe(
       form,
     );
-    expect(screen.getByRole("button", { name: label })).toBe(button);
+    expect(inspect().getByRole("button", { name: label })).toBe(button);
     expect(document.activeElement).toBe(button);
     expect(username.value).toBe("emilys");
     expect(password.value).toBe("refused-password");
@@ -229,7 +259,8 @@ export async function verifyInterim() {
   expect(
     container.querySelector('input[name="password"][type="password"]'),
   ).not.toBeNull();
-  expect(container.querySelectorAll("button")).toHaveLength(4);
+  expect(container.querySelectorAll("[popover] button")).toHaveLength(5);
+  expect(container.querySelectorAll("button")).toHaveLength(6);
   expect(container.querySelector("[data-placeholder]")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
   expect(wire).not.toHaveBeenCalled();

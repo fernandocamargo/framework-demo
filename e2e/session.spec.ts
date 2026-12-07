@@ -2,7 +2,8 @@ import { test as base, expect } from "@playwright/test";
 import type { Page, Route } from "@playwright/test";
 
 import { mockProducts } from "./fixtures/products.ts";
-import { API_URL, mockSession, read } from "./fixtures/session.ts";
+import { API_URL, mockSession, open, read } from "./fixtures/session.ts";
+import { choose } from "./fixtures/settings.ts";
 
 export const prepare = async (
   { page }: { page: Page },
@@ -10,6 +11,7 @@ export const prepare = async (
 ) => {
   await mockProducts(page);
   await page.goto("/products");
+  await open(page);
   await expect(
     account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
   ).toBeVisible();
@@ -19,10 +21,13 @@ export const prepare = async (
 export const account = (page: Page) =>
   page.getByRole("region", { name: "Account" });
 
-export const enter = (page: Page) =>
-  account(page)
+export const enter = async (page: Page) => {
+  await open(page);
+
+  return account(page)
     .getByRole("button", { name: "Sign in as Emily (admin)" })
     .click();
+};
 
 export const refuse = (route: Route) =>
   route.fulfill({ json: { message: "Expired." }, status: 401 });
@@ -73,6 +78,7 @@ base("a 401 brings one refresh and one repeat", async ({ baseURL, page }) => {
     refresh.bind(undefined, requests),
   );
   await page.goto("/products");
+  await open(page);
   await expect(account(page).getByText("Emily Johnson")).toBeVisible();
   await expect
     .poll(requests.indexOf.bind(requests, "refresh"))
@@ -100,6 +106,7 @@ base("a second 401 leaves a guest", async ({ page }) => {
     refresh.bind(undefined, requests),
   );
   await page.goto("/products");
+  await open(page);
   await enter(page);
   await expect(
     account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
@@ -133,6 +140,7 @@ test("a sign-out leaves a guest after a reload", async ({ page }) => {
     account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
   ).toBeVisible();
   await page.reload();
+  await open(page);
   await expect(
     account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
   ).toBeVisible();
@@ -141,7 +149,8 @@ test("a sign-out leaves a guest after a reload", async ({ page }) => {
 test("blocked cookies show a translated message and retain a guest", async ({
   page,
 }) => {
-  await page.getByRole("button", { exact: true, name: "pt-BR" }).click();
+  await choose(page, "pt-BR", "default");
+  await open(page);
   await mockSession(page, false, true);
   await page
     .getByRole("button", { name: "Entrar como Emily (administradora)" })
@@ -161,6 +170,7 @@ export const submitCredentials = async (
   await account(page).getByLabel("Username", { exact: true }).fill("emilys");
   await account(page).getByLabel("Password", { exact: true }).fill(password);
   await account(page)
+    .getByRole("form", { name: "Sign in to your account" })
     .getByRole("button", { exact: true, name: "Sign in" })
     .click();
 };
@@ -183,13 +193,15 @@ export const verifyEmptyForm = async ({ page }: { page: Page }) => {
     recordLogin.bind(undefined, requests),
   );
   await account(page)
+    .getByRole("form", { name: "Sign in to your account" })
     .getByRole("button", { exact: true, name: "Sign in" })
     .click();
   await expect(account(page).getByRole("alert")).toHaveCount(2);
   await expect(
     account(page).getByText("This field is required.", { exact: true }),
   ).toHaveCount(2);
-  await page.getByRole("button", { exact: true, name: "pt-BR" }).click();
+  await choose(page, "pt-BR", "default");
+  await open(page);
   await expect(
     page.getByText("Este campo é obrigatório.", { exact: true }),
   ).toHaveCount(2);
@@ -208,7 +220,9 @@ export const verifyRefusedForm = async ({ page }: { page: Page }) => {
     account(page).getByLabel("Password", { exact: true }),
   ).toHaveValue("refused-password");
   await expect(
-    account(page).getByRole("button", { exact: true, name: "Sign in" }),
+    account(page)
+      .getByRole("form", { name: "Sign in to your account" })
+      .getByRole("button", { exact: true, name: "Sign in" }),
   ).toBeEnabled();
 };
 
@@ -236,7 +250,7 @@ export const verifyPendingFocus = async (page: Page, label: string) => {
     .getByLabel("Password", { exact: true })
     .fill("emilyspass");
 
-  const button = account(page).getByRole("button", {
+  const button = account(page).locator("#account").getByRole("button", {
     exact: true,
     name: label,
   });

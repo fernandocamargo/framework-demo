@@ -31,14 +31,14 @@ export async function checkClose() {
   await dismiss(navigate, "/orders", parameters);
   expect(navigate).toHaveBeenCalledExactlyOnceWith(
     { pathname: "/orders", search: "region=TX&page=2&tag=one&tag=two" },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
   expect(parameters.toString()).toBe("region=TX&page=2&tag=one&tag=two");
 
   await dismiss(navigate, "/orders", new URLSearchParams());
   expect(navigate).toHaveBeenLastCalledWith(
     { pathname: "/orders", search: "" },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
 }
 

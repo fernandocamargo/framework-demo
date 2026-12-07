@@ -8,6 +8,7 @@ import { create } from "./helpers/rows";
 export default ({
   className,
   i18n: {
+    clear,
     empty: { none, region: describeEmpty },
     items,
     label,
@@ -40,7 +41,11 @@ export default ({
         <output>{describeSummary(summary)}</output>
       </header>
       {!orders.length ? (
-        <p>{region ? describeEmpty({ name }) : none}</p>
+        <section aria-label={none}>
+          <h3>{none}</h3>
+          <p>{region ? describeEmpty({ name }) : none}</p>
+          <Link to="/orders">{clear}</Link>
+        </section>
       ) : (
         <ul aria-label={list}>
           {orders.map(create.bind(undefined, query, number, items))}

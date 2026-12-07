@@ -2,6 +2,39 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    display: grid;
+  }
+  & > header output {
+    color: var(--muted);
+  }
+  ul[aria-label] {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &[aria-busy="true"] ul > li {
+    display: grid;
+  }
+  & > p:not([role]) {
+    padding: var(--space-7) var(--space-4);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  @media (max-width: 44rem) {
+    &[aria-busy="true"] ul > li {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  &[aria-busy="true"] ul {
+    display: grid;
+    gap: var(--space-2);
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

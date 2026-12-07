@@ -89,7 +89,7 @@ export default ({
       </data>
       <meta content={currency} itemProp="priceCurrency" />
     </div>
-    <div className="actions">
+    <div>
       {allowed && (
         <Link to={{ pathname: `${href}/edit`, search: query }}>{edit}</Link>
       )}

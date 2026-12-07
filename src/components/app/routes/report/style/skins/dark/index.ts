@@ -1,15 +1,15 @@
 import { css } from "framework";
 
+/* The report: its title, and under it the result with its own statement. */
 export default () => css`
   & {
-    color-scheme: dark;
-    --accent: #7cdbca;
-    --accent-hover: #a3ecdf;
-    --surface: #142526;
-    --surface-2: #203738;
-    --border: #375456;
-    --muted: #b2c9c8;
-    --text: #edf7f5;
-    color: var(--text);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  > header {
+    display: grid;
+    gap: 12px;
+    margin-block-end: 20px;
   }
 `;

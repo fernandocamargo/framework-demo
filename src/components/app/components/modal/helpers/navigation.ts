@@ -16,6 +16,6 @@ export const dismiss = (
   // Remove page inertness before React Aria restores focus on the next animation frame.
   return navigate(
     { pathname, search: parameters.toString() },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
 };

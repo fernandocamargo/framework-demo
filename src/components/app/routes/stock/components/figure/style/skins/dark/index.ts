@@ -2,30 +2,57 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    color-scheme: dark;
-    color: var(--text);
-    --accent: #7cdbca;
-    --accent-hover: #a3ecdf;
-    --surface: #142526;
-    --surface-2: #203738;
-    --border: #375456;
-    --muted: #b2c9c8;
-    --text: #edf7f5;
-  }
-
-  dd {
-    font-size: 1.35rem;
-  }
-  & {
     display: grid;
-    gap: 0.25rem;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    gap: 6px;
+    min-inline-size: 0;
+    padding: 14px var(--gutter) 18px;
+  }
+  & + & {
+    border-inline-start: 1px solid var(--line);
   }
   dt {
-    color: var(--muted);
-    font-size: 0.8rem;
+    color: var(--dim);
+    font: 500 var(--type-caption) / 16px var(--sans);
+  }
+  dd {
+    margin: 0;
+    color: var(--figure-color, var(--ink));
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  dd > data {
+    font-size: 1em;
+    letter-spacing: inherit;
+  }
+  /* Red and amber are reserved: an empty shelf, a low count. A zero is plain. */
+  &:nth-child(4) {
+    --figure-color: var(--danger);
+  }
+  &:nth-child(5) {
+    --figure-color: var(--warn);
+  }
+  &:has(data[value="0"]) {
+    --figure-color: var(--ink);
+  }
+  @media (width < 64rem) {
+    & {
+      padding-block: 12px 14px;
+      border-block-start: 1px solid var(--pencil);
+    }
+    &:nth-child(-n + 2) {
+      border-block-start: 0;
+    }
+    &:nth-child(odd) {
+      border-inline-start: 0;
+    }
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    dd {
+      font-size: 18px;
+    }
   }
 `;

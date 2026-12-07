@@ -2,45 +2,60 @@ import { css } from "framework";
 
 export default () => css`
   a {
-    padding: 0.3rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-s);
-    &:hover {
-      border-color: var(--border-strong);
-    }
-    &:focus-visible {
-      outline-offset: 2px;
-    }
-    &[aria-current="true"] {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent);
-    }
+    min-block-size: 44px;
+    padding: 4px 2px;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    transition:
+      background-color var(--touch) linear,
+      color var(--touch) linear;
+  }
+  abbr {
+    font: 600 13px / 18px var(--mono);
   }
   data {
-    font-size: 0.78rem;
-    font-variant-numeric: tabular-nums;
+    color: var(--dim);
+    font-size: 11px;
+    line-height: 14px;
+  }
+  a:hover {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  /* The chosen state is printed solid. */
+  a[aria-current="true"],
+  a[aria-current="true"]:hover {
+    background: var(--ink);
+    color: var(--sheet);
+  }
+  a[aria-current="true"] data {
+    color: inherit;
+  }
+  a[aria-current="true"] meter {
+    display: none;
   }
   meter {
     &::-webkit-meter-optimum-value {
-      background: color-mix(in oklab, var(--accent) 55%, var(--surface));
+      background: var(--paper-3);
     }
     &::-webkit-meter-suboptimum-value {
-      background: color-mix(in oklab, var(--accent) 30%, var(--surface));
+      background: var(--paper-2);
     }
     &::-webkit-meter-even-less-good-value {
-      background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+      background: var(--paper);
     }
     &::-moz-meter-bar {
-      background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+      background: var(--paper);
     }
     &:-moz-meter-optimum::-moz-meter-bar {
-      background: color-mix(in oklab, var(--accent) 55%, var(--surface));
+      background: var(--paper-3);
     }
     &:-moz-meter-sub-optimum::-moz-meter-bar {
-      background: color-mix(in oklab, var(--accent) 30%, var(--surface));
+      background: var(--paper-2);
     }
     &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-      background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+      background: var(--paper);
     }
   }
 `;

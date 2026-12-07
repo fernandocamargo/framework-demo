@@ -2,11 +2,11 @@ import { render } from "./helpers/markers";
 
 export default ({ className, feed: trams, i18n: { count, waiting } }) => (
   <>
-    <p className={`status ${className}`}>
+    <output aria-busy={trams.length === 0} className={className}>
       {trams.length ? count({ count: trams.length }) : waiting}
-    </p>
+    </output>
     {!!trams.length && (
-      <div aria-hidden="true" className={`markers ${className}`}>
+      <div className={className} aria-hidden="true">
         {trams.map(render)}
       </div>
     )}

@@ -9,5 +9,6 @@
   "components/app/routes/products/routes/:id/routes/delete/signIn": "Entre para excluir este produto e confirme de novo.",
   "components/app/routes/products/routes/:id/routes/delete/text": "Ele sai do catálogo. O DummyJSON não guarda alterações, então o produto pode voltar quando o catálogo for lido de novo.",
   "components/app/routes/products/routes/:id/routes/delete/title/named": "Excluir {title}?",
-  "components/app/routes/products/routes/:id/routes/delete/title/unnamed": "Excluir este produto?"
+  "components/app/routes/products/routes/:id/routes/delete/title/unnamed": "Excluir este produto?",
+  "components/app/routes/products/routes/:id/routes/delete/close": "Fechar"
 }

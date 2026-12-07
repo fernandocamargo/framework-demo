@@ -11,6 +11,7 @@ export default ({ className, message, onRetry, retryLabel }) => (
       href="https://schema.org/FailedActionStatus"
       itemProp="actionStatus"
     />
+    <h3>{retryLabel}</h3>
     <p itemProp="error">{message}</p>
     <menu>
       <li>

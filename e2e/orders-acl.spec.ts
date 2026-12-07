@@ -3,7 +3,7 @@ import type { Page, Request } from "@playwright/test";
 
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
-import { enter } from "./fixtures/session.ts";
+import { enter, open } from "./fixtures/session.ts";
 import { choose } from "./fixtures/settings.ts";
 
 export type Role = {
@@ -131,6 +131,7 @@ export const inspectSignOut = async ({ page }: { page: Page }) => {
   await expect(
     page.getByRole("region", { name: "Order ledger" }),
   ).toBeVisible();
+  await open(page);
   await page
     .getByRole("region", { name: "Account" })
     .getByRole("button", { name: "Sign out" })
@@ -154,6 +155,7 @@ export const inspectLaterGuest = async ({ page }: { page: Page }) => {
     page.getByRole("region", { name: "Order ledger" }),
   ).toBeVisible();
   await page.getByRole("link", { exact: true, name: "Products" }).click();
+  await open(page);
   await page
     .getByRole("region", { name: "Account" })
     .getByRole("button", { name: "Sign out" })

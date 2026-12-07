@@ -7,11 +7,23 @@ import Palette from "./components/palette";
 import Session from "./components/session";
 import Settings from "./components/settings";
 import Tour from "./components/tour";
+import { dismiss } from "./helpers/popover";
 
 // The app-wide frame owns the navigation; route folders provide the main content.
 export default ({
   className,
-  i18n: { brand, observatory, orders, products, report, skip, stock },
+  i18n: {
+    brand,
+    close,
+    more,
+    observatory,
+    orders,
+    products,
+    report,
+    skip,
+    stock,
+    tools,
+  },
   routes: {
     navigation: { state },
     outlet,
@@ -24,37 +36,48 @@ export default ({
     itemScope
   >
     <header>
-      <a className="skip" href="#main">
-        {skip}
-      </a>
+      <a href="#main">{skip}</a>
       <h1 itemProp="name">{brand}</h1>
       <nav>
-        <NavLink className="react-aria-Link" to="/report">
+        <NavLink to="/report" viewTransition>
           {report}
         </NavLink>
-        <NavLink className="react-aria-Link" to="/observatory">
+        <NavLink to="/observatory" viewTransition>
           {observatory}
         </NavLink>
-        <NavLink className="react-aria-Link" to="/stock">
+        <NavLink to="/stock" viewTransition>
           {stock}
         </NavLink>
-        <NavLink className="react-aria-Link" to="/products">
+        <NavLink to="/products" viewTransition>
           {products}
         </NavLink>
-        <NavLink className="react-aria-Link" to="/orders">
+        <NavLink to="/orders" viewTransition>
           {orders}
         </NavLink>
+        <button popoverTarget="tools" type="button">
+          {more}
+        </button>
       </nav>
-      <Session />
+      <Palette />
+      <Session popoverId="account" />
+    </header>
+    <main id="main" tabIndex={-1}>
+      {outlet}
+    </main>
+    <footer
+      aria-label={tools}
+      id="tools"
+      onClickCapture={dismiss}
+      popover="auto"
+    >
       <Settings />
       <Flags />
       <Lab />
       <Tour />
       <Keyboard />
-      <Palette />
-    </header>
-    <main id="main" tabIndex={-1}>
-      {outlet}
-    </main>
+      <button popoverTarget="tools" popoverTargetAction="hide" type="button">
+        {close}
+      </button>
+    </footer>
   </div>
 );

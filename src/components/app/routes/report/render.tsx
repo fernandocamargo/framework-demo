@@ -18,6 +18,6 @@ export default ({ className, days, i18n: { deck, source, title } }) => (
         <a href="https://frankfurter.dev/">{source}</a>
       </p>
     </header>
-    <Rates />
+    <Rates description={deck({ days })} rateSource={source} />
   </article>
 );

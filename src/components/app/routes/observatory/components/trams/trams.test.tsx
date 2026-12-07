@@ -7,6 +7,10 @@ import { Clients, queries, QueryClientProvider } from "framework/testing";
 
 import type { Feed, Mounts } from "./types";
 
+// The map has no class of its own: its folder's path is its class.
+export const MAP =
+  '[class~="components/app/routes/observatory/components/trams/components/map"]';
+
 export function collectMapNodes(mounts: Mounts, records: MutationRecord[]) {
   function isElement(node: Node): node is Element {
     return node.nodeType === Node.ELEMENT_NODE;
@@ -16,9 +20,9 @@ export function collectMapNodes(mounts: Mounts, records: MutationRecord[]) {
     for (const node of record.addedNodes) {
       if (!isElement(node)) continue;
 
-      if (node.matches(".map")) addMap(mounts, node);
+      if (node.matches(MAP)) addMap(mounts, node);
 
-      for (const map of node.querySelectorAll(".map")) addMap(mounts, map);
+      for (const map of node.querySelectorAll(MAP)) addMap(mounts, map);
     }
   }
 }

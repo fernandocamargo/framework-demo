@@ -1,7 +1,39 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
+import { settle } from "./navigation.ts";
+
+export const open = async (page: Page) => {
+  await settle(page);
+
+  const footer = page.getByRole("contentinfo", {
+    name: /^(Tools|Ferramentas)$/,
+  });
+
+  await page
+    .getByRole("button", { name: /^(Preferences|Preferências):/ })
+    .or(page.getByRole("button", { name: /^(More|Mais)$/ }))
+    .first()
+    .waitFor();
+
+  if (!(await footer.isVisible()))
+    await page.getByRole("button", { name: /^(More|Mais)$/ }).click();
+
+  const dialog = footer.getByRole("dialog", {
+    name: /^(Preferences|Preferências):/,
+  });
+
+  if (!(await dialog.locator(":scope:popover-open").count()))
+    await footer
+      .getByRole("button", { name: /^(Preferences|Preferências):/ })
+      .click();
+
+  await expect(dialog.locator(":scope:popover-open")).toBeVisible();
+  await expect(page.getByRole("banner")).toHaveCount(1);
+};
+
 export const choose = async (page: Page, locale: string, skin: string) => {
+  await open(page);
   // The legends follow the locale: English, then Brazilian Portuguese.
   const language = page.getByRole("group", { name: /^(Language|Idioma)$/ });
   const appearance = page.getByRole("group", { name: /^(Skin|Visual)$/ });

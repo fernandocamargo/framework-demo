@@ -50,6 +50,7 @@ export const render = (
         itemScope: true,
         itemType: "https://schema.org/Rating",
       },
+      createElement("span", { "aria-hidden": true }, `${rating}/5`),
       createElement(
         "meter",
         {

@@ -3,7 +3,7 @@ export default {
   category: { all: "All categories", label: "Category" },
   search: {
     label: "Search products",
-    placeholder: "Search products, then press Enter",
+    placeholder: "Search products",
   },
   sort: {
     label: "Sort",

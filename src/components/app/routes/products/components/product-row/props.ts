@@ -5,13 +5,15 @@ import {
   formatMoney,
 } from "@/components/app/routes/stock/helpers/format";
 
+import { format } from "./helpers/category";
+
 export default ({
   intl: { formatNumber },
   product: { brand = "", category, id, price, rating, stock, thumbnail, title },
   query = "",
 }) => ({
   brand,
-  category,
+  category: format(category),
   currency: CURRENCY,
   href: `/products/${id}`,
   id,

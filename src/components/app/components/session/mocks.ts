@@ -1,5 +1,6 @@
 export const reads = { profile: "guest" };
 
 export default {
-  typical: {},
+  productDeletion: {},
+  typical: { popoverId: "account" },
 };

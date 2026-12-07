@@ -36,22 +36,30 @@ export default ({
       total={total}
     />
     {!items.length ? (
-      <p>
-        {narrowed ? noMatches : none} <Link to="/products">{clear}</Link>
-      </p>
+      <section aria-label={none}>
+        <h3>{none}</h3>
+        <p>{narrowed ? noMatches : none}</p>
+        <Link to="/products" viewTransition>
+          {clear}
+        </Link>
+      </section>
     ) : (
       <ul aria-label={list}>{items.map(create.bind(undefined, query))}</ul>
     )}
     {pages > 1 && (
       <nav aria-label={label}>
         {previousPage ? (
-          <Link to={previousPage}>{previous}</Link>
+          <Link to={previousPage} viewTransition>
+            {previous}
+          </Link>
         ) : (
           <span aria-disabled="true">{previous}</span>
         )}
         <span>{describe({ page, pages })}</span>
         {nextPage ? (
-          <Link to={nextPage}>{next}</Link>
+          <Link to={nextPage} viewTransition>
+            {next}
+          </Link>
         ) : (
           <span aria-disabled="true">{next}</span>
         )}

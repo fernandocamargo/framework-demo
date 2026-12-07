@@ -21,10 +21,9 @@ export const render = (
     { key: code, latitude: lat, longitude: lng },
     createElement(Link, {
       "aria-current": region === code ? "true" : undefined,
-      "aria-hidden": true,
-      className: "circle",
+      "aria-label": describe({ count: orders, name }),
       style: { height: 14 * Math.sqrt(orders), width: 14 * Math.sqrt(orders) },
-      tabIndex: -1,
+      tabIndex: 0,
       title: describe({ count: orders, name }),
       to: change(query, "region", region === code ? "" : code),
     }),

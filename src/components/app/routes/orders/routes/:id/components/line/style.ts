@@ -9,7 +9,7 @@ export default () => css`
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.6rem;
+    gap: var(--space-3);
   }
   [itemprop="orderQuantity"] {
     color: var(--muted);
@@ -17,15 +17,15 @@ export default () => css`
   span[itemprop="orderedItem"] {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2);
     min-inline-size: 0;
   }
   img {
-    inline-size: 2.6rem;
-    block-size: 2.6rem;
+    inline-size: 40px;
+    block-size: 40px;
     flex: none;
     object-fit: contain;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--surface-2);
   }
 `;

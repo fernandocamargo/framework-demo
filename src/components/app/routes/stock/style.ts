@@ -20,7 +20,7 @@ export default () => css`
   }
   @media (max-width: 40rem) {
     table {
-      font-size: 0.8rem;
+      font-size: var(--type-small);
     }
   }
   section > ul {
@@ -41,8 +41,13 @@ export default () => css`
   @media (max-width: 40rem) {
     table {
       th {
-        padding-inline: 0.2rem;
+        padding-inline: var(--space-1);
       }
     }
+  }
+  > .react-aria-Group {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: auto;
   }
 `;

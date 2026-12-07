@@ -31,7 +31,10 @@ export default ({
             <span itemProp="name">{customer}</span>
           </p>
         </hgroup>
-        <Button slot="close">{closeLabel}</Button>
+        <Button aria-label={closeLabel} slot="close">
+          <span aria-hidden="true">×</span>
+          {closeLabel}
+        </Button>
       </header>
       <div
         itemProp="orderDelivery"

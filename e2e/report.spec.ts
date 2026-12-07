@@ -7,7 +7,9 @@ import { KRAKEN_SOCKET } from "../src/clients/kraken/constants.ts";
 import { snapshot } from "../src/clients/kraken/fixtures.ts";
 import { TRADE_BATCH_MS } from "../src/services/trades/constants.ts";
 import { check } from "./fixtures/microdata.ts";
+import { settle } from "./fixtures/navigation.ts";
 import { mockReport } from "./fixtures/report.ts";
+import { choose } from "./fixtures/settings.ts";
 
 /** The folder that owns a stylesheet. */
 export const readOwner = (sheet: Locator) =>
@@ -57,9 +59,7 @@ test(
   checkLocalRates,
 );
 
-test("the static Report header paints while both data reads wait", async ({
-  page,
-}) => {
+export const checkHeader = async (page: Page, skin: string) => {
   const held: Route[] = [];
 
   await page.route(
@@ -69,13 +69,27 @@ test("the static Report header paints while both data reads wait", async ({
     hold.bind(undefined, held),
   );
   await page.goto("/report");
+  await choose(page, "en-US", skin);
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("dialog", { name: /^Preferences:/ }),
+  ).toBeHidden();
+
   const article = page.getByRole("article");
   const header = article.locator(":scope > header");
+  const heading = header.getByRole("heading", { level: 2 });
+
+  const abstract = article
+    .locator('[itemprop="abstract"]')
+    .filter({ visible: true });
+
+  const result = article.locator(":scope > section");
 
   await expect(
     page.getByRole("heading", { level: 2, name: "Exchange rates" }),
   ).toBeVisible();
-  await expect(article.locator('[itemprop="abstract"]')).toBeVisible();
+  await expect(abstract).toBeVisible();
+  await expect(result).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Rates from Frankfurter" }),
   ).toBeVisible();
@@ -85,16 +99,32 @@ test("the static Report header paints while both data reads wait", async ({
   await check(page);
   const original = await header.elementHandle();
   const bounds = await header.boundingBox();
-  const placeholder = await article.locator('[aria-busy="true"]').boundingBox();
+  const titleBounds = await heading.boundingBox();
+  const abstractBounds = await abstract.boundingBox();
+  const placeholder = await result.boundingBox();
 
-  expect(placeholder?.height).toBeGreaterThanOrEqual(
-    page.viewportSize()?.height ?? 0,
+  expect(placeholder?.height).toBeGreaterThanOrEqual(280);
+
+  const skeletons = article.locator(
+    '[aria-busy="true"] > ul[aria-hidden="true"] > li',
   );
+
+  await expect(skeletons).toHaveCount(5);
+
+  for (const skeleton of await skeletons.all())
+    await expect(skeleton).toHaveCSS("height", "56px");
   await Promise.all(held.map(release));
   await expect(
     page.getByRole("table", { name: "USD reference rates" }),
   ).toBeVisible();
   expect(await header.boundingBox()).toEqual(bounds);
+  expect(await heading.boundingBox()).toEqual(titleBounds);
+  expect(await abstract.boundingBox()).toEqual(abstractBounds);
+  expect((await result.boundingBox())?.y).toBe(placeholder?.y);
+  await expect(header.locator('[itemprop="abstract"]')).toBeVisible();
+  await expect(abstract).toContainText(
+    "USD reference rates over the past 7 calendar days",
+  );
   expect(
     await header.evaluate((node, previous) => node === previous, original),
   ).toBe(true);
@@ -102,7 +132,15 @@ test("the static Report header paints while both data reads wait", async ({
     page.getByRole("heading", { name: "The dollar fell 4% against BRL" }),
   ).toHaveJSProperty("tagName", "H3");
   await check(page);
-});
+};
+
+test("the static Report header paints while both data reads wait", async ({
+  page,
+}) => checkHeader(page, "default"));
+
+test("the dark Report header keeps its text and result in place when data arrives", async ({
+  page,
+}) => checkHeader(page, "dark"));
 
 test("the report is the default route and loads its styles", async ({
   page,
@@ -113,7 +151,7 @@ test("the report is the default route and loads its styles", async ({
   const skins = page.locator("head style[data-skin][data-component]");
 
   const rootStyle = page.locator(
-    'head style[data-component="components/root"]:not([data-skin])',
+    'head style[data-component="components/root"][data-skin="default"][media="all"]',
   );
 
   await page.goto("/");
@@ -135,15 +173,15 @@ test("the report is the default route and loads its styles", async ({
   await expect(brazil).toBeVisible();
   await expect(shellHeader).toHaveCSS("position", "sticky");
   await expect(report).toHaveCSS("display", "grid");
-  await expect(root).toHaveCSS("--header", "6.25rem");
+  await expect(root).toHaveCSS("--header", "48px");
   await expect(page.locator("body")).toHaveCSS("--header", "");
   await expect(rootStyle).toHaveCount(1);
-  // Root's and the App's skins, the header's account, keyboard help and command palette, the skins
-  // of the active Report and its loaded children, the other top-level split routes' error layers,
-  // and the toasts'.
+  // Root's and the App's skins, the header's account, keyboard help and command palette, the
+  // footer's preferences and their choices, the skins of the active Report and its loaded children,
+  // the other top-level split routes' error layers, and the toasts'.
   // The first chunk carries the route error layers. A nested route's error layer ships
   // in its parent's chunk, so no dialog is here.
-  await expect(skins).toHaveCount(15);
+  await expect(skins).toHaveCount(17);
   const owners = await Promise.all((await skins.all()).map(readOwner));
 
   expect(owners.sort(compareOwners)).toEqual([
@@ -151,6 +189,8 @@ test("the report is the default route and loads its styles", async ({
     "components/app/components/keyboard",
     "components/app/components/palette",
     "components/app/components/session",
+    "components/app/components/settings",
+    "components/app/components/settings/components/choice",
     "components/app/routes/observatory",
     "components/app/routes/products",
     "components/app/routes/report",
@@ -189,9 +229,11 @@ test("rates remain usable when the country lookup fails", async ({ page }) => {
     page.getByRole("table", { name: "USD reference rates" }),
   ).toBeVisible();
   await expect(
-    page.getByText("Currency locations are unavailable"),
+    page
+      .getByText("Currency locations are unavailable")
+      .filter({ visible: true }),
   ).toBeVisible();
-  await expect(page.locator("details.places")).toHaveCount(0);
+  await expect(page.getByRole("article").locator("details")).toHaveCount(0);
 });
 
 test("the report follows the saved Redux locale", async ({ page }) => {
@@ -255,12 +297,13 @@ test("report navigation keeps the same article mounted", async ({ page }) => {
   await expect(article).toBeVisible();
 
   const original = await article.elementHandle();
-  const date = article.locator("time");
+  const date = article.locator("time").filter({ visible: true });
   await expect(date).toBeVisible();
   const firstRead = await date.getAttribute("datetime");
 
   await page.getByRole("link", { exact: true, name: "Report" }).click();
   await expect(page).toHaveURL(/\/report$/);
+  await settle(page);
   await expect(article).toBeVisible();
   expect(await date.getAttribute("datetime")).toBe(firstRead);
   expect(
@@ -269,6 +312,7 @@ test("report navigation keeps the same article mounted", async ({ page }) => {
 
   await page.goBack();
   await expect(page).toHaveURL(/\/report\?source=test$/);
+  await settle(page);
   await expect(article).toBeVisible();
   expect(await date.getAttribute("datetime")).toBe(firstRead);
   expect(

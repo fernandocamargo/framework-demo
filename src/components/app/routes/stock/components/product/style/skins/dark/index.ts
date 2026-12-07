@@ -2,28 +2,36 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    color-scheme: dark;
-    color: var(--text);
-    --accent: #7cdbca;
-    --accent-hover: #a3ecdf;
-    --surface: #142526;
-    --surface-2: #203738;
-    --border: #375456;
-    --muted: #b2c9c8;
-    --text: #edf7f5;
-  }
-
-  @media (max-width: 40rem) {
-    [itemprop="offers"] {
-      flex-wrap: wrap;
-    }
-  }
-  & {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding-block: 0.4rem;
+    gap: 12px;
+    min-block-size: 44px;
+    padding: 8px var(--gutter);
+    font-weight: 500;
+  }
+  & + & {
+    border-block-start: 1px solid var(--pencil);
+  }
+  [itemprop="inventoryLevel"] {
+    padding: 2px 0;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  [itemprop="offers"]:has([href="https://schema.org/LimitedAvailability"])
+    [itemprop="inventoryLevel"] {
+    padding-inline: 6px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-weight: 600;
+  }
+  [itemprop="offers"]:has([href="https://schema.org/OutOfStock"])
+    [itemprop="inventoryLevel"] {
+    padding-inline: 6px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-weight: 600;
   }
 `;

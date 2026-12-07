@@ -1,60 +1,94 @@
 import { css } from "framework";
 
+/* The stock report: a statement, a strip of figures, a ruled table, and the list of what runs out. */
 export default () => css`
   & {
-    gap: 1.5rem;
-  }
-  & > header hgroup {
     display: grid;
-    gap: 0.35rem;
-    h2 {
-      font-size: 1.45rem;
-    }
-    p {
-      color: var(--muted);
-    }
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
   }
-  & > header time {
-    font-size: 0.85rem;
+  > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px 24px;
+    margin-block-end: 32px;
   }
+  > header hgroup {
+    display: grid;
+    gap: 12px;
+  }
+  > header p {
+    max-inline-size: 64ch;
+  }
+  > header time {
+    font-size: var(--type-caption);
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  /* The figures stand in cells between hairlines, from one construction line to the other. */
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+    margin: 0 calc(var(--gutter) * -1);
+    border-block: 1px solid var(--line);
+  }
+  > .react-aria-Group {
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    outline-offset: -2px;
   }
   table {
-    caption {
-      padding-block-end: 0.5rem;
-      color: var(--muted);
-    }
-    thead th {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
+    min-inline-size: 42rem;
   }
-  @media (max-width: 40rem) {
+  table caption {
+    padding: 32px var(--gutter) 12px;
+    text-align: start;
+    font: 700 var(--type-text) / var(--lh) var(--heading);
   }
-  section > ul {
+  table thead th {
+    padding: 8px 12px;
+    border-block: 1px solid var(--line);
+    text-align: end;
+    white-space: nowrap;
+  }
+  table thead th:first-child {
+    padding-inline-start: var(--gutter);
+    text-align: start;
+  }
+  table thead th:last-child {
+    padding-inline-end: var(--gutter);
+  }
+  > section > h3 {
+    padding-block: 32px 12px;
+  }
+  > section > ul {
     display: grid;
-    gap: 0.35rem;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--line);
   }
-  h3 {
-    font-size: 1.05rem;
+  /* Reading, or failed: the head of the sheet and what follows it. */
+  &:is([aria-busy="true"], :not([itemscope])) > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  &[aria-busy="true"] > ul > li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-block: 0.4rem;
+  &[aria-busy="true"] > header p {
+    font: 400 var(--type-caption) / 16px var(--mono);
   }
-
-  table {
-    th {
-      padding: 0.5rem 0.6rem;
-      border-block-end: 1px solid var(--border);
+  &[aria-busy="true"] > ul[aria-hidden="true"] {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  @media (width < 64rem) {
+    > header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dl {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 `;

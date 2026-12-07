@@ -2,15 +2,386 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    --glyph-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 20h19L12 3zM12 10v4M12 17.2v.3'/%3E%3C/svg%3E");
+    --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --heading: var(--sans);
+    --mono:
+      ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --type-title: 28px;
+    --type-heading: 22px;
+    --type-body: 16px;
+    --type-small: 14px;
+    --type-caption: 12px;
+    --type-button: 14px;
+    --type-mono: 13px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --radius-xs: 4px;
+    --radius-s: 8px;
+    --radius: 12px;
+    --radius-l: 16px;
+    --radius-full: 9999px;
+    --overlay: rgb(0 0 0 / 48%);
+    --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --header: 64px;
+    --shadow: none;
+    --placeholder: var(--surface-2);
+    --bg: #ffffff;
+    --surface: #f5f6f6;
+    --surface-2: #f6f7f7;
+    --surface-3: #eeefef;
+    --surface-4: #e8eaea;
+    --border: #dedfe2;
+    --border-strong: #858992;
+    --border-tertiary: #c6c8ce;
+    --text: #000000;
+    --muted: #4f525a;
+    --subtle: #62666d;
+    --link: #4e59b8;
+    --accent: #5e6ad2;
+    --accent-hover: #828fff;
+    --accent-pressed: #5e69d1;
+    --on-accent: #ffffff;
+    --on-accent-hover: #010102;
+    --danger: #c02626;
+    --danger-soft: #fde8e8;
+    --warn: #9a5200;
+    --warn-soft: #fff1dc;
+    --ok: #24502f;
+    --ok-soft: #dce6d2;
+    min-block-size: 100dvh;
+    color-scheme: light;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 var(--type-body) / 1.5 var(--sans);
+    letter-spacing: -0.05px;
+  }
+
+  header > button[aria-label] > span[aria-hidden="true"] {
+    display: none;
+  }
+  :where(h1, h2, h3) {
+    font-family: var(--heading);
+    font-weight: 600;
+  }
+  :where(h1) {
+    font-size: var(--type-title);
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+  }
+  :where(h2) {
+    font-size: var(--type-heading);
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+  }
+  :where(h3) {
+    font-size: var(--type-heading);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+  }
+  :where(code, kbd) {
+    font: var(--type-mono) / 1.5 var(--mono);
+  }
+  :where(small) {
+    color: var(--subtle);
+    font-size: var(--type-caption);
+  }
+  :where(a) {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  :where(button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: 44px;
+    padding: var(--space-2) 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--text);
+    font: 500 var(--type-button) / 1.2 var(--sans);
+    cursor: pointer;
+    &:hover {
+      background: var(--surface-2);
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea
+  ) {
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+  :where(input, select, textarea) {
+    accent-color: var(--accent);
+  }
+  :where(input, textarea)::placeholder {
+    color: var(--subtle);
+    opacity: 1;
+  }
+  :is(input, select, textarea)[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  :where(fieldset) {
+    min-inline-size: 0;
+    border: 0;
+  }
+  :where(legend) {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+    font-size: var(--type-small);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(th, td) {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+  }
+  :where(thead) {
+    background: var(--surface);
+  }
+  :where(dialog, [role="dialog"], [role="alertdialog"], [popover]) {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-3);
+    color: var(--text);
+    font: 400 var(--type-body) / 1.5 var(--sans);
+  }
+  :where([popover]) {
+    position: fixed;
+    max-inline-size: calc(100vw - var(--space-5));
+    max-block-size: calc(100dvh - var(--space-6));
+    margin: 0;
+    padding: var(--space-4);
+    overflow: auto;
+  }
+  :where(dialog)::backdrop {
+    background: var(--overlay);
+  }
+  :where(button[type="submit"], button[aria-pressed="true"]) {
+    background: var(--accent);
+    color: var(--on-accent);
+    &:hover,
+    &[data-hovered] {
+      background: var(--accent-hover);
+      color: var(--on-accent-hover);
+    }
+    &:active {
+      background: var(--accent-pressed);
+      color: var(--on-accent);
+    }
+  }
+  :where(button, input, select, textarea)[data-pending],
+  :where(button)[data-disabled],
+  :where(button, input, select, textarea):disabled {
+    opacity: 1;
+  }
+
+  /* Portal focus guards keep the document color of their original body container. */
+  > [data-focus-scope-start],
+  > [data-focus-scope-end] {
+    color: CanvasText;
+  }
+
+  :focus {
+    outline: none;
+  }
+  [data-focus-visible],
+  :focus-visible {
+    box-shadow: var(--ring);
+  }
+  .react-aria-Link {
+    color: var(--link);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    &[data-hovered] {
+      text-decoration: underline;
+    }
+  }
+  .react-aria-Button,
+  :where(menu, footer, nav) .react-aria-Link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: 44px;
+    padding: var(--space-2) 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--text);
+    font: 500 var(--type-button) / 1.2 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &[data-hovered],
+    &:not([data-rac]):hover:not([data-disabled]),
+    &[data-pressed],
+    &:not([data-rac]):active:not([data-disabled]) {
+      transition:
+        background 120ms var(--ease),
+        color 120ms var(--ease),
+        border-color 120ms var(--ease),
+        transform 120ms var(--ease);
+    }
+
+    /* A paging link is a plain anchor (it keeps the focus when it is disabled): it has no react-aria
+     states, so the pointer's own stand in for them. */
+    &[data-hovered],
+    &:not([data-rac]):hover:not([data-disabled]) {
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+    &[data-pressed],
+    &:not([data-rac]):active:not([data-disabled]) {
+      transform: scale(0.98);
+    }
+    &[data-disabled],
+    &[data-pending] {
+      opacity: 1;
+      cursor: default;
+    }
+  }
+  :where(
+    footer > :last-child:not([form]),
+    [role] > menu > li:last-child:not(:only-child) > *
+  ):is(.react-aria-Button, .react-aria-Link) {
+    border-color: var(--border-strong);
+    background: var(--accent);
+    color: var(--on-accent);
+    &[data-hovered] {
+      background: var(--accent-hover);
+      color: var(--on-accent-hover);
+    }
+  }
+
+  button[type="submit"],
+  button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    &:hover,
+    &[data-hovered] {
+      background: var(--accent-hover);
+      color: var(--on-accent-hover);
+    }
+    &:active {
+      background: var(--accent-pressed);
+      color: var(--on-accent);
+    }
+  }
+
+  [role="alert"] {
+    --glyph: var(--glyph-alert);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-3);
+    row-gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--type-small);
+    border-radius: var(--radius-s);
+    background: var(--warn-soft);
+    color: var(--warn);
+    &::before {
+      content: "";
+      grid-row: span 2;
+      inline-size: 1.1rem;
+      block-size: 1.1rem;
+      margin-block-start: 0.15em;
+      background: currentColor;
+      mask: var(--glyph) center / contain no-repeat;
+      -webkit-mask: var(--glyph) center / contain no-repeat;
+    }
+    :is(button, input, select, textarea) {
+      border-color: var(--subtle);
+    }
+    > :not(link, meta) {
+      grid-column: 2;
+    }
+    > menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    &:has(
+      > [itemprop="actionStatus"][href="https://schema.org/FailedActionStatus"]
+    ) {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    *::before,
+    *::after {
+      forced-color-adjust: none;
+    }
+  }
+  & {
+    --type-heading: 22px;
+    --control: 44px;
+    --field: 44px;
+    --footer: 60px;
+    --content-width: 80rem;
+    --gutter: clamp(16px, 3vw, 32px);
+    --layer: var(--surface);
+    --layer-border: var(--text);
+    --popover-gap: 12px;
+    --segment: 44px;
+    --account-row: 44px;
     --bg: #f1ebdf;
     --surface: #f8f4ea;
     --surface-2: #e6decd;
+    --surface-3: #e6decd;
+    --surface-4: #e6decd;
     --border: #1c1a17;
     --border-strong: #1c1a17;
+    --border-tertiary: #1c1a17;
     --text: #1c1a17;
     --muted: #5d564b;
+    --subtle: #5d564b;
+    --link: #a3201a;
     --accent: #a3201a;
     --accent-hover: #7f1813;
+    --accent-pressed: #7f1813;
+    --on-accent-hover: #f8f4ea;
     --on-accent: #f8f4ea;
     --accent-soft: #f0dcd2;
     --danger: #a3201a;
@@ -19,19 +390,22 @@ export default () => css`
     --warn-soft: #efe2bd;
     --ok: #24502f;
     --ok-soft: #dce6d2;
+    --radius-xs: 0;
+    --radius-l: 0;
     --radius: 0;
     --radius-s: 0;
     --shadow: 6px 6px 0 var(--text);
     --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
-    /* The masthead scrolls with the page: nothing is pinned under it. */
-    --header: 0px;
+    --header: 80px;
     --serif:
       "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
       serif;
     --sans:
       "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue", Arial,
       sans-serif;
-    --mono: ui-monospace, "Courier New", monospace;
+    --heading: var(--serif);
+    --mono:
+      ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     /* Waiting content uses engraved hatching. */
     --placeholder: repeating-linear-gradient(
         -45deg,
@@ -47,9 +421,10 @@ export default () => css`
   :where(code, kbd, time) {
     font-family: var(--mono);
   }
+  button,
   .react-aria-Button,
   :where(menu, footer, nav) .react-aria-Link {
-    min-block-size: 2.2rem;
+    min-block-size: 44px;
     border: 1.5px solid var(--text);
     border-radius: 0;
     background: transparent;
@@ -73,6 +448,24 @@ export default () => css`
     &:not([data-rac]):hover:not([data-disabled]) {
       color: var(--accent);
     }
+  }
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea,
+    fieldset,
+    table,
+    dialog,
+    [role="dialog"],
+    [popover]
+  ) {
+    border-radius: 0;
+    font-family: var(--serif);
+  }
+  [popover] {
+    border: 2px solid var(--text);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
   [role="alert"] {
     border: 1px solid currentColor;

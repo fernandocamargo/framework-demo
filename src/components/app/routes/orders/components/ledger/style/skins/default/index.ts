@@ -1,65 +1,74 @@
 import { css } from "framework";
 
+/* The ledger of orders: ruled entries from one construction line to the other, and the pages under them. */
 export default () => css`
   & {
-    gap: 0.8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
   }
-  & > header output {
-    font-variant-numeric: tabular-nums;
+  > header {
+    padding-block: 32px 12px;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    line-height: 16px;
+  }
+  &[aria-busy="true"] > header p {
+    font-family: var(--mono);
   }
   ul[aria-label] {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow: hidden;
-  }
-  &[aria-busy="true"] ul > li {
-    grid-template-columns: minmax(6rem, auto) minmax(9rem, 1fr) minmax(
-        10rem,
-        1.3fr
-      ) auto auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 1rem;
-    border-block-start: 1px solid var(--border);
-    font-size: 0.92rem;
-  }
-  & > p:not([role]) {
     display: grid;
-    justify-items: center;
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius);
-    color: var(--muted);
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--line);
+    transition: opacity var(--sheet-in) var(--ease-arrive) 60ms;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  &[aria-busy="true"] > ul[aria-hidden="true"] {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  > section[aria-label] {
+    margin-block: 24px;
   }
   nav {
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  nav a {
-    color: var(--accent);
-    &:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+    display: flex;
+    justify-content: end;
+    margin: -1px calc(var(--gutter) * -1) 0;
+    font-size: var(--type-caption);
+    > * {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: 16px;
+      border-inline-start: 1px solid var(--line);
+      border-block-end: 1px solid var(--line);
     }
-    &[data-disabled] {
-      color: var(--muted);
-      cursor: default;
-      opacity: 0.55;
+    > a {
+      font-weight: 600;
       text-decoration: none;
     }
-  }
-  @media (max-width: 44rem) {
-    &[aria-busy="true"] ul > li {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.4rem;
+    > span {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    > a[data-disabled],
+    > a[data-disabled]:hover {
+      background: transparent;
+      color: var(--dim);
+      cursor: default;
+      text-decoration: line-through;
+      text-decoration-color: var(--pencil);
     }
   }
-  &[aria-busy="true"] ul {
-    li {
-      block-size: 3.2rem;
-      border: 0;
-      border-radius: var(--radius-s);
-      background: var(--surface-2);
+  @media (width < 48rem) {
+    nav > span {
+      flex: 1;
+      justify-content: center;
+      border-inline-start: 0;
     }
   }
 `;

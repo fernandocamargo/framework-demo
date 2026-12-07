@@ -27,7 +27,7 @@ test("circles exclude empty states and missing coordinates", () => {
         props: {
           "aria-current": "true",
           style: { width: 14 * Math.sqrt(3) },
-          tabIndex: -1,
+          tabIndex: 0,
           to: "/orders?tag=one&tag=two",
         },
       },

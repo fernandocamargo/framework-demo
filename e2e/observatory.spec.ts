@@ -91,7 +91,11 @@ test("reconciles live events, polls the catalogue, stops after leaving, and keep
   await expect(
     page.getByRole("region", { name: "Helsinki trams" }),
   ).toContainText("1 tram in view");
-  await expect(page.locator("output")).toHaveText("WebSocket live");
+  await expect(
+    page
+      .getByRole("region", { name: "Seismic observatory" })
+      .getByRole("status"),
+  ).toHaveText("WebSocket live");
   await expect(page.getByRole("rowheader", { name: "PAC" })).toBeVisible();
   await page.getByRole("button", { name: /California Coast/i }).click();
   await expect(page.getByRole("rowheader", { name: "CAL" })).toBeVisible();

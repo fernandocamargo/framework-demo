@@ -27,12 +27,12 @@ export async function checkClosing() {
       pathname: "/products",
       search: "q=desk&category=desks&sort=price%3Adesc&page=2&extra=keep",
     },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
   await dismiss(navigate, "/products", new URLSearchParams());
   expect(navigate).toHaveBeenLastCalledWith(
     { pathname: "/products", search: "" },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
 }
 

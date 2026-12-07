@@ -12,10 +12,13 @@ export default ({
   handlers: { signIn, signOut, submit },
   i18n: {
     admin,
+    close: closeLabel,
+    demos,
     guest,
     moderator,
     password,
     required,
+    roles: { admin: adminRole, moderator: moderatorRole, user: userRole },
     signIn: signInLabel,
     signOut: leave,
     title,
@@ -25,6 +28,7 @@ export default ({
   image,
   name,
   pending: { signIn: enteringDemo, signOut: leaving, submit: entering },
+  popoverId,
   signedIn,
 }) => (
   <section
@@ -32,88 +36,133 @@ export default ({
     aria-label={guest}
     aria-busy={entering || enteringDemo || leaving}
   >
-    {signedIn ? (
-      <div itemType="https://schema.org/Person" itemScope>
-        <img alt="" height="32" itemProp="image" src={image} width="32" />
-        <span itemProp="name">{name}</span>
-        <Button
-          aria-busy={leaving}
-          className=""
-          isPending={entering || enteringDemo || leaving}
-          onPress={signOut}
-          type="button"
-        >
-          {leave}
-        </Button>
-      </div>
-    ) : (
-      <div>
-        <form aria-label={title} onSubmit={submit} noValidate>
-          <label>
-            {username}
-            <input
-              aria-describedby="sign-in-username-error"
-              autoComplete="username"
-              field={usernameField}
-              required
-            />
-          </label>
-          <FieldError field={usernameField} id="sign-in-username-error">
-            {required}
-          </FieldError>
-          <label>
-            {password}
-            <input
-              aria-describedby="sign-in-password-error"
-              autoComplete="current-password"
-              field={passwordField}
-              type="password"
-              required
-            />
-          </label>
-          <FieldError field={passwordField} id="sign-in-password-error">
-            {required}
-          </FieldError>
+    {popoverId && (
+      <button popoverTarget={popoverId} type="button">
+        {signedIn ? (
+          <span itemType="https://schema.org/Person" itemScope>
+            <img alt="" height="24" itemProp="image" src={image} width="24" />
+            <span itemProp="name">{name}</span>
+          </span>
+        ) : (
+          signInLabel
+        )}
+      </button>
+    )}
+    <div id={popoverId} popover={popoverId ? "auto" : undefined}>
+      {popoverId && (
+        <header>
+          <h2>{guest}</h2>
+          <button
+            aria-label={closeLabel}
+            popoverTarget={popoverId}
+            popoverTargetAction="hide"
+            type="button"
+          >
+            <span aria-hidden="true">×</span>
+            {closeLabel}
+          </button>
+        </header>
+      )}
+      {signedIn ? (
+        <div>
+          {!popoverId && (
+            <span itemType="https://schema.org/Person" itemScope>
+              <img alt="" height="24" itemProp="image" src={image} width="24" />
+              <span itemProp="name">{name}</span>
+            </span>
+          )}
           <Button
-            aria-busy={entering}
+            aria-busy={leaving}
             className=""
             isPending={entering || enteringDemo || leaving}
-            type="submit"
+            onPress={signOut}
+            type="button"
           >
-            {signInLabel}
+            {leave}
           </Button>
-        </form>
-        <Button
-          aria-busy={enteringDemo}
-          className=""
-          isPending={entering || enteringDemo || leaving}
-          onPress={signIn}
-          type="button"
-          value="emilys"
-        >
-          {admin}
-        </Button>
-        <Button
-          aria-busy={enteringDemo}
-          className=""
-          isPending={entering || enteringDemo || leaving}
-          onPress={signIn}
-          type="button"
-          value="oliviaw"
-        >
-          {moderator}
-        </Button>
-        <Button
-          aria-busy={enteringDemo}
-          className=""
-          isPending={entering || enteringDemo || leaving}
-          onPress={signIn}
-          type="button"
-          value="averyp"
-        >
-          {user}
-        </Button>
-      </div>
-    )}
+        </div>
+      ) : (
+        <div>
+          <form aria-label={title} onSubmit={submit} noValidate>
+            <label>
+              {username}
+              <input
+                aria-describedby={`${popoverId ?? "sign-in"}-username-error`}
+                autoComplete="username"
+                field={usernameField}
+                required
+              />
+            </label>
+            <FieldError
+              field={usernameField}
+              id={`${popoverId ?? "sign-in"}-username-error`}
+            >
+              {required}
+            </FieldError>
+            <label>
+              {password}
+              <input
+                aria-describedby={`${popoverId ?? "sign-in"}-password-error`}
+                autoComplete="current-password"
+                field={passwordField}
+                type="password"
+                required
+              />
+            </label>
+            <FieldError
+              field={passwordField}
+              id={`${popoverId ?? "sign-in"}-password-error`}
+            >
+              {required}
+            </FieldError>
+            <Button
+              aria-busy={entering}
+              className=""
+              isPending={entering || enteringDemo || leaving}
+              type="submit"
+            >
+              {signInLabel}
+            </Button>
+          </form>
+          <small>{demos}</small>
+          <Button
+            aria-busy={enteringDemo}
+            aria-label={admin}
+            className=""
+            isPending={entering || enteringDemo || leaving}
+            onPress={signIn}
+            type="button"
+            value="emilys"
+          >
+            <span>Emily</span>
+            <small>{adminRole}</small>
+          </Button>
+          <Button
+            aria-busy={enteringDemo}
+            aria-label={moderator}
+            className=""
+            isPending={entering || enteringDemo || leaving}
+            onPress={signIn}
+            type="button"
+            value="oliviaw"
+          >
+            <span>Olivia</span>
+            <small>{moderatorRole}</small>
+          </Button>
+          <Button
+            aria-busy={enteringDemo}
+            aria-label={user}
+            className=""
+            isPending={entering || enteringDemo || leaving}
+            onPress={signIn}
+            type="button"
+            value="averyp"
+          >
+            <span>Avery</span>
+            <small>{userRole}</small>
+          </Button>
+        </div>
+      )}
+    </div>
   </section>
 );

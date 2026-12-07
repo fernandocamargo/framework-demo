@@ -2,38 +2,69 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    grid-template-columns: minmax(6rem, auto) minmax(9rem, 1fr) minmax(
-        10rem,
-        1.3fr
-      ) auto auto;
+    display: grid;
+    grid-template-columns:
+      7rem minmax(9rem, 1fr) minmax(10rem, 1.3fr) minmax(5rem, auto)
+      minmax(7rem, auto);
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 1rem;
-    border-block-start: 1px solid var(--border);
-    font-size: 0.92rem;
-    &:first-child {
-      border-block-start: 0;
-    }
-    [itemprop="orderNumber"] {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    [itemprop="addressRegion"] {
-      font-weight: 600;
-    }
-    [itemprop="acceptedOffer"] {
-      font-variant-numeric: tabular-nums;
-    }
+    column-gap: 20px;
+    min-block-size: 52px;
+    padding: 6px var(--gutter);
+    transition: background-color var(--touch) linear;
   }
-  @media (max-width: 44rem) {
+  & + & {
+    border-block-start: 1px solid var(--pencil);
+  }
+  &:is(:hover, :focus-within) {
+    background: var(--paper-2);
+  }
+  > a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--control);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  [itemprop="customer"] {
+    font-weight: 500;
+  }
+  [itemprop="orderDelivery"] {
+    color: var(--dim);
+  }
+  [itemprop="addressRegion"] {
+    color: var(--ink);
+    font: 600 13px / 1 var(--mono);
+  }
+  > span:not([itemprop]) {
+    color: var(--dim);
+    font-size: var(--type-caption);
+    text-align: end;
+    white-space: nowrap;
+  }
+  [itemprop="acceptedOffer"] {
+    justify-self: end;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: end;
+    white-space: nowrap;
+  }
+  @media (width < 48rem) {
     & {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.4rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 2px;
+      padding-block: 10px;
     }
-  }
-  @media (max-width: 44rem) {
     [itemprop="orderDelivery"] {
       grid-column: 1 / -1;
+      grid-row: 3;
+    }
+    > span:not([itemprop]) {
+      text-align: start;
+    }
+    [itemprop="customer"] {
+      text-align: end;
     }
   }
 `;

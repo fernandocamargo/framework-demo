@@ -1,3 +1,4 @@
 {
-  "components/app/routes/products/components/delete-link/label": "Excluir {title}"
+  "components/app/routes/products/components/delete-link/label": "Excluir {title}",
+  "components/app/routes/products/components/delete-link/remove": "Excluir"
 }

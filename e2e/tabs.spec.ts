@@ -9,7 +9,7 @@ import {
   servePicture,
   serveProducts,
 } from "./fixtures/products.ts";
-import { API_URL, enter, mockSession } from "./fixtures/session.ts";
+import { API_URL, enter, mockSession, open } from "./fixtures/session.ts";
 import { serveCategories } from "./fixtures/stock.ts";
 
 export const rows = (page: Page) =>
@@ -58,6 +58,7 @@ export const checkSharedStock = async ({
   const secondPage = await context.newPage();
   await mockSharedCatalogue(secondPage, products);
   await secondPage.goto("/products");
+  await open(secondPage);
   await expect(
     secondPage
       .getByRole("region", { name: "Account" })

@@ -1,5 +1,6 @@
 // The ledger's messages, in English. Translations: i18n/<locale>.json.
 export default {
+  clear: "All orders",
   empty: { none: "There are no orders.", region: "No order ships to {name}." },
   failed: {
     message: "The orders could not be read: {message}",

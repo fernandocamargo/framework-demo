@@ -1,5 +1,6 @@
 export default {
   cancel: "Cancel",
+  close: "Close",
   confirm: { remove: "Delete", retry: "Try again" },
   failed: "It was not deleted: {message}",
   loading: "Reading the product…",

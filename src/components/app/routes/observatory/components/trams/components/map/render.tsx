@@ -3,7 +3,7 @@ import { MAP_HEIGHT, MAP_WIDTH } from "@/services/trams/constants";
 import { HELSINKI_IMAGE, HELSINKI_SMALL } from "./constants";
 
 export default ({ className, i18n: { map } }) => (
-  <div className={`map ${className}`}>
+  <div className={className}>
     <img
       alt={map}
       fetchPriority="high"

@@ -1,6 +1,15 @@
 import { css } from "framework";
 
 export default () => css`
+  [itemprop="offers"] {
+    display: flex;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--type-small);
+  }
+  & {
+    border-block-end: 1px solid var(--border);
+  }
   & {
     color-scheme: light;
     font:

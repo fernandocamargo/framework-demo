@@ -128,7 +128,7 @@ export async function verifyThreshold(percent: number) {
         pathname: "/products",
         search: "?q=lamp&category=lighting&sort=price:desc&page=2&extra=keep",
       },
-      { flushSync: true, preventScrollReset: true },
+      { flushSync: true, preventScrollReset: true, viewTransition: true },
     );
   } finally {
     actor.stop();

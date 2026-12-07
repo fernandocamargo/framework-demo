@@ -2,6 +2,30 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    display: grid;
+    gap: var(--space-5);
+  }
+  & > header hgroup {
+    display: grid;
+    gap: var(--space-1);
+    h2 {
+      font-size: var(--type-title);
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+    }
+    p {
+      color: var(--muted);
+    }
+  }
+  & > header > p {
+    margin-block-start: var(--space-2);
+    color: var(--muted);
+    font-size: var(--type-small);
+    a {
+      color: var(--link);
+    }
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

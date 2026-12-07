@@ -1,7 +1,16 @@
 export default {
-  empty: {},
-  typical: {},
-  unavailable: {},
+  empty: {
+    description: "USD reference rates over the past 7 calendar days.",
+    rateSource: "Rates from Frankfurter",
+  },
+  typical: {
+    description: "USD reference rates over the past 7 calendar days.",
+    rateSource: "Rates from Frankfurter",
+  },
+  unavailable: {
+    description: "USD reference rates over the past 7 calendar days.",
+    rateSource: "Rates from Frankfurter",
+  },
 };
 
 export const routes = {

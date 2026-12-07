@@ -101,7 +101,7 @@ export function verifyConfirmation() {
     actor.send({ type: "discard" });
     expect(navigate).toHaveBeenCalledExactlyOnceWith(
       { pathname: "/products", search: "?q=lamp" },
-      { flushSync: true, preventScrollReset: true },
+      { flushSync: true, preventScrollReset: true, viewTransition: true },
     );
     actor.send({ type: "keepEditing" });
     form.reset(dirty.defaults);
@@ -291,7 +291,11 @@ export const messages = {
   problems: {
     category: "Choose a category.",
     price: "Enter a price above zero.",
+    priceMissing: "Enter a price.",
+    priceNumber: "Use digits for the price, for example 19.99.",
     stock: "Enter a stock count of zero or more.",
+    stockMissing: "Enter a stock count.",
+    stockNumber: "Use digits for the stock count, for example 12.",
     title: "Enter a title.",
   },
   readOnly: "You do not have permission to change this product.",
@@ -553,7 +557,11 @@ export async function verifyReloadClose(editAfterReload: boolean) {
         : [
             [
               { pathname: "/products", search: "?q=lamp" },
-              { flushSync: true, preventScrollReset: true },
+              {
+                flushSync: true,
+                preventScrollReset: true,
+                viewTransition: true,
+              },
             ],
           ],
     );

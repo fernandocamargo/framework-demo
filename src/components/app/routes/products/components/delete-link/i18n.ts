@@ -1,1 +1,1 @@
-export default { label: "Delete {title}" };
+export default { label: "Delete {title}", remove: "Delete" };

@@ -8,5 +8,8 @@
   "components/app/stock": "Estoque",
   "components/app/skip": "Ir para o conteúdo principal",
   "components/app/products": "Produtos",
-  "components/app/orders": "Pedidos"
+  "components/app/orders": "Pedidos",
+  "components/app/close": "Fechar ferramentas",
+  "components/app/more": "Mais",
+  "components/app/tools": "Ferramentas"
 }

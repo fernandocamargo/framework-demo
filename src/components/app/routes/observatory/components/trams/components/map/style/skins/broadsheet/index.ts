@@ -2,6 +2,18 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    grid-area: map;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

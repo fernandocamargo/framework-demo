@@ -3,18 +3,21 @@ import { css } from "framework";
 export default () => css`
   & {
     display: grid;
-    gap: 1rem;
+    gap: var(--space-4);
   }
   & > h2 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+    font-size: var(--type-heading);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
   }
   footer {
     display: flex;
     justify-content: flex-end;
-    gap: 1rem;
+    gap: var(--space-4);
   }
   [role="alert"] {
+    background: var(--danger-soft);
     color: var(--danger);
   }
 `;

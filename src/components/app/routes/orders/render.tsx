@@ -4,7 +4,7 @@ import Regions from "./components/regions";
 export default ({
   acl: { allowed },
   className,
-  i18n: { refused, title },
+  i18n: { access, refused, signIn, title },
   routes: { outlet },
 }) => (
   <section
@@ -24,7 +24,13 @@ export default ({
         <Ledger />
       </>
     ) : (
-      <p>{refused}</p>
+      <section aria-label={access}>
+        <h3>{access}</h3>
+        <p>{refused}</p>
+        <button popoverTarget="account" type="button">
+          {signIn}
+        </button>
+      </section>
     )}
     {outlet}
   </section>

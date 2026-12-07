@@ -4,7 +4,7 @@ import { firstValueFrom, Subject } from "rxjs";
 
 import { catalogue } from "../src/clients/dummyjson/fixtures.ts";
 import { mockProducts } from "./fixtures/products.ts";
-import { API_URL, enter, mockSession } from "./fixtures/session.ts";
+import { API_URL, enter, mockSession, open } from "./fixtures/session.ts";
 import { saveSettings } from "./fixtures/stock.ts";
 
 export const prepare = ({ page }: { page: Page }) => mockProducts(page);
@@ -184,6 +184,7 @@ export const checkStockLink = async ({ page }: { page: Page }) => {
 export const checkSettings = async ({ page }: { page: Page }) => {
   await page.addInitScript(saveSettings);
   await page.goto("/products?q=lamp&category=lighting&sort=price&order=desc");
+  await open(page);
   await page
     .getByRole("button", { name: "Entrar como Emily (administradora)" })
     .click();

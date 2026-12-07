@@ -2,17 +2,18 @@ import { css } from "framework";
 
 export default () => css`
   > div {
-    padding-block: 0.75rem;
+    padding-block: var(--space-3);
     border-block-start: 1px solid var(--border);
   }
   label {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 0.35rem 1rem;
-    font-weight: 600;
+    gap: var(--space-1) var(--space-4);
+    font-weight: 500;
+    font-size: var(--type-small);
   }
   code {
-    font-size: 0.8em;
+    font-size: var(--type-mono);
     font-weight: 400;
     color: var(--muted);
   }
@@ -21,6 +22,6 @@ export default () => css`
     inline-size: 100%;
   }
   p {
-    margin-block: 0.5rem;
+    margin-block: var(--space-2);
   }
 `;

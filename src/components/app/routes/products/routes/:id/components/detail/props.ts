@@ -1,3 +1,4 @@
+import { format } from "@/components/app/routes/products/components/product-row/helpers/category";
 import { select } from "@/components/app/routes/products/routes/:id/helpers/images";
 import {
   AVAILABILITY,
@@ -22,7 +23,7 @@ export default ({
   },
 }) => ({
   brand,
-  category,
+  category: format(category),
   currency: CURRENCY,
   description,
   images: select(images, thumbnail),

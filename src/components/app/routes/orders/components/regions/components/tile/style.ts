@@ -30,7 +30,7 @@ export default () => css`
     content: none;
   }
   abbr {
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
   }
   data {

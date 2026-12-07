@@ -41,3 +41,8 @@ export const createMove = ({ code, text, value }: Report["moves"][number]) =>
     createElement("span", null, code),
     createElement("data", { value }, text),
   );
+
+export const createMetadata = (
+  labels: Record<Figure["key"], string>,
+  { key, text }: Figure,
+) => createElement("span", { key }, ` · ${labels[key]} ${text}`);

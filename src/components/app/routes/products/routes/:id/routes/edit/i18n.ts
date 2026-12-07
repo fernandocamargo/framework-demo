@@ -29,7 +29,11 @@ export default {
   problems: {
     category: "Choose a category.",
     price: "Enter a price above zero.",
+    priceMissing: "Enter a price.",
+    priceNumber: "Use digits for the price, for example 19.99.",
     stock: "Enter a stock count of zero or more.",
+    stockMissing: "Enter a stock count.",
+    stockNumber: "Use digits for the stock count, for example 12.",
     title: "Enter a title.",
   },
   readOnly: "You do not have permission to change this product.",

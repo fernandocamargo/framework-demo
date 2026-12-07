@@ -85,11 +85,30 @@ export const show = (onRender: ProfilerOnRenderCallback) =>
 export const verifyRegistered = () =>
   expect(HotkeyManager.getInstance().getRegistrationCount()).toBe(1);
 
+export const openPreferences = async () => {
+  const trigger = await screen.findByRole("button", {
+    name: /^(Preferences|Preferências):/,
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "dialog#preferences[popover]",
+  );
+
+  if (!dialog) throw new Error("Missing preferences popover.");
+
+  expect(trigger.getAttribute("popovertarget")).toBe(dialog.id);
+  fireEvent.click(trigger);
+
+  // JSDOM does not activate popovers.
+  dialog.open = true;
+};
+
 export async function verifyClosed() {
   const onRender = vi.fn<ProfilerOnRenderCallback>();
   show(onRender);
   await screen.findByRole("button", { name: "Take the tour" });
   await waitFor(verifyRegistered);
+  await openPreferences();
   onRender.mockClear();
   fireEvent.click(screen.getByRole("button", { name: "dark" }));
   expect(onRender).not.toHaveBeenCalled();
@@ -105,6 +124,7 @@ export async function open(launcher: HTMLElement) {
 
 export async function verifyAppearance() {
   show(vi.fn<ProfilerOnRenderCallback>());
+  await openPreferences();
   fireEvent.click(await screen.findByRole("button", { name: "pt-BR" }));
   fireEvent.click(screen.getByRole("button", { name: "broadsheet" }));
   await act(
@@ -132,6 +152,7 @@ test("the panel captures appearance when the launcher opens", verifyAppearance);
 
 export async function verifyLifecycle() {
   show(vi.fn<ProfilerOnRenderCallback>());
+  await openPreferences();
   fireEvent.click(await screen.findByRole("button", { name: "en-US" }));
 
   const launcher = await screen.findByRole("button", {

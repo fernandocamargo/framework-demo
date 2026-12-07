@@ -2,10 +2,11 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    gap: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
   }
-  h2 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+  > header {
+    margin-block-end: 12px;
   }
 `;

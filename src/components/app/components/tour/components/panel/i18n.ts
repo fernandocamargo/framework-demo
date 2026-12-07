@@ -34,7 +34,7 @@ export default {
       title: "The server answers again",
     },
     language: {
-      text: "The page and this tour now speak Brazilian Portuguese. The session keeps the language, so a reload keeps it.",
+      text: "The page and this tour now speak Brazilian Portuguese. Preferences shows your current language and skin. The session keeps both when you reload.",
       title: "The language changes in place",
     },
     person: {
@@ -46,7 +46,7 @@ export default {
       title: "A product opens over the list",
     },
     skin: {
-      text: "The broadsheet skin changes the sheets and nothing in the markup. The headings, the boxes and the lab all wear it.",
+      text: "The broadsheet skin gives the headings, panels, and network lab a newspaper style. Open Preferences in the footer to see the selected skin. On a phone, open More first.",
       title: "The same page, another skin",
     },
     slow: {

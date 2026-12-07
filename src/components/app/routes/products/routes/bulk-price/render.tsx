@@ -73,6 +73,7 @@ export default ({
       next: nextPreview,
       text: ruleText,
     },
+    step,
     steps: {
       apply: applyStep,
       preview: previewStep,
@@ -121,24 +122,44 @@ export default ({
           <Heading id="bulk-price-title" slot="title">
             <span itemProp="name">{title}</span>
           </Heading>
-          <Button isDisabled={applying} onPress={close}>
+          <Button aria-label={closeLabel} isDisabled={applying} onPress={close}>
+            <span aria-hidden="true">×</span>
             {closeLabel}
           </Button>
         </header>
-        <ol className="steps">
-          <li aria-current={choosing || loadingProducts ? "step" : undefined}>
+        <ol>
+          <li
+            aria-label={step({ count: 5, label: productsStep, step: 1 })}
+            aria-current={choosing || loadingProducts ? "step" : undefined}
+          >
             {productsStep}
           </li>
-          <li aria-current={settingRule ? "step" : undefined}>{ruleStep}</li>
           <li
+            aria-label={step({ count: 5, label: ruleStep, step: 2 })}
+            aria-current={settingRule ? "step" : undefined}
+          >
+            {ruleStep}
+          </li>
+          <li
+            aria-label={step({ count: 5, label: previewStep, step: 3 })}
             aria-current={
               previewing || confirmingLargeChange ? "step" : undefined
             }
           >
             {previewStep}
           </li>
-          <li aria-current={applying ? "step" : undefined}>{applyStep}</li>
-          <li aria-current={summary ? "step" : undefined}>{summaryStep}</li>
+          <li
+            aria-label={step({ count: 5, label: applyStep, step: 4 })}
+            aria-current={applying ? "step" : undefined}
+          >
+            {applyStep}
+          </li>
+          <li
+            aria-label={step({ count: 5, label: summaryStep, step: 5 })}
+            aria-current={summary ? "step" : undefined}
+          >
+            {summaryStep}
+          </li>
         </ol>
         {!allowed && <p role="note">{none}</p>}
         <form aria-label={title} onSubmit={submit} noValidate>
@@ -194,7 +215,9 @@ export default ({
             )}
           </fieldset>
           {choosing && (
-            <Action label={nextRule} run={next} shortcut={nextKey} enabled />
+            <footer>
+              <Action label={nextRule} run={next} shortcut={nextKey} enabled />
+            </footer>
           )}
           {settingRule && (
             <footer>

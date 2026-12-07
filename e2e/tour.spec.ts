@@ -6,7 +6,7 @@ import { mockFaults } from "./fixtures/lab.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { mockSession } from "./fixtures/session.ts";
-import { choose } from "./fixtures/settings.ts";
+import { choose, open as openPreferences } from "./fixtures/settings.ts";
 import { vocabulary } from "./fixtures/tour.ts";
 
 export const panel = (page: Page) =>
@@ -96,11 +96,13 @@ export async function verifyWalking({ page }: { page: Page }) {
   await flags.getByRole("button", { exact: true, name: "Close" }).click();
   expect(await page.evaluate(checkMicrodata, vocabulary)).toEqual([]);
   await forward(page).click();
+  await openPreferences(page);
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
       .getByRole("button", { exact: true, name: "broadsheet" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
   await forward(page).click();
   await expect(
     panel(page).getByRole("heading", { name: "O idioma muda no lugar" }),
@@ -111,6 +113,7 @@ export async function verifyWalking({ page }: { page: Page }) {
   ).toBeVisible();
   await forward(page).click();
   await expect(panel(page)).toHaveCount(0);
+  await openPreferences(page);
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
@@ -173,6 +176,7 @@ export async function verifyKeys({ page }: { page: Page }) {
 export async function verifyRestoration({ page }: { page: Page }) {
   await open(page);
   await choose(page, "pt-BR", "dark");
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Fazer o tour" }).click();
   await forward(page).click();
   await forward(page).click();
@@ -181,12 +185,15 @@ export async function verifyRestoration({ page }: { page: Page }) {
   await forward(page).click();
   await forward(page).click();
   await forward(page).click();
+  await openPreferences(page);
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
       .getByRole("button", { exact: true, name: "broadsheet" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
   await panel(page).getByRole("button", { name: "Fechar o tour" }).click();
+  await openPreferences(page);
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })

@@ -82,13 +82,19 @@ export async function verifyEscape(refocusing: boolean) {
     </OpenFeatureProvider>,
   );
   await screen.findByText("You are not granted price changes.");
-  fireEvent.click(
-    await screen.findByRole("button", { name: "Next: the rule" }),
-  );
-  const preview = screen.getByRole("button", { name: "Next: preview" });
+  const next = await screen.findByRole("button", { name: "Next: the rule" });
+  expect(next.matches(":disabled")).toBe(false);
+  expect(
+    screen.getByRole("combobox", { name: "Category" }).matches(":disabled"),
+  ).toBe(false);
+  expect(screen.queryByRole("table")).toBeNull();
+  fireEvent.click(next);
+  const preview = await screen.findByRole("button", { name: "Next: preview" });
+  expect(preview.matches(":disabled")).toBe(false);
   act(() => preview.focus());
   fireEvent.click(preview);
   await screen.findByRole("table");
+  expect(screen.queryByRole("button", { name: /^Apply to/ })).toBeNull();
 
   // React Aria blurs after 500 ms, then restores virtual focus on the next frame.
   if (refocusing) await act(() => vi.advanceTimersByTime(500));

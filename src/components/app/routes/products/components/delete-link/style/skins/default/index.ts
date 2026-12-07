@@ -1,7 +1,11 @@
 import { css } from "framework";
 
 export default () => css`
-  &:where(:not(footer *)) {
-    color: var(--accent);
+  & {
+    color: var(--danger);
+  }
+  &:hover {
+    background: var(--danger);
+    color: var(--sheet);
   }
 `;

@@ -21,7 +21,6 @@ export default ({
   title,
 }) => (
   <>
-    <Button slot="close">{close}</Button>
     <article
       className={className}
       itemType="https://schema.org/Product"
@@ -46,6 +45,10 @@ export default ({
             {category && <span itemProp="category">{category}</span>}
           </p>
         </hgroup>
+        <Button aria-label={close} slot="close">
+          <span aria-hidden="true">×</span>
+          {close}
+        </Button>
       </header>
       {images.length > 0 && (
         <Group aria-label={label} tabIndex={0}>

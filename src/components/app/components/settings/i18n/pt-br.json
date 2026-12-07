@@ -1,4 +1,7 @@
 {
   "components/app/components/settings/language": "Idioma",
-  "components/app/components/settings/skin": "Visual"
+  "components/app/components/settings/skin": "Visual",
+  "components/app/components/settings/preferences": "Preferências: {locale} · {skin}",
+  "components/app/components/settings/close": "Fechar preferências",
+  "components/app/components/settings/title": "Preferências"
 }

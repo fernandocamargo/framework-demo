@@ -13,7 +13,7 @@ export async function verifyClosing() {
   await dismiss(navigate, "/products", parameters);
   expect(navigate).toHaveBeenCalledWith(
     { pathname: "/products", search: "q=lamp&page=2" },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
   const onDismiss = vi.fn<() => void>();
   await dismiss(navigate, "/products", parameters, onDismiss);

@@ -63,6 +63,7 @@ export const verify = async (
   const date = await page
     .getByRole("article")
     .locator("time")
+    .filter({ visible: true })
     .getAttribute("datetime");
 
   const pending = page.waitForEvent("download");

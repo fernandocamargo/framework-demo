@@ -1,4 +1,6 @@
 {
   "components/app/routes/orders/refused": "Você não tem permissão para ler pedidos.",
-  "components/app/routes/orders/title": "Pedidos"
+  "components/app/routes/orders/title": "Pedidos",
+  "components/app/routes/orders/access": "Acesso necessário",
+  "components/app/routes/orders/signIn": "Entrar"
 }

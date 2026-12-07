@@ -1,3 +1,6 @@
 import { describe } from "./helpers/profile";
 
-export default ({ routes: { data: person } }) => describe(person);
+export default ({ popoverId, routes: { data: person } }) => ({
+  ...describe(person),
+  popoverId,
+});

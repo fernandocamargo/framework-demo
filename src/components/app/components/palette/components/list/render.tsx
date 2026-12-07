@@ -24,7 +24,10 @@ export default ({
   <Dialog className={className} aria-label={title}>
     <header>
       <Heading slot="title">{title}</Heading>
-      <Button onPress={close}>{dismiss}</Button>
+      <Button aria-label={dismiss} onPress={close}>
+        <span aria-hidden="true">×</span>
+        {dismiss}
+      </Button>
     </header>
     {searchable ? (
       <Autocomplete filter={match}>

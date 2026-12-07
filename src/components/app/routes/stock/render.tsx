@@ -1,3 +1,5 @@
+import { Group } from "react-aria-components";
+
 import { createFigure, createProduct, createRow } from "./helpers/rows";
 
 export default ({
@@ -39,19 +41,21 @@ export default ({
       <dl>{figures.map(createFigure.bind(undefined, labels))}</dl>
     )}
     {!!rows.length && (
-      <table>
-        <caption>{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{category}</th>
-            <th scope="col">{offers}</th>
-            <th scope="col">{units}</th>
-            <th scope="col">{value}</th>
-            <th scope="col">{prices}</th>
-          </tr>
-        </thead>
-        <tbody>{rows.map(createRow)}</tbody>
-      </table>
+      <Group aria-label={caption} tabIndex={0}>
+        <table>
+          <caption>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{category}</th>
+              <th scope="col">{offers}</th>
+              <th scope="col">{units}</th>
+              <th scope="col">{value}</th>
+              <th scope="col">{prices}</th>
+            </tr>
+          </thead>
+          <tbody>{rows.map(createRow)}</tbody>
+        </table>
+      </Group>
     )}
     {!!shortest.length && (
       <section aria-labelledby="stock-shortest">

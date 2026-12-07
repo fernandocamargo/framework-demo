@@ -166,7 +166,7 @@ export async function verifyRemoval() {
     expect(remove).toHaveBeenLastCalledWith(1, expect.any(AbortSignal));
     expect(navigate).toHaveBeenCalledExactlyOnceWith(
       { pathname: "/products", search: "?q=lamp&extra=keep" },
-      { flushSync: true, preventScrollReset: true },
+      { flushSync: true, preventScrollReset: true, viewTransition: true },
     );
   } finally {
     actor.stop();
@@ -208,6 +208,7 @@ test(
 
 export const messages = {
   cancel: "Cancel",
+  close: "Close",
   confirm: { remove: "Delete", retry: "Try again" },
   failed: "It was not deleted: {message}",
   loading: "Reading the product…",

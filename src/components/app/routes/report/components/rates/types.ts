@@ -3,6 +3,8 @@ import type { Intl } from "framework";
 
 import type { summarize } from "./helpers/summary/rows";
 
+export type Props = { description: string; rateSource: string };
+
 export type Formats = Pick<Intl, "formatDisplayName" | "formatList" | "locale">;
 
 export type Report = ReturnType<typeof props>;

@@ -17,10 +17,15 @@ export default ({
     pathname="/orders"
     role="alertdialog"
   >
-    <Heading slot="title">{title}</Heading>
+    <header>
+      <Heading slot="title">{title}</Heading>
+      <Button aria-label={closeLabel} slot="close">
+        <span aria-hidden="true">×</span>
+        {closeLabel}
+      </Button>
+    </header>
     <p>{message}</p>
     <footer>
-      <Button slot="close">{closeLabel}</Button>
       <Button onPress={resetErrorBoundary}>{retry}</Button>
     </footer>
   </Modal>

@@ -7,7 +7,7 @@ import Detail from "./components/detail";
 export default ({
   acl: { allowed },
   className,
-  i18n: { close, refused, title },
+  i18n: { access, close, refused, signIn, title },
 }) => (
   <Modal className={className} pathname="/orders">
     {allowed ? (
@@ -16,9 +16,18 @@ export default ({
       <>
         <header>
           <Heading slot="title">{title}</Heading>
-          <Button slot="close">{close}</Button>
+          <Button aria-label={close} slot="close">
+            <span aria-hidden="true">×</span>
+            {close}
+          </Button>
         </header>
-        <p>{refused}</p>
+        <section aria-label={access}>
+          <h3>{access}</h3>
+          <p>{refused}</p>
+          <button popoverTarget="account" type="button">
+            {signIn}
+          </button>
+        </section>
       </>
     )}
   </Modal>

@@ -12,5 +12,6 @@
   "components/app/routes/orders/components/ledger/paging/next": "Próxima",
   "components/app/routes/orders/components/ledger/paging/page": "Página {page, number} de {pages, number}",
   "components/app/routes/orders/components/ledger/paging/previous": "Anterior",
-  "components/app/routes/orders/components/ledger/summary": "{count, plural, one {# pedido} other {# pedidos}}{scope, select, all {} other { para {name}}}"
+  "components/app/routes/orders/components/ledger/summary": "{count, plural, one {# pedido} other {# pedidos}}{scope, select, all {} other { para {name}}}",
+  "components/app/routes/orders/components/ledger/clear": "Todos os pedidos"
 }

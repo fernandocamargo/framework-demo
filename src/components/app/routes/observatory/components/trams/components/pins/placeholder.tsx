@@ -1,5 +1,5 @@
-export default ({ i18n: { waiting } }) => (
-  <p aria-busy="true" className="status">
+export default ({ className, i18n: { waiting } }) => (
+  <output className={className} aria-busy="true">
     {waiting}
-  </p>
+  </output>
 );

@@ -3,5 +3,7 @@
   "components/app/routes/orders/routes/:id/title": "Detalhes do pedido",
   "components/app/routes/orders/routes/:id/close": "Fechar",
   "components/app/routes/orders/routes/:id/failed/title": "Não foi possível ler o pedido",
-  "components/app/routes/orders/routes/:id/failed/retry": "Tentar de novo"
+  "components/app/routes/orders/routes/:id/failed/retry": "Tentar de novo",
+  "components/app/routes/orders/routes/:id/access": "Acesso necessário",
+  "components/app/routes/orders/routes/:id/signIn": "Entrar"
 }

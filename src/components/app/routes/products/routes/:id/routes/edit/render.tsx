@@ -59,7 +59,11 @@ export default ({
     problems: {
       category: categoryProblem,
       price: priceProblem,
+      priceMissing,
+      priceNumber,
       stock: stockProblem,
+      stockMissing,
+      stockNumber,
       title: titleProblem,
     },
     readOnly,
@@ -78,12 +82,17 @@ export default ({
     saving,
   },
 }) => (
-  <section className={`${className}${id === undefined ? " creating" : ""}`}>
+  <section className={className}>
     <header>
       <Heading id={TITLE} slot="title">
         {id === undefined ? creating : title}
       </Heading>
-      <Button isDisabled={saving || overwriting} onPress={close}>
+      <Button
+        aria-label={closeLabel}
+        isDisabled={saving || overwriting}
+        onPress={close}
+      >
+        <span aria-hidden="true">×</span>
         {closeLabel}
       </Button>
     </header>
@@ -104,6 +113,7 @@ export default ({
           <input
             aria-describedby="product-title-error"
             field={titleField}
+            pattern=".*\S.*"
             required
           />
         </label>
@@ -112,7 +122,7 @@ export default ({
         </FieldError>
         <label>
           {descriptionLabel}
-          <textarea field={descriptionField} />
+          <textarea field={descriptionField} rows={4} />
         </label>
         <Category
           choose={choose}
@@ -130,13 +140,16 @@ export default ({
             aria-describedby="product-price-error"
             field={priceField}
             min="0.01"
+            placeholder="0.00"
             step="0.01"
             type="number"
             required
           />
         </label>
         <FieldError field={priceField} id="product-price-error">
-          {priceProblem}
+          <span>{priceProblem}</span>
+          <data value="valueMissing">{priceMissing}</data>
+          <data value="badInput">{priceNumber}</data>
         </FieldError>
         <label>
           {stockLabel}
@@ -144,13 +157,16 @@ export default ({
             aria-describedby="product-stock-error"
             field={stockField}
             min="0"
-            step="1"
+            placeholder="0"
+            step="any"
             type="number"
             required
           />
         </label>
         <FieldError field={stockField} id="product-stock-error">
-          {stockProblem}
+          <span>{stockProblem}</span>
+          <data value="valueMissing">{stockMissing}</data>
+          <data value="badInput">{stockNumber}</data>
         </FieldError>
       </fieldset>
       {failed && <p role="alert">{failure({ message: error })}</p>}

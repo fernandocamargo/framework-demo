@@ -94,7 +94,12 @@ export async function verify(locale: string) {
   expect(screen.getByRole("article")).toBe(article);
   expect(screen.getByRole("heading", { level: 2 })).toBe(heading);
   expect(article.querySelector('[itemprop="abstract"]')).toBe(abstract);
-  expect(screen.queryByRole("status")).toBeNull();
+  // Sections inside the result wait for their own feeds. The result itself waits no more.
+  expect(
+    article.querySelector(
+      '[class~="components/app/routes/report/components/rates"][aria-busy="true"]',
+    ),
+  ).toBeNull();
   expect(article.querySelector('[itemprop="dateModified"]')).toBeTruthy();
 }
 

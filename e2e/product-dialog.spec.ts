@@ -28,7 +28,8 @@ export const checkReviews = async ({ page }: { page: Page }) => {
   await expect(dialog.locator('[itemprop="inventoryLevel"]')).toHaveText(
     "Out of stock",
   );
-  await expect(dialog.getByRole("button")).toHaveText(["Close"]);
+  await expect(dialog.getByRole("button")).toHaveText(["×Close"]);
+  await expect(dialog.getByRole("button")).toHaveAccessibleName("Close");
   await expect(
     page.locator('[itemtype="https://schema.org/OfferCatalog"] > ul > li'),
   ).toHaveCount(12);

@@ -5,7 +5,9 @@ import { describe, describeMove, gained, percent } from "./helpers/quotes";
 import { summarize } from "./helpers/summary";
 
 export default ({
+  description,
   intl: { formatDate, formatDisplayName, formatList, formatNumber, locale },
+  rateSource,
   routes: {
     data: { places, rates },
   },
@@ -20,6 +22,7 @@ export default ({
   return {
     asOf,
     dated: asOf ? formatDate(asOf, { dateStyle: "long", timeZone: "UTC" }) : "",
+    description,
     figures: asOf
       ? [
           { key: "base" as const, text: BASE, value: BASE },
@@ -49,6 +52,7 @@ export default ({
       .filter(hasPlaces),
     moves: moves.slice(0, 3).map(describeMove.bind(undefined, formatNumber)),
     placesAvailable: places !== undefined,
+    rateSource,
     rows: rows.map(describe.bind(undefined, formatDisplayName, formatNumber)),
   };
 };

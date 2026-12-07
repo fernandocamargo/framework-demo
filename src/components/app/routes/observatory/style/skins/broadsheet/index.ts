@@ -2,6 +2,15 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    display: grid;
+    gap: var(--space-5);
+  }
+  & > h2 {
+    font-size: var(--type-title);
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

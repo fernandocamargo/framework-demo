@@ -6,7 +6,7 @@ import { check } from "./fixtures/microdata.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockEditor } from "./fixtures/product-editor.ts";
 import { mockProducts } from "./fixtures/products.ts";
-import { enter, mockSession } from "./fixtures/session.ts";
+import { enter, mockSession, open as openAccount } from "./fixtures/session.ts";
 
 export const open = async (page: Page, account?: string) => {
   await mockProducts(page);
@@ -259,6 +259,8 @@ test("revoking the cookie session removes the current person's grants", async ({
     panel.getByRole("button", { name: "Expire the access token" }),
   ).not.toHaveAttribute("aria-busy", "true");
   await panel.getByRole("button", { name: "Revoke the refresh token" }).click();
+  await panel.getByRole("button", { name: "Close the network lab" }).click();
+  await openAccount(page);
   await expect(
     page
       .getByRole("region", { name: "Account" })
@@ -280,7 +282,10 @@ export const verifyConflict = async (page: Page, keepMine: boolean) => {
     .getByRole("listitem")
     .filter({ hasText: "Lamp B" });
 
-  await row.getByRole("link", { exact: true, name: "Edit" }).click();
+  const edit = row.getByRole("link", { exact: true, name: "Edit" });
+
+  await edit.focus();
+  await edit.press("Enter");
 
   const editor = page.getByRole("dialog", {
     exact: true,

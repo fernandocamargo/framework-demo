@@ -11,6 +11,7 @@ export default ({
   handlers: { cancel, confirm },
   i18n: {
     cancel: cancelLabel,
+    close,
     confirm: { remove, retry },
     failed: failure,
     loading: loadingLabel,
@@ -29,9 +30,15 @@ export default ({
   },
 }) => (
   <section className={className} aria-busy={loading || removing}>
-    <Heading id={TITLE} slot="title">
-      {title ? named({ title }) : unnamed}
-    </Heading>
+    <header>
+      <Heading id={TITLE} slot="title">
+        {title ? named({ title }) : unnamed}
+      </Heading>
+      <Button aria-label={close} isDisabled={removing} onPress={cancel}>
+        <span aria-hidden="true">×</span>
+        {close}
+      </Button>
+    </header>
     <p>{text}</p>
     {loading && <output>{loadingLabel}</output>}
     {!allowed && <p role="note">{deletions ? refused : paused}</p>}

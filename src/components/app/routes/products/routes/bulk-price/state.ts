@@ -168,7 +168,7 @@ export const close = ({
 }) => {
   void navigate(
     { pathname: "/products", search: query },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
 
   return undefined;

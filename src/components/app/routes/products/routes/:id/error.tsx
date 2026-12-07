@@ -17,9 +17,12 @@ export default ({
     pathname="/products"
     role="alertdialog"
   >
-    <Button slot="close">{close}</Button>
     <header>
       <Heading slot="title">{title}</Heading>
+      <Button aria-label={close} slot="close">
+        <span aria-hidden="true">×</span>
+        {close}
+      </Button>
     </header>
     <div itemType="https://schema.org/ReadAction" role="alert" itemScope>
       <link

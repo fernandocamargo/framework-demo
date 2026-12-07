@@ -2,32 +2,37 @@ import { css } from "framework";
 
 export default () => css`
   position: fixed;
-  inset-block: 1rem;
+  inset-block: calc(var(--header) + 8px) calc(var(--footer) + 8px);
   inset-inline-end: 1rem;
   z-index: 200;
   inline-size: min(30rem, calc(100vw - 2rem));
   overflow: auto;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--sheet, var(--surface-3));
   color: var(--text);
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 20%);
+  box-shadow: var(--shadow);
   > header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-4);
   }
   h2 {
     margin: 0;
+    font-size: var(--type-panel, var(--type-heading));
+    font-weight: var(--weight-panel, 500);
+    line-height: var(--lh, 1.4);
+    letter-spacing: var(--tracking-panel, normal);
   }
   > label {
     display: block;
-    margin-block: 1rem;
+    margin-block: var(--space-4);
   }
   input[type="range"] {
     display: block;
+    min-block-size: 44px;
     inline-size: 100%;
   }
   output,
@@ -35,41 +40,48 @@ export default () => css`
     font-variant-numeric: tabular-nums;
   }
   fieldset {
-    margin-block: 1rem;
+    margin-block: var(--space-4);
   }
   fieldset label {
     display: inline-flex;
-    gap: 0.25rem;
-    margin-inline-end: 1rem;
+    align-items: center;
+    min-block-size: 44px;
+    gap: var(--space-1);
+    margin-inline-end: var(--space-4);
   }
   menu {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-2);
     padding: 0;
     list-style: none;
   }
   [role="tablist"] {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-4);
     border-block-end: 1px solid var(--border);
   }
   [role="tab"] {
-    padding-block: 0.5rem;
+    min-block-size: 44px;
+    color: var(--muted);
+    font-size: var(--type-small);
+    padding-block: var(--space-2);
     cursor: pointer;
   }
   [role="tab"][aria-selected="true"] {
-    border-block-end: 2px solid currentColor;
+    border-block-end: 2px solid var(--accent);
+    color: var(--text);
   }
   ol {
     padding: 0;
     list-style: none;
   }
   ol li {
+    font-size: var(--type-small);
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0.25rem 0.75rem;
-    padding-block: 0.5rem;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2);
     border-block-end: 1px solid var(--border);
   }
   ol li > span:last-child {

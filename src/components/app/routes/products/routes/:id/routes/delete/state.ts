@@ -31,7 +31,7 @@ export const isGuest = ({ event: { guest } }) => guest;
 export const close = ({ props: { navigate, query } }) => {
   navigate(
     { pathname: "/products", search: query },
-    { flushSync: true, preventScrollReset: true },
+    { flushSync: true, preventScrollReset: true, viewTransition: true },
   );
 
   return undefined;

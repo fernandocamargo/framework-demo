@@ -1,53 +1,228 @@
 import { css } from "framework";
 
+/* One entry of the ledger. Words are set in the reading face, figures in the ledger's face. */
 export default () => css`
   & {
-    grid-template-columns: 3.5rem minmax(0, 1fr) 9rem 3.5rem 6rem;
-    grid-template-areas: "picture name stock rating price";
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas: "picture name stock rating price actions";
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.75rem 0.9rem;
+    position: relative;
+    isolation: isolate;
+    min-block-size: 60px;
+    padding-block: 9px;
   }
-  & > hgroup a,
-  & > .actions > a:not([class]) {
-    color: var(--accent);
+  /* The entry's rule and its ground run from one construction line to the other. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px calc(var(--gutter) * -1) 0;
+    z-index: -1;
+    border-block-start: 1px solid var(--pencil);
+    pointer-events: none;
+    transition: background-color var(--touch) linear;
   }
-  & + & {
-    border-block-start: 1px solid var(--border);
+  &:first-child::after {
+    border-block-start-color: transparent;
   }
-  & > img,
+  &:is(:hover, :focus-within)::after {
+    background: var(--paper-2);
+  }
+  > img,
   &:not(:has(> img))::before {
-    inline-size: 3.5rem;
-    block-size: 3.5rem;
-    border-radius: var(--radius-s);
-    background: var(--surface-2);
+    grid-area: picture;
+    inline-size: 40px;
+    block-size: 40px;
+    border: 1px solid var(--pencil);
+    background: var(--sheet);
+    object-fit: contain;
+  }
+  &:not(:has(> img))::before {
+    content: "";
+  }
+  hgroup {
+    grid-area: name;
+    min-inline-size: 0;
   }
   h3 {
-    font-size: inherit;
-    font-weight: 600;
+    overflow: hidden;
+    font: 600 var(--type-text) / 20px var(--sans);
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    overflow-wrap: anywhere;
+  h3 a {
+    text-decoration: none;
+  }
+  hgroup > p {
+    overflow: hidden;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [itemprop="offers"] {
+    display: contents;
   }
   [itemprop="offers"] > div {
     grid-area: stock;
-    color: var(--muted);
-    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 10px;
   }
-  [itemprop="aggregateRating"] {
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+  /* The count is a figure. A low count is marked; an empty shelf is marked in red. */
+  [itemprop="inventoryLevel"] {
+    min-inline-size: 11ch;
+    padding: 2px 0;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    line-height: 16px;
+    text-align: end;
+    white-space: nowrap;
+  }
+  [itemprop="offers"]:has([href="https://schema.org/LimitedAvailability"])
+    [itemprop="inventoryLevel"] {
+    padding-inline: 6px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-weight: 600;
+    text-align: center;
+  }
+  [itemprop="offers"]:has([href="https://schema.org/OutOfStock"])
+    [itemprop="inventoryLevel"] {
+    padding-inline: 6px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-weight: 600;
+    text-align: center;
+  }
+  /* The steppers answer intent: they are drawn in pencil until the hand is on the entry. */
+  [itemprop="offers"] > div > button {
+    inline-size: 28px;
+    block-size: 28px;
+    min-block-size: 28px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--dim);
+    font: 400 15px / 1 var(--mono);
+  }
+  &:is(:hover, :focus-within) [itemprop="offers"] > div > button {
+    border-color: var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  &:is(:hover, :focus-within)
+    [itemprop="offers"]
+    > div
+    > button:is([data-hovered], :hover) {
+    background: var(--ink);
+    color: var(--sheet);
+  }
+  [itemprop="offers"] > div > button:is([data-disabled], :disabled) {
+    border-style: dashed;
   }
   [itemprop="price"] {
-    font-variant-numeric: tabular-nums;
+    grid-area: price;
+    min-inline-size: 9ch;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: end;
+    white-space: nowrap;
   }
-  @media (max-width: 44rem) {
+  [itemprop="aggregateRating"] {
+    grid-area: rating;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    &::before {
+      content: "";
+      inline-size: 10px;
+      block-size: 10px;
+      background: currentColor;
+      clip-path: polygon(
+        50% 0,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+    }
+  }
+  > div:not([itemprop]) {
+    grid-area: actions;
+    display: flex;
+    justify-content: end;
+    gap: 14px;
+    min-inline-size: 0;
+    font-size: var(--type-caption);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  > div:not([itemprop]) > a {
+    text-decoration: none;
+  }
+  > div:not([itemprop]) > a:not([class]) {
+    color: var(--dim);
+  }
+  &:is(:hover, :focus-within) > div:not([itemprop]) > a:not([class]) {
+    color: var(--ink);
+  }
+  > div:not([itemprop]) > a:not([class]):hover {
+    color: var(--sheet);
+  }
+  @media (pointer: coarse) {
+    [itemprop="offers"] > div > button {
+      inline-size: 44px;
+      block-size: 44px;
+      min-block-size: 44px;
+    }
+    > div:not([itemprop]) > a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: 6px;
+    }
+    h3 a {
+      display: inline-block;
+      padding-block: 12px;
+      margin-block: -12px;
+    }
+  }
+  @media (width < 48rem) {
     & {
-      grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-      grid-template-areas: "picture name price" "picture stock rating";
-      row-gap: 0.35rem;
+      grid-template-areas:
+        "picture name name price"
+        "stock stock rating actions";
+      row-gap: 8px;
+      align-items: start;
+      padding-block: 12px;
+    }
+    [itemprop="offers"] > div {
+      justify-content: start;
+      gap: 4px;
+    }
+    [itemprop="price"] {
+      padding-block-start: 2px;
+    }
+    [itemprop="inventoryLevel"] {
+      min-inline-size: 0;
+      text-align: start;
+    }
+    [itemprop="aggregateRating"],
+    [itemprop="offers"] > div,
+    > div:not([itemprop]) {
+      align-self: center;
     }
   }
 `;

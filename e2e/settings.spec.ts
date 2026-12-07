@@ -142,6 +142,10 @@ export const checkSkip = async ({
 
   for (const choice of CHOICES) {
     await choose(page, choice.locale, choice.skin);
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("dialog", { name: /^(Preferences|Preferências):/ }),
+    ).toBeHidden();
     await expect(skip).toHaveText(
       choice.locale === "pt-BR"
         ? "Ir para o conteúdo principal"
@@ -201,6 +205,11 @@ export const checkChoices = async (
     await expect(
       page.getByRole("link", { exact: true, name: choice.report }),
     ).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("dialog", { name: /^(Preferences|Preferências):/ }),
+    ).toBeHidden();
 
     if (route.path === "/products" || route.path === "/orders") {
       const opener = page.getByRole("link", {
@@ -331,6 +340,20 @@ export const checkWidth = async (page: Page) => {
 export const checkMobile = async ({ page }: { page: Page }) => {
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/report");
+
+  const navigation = page.getByRole("banner").getByRole("navigation");
+  const more = navigation.getByRole("button", { exact: true, name: "More" });
+  const footer = page.getByRole("contentinfo", { name: "Tools" });
+
+  await expect(navigation).toHaveCSS("position", "fixed");
+  await expect(footer).toBeHidden();
+  await more.click();
+  await expect(footer).toBeVisible();
+  await expect(
+    footer.getByRole("button", { name: "Preferences: en-US · default" }),
+  ).toBeVisible();
+  await footer.getByRole("button", { name: "Close tools" }).click();
+  await expect(footer).toBeHidden();
 
   for (const skin of SKINS) await checkSkinWidth(page, skin);
 };

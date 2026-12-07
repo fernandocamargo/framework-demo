@@ -2,23 +2,39 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    color-scheme: dark;
-    color: var(--text);
-    --accent: #7cdbca;
-    --accent-hover: #a3ecdf;
-    --surface: #142526;
-    --surface-2: #203738;
-    --border: #375456;
-    --muted: #b2c9c8;
-    --text: #edf7f5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px 24px;
+    margin-block-end: 32px;
   }
-
   h2 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
-
-  p {
-    color: var(--muted);
+  hgroup > p {
+    margin-block-start: 10px;
+    color: var(--dim);
+    font-size: var(--type-caption);
+    line-height: 16px;
+  }
+  > div {
+    display: flex;
+    flex-direction: row-reverse;
+    /* The markup separates the two links with a space. */
+    font-size: 0;
+  }
+  @media (width < 48rem) {
+    & {
+      grid-template-columns: minmax(0, 1fr);
+      margin-block-end: 24px;
+    }
+    h2 {
+      font-size: 32px;
+    }
+    > div {
+      justify-content: start;
+    }
   }
 `;

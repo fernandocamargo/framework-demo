@@ -128,8 +128,18 @@ export const checkSettings = async ({ page }: { page: Page }) => {
 
   await expect(ledger.getByRole("status")).toHaveText("3 pedidos para Texas");
   await expect(
-    page.getByRole("list", { name: "Pedidos por estado" }).getByRole("meter"),
+    page
+      .getByRole("list", { name: "Pedidos por estado" })
+      .getByRole("meter", { includeHidden: true }),
   ).toHaveCount(51);
+  await expect(
+    page.getByRole("list", { name: "Pedidos por estado" }).getByRole("meter"),
+  ).toHaveCount(50);
+  await expect(
+    page
+      .getByRole("list", { name: "Pedidos por estado" })
+      .locator('a[aria-current="true"] meter'),
+  ).toBeHidden();
   await expect(ledger.locator('[itemprop="orderNumber"]').first()).toHaveText(
     "Pedido 12",
   );
@@ -181,11 +191,12 @@ export const checkLiveMap = async ({ page }: { page: Page }) => {
   await expect(map).toHaveAttribute("data-ready", "true");
   await expect(map.locator("canvas")).toBeVisible();
   await expect(tiles.getByRole("listitem")).toHaveCount(51);
-  await map.locator('a.circle[title="Texas, 3 orders"]').click();
+  await map.locator('a[aria-label="Texas, 3 orders"]').click();
   await expect(page).toHaveURL(/region=TX/);
-  await expect(
-    map.locator('a.circle[title="Texas, 3 orders"]'),
-  ).toHaveAttribute("aria-current", "true");
+  await expect(map.locator('a[aria-label="Texas, 3 orders"]')).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
   await expect(
     page.getByRole("region", { name: "Order ledger" }).getByRole("status"),
   ).toHaveText("3 orders to Texas");
@@ -294,6 +305,7 @@ export const checkOutside = async ({ page }: { page: Page }) => {
 export const checkDialogSettings = async ({ page }: { page: Page }) => {
   await page.goto("/orders?region=TX");
   await choose(page, "pt-BR", "dark");
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { exact: true, name: "Pedido 12" }).click();
   const dialog = page.getByRole("dialog", { exact: true, name: "Pedido 12" });
 

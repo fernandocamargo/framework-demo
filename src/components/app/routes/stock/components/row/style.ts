@@ -12,7 +12,7 @@ export default () => css`
   @media (max-width: 40rem) {
     th,
     td {
-      padding-inline: 0.2rem;
+      padding-inline: var(--space-1);
     }
   }
 `;

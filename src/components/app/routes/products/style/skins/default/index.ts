@@ -1,42 +1,87 @@
 import { css } from "framework";
 
+/* The catalogue: a ruled list between the two construction lines. Every rule runs from line to line. */
 export default () => css`
   & {
-    gap: 1rem;
-  }
-  &[aria-busy="true"] > header h2 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
-  }
-  &[aria-busy="true"] > header p {
-    color: var(--muted);
-  }
-  & > ul {
     display: grid;
-    margin: 0;
-    padding: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The entries are written onto a sheet that is already there: one wash, no assembly. */
+  > ul[aria-label] {
+    display: grid;
+    grid-template-columns:
+      40px minmax(0, 1fr) max-content max-content max-content
+      max-content;
+    column-gap: 20px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
     list-style: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow: hidden;
+    border-block: 1px solid var(--line);
+    transition: opacity var(--sheet-in) var(--ease-arrive) 60ms;
+    @starting-style {
+      opacity: 0;
+    }
   }
-  & > p {
+  > section[aria-label] {
+    margin-block: 40px;
+  }
+  > section[aria-label] > a {
+    font-weight: 600;
+  }
+  &[aria-busy="true"] > header {
     display: grid;
-    justify-items: center;
-    gap: 0.5rem;
-    padding: 3rem 1rem;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    color: var(--muted);
+    gap: 8px;
+    margin-block-end: 132px;
   }
-  nav {
-    flex-wrap: wrap;
-    color: var(--muted);
-    font-size: 0.9rem;
+  &[aria-busy="true"] > header > h2 {
+    font-size: var(--page-title, 40px);
+    letter-spacing: -0.045em;
   }
-  & > p > a,
-  & > nav > a {
-    color: var(--accent);
+  &[aria-busy="true"] > header > p {
+    color: var(--dim);
+    font: 400 var(--type-caption) / 16px var(--mono);
+  }
+  &[aria-busy="true"] > ul[aria-hidden="true"] {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  /* Pages: three cells that share their edges. */
+  > nav[aria-label] {
+    display: flex;
+    justify-content: end;
+    margin: -1px calc(var(--gutter) * -1) 0;
+    font-size: var(--type-caption);
+    > * {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: 16px;
+      border-inline-start: 1px solid var(--line);
+      border-block-end: 1px solid var(--line);
+    }
+    > a {
+      font-weight: 600;
+      text-decoration: none;
+    }
+    > span:not([aria-disabled]) {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    > span[aria-disabled="true"] {
+      color: var(--dim);
+      text-decoration: line-through;
+      text-decoration-color: var(--pencil);
+    }
+  }
+  @media (width < 48rem) {
+    > ul[aria-label] {
+      grid-template-columns: 40px minmax(0, 1fr) max-content max-content;
+      column-gap: 12px;
+    }
+    > nav[aria-label] > span:not([aria-disabled]) {
+      flex: 1;
+      justify-content: center;
+      border-inline-start: 0;
+    }
   }
 `;

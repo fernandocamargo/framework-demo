@@ -2,6 +2,17 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    display: grid;
+    [itemprop="acceptedOffer"] {
+      font-weight: 500;
+    }
+  }
+  @media (max-width: 44rem) {
+    & {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

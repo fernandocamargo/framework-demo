@@ -1,1 +1,7 @@
-export default { language: "Language", skin: "Skin" };
+export default {
+  close: "Close preferences",
+  language: "Language",
+  preferences: "Preferences: {locale} · {skin}",
+  skin: "Skin",
+  title: "Preferences",
+};

@@ -3,7 +3,7 @@ import { css } from "framework";
 export default () => css`
   & {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-4);
     font-variant-numeric: tabular-nums;
   }
   & > header {
@@ -11,14 +11,14 @@ export default () => css`
     flex-wrap: wrap;
     align-items: start;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: var(--space-3);
   }
   h3 {
-    font-size: 1.15rem;
+    font-size: var(--type-heading);
   }
   h4 {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     font-weight: 600;
   }
   header p,
@@ -28,45 +28,45 @@ export default () => css`
   output {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
-    padding: 0.35rem 0.6rem;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius-s);
     color: var(--muted);
-    font-size: 0.82rem;
+    font-size: var(--type-caption);
     &::before {
       content: "";
       inline-size: 0.45rem;
       block-size: 0.45rem;
-      border-radius: 50%;
+      border-radius: var(--radius-full);
       background: currentColor;
     }
     &[data-socket="live"] {
-      color: var(--accent);
+      color: var(--link);
     }
   }
-  .overview,
-  .details {
+  > div:has(> figure),
+  > section[aria-labelledby="observatory-event"] {
     display: grid;
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    gap: 1.1rem;
+    gap: var(--space-4);
   }
-  .atlas,
-  .catalogue,
-  .event,
-  .stations {
+  figure,
+  section[aria-labelledby="observatory-feed"],
+  > section[aria-labelledby="observatory-event"] > div,
+  section[aria-labelledby="observatory-arrivals"] {
     margin: 0;
-    padding: 0.85rem;
+    padding: var(--space-4);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
   }
   figcaption,
-  .catalogue h4,
-  .stations h4 {
-    margin-block-end: 0.55rem;
+  section[aria-labelledby="observatory-feed"] h4,
+  section[aria-labelledby="observatory-arrivals"] h4 {
+    margin-block-end: var(--space-2);
   }
-  .world {
+  figure > div {
     position: relative;
     overflow: hidden;
     img {
@@ -78,7 +78,7 @@ export default () => css`
       position: absolute;
       inline-size: 0.35rem;
       block-size: 0.35rem;
-      border-radius: 50%;
+      border-radius: var(--radius-full);
       background: var(--accent-hover);
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -92,30 +92,32 @@ export default () => css`
       outline-offset: 3px;
     }
   }
-  .atlas small {
+  figure small {
     display: block;
-    margin-block-start: 0.45rem;
+    margin-block-start: var(--space-2);
     color: var(--muted);
   }
   a {
     color: var(--muted);
   }
-  .catalogue ol {
+  section[aria-labelledby="observatory-feed"] ol {
     max-block-size: 15rem;
     overflow-y: auto;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .catalogue button {
+  section[aria-labelledby="observatory-feed"] li + li {
+    border-block-start: 1px solid var(--border);
+  }
+  section[aria-labelledby="observatory-feed"] button {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: baseline;
-    gap: 0.55rem;
+    gap: var(--space-2);
     inline-size: 100%;
-    padding: 0.5rem 0.4rem;
+    padding: var(--space-2);
     border: 0;
-    border-block-start: 1px solid var(--border);
     color: inherit;
     background: transparent;
     text-align: start;
@@ -124,45 +126,49 @@ export default () => css`
       min-inline-size: 0;
     }
     time {
-      font-size: 0.8rem;
+      font-size: var(--type-small);
     }
     &[aria-pressed="true"] {
-      color: var(--accent);
-      background: var(--surface-2);
+      color: var(--on-accent);
+      background: var(--accent);
+      &:hover {
+        color: var(--on-accent-hover);
+        background: var(--accent-hover);
+      }
     }
   }
-  .catalogue button span,
-  .event h5 {
+  section[aria-labelledby="observatory-feed"] button span,
+  > section[aria-labelledby="observatory-event"] > div h5 {
     text-transform: capitalize;
   }
-  .event h5 {
-    margin-block: 0.3rem;
-    font-size: 1.25rem;
+  > section[aria-labelledby="observatory-event"] > div h5 {
+    margin-block: var(--space-1);
+    font-size: var(--type-heading);
   }
-  .magnitude {
-    color: var(--accent);
+  h5 > strong {
+    color: var(--link);
   }
   dl {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-    gap: 0.65rem;
+    gap: var(--space-3);
   }
   dt {
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: var(--type-caption);
   }
   dd {
     margin: 0;
   }
-  .satellite {
+  > section[aria-labelledby="observatory-event"] > div > img {
     display: block;
     inline-size: 100%;
     block-size: auto;
     border-radius: var(--radius-s);
   }
-  .key {
-    margin-block: 0.65rem 0;
-    font-size: 0.85rem;
+  > section[aria-labelledby="observatory-event"] > div > p {
+    margin-block: var(--space-2) 0;
+    font-size: var(--type-small);
   }
   table {
     inline-size: 100%;
@@ -171,13 +177,13 @@ export default () => css`
   }
   td,
   th {
-    padding-block: 0.35rem;
+    padding: var(--space-2) var(--space-3);
     border-block-end: 1px solid var(--border);
     text-align: start;
   }
   @media (max-width: 48rem) {
-    .overview,
-    .details {
+    > div:has(> figure),
+    > section[aria-labelledby="observatory-event"] {
       grid-template-columns: minmax(0, 1fr);
     }
   }

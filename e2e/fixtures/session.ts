@@ -5,6 +5,7 @@ import {
   match,
   people,
 } from "../../src/clients/dummyjson/auth.ts";
+import { settle } from "./navigation.ts";
 
 export const API_URL = "**/api";
 
@@ -85,7 +86,18 @@ export const readCookie = async (name: string, route: Route) => {
 export const matches = (name: string, cookie: { name: string }) =>
   cookie.name === name;
 
+export const open = async (page: Page) => {
+  await settle(page);
+
+  const account = page.getByRole("region", { name: /^(Account|Conta)$/ });
+  const panel = account.locator("#account");
+
+  if (!(await panel.locator(":scope:popover-open").count()))
+    await account.locator(":scope > button[popovertarget]").click();
+};
+
 export const enter = async (page: Page, name = "Emily (admin)") => {
+  await open(page);
   await page
     .getByRole("region", { name: "Account" })
     .getByRole("button", { name: `Sign in as ${name}` })
@@ -94,4 +106,9 @@ export const enter = async (page: Page, name = "Emily (admin)") => {
     .getByRole("region", { name: "Account" })
     .getByRole("button", { name: "Sign out" })
     .waitFor();
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("region", { name: "Account" })
+    .locator("#account")
+    .waitFor({ state: "hidden" });
 };

@@ -28,12 +28,14 @@ export default ({
       </data>
     </td>
     <td>
-      <data itemProp="inventoryLevel" value={units}>
-        {unitsText}
-      </data>{" "}
-      <meter max={max} aria-label={name} min={0} value={level}>
-        {unitsText}
-      </meter>
+      <span>
+        <data itemProp="inventoryLevel" value={units}>
+          {unitsText}
+        </data>{" "}
+        <meter max={max} aria-label={name} min={0} value={level}>
+          {unitsText}
+        </meter>
+      </span>
     </td>
     <td>{value}</td>
     <td>

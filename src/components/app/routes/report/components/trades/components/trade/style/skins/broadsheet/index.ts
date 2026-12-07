@@ -2,6 +2,33 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    --trade-row: 40px;
+    block-size: var(--trade-row);
+  }
+
+  & {
+    font-variant-numeric: tabular-nums;
+  }
+
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+  }
+
+  @media (max-width: 40rem) {
+    & {
+      font-size: var(--type-small);
+    }
+    td {
+      padding-inline: var(--space-1);
+    }
+  }
+
+  &:last-child td {
+    border-block-end: 0;
+  }
+  & {
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),

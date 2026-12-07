@@ -1,43 +1,57 @@
 import { css } from "framework";
 
 export default () => css`
+  & {
+    transition: background-color var(--touch) linear;
+  }
+  &:is(:hover, :focus-within) {
+    background: var(--paper-2);
+  }
   th,
   td {
-    padding: 0.5rem 0.6rem;
-    border-block-end: 1px solid var(--border);
+    padding: 8px 12px;
+    border-block-end: 1px solid var(--pencil);
+    color: var(--ink);
+    font-size: var(--type-text);
+    font-weight: 400;
+    text-align: end;
+    white-space: nowrap;
+  }
+  td {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  td > data,
+  td > span > data {
+    font-size: 1em;
+  }
+  &:last-child :is(th, td) {
+    border-block-end-color: var(--line);
+  }
+  /* The folder's shared sheet narrows the cells of a phone. The edge cells keep the gutter. */
+  && > th {
+    padding-inline-start: var(--gutter);
+    text-align: start;
+  }
+  && > td:last-child {
+    padding-inline-end: var(--gutter);
+  }
+  th > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  td:has(meter) > span {
+    display: inline-grid;
+    grid-template-columns: 5ch 96px;
+    align-items: center;
+    gap: 10px;
   }
   meter {
-    appearance: none;
-    display: inline-block;
-    vertical-align: middle;
-    inline-size: 6rem;
-    block-size: 0.6rem;
-    margin-inline-start: 0.5rem;
-    border: 0;
-    border-radius: var(--radius-s);
-    background: var(--surface-2);
-    &::-webkit-meter-bar {
-      border: 0;
-      border-radius: var(--radius-s);
-      background: var(--surface-2);
-    }
-    &::-webkit-meter-optimum-value,
-    &::-webkit-meter-suboptimum-value,
-    &::-webkit-meter-even-less-good-value {
-      background: var(--accent);
-    }
-    &::-moz-meter-bar {
-      background: var(--accent);
-    }
-  }
-  @media (max-width: 40rem) {
-    meter {
-      display: none;
-    }
-  }
-  @media (max-width: 40rem) {
-    & {
-      font-size: 0.8rem;
-    }
+    inline-size: 96px;
   }
 `;

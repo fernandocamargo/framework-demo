@@ -3,7 +3,7 @@ import type { Page, Request } from "@playwright/test";
 import { firstValueFrom, Subject } from "rxjs";
 
 import { mockDeletion } from "./fixtures/product-delete.ts";
-import { enter } from "./fixtures/session.ts";
+import { enter, open } from "./fixtures/session.ts";
 
 export const prepare = ({ page }: { page: Page }) => mockDeletion(page);
 
@@ -146,6 +146,7 @@ export const verifyFlag = async ({ page }: { page: Page }) => {
     .getByRole("dialog")
     .getByRole("button", { exact: true, name: "Close" })
     .click();
+  await open(page);
   await page
     .getByRole("region", { exact: true, name: "Account" })
     .getByRole("button", { exact: true, name: "Sign out" })
@@ -172,6 +173,10 @@ export const verifyGuest = async ({ page }: { page: Page }) => {
   await dialog.getByRole("button", { exact: true, name: "Delete" }).click();
   await expect(dialog.getByRole("note")).toContainText("Sign in to delete");
   expect(requests.filter(isDeletion)).toHaveLength(0);
+  await expect(page.locator("#account")).toHaveCount(1);
+  await expect(
+    dialog.getByRole("form", { name: "Sign in to your account" }),
+  ).toBeVisible();
   await dialog
     .getByRole("button", { exact: true, name: "Sign in as Emily (admin)" })
     .click();
