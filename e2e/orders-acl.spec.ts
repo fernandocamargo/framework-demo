@@ -55,7 +55,16 @@ export const inspect = async ({ page, role }: { page: Page; role: Role }) => {
     ).toBeVisible();
   } else {
     await expect(
-      page.getByText("You do not have permission to read orders."),
+      page.getByText(
+        role.person
+          ? "Your account cannot read orders. Ask an admin."
+          : "You do not have permission to read orders.",
+      ),
+    ).toBeVisible();
+    await expect(
+      role.person
+        ? page.getByRole("main").getByRole("link", { name: "Go to Products" })
+        : page.getByRole("main").getByRole("button", { name: "Sign in" }),
     ).toBeVisible();
     await expect(
       page.getByRole("list", { name: "Orders by state" }),

@@ -1,26 +1,19 @@
-import { Button } from "react-aria-components";
+import Failure from "@/components/app/components/failure";
 
 export default ({
   className,
-  error: { message: reason },
   i18n: {
-    failed: { message, retry },
+    failed: { message, retry, title },
     label,
   },
   resetErrorBoundary,
 }) => (
   <section className={className} aria-label={label}>
-    <div itemType="https://schema.org/ReadAction" role="alert" itemScope>
-      <link
-        href="https://schema.org/FailedActionStatus"
-        itemProp="actionStatus"
-      />
-      <p itemProp="error">{message({ message: reason })}</p>
-      <menu>
-        <li>
-          <Button onPress={resetErrorBoundary}>{retry}</Button>
-        </li>
-      </menu>
-    </div>
+    <Failure
+      message={message}
+      title={title}
+      onRetry={resetErrorBoundary}
+      retryLabel={retry}
+    />
   </section>
 );

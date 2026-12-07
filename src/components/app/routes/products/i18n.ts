@@ -5,8 +5,9 @@ export default {
     none: "The catalogue is empty.",
   },
   failed: {
-    message: "The catalogue could not be read: {message}",
+    message: "Check your connection, then try again.",
     retry: "Try again",
+    title: "The catalogue could not be read.",
   },
   keys: {
     next: "Next page",

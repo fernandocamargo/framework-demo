@@ -1,6 +1,6 @@
 import { LISTED, PAGE_SIZE, SELECT_PRODUCTS } from "./constants";
 import { filter, paginate } from "./helpers/search";
-import { sell } from "./helpers/stock";
+import { reject, sell } from "./helpers/stock";
 import {
   isCategories,
   isComplete,
@@ -110,8 +110,10 @@ export const setStock =
       dummyjson: { patch },
     },
   }) =>
-  ({ id, stock }: Stock) =>
-    patch(`/products/${id}`, { stock }, isProduct);
+  ({ id, stock }: Stock, message?: string) =>
+    patch(`/products/${id}`, { stock }, isProduct).catch(
+      reject.bind(undefined, message),
+    );
 
 export const update =
   ({

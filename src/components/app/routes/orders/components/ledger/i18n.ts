@@ -2,10 +2,6 @@
 export default {
   clear: "All orders",
   empty: { none: "There are no orders.", region: "No order ships to {name}." },
-  failed: {
-    message: "The orders could not be read: {message}",
-    retry: "Try again",
-  },
   items: "{count, plural, one {# item} other {# items}}",
   label: "Order ledger",
   list: "Orders",

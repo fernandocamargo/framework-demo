@@ -1,6 +1,6 @@
 {
-  "components/app/routes/report/components/rates/failed/load": "Não foi possível carregar o relatório. {message}",
-  "components/app/routes/report/components/rates/failed/message": "Não foi possível ler as taxas. {message}",
+  "components/app/routes/report/components/rates/failed/load": "Não foi possível carregar o relatório.",
+  "components/app/routes/report/components/rates/failed/message": "Verifique sua conexão e tente novamente.",
   "components/app/routes/report/components/rates/failed/retry": "Tentar de novo",
   "components/app/routes/report/components/rates/figures/base": "Moeda base",
   "components/app/routes/report/components/rates/figures/currencies": "Moedas",
@@ -21,5 +21,6 @@
   "components/app/routes/report/components/rates/table/low": "Mínima",
   "components/app/routes/report/components/rates/table/range": "Última taxa dentro da faixa observada",
   "components/app/routes/report/components/rates/table/rate": "Última taxa",
-  "components/app/routes/report/components/rates/title": "Taxas de câmbio"
+  "components/app/routes/report/components/rates/title": "Taxas de câmbio",
+  "components/app/routes/report/components/rates/failed/title": "Não foi possível ler as taxas."
 }

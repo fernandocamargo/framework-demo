@@ -84,4 +84,7 @@ export default () => css`
       border-inline-start: 0;
     }
   }
+  &:not([itemscope]) {
+    align-content: start;
+  }
 `;

@@ -4,10 +4,9 @@ import Modal from "@/components/app/components/modal";
 
 export default ({
   className,
-  error: { message },
   i18n: {
     close: closeLabel,
-    failed: { retry, title },
+    failed: { message, retry, title },
   },
   resetErrorBoundary,
 }) => (

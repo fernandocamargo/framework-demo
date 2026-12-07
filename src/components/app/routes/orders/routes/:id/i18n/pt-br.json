@@ -5,5 +5,6 @@
   "components/app/routes/orders/routes/:id/failed/title": "Não foi possível ler o pedido",
   "components/app/routes/orders/routes/:id/failed/retry": "Tentar de novo",
   "components/app/routes/orders/routes/:id/access": "Acesso necessário",
-  "components/app/routes/orders/routes/:id/signIn": "Entrar"
+  "components/app/routes/orders/routes/:id/signIn": "Entrar",
+  "components/app/routes/orders/routes/:id/failed/message": "Verifique sua conexão e tente novamente."
 }

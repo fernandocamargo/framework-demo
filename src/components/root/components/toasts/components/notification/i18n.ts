@@ -1,4 +1,4 @@
 export default {
   close: "Dismiss notification",
-  failed: "Something failed: {message}",
+  failed: "The action could not finish. Try again.",
 };

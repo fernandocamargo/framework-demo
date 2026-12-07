@@ -3,9 +3,8 @@ import Failure from "@/components/app/components/failure";
 // The data section can retry a failed read or chunk load.
 export default ({
   className,
-  error,
   i18n: {
-    failed: { load, message, retry },
+    failed: { load, message, retry, title: statement },
     title,
   },
   part,
@@ -14,11 +13,8 @@ export default ({
   <section className={className}>
     <h3>{title}</h3>
     <Failure
-      message={
-        part === undefined || part === "read"
-          ? message({ message: error.message })
-          : load({ message: error.message })
-      }
+      title={part === undefined || part === "read" ? statement : load}
+      message={message}
       onRetry={resetErrorBoundary}
       retryLabel={retry}
     />

@@ -1,6 +1,6 @@
 import { Button } from "react-aria-components";
 
-export default ({ className, message, onRetry, retryLabel }) => (
+export default ({ className, message, onRetry, retryLabel, title }) => (
   <div
     className={className}
     itemType="https://schema.org/Action"
@@ -11,7 +11,7 @@ export default ({ className, message, onRetry, retryLabel }) => (
       href="https://schema.org/FailedActionStatus"
       itemProp="actionStatus"
     />
-    <h3>{retryLabel}</h3>
+    <h3>{title}</h3>
     <p itemProp="error">{message}</p>
     <menu>
       <li>

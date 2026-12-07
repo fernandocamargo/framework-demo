@@ -111,7 +111,7 @@ export const checkReviewFailure = async ({ page }: { page: Page }) => {
   const section = dialog.getByRole("region", { name: "Reviews" });
 
   await expect(section.getByRole("alert")).toContainText(
-    "The reviews could not be read:",
+    "The reviews could not be read.",
   );
   await expect(dialog.locator('[itemprop="price"]')).toHaveText("$30.00");
   await page.unroute(/\/api\/products\/1\?/, refuseReviews);
@@ -124,11 +124,16 @@ export const checkProductFailure = async ({ page }: { page: Page }) => {
   await page.goto("/products/999?q=lamp");
 
   const dialog = page.getByRole("alertdialog", {
-    name: "The product could not be read",
+    name: "This product does not exist",
   });
 
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Try again" })).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Back to the catalogue" }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Back to the catalogue" }),
+  ).toHaveAttribute("href", "/products?q=lamp");
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL("/products?q=lamp");
   await expect(page.getByRole("searchbox")).toHaveValue("lamp");

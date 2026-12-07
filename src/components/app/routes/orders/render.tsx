@@ -1,11 +1,14 @@
+import { Link } from "react-router";
+
 import Ledger from "./components/ledger";
 import Regions from "./components/regions";
 
 export default ({
   acl: { allowed },
   className,
-  i18n: { access, refused, signIn, title },
+  i18n: { access, products, refused, signedInRefused, signIn, title },
   routes: { outlet },
+  signedIn,
 }) => (
   <section
     className={className}
@@ -26,10 +29,16 @@ export default ({
     ) : (
       <section aria-label={access}>
         <h3>{access}</h3>
-        <p>{refused}</p>
-        <button popoverTarget="account" type="button">
-          {signIn}
-        </button>
+        <p>{signedIn ? signedInRefused : refused}</p>
+        {signedIn ? (
+          <Link to="/products" viewTransition>
+            {products}
+          </Link>
+        ) : (
+          <button popoverTarget="account" type="button">
+            {signIn}
+          </button>
+        )}
       </section>
     )}
     {outlet}

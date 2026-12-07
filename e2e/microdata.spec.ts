@@ -46,7 +46,7 @@ export const verifyProducts = async ({ page }: { page: Page }) => {
 
   await page.goto("/products/999?q=lamp");
   await expect(
-    page.getByRole("alertdialog", { name: "The product could not be read" }),
+    page.getByRole("alertdialog", { name: "This product does not exist" }),
   ).toBeVisible();
   await check(page);
 };

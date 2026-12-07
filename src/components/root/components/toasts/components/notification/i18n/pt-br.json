@@ -1,4 +1,4 @@
 {
   "components/root/components/toasts/components/notification/close": "Dispensar notificação",
-  "components/root/components/toasts/components/notification/failed": "Algo falhou: {message}"
+  "components/root/components/toasts/components/notification/failed": "Não foi possível concluir a ação. Tente novamente."
 }

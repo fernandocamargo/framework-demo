@@ -5,10 +5,10 @@
   "components/app/routes/stock/figures/products": "Produtos",
   "components/app/routes/stock/figures/units": "Unidades",
   "components/app/routes/stock/figures/value": "Valor",
-  "components/app/routes/stock/failed/message": "Não foi possível ler o relatório: {message}",
+  "components/app/routes/stock/failed/message": "Verifique sua conexão e tente novamente.",
   "components/app/routes/stock/failed/retry": "Tentar de novo",
   "components/app/routes/stock/headline": "{kind, select, out {{count, plural, one {# produto está esgotado} other {# produtos estão esgotados}}} low {{category} está acabando: {count, plural, one {# produto com {limit, number} unidades ou menos} other {# produtos com {limit, number} unidades ou menos}}} other {Todos os produtos têm mais de {limit, number} unidades}}",
-  "components/app/routes/stock/loading": "Lendo o relatório…",
+  "components/app/routes/stock/loading": "Lendo o estoque…",
   "components/app/routes/stock/shortest/label": "Os produtos mais perto de acabar",
   "components/app/routes/stock/shortest/title": "Mais perto de acabar",
   "components/app/routes/stock/stock": "{level, select, out {Esgotado} low {Restam {count, number}} other {{count, number} em estoque}}",
@@ -18,5 +18,6 @@
   "components/app/routes/stock/table/prices": "Preços",
   "components/app/routes/stock/table/units": "Unidades",
   "components/app/routes/stock/table/value": "Valor",
-  "components/app/routes/stock/title": "Relatório"
+  "components/app/routes/stock/title": "Estoque",
+  "components/app/routes/stock/failed/title": "Não foi possível ler o estoque."
 }

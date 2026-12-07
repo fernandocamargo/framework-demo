@@ -108,10 +108,19 @@ export const ready = (events: Quake[]): Update => ({
   events,
 });
 
-export const recover = (cause: unknown) => {
-  report(cause);
+export const recover = (cause: unknown) =>
+  of<Update>({
+    catalogue: cause instanceof Error ? cause : Error(String(cause)),
+  });
 
-  return of<Update>({ catalogue: { message: String(cause) } });
+export const accept = (snapshot: Snapshot, update: Update) => {
+  if (update.catalogue instanceof Error)
+    report(update.catalogue, {
+      inline: snapshot.catalogue !== "ready",
+      surface: "read",
+    });
+
+  return collect(snapshot, update);
 };
 
 export const load = (source: FeedSource, signal: AbortSignal) =>
@@ -151,7 +160,7 @@ export const watch = (source: FeedSource, signal: AbortSignal) => {
   );
 
   return iterate(
-    updates.pipe(scan(collect, initial), startWith(initial)),
+    updates.pipe(scan(accept, initial), startWith(initial)),
     signal,
   );
 };

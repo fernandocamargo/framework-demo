@@ -44,7 +44,7 @@ export async function verifyCallbacks() {
     </ErrorBoundary>,
     { onCaughtError: callbacks.onCaughtError },
   );
-  expectFailure("Render failed");
+  expect(failuresQueue.visibleToasts).toHaveLength(0);
   callbacks.onUncaughtError("Uncaught");
   expectFailure("Uncaught");
   expect(toError("plain").message).toBe("plain");
@@ -84,12 +84,23 @@ export const expectOnce = () =>
 
 export async function verifyFirstRead() {
   const failure = new Error("Reviews unavailable.");
-  load.mockRejectedValue(failure);
-  const shown = await act(show);
+  const receive = vi.fn<(event: Failure) => void>();
+  failures.addEventListener("failure", receive);
 
-  await shown.findByText("Read unavailable");
-  expectOnce();
-  expect(failuresQueue.visibleToasts[0]?.content).toBe(failure);
+  try {
+    load.mockRejectedValue(failure);
+    const shown = await act(show);
+
+    await shown.findByText("Read unavailable");
+    expect(failuresQueue.visibleToasts).toHaveLength(0);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      error: failure,
+      inline: true,
+    });
+    expect(receive.mock.calls[0]?.[0].detail.error).toBe(failure);
+  } finally {
+    failures.removeEventListener("failure", receive);
+  }
 }
 
 export async function verifyBackgroundRead() {
@@ -124,7 +135,7 @@ export async function verifyMutation() {
 afterEach(clear);
 
 test(
-  "React callbacks preserve the error layer and queue caught and uncaught errors",
+  "React callbacks keep caught errors inline and queue uncaught errors",
   verifyCallbacks,
 );
 
@@ -173,4 +184,57 @@ export const hasError = (error: Error, { content }: { content: Error }) =>
 test(
   "the platform emitter preserves identity and delivers each error once",
   verifyEmitter,
+);
+
+export function verifyEqualToasts() {
+  const receive = vi.fn<(event: Failure) => void>();
+  failures.addEventListener("failure", receive);
+
+  try {
+    report(new Error("The stock count was not saved."), { surface: "write" });
+    report(new Error("The stock count was not saved."), { surface: "write" });
+    expectOnce();
+    expect(receive).toHaveBeenCalledTimes(2);
+    report(new Error("The product was not deleted."), { surface: "write" });
+    expect(failuresQueue.visibleToasts).toHaveLength(2);
+    failuresQueue.clear();
+    report(new Error("The stock count was not saved."), { surface: "write" });
+    expectOnce();
+    expect(receive).toHaveBeenCalledTimes(4);
+  } finally {
+    failures.removeEventListener("failure", receive);
+  }
+}
+
+test(
+  "P-005: equal visible toasts collapse while observers receive each failure",
+  verifyEqualToasts,
+);
+
+export function verifyQueuedToasts() {
+  report(new Error("Queued duplicate"));
+  report(new Error("First"));
+  report(new Error("Second"));
+  report(new Error("Third"));
+  report(new Error("Queued duplicate"));
+
+  const second = failuresQueue.visibleToasts.find(
+    has.bind(undefined, "Second"),
+  );
+
+  const third = failuresQueue.visibleToasts.find(has.bind(undefined, "Third"));
+
+  if (!second || !third) throw new Error("Missing visible notifications.");
+
+  failuresQueue.close(second.key);
+  failuresQueue.close(third.key);
+  expect(failuresQueue.visibleToasts).toHaveLength(2);
+  expect(
+    failuresQueue.visibleToasts.filter(has.bind(undefined, "Queued duplicate")),
+  ).toHaveLength(1);
+}
+
+test(
+  "P-005: equal queued notices collapse when they become visible",
+  verifyQueuedToasts,
 );

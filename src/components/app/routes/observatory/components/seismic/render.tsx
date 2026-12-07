@@ -18,6 +18,7 @@ export default ({
     detail,
     eventCount,
     failed,
+    failureMessage,
     feed,
     loading,
     noArrivals,
@@ -43,7 +44,8 @@ export default ({
           <p>{loading}</p>
         ) : (
           <Failure
-            message={failed({ message: catalogue.message })}
+            message={failureMessage}
+            title={failed}
             retryLabel={i18n.retry}
             onRetry={handlers.retry}
           />

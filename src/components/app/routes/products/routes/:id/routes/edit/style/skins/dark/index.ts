@@ -158,4 +158,12 @@ export default () => css`
       }
     }
   }
+  > p[role="alert"] {
+    color: var(--dim);
+    border: 0;
+    background: transparent;
+    &::before {
+      content: none;
+    }
+  }
 `;

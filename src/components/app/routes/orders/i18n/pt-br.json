@@ -2,5 +2,10 @@
   "components/app/routes/orders/refused": "Você não tem permissão para ler pedidos.",
   "components/app/routes/orders/title": "Pedidos",
   "components/app/routes/orders/access": "Acesso necessário",
-  "components/app/routes/orders/signIn": "Entrar"
+  "components/app/routes/orders/signIn": "Entrar",
+  "components/app/routes/orders/failed/message": "Verifique sua conexão e tente novamente.",
+  "components/app/routes/orders/failed/retry": "Tentar novamente",
+  "components/app/routes/orders/failed/title": "Não foi possível ler os pedidos.",
+  "components/app/routes/orders/products": "Ir para Produtos",
+  "components/app/routes/orders/signedInRefused": "Sua conta não pode ler pedidos. Peça acesso a um administrador."
 }

@@ -434,3 +434,22 @@ test(
   "setStock owns its callable, validates the answer and leaves persistence to the server",
   checkWrite,
 );
+
+export async function verifyStockFailureMessage() {
+  const cause = new Error("The server answered 500.");
+  const injection = connect();
+  vi.spyOn(injection.clients.dummyjson, "patch").mockRejectedValue(cause);
+  const write = make(setStock, injection);
+
+  await expect(
+    write({ id: 1, stock: 7 }, "The stock count was not saved. Try again."),
+  ).rejects.toMatchObject({
+    cause,
+    message: "The stock count was not saved. Try again.",
+  });
+}
+
+test(
+  "a stock write preserves its cause and reports the supplied recovery message",
+  verifyStockFailureMessage,
+);

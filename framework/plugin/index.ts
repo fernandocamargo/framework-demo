@@ -2094,27 +2094,30 @@ function boundaryAst(
     ]),
   );
 
-  const inner = error
-    ? call(
-        identifier("createElement"),
-        identifier("ErrorBoundary"),
-        object([
-          assignment("folder", string(className)),
-          assignment("onReset", identifier("reset")),
-          assignment(
-            "fallbackRender",
-            arrow(withPlaceholder(errorFallback), [
-              factory.createParameterDeclaration(
-                undefined,
-                undefined,
-                fallbackRenderArgs,
-              ),
-            ]),
-          ),
-        ]),
-        content,
-      )
-    : content;
+  const withError = (content: ts.CallExpression) =>
+    error
+      ? call(
+          identifier("createElement"),
+          identifier("ErrorBoundary"),
+          object([
+            assignment("folder", string(className)),
+            assignment("onReset", identifier("reset")),
+            assignment(
+              "fallbackRender",
+              arrow(withPlaceholder(errorFallback), [
+                factory.createParameterDeclaration(
+                  undefined,
+                  undefined,
+                  fallbackRenderArgs,
+                ),
+              ]),
+            ),
+          ]),
+          content,
+        )
+      : content;
+
+  const inner = withError(content);
 
   // The boundary stays mounted across a switch, so its query keeps the messages the placeholder
   // showed while a new locale's load. Its query does not re-render it when
@@ -2190,19 +2193,32 @@ function boundaryAst(
             "ProvideFolder",
             ["props"],
             [
+              ...(error
+                ? [
+                    constant(
+                      "reset",
+                      property(
+                        call(identifier("useQueryErrorResetBoundary")),
+                        "reset",
+                      ),
+                    ),
+                  ]
+                : []),
               factory.createReturnStatement(
-                call(
-                  identifier("createElement"),
-                  identifier("Suspense"),
-                  object([assignment("fallback", factory.createNull())]),
+                withError(
                   call(
                     identifier("createElement"),
-                    identifier("ProvideAccess"),
-                    factory.createNull(),
+                    identifier("Suspense"),
+                    object([assignment("fallback", factory.createNull())]),
                     call(
                       identifier("createElement"),
-                      identifier("WithBoundaries"),
-                      identifier("props"),
+                      identifier("ProvideAccess"),
+                      factory.createNull(),
+                      call(
+                        identifier("createElement"),
+                        identifier("WithBoundaries"),
+                        identifier("props"),
+                      ),
                     ),
                   ),
                 ),
@@ -3972,6 +3988,7 @@ export function inspectComponentModule(
 
   const input = {
     ...bindings,
+    aclFile: isError ? null : bindings.aclFile,
     children: isError ? [] : childrenOf(options, render),
     error,
     errorMessages: Boolean(

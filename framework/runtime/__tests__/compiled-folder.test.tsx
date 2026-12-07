@@ -3547,3 +3547,40 @@ test(
   "a route module failure releases its pending critical read",
   verifyModuleDeparture,
 );
+
+export async function verifyPermissionFailure() {
+  const profile = vi
+    .fn<() => Promise<{ role: string }>>()
+    .mockRejectedValue(new Error("Account unavailable"));
+
+  const Folder = compile(
+    "app/routes/protected",
+    {
+      "../../render.tsx": "export default () => null;",
+      "acl.ts": 'export default ({ acl: { role } }) => role === "admin";',
+      "error.tsx":
+        "export default ({ resetErrorBoundary }) => <button onClick={resetErrorBoundary}>Retry permission</button>;",
+      "render.tsx":
+        'export default ({ acl: { allowed } }) => <p>{allowed ? "Allowed" : "Refused"}</p>;',
+    },
+    { auth: profile },
+  );
+
+  const shown = render(
+    <Provided>
+      <Folder />
+    </Provided>,
+  );
+
+  const retry = await shown.findByRole("button", { name: "Retry permission" });
+  expect(profile).toHaveBeenCalledTimes(1);
+  profile.mockResolvedValue({ role: "admin" });
+  fireEvent.click(retry);
+  expect(await shown.findByText("Allowed")).toBeTruthy();
+  expect(profile).toHaveBeenCalledTimes(2);
+}
+
+test(
+  "a split folder handles and retries its own failed permission read",
+  verifyPermissionFailure,
+);

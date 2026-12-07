@@ -3,8 +3,9 @@
 export default {
   deck: "{kind, select, out {{units, number} units on the shelves, worth {value}. {low, plural, =0 {Nothing else is running low.} one {# more is running low.} other {# more are running low.}}} low {{units, number} units on the shelves, worth {value}. {out, plural, =0 {Nothing is out of stock.} one {# is out of stock.} other {# are out of stock.}}} other {{units, number} units on the shelves, worth {value}.}}",
   failed: {
-    message: "The report could not be read: {message}",
+    message: "Check your connection, then try again.",
     retry: "Try again",
+    title: "The stock could not be read.",
   },
   figures: {
     low: "Running low",
@@ -15,7 +16,7 @@ export default {
   },
   headline:
     "{kind, select, out {{count, plural, one {# product is out of stock} other {# products are out of stock}}} low {{category} runs short: {count, plural, one {# product at {limit, number} units or fewer} other {# products at {limit, number} units or fewer}}} other {Every product is above {limit, number} units}}",
-  loading: "Reading the report…",
+  loading: "Reading the stock…",
   shortest: {
     label: "The products closest to running out",
     title: "Closest to running out",
@@ -30,5 +31,5 @@ export default {
     units: "Units",
     value: "Value",
   },
-  title: "Report",
+  title: "Stock",
 };

@@ -8,5 +8,12 @@ export default () => css`
   }
   > header {
     margin-block-end: 12px;
+    > h2 {
+      font-size: var(--type-page);
+      letter-spacing: -0.045em;
+    }
+  }
+  > section[aria-label] {
+    margin-block: 32px 24px;
   }
 `;

@@ -91,4 +91,7 @@ export default () => css`
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
+  &:not([itemscope]) > header {
+    margin-block-end: 0;
+  }
 `;

@@ -313,7 +313,11 @@ export const messages = {
   readOnly: "You do not have permission to change this product.",
   save: "Save product",
   title: "Edit product",
-  unavailable: { retry: "Try again", title: "The product could not be read" },
+  unavailable: {
+    message: "Check your connection, then try again.",
+    retry: "Try again",
+    title: "The product could not be read",
+  },
 };
 
 export async function verifyConflict(

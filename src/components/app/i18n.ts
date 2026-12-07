@@ -3,8 +3,9 @@ export default {
   brand: "Stockroom",
   close: "Close tools",
   failed: {
-    message: "The page could not start: {message}",
+    message: "Check your connection, then try again.",
     retry: "Try again",
+    title: "The page could not start.",
   },
 
   loading: "Loading Stockroom",

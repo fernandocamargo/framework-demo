@@ -34,4 +34,15 @@ export default () => css`
   :is(article, section)[aria-busy="true"] > header h2 {
     color: var(--dim);
   }
+  div[role="alert"][itemtype="https://schema.org/ReadAction"] {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--dim);
+    &::before {
+      content: none;
+    }
+  }
 `;

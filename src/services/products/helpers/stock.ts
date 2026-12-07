@@ -25,3 +25,9 @@ export const empty = (page: Page, id: number) => replace(page, sell(id));
 
 export const deplete = <Value extends Product>(product: Value, id: number) =>
   revise(product, sell(id));
+
+export const reject = (message: string | undefined, cause: unknown): never => {
+  if (message) throw Error(message, { cause });
+
+  throw cause;
+};

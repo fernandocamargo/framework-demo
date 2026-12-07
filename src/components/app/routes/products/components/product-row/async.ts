@@ -4,5 +4,5 @@ export const setStock =
       products: { setStock },
     },
   }) =>
-  (id: number, stock: number) =>
-    setStock({ id, stock });
+  (id: number, stock: number, message: string) =>
+    setStock({ id, stock }, message);

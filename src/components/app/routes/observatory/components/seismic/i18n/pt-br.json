@@ -6,7 +6,7 @@
   "components/app/routes/observatory/components/seismic/depth": "Profundidade",
   "components/app/routes/observatory/components/seismic/detail": "Evento selecionado",
   "components/app/routes/observatory/components/seismic/eventCount": "{count, plural, one {# terremoto} other {# terremotos}}",
-  "components/app/routes/observatory/components/seismic/failed": "Não foi possível carregar o catálogo sísmico. {message}",
+  "components/app/routes/observatory/components/seismic/failed": "Não foi possível carregar o catálogo sísmico.",
   "components/app/routes/observatory/components/seismic/feed": "Terremotos recentes",
   "components/app/routes/observatory/components/seismic/loading": "Carregando o catálogo sísmico…",
   "components/app/routes/observatory/components/seismic/noArrivals": "Não há registros de chegadas para este evento.",
@@ -21,5 +21,6 @@
   "components/app/routes/observatory/components/seismic/status/live": "WebSocket ao vivo",
   "components/app/routes/observatory/components/seismic/status/reconnecting": "Reconectando",
   "components/app/routes/observatory/components/seismic/time": "Chegada UTC",
-  "components/app/routes/observatory/components/seismic/title": "Observatório sísmico"
+  "components/app/routes/observatory/components/seismic/title": "Observatório sísmico",
+  "components/app/routes/observatory/components/seismic/failureMessage": "Verifique sua conexão e tente novamente."
 }

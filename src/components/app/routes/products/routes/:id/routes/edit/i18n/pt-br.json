@@ -32,5 +32,6 @@
   "components/app/routes/products/routes/:id/routes/edit/problems/stock/default": "Informe um estoque igual ou maior que zero.",
   "components/app/routes/products/routes/:id/routes/edit/problems/stock/missing": "Informe o estoque.",
   "components/app/routes/products/routes/:id/routes/edit/problems/stock/number": "Use algarismos no estoque, por exemplo 12.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/stock/integer": "Informe um estoque inteiro, por exemplo 12."
+  "components/app/routes/products/routes/:id/routes/edit/problems/stock/integer": "Informe um estoque inteiro, por exemplo 12.",
+  "components/app/routes/products/routes/:id/routes/edit/unavailable/message": "Verifique sua conexão e tente novamente."
 }

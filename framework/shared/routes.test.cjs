@@ -17,6 +17,7 @@ test("route folders become nested React Router declarations with opaque dynamic 
 
   try {
     write("components/app/render.tsx");
+    write("components/app/routes/*/render.tsx");
     write("components/app/routes/index/render.tsx");
     write("components/app/routes/products/render.tsx");
     write("components/app/routes/products/routes/create/render.tsx");
@@ -29,7 +30,7 @@ test("route folders become nested React Router declarations with opaque dynamic 
       routes
         .map(({ name }) => name)
         .sort((a, b) => (a < b ? -1 : Number(a > b))),
-      [":id", "create", "edit", "index", "orders", "products"].sort(),
+      ["*", ":id", "create", "edit", "index", "orders", "products"].sort(),
     );
     assert.equal(
       routes.find(({ name }) => name === ":id").owner,

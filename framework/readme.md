@@ -559,13 +559,56 @@ Explicit `any` and inline check-suppression directives are errors in handwritten
 - **Typing:** ESLint and Vitest do not load the TypeScript plugin, so a test file gets the injected types only through `check.cjs`. The language-service requests the plugin does not map (outlines, formatting, refactors) see the file as written.
 - **Skins:** a skin overridden for a subtree; removing CSS with the last instance.
 
+### Failed permissions and unknown addresses
+
+```tsx
+// src/components/app/routes/*/render.tsx
+import { Link } from "react-router";
+
+export default ({ i18n: { title, products } }) => (
+  <section>
+    <h2>{title}</h2>
+    <Link to="/products">{products}</Link>
+  </section>
+);
+
+// src/components/app/routes/orders/error.tsx
+import Failure from "@/components/app/components/failure";
+
+export default ({
+  i18n: {
+    failed: { message, retry, title },
+  },
+  resetErrorBoundary,
+}) => (
+  <Failure
+    message={message}
+    onRetry={resetErrorBoundary}
+    retryLabel={retry}
+    title={title}
+  />
+);
+```
+
+A `routes/*` folder supplies React Router's catch-all path inside its owner's outlet.
+The folder's error boundary surrounds its permission provider as well as its render.
+A failed permission read therefore reaches that folder's error layer. A split error module does not mount its permission provider again. A split route's
+`errorElement` also handles a failed permission loader inside the frame.
+
 ### Failure notifications
 
-React’s root `onCaughtError` and `onUncaughtError` callbacks and TanStack Query’s query and mutation cache `onError` callbacks call `errors.report`. That function dispatches a `failure` event on the shared `failures` target. A built-in listener puts eligible errors in React Aria’s `UNSTABLE_ToastQueue`, exported as `toasts`. The app renders `UNSTABLE_ToastRegion`, `UNSTABLE_Toast` and `UNSTABLE_ToastContent` with translated messages and a dismissal button. The queue retains the original Error object. It shows at most three notifications, with the public demo’s eight-second timeout and manual dismissal. React reports a failed first read through its error layer. The query cache reports only failures with existing data (`query.state.data !== undefined`), so background failures add a toast while the stale answer stays visible. The mutation cache continues to report failed writes because they do not throw to error layers by default, as explained in the [TanStack Query Suspense docs](https://tanstack.com/query/latest/docs/framework/react/guides/suspense#throwonerror-default). This follows the maintainer’s [background error guidance](https://tkdodo.eu/blog/react-query-error-handling#putting-it-all-together), listed in [TanStack Query’s community resources](https://tanstack.com/query/latest/docs/community-resources). The error carries a non-enumerable delivery mark, so the pipeline reports each extensible error object once. Non-extensible errors cannot carry that mark.
+```ts
+// A failure without an inline recovery statement uses the same pipeline.
+import { report } from "framework";
+
+export const notify = (error: Error) => report(error, { surface: "write" });
+```
+
+React’s root `onCaughtError` and `onUncaughtError` callbacks and TanStack Query’s query and mutation cache `onError` callbacks call `errors.report`. That function dispatches a `failure` event on the shared `failures` target. A built-in listener puts eligible errors in React Aria’s `UNSTABLE_ToastQueue`, exported as `toasts`. The app renders `UNSTABLE_ToastRegion`, `UNSTABLE_Toast` and `UNSTABLE_ToastContent` with translated messages and a dismissal button. The queue retains the original Error object. Equal notifications, matched by error name and message, collapse into one. The queue’s public subscription also collapses queued duplicates when they become visible. It shows at most three notifications, with the public demo’s eight-second timeout and manual dismissal. React reports a failed first read through its error layer with `inline: true`. Router error elements also report inline. Both still reach every failure observer, and neither adds a toast. The query cache reports only failures with existing data (`query.state.data !== undefined`), so background failures add a toast while the stale answer stays visible. The mutation cache continues to report failed writes because they do not throw to error layers by default, as explained in the [TanStack Query Suspense docs](https://tanstack.com/query/latest/docs/framework/react/guides/suspense#throwonerror-default). This follows the maintainer’s [background error guidance](https://tkdodo.eu/blog/react-query-error-handling#putting-it-all-together), listed in [TanStack Query’s community resources](https://tanstack.com/query/latest/docs/community-resources). The error carries a non-enumerable delivery mark, so the pipeline reports each extensible error object once. Non-extensible errors cannot carry that mark.
 
 The region and each notification use their folder’s injected class and the existing default, dark and broadsheet skin files. React Aria portals the region to `body`, so its default skin supplies Root’s shared tokens. The region stays at the bottom inline end of the viewport, above the modal overlay. Its bounded height leaves the header controls clear. Pointer events pass through gaps, while each toast keeps its dismissal button interactive. Blueprint has no toast skin.
 
-Error layers still render and retry in place. Toasts add notifications to those layers. No recovery reloads the page. A background failure can show a toast while the last successful query data remains visible. Kraken and earthquake connection failures, failed catalogue polls, and failed earthquake detail requests also report through their library failure callbacks.
+Error layers still render and retry in place. Toasts show failures without an inline statement. No recovery reloads the page. A background failure can show a toast while the last successful query data remains visible. Kraken and earthquake connection failures, failed catalogue polls, and failed earthquake detail requests also report through their library failure callbacks.
 
 ### Route loaders wait for critical reads
 

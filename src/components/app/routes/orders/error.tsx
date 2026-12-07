@@ -2,18 +2,21 @@ import Failure from "@/components/app/components/failure";
 
 export default ({
   className,
-  error: { message: reason },
   i18n: {
-    failed: { message, retry },
-    label,
+    failed: { message, retry, title: statement },
+    title,
   },
   resetErrorBoundary,
 }) => (
-  <section className={className} aria-label={label}>
+  <section className={className}>
+    <header>
+      <h2>{title}</h2>
+    </header>
     <Failure
-      message={message({ message: reason })}
+      message={message}
       onRetry={resetErrorBoundary}
       retryLabel={retry}
+      title={statement}
     />
   </section>
 );

@@ -281,7 +281,9 @@ export const checkRefusal = async ({ page }: { page: Page }) => {
   await expect(count).toHaveAttribute("value", "0");
   await expect(add).toBeEnabled();
   await expect(page.getByRole("alert")).toHaveCount(1);
-  await expect(page.getByRole("alert")).toContainText("Stock change refused.");
+  await expect(page.getByRole("alert")).toContainText(
+    "The stock count was not saved. Try again.",
+  );
 };
 
 test("a stock write shows immediately and survives a later read", checkWrite);

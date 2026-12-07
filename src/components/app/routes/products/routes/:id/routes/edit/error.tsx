@@ -3,10 +3,9 @@ import { Button, Heading } from "react-aria-components";
 import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
 
 export default ({
-  error: { message },
   i18n: {
     close,
-    unavailable: { retry, title },
+    unavailable: { message, retry, title },
   },
   resetErrorBoundary,
 }) => (

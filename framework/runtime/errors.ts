@@ -90,13 +90,27 @@ export const REPORTED = Symbol.for("framework.reported");
 
 export const snapshot = () => ({});
 
+export const matches = (error: Error, { content }: { content: Error }) =>
+  error.name === content.name && error.message === content.message;
+
+export const collapse = () => {
+  const visible = toasts.visibleToasts;
+
+  for (const toast of visible)
+    if (visible.find(matches.bind(undefined, toast.content))?.key !== toast.key)
+      toasts.close(toast.key);
+};
+
+toasts.subscribe(collapse);
+
 export const notify = ({
   detail: { error, handled, inline, surface },
 }: Failure) => {
   if (
     !inline &&
     (["chart", "read", "render", "write"].includes(surface) ||
-      (surface === "handler" && handled))
+      (surface === "handler" && handled)) &&
+    !toasts.visibleToasts.some(matches.bind(undefined, error))
   )
     toasts.add(error, { timeout: 8000 });
 };
@@ -172,6 +186,7 @@ export const caught = (cause: unknown, info: Info = {}) =>
     componentStack: info.componentStack,
     folder: locate(info),
     handled: true,
+    inline: true,
     snapshot: capture(info),
   });
 

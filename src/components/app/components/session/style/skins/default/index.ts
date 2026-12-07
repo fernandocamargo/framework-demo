@@ -180,4 +180,40 @@ export default () => css`
       }
     }
   }
+  &&[role="alert"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--danger);
+    &::before {
+      content: none;
+    }
+  }
+  &[role="alert"]:has(> [popover]) {
+    block-size: calc(var(--header) - 1px);
+    padding-inline: 8px;
+  }
+  &[role="alert"] > button {
+    block-size: var(--control);
+    max-inline-size: none;
+    padding-inline: 8px;
+    color: inherit;
+    white-space: nowrap;
+  }
+  &[role="alert"] > button:first-child {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &[role="alert"] > button + button {
+    flex: none;
+  }
+  &[role="alert"] > div > p {
+    padding: 16px;
+    color: var(--dim);
+  }
 `;

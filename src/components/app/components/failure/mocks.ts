@@ -7,13 +7,15 @@ export const ignore = () => undefined;
 export default {
   longMessage: {
     message:
-      "Inventory could not be loaded. Check your connection and try again. Your changes remain available.",
+      "Check your connection and try again. Your changes remain available.",
     onRetry: ignore,
     retryLabel: "Try again",
+    title: "The inventory could not be read.",
   },
   typical: {
-    message: "Inventory could not be loaded.",
+    message: "Check your connection, then try again.",
     onRetry: ignore,
     retryLabel: "Try again",
+    title: "The inventory could not be read.",
   },
 } satisfies Mocks<Props>;

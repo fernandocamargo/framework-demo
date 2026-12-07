@@ -56,4 +56,7 @@ export default () => css`
       color: var(--sheet);
     }
   }
+  [slot="title"] {
+    font-size: var(--type-text);
+  }
 `;

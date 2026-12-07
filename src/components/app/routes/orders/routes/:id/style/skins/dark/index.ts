@@ -18,4 +18,7 @@ export default () => css`
       var(--pencil) 47px 48px
     );
   }
+  > p {
+    color: var(--dim);
+  }
 `;

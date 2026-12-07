@@ -185,4 +185,7 @@ export default () => css`
       border-block-start: 1px solid var(--line);
     }
   }
+  &:not([itemscope]) {
+    align-content: start;
+  }
 `;

@@ -182,7 +182,9 @@ test("catalogue retry keeps the live tram map mounted", async ({ page }) => {
   const tramMap = page.getByRole("region", { name: "Helsinki trams" });
   const seismic = page.getByRole("region", { name: "Seismic observatory" });
 
-  await expect(seismic.getByRole("alert")).toContainText("503");
+  await expect(seismic.getByRole("alert")).toContainText(
+    "The seismic catalogue could not be loaded.",
+  );
   await expect.poll(() => trams.subscriptions).toBe(1);
   await page.clock.fastForward(POSITION_BATCH_MS + 100);
   await expect(tramMap).toContainText("1 tram in view");
@@ -279,9 +281,9 @@ export const serveCatalogue = (route: Route) => {
 
 // Persistence is required of the tab: a storage that refuses the seismic
 // flow's read or write shows the Maps error layer, in place of the route.
-for (const [operation, refuse, message] of [
-  ["read", refuseRead, "Storage is unavailable"],
-  ["write", refuseWrite, "Storage quota exceeded"],
+for (const [operation, refuse] of [
+  ["read", refuseRead],
+  ["write", refuseWrite],
 ] as const)
   test(`a tab storage that refuses the ${operation} shows the Maps error layer`, async ({
     page,
@@ -299,7 +301,7 @@ for (const [operation, refuse, message] of [
       page
         .getByRole("alert")
         .filter({ has: page.getByRole("button", { name: "Try again" }) }),
-    ).toContainText(message);
+    ).toContainText("The maps could not be loaded.");
     await expect(
       page.getByRole("region", { name: "Helsinki trams" }),
     ).toHaveCount(0);

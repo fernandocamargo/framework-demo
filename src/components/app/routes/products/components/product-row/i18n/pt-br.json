@@ -3,5 +3,6 @@
   "components/app/routes/products/components/product-row/stock": "{level, select, out {Esgotado} low {Restam {count, number}} other {{count, number} em estoque}}",
   "components/app/routes/products/components/product-row/add": "Adicionar uma unidade ao estoque",
   "components/app/routes/products/components/product-row/remove": "Remover uma unidade do estoque",
-  "components/app/routes/products/components/product-row/edit": "Editar"
+  "components/app/routes/products/components/product-row/edit": "Editar",
+  "components/app/routes/products/components/product-row/failed": "O estoque não foi salvo. Tente novamente."
 }

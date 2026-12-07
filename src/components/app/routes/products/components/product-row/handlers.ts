@@ -1,9 +1,9 @@
 export const addOne =
-  ({ async: { setStock }, id, stock: { count } }) =>
+  ({ async: { setStock }, i18n: { failed }, id, stock: { count } }) =>
   () =>
-    setStock(id, count + 1);
+    setStock(id, count + 1, failed);
 
 export const removeOne =
-  ({ async: { setStock }, id, stock: { count } }) =>
+  ({ async: { setStock }, i18n: { failed }, id, stock: { count } }) =>
   () =>
-    setStock(id, Math.max(0, count - 1));
+    setStock(id, Math.max(0, count - 1), failed);

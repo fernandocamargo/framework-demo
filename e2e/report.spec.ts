@@ -181,17 +181,19 @@ test("the report is the default route and loads its styles", async ({
   // the other top-level split routes' error layers, and the toasts'.
   // The first chunk carries the route error layers. A nested route's error layer ships
   // in its parent's chunk, so no dialog is here.
-  await expect(skins).toHaveCount(17);
+  await expect(skins).toHaveCount(19);
   const owners = await Promise.all((await skins.all()).map(readOwner));
 
   expect(owners.sort(compareOwners)).toEqual([
     "components/app",
+    "components/app/components/failure",
     "components/app/components/keyboard",
     "components/app/components/palette",
     "components/app/components/session",
     "components/app/components/settings",
     "components/app/components/settings/components/choice",
     "components/app/routes/observatory",
+    "components/app/routes/orders",
     "components/app/routes/products",
     "components/app/routes/report",
     "components/app/routes/report/components/quote",

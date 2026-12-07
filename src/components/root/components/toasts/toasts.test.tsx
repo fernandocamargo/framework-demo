@@ -27,11 +27,11 @@ export async function verifyMessages() {
   );
 
   await act(deliver.bind(undefined, new Error("Offline")));
-  await shown.findByText("Algo falhou: Offline");
+  await shown.findByText("Não foi possível concluir a ação. Tente novamente.");
   const region = shown.getByRole("region", { name: "Erros" });
 
   const toast = shown.getByRole("alertdialog", {
-    name: "Algo falhou: Offline",
+    name: "Não foi possível concluir a ação. Tente novamente.",
   });
 
   expect(region.classList.contains("components/root/components/toasts")).toBe(
@@ -48,7 +48,9 @@ export async function verifyMessages() {
   ).toBe(true);
   const button = shown.getByRole("button", { name: "Dispensar notificação" });
   await act(click.bind(undefined, button));
-  expect(shown.queryByText("Algo falhou: Offline")).toBeNull();
+  expect(
+    shown.queryByText("Não foi possível concluir a ação. Tente novamente."),
+  ).toBeNull();
 }
 
 export const deliver = async (cause: Error) => report(cause);

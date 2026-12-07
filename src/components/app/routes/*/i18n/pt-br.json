@@ -1,0 +1,5 @@
+{
+  "components/app/routes/*/address": "Nenhuma página usa o endereço {pathname}.",
+  "components/app/routes/*/products": "Ir para Produtos",
+  "components/app/routes/*/title": "Esta página não existe."
+}

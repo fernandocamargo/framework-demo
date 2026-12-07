@@ -124,6 +124,7 @@ export const recover = (
     report(error, {
       folder: folder.startsWith("components/") ? folder : undefined,
       handled: true,
+      inline: true,
       snapshot: navigate.bind(undefined, router),
       surface: partOf(error) ?? "route",
     });

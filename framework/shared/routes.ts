@@ -44,9 +44,9 @@ export function scanRoutes(root: string) {
 
       if (!isDirectory(child) || name.startsWith(".")) continue;
 
-      if (!/^(?:[A-Za-z0-9_-]+|:[A-Za-z_]\w*)$/.test(name))
+      if (!/^(?:[A-Za-z0-9_-]+|:[A-Za-z_]\w*|\*)$/.test(name))
         throw new Error(
-          `${child}: route folders must be one path segment or a named parameter`,
+          `${child}: route folders must be one path segment, a named parameter or *`,
         );
 
       if (!isComponentFolder(root, child))

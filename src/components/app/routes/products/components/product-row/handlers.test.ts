@@ -9,14 +9,20 @@ export async function checkHandlers() {
     .fn<(id: number, stock: number) => Promise<Product>>()
     .mockResolvedValue(find(0));
 
-  const given = { async: { setStock }, id: 1, stock: { count: 2 } };
+  const given = {
+    async: { setStock },
+    i18n: { failed: "Stock was not saved." },
+    id: 1,
+    stock: { count: 2 },
+  };
+
   await make(addOne, given)();
   await make(removeOne, given)();
   await make(removeOne, { ...given, stock: { count: 0 } })();
   expect(setStock.mock.calls).toEqual([
-    [1, 3],
-    [1, 1],
-    [1, 0],
+    [1, 3, "Stock was not saved."],
+    [1, 1, "Stock was not saved."],
+    [1, 0, "Stock was not saved."],
   ]);
 }
 

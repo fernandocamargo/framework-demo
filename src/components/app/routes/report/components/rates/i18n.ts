@@ -1,8 +1,9 @@
 export default {
   failed: {
-    load: "The report could not be loaded. {message}",
-    message: "The rates could not be read. {message}",
+    load: "The report could not be loaded.",
+    message: "Check your connection, then try again.",
     retry: "Try again",
+    title: "The rates could not be read.",
   },
   figures: {
     base: "Base currency",

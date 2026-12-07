@@ -20,4 +20,7 @@ export default () => css`
   &[aria-busy="true"] > ul[aria-hidden="true"] {
     margin-inline: calc(var(--gutter) * -1);
   }
+  &:not([itemscope]) {
+    align-content: start;
+  }
 `;

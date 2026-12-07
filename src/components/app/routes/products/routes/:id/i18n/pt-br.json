@@ -1,5 +1,9 @@
 {
   "components/app/routes/products/routes/:id/failed/retry": "Tentar de novo",
   "components/app/routes/products/routes/:id/failed/title": "Não foi possível ler o produto",
-  "components/app/routes/products/routes/:id/close": "Fechar"
+  "components/app/routes/products/routes/:id/close": "Fechar",
+  "components/app/routes/products/routes/:id/failed/message": "Verifique sua conexão e tente novamente.",
+  "components/app/routes/products/routes/:id/missing/back": "Voltar ao catálogo",
+  "components/app/routes/products/routes/:id/missing/message": "Escolha outro produto no catálogo.",
+  "components/app/routes/products/routes/:id/missing/title": "Este produto não existe"
 }

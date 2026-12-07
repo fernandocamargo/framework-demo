@@ -116,7 +116,7 @@ test("a delayed refused stock write rolls its optimistic count back", async ({
   });
   await expect(count).toHaveAttribute("value", String(before));
   await expect(page.getByRole("region", { name: "Errors" })).toContainText(
-    "500",
+    "The stock count was not saved. Try again.",
   );
 });
 

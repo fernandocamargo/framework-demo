@@ -8,7 +8,9 @@ import {
 export default ({ className, i18n: { close, failed }, toast }) => (
   <Toast className={className} toast={toast}>
     <ToastContent>
-      <Text slot="title">{failed({ message: toast.content.message })}</Text>
+      <Text slot="title">
+        {toast.content.cause instanceof Error ? toast.content.message : failed}
+      </Text>
     </ToastContent>
     <Button aria-label={close} slot="close">
       ×

@@ -1,8 +1,11 @@
+import { firstValueFrom } from "rxjs";
 import { expect, test } from "vitest";
 
 import type { Snapshot } from "@/services/earthquakes/types";
+import { failures, toasts } from "framework";
+import type { Failure } from "framework";
 
-import { collect, retain } from "./feed";
+import { accept, collect, recover, retain } from "./feed";
 
 export const ignore = () => undefined;
 
@@ -66,4 +69,37 @@ export function verifyReturn() {
 test(
   "a resumed stream retains newer cached revisions over an older catalogue",
   verifyReturn,
+);
+
+export async function verifyReadNotices() {
+  const receive = vi.fn<(event: Failure) => void>();
+  failures.addEventListener("failure", receive);
+
+  try {
+    const cause = new Error("Catalogue unavailable");
+    const update = await firstValueFrom(recover(cause));
+    expect(accept(initial, update).catalogue).toBe(cause);
+    expect(toasts.visibleToasts).toHaveLength(0);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      error: cause,
+      inline: true,
+      surface: "read",
+    });
+    const ready = collect(initial, { catalogue: "ready", events: [quake] });
+    const background = new Error("Catalogue poll unavailable");
+    expect(accept(ready, await firstValueFrom(recover(background)))).toEqual(
+      ready,
+    );
+    expect(toasts.visibleToasts).toHaveLength(1);
+    expect(toasts.visibleToasts[0]?.content).toBe(background);
+    expect(receive).toHaveBeenCalledTimes(2);
+  } finally {
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "P-005: catalogue failures stay inline until a successful read, and failed polls keep a toast",
+  verifyReadNotices,
 );

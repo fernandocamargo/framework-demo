@@ -137,6 +137,10 @@ export default () => css`
   &:has(nav > a[aria-current="page"][href$="/orders"]) {
     --hue: 304;
   }
+  /* An unmatched address can still have an active navigation prefix. */
+  &&&:has([class~="components/app/routes/*"]) {
+    --hue: 92;
+  }
   @media (pointer: fine) {
     & {
       --control: 32px;

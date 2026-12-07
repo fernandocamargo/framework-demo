@@ -187,4 +187,7 @@ export default () => css`
       font-size: 22px;
     }
   }
+  &:not([itemscope]) {
+    align-content: start;
+  }
 `;
