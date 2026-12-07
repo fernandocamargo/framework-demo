@@ -546,7 +546,8 @@ After a change to the plugin's own files (`framework/typescript/`), run "TypeScr
 ## Tests
 
 - `runtime/__tests__/`: the idle signal, the async layer, components (what re-renders and what does not), and the data layer. `npx vitest run framework`.
-- `shared/folders.test.cjs` and `typescript/transform.test.cjs`: the convention checks, and the annotations the TypeScript plugin inserts. `node --test`.
+- `shared/folders-exports.test.cjs` and `shared/folders-layers.test.cjs`: the convention checks. `node --test`.
+- `typescript/diagnostics.test.cjs`, `typescript/check-services-session.test.cjs`, `typescript/layer-types.test.cjs`, `typescript/folder-routes.test.cjs` and `typescript/transform.test.cjs`: the diagnostics, types and annotations the TypeScript plugin inserts. `node --test`.
 
 ### Lint
 

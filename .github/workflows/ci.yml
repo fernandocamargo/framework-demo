@@ -33,16 +33,15 @@ jobs:
       - run: npm run build
 
   # The framework's own tests: many of them compile a whole app with TypeScript, Vite and the
-  # editor plugin, so they take most of the time of `npm run check`. Node's test runner gives
-  # each shard every third file of the list in `test:framework`. The list starts with the
-  # slowest files, in an order that spreads them over the shards. NODE_OPTIONS carries the flag,
+  # editor plugin, so they take most of the time of `npm run check`. Node sorts the files by
+  # path and gives each shard every fourth file. NODE_OPTIONS carries the flag,
   # because Node reads a flag after the file list as one more file.
   framework-tests:
     if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +52,7 @@ jobs:
       - run: npm ci
       - run: npm run test:framework
         env:
-          NODE_OPTIONS: --test-shard=${{ matrix.shard }}/3
+          NODE_OPTIONS: --test-shard=${{ matrix.shard }}/4
 
   # The stories as tests: one job for each engine, as for the end-to-end tests.
   stories:
