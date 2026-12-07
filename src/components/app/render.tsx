@@ -65,7 +65,7 @@ export default ({
     <main id="main" tabIndex={-1}>
       {outlet}
     </main>
-    <output>{longWait}</output>
+    <p>{longWait}</p>
     <footer
       aria-label={tools}
       id="tools"

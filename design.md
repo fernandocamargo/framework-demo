@@ -215,8 +215,15 @@ takes its place with no change that a person can see.
 **Reduced motion.** The hatching does not drift and nothing is washed in. The
 two thresholds stay.
 
-**For a screen reader.** The scope that waits has `aria-busy="true"`. Its caption
-has `role="status"`. Ruled entries are `aria-hidden`.
+**For a screen reader.** The scope that waits has `aria-busy="true"`. At 120ms,
+its caption is its only polite status announcement (`role="status"`, including
+the implicit role of `output`). At 4s, the long-wait sentence appears as a plain
+paragraph beside the caption. It has no live role and causes no second automatic
+announcement. A person can read it in the document order. Ruled entries are
+`aria-hidden`.
+
+Before the app starts, the combined loading statement has one status role. It
+appears and is announced at 4s.
 
 ## 6. Layers
 
