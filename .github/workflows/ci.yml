@@ -32,13 +32,9 @@ jobs:
       # and a build.
       - run: npm run check
 
-      # The main flows, in the production build, with fixture rates.
+      # The stories, in the three engines.
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run test-storybook
-      # Headless Firefox on Linux refuses WebGL, so the Playwright configuration runs Firefox
-      # headed on Linux, and Xvfb gives it a display with Mesa's software driver. Chromium and
-      # WebKit stay headless: headed WebKit under Xvfb crashes on every View Transition.
-      - run: xvfb-run -a npm run e2e
 
       # The build GitHub Pages serves, under the repository's name, whatever that is.
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -63,6 +59,28 @@ jobs:
         with:
           path: dist
           retention-days: 90
+
+  # The main flows, in the production build, with fixture rates: one job for each engine, so a
+  # failure reruns only its engine and each machine carries one browser.
+  e2e:
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # Headless Firefox on Linux refuses WebGL, so the Playwright configuration runs Firefox
+      # headed on Linux, and Xvfb gives it a display with Mesa's software driver. Chromium and
+      # WebKit stay headless: headed WebKit under Xvfb crashes on every View Transition.
+      - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }}
 
   # Navigation within the report keeps the report mounted without framework rerenders.
   renders:
@@ -113,7 +131,7 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, renders]
+    needs: [check, e2e, renders]
     runs-on: ubuntu-latest
     permissions:
       pages: write

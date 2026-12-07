@@ -1,0 +1,40 @@
+name: Flake hunt
+
+# Each night the end-to-end tests run five times in each engine. A rare failure then shows here,
+# with its trace, before it blocks a release. A failure here is a bug to fix: the tests keep no
+# retries.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flake-hunt
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # The same display setup as CI: Firefox headed under Xvfb, the others headless.
+      - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }} --repeat-each=5
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flake-hunt-${{ matrix.engine }}
+          path: test-results/
+          retention-days: 14
