@@ -110,15 +110,74 @@ export default () => css`
       opacity var(--door-out) var(--ease-leave),
       clip-path 0s linear var(--door-out);
   }
-  &[aria-busy="true"] > header::after {
+  &:is(
+      [aria-busy="true"],
+      :has(> main:empty),
+      :has(> main > [aria-busy="true"]),
+      :has(
+        > main > [class~="components/app/routes/orders"] > [aria-busy="true"]
+      )
+    )
+    > header::after {
     opacity: 1;
     clip-path: inset(0);
     animation: hatch-drift 1300ms linear infinite;
     transition:
-      opacity var(--touch) linear 120ms,
-      clip-path var(--sheet-in) var(--ease-arrive) 120ms;
+      opacity var(--touch) linear var(--patience),
+      clip-path var(--sheet-in) var(--ease-arrive) var(--patience);
   }
 
+  &:is(
+      [aria-busy="true"],
+      :has(> main > [aria-busy="true"]),
+      :has(
+        > main > [class~="components/app/routes/orders"] > [aria-busy="true"]
+      )
+    )
+    > main
+    :is(output, [role="status"])::before {
+    content: none;
+  }
+  > output {
+    display: none;
+  }
+  &:is([aria-busy="true"], :has(> main:empty), :has(> main [aria-busy="true"]))
+    > output {
+    position: fixed;
+    inset-block-start: calc(var(--header) + var(--type-page) + 60px);
+    inset-inline-start: calc(var(--edge) + var(--gutter) + 1px);
+    position-anchor: --waiting-caption;
+    top: anchor(bottom);
+    left: anchor(left);
+    margin-block-start: 4px;
+    z-index: 10;
+    display: block;
+    max-inline-size: calc(100% - 2 * var(--gutter));
+    background: var(--paper);
+    color: var(--dim);
+    font: 500 var(--type-caption) / 16px var(--sans);
+    animation: wait-enter 1ms steps(1, end) var(--long-wait) backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:is(
+        [aria-busy="true"],
+        :has(> main:empty),
+        :has(> main > [aria-busy="true"]),
+        :has(
+          > main > [class~="components/app/routes/orders"] > [aria-busy="true"]
+        )
+      )
+      > header::after {
+      animation: wait-enter 1ms steps(1, end) var(--patience) backwards !important;
+      clip-path: none;
+    }
+    > output {
+      animation: wait-enter 1ms steps(1, end) var(--long-wait) backwards !important;
+    }
+  }
+  &:has(~ aside, ~ .react-aria-ModalOverlay) > footer:popover-open {
+    display: none;
+  }
   /* The sheet. */
   > main {
     inline-size: min(var(--content-width), 100%);
@@ -161,7 +220,7 @@ export default () => css`
     > :is(button, [role="button"]),
     > div > :is(button, [role="button"]) {
       block-size: auto;
-      min-block-size: var(--footer);
+      min-block-size: calc(var(--footer) - 1px);
       padding-inline: 14px;
       border: 0;
       border-inline-start: 1px solid var(--line);
@@ -234,7 +293,7 @@ export default () => css`
         align-items: center;
         justify-content: center;
         min-inline-size: 0;
-        min-block-size: 56px;
+        min-block-size: 55px;
         padding-inline: 2px;
         border: 0;
         background: transparent;

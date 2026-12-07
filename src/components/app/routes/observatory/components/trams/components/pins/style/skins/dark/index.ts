@@ -11,14 +11,17 @@ export default () => css`
     margin: 0;
     padding: 14px var(--gutter);
     color: var(--dim);
-    font-size: var(--type-caption);
+    font: 500 var(--type-caption) / 16px var(--sans);
   }
   &:is(output)::before {
     content: "";
     flex: none;
-    inline-size: 10px;
-    block-size: 10px;
+    inline-size: 8px;
+    block-size: 8px;
     background: var(--ink);
+  }
+  &:is(output)[aria-busy="true"] {
+    animation: wait-enter 1ms steps(1, end) var(--patience) backwards;
   }
   &:is(output)[aria-busy="true"]::before {
     outline: 1px solid var(--spot);
@@ -47,6 +50,11 @@ export default () => css`
   @media (max-width: 40rem) {
     &:is(output) {
       padding-block: 4px 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:is(output)[aria-busy="true"] {
+      animation: wait-enter 1ms steps(1, end) var(--patience) backwards !important;
     }
   }
 `;

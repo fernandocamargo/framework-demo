@@ -28,7 +28,12 @@ export const render = (
       isExpanded &&
         createElement(
           Suspense,
-          { fallback: createElement("p", { role: "status" }, loading) },
+          {
+            fallback: createElement("output", {
+              "aria-busy": true,
+              "aria-label": loading,
+            }),
+          },
           createElement(Panel, { close: close.bind(undefined, state) }),
         ),
     ),

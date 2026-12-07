@@ -101,4 +101,23 @@ export default () => css`
   &[aria-label] {
     padding-inline: 24px;
   }
+  &[aria-busy="true"] > h3 {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    padding: 14px 24px;
+  }
+  > header > h3 {
+    font: 700 var(--type-text) / var(--lh) var(--heading);
+  }
+  @media (width < 48rem) {
+    > header {
+      padding-inline: 16px;
+    }
+  }
 `;

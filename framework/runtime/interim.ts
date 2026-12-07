@@ -18,14 +18,10 @@ install({
   path: "framework/interim",
   rules: `[aria-busy][inert], [aria-busy][inert] * {
     color: transparent;
+    text-shadow: none;
     -webkit-text-fill-color: transparent;
   }
-  [aria-busy][inert] :not(:has(*)) {
-    background: var(--border, #d8d8d8);
-    border-color: transparent;
-    border-radius: var(--radius-s, 0.2rem);
-    box-shadow: none;
-    text-shadow: none;
-    filter: brightness(0) invert(0.85);
+  [aria-busy][inert] :is(img, svg, canvas, video) {
+    visibility: hidden;
   }`,
 });

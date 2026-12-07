@@ -8,6 +8,8 @@ import type { Props } from "@/components/app/components/lab/components/panel/typ
 import type { Launcher } from "@/components/app/components/lab/types";
 import { find } from "@/helpers/portal";
 
+import { warm } from "./panel";
+
 export const render = (
   { faults, label, loading, title }: Launcher,
   Panel: ComponentType<Props>,
@@ -18,7 +20,13 @@ export const render = (
     null,
     createElement(
       Button,
-      { "aria-controls": "network-lab", "aria-label": label, slot: "trigger" },
+      {
+        "aria-controls": "network-lab",
+        "aria-label": label,
+        onFocus: warm,
+        onHoverStart: warm,
+        slot: "trigger",
+      },
       title,
       faults > 0 && createElement("data", { value: faults }, faults),
     ),
@@ -26,13 +34,18 @@ export const render = (
       DisclosurePanel,
       null,
       isExpanded &&
-        createPortal(
-          createElement(
-            Suspense,
-            { fallback: createElement("output", null, loading) },
+        createElement(
+          Suspense,
+          {
+            fallback: createElement("output", {
+              "aria-busy": true,
+              "aria-label": loading,
+            }),
+          },
+          createPortal(
             createElement(Panel, { disclosure: state }),
+            find() ?? document.body,
           ),
-          find() ?? document.body,
         ),
     ),
   );

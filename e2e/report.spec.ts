@@ -44,7 +44,18 @@ export const checkLocalRates = async ({ page }: { page: Page }) => {
     page.locator('[itemtype="https://schema.org/WebPage"]'),
   ).not.toHaveAttribute("aria-busy");
   await expect(page.getByRole("status")).toHaveText("Reading exchange rates…");
+  await expect(page.locator('[aria-busy="true"] table')).toHaveCount(1);
+  await expect(page.locator('[aria-busy="true"] table caption')).toHaveText(
+    "USD reference rates",
+  );
   await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.locator('[aria-busy="true"] thead th')).toHaveText([
+    "Currency",
+    "Latest rate",
+    "Change",
+    "Low",
+    "High",
+  ]);
   await held[0]?.fallback();
   await expect(
     page.getByRole("region", { name: "The dollar fell 4% against BRL" }),
@@ -95,7 +106,18 @@ export const checkHeader = async (page: Page, skin: string) => {
   ).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Reading exchange rates…");
   await expect.poll(() => held.length).toBe(2);
+  await expect(page.locator('[aria-busy="true"] table')).toHaveCount(1);
+  await expect(page.locator('[aria-busy="true"] table caption')).toHaveText(
+    "USD reference rates",
+  );
   await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.locator('[aria-busy="true"] thead th')).toHaveText([
+    "Currency",
+    "Latest rate",
+    "Change",
+    "Low",
+    "High",
+  ]);
   await check(page);
   const original = await header.elementHandle();
   const bounds = await header.boundingBox();
@@ -106,13 +128,13 @@ export const checkHeader = async (page: Page, skin: string) => {
   expect(placeholder?.height).toBeGreaterThanOrEqual(280);
 
   const skeletons = article.locator(
-    '[aria-busy="true"] > ul[aria-hidden="true"] > li',
+    '[aria-busy="true"] tbody[aria-hidden="true"] > tr',
   );
 
-  await expect(skeletons).toHaveCount(5);
+  await expect(skeletons).toHaveCount(7);
 
   for (const skeleton of await skeletons.all())
-    await expect(skeleton).toHaveCSS("height", "56px");
+    await expect(skeleton).toHaveCSS("height", "49px");
   await Promise.all(held.map(release));
   await expect(
     page.getByRole("table", { name: "USD reference rates" }),

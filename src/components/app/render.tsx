@@ -15,6 +15,7 @@ export default ({
   i18n: {
     brand,
     close,
+    longWait,
     more,
     observatory,
     orders,
@@ -64,6 +65,7 @@ export default ({
     <main id="main" tabIndex={-1}>
       {outlet}
     </main>
+    <output>{longWait}</output>
     <footer
       aria-label={tools}
       id="tools"

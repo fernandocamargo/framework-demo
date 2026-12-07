@@ -17,7 +17,7 @@ export default () => css`
     padding: 0 var(--gutter);
     list-style: none;
     border-block: 1px solid var(--line);
-    transition: opacity var(--sheet-in) var(--ease-arrive) 60ms;
+    transition: opacity var(--sheet-in) var(--ease-arrive);
     @starting-style {
       opacity: 0;
     }
@@ -86,5 +86,42 @@ export default () => css`
   }
   &:not([itemscope]) {
     align-content: start;
+  }
+  &[aria-busy="true"] > header {
+    gap: 10px;
+    margin-block-end: 32px;
+  }
+  &[aria-busy="true"] > header > h2 {
+    font-size: var(--type-page);
+    line-height: 1;
+  }
+  &[aria-busy="true"] > ul[aria-hidden="true"] > li {
+    display: flex;
+    align-items: center;
+    min-block-size: 60px;
+    block-size: 60px;
+    padding-inline: var(--gutter);
+  }
+  &[aria-busy="true"] > ul[aria-hidden="true"] > li > span {
+    inline-size: 26px;
+    block-size: 26px;
+    border: 1px solid var(--pencil);
+  }
+  &[aria-busy="true"] > nav {
+    block-size: 44px;
+    margin-inline: calc(var(--gutter) * -1);
+    border-block-end: 1px solid var(--line);
+  }
+  @media (width < 48rem) {
+    &[aria-busy="true"] > header {
+      margin-block-end: 76px;
+    }
+    &[aria-busy="true"] > ul[aria-hidden="true"] > li {
+      block-size: 116px;
+    }
+    &[aria-busy="true"] > ul[aria-hidden="true"] > li > span {
+      inline-size: 40px;
+      block-size: 40px;
+    }
   }
 `;

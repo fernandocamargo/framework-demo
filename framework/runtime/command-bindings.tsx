@@ -9,10 +9,11 @@ import {
   useHotkey,
   useHotkeys,
 } from "@tanstack/react-hotkeys";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, TransitionStartFunction } from "react";
 import { lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
 
+import { Trigger } from "./commands";
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
 import type {
@@ -125,10 +126,7 @@ export const Hint = ({ hotkey }: Required<Pick<Props, "hotkey">>) => {
   return format(hotkey);
 };
 
-export const Wait = ({
-  label,
-  onClose,
-}: Pick<CommandViewProps, "onClose"> & Pick<Props, "label">) => {
+export const Wait = ({ onClose }: Pick<CommandViewProps, "onClose">) => {
   // Cancel loading before an underlying React Aria overlay handles Escape.
   useHotkey("Escape", onClose, {
     ...OPTIONS,
@@ -136,25 +134,41 @@ export const Wait = ({
     stopPropagation: true,
   });
 
-  return <output>{label}…</output>;
+  return null;
 };
 
 export const Show = ({
+  active = false,
+  capture,
   className,
+  description,
   getContainer,
   hotkey,
   label,
+  onWarm,
   origin,
+  pending,
   scope,
   searchable = false,
   setOrigin,
+  startTransition,
   view,
 }: Props & {
+  active?: boolean;
+  capture?: Dispatch<SetStateAction<null | Origin>>;
+  description: string;
+  onWarm: () => void;
   origin: null | Origin;
+  pending: boolean;
   scope: string;
   setOrigin: Dispatch<SetStateAction<null | Origin>>;
+  startTransition: TransitionStartFunction;
 }) => {
-  const onOpen = open.bind(undefined, setOrigin);
+  const onOpen = startTransition.bind(
+    undefined,
+    open.bind(undefined, capture ?? setOrigin),
+  );
+
   const onClose = close.bind(undefined, setOrigin);
   const onOpenChange = dismiss.bind(undefined, setOrigin);
   const onSelect = select.bind(undefined, origin, scope, setOrigin);
@@ -173,27 +187,38 @@ export const Show = ({
   );
 
   return (
-    <>
-      {origin && (
-        <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
-          <Context value={scope}>
-            <Suspense fallback={<Wait label={label} onClose={onClose} />}>
-              <Panel
-                className={className}
-                getContainer={getContainer}
-                onClose={onClose}
-                onOpenChange={onOpenChange}
-                onSelect={onSelect}
-                origin={origin}
-                searchable={searchable}
-                view={view}
-                title={label}
-              />
-            </Suspense>
-          </Context>
-        </HotkeysProvider>
-      )}
-    </>
+    <HotkeysProvider
+      scope={origin || active ? scope : undefined}
+      exclusive={origin || active ? EXCLUSIVE : undefined}
+    >
+      <Context value={origin || active ? scope : undefined}>
+        <Trigger
+          className={className}
+          description={description}
+          hotkey={hotkey}
+          label={label}
+          onOpen={onOpen}
+          onWarm={onWarm}
+          pending={pending}
+        />
+        {pending && <Wait onClose={onClose} />}
+        <Suspense fallback={pending ? null : <Wait onClose={onClose} />}>
+          {origin && (
+            <Panel
+              className={className}
+              getContainer={getContainer}
+              onClose={onClose}
+              onOpenChange={onOpenChange}
+              onSelect={onSelect}
+              origin={origin}
+              searchable={searchable}
+              view={view}
+              title={label}
+            />
+          )}
+        </Suspense>
+      </Context>
+    </HotkeysProvider>
   );
 };
 

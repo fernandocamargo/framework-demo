@@ -258,9 +258,10 @@ export function emit(
       ...origins.flatMap(preconnect.bind(undefined, own)),
     ];
 
-    const content = links.length
-      ? html.replace("</head>", `${links.join("\n")}\n</head>`)
-      : html;
+    const content = html.replace(
+      "</head>",
+      `<meta name="route" content="${plan.route.name.split("/")[0]}">\n${links.join("\n")}\n</head>`,
+    );
 
     if (plan.route.name === "index") index.source = content;
     else {

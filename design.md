@@ -151,8 +151,8 @@ so a new price or count is set correctly with no rule of its own.
 | Chosen, open, current | Solid ink (a choice, an open trigger). The current route: the 3px bar.                |
 | Focus                 | A 2px ink line, 2px off the control. It reads on every stock.                         |
 | Cannot act            | A dashed edge, the way a drawing shows a hidden edge. Text stays at 4.5:1.            |
-| At work               | Orange hatching that drifts slowly. The words stay. `aria-busy` says the same.        |
-| Waiting for content   | The sheet is already ruled and nothing is entered: pencil rules, no grey blocks       |
+| At work               | See §5a, Waiting                                                                      |
+| Waiting for content   | See §5a, Waiting                                                                      |
 | Invalid field         | A 2px danger edge. The problem is written under the field, in its column.             |
 | Low count             | Warn text on the warn ground. Empty shelf: danger text on the danger ground.          |
 | Dangerous action      | Danger text. Under the hand: solid danger.                                            |
@@ -160,6 +160,63 @@ so a new price or count is set correctly with no rule of its own.
 
 Controls answer intent, not presence. The steppers of an entry are drawn in pencil
 until the hand or the focus is on that entry.
+
+## 5a. Waiting
+
+The card is printed before the entries arrive. A state of waiting is the printed
+card with no entries: it is not a grey picture of the content.
+
+**Printed, ruled, at work.**
+
+- What does not depend on the data is printed at once, in ink, in its final
+  place: the frame, the title, the heads of the columns, the labels of the fields.
+- What is not known is ruled in pencil at its final size: an entry is a pencil
+  rule, a picture is a pencil box, a field that cannot act yet is a hidden edge.
+  No block, no shimmer, no pulse.
+- One orange mark for each scope says that the machine works.
+
+| Scope                                  | Mark                                               |
+| -------------------------------------- | -------------------------------------------------- |
+| The page: a navigation, a first read   | The band under the title block, 5px, edge to edge  |
+| A part of an idle page, a dialog, feed | The mark: a hatched square of 8px before a caption |
+| A control                              | The control is hatched. Its words stay.            |
+| A measure of work in hand              | The measure is hatched, and it grows.              |
+
+A part under the band has no mark of its own.
+
+**Words.** One caption for each scope, in the caption style and the reading face:
+"Reading the catalogue…". "Reading" is for data, "Waiting for" is for a feed.
+The title of a dialog is never the caption: a dialog that reads has its kind as
+its title ("Product"), and the name takes its place.
+
+**Time.** Two thresholds, and no value between them.
+
+| Token         | Time  | What starts                                            |
+| ------------- | ----- | ------------------------------------------------------ |
+| `--patience`  | 120ms | Everything orange, and every caption                   |
+| `--long-wait` | 4s    | One more dim sentence: "This takes longer than usual." |
+
+The printed card has no delay, because it is true before the data and after it.
+An answer that is faster than 120ms shows no hatching and no word.
+
+**The change.** The sheet does not arrive, the entries do. Every rule of a sheet
+that reads is a rule of its content, at the same place, so nothing moves when
+the data arrives. The entries are one wash (`--sheet-in`, `--ease-arrive`,
+opacity only). The mark and the caption go at once.
+
+**Code that comes later.** A sheet is never drawn empty to wait for its code.
+The trigger is at work, or the band is drawn, and the sheet is drawn out once,
+whole. A trigger asks for its code when the hand or the focus reaches it.
+
+**Before the app.** The document draws the blank card: the title block with the
+brand, the two construction lines, the foot, and the band after 120ms. The app
+takes its place with no change that a person can see.
+
+**Reduced motion.** The hatching does not drift and nothing is washed in. The
+two thresholds stay.
+
+**For a screen reader.** The scope that waits has `aria-busy="true"`. Its caption
+has `role="status"`. Ruled entries are `aria-hidden`.
 
 ## 6. Layers
 
@@ -294,6 +351,8 @@ between the poles of a pair.
 | `--door-out`  | 360ms | A popover is folded back                                       |
 | `--sheet-in`  | 260ms | A dialog, the tools sheet, the wash of new entries             |
 | `--sheet-out` | 520ms | A dialog or the tools sheet leaves                             |
+| `--patience`  | 120ms | Threshold for hatching and captions                            |
+| `--long-wait` | 4s    | Threshold for the long-wait sentence                           |
 | `--ambient`   | 650ms | The paper changes stock. The hatching drifts on a 1300ms loop. |
 
 ### Rules of entry and exit
@@ -327,7 +386,7 @@ between the poles of a pair.
 | Exit of a dialog                  | The route change that closes it is a View Transition (`viewTransition: true` on `navigate`). The sheet and the scrim have names, and leave as `::view-transition-old`.  |
 | Route to route, page to page      | React Router's `viewTransition` on the links: the root crossfades (the paper), the old page leaves in 100ms, the bar of the current route is a named element that moves |
 | New entries                       | `@starting-style` on the list                                                                                                                                           |
-| Reading (navigation state)        | `aria-busy` on the frame draws the hatched band under the title block, after 120ms                                                                                      |
+| Reading (navigation state)        | `aria-busy` on the frame, an empty `main` or a route sheet that reads draws the band, after `--patience`                                                                |
 
 Where an engine lacks a mechanism, the state changes at once and nothing breaks:
 a popover without `overlay` closes with no exit, and an engine without View
