@@ -1,0 +1,29 @@
+index.html
+  s_2e1e73c861ea94::t_158dd1ba75686e 29-30
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_8750ae6a6a3ce5 38-41
+e2e/settings.spec.ts
+  s_2e1e73c861ea94::t_47e15e56d2e8a9 2,174-175,178-180,188,237-241,362-363,386-391
+playwright.config.ts
+  s_2e1e73c861ea94::t_902b56c27004a6 39-40
+public/explainer/index.html
+  s_2e1e73c861ea94::t_05113bccff589c 1337
+readme.md
+  s_2e1e73c861ea94::t_b73e8643744212 370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f44eea57f9965da87c1caf72f4ea9d58a467d572",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
