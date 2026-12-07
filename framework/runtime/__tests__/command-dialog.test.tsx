@@ -26,6 +26,7 @@ import type {
   Command,
   CommandViewProps,
 } from "#framework/runtime/commands.tsx";
+import DialogScope from "#framework/runtime/dialog.tsx";
 import Scope from "#framework/runtime/shortcut-scope.tsx";
 import { OPTIONS, prepare } from "#framework/runtime/shortcuts";
 
@@ -93,15 +94,18 @@ export const Fixture = () => {
       {opened && (
         <Scope>
           <PortalProvider getContainer={find}>
-            <ModalOverlay onOpenChange={setOpened} isOpen>
-              <Modal>
-                <Dialog aria-label="Route">
-                  <Button onPress={setOpened.bind(undefined, false)}>
-                    Close route
-                  </Button>
-                </Dialog>
-              </Modal>
-            </ModalOverlay>
+            <DialogScope>
+              <ModalOverlay onOpenChange={setOpened} isOpen>
+                <Modal>
+                  <Dialog aria-label="Route">
+                    <Button>Route action</Button>
+                    <Button onPress={setOpened.bind(undefined, false)}>
+                      Close route
+                    </Button>
+                  </Dialog>
+                </Modal>
+              </ModalOverlay>
+            </DialogScope>
           </PortalProvider>
         </Scope>
       )}
@@ -113,6 +117,7 @@ export function reset() {
   cleanup();
   HotkeyManager.resetInstance();
   vi.clearAllMocks();
+  vi.useRealTimers();
 }
 
 afterEach(reset);
@@ -188,7 +193,15 @@ export const verifyPageFocus = (opener: HTMLElement) =>
 
 export const focus = async (element: HTMLElement) => element.focus();
 
+export const advance = async () => {
+  vi.advanceTimersToNextFrame();
+};
+
 export async function checkLayers() {
+  // Keep the dialog's deferred focus request pending until the palette unmounts.
+  vi.useFakeTimers({
+    toFake: ["requestAnimationFrame", "cancelAnimationFrame"],
+  });
   mount(<Fixture />);
   await act(loadBindings);
   const opener = screen.getByRole("button", { name: "Open route" });
@@ -206,6 +219,7 @@ export async function checkLayers() {
   await waitFor(verifyPaletteFocus);
   expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
   fireEvent.keyDown(palette, { code: "Escape", key: "Escape" });
+  await act(advance);
   await waitFor(verifyRouteFocus);
   fireEvent.keyDown(routeOpener, {
     code: "Escape",
@@ -218,6 +232,7 @@ export async function checkLayers() {
   expect(run).not.toHaveBeenCalled();
   fireEvent.keyUp(routeOpener, { code: "Escape", key: "Escape" });
   fireEvent.keyDown(routeOpener, { code: "Escape", key: "Escape" });
+  await act(advance);
   await waitFor(verifyPageFocus.bind(undefined, opener));
 }
 

@@ -8,12 +8,13 @@ import {
 } from "@testing-library/react";
 import { Suspense, use } from "react";
 import type { PropsWithChildren, ReactNode } from "react";
-import { Heading } from "react-aria-components";
+import { Button, Heading } from "react-aria-components";
 import { ErrorBoundary } from "react-error-boundary";
 import { createMemoryRouter, Link, MemoryRouter, Outlet } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
 import { render as renderOutlet } from "@/components/app/routes/products/routes/:id/helpers/outlet";
+import { DialogScope } from "framework";
 
 import Modal from ".";
 
@@ -110,14 +111,18 @@ export async function checkPortal() {
   const shown = render(
     <div className="components/root">
       <MemoryRouter>
-        <Modal label="Themed dialog" pathname="/products">
-          Content
-        </Modal>
+        <DialogScope>
+          <Modal label="Themed dialog" pathname="/products">
+            Content
+            <Button slot="close">Close</Button>
+          </Modal>
+        </DialogScope>
       </MemoryRouter>
     </div>,
   );
 
   const dialog = await screen.findByRole("dialog", { name: "Themed dialog" });
+  await waitFor(verifyFocus.bind(undefined, dialog));
   const root = shown.container.querySelector('[class~="components/root"]');
 
   expect(root).not.toBeNull();

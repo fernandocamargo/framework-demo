@@ -13,9 +13,11 @@ export { default as Commands } from "./commands";
 
 export type { Command, CommandViewProps } from "./commands";
 
+export { SOURCE_LOCALE } from "./constants";
+
 export const css = String.raw;
 
-export { SOURCE_LOCALE } from "./constants";
+export { default as DialogScope } from "./dialog";
 
 export { callbacks, failures, report, toasts } from "./errors";
 
