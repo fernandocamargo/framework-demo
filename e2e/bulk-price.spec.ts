@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import type { Page, Request } from "@playwright/test";
 import { firstValueFrom, Subject } from "rxjs";
 
+import { pressPrimary } from "./fixtures/keyboard.ts";
 import { mockEditor } from "./fixtures/product-editor.ts";
 import { enter } from "./fixtures/session.ts";
 
@@ -72,7 +73,7 @@ export const verifySmall = async ({ page }: { page: Page }) => {
   ).toBeEnabled();
   await dialog.focus();
   const request = page.waitForRequest(isPriceWrite);
-  await page.keyboard.press("ControlOrMeta+Enter");
+  await pressPrimary(page, "Enter");
   await request;
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(row(page)).toContainText("$34.50");
@@ -157,7 +158,7 @@ export const verifyPermission = async ({ page }: { page: Page }) => {
     0,
   );
   await dialog.focus();
-  await page.keyboard.press("ControlOrMeta+Enter");
+  await pressPrimary(page, "Enter");
   await expect(dialog).toBeVisible();
   expect(requests.filter(isPriceWrite)).toHaveLength(0);
   await page.keyboard.press("Escape");

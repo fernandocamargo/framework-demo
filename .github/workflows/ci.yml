@@ -35,7 +35,9 @@ jobs:
       # The main flows, in the production build, with fixture rates.
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run test-storybook
-      - run: npm run e2e
+      # Headless Firefox on Linux refuses WebGL. Headed under Xvfb it gets Mesa's software
+      # driver, so the live map runs in all three engines.
+      - run: xvfb-run -a npm run e2e -- --headed
 
       # The build GitHub Pages serves, under the repository's name, whatever that is.
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'

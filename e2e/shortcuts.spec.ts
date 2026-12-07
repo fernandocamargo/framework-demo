@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
+import { pressPrimary } from "./fixtures/keyboard.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { saveSettings } from "./fixtures/stock.ts";
 
@@ -21,7 +22,7 @@ export async function checkLayers({ page }: { page: Page }) {
   const opener = route.getByRole("button", { exact: true, name: "Close" });
   await expect(route).toBeVisible();
   await opener.focus();
-  await page.keyboard.press("ControlOrMeta+k");
+  await pressPrimary(page, "k");
   const palette = page.getByRole("dialog", { name: "Command palette" });
   await expect(palette).toBeVisible();
   await expect(palette.getByRole("searchbox")).toBeFocused();
@@ -99,7 +100,7 @@ export async function checkPalette({ page }: { page: Page }) {
   await page.keyboard.press("Enter");
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/page=2/);
-  await page.keyboard.press("ControlOrMeta+k");
+  await pressPrimary(page, "k");
   await page
     .getByRole("dialog")
     .getByRole("searchbox")
@@ -122,7 +123,7 @@ export async function checkMessages({ page }: { page: Page }) {
   ).toContainText("Indisponível");
   await expect(help).toHaveCSS("color-scheme", "dark");
   await help.getByRole("button", { name: "Fechar" }).click();
-  await page.keyboard.press("ControlOrMeta+k");
+  await pressPrimary(page, "k");
   const palette = page.getByRole("dialog", { name: "Paleta de comandos" });
   await palette
     .getByRole("searchbox", { name: "Pesquisar comandos" })
