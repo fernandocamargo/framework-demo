@@ -1,0 +1,25 @@
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_05cb5739f1d312 38-40
+e2e/bulk-price.spec.ts
+  s_2e1e73c861ea94::t_898a3bec726761 5,76,161
+e2e/fixtures/keyboard.ts
+  s_2e1e73c861ea94::t_25c0a8c2923032 1-14
+e2e/shortcuts.spec.ts
+  s_2e1e73c861ea94::t_2efd265f9172a4 4,25,103,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c935debf6af049e1c28519a49718d47093c08d19",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
