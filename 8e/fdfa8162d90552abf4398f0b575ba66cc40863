@@ -1,0 +1,21 @@
+framework/runtime/__tests__/storybook.test.ts
+  s_a51641e0d41265::t_8faf6fc3e41ca9 262-277,284
+framework/storybook/router.tsx
+  s_a51641e0d41265::t_d14adf2e6633a3 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8efdfa8162d90552abf4398f0b575ba66cc40863",
+  "prompts": {},
+  "sessions": {
+    "s_a51641e0d41265": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a252cc-9ff4-74d1-96c0-136133523d4e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
