@@ -14,8 +14,69 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The parts of `npm run check` that need no shard: the lockfile, the convention and style
+  # checks, the linters, the format check, the types (tsc, and the framework's checker with its
+  # convention checks), the compiled transforms, the Vitest unit project and a build. The
+  # framework's own tests run beside it, in shards.
   check:
     if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:static
+      - run: npm run test:unit
+      - run: npm run build
+
+  # The framework's own tests: many of them compile a whole app with TypeScript, Vite and the
+  # editor plugin, so they take most of the time of `npm run check`. Node's test runner gives
+  # each shard every third file of the list in `test:framework`. The list starts with the
+  # slowest files, in an order that spreads them over the shards. NODE_OPTIONS carries the flag,
+  # because Node reads a flag after the file list as one more file.
+  framework-tests:
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:framework
+        env:
+          NODE_OPTIONS: --test-shard=${{ matrix.shard }}/3
+
+  # The stories as tests: one job for each engine, as for the end-to-end tests.
+  stories:
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run stories
+      - run: npx vitest run --project "storybook (${{ matrix.engine }})"
+
+  # The build GitHub Pages serves, with Storybook beside it.
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       actions: read
       contents: read
@@ -27,35 +88,22 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-
-      # The types (tsc, and the framework's checker with its convention checks), the unit tests
-      # and a build.
-      - run: npm run check
-
-      # The stories, in the three engines.
-      - run: npx playwright install --with-deps chromium webkit firefox
-      - run: npm run test-storybook
-
-      # The build GitHub Pages serves, under the repository's name, whatever that is.
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: npm run build
+      # The build under the repository's name, whatever that is.
+      - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Storybook beside it, at storybook/: its build links its files relatively, so it needs no base.
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: npx storybook build --config-dir framework/storybook/config --output-dir dist/storybook --quiet
+      # Storybook at storybook/: its build links its files relatively, so it needs no base.
+      - run: npx storybook build --config-dir framework/storybook/config --output-dir dist/storybook --quiet
         env:
           STORYBOOK_DISABLE_TELEMETRY: 1
       # Each Pages artifact carries earlier assets for pages that remain open.
       # Only a successful deploy supplies them. The new build always takes priority.
       - name: Retain earlier Pages assets
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash .github/retain-assets.sh
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
           retention-days: 90
@@ -131,7 +179,7 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, e2e, renders]
+    needs: [check, framework-tests, stories, pages, e2e, renders]
     runs-on: ubuntu-latest
     permissions:
       pages: write
