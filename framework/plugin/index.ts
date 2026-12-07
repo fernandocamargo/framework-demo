@@ -1431,6 +1431,13 @@ function componentModuleAst(input: ComponentInputs) {
       }),
     );
 
+  if (input.aclFile && error)
+    imports.push(
+      importStatement(path.join(path.dirname(options.runtime), "acl.ts"), {
+        named: ["Acl", "REFUSED"],
+      }),
+    );
+
   if (lazy && input.read && input.asyncFile)
     imports.push(
       path.basename(path.dirname(input.dir)) === "routes"
@@ -2094,7 +2101,7 @@ function boundaryAst(
     ]),
   );
 
-  const withError = (content: ts.CallExpression) =>
+  const withError = (content: ts.CallExpression, fallback = errorFallback) =>
     error
       ? call(
           identifier("createElement"),
@@ -2104,7 +2111,7 @@ function boundaryAst(
             assignment("onReset", identifier("reset")),
             assignment(
               "fallbackRender",
-              arrow(withPlaceholder(errorFallback), [
+              arrow(withPlaceholder(fallback), [
                 factory.createParameterDeclaration(
                   undefined,
                   undefined,
@@ -2220,6 +2227,12 @@ function boundaryAst(
                         identifier("props"),
                       ),
                     ),
+                  ),
+                  call(
+                    identifier("createElement"),
+                    identifier("Acl"),
+                    object([assignment("value", identifier("REFUSED"))]),
+                    errorFallback,
                   ),
                 ),
               ),
