@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_2e1e73c861ea94::t_93cf8c14e4b15a 17-20,31-33,35-56,58-75,77-92,95-96,106,182
+package.json
+  s_2e1e73c861ea94::t_f61d89dd0f6ade 20-22,24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0d05f26a647109e9851014920470083b69bbbaab",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
