@@ -277,7 +277,7 @@ export default () => css`
       box-shadow: var(--shadow);
     }
   }
-  > output {
+  > p {
     display: none;
   }
 `;

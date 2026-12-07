@@ -138,11 +138,11 @@ export default () => css`
     :is(output, [role="status"])::before {
     content: none;
   }
-  > output {
+  > p {
     display: none;
   }
   &:is([aria-busy="true"], :has(> main:empty), :has(> main [aria-busy="true"]))
-    > output {
+    > p {
     position: fixed;
     inset-block-start: calc(var(--header) + var(--type-page) + 60px);
     inset-inline-start: calc(var(--edge) + var(--gutter) + 1px);
@@ -171,7 +171,7 @@ export default () => css`
       animation: wait-enter 1ms steps(1, end) var(--patience) backwards !important;
       clip-path: none;
     }
-    > output {
+    > p {
       animation: wait-enter 1ms steps(1, end) var(--long-wait) backwards !important;
     }
   }

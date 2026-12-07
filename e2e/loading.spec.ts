@@ -128,9 +128,9 @@ export const checkThresholds = async ({ page }: { page: Page }) => {
     visibility: "visible",
   });
 
-  const longWait = page.locator(
-    '[itemtype="https://schema.org/WebPage"] > output',
-  );
+  const longWait = page.getByText("This takes longer than usual.", {
+    exact: true,
+  });
 
   expect(await longWait.evaluate(read, 3999)).toEqual({
     animation: "wait-enter",
@@ -145,6 +145,33 @@ export const checkThresholds = async ({ page }: { page: Page }) => {
 };
 
 test("reduced motion keeps both CSS thresholds without drift", checkThresholds);
+
+export const checkStatus = async ({ page }: { page: Page }) => {
+  await page.clock.install();
+  await mockProducts(page);
+  const held: Route[] = [];
+  await page.route(/\/api\/products\?(?:.*)/, hold.bind(undefined, held));
+  await page.goto("/products");
+  const caption = page.locator('main > [aria-busy="true"] > header > output');
+
+  const longWait = page.getByText("This takes longer than usual.", {
+    exact: true,
+  });
+
+  await expect(caption).toHaveCount(1);
+  await caption.evaluate(read, 121);
+  await page.clock.fastForward(4001);
+  await longWait.evaluate(read, 4001);
+  await expect(longWait).toBeVisible();
+  await expect(page.getByRole("status")).toHaveCount(1);
+  await expect(page.getByRole("status")).toHaveText("Reading the catalogue…");
+  await expect(longWait).not.toHaveAttribute("role");
+  await expect(longWait).not.toHaveAttribute("aria-live");
+  await Promise.all(held.map(release));
+  await expect(page.getByRole("heading", { name: "Lamp A" })).toBeVisible();
+};
+
+test("a panel read held beyond four seconds exposes one status", checkStatus);
 
 export const checkDarkFrame = async (
   { page }: { page: Page },
