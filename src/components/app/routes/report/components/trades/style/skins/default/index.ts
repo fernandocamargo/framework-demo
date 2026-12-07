@@ -6,6 +6,11 @@ export default () => css`
     min-inline-size: 0;
     margin-inline: calc(var(--gutter) * -1);
   }
+  > .react-aria-Group {
+    min-inline-size: 0;
+    overflow-x: auto;
+    outline-offset: -2px;
+  }
   > header {
     display: flex;
     flex-wrap: wrap;
@@ -47,6 +52,14 @@ export default () => css`
   > section[aria-busy="true"] > svg {
     display: block;
     fill: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 39px,
+      var(--pencil) 39px 40px
+    );
+  }
+  &[aria-busy="true"] tbody td {
+    block-size: 200px;
     background: repeating-linear-gradient(
       to bottom,
       transparent 0 39px,

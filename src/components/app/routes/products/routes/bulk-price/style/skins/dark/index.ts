@@ -266,4 +266,8 @@ export default () => css`
       padding-inline-end: 16px;
     }
   }
+  fieldset > ul[aria-hidden="true"] > li {
+    block-size: 44px;
+    border-block-end: 1px solid var(--pencil);
+  }
 `;

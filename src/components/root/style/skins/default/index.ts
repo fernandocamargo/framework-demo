@@ -4,7 +4,7 @@ import { css } from "framework";
    the machine is at work. Motion has two clocks: a hand's (touch, doors) and the paper's (ambient). */
 export default () => css`
   & {
-    --hue: 92;
+    --hue: var(--route-hue, 92);
     --paper: oklch(0.962 0.026 var(--hue));
     --paper-2: oklch(0.936 0.032 var(--hue));
     --paper-3: oklch(0.905 0.038 var(--hue));
@@ -57,6 +57,8 @@ export default () => css`
     --sheet-in: 260ms;
     --sheet-out: 520ms;
     --ambient: 650ms;
+    --patience: 120ms;
+    --long-wait: 4s;
 
     --control: 44px;
     --field: 44px;
@@ -279,21 +281,38 @@ export default () => css`
     cursor: default;
     translate: none;
   }
-  /* A control at work is hatched. Its words stay. */
-  :is(button, .react-aria-Button):is([aria-busy="true"], [data-pending]) {
-    background: var(--hatch) 0 0 / 200% 200% var(--sheet);
-    color: var(--ink);
+  /* A control keeps its text while the machine works. */
+  :is(button, .react-aria-Button):is([aria-busy="true"], [data-pending]),
+  button:has(~ * output[aria-busy="true"]) {
     cursor: progress;
-    text-shadow:
-      0 0 3px var(--sheet),
-      0 0 3px var(--sheet),
-      0 0 6px var(--sheet);
-    animation: hatch-drift 1300ms linear infinite;
+    animation:
+      work 1ms steps(1, end) var(--patience) forwards,
+      hatch-drift 1300ms linear var(--patience) infinite;
   }
-  @keyframes hatch-drift {
-    to {
-      background-position: 9.9px 0;
-    }
+
+  output[aria-busy="true"]:empty {
+    display: none;
+  }
+  &
+    [aria-busy="true"]:not([class~="components/app"])
+    :is(output, [role="status"]) {
+    color: var(--dim);
+    font: 500 var(--type-caption) / 16px var(--sans);
+    letter-spacing: 0;
+    anchor-name: --waiting-caption;
+    animation: wait-enter 1ms steps(1, end) var(--patience) backwards;
+  }
+  &
+    [aria-busy="true"]:not([class~="components/app"])
+    :is(output, [role="status"])::before {
+    content: "";
+    display: inline-block;
+    inline-size: 8px;
+    block-size: 8px;
+    margin-inline-end: 8px;
+    border: 1px solid var(--spot);
+    background: var(--hatch) 0 0 / 200% 100%;
+    animation: hatch-drift 1300ms linear infinite;
   }
 
   :where(
@@ -611,6 +630,17 @@ export default () => css`
       animation: none !important;
       transition: none !important;
       scroll-behavior: auto !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &
+      [aria-busy="true"]:not([class~="components/app"])
+      :is(output, [role="status"]) {
+      animation: wait-enter 1ms steps(1, end) var(--patience) backwards !important;
+    }
+    :is(button, .react-aria-Button):is([aria-busy="true"], [data-pending]),
+    button:has(~ * output[aria-busy="true"]) {
+      animation: work 1ms steps(1, end) var(--patience) forwards !important;
     }
   }
   @media (forced-colors: active) {

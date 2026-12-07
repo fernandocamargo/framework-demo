@@ -22,7 +22,7 @@ export default () => css`
     padding: 0;
     list-style: none;
     border-block: 1px solid var(--line);
-    transition: opacity var(--sheet-in) var(--ease-arrive) 60ms;
+    transition: opacity var(--sheet-in) var(--ease-arrive);
     @starting-style {
       opacity: 0;
     }

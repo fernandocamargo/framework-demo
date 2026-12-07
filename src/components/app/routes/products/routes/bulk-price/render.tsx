@@ -175,16 +175,30 @@ export default ({
               </select>
             </label>
             {loadingProducts && <output>{loading}</output>}
+            {loadingProducts && (
+              <ul aria-hidden="true">
+                <li />
+                <li />
+                <li />
+                <li />
+                <li />
+              </ul>
+            )}
             {error && (
               <div role="alert">
                 <p>{loadFailed({ message: error })}</p>
                 <Button onPress={retry}>{retryLabel}</Button>
               </div>
             )}
-            {!!items.length && (
-              <div>
-                {items.map(renderSelection.bind(undefined, selectedField))}
-              </div>
+            {!loadingProducts && (
+              <>
+                {" "}
+                {!!items.length && (
+                  <div>
+                    {items.map(renderSelection.bind(undefined, selectedField))}
+                  </div>
+                )}
+              </>
             )}
           </fieldset>
           <fieldset hidden={!settingRule} disabled={applying}>

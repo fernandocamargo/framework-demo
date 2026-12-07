@@ -9,7 +9,7 @@ export default {
   failed: "The seismic catalogue could not be loaded.",
   failureMessage: "Check your connection, then try again.",
   feed: "Recent earthquakes",
-  loading: "Loading the seismic catalogue…",
+  loading: "Reading the seismic catalogue…",
   noArrivals: "No station picks available for this event.",
   origin: "Origin",
   phase: "Phase",

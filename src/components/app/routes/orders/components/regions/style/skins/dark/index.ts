@@ -51,4 +51,14 @@ export default () => css`
       grid-template-rows: repeat(8, minmax(44px, auto));
     }
   }
+  &[aria-busy="true"] > div {
+    inline-size: 100%;
+    block-size: 444px;
+    border: 1px solid var(--line);
+  }
+  @media (width < 48rem) {
+    &[aria-busy="true"] > div {
+      block-size: 366px;
+    }
+  }
 `;

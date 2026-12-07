@@ -32,7 +32,7 @@ export default () => css`
     }
   }
   :is(article, section)[aria-busy="true"] > header h2 {
-    color: var(--dim);
+    color: var(--ink);
   }
   div[role="alert"][itemtype="https://schema.org/ReadAction"] {
     display: grid;

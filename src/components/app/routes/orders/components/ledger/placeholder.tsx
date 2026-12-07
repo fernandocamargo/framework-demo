@@ -1,7 +1,7 @@
 export default ({ className, i18n: { label, loading } }) => (
   <section className={className} aria-busy="true" aria-label={label}>
     <header>
-      <p>{loading}</p>
+      <output>{loading}</output>
     </header>
     <ul aria-hidden="true">
       <li />

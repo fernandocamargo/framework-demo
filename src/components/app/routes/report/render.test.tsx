@@ -77,9 +77,22 @@ export async function verify(locale: string) {
   expect(abstract?.textContent).toContain("7");
   expect(source.getAttribute("href")).toBe("https://frankfurter.dev/");
   expect(await screen.findByRole("status")).toBeTruthy();
+
   expect(screen.queryByRole("table")).toBeNull();
 
+  const printed = screen.getByRole("table", { hidden: true });
+
+  expect(printed.querySelector("caption")?.textContent).toBe(
+    locale === "pt-BR" ? "Taxas de referência do dólar" : "USD reference rates",
+  );
+
+  expect(printed.querySelectorAll("thead th")).toHaveLength(5);
+  expect(printed.querySelectorAll('tbody[aria-hidden="true"] tr')).toHaveLength(
+    7,
+  );
+
   await act(async () => observations.resolve(Response.json(rates)));
+  expect(screen.getByRole("table", { hidden: true })).toBe(printed);
   expect(screen.queryByRole("table")).toBeNull();
   await act(async () => countries.resolve(Response.json(directory)));
 

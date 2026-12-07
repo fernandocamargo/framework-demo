@@ -94,4 +94,51 @@ export default () => css`
   &:not([itemscope]) > header {
     margin-block-end: 0;
   }
+  &[aria-busy="true"] > header {
+    margin-block-end: 32px;
+  }
+  &[aria-busy="true"] > dl > div {
+    display: grid;
+    gap: 6px;
+    padding: 14px var(--gutter) 18px;
+  }
+  &[aria-busy="true"] > dl > div + div {
+    border-inline-start: 1px solid var(--line);
+  }
+  &[aria-busy="true"] dt {
+    color: var(--dim);
+    font: 500 var(--type-caption) / 16px var(--sans);
+  }
+  &[aria-busy="true"] dd {
+    block-size: clamp(19.8px, 1.76vw, 26.4px);
+  }
+  &[aria-busy="true"] > [role="group"] {
+    margin-inline: calc(var(--gutter) * -1);
+    overflow: auto;
+  }
+  &[aria-busy="true"] tbody td {
+    block-size: calc(var(--control) + 17px);
+  }
+  &[aria-busy="true"] > section > ul > li {
+    block-size: 44px;
+    border-block-end: 1px solid var(--pencil);
+  }
+  @media (width < 64rem) {
+    &[aria-busy="true"] > dl > div {
+      padding-block: 12px 14px;
+      border-block-start: 1px solid var(--pencil);
+    }
+    &[aria-busy="true"] > dl > div:nth-child(-n + 2) {
+      border-block-start: 0;
+    }
+    &[aria-busy="true"] > dl > div:nth-child(odd) {
+      border-inline-start: 0;
+    }
+    &[aria-busy="true"] > dl > div:last-child {
+      grid-column: 1 / -1;
+    }
+    &[aria-busy="true"] dd {
+      block-size: 19.8px;
+    }
+  }
 `;
