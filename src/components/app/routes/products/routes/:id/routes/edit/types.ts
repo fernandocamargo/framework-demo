@@ -2,7 +2,7 @@ import type { Changes, Detailed } from "@/services/products/types";
 
 export type Read = Partial<Detailed>;
 
-export type Props = { intent?: EventTarget };
+export type Props = { inert?: boolean; intent?: EventTarget };
 
 export type Events = {
   close: object;

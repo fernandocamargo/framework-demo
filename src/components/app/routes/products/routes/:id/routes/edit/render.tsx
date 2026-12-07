@@ -67,6 +67,7 @@ export default ({
     title,
   },
   id,
+  inert,
   query,
   state: {
     confirmingDiscard,
@@ -94,6 +95,7 @@ export default ({
     </header>
     {!allowed && <p role="note">{readOnly}</p>}
     <form
+      inert={inert}
       id="product-editor"
       aria-label={id === undefined ? creating : title}
       onSubmit={submit}
@@ -178,7 +180,7 @@ export default ({
           </Button>
           {allowed && (
             <Save
-              enabled={editing || failed}
+              enabled={!inert && (editing || failed)}
               saving={saving || overwriting}
               label={save}
               shortcut={saveKey}
