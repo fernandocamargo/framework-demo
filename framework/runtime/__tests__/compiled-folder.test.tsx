@@ -30,7 +30,11 @@ import * as XState from "xstate";
 
 import { transform as markFields } from "#framework/plugin/forms.ts";
 import framework from "#framework/plugin/index.ts";
-import { transform as markInterim } from "#framework/plugin/interim.ts";
+import {
+  find,
+  compile as markInterim,
+  prepare,
+} from "#framework/plugin/interim.ts";
 import { transform as markRoutes } from "#framework/plugin/route-data.ts";
 import * as aclRuntime from "#framework/runtime/acl";
 import * as activity from "#framework/runtime/activity";
@@ -179,6 +183,8 @@ function compile(
   }
 
   const runtime = path.resolve(import.meta.dirname, "..");
+  // The build plans reads once and passes the plan to each layer transform.
+  const prepared = prepare(path.join(cwd, "src"));
 
   const plugin = framework({
     cwd,
@@ -258,6 +264,7 @@ function compile(
             root: path.join(cwd, "src"),
             runtime: path.join(runtime, "index.ts"),
           },
+          prepared.reached,
           fields,
           id,
         )?.code ?? fields);
@@ -278,6 +285,7 @@ function compile(
       : (plugin.transform.call(
           {
             addWatchFile() {},
+            describeRead: find.bind(undefined, prepared),
             environment: { config: { mode: "development" } },
             error() {
               throw new Error(`Could not transform fixture ${id}`);

@@ -27,6 +27,9 @@ import {
   Session,
 } from "framework/testing";
 
+// Import the lazy panel once before the tests, so its first transform is not part of a test's wait.
+beforeAll(load);
+
 afterEach(cleanup);
 
 export const reply = async () => Response.json(people[0]);

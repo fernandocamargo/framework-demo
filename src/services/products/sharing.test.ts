@@ -65,11 +65,24 @@ export const compile = (folder: string) => {
   return load;
 };
 
-export const load = (services: ReturnType<typeof connect>, folder: string) =>
+export const resultsFolder =
+  "components/app/routes/products/components/results";
+
+export const categoryFolder =
+  "components/app/routes/products/routes/:id/routes/edit/components/category";
+
+export const readResults = compile(resultsFolder);
+export const readCategory = compile(categoryFolder);
+
+export const load = (
+  services: ReturnType<typeof connect>,
+  folder: string,
+  operation: ReturnType<typeof compile>,
+) =>
   queries.fetchQuery(
     read(
       ["framework", "read", folder],
-      compile(folder).bind(undefined, { services }),
+      operation.bind(undefined, { services }),
     ),
   );
 
@@ -81,11 +94,8 @@ export async function verifySharing() {
 
   try {
     const answers = await Promise.all([
-      load(services, "components/app/routes/products/components/results"),
-      load(
-        services,
-        "components/app/routes/products/routes/:id/routes/edit/components/category",
-      ),
+      load(services, resultsFolder, readResults),
+      load(services, categoryFolder, readCategory),
     ]);
 
     expect(answers).toEqual([fixtures, fixtures]);
