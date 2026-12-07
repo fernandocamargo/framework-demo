@@ -129,6 +129,13 @@ jobs:
       # headed on Linux, and Xvfb gives it a display with Mesa's software driver. Chromium and
       # WebKit stay headless: headed WebKit under Xvfb crashes on every View Transition.
       - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }}
+      # A failed run keeps its traces, so a failure seen only on CI can be read afterwards.
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ matrix.engine }}
+          path: test-results/
+          retention-days: 14
 
   # Navigation within the report keeps the report mounted without framework rerenders.
   renders:
