@@ -259,13 +259,29 @@ export async function verifySettings() {
   }
 }
 
+export async function verifyFlushing() {
+  const warning = vi.spyOn(console, "warn");
+
+  try {
+    await verifyRouter();
+    expect(warning).not.toHaveBeenCalled();
+  } finally {
+    warning.mockRestore();
+  }
+}
+
+test(
+  "the story router honors flushSync navigation without warnings",
+  verifyFlushing,
+);
+
 test(
   "the toolbars write valid language and skin values independently",
   verifySettings,
 );
 
 export const advance = (navigate: ReturnType<typeof useNavigate>) =>
-  navigate("/next");
+  navigate("/next", { flushSync: true });
 
 export const Navigate = () => {
   const navigate = useNavigate();

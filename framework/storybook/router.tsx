@@ -9,9 +9,9 @@ import type {
 import {
   createMemoryRouter,
   UNSAFE_RouteContext as RouteContext,
-  RouterProvider,
   useMatch,
 } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import { filter, firstValueFrom, fromEventPattern, startWith } from "rxjs";
 
 import { ignore, subscribe } from "#framework/runtime/activity";
