@@ -198,14 +198,16 @@ export const Show = ({
 };
 
 export const Scope = ({
+  enabled = true,
   parent,
   scope,
 }: {
+  enabled?: boolean;
   parent: string | undefined;
   scope: string;
 }) => (
   <HotkeysProvider defaultOptions={{ hotkey: { scope: parent } }}>
-    <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
+    <HotkeysProvider enabled={enabled} scope={scope} exclusive={EXCLUSIVE}>
       {null}
     </HotkeysProvider>
   </HotkeysProvider>

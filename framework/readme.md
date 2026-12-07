@@ -142,6 +142,9 @@ only the help and palette launchers available over dialogs. While a command pane
 loads, its exclusive scope blocks page keys and a temporary TanStack Escape binding
 cancels opening. React Aria owns Escape after loading, ignores repeats and restores focus.
 
+A routed dialog releases its exclusive scope when its route leaves the committed
+matches. React can retain the previous dialog during a pending transition.
+
 `Commands` supplies the two launchers and passes live registration views to a
 consumer component. It records the allowed scopes at opening. The keyboard list
 uses `?`; the searchable palette uses `Mod+K`. Selection checks the live entry,

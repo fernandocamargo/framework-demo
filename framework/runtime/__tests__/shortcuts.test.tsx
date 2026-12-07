@@ -7,6 +7,8 @@ import {
   screen,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { Suspense, use } from "react";
+import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { vi } from "vitest";
 
 import {
@@ -278,3 +280,108 @@ export function checkFocus() {
 }
 
 test("focus bindings select the field in their folder", checkFocus);
+
+export const ShowRoute = () => (
+  <>
+    <Register
+      handlers={{ runPage }}
+      path="tour"
+      shortcuts={{ ",": { label: "Back", run: runPage } }}
+    />
+    <button type="button">Forward</button>
+    <Outlet />
+  </>
+);
+
+export const ShowDialog = () => (
+  <Scope>
+    <dialog aria-label="Product" open>
+      <Outlet />
+    </dialog>
+  </Scope>
+);
+
+export const ShowPending = ({ ready }: { ready: Promise<void> }) => {
+  use(ready);
+
+  return <p>Loaded page</p>;
+};
+
+export const finish = async (resolve: () => void) => resolve();
+
+export async function checkRouteCommit() {
+  const pending = Promise.withResolvers<void>();
+
+  const router = createMemoryRouter(
+    [
+      {
+        children: [
+          {
+            children: [{ element: <p>Edit product</p>, path: "edit" }],
+            element: <ShowDialog />,
+            path: "/product",
+          },
+          { element: <ShowPending ready={pending.promise} />, path: "/page" },
+        ],
+        element: <ShowRoute />,
+      },
+    ],
+    { initialEntries: ["/product"] },
+  );
+
+  const shown = render(
+    <Suspense fallback={<p>Loading route</p>}>
+      <RouterProvider router={router} />
+    </Suspense>,
+  );
+
+  try {
+    await act(loadScope);
+    const manager = HotkeyManager.getInstance();
+    const [registration] = manager.registrations.state.values();
+    expect(registration).toMatchObject({
+      callback: runPage,
+      hotkey: ",",
+      options: { enabled: true },
+    });
+    const forward = screen.getByRole("button", { name: "Forward" });
+    forward.focus();
+    fireEvent.keyDown(forward, { code: "Comma", key: "," });
+    fireEvent.keyUp(forward, { code: "Comma", key: "," });
+    expect(runPage).not.toHaveBeenCalled();
+    await act(router.navigate.bind(router, "/product/edit"));
+    fireEvent.keyDown(forward, { code: "Comma", key: "," });
+    fireEvent.keyUp(forward, { code: "Comma", key: "," });
+    expect(runPage).not.toHaveBeenCalled();
+
+    await act(router.navigate.bind(router, "/page"));
+    expect(router.state.location.pathname).toBe("/page");
+    expect(screen.getByRole("dialog", { name: "Product" })).toBeDefined();
+    expect(shown.queryByText("Loaded page")).toBeNull();
+    const [current] = manager.registrations.state.values();
+    expect(current?.id).toBe(registration?.id);
+    expect(current?.callback).toBe(runPage);
+    expect(current?.options.enabled).toBe(true);
+    const pressed = fireEvent.keyDown(forward, { code: "Comma", key: "," });
+    fireEvent.keyUp(forward, { code: "Comma", key: "," });
+    expect(runPage).toHaveBeenCalledOnce();
+    expect(pressed).toBe(false);
+    expect(manager.scopes.state.exclusive).toBeNull();
+
+    await act(router.navigate.bind(router, "/product"));
+    await act(finish.bind(undefined, pending.resolve));
+    expect(router.state.location.pathname).toBe("/product");
+    fireEvent.keyDown(forward, { code: "Comma", key: "," });
+    fireEvent.keyUp(forward, { code: "Comma", key: "," });
+    expect(runPage).toHaveBeenCalledOnce();
+    expect(manager.scopes.state.exclusive).not.toBeNull();
+  } finally {
+    shown.unmount();
+    router.dispose();
+  }
+}
+
+test(
+  "a departing dialog releases page shortcuts while the committed route transition is pending",
+  checkRouteCommit,
+);
