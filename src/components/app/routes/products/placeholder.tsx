@@ -81,7 +81,7 @@ export default ({
       {matches(pathname) && (
         <Suspense fallback={null}>
           <Modal labelledBy={TITLE} pathname="/products">
-            {connect.bind(undefined, <Editor />)}
+            {connect.bind(undefined, <Editor inert />)}
           </Modal>
         </Suspense>
       )}
