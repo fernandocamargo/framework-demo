@@ -1,0 +1,38 @@
+src/components/app/style/skins/default/index.ts
+  s_399db9786b92e9::t_21e7aa06779cc2 141,145,174
+e2e/loading.spec.ts
+  s_399db9786b92e9::t_1b9d984a22df9b 131-133,149-174
+  s_0a6af0b07f3e28::t_daa989623f3f90 175
+src/components/app/style/skins/dark/index.ts
+  s_399db9786b92e9::t_21e7aa06779cc2 141,145,174
+src/components/app/render.tsx
+  s_399db9786b92e9::t_21e7aa06779cc2 68
+src/components/app/style/skins/broadsheet/index.ts
+  s_399db9786b92e9::t_21e7aa06779cc2 280
+design.md
+  s_399db9786b92e9::t_80720a26c82f48 218-226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1edaf6adc3efebce0f8c68a90029fea7c6ad3b3f",
+  "prompts": {},
+  "sessions": {
+    "s_0a6af0b07f3e28": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2527a-273d-7f51-a02a-46c5f86a07f9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_399db9786b92e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251ba-ab6e-7cb2-8d1d-0feccd73162e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
