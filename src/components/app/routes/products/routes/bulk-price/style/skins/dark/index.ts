@@ -65,10 +65,10 @@ export default () => css`
     grid-area: 1 / 1;
   }
   fieldset:has(> label > input[type="number"]) > label:nth-of-type(2),
-  fieldset > label + [role="alert"] {
+  fieldset > label + span[id] {
     grid-area: 1 / 2;
   }
-  fieldset > label + [role="alert"] {
+  fieldset > label + span[id] {
     align-self: end;
     translate: 0 calc(100% + 5px);
   }
@@ -245,7 +245,7 @@ export default () => css`
       padding: 16px 16px 28px;
     }
     fieldset:has(> label > input[type="number"]) > label:nth-of-type(2),
-    fieldset > label + [role="alert"] {
+    fieldset > label + span[id] {
       grid-area: 2 / 1;
     }
     [role="alertdialog"] {

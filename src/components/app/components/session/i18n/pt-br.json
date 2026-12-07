@@ -9,7 +9,6 @@
   "components/app/components/session/failed": "Não foi possível consultar a conta: {message}",
   "components/app/components/session/retry": "Consultar a conta novamente",
   "components/app/components/session/password": "Senha",
-  "components/app/components/session/required": "Este campo é obrigatório.",
   "components/app/components/session/signIn": "Entrar",
   "components/app/components/session/title": "Entre na sua conta",
   "components/app/components/session/username": "Nome de usuário",
@@ -17,5 +16,7 @@
   "components/app/components/session/roles/admin": "administradora",
   "components/app/components/session/roles/moderator": "moderadora",
   "components/app/components/session/roles/user": "usuário",
-  "components/app/components/session/close": "Fechar conta"
+  "components/app/components/session/close": "Fechar conta",
+  "components/app/components/session/problems/username": "Informe seu nome de usuário.",
+  "components/app/components/session/problems/password": "Informe sua senha."
 }

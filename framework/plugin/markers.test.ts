@@ -771,6 +771,8 @@ export const verifyFormCall = (context: TestContext) => {
   const root = rootOf(context, {
     "components/session/forms/sign-in/index.ts":
       'export default { username: "" };',
+    "components/session/forms/sign-in/options.ts":
+      'export default { mode: "onTouched" };',
     "components/session/forms/sign-in/schema.ts": "export default schema;",
     "components/session/render.tsx":
       "export default ({ forms: { signIn: { fields: { username } } } }) => <input field={username} />;",
@@ -794,7 +796,10 @@ export const verifyFormCall = (context: TestContext) => {
     code,
     /useState_\(createFormControl_\.bind\(undefined, formOptions_signIn_\)\)/,
   );
-  assert.match(code, /defaultValues: formDefaults_signIn_/);
+  assert.match(
+    code,
+    /\.\.\.formChoices_signIn_,\s+defaultValues: formDefaults_signIn_/,
+  );
   assert.match(code, /resolver: resolveForm_\(loadFormSchema_signIn_\)/);
   assert.match(
     code,
@@ -813,10 +818,11 @@ export const verifyFieldMarker = () => {
     const code = `export default () => <${tag} {...props} field={username} required />;`;
     const output = transformFields("/source", code, "/source/render.tsx");
     assert.ok(output);
-    assert.doesNotMatch(output.code, /field=/);
+    assert.doesNotMatch(output.code, new RegExp(`<${tag}[^>]*field=`));
+    assert.match(output.code, /import \{ RenderControl as FrameworkControl \}/);
     assert.match(
       output.code,
-      /required \{\.\.\.username.form.register\(username.name\)\}/,
+      /required tag="(?:input|select|textarea)" field=\{username\}/,
     );
   }
 
@@ -878,7 +884,10 @@ export const verifyFieldSpread = () => {
 
     assert.ok(output);
     assert.match(output.code, /\.\.\.props/);
-    assert.match(output.code, /username.form.register\(username.name\)/);
+    assert.match(
+      output.code,
+      /tag="(?:input|select|textarea)" field=\{username\}/,
+    );
   }
 };
 
@@ -950,7 +959,10 @@ export const verifyLiteralSpread = (wrap: (expression: string) => string) => {
   );
 
   assert.ok(output);
-  assert.match(output.code, /username.form.register\(username.name\)/);
+  assert.match(
+    output.code,
+    /tag="(?:input|select|textarea)" field=\{username\}/,
+  );
 };
 
 export const keep = (expression: string) => expression;
@@ -1647,4 +1659,42 @@ export const verifyReachDiagnostics = (context: TestContext) => {
 await test(
   "early reachability preserves structured service diagnostics",
   verifyReachDiagnostics,
+);
+
+export const verifyHandlerFailures = (context: TestContext) => {
+  for (const [render, expected] of [
+    [
+      "export default props => <button onClick={props.handlers.submit}>Send</button>;",
+      /, \[\]\)/,
+    ],
+    [
+      "export default ({ failed: { submit: problem }, handlers: { submit } }) => <button onClick={submit}>{problem?.message}</button>;",
+      /, \["submit"\]\)/,
+    ],
+    [
+      "export default ({ failed, handlers: { submit } }) => <button onClick={submit}>{failed.submit?.message}</button>;",
+      /, \["\*"\]\)/,
+    ],
+  ] as const) {
+    const root = rootOf(context, {
+      "components/editor/handlers.ts":
+        "export const submit = () => () => Promise.resolve();",
+      "components/editor/render.tsx": render,
+    });
+
+    const plugin = framework({
+      cwd: root,
+      root,
+      runtime: path.resolve("framework/runtime/index.ts"),
+    });
+
+    const code = compileRender(plugin, path.join(root, "components/editor"));
+    assert.ok(code);
+    assert.match(code, expected);
+  }
+};
+
+await test(
+  "only an explicit failed marker consumes handler notices",
+  verifyHandlerFailures,
 );

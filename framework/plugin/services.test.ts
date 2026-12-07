@@ -461,7 +461,10 @@ export const verifyAsync = async (context: TestContext) => {
     services: [],
   }).code;
 
-  assert.match(state, /const frameworkAsync_detail = useAsync_detail\(\);/);
+  assert.match(
+    state,
+    /const frameworkAsync_detail = useAsync_detail\(false\);/,
+  );
   assert.match(state, /async: frameworkAsync/);
   assert.match(state, /invoke: followFrameworkRead\(frameworkQuery\)/);
   assert.match(state, /query: frameworkQuery/);
@@ -473,7 +476,7 @@ export const verifyAsync = async (context: TestContext) => {
   ).code;
 
   assert.match(handlers, /export const createHandlers = useCreateHandlers/);
-  assert.match(handlers, /async: \{ "detail": frameworkAsync_detail \}/);
+  assert.match(handlers, /async: \{ "detail": frameworkAsync_choose_detail \}/);
   assert.doesNotMatch(
     enhanceHandlers(
       "export const choose = ({ className }) => () => className;",
@@ -501,7 +504,10 @@ export const verifyAsync = async (context: TestContext) => {
     combinedSource,
   ).code;
 
-  assert.match(combined, /const frameworkAsync_detail = useAsync_detail\(\);/);
+  assert.match(
+    combined,
+    /const frameworkAsync_choose_detail = useAsync_detail\(inline_choose\);/,
+  );
   assert.throws(
     operationsOf.bind(
       undefined,
@@ -700,7 +706,7 @@ export const verifyWrites = (context: TestContext) => {
 
   assert.match(
     code,
-    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations\)/,
+    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline\)/,
   );
   assert.match(
     code,
@@ -778,7 +784,7 @@ export const verifyNestedConsumers = (context: TestContext) => {
   );
   assert.match(
     operations,
-    /frameworkBilling\$invoices = useAsync_refresh_billing\$invoices\(\)/,
+    /frameworkBilling\$invoices = useAsync_refresh_billing\$invoices\(frameworkInline\)/,
   );
   assert.deepEqual(servicesNamed(code, file, discovered), ["billing.invoices"]);
   assert.deepEqual(

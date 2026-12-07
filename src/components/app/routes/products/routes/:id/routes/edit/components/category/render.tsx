@@ -4,13 +4,11 @@ export default ({ choose, className, field, label, options, problem }) => (
   <>
     <label className={className}>
       {label}
-      <select field={field} aria-describedby="product-category-error" required>
+      <select field={field} required>
         <option value="">{choose}</option>
         {options}
       </select>
     </label>
-    <FieldError field={field} id="product-category-error">
-      {problem}
-    </FieldError>
+    <FieldError field={field}>{problem}</FieldError>
   </>
 );

@@ -196,23 +196,36 @@ export const verifyEmptyForm = async ({ page }: { page: Page }) => {
     .getByRole("form", { name: "Sign in to your account" })
     .getByRole("button", { exact: true, name: "Sign in" })
     .click();
-  await expect(account(page).getByRole("alert")).toHaveCount(2);
+  await expect(account(page).locator("label + span[id]")).toHaveCount(2);
+  await expect(account(page).getByRole("alert")).toHaveCount(0);
   await expect(
-    account(page).getByText("This field is required.", { exact: true }),
+    account(page).getByText(/^Enter your (username|password)\.$/),
   ).toHaveCount(2);
+  await expect(
+    account(page).getByLabel("Username", { exact: true }),
+  ).toBeFocused();
+  await expect(
+    account(page).getByLabel("Username", { exact: true }),
+  ).toHaveAttribute("aria-invalid", "true");
+  await expect(
+    account(page).getByLabel("Username", { exact: true }),
+  ).toHaveAccessibleDescription("Enter your username.");
   await choose(page, "pt-BR", "default");
   await open(page);
   await expect(
-    page.getByText("Este campo é obrigatório.", { exact: true }),
+    page.getByText(/^(Informe seu nome de usuário\.|Informe sua senha\.)$/),
   ).toHaveCount(2);
   expect(requests).toEqual([]);
 };
 
 export const verifyRefusedForm = async ({ page }: { page: Page }) => {
   await submitCredentials(page, "refused-password");
+  await expect(account(page).getByRole("form").getByRole("alert")).toHaveText(
+    "Sign-in was refused. Try again.",
+  );
   await expect(
     page.getByRole("region", { name: "Errors" }).getByRole("alert"),
-  ).toContainText("Sign-in was refused. Try again.");
+  ).toHaveCount(0);
   await expect(
     account(page).getByLabel("Username", { exact: true }),
   ).toHaveValue("emilys");
@@ -302,4 +315,31 @@ export const verifyUserFocus = ({ page }: { page: Page }) =>
 test(
   "the user button keeps keyboard focus during and after a refused sign-in",
   verifyUserFocus,
+);
+
+export const verifyInlineRetry = async ({ page }: { page: Page }) => {
+  await submitCredentials(page, "refused-password");
+
+  const form = account(page).getByRole("form", {
+    name: "Sign in to your account",
+  });
+
+  await expect(form.getByRole("alert")).toHaveText(
+    "Sign-in was refused. Try again.",
+  );
+  await expect(
+    page.getByRole("region", { name: "Errors" }).getByRole("alert"),
+  ).toHaveCount(0);
+  await submitCredentials(page);
+  await expect(account(page).getByText("Emily Johnson")).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await expect(account(page).getByRole("alert")).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "Errors" }).getByRole("alert"),
+  ).toHaveCount(0);
+};
+
+test(
+  "a refused form shows one notice and a successful retry clears it",
+  verifyInlineRetry,
 );

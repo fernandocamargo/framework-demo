@@ -11,13 +11,24 @@ export const select = (visit) => {
 
 /** Whether the seeded locale and skin took: their settings button is pressed and the skin's sheets are on. Counts, so it never waits. */
 export async function isSeeded(page, [locale, skin]) {
-  // The settings show a group for the locale and one for the skin: both buttons are pressed.
+  // The settings show a group for the locale and one for the skin: both buttons are pressed. The
+  // preferences popover may be closed, so hidden buttons count.
   const pressed = Math.min(
     await page
-      .getByRole("button", { exact: true, name: locale, pressed: true })
+      .getByRole("button", {
+        exact: true,
+        includeHidden: true,
+        name: locale,
+        pressed: true,
+      })
       .count(),
     await page
-      .getByRole("button", { exact: true, name: skin, pressed: true })
+      .getByRole("button", {
+        exact: true,
+        includeHidden: true,
+        name: skin,
+        pressed: true,
+      })
       .count(),
   );
 

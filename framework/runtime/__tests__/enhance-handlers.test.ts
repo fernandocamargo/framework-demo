@@ -14,10 +14,16 @@ export type Props = { title: string };
   );
 
   expect(code.startsWith(source)).toBe(true);
-  expect(code).toContain("export function useCreateHandlers(given)");
-  expect(code).toContain("useFrameworkHandler(save(injected), false)");
+  expect(code).toContain(
+    "export function useCreateHandlers(given, shownFailures = [])",
+  );
+  expect(code).toContain(
+    "useFrameworkHandler(save(injected_save), false, inline_save)",
+  );
   expect(code).toContain('"cancel": handler_cancel');
   expect(code).toContain('"save": pending_save');
+  expect(code).toContain('"save": failed_save');
+  expect(code).toContain('shownFailures.includes("save")');
   expect(code).toContain("useHandler as useFrameworkHandler");
   expect(code).not.toContain("useCallback");
   expect(code).not.toContain("useMemo");
@@ -33,7 +39,9 @@ export { shut as close };`,
     "/src/components/dialog/handlers.ts",
   );
 
-  expect(code).toContain("useFrameworkHandler(open(injected), false)");
+  expect(code).toContain(
+    "useFrameworkHandler(open(injected_open), false, inline_open)",
+  );
   expect(code).not.toContain('"close": shut(given)');
   expect(code).not.toContain('"default"');
   expect(code).not.toContain('"State"');
@@ -46,4 +54,30 @@ test("a handler named as the framework's own is refused by name", () => {
       "/src/components/dialog/handlers.ts",
     ),
   ).toThrow(/given is the framework's name/);
+});
+
+import { handles } from "#framework/plugin/services.ts";
+
+test("XState recovery owns only operations whose invocations all handle refusal", () => {
+  expect(
+    handles(
+      'export default ({ async: { save: persist } }) => ({ saving: { invoke: { src: persist, onError: "failed" } } });',
+      "state.ts",
+      "save",
+    ),
+  ).toBe(true);
+  expect(
+    handles(
+      "export default ({ async: { save } }) => ({ saving: { invoke: { src: save } } });",
+      "state.ts",
+      "save",
+    ),
+  ).toBe(false);
+  expect(
+    handles(
+      'export default ({ async: { save } }) => ({ first: { invoke: { src: save, onError: "failed" } }, second: { invoke: { src: save } } });',
+      "state.ts",
+      "save",
+    ),
+  ).toBe(false);
 });

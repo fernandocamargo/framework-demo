@@ -59,11 +59,7 @@ export default ({
     problems: {
       category: categoryProblem,
       price: priceProblem,
-      priceMissing,
-      priceNumber,
       stock: stockProblem,
-      stockMissing,
-      stockNumber,
       title: titleProblem,
     },
     readOnly,
@@ -110,16 +106,9 @@ export default ({
       >
         <label>
           {titleLabel}
-          <input
-            aria-describedby="product-title-error"
-            field={titleField}
-            pattern=".*\S.*"
-            required
-          />
+          <input field={titleField} required />
         </label>
-        <FieldError field={titleField} id="product-title-error">
-          {titleProblem}
-        </FieldError>
+        <FieldError field={titleField}>{titleProblem}</FieldError>
         <label>
           {descriptionLabel}
           <textarea field={descriptionField} rows={4} />
@@ -137,37 +126,19 @@ export default ({
         <label>
           {priceLabel}
           <input
-            aria-describedby="product-price-error"
             field={priceField}
             min="0.01"
-            placeholder="0.00"
             step="0.01"
             type="number"
             required
           />
         </label>
-        <FieldError field={priceField} id="product-price-error">
-          <span>{priceProblem}</span>
-          <data value="valueMissing">{priceMissing}</data>
-          <data value="badInput">{priceNumber}</data>
-        </FieldError>
+        <FieldError field={priceField}>{priceProblem}</FieldError>
         <label>
           {stockLabel}
-          <input
-            aria-describedby="product-stock-error"
-            field={stockField}
-            min="0"
-            placeholder="0"
-            step="any"
-            type="number"
-            required
-          />
+          <input field={stockField} min="0" step="1" type="number" required />
         </label>
-        <FieldError field={stockField} id="product-stock-error">
-          <span>{stockProblem}</span>
-          <data value="valueMissing">{stockMissing}</data>
-          <data value="badInput">{stockNumber}</data>
-        </FieldError>
+        <FieldError field={stockField}>{stockProblem}</FieldError>
       </fieldset>
       {failed && <p role="alert">{failure({ message: error })}</p>}
       {conflict ? (

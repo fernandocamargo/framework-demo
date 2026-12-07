@@ -367,7 +367,7 @@ More checks, all in `npm run check`:
 
 Beyond `npm run check`:
 
-- **End-to-end tests.** 134 [Playwright](https://playwright.dev/) tests drive the production build. CI runs them in Chromium, WebKit and Firefox.
+- **End-to-end tests.** 145 [Playwright](https://playwright.dev/) tests drive the production build. CI runs them in Chromium, WebKit and Firefox.
 - **A render gate** (`npm run perf:gate`). It runs three routes, from two starting settings, three times each, in the three engines: 54 runs. It fails when a consumer component renders again with unchanged output, or when React discards a render. The gate covers those scenarios, not every screen. See [`perf/readme.md`](perf/readme.md).
 - **Stories as tests** (`npm run test-storybook`). Every generated story renders in the three engines.
 

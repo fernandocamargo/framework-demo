@@ -395,7 +395,7 @@ export const select = (
         "The state layer provides the folder's XState snapshot and event sender.",
     };
 
-  if (marker === "handlers" || marker === "pending")
+  if (marker === "handlers" || marker === "pending" || marker === "failed")
     return {
       binding: plan.handlers ? `useCreateHandlers(prepared).${marker}` : "{}",
       owner: plan.handlers ?? file,

@@ -116,14 +116,14 @@ export default () => css`
     border-block-end: 1px solid var(--line);
   }
   form > label:nth-of-type(1),
-  form > label:nth-of-type(1) + [role="alert"] {
+  form > label:nth-of-type(1) + span[id] {
     grid-area: 1 / 1;
   }
   form > label:nth-of-type(2),
-  form > label:nth-of-type(2) + [role="alert"] {
+  form > label:nth-of-type(2) + span[id] {
     grid-area: 2 / 1;
   }
-  form > [role="alert"] {
+  form > label + span[id] {
     align-self: end;
     translate: 0 calc(100% + 5px);
   }
@@ -131,7 +131,7 @@ export default () => css`
     inline-size: 100%;
   }
   form > button {
-    grid-row: 3;
+    grid-row: auto;
   }
   [popover] > div > small {
     padding: 12px 16px 6px;

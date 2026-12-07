@@ -15,12 +15,6 @@
   "components/app/routes/products/routes/:id/routes/edit/fields/stock": "Estoque",
   "components/app/routes/products/routes/:id/routes/edit/problems/title": "Informe um título.",
   "components/app/routes/products/routes/:id/routes/edit/problems/category": "Escolha uma categoria.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/price": "Informe um preço maior que zero.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/stock": "Informe um estoque igual ou maior que zero.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/priceMissing": "Informe um preço.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/priceNumber": "Use algarismos no preço, por exemplo 19,99.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/stockMissing": "Informe o estoque.",
-  "components/app/routes/products/routes/:id/routes/edit/problems/stockNumber": "Use algarismos no estoque, por exemplo 12.",
   "components/app/routes/products/routes/:id/routes/edit/failed": "Não foi possível salvar o produto: {message}",
   "components/app/routes/products/routes/:id/routes/edit/discard/title": "Descartar alterações não salvas?",
   "components/app/routes/products/routes/:id/routes/edit/discard/text": "Suas alterações não foram salvas.",
@@ -31,5 +25,12 @@
   "components/app/routes/products/routes/:id/routes/edit/unavailable/retry": "Tentar novamente",
   "components/app/routes/products/routes/:id/routes/edit/conflict/message": "Alguém mudou este produto enquanto você o editava. Suas alterações continuam aqui.",
   "components/app/routes/products/routes/:id/routes/edit/conflict/mine": "Salvar as minhas mesmo assim",
-  "components/app/routes/products/routes/:id/routes/edit/conflict/theirs": "Descartar as minhas e recarregar"
+  "components/app/routes/products/routes/:id/routes/edit/conflict/theirs": "Descartar as minhas e recarregar",
+  "components/app/routes/products/routes/:id/routes/edit/problems/price/default": "Informe um preço maior que zero.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/price/missing": "Informe um preço.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/price/number": "Use algarismos no preço, por exemplo 19,99.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/stock/default": "Informe um estoque igual ou maior que zero.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/stock/missing": "Informe o estoque.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/stock/number": "Use algarismos no estoque, por exemplo 12.",
+  "components/app/routes/products/routes/:id/routes/edit/problems/stock/integer": "Informe um estoque inteiro, por exemplo 12."
 }

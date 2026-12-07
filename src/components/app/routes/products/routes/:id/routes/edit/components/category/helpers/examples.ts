@@ -6,7 +6,7 @@ import type { Values } from "@/components/app/routes/products/routes/:id/routes/
 import type { Changes } from "@/services/products/types";
 
 export const read = (form: Props["field"]["form"]) =>
-  form.getFieldState("category").invalid;
+  form.getFieldState("category").error?.message;
 
 export const observe = (form: Props["field"]["form"], callback: () => void) =>
   form.subscribe({ callback, formState: { errors: true } });
@@ -19,7 +19,9 @@ export const describe = (): Props => {
   return {
     choose: "Choose a category",
     field: {
+      change: form.register("category").onChange,
       form,
+      id: "category-example-error",
       name: "category",
       read: read.bind(undefined, form),
       subscribe: observe.bind(undefined, form),

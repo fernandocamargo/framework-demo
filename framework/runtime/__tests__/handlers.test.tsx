@@ -2,8 +2,15 @@ import { act, renderHook } from "@testing-library/react";
 import type { TransitionStartFunction } from "react";
 import { firstValueFrom, Subject } from "rxjs";
 
-import { toasts as failures } from "#framework/runtime/errors";
+import {
+  failures as events,
+  toasts as failures,
+  mark,
+} from "#framework/runtime/errors";
+import type { Failure } from "#framework/runtime/errors";
 import { start, useHandler } from "#framework/runtime/handlers";
+import { queries } from "#framework/runtime/queries";
+import { useWrite } from "#framework/runtime/writes";
 
 export const useProbe = (operation: () => Promise<void>, charted = false) => {
   const [addOne, adding] = useHandler(operation, charted);
@@ -102,4 +109,182 @@ test(
 test(
   "a promise handler starts before its returned promise enters a transition",
   checkOrder,
+);
+
+export const useInline = (operation: () => Promise<void>, inline: boolean) => {
+  const write = useWrite(operation, { reads: [] }, [], inline);
+
+  return useHandler(write, false, inline);
+};
+
+export async function checkInline(inline: boolean) {
+  failures.clear();
+  const problem = new Error("Refused once");
+  const operation = vi.fn<() => Promise<void>>().mockRejectedValue(problem);
+  const listener = vi.fn<() => void>();
+  events.addEventListener("failure", listener);
+  const { result, unmount } = renderHook(() => useInline(operation, inline));
+  await act(result.current[0]);
+  expect(result.current[1]).toBe(false);
+  expect(result.current[2]).toBe(problem);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(failures.visibleToasts).toHaveLength(inline ? 0 : 1);
+  operation.mockResolvedValue();
+  await act(result.current[0]);
+  expect(result.current[2]).toBeNull();
+  unmount();
+  events.removeEventListener("failure", listener);
+  failures.clear();
+  queries.clear();
+}
+
+test.each([true, false])(
+  "a write reports once and inline=%s controls the toast",
+  checkInline,
+);
+
+export async function checkLocalFailure(synchronous: boolean) {
+  failures.clear();
+  const problem = new Error("Local refusal");
+  const listener = vi.fn<(event: Failure) => void>();
+  events.addEventListener("failure", listener);
+
+  if (!synchronous) mark("read", problem);
+
+  const operation = vi.fn<() => Promise<void>>();
+
+  if (synchronous)
+    operation.mockImplementation(() => {
+      throw problem;
+    });
+  else operation.mockRejectedValue(problem);
+
+  const { result, unmount } = renderHook(() =>
+    useHandler(operation, false, true),
+  );
+
+  await act(result.current[0]);
+  expect(result.current[2]).toBe(problem);
+  expect(result.current[1]).toBe(false);
+  expect(failures.visibleToasts).toHaveLength(0);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(listener.mock.calls[0]?.[0].detail.surface).toBe(
+    synchronous ? "handler" : "read",
+  );
+  unmount();
+  events.removeEventListener("failure", listener);
+  queries.clear();
+}
+
+test.each([true, false])(
+  "an inline handler captures synchronous=%s failure without a toast",
+  checkLocalFailure,
+);
+
+export const usePrimitive = (
+  operation: () => Promise<void>,
+  write: boolean,
+  inline: boolean,
+) => {
+  const mutation = useWrite(operation, { reads: [] }, [], inline);
+
+  return useHandler(write ? mutation : operation, false, inline);
+};
+
+export async function checkPrimitive(write: boolean, inline: boolean) {
+  failures.clear();
+
+  const operation = vi
+    .fn<() => Promise<void>>()
+    .mockRejectedValue("Plain refusal");
+
+  const listener = vi.fn<() => void>();
+  events.addEventListener("failure", listener);
+
+  const { result, unmount } = renderHook(() =>
+    usePrimitive(operation, write, inline),
+  );
+
+  await act(result.current[0]);
+  expect(result.current[2]).toBeInstanceOf(Error);
+  expect(result.current[2]?.message).toBe("Plain refusal");
+  expect(result.current[2]?.cause).toBe("Plain refusal");
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(failures.visibleToasts).toHaveLength(inline ? 0 : 1);
+  unmount();
+  events.removeEventListener("failure", listener);
+  failures.clear();
+  queries.clear();
+}
+
+test.each([
+  [true, true],
+  [true, false],
+  [false, true],
+  [false, false],
+])(
+  "a non-Error failure uses one pipeline with write=%s and inline=%s",
+  checkPrimitive,
+);
+
+export async function checkFrozen(inline: boolean) {
+  failures.clear();
+  const problem = Object.freeze(new Error("Frozen refusal"));
+  const operation = vi.fn<() => Promise<void>>().mockRejectedValue(problem);
+  const listener = vi.fn<(event: Failure) => void>();
+  events.addEventListener("failure", listener);
+
+  const { result, unmount } = renderHook(() =>
+    useHandler(operation, false, inline),
+  );
+
+  await act(result.current[0]);
+  expect(result.current[2]).toBe(problem);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(failures.visibleToasts).toHaveLength(inline ? 0 : 1);
+  unmount();
+  events.removeEventListener("failure", listener);
+  failures.clear();
+  queries.clear();
+}
+
+test.each([true, false])(
+  "a frozen handler failure reports once with inline=%s",
+  checkFrozen,
+);
+
+export async function checkResponse() {
+  const problem = {
+    data: "Conflict data",
+    internal: false,
+    status: 409,
+    statusText: "Conflict",
+  };
+
+  const operation = vi.fn<() => Promise<void>>().mockRejectedValue(problem);
+  const listener = vi.fn<(event: Failure) => void>();
+  events.addEventListener("failure", listener);
+
+  const { result, unmount } = renderHook(() =>
+    useHandler(operation, false, true),
+  );
+
+  await act(result.current[0]);
+  expect(result.current[2]?.cause).toBe(problem);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(listener.mock.calls[0]?.[0].detail).toMatchObject({
+    data: "Conflict data",
+    inline: true,
+    status: 409,
+    statusText: "Conflict",
+  });
+  expect(failures.visibleToasts).toHaveLength(0);
+  unmount();
+  events.removeEventListener("failure", listener);
+  queries.clear();
+}
+
+test(
+  "normalization retains route response details in the existing pipeline",
+  checkResponse,
 );

@@ -784,9 +784,35 @@ export default ({
 );
 ```
 
+```tsx
+export default ({ failed: { submit: problem }, handlers: { submit } }) => (
+  <form onSubmit={submit} noValidate>
+    {problem && <p role="alert">{problem.message}</p>}
+    <button type="submit">Save</button>
+  </form>
+);
+```
+
+A render can read `failed` by handler name. An explicit `failed` marker opts
+into inline failures. An opaque props parameter keeps toast delivery. TanStack Query's `useMutation` keeps
+the latest handler error and clears it when the next operation starts. React's
+`useTransition` still supplies `pending`. The compiler passes each consumed
+handler's ownership to its named operations and service hooks. Their mutations
+carry that ownership in TanStack Query's `meta`. The mutation cache still calls
+`errors.report`, which dispatches the existing failure event. The toast listener
+omits events marked inline. The handler consumes the mutation's rejection after
+the cache reports it. `run` completes the transition, and `recover` still reports
+uncached transition failures. The delivery mark deduplicates nested write errors.
+Both mutation functions use `errors.toError` before the cache reports a rejection.
+The render therefore receives an `Error` or `null`, including plain-value rejections.
+A handler whose failure the render does not consume keeps its toast.
+For XState operations, an explicit `onError` on every invocation owns recovery
+in the chart. The compiler marks those mutations inline through the same metadata.
+The chart retains its error state and notice.
+
 When a folder has `state.ts`, its flow owns the asynchronous work. Handlers retain
 their direct calls, and the render reads the flow's state flags instead of
-`pending`. A handler must return its operation's promise for transition tracking.
+`pending` or `failed`. A handler must return its operation's promise for transition tracking.
 
 The catalogue exposes both stock buttons to every person until flags and
 grants exist. Minus is disabled at zero. Both buttons are disabled while
@@ -809,7 +835,7 @@ It grants guests product reads. It implements no folder access rules.
 `auth.signIn` and `auth.signOut` are writes. Their adjacent `writes.ts` makes both
 profile and permissions reads stale through invalidation. Handlers return their
 promises, and the header reads `pending.signIn` and `pending.signOut`. Failed
-writes reach the existing toast queue. The buttons recover without a page reload.
+writes reach the existing failure pipeline. A consumed handler failure stays in the form. The buttons recover without a page reload.
 The header supplies English or Brazilian Portuguese failure messages to sign-in,
 so the mutation reports a translated error. A full sign-in form remains planned.
 
@@ -883,10 +909,21 @@ export default { password: "", username: "" };
 import { Schema } from "effect";
 
 export default Schema.Struct({
-  password: Schema.NonEmptyString,
-  username: Schema.NonEmptyString,
+  password: Schema.String.check(Schema.isNonEmpty({ message: "missing" })),
+  username: Schema.String.check(Schema.isNonEmpty({ message: "missing" })),
 });
 ```
+
+```ts
+// forms/sign-in/options.ts
+export default { mode: "onTouched" };
+```
+
+A form can export RHF options from `options.ts`. The TypeScript plugin checks the
+object against RHF's `UseFormProps`, excluding `defaultValues`, `resolver`, and
+`shouldUnregister`. The framework owns those three options. The compiler spreads
+consumer options first into the configuration shared by `createFormControl` and
+`useForm`. Without `options.ts`, RHF retains its defaults.
 
 The compiler creates each form with React Hook Form's `createFormControl` in a
 lazy `useState` initializer. It passes the initial fields as `defaultValues`,
@@ -917,7 +954,11 @@ export default ({
     },
   },
   handlers: { submit },
-  i18n: { required, signIn, username },
+  i18n: {
+    problems: { username: usernameProblem },
+    signIn,
+    username,
+  },
   pending: { submit: entering },
 }) => (
   <form onSubmit={submit} noValidate>
@@ -925,7 +966,7 @@ export default ({
       {username}
       <input autoComplete="username" field={usernameField} required />
     </label>
-    <FieldError field={usernameField}>{required}</FieldError>
+    <FieldError field={usernameField}>{usernameProblem}</FieldError>
     <button aria-busy={entering} disabled={entering} type="submit">
       {signIn}
     </button>
@@ -934,16 +975,38 @@ export default ({
 ```
 
 The native `field` marker accepts a binding identifier on `input`, `select`, or
-`textarea`. The TypeScript compiler transform removes it and appends
+`textarea`. The build transform replaces the native tag with `RenderControl`.
+The TypeScript transform removes the marker from native JSX for type checking.
+The runtime leaf creates the same native element and calls
 `binding.form.register(binding.name)` after the consumer's props and spreads.
 A separate `name`, `ref`, `onChange`, or `onBlur` causes a build error. A component
 such as `FieldError` keeps its ordinary `field` prop.
 
-`FieldError` subscribes to its field's errors through RHF's public `subscribe`
-API and React's `useSyncExternalStore`. It displays its children in a span with
-`role="alert"` only when that field has an error. Its optional `id` connects a
-control's `aria-describedby` to the message. Typing does not render the owning
-component. The boolean snapshot also skips renders when an error stays present.
+```tsx
+<FieldError field={priceField}>{priceProblems}</FieldError>
+// priceProblems = { default: "Enter a price above zero.", missing: "Enter a price.", number: "Use digits for the price, for example 19.99." }
+```
+
+Each schema check uses Effect's message annotation as its key, for example
+`Schema.isNonEmpty({ message: "missing" })`. `effectTsResolver` preserves that
+key in RHF's error message. `FieldError` accepts one React message or a message
+record with a required `default`. It selects the issue's own key, then `default`.
+It subscribes through RHF's `subscribe` and React's `useSyncExternalStore`.
+The string snapshot updates when the issue changes while the field stays invalid.
+Typing does not render the owning component.
+
+```tsx
+<input field={priceField} aria-describedby="price-hint" />
+<FieldError field={priceField}>{priceProblems}</FieldError>
+```
+
+The binding supplies `aria-invalid`, `aria-errormessage`, and `aria-describedby`.
+It appends the error ID to a consumer's existing description while invalid.
+React's `useId` gives each mounted form its identifier. Both leaves derive the
+same field message ID. Consumers supply no message ID. The binding uses RHF's
+registration ref, so RHF retains its normal first-invalid-control focus behavior.
+`FieldError` renders a span without an alert role. After submit, the focused
+control exposes its associated message to the screen reader.
 
 The UI calls a handler. The form's `submit` is RHF's `handleSubmit`. It validates
 before it passes decoded values to the callback. A returned promise keeps the
@@ -962,7 +1025,7 @@ export const submit = ({
 ```
 
 Bindings live for the mounted form. Initial defaults are static. RHF keeps the
-values after a refused operation and uses its default submit and revalidation
+values after a refused operation and uses the form's configured validation
 modes. `shouldUnregister` removes values when their controls leave. The sign-in
 therefore clears credentials after success, as the previous form did. This first form does not define changing defaults, collection edits,
 reset controls, or connections to higher component levels.

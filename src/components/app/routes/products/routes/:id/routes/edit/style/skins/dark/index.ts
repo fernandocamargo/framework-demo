@@ -17,29 +17,29 @@ export default () => css`
     padding: 24px 24px 32px;
   }
   fieldset > label:nth-of-type(1),
-  fieldset > label:nth-of-type(1) + [role="alert"] {
+  fieldset > label:nth-of-type(1) + span[id] {
     grid-area: 1 / 1 / auto / -1;
   }
   fieldset > label:nth-of-type(2) {
     grid-area: 2 / 1 / auto / -1;
   }
   fieldset > label:nth-of-type(3),
-  fieldset > label:nth-of-type(3) + [role="alert"] {
+  fieldset > label:nth-of-type(3) + span[id] {
     grid-area: 3 / 1;
   }
   fieldset > label:nth-of-type(4) {
     grid-area: 3 / 2;
   }
   fieldset > label:nth-of-type(5),
-  fieldset > label:nth-of-type(5) + [role="alert"] {
+  fieldset > label:nth-of-type(5) + span[id] {
     grid-area: 4 / 1;
   }
   fieldset > label:nth-of-type(6),
-  fieldset > label:nth-of-type(6) + [role="alert"] {
+  fieldset > label:nth-of-type(6) + span[id] {
     grid-area: 4 / 2;
   }
   /* A message lies in the free line under its control. It takes no room, so no field moves. */
-  fieldset > [role="alert"] {
+  fieldset > label + span[id] {
     align-self: end;
     translate: 0 calc(100% + 5px);
   }
@@ -114,25 +114,25 @@ export default () => css`
       padding: 16px 16px 28px;
     }
     fieldset > label:nth-of-type(1),
-    fieldset > label:nth-of-type(1) + [role="alert"] {
+    fieldset > label:nth-of-type(1) + span[id] {
       grid-area: 1 / 1;
     }
     fieldset > label:nth-of-type(2) {
       grid-area: 2 / 1;
     }
     fieldset > label:nth-of-type(3),
-    fieldset > label:nth-of-type(3) + [role="alert"] {
+    fieldset > label:nth-of-type(3) + span[id] {
       grid-area: 3 / 1;
     }
     fieldset > label:nth-of-type(4) {
       grid-area: 4 / 1;
     }
     fieldset > label:nth-of-type(5),
-    fieldset > label:nth-of-type(5) + [role="alert"] {
+    fieldset > label:nth-of-type(5) + span[id] {
       grid-area: 5 / 1;
     }
     fieldset > label:nth-of-type(6),
-    fieldset > label:nth-of-type(6) + [role="alert"] {
+    fieldset > label:nth-of-type(6) + span[id] {
       grid-area: 6 / 1;
     }
     form > [role="alertdialog"] {

@@ -3192,6 +3192,10 @@ export async function verifySessionForm() {
         path.join(session, "forms/sign-in/index.ts"),
         "utf8",
       ),
+      "forms/sign-in/options.ts": readFileSync(
+        path.join(session, "forms/sign-in/options.ts"),
+        "utf8",
+      ),
       "forms/sign-in/schema.ts": readFileSync(
         path.join(session, "forms/sign-in/schema.ts"),
         "utf8",
@@ -3203,7 +3207,10 @@ export async function verifySessionForm() {
         'export default ({ label }) => ({ image: "", name: "", signedIn: label === "signed" });',
       "render.tsx":
         'import spies from "test:spies";\n' +
-        source.replace("}) => (", "}) => (spies.services.rendered(),"),
+        source.replace(
+          "  const problem =",
+          "  spies.services.rendered();\n  const problem =",
+        ),
     },
     { rendered, submitted },
     { imports },
@@ -3223,10 +3230,14 @@ export async function verifySessionForm() {
   expect(imports).toHaveBeenCalledExactlyOnceWith(
     expect.stringContaining("/forms/sign-in/schema.ts"),
   );
+  expect(shown.container.querySelectorAll("label + span[id]")).toHaveLength(0);
   expect(shown.queryAllByRole("alert")).toHaveLength(0);
   expect(submitted).not.toHaveBeenCalled();
   await act(release.bind(undefined, loading));
-  expect(await shown.findAllByRole("alert")).toHaveLength(2);
+  expect(
+    await shown.findAllByText(/^Enter your (username|password)\.$/),
+  ).toHaveLength(2);
+  expect(shown.queryAllByRole("alert")).toHaveLength(0);
   expect(submitted).not.toHaveBeenCalled();
   const afterValidation = rendered.mock.calls.length;
   await act(type.bind(undefined, shown.getByLabelText("Username"), "emilys"));
@@ -3240,6 +3251,7 @@ export async function verifySessionForm() {
     { password: "emilyspass", username: "emilys" },
     expect.objectContaining({ type: "submit" }),
   );
+  expect(shown.container.querySelectorAll("label + span[id]")).toHaveLength(0);
   expect(shown.queryAllByRole("alert")).toHaveLength(0);
   const button = shown.getByRole("button", { name: "Sign in" });
   expect(button.getAttribute("data-pending")).toBe("true");

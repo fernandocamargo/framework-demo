@@ -387,6 +387,9 @@ export const hookLocalOf = (name: string) =>
 export const callOf = (name: string) =>
   `  const ${localOf(name)} = ${hookLocalOf(name)}();`;
 
+export const callInline = (name: string) =>
+  `  const ${localOf(name)} = ${hookLocalOf(name)}(frameworkInline);`;
+
 export const operationOf = ([name, local]: [string, string]) =>
   `${JSON.stringify(name)}: { configurable: true, enumerable: true, value: frameworkInvoke_${local} }`;
 
@@ -522,11 +525,11 @@ export function enhanceService({
       : []),
     "    return frameworkService;",
     "}",
-    `export function ${hook}() {`,
+    `export function ${hook}(frameworkInline = false) {`,
     ...(clients
       ? ["  const frameworkClients = useFrameworkContext(FrameworkClients);"]
       : []),
-    ...others.map(callOf),
+    ...others.map(callInline),
     `  const frameworkMade = useFrameworkMemo(createFrameworkService.bind(undefined${clients ? ", frameworkClients" : ""}${others.length ? `, ${others.map(localOf).join(", ")}` : ""}), [${[...(clients ? ["frameworkClients"] : []), ...others.map(localOf)].join(", ")}]);`,
     ...writes.map(writeHook),
     ...(writes.length
@@ -1001,7 +1004,7 @@ export function enhanceStatechart({
     "export function useStatechart(props) {",
     ...(flags.keys.length ? [`  const flags = ${flags.value};`] : []),
     ...(read ? ["  const frameworkQuery = useFrameworkRead();"] : []),
-    ...operationNames.map(callAsync),
+    ...operationNames.map(callHandledAsync.bind(undefined, code, file)),
     ...(operations
       ? [
           `  const frameworkAsync = useFrameworkMemo(() => ({ ${operationNames.map(entryAsync).join(", ")} }), [${operationNames.map(readAsync).join(", ")}]);`,
@@ -1105,7 +1108,7 @@ export const enhanceOperations = (
             `import { useAcl as useAsyncAccess_${name} } from ${JSON.stringify(path.join(path.dirname(runtime), "acl.ts"))};`,
           ]
         : []),
-      `export function ${hook}() {`,
+      `export function ${hook}(frameworkInline = false) {`,
       ...(flags.keys.length ? [`  const flags = ${flags.value};`] : []),
       ...named.map(callOperation.bind(undefined, name)),
       ...branchesOf(named),
@@ -1136,7 +1139,7 @@ export const importOperation = (
   `import { ${hookOf(serviceNamed(services, file, name))} as useAsync_${operation}_${identifierOf(name)} } from ${JSON.stringify(serviceNamed(services, file, name).index)};`;
 
 export const callOperation = (operation: string, name: string) =>
-  `  const ${localOf(name)} = useAsync_${operation}_${identifierOf(name)}();`;
+  `  const ${localOf(name)} = useAsync_${operation}_${identifierOf(name)}(frameworkInline);`;
 
 /** Only state and handlers that explicitly read async reach their folder's named operations. */
 export const operationsOf = (
@@ -1189,7 +1192,7 @@ export const importAsync = (file: string, name: string) =>
     // The folder's async.ts arrives with its module, as the read does, so a named operation is
     // there at once and never suspends.
     `import * as asyncSource_${name} from ${JSON.stringify(file)};`,
-    `export const useAsync_${name} = () => asyncSource_${name}.useAsync_${name}();`,
+    `export const useAsync_${name} = (inline = false) => asyncSource_${name}.useAsync_${name}(inline);`,
   ].join("\n");
 
 export const callAsync = (name: string) =>
@@ -1293,7 +1296,7 @@ export const hasLocal = (local: string, [name]: [string, string]) =>
 export const writeLocal = ({ index }: Write) => `frameworkWrite_${index}`;
 
 export const writeHook = (write: Write) =>
-  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations);`;
+  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations, frameworkInline);`;
 
 export const writeEntry = (write: Write) =>
   `${JSON.stringify(write.operation)}: ${writeLocal(write)}`;
@@ -1354,3 +1357,75 @@ export const assignFlag = (name: string) =>
   `${JSON.stringify(name)}: flags.${name}`;
 
 export const namePreparation = (name: string) => `prepare${localOf(name)}`;
+
+/** XState owns a refusal when every invocation of that operation has onError. */
+export const callHandledAsync = (code: string, file: string, name: string) =>
+  `  const frameworkAsync_${name} = useAsync_${name}(${handles(code, file, name)});`;
+
+export const handles = (code: string, file: string, name: string) => {
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
+  const expression = source.statements.find(ts.isExportAssignment)?.expression;
+
+  if (!expression || !ts.isArrowFunction(expression)) return false;
+  const pattern = expression.parameters[0]?.name;
+
+  if (!pattern || !ts.isObjectBindingPattern(pattern)) return false;
+
+  const operations = pattern.elements.find(
+    isBinding.bind(undefined, "async"),
+  )?.name;
+
+  if (!operations || !ts.isObjectBindingPattern(operations)) return false;
+  const local = operations.elements.find(isBinding.bind(undefined, name))?.name;
+
+  if (!local || !ts.isIdentifier(local)) return false;
+  const invocations = collectInvocations(local.text, source);
+
+  return invocations.length > 0 && invocations.every(hasRecovery);
+};
+
+export const isBinding = (name: string, element: ts.BindingElement) =>
+  (element.propertyName ?? element.name).getText() === name;
+
+export const collectInvocations = (
+  name: string,
+  node: ts.Node,
+): ts.ObjectLiteralExpression[] => {
+  const children: ts.ObjectLiteralExpression[] = [];
+  ts.forEachChild(node, appendInvocations.bind(undefined, name, children));
+
+  const invocation =
+    ts.isPropertyAssignment(node) &&
+    node.name.getText() === "invoke" &&
+    ts.isObjectLiteralExpression(node.initializer)
+      ? node.initializer
+      : undefined;
+
+  const source = invocation?.properties.find(
+    isAssignment.bind(undefined, "src"),
+  );
+
+  return [
+    ...(invocation &&
+    source &&
+    ts.isPropertyAssignment(source) &&
+    source.initializer.getText() === name
+      ? [invocation]
+      : []),
+    ...children,
+  ];
+};
+
+export const appendInvocations = (
+  name: string,
+  children: ts.ObjectLiteralExpression[],
+  node: ts.Node,
+): void => {
+  children.push(...collectInvocations(name, node));
+};
+
+export const isAssignment = (name: string, node: ts.ObjectLiteralElementLike) =>
+  ts.isPropertyAssignment(node) && node.name.getText() === name;
+
+export const hasRecovery = (invocation: ts.ObjectLiteralExpression) =>
+  invocation.properties.some(isAssignment.bind(undefined, "onError"));

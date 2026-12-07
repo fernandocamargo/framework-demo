@@ -87,7 +87,16 @@ export const checkValidation = async ({ page }: { page: Page }) => {
   await editor
     .getByRole("button", { exact: true, name: "Save product" })
     .click();
-  await expect(editor.getByRole("alert")).toHaveText("Enter a title.");
+  await expect(
+    editor.getByText("Enter a title.", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toBeFocused();
+  await expect(
+    editor.getByRole("textbox", { exact: true, name: "Title" }),
+  ).toHaveAccessibleDescription("Enter a title.");
+  await expect(editor.getByRole("alert")).toHaveCount(0);
   expect(requests.filter(isUpdate)).toHaveLength(0);
 };
 
@@ -242,6 +251,9 @@ export const checkFailure = async ({ page }: { page: Page }) => {
     .click();
   await expect(editor.getByRole("alert")).toContainText("Save refused.");
   await expect(
+    page.getByRole("region", { name: "Errors" }).getByRole("alert"),
+  ).toHaveCount(0);
+  await expect(
     editor.getByRole("textbox", { exact: true, name: "Title" }),
   ).toHaveValue("My unsaved lamp");
   await expect(
@@ -390,3 +402,93 @@ export const checkReads = async ({ page }: { page: Page }) => {
 test("one dialog mount survives editor and detail navigation", checkShell);
 
 test("one PATCH reads search and detail without categories", checkReads);
+
+export const problems = [
+  { message: "Enter a title.", name: "Title", role: "textbox", value: "  " },
+  {
+    message: "Choose a category.",
+    name: "Category",
+    role: "combobox",
+    value: "",
+  },
+  { message: "Enter a price.", name: "Price", role: "spinbutton", value: "" },
+  {
+    message: "Use digits for the price, for example 19.99.",
+    name: "Price",
+    role: "spinbutton",
+    value: "e",
+  },
+  {
+    message: "Enter a price above zero.",
+    name: "Price",
+    role: "spinbutton",
+    value: "0",
+  },
+  {
+    message: "Enter a stock count.",
+    name: "Stock",
+    role: "spinbutton",
+    value: "",
+  },
+  {
+    message: "Use digits for the stock count, for example 12.",
+    name: "Stock",
+    role: "spinbutton",
+    value: "e",
+  },
+  {
+    message: "Enter a stock count of zero or more.",
+    name: "Stock",
+    role: "spinbutton",
+    value: "-1",
+  },
+  {
+    message: "Enter a whole stock count, for example 12.",
+    name: "Stock",
+    role: "spinbutton",
+    value: "1.5",
+  },
+] as const;
+
+for (const problem of problems)
+  test(`${problem.name}: ${problem.message}`, async ({ page }) => {
+    await page.goto("/products/1/edit");
+
+    const editor = page.getByRole("dialog", {
+      exact: true,
+      name: "Edit product",
+    });
+
+    const input = editor.getByRole(problem.role, {
+      exact: true,
+      name: problem.name,
+    });
+
+    await expect(input).toHaveAttribute("aria-invalid", "false");
+
+    if (problem.role === "combobox") await input.selectOption(problem.value);
+    else {
+      await input.fill(problem.value === "e" ? "" : problem.value);
+
+      if (problem.value === "e") await input.pressSequentially("e");
+    }
+
+    await expect(
+      editor.getByText(problem.message, { exact: true }),
+    ).toHaveCount(0);
+    await input.press("Tab");
+    const message = editor.getByText(problem.message, { exact: true });
+    await expect(message).toBeVisible();
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await expect(input).toHaveAccessibleDescription(problem.message);
+    await expect(input).toHaveAttribute(
+      "aria-errormessage",
+      (await message.getAttribute("id")) ?? "",
+    );
+    await expect(editor.getByRole("alert")).toHaveCount(0);
+
+    if (problem.role === "combobox") await input.selectOption("lighting");
+    else await input.fill(problem.name === "Title" ? "Repaired title" : "12");
+    await expect(input).toHaveAttribute("aria-invalid", "false");
+    await expect(message).toHaveCount(0);
+  });

@@ -1,4 +1,5 @@
 import type {
+  MutationCacheConfig,
   QueryFunctionContext,
   QueryKey,
   QueryMeta,
@@ -12,7 +13,7 @@ import {
 } from "@tanstack/query-core";
 import { Predicate } from "effect";
 
-import { mark, markFailure, report as notify } from "./errors";
+import { mark, markFailure, report as notify, partOf } from "./errors";
 import type { Stream } from "./types.ts";
 
 export type { Stream } from "./types.ts";
@@ -34,7 +35,18 @@ export const report = (
     notify(cause, { folder: locate(queryKey), surface: "read" });
 };
 
-export const reject = (cause: Error) => notify(cause, { surface: "write" });
+export const reject: NonNullable<MutationCacheConfig["onError"]> = (
+  cause,
+  _variables,
+  _result,
+  mutation,
+) =>
+  notify(cause, {
+    inline: mutation.meta?.frameworkInline === true,
+    surface: mutation.meta?.frameworkHandler
+      ? (partOf(cause) ?? "handler")
+      : "write",
+  });
 
 export const queries = new QueryClient({
   mutationCache: new MutationCache({ onError: reject }),

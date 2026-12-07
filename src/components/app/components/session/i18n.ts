@@ -8,8 +8,11 @@ export default {
   guest: "Account",
   moderator: "Sign in as Olivia (moderator)",
   password: "Password",
+  problems: {
+    password: "Enter your password.",
+    username: "Enter your username.",
+  },
   refused: "Sign-in was refused. Try again.",
-  required: "This field is required.",
   retry: "Retry account",
   roles: { admin: "admin", moderator: "moderator", user: "user" },
   signIn: "Sign in",

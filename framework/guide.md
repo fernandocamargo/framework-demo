@@ -458,35 +458,25 @@ export default ({
     },
   },
   handlers: { submit },
-  i18n: { password, required, signIn, username },
+  i18n: { password, passwordProblem, signIn, username, usernameProblem },
   pending: { submit: entering },
 }) => (
   <form onSubmit={submit} noValidate>
     <label>
       {username}
-      <input
-        aria-describedby="username-error"
-        autoComplete="username"
-        field={usernameField}
-        required
-      />
+      <input autoComplete="username" field={usernameField} required />
     </label>
-    <FieldError field={usernameField} id="username-error">
-      {required}
-    </FieldError>
+    <FieldError field={usernameField}>{usernameProblem}</FieldError>
     <label>
       {password}
       <input
-        aria-describedby="password-error"
         autoComplete="current-password"
         field={passwordField}
         type="password"
         required
       />
     </label>
-    <FieldError field={passwordField} id="password-error">
-      {required}
-    </FieldError>
+    <FieldError field={passwordField}>{passwordProblem}</FieldError>
     <button aria-busy={entering} disabled={entering} type="submit">
       {signIn}
     </button>
@@ -500,10 +490,11 @@ export default ({
 export default {
   cookiesBlocked: "The browser could not establish a session.",
   password: "Password",
+  passwordProblem: "Enter your password.",
   refused: "Sign-in failed.",
-  required: "This field is required.",
   signIn: "Sign in",
   username: "Username",
+  usernameProblem: "Enter your username.",
 };
 ```
 

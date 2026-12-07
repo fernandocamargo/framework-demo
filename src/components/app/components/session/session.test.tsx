@@ -19,6 +19,7 @@ import Account from "@/components/app/components/session";
 import { createHttp } from "@/helpers/http";
 import type { Wire } from "@/helpers/http/types";
 import { leave } from "@/services/auth/helpers/session";
+import { toasts } from "framework";
 import {
   Clients,
   Interim,
@@ -88,6 +89,7 @@ export const open = async () => {
 export const reset = () => {
   cleanup();
   queries.clear();
+  toasts.clear();
   sessionStorage.clear();
 };
 
@@ -229,6 +231,10 @@ export async function verifyRefusedFocus(label: string) {
     expect(username.value).toBe("emilys");
     expect(password.value).toBe("refused-password");
     expect(answers).not.toContain(undefined);
+    expect(
+      inspect().getByRole("form").querySelector('[role="alert"]')?.textContent,
+    ).toBe("Sign-in was refused. Try again.");
+    expect(toasts.visibleToasts).toHaveLength(0);
   } finally {
     stop();
   }

@@ -103,6 +103,12 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     if (parts[0] !== "components") return null;
 
+    if (parts.at(-3) === "forms" && base === "options") {
+      const schema = findLayer(path.dirname(file), "schema");
+
+      return schema ? { name: "form-options", schema } : null;
+    }
+
     // A layer is `<layer>.<ext>` in a component folder, or `<layer>/index.<ext>`.
     const candidates = [
       { dir: path.dirname(file), layer: base },
@@ -360,6 +366,30 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
   /** Where annotations go: after the first parameter's name of each function the framework calls. */
   function points(text, fileName, found) {
+    if (found.name === "form-options") {
+      const source = ts.createSourceFile(
+        fileName,
+        text,
+        ts.ScriptTarget.Latest,
+        true,
+      );
+
+      const expression = source.statements.find(
+        ts.isExportAssignment,
+      )?.expression;
+
+      const schema = `typeof ${typeImport(found.schema)}.default`;
+
+      return expression
+        ? [
+            {
+              at: expression.end,
+              inserted: ` satisfies ${types}.FormOptions<(${schema})["Encoded"], (${schema})["Type"]>`,
+            },
+          ]
+        : [];
+    }
+
     if (found.name === "session")
       return session.check(ts, text, fileName, found.slice);
 

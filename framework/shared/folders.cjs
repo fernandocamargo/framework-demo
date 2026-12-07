@@ -148,7 +148,12 @@ function describeForm(parent, name) {
       `${directory}: a form needs index.ts defaults and schema.ts validation`,
     );
 
-  return { defaults, name: camelCase(name), schema };
+  return {
+    defaults,
+    name: camelCase(name),
+    options: findLayer(directory, "options"),
+    schema,
+  };
 }
 
 /**

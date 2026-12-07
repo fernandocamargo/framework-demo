@@ -28,12 +28,17 @@ export default {
   loading: "Reading the product…",
   problems: {
     category: "Choose a category.",
-    price: "Enter a price above zero.",
-    priceMissing: "Enter a price.",
-    priceNumber: "Use digits for the price, for example 19.99.",
-    stock: "Enter a stock count of zero or more.",
-    stockMissing: "Enter a stock count.",
-    stockNumber: "Use digits for the stock count, for example 12.",
+    price: {
+      default: "Enter a price above zero.",
+      missing: "Enter a price.",
+      number: "Use digits for the price, for example 19.99.",
+    },
+    stock: {
+      default: "Enter a stock count of zero or more.",
+      integer: "Enter a whole stock count, for example 12.",
+      missing: "Enter a stock count.",
+      number: "Use digits for the stock count, for example 12.",
+    },
     title: "Enter a title.",
   },
   readOnly: "You do not have permission to change this product.",

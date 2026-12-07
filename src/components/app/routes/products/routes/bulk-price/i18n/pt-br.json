@@ -44,5 +44,9 @@
   "components/app/routes/products/routes/bulk-price/limits/over": "Você muda preços em no máximo {limit, number}%. Alguém com um limite maior pode aplicar esta.",
   "components/app/routes/products/routes/bulk-price/limits/none": "Você não tem permissão para mudar preços.",
   "components/app/routes/products/routes/bulk-price/keys/next": "Próximo passo",
-  "components/app/routes/products/routes/bulk-price/keys/apply": "Aplicar a mudança"
+  "components/app/routes/products/routes/bulk-price/keys/apply": "Aplicar a mudança",
+  "components/app/routes/products/routes/bulk-price/problems/default": "Informe uma alteração acima de 0% dentro do intervalo permitido.",
+  "components/app/routes/products/routes/bulk-price/problems/direction": "Escolha aumentar ou diminuir.",
+  "components/app/routes/products/routes/bulk-price/problems/missing": "Informe uma porcentagem.",
+  "components/app/routes/products/routes/bulk-price/problems/number": "Use algarismos na porcentagem, por exemplo 10."
 }

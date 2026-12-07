@@ -17,12 +17,13 @@ import type {
   QueryState,
 } from "@tanstack/query-core";
 import type { Schema } from "effect";
-import type { ComponentType, ContextType, ReactNode } from "react";
+import type { ChangeEvent, ComponentType, ContextType, ReactNode } from "react";
 import type { useErrorBoundary } from "react-error-boundary";
 import type {
   FieldPath,
   FieldValues,
   UseFormHandleSubmit,
+  UseFormProps,
   UseFormRegisterReturn,
   UseFormReturn,
 } from "react-hook-form";
@@ -380,6 +381,7 @@ export type HandlerProps<Module> = Shown<{
 }>;
 
 export type PendingProps<Module> = {
+  failed: { [Name in keyof HandlerProps<Module>]: Error | null };
   pending: { [Name in keyof HandlerProps<Module>]: boolean };
 };
 
@@ -771,19 +773,34 @@ export type Kept = {
   updatedAt?: number;
 };
 
+export type FormOptions<Input extends FieldValues, Output = Input> = Omit<
+  UseFormProps<Input, unknown, Output>,
+  "defaultValues" | "resolver" | "shouldUnregister"
+>;
+
 export type Control<Input extends FieldValues, Output = Input> = Omit<
   UseFormReturn<Input, unknown, Output>,
   "formState"
 >;
+
+export type NativeChange = ChangeEvent<
+  HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+>;
+
+export type FieldMessages = { [issue: string]: ReactNode; default: ReactNode };
 
 export type Field<
   Input extends FieldValues,
   Name extends FieldPath<Input> = FieldPath<Input>,
   Output = Input,
 > = {
+  change: (
+    event: NativeChange,
+  ) => ReturnType<UseFormRegisterReturn["onChange"]>;
   form: Control<Input, Output>;
+  id: string;
   name: Name;
-  read: () => boolean;
+  read: () => string | undefined;
   subscribe: (callback: () => void) => () => void;
 };
 
@@ -818,7 +835,10 @@ export type FormFromSchema<
     >
   : never;
 
-export type NativeField = {
+export type NativeField = Pick<
+  Field<FieldValues>,
+  "change" | "id" | "read" | "subscribe"
+> & {
   form: { register: (name: never) => UseFormRegisterReturn };
   name: string;
 };
@@ -916,6 +936,7 @@ export type Failure = CustomEvent<{
   error: Error;
   folder?: string;
   handled: boolean;
+  inline?: boolean;
   snapshot: () => Promise<Schema.JsonObject> | Schema.JsonObject;
   status?: number;
   statusText?: string;

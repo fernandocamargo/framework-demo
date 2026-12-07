@@ -23,7 +23,7 @@ export type { Failure, Observers } from "./errors";
 
 export { FieldError } from "./forms";
 
-export type { Field, Fields, Form, FormFromSchema } from "./forms";
+export type { Field, Fields, Form, FormFromSchema, FormOptions } from "./forms";
 
 export type { I18n, Intl, Message } from "./i18n-types";
 

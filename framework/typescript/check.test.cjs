@@ -975,7 +975,11 @@ const verifyForms = (context) => {
   );
   writeFileSync(
     path.join(component, "render.tsx"),
-    "export default ({ forms: { signIn: { fields: { username } } } }) => <input field={username} />;",
+    'import { FieldError } from "framework"; export default ({ failed: { submit: problem }, forms: { signIn: { fields: { username } } } }) => <><input field={username} /><FieldError field={username}>{{ default: "Required", missing: "Enter your username." }}</FieldError><output>{problem?.message}</output></>;',
+  );
+  writeFileSync(
+    path.join(component, "forms/sign-in/options.ts"),
+    'export default { mode: "onTouched" };',
   );
   mkdirSync(path.join(component, "helpers"), { recursive: true });
   writeFileSync(
@@ -994,6 +998,53 @@ const verifyForms = (context) => {
   );
 
   assert.equal(valid.status, 0, valid.stderr);
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    'import { FieldError } from "framework"; export default ({ forms: { signIn: { fields: { username } } } }) => <FieldError field={username}>{{ missing: "Required" }}</FieldError>;',
+  );
+
+  const missingDefault = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "check.cjs"), "-p", cwd],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(missingDefault.status, 1, missingDefault.stderr);
+  assert.match(missingDefault.stderr, /default/);
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default ({ forms: { signIn: { fields: { username } } } }) => <input field={username} />;",
+  );
+  writeFileSync(
+    path.join(component, "forms/sign-in/options.ts"),
+    'export default { mode: "invalid", defaultValues: {} };',
+  );
+
+  const invalidOptions = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "check.cjs"), "-p", cwd],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(invalidOptions.status, 1, invalidOptions.stderr);
+  assert.match(invalidOptions.stderr, /invalid/);
+  writeFileSync(
+    path.join(component, "forms/sign-in/options.ts"),
+    "export default { defaultValues: {} };",
+  );
+
+  const ownedOptions = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "check.cjs"), "-p", cwd],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(ownedOptions.status, 1, ownedOptions.stderr);
+  assert.match(ownedOptions.stderr, /defaultValues/);
+  writeFileSync(
+    path.join(component, "forms/sign-in/options.ts"),
+    'export default { mode: "onTouched" };',
+  );
   writeFileSync(
     path.join(component, "render.tsx"),
     "export default ({ forms: { signIn: { fields } } }) => <output>{fields.alias.name}</output>;",

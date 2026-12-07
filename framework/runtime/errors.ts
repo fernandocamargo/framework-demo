@@ -90,10 +90,13 @@ export const REPORTED = Symbol.for("framework.reported");
 
 export const snapshot = () => ({});
 
-export const notify = ({ detail: { error, handled, surface } }: Failure) => {
+export const notify = ({
+  detail: { error, handled, inline, surface },
+}: Failure) => {
   if (
-    ["chart", "read", "render", "write"].includes(surface) ||
-    (surface === "handler" && handled)
+    !inline &&
+    (["chart", "read", "render", "write"].includes(surface) ||
+      (surface === "handler" && handled))
   )
     toasts.add(error, { timeout: 8000 });
 };
@@ -133,7 +136,7 @@ export const report = (
       detail: {
         error,
         handled: true,
-        ...respond(cause),
+        ...(respond(cause) ?? respond(error.cause)),
         ...detail,
         folder: origin.folder ?? read(error) ?? detail.folder,
         snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,

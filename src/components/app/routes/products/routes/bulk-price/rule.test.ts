@@ -30,10 +30,18 @@ export async function verifyValidation() {
 
   const submit = vi.fn<() => void>();
 
-  for (const percent of ["", "0", "-1", "NaN", "Infinity", "100"]) {
+  for (const [percent, key] of [
+    ["", "missing"],
+    ["0", "none"],
+    ["-1", "none"],
+    ["NaN", "number"],
+    ["Infinity", "number"],
+    ["100", "decreaseTooLarge"],
+  ] as const) {
     expect(() => decode({ ...defaults, percent })).toThrow(/./);
     form.setValue("percent", percent);
     await form.handleSubmit(submit)();
+    expect(form.getFieldState("percent").error?.message).toBe(key);
   }
 
   expect(submit).not.toHaveBeenCalled();

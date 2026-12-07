@@ -3,6 +3,7 @@ import { FocusScope } from "react-aria/FocusScope";
 
 import Modal from "@/components/app/components/modal";
 import { FOCUS } from "@/components/app/routes/products/routes/:id/routes/edit/constants";
+import { FieldError } from "framework";
 
 import Action from "./components/action";
 import {
@@ -11,7 +12,6 @@ import {
   countFailures,
   describeRule,
   exceeds,
-  readProblem,
   renderCategories,
   renderPreview,
   renderResult,
@@ -93,7 +93,6 @@ export default ({
     context: {
       error,
       items,
-      problem,
       queue: { length: queued },
       results,
       values,
@@ -199,8 +198,6 @@ export default ({
             <label>
               {by}
               <input
-                aria-describedby="bulk-rule-problem"
-                aria-invalid={Boolean(problem)}
                 field={percentField}
                 min="0"
                 step="any"
@@ -208,11 +205,7 @@ export default ({
                 required
               />
             </label>
-            {problem && (
-              <p id="bulk-rule-problem" role="alert">
-                {readProblem(problems, problem)}
-              </p>
-            )}
+            <FieldError field={percentField}>{problems}</FieldError>
           </fieldset>
           {choosing && (
             <footer>

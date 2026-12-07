@@ -206,50 +206,56 @@ Every route is one sheet, and every sheet is set the same way.
 A form is a printed form. A problem is a correction written in red in the free
 line under a box. The form never moves to make room for it.
 
-**When.** The first check is at the submit: a person is not corrected while they
-still write. From then on each change is checked, and a message goes at the moment
-its problem is solved. (These are the modes of React Hook Form that the framework
-sets.)
+**When.** The first check is when the person leaves a field. React Hook Form's
+`mode: "onTouched"` checks that field on each change after its first blur.
+A submit checks all fields. A message goes as soon as its problem is solved.
 
 **Where.** Each control has its cell in the form's grid. Under each row a line of
 caption height is kept free. The message is placed in the cell of its control, at
 its lower edge, and lies in that free line. It takes no room, so no field and no
-button moves when it arrives or goes. The markup connects the two: the message
-follows the `label` of its control, and the control names it with
-`aria-describedby`. The skins select the pair as `label + [role="alert"]`.
+button moves when it arrives or goes. The message is a `span` after its control's
+`label`. The binding supplies its ID, `aria-errormessage`, and `aria-describedby`.
+The binding appends that ID to an existing description. The skins select the
+message by its element and its relation to the control, as `label + span[id]`.
 
-**The words.** One short sentence that says what to do, with an example when a
-format is asked for. The kind of the problem selects the sentence. The control
-reports the kind itself, through its validity state: the general sentence is a
-`span`, and each specific sentence is a `data` element whose `value` is the name
-of that state. Without a match the general sentence stays.
+**The messages.** One short sentence says what to do, with an example when a
+format is required. Each schema check has a message annotation with an issue key.
+`FieldError` selects that key from a message record, or selects its required
+`default` when the record has no matching key. A single message works for every
+issue. The schema selects the correction. CSS does not inspect browser validity.
 
-| Field              | Kind (validity state)      | en-US                                           | pt-BR                                       |
-| ------------------ | -------------------------- | ----------------------------------------------- | ------------------------------------------- |
-| Username, password | empty                      | This field is required.                         | Este campo é obrigatório.                   |
-| Title              | empty, or only spaces      | Enter a title.                                  | Informe um título.                          |
-| Category           | none chosen                | Choose a category.                              | Escolha uma categoria.                      |
-| Price              | empty (`valueMissing`)     | Enter a price.                                  | Informe um preço.                           |
-| Price              | not a number (`badInput`)  | Use digits for the price, for example 19.99.    | Use algarismos no preço, por exemplo 19,99. |
-| Price              | zero or less               | Enter a price above zero.                       | Informe um preço maior que zero.            |
-| Stock              | empty (`valueMissing`)     | Enter a stock count.                            | Informe o estoque.                          |
-| Stock              | not a number (`badInput`)  | Use digits for the stock count, for example 12. | Use algarismos no estoque, por exemplo 12.  |
-| Stock              | less than zero             | Enter a stock count of zero or more.            | Informe um estoque igual ou maior que zero. |
-| Change, in percent | zero, or empty             | The change must be more than 0%.                | (as translated)                             |
-| Change, in percent | a decrease of 100% or more | A decrease must be less than 100%.              | (as translated)                             |
-| Change, in percent | an increase above 500%     | An increase cannot be more than 500%.           | (as translated)                             |
+| Field              | Issue key        | en-US                                           | pt-BR                                          |
+| ------------------ | ---------------- | ----------------------------------------------- | ---------------------------------------------- |
+| Username           | missing          | Enter your username.                            | Informe seu nome de usuário.                   |
+| Password           | missing          | Enter your password.                            | Informe sua senha.                             |
+| Title              | missing          | Enter a title.                                  | Informe um título.                             |
+| Category           | missing          | Choose a category.                              | Escolha uma categoria.                         |
+| Price              | missing          | Enter a price.                                  | Informe um preço.                              |
+| Price              | number           | Use digits for the price, for example 19.99.    | Use algarismos no preço, por exemplo 19,99.    |
+| Price              | range            | Enter a price above zero.                       | Informe um preço maior que zero.               |
+| Stock              | missing          | Enter a stock count.                            | Informe o estoque.                             |
+| Stock              | number           | Use digits for the stock count, for example 12. | Use algarismos no estoque, por exemplo 12.     |
+| Stock              | range            | Enter a stock count of zero or more.            | Informe um estoque igual ou maior que zero.    |
+| Stock              | integer          | Enter a whole stock count, for example 12.      | Informe um estoque inteiro, por exemplo 12.    |
+| Change, in percent | missing          | Enter a percentage.                             | Informe uma porcentagem.                       |
+| Change, in percent | number           | Use digits for the percentage, for example 10.  | Use algarismos na porcentagem, por exemplo 10. |
+| Change, in percent | none             | The change must be more than 0%.                | (as translated)                                |
+| Change, in percent | decreaseTooLarge | A decrease must be less than 100%.              | (as translated)                                |
+| Change, in percent | increaseTooLarge | An increase cannot be more than 500%.           | (as translated)                                |
 
-The native constraints of a control say the same as the schema of its form
-(`required`, `pattern`, `min`, `step`), so the browser and the schema do not
-disagree. The form keeps `noValidate`: the browser reports the state, and the
-form shows the message.
+The form keeps `noValidate`. Native constraints express input affordances, and
+the schema owns validation. Stock uses `step="1"` and rejects fractional counts.
+A native number control's `badInput` signal reaches the schema as `NaN`, so an
+empty value and a malformed number receive different messages.
 
-**The invalid control.** A red edge of 2px (`--danger`), and nothing else: no
+**The invalid control.** The binding sets `aria-invalid="true"`. The skins select
+that attribute. A red edge of 2px (`--danger`), and nothing else: no
 tint, no icon. The label keeps its colour. The message is caption size, weight
 500, `--danger`, 5.2:1 or more on the sheet.
 
 **After a submit.** React Hook Form moves the focus to the first control with a
-problem. The focus line is ink, 2px off the red edge, so both read.
+problem. The message has no alert role. The focused control supplies its message
+to the screen reader. The focus line is ink, 2px off the red edge, so both read.
 
 **Motion.** A message is drawn out of the lower edge of its control: a clip that
 opens downward with 6px of travel, in `--door-in` on `--ease-arrive`. When its

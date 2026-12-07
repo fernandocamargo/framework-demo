@@ -2,7 +2,7 @@ import type { QueryFilters, QueryKey } from "@tanstack/query-core";
 import { hashKey } from "@tanstack/query-core";
 import { useMutation } from "@tanstack/react-query";
 
-import { markFailure } from "./errors";
+import { markFailure, toError } from "./errors";
 import { queries } from "./queries";
 import type {
   WriteChange as Change,
@@ -153,18 +153,26 @@ export const invoke = <Parameters extends unknown[], Answer>(
   ...parameters: Parameters
 ) => mutate(parameters).catch(markFailure.bind(undefined, "write"));
 
-export const call = <Parameters extends unknown[], Answer>(
+export const call = async <Parameters extends unknown[], Answer>(
   operation: (...parameters: Parameters) => Promise<Answer>,
   parameters: Parameters,
-) => operation(...parameters);
+) => {
+  try {
+    return await operation(...parameters);
+  } catch (cause) {
+    throw toError(cause);
+  }
+};
 
 export const useWrite = <Parameters extends unknown[], Answer>(
   operation: (...parameters: Parameters) => Promise<Answer>,
   { reads }: { reads: readonly Read<Parameters>[] },
   locations: readonly Location[],
+  inline = false,
 ) => {
   const { mutateAsync } = useMutation<Answer, Error, Parameters, Kept[]>(
     {
+      meta: { frameworkInline: inline },
       mutationFn: (call<Parameters, Answer>).bind(undefined, operation),
       onError: rollback,
       onMutate: (prepare<Parameters>).bind(undefined, reads, locations),

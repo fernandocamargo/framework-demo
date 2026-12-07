@@ -13,7 +13,7 @@ export const defaults = {
   category: "lighting",
   description: " A lamp. ",
   price: "12.345",
-  stock: "2.9",
+  stock: "2",
   title: " A lamp ",
 };
 
@@ -37,6 +37,10 @@ export function verifyValidation() {
     { price: "" },
     { stock: "-1" },
     { stock: "" },
+    { stock: "2.9" },
+    { stock: "NaN" },
+    { price: "NaN" },
+    { price: "Infinity" },
   ]) {
     expect(() => decode({ ...defaults, ...changes })).toThrow(/./);
   }
@@ -91,3 +95,29 @@ test(
 test("defaults follow the product values", verifySeeding);
 
 test("an invalid title blocks the save operation", verifyNoRequest);
+
+export async function verifyKeys() {
+  const resolver = effectTsResolver(schema);
+
+  for (const [field, value, key] of [
+    ["title", " ", "missing"],
+    ["category", "", "missing"],
+    ["price", "", "missing"],
+    ["price", "NaN", "number"],
+    ["price", "0", "range"],
+    ["stock", "", "missing"],
+    ["stock", "NaN", "number"],
+    ["stock", "-1", "range"],
+    ["stock", "1.5", "integer"],
+  ] as const) {
+    const result = await resolver({ ...defaults, [field]: value }, undefined, {
+      fields: {},
+      shouldUseNativeValidation: false,
+    });
+
+    expect(result.errors[field]?.message).toBe(key);
+    expect(result.values).toEqual({});
+  }
+}
+
+test("every editor problem retains its schema annotation key", verifyKeys);

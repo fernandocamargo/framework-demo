@@ -1,7 +1,7 @@
 import type { Schema } from "effect";
 import { Predicate } from "effect";
-import type { ReactNode } from "react";
-import { createElement, useSyncExternalStore } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { createElement, isValidElement, useSyncExternalStore } from "react";
 import type {
   FieldPath,
   FieldValues,
@@ -10,7 +10,7 @@ import type {
 } from "react-hook-form";
 import { useForm } from "react-hook-form";
 
-import type { Control, Field } from "./types.ts";
+import type { Control, Field, FieldMessages, NativeChange } from "./types.ts";
 
 export type {
   Control,
@@ -18,6 +18,7 @@ export type {
   Fields,
   Form,
   FormFromSchema,
+  FormOptions,
   InitialValues,
   NativeField,
 } from "./types.ts";
@@ -80,12 +81,15 @@ export const descend = (
 
 export const pair = <Input extends FieldValues, Output>(
   form: Control<Input, Output>,
+  identifier: string,
   name: FieldPath<Input>,
 ): [string, Field<Input, FieldPath<Input>, Output>] => {
   return [
     name,
     {
+      change: (change<Input, Output>).bind(undefined, form, name),
       form,
+      id: `${identifier}-${name}-error`,
       name,
       read: (read<Input, Output>).bind(undefined, form, name),
       subscribe: (subscribe<Input, Output>).bind(undefined, form, name),
@@ -96,9 +100,10 @@ export const pair = <Input extends FieldValues, Output>(
 export const bind = <Input extends FieldValues, Output>(
   form: Control<Input, Output>,
   defaults: Input,
+  identifier = "form",
 ) => ({
   fields: Object.fromEntries(
-    list(defaults).map((pair<Input, Output>).bind(undefined, form)),
+    list(defaults).map((pair<Input, Output>).bind(undefined, form, identifier)),
   ),
   submit: form.handleSubmit,
 });
@@ -113,23 +118,25 @@ export const subscribe = <Input extends FieldValues, Output>(
 export const read = <Input extends FieldValues, Output>(
   form: Control<Input, Output>,
   name: FieldPath<Input>,
-) => Boolean(form.getFieldState(name).error);
+) => {
+  const error = form.getFieldState(name).error;
 
-export const clear = () => false;
+  return error ? (error.message ?? error.type) : undefined;
+};
+
+export const clear = () => undefined;
 
 export const FieldError = <Input extends FieldValues, Output>({
   children,
-  field: { read, subscribe },
-  id,
+  field: { id, read, subscribe },
 }: {
-  children: ReactNode;
+  children: FieldMessages | ReactNode;
   field: Field<Input, FieldPath<Input>, Output>;
-  id?: string;
 }) => {
-  const invalid = useSyncExternalStore(subscribe, read, clear);
+  const issue = useSyncExternalStore(subscribe, read, clear);
 
-  return invalid
-    ? createElement("span", { id, role: "alert" }, children)
+  return issue !== undefined
+    ? createElement("span", { id }, select(children, issue))
     : null;
 };
 
@@ -138,3 +145,60 @@ export const initialize = <Inputs, Values extends FieldValues>(
   defaults: ((inputs: Inputs) => Values) | Values,
   inputs: Inputs,
 ): Values => (typeof defaults === "function" ? defaults(inputs) : defaults);
+
+/** The resolver preserves the schema's message annotation as the issue key. */
+export const isMessages = (
+  messages: FieldMessages | ReactNode,
+): messages is FieldMessages =>
+  Predicate.hasProperty(messages, "default") && !isValidElement(messages);
+
+export const select = (
+  messages: FieldMessages | ReactNode,
+  issue: string,
+): ReactNode =>
+  isMessages(messages)
+    ? Object.hasOwn(messages, issue)
+      ? (messages[issue] ?? messages.default)
+      : messages.default
+    : messages;
+
+/** Each native binding observes only its own issue. RHF owns the registration ref. */
+export const RenderControl = <Input extends FieldValues, Output>({
+  "aria-describedby": describedBy,
+  field: { change: onChange, form, id, name, read, subscribe },
+  tag,
+  ...properties
+}: ComponentPropsWithoutRef<"input" | "select" | "textarea"> & {
+  field: Field<Input, FieldPath<Input>, Output>;
+  tag: "input" | "select" | "textarea";
+}) => {
+  const issue = useSyncExternalStore(subscribe, read, clear);
+  const invalid = issue !== undefined;
+
+  return createElement(tag, {
+    ...properties,
+    ...form.register(name),
+    "aria-describedby": invalid
+      ? [describedBy, id].filter(Boolean).join(" ")
+      : describedBy,
+    "aria-errormessage": invalid ? id : undefined,
+    "aria-invalid": invalid,
+    onBlur: onChange,
+    onChange,
+  });
+};
+
+/** Number inputs expose an empty value for both missing and malformed input. */
+export const change = <Input extends FieldValues, Output>(
+  form: Control<Input, Output>,
+  name: FieldPath<Input>,
+  event: NativeChange,
+) =>
+  form.register(name)[event.type === "blur" ? "onBlur" : "onChange"](
+    event.target.validity.badInput
+      ? {
+          target: { name: event.target.name, value: "NaN" },
+          type: event.type,
+        }
+      : event,
+  );

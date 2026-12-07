@@ -32,8 +32,12 @@ export default {
   },
   problems: {
     decreaseTooLarge: "A decrease must be less than 100%.",
+    default: "Enter a change above 0% within the allowed range.",
+    direction: "Choose increase or decrease.",
     increaseTooLarge: "An increase cannot be more than 500%.",
+    missing: "Enter a percentage.",
     none: "The change must be more than 0%.",
+    number: "Use digits for the percentage, for example 10.",
   },
   preview: {
     after: "After",

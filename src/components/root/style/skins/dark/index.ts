@@ -336,14 +336,13 @@ export default () => css`
     opacity: 1;
   }
   /* A control with a problem has a red edge of 2px. Its message stands directly after its label. */
-  :is(input, select, textarea)[aria-invalid="true"],
-  :where(label:has(+ [role="alert"])) > :is(input, select, textarea) {
+  :is(input, select, textarea)[aria-invalid="true"] {
     border-color: var(--danger);
     box-shadow: inset 0 0 0 1px var(--danger);
   }
   /* The message of a field: one caption line in red, drawn out of the lower edge of its control.
      Each form gives it the cell of its control, so nothing under it moves. */
-  label + [role="alert"] {
+  label:has(> [aria-invalid="true"]) + span[id] {
     display: block;
     margin: 0;
     padding: 0;
@@ -361,29 +360,8 @@ export default () => css`
       translate: 0 -6px;
     }
   }
-  label + [role="alert"]::before {
+  label:has(> [aria-invalid="true"]) + span[id]::before {
     content: none;
-  }
-  /* The words follow the kind of the problem, which the control itself reports (its validity state).
-     Without a match, the general sentence stays. */
-  label + [role="alert"] > data {
-    display: none;
-    font: inherit;
-    letter-spacing: 0;
-  }
-  label:has(:placeholder-shown) + [role="alert"] > data[value="valueMissing"],
-  label:has(:invalid:not(:placeholder-shown, :out-of-range))
-    + [role="alert"]
-    > data[value="badInput"] {
-    display: inline;
-  }
-  label:has(:placeholder-shown)
-    + [role="alert"]:has(> data[value="valueMissing"])
-    > span,
-  label:has(:invalid:not(:placeholder-shown, :out-of-range))
-    + [role="alert"]:has(> data[value="badInput"])
-    > span {
-    display: none;
   }
   :where(label, legend) {
     color: var(--dim);

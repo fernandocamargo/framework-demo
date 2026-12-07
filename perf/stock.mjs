@@ -8,13 +8,24 @@ export const inspect = async (page) =>
     await page.getByRole("article").getByRole("listitem").first().textContent()
   ).includes("Lamp A");
 
-export const darken = (page) =>
-  page.getByRole("button", { exact: true, name: "dark" }).click();
+/** The skins and languages sit in the footer's preferences popover, which the platform opens. */
+export const openPreferences = (page) =>
+  page.getByRole("button", { name: /^(Preferences|Preferências):/ }).click();
 
-/** Whether one settings button is pressed: the settings show a group for the locale and one for the skin. */
+export const darken = async (page) => {
+  await openPreferences(page);
+  await page.getByRole("button", { exact: true, name: "dark" }).click();
+};
+
+/** Whether one settings button is pressed: the settings show a group for the locale and one for the skin. The popover may be closed, so hidden buttons count. */
 export const isPressed = async (page, name) =>
   (await page
-    .getByRole("button", { exact: true, name, pressed: true })
+    .getByRole("button", {
+      exact: true,
+      includeHidden: true,
+      name,
+      pressed: true,
+    })
     .count()) === 1;
 
 export const inspectSkin = async (page, locale = "en-US", skin = "dark") =>

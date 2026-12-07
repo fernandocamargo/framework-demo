@@ -88,15 +88,14 @@ import {
 import { planRegistry } from "./registry.ts";
 import { carry } from "./routes.ts";
 import {
-  callAsync,
   enhanceOperations,
   enhanceService,
   enhanceStatechart,
-  entryAsync,
   importAsync,
   operationsOf,
   prepareRead,
   provideRead,
+  readNames as readSelectedNames,
 } from "./services.ts";
 import { declareState } from "./store.ts";
 import type {
@@ -1576,6 +1575,7 @@ function inlineLayerAst(
   }: LayerInputs,
   alias: Alias,
   layer = "render",
+  shownFailures: readonly string[] = [],
 ) {
   const local = (name: string) => identifier(alias(name));
 
@@ -1726,14 +1726,23 @@ function inlineLayerAst(
 
   if (handlers)
     body.push(
-      declaration("handled", call(local("useCreateHandlers"), layered([]))),
+      declaration(
+        "handled",
+        call(
+          local("useCreateHandlers"),
+          layered([]),
+          ts.factory.createArrayLiteralExpression(shownFailures.map(string)),
+        ),
+      ),
       declaration("handlers", property(local("handled"), "handlers")),
       declaration("pending", property(local("handled"), "pending")),
+      declaration("failed", property(local("handled"), "failed")),
     );
   else
     body.push(
       declaration("handlers", object([])),
       declaration("pending", object([])),
+      declaration("failed", object([])),
     );
 
   if (shortcutsFile && layer === "render") {
@@ -1802,6 +1811,7 @@ function inlineLayerAst(
     value: layered([
       ...(opaque || bindings.includes("handlers") ? ["handlers"] : []),
       ...(opaque || bindings.includes("pending") ? ["pending"] : []),
+      ...(opaque || bindings.includes("failed") ? ["failed"] : []),
     ]),
   };
 }
@@ -2596,7 +2606,14 @@ export function transformComponentIdentity(
       return local;
     };
 
-    const plan = inlineLayerAst(bindings, alias, layer);
+    const selectedFailures = readSelectedNames(name, "failed");
+
+    const shownFailures =
+      bindings.names.includes("failed") && !selectedFailures.length
+        ? ["*"]
+        : selectedFailures;
+
+    const plan = inlineLayerAst(bindings, alias, layer, shownFailures);
 
     const top = ast.body.find(hasNoDirective);
 
@@ -2702,7 +2719,7 @@ export function enhanceHandlers(code: string, file: string, source = code) {
   const runtime = path.resolve(import.meta.dirname, "../runtime/handlers.ts");
 
   edits.append(
-    `\nimport { useHandler as useFrameworkHandler } from ${JSON.stringify(runtime)};\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given) {\n${names.map(callAsync).join("\n")}\n  const injected = { ...given${operations ? `, async: { ${names.map(entryAsync).join(", ")} }` : ""} };\n${bindings.map(transitionHandler.bind(undefined, charted)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
+    `\nimport { useHandler as useFrameworkHandler } from ${JSON.stringify(runtime)};\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given, shownFailures = []) {\n${bindings.map(prepareHandler.bind(undefined, source, file, charted)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} }, failed: { ${bindings.map(failedEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
   );
 
   return {
@@ -3660,11 +3677,34 @@ export {
   readStyleScope,
 };
 
-export const transitionHandler = (
+export const prepareHandler = (
+  code: string,
+  file: string,
   charted: boolean,
   [name, local]: [string, string],
-) =>
-  `  const [handler_${name}, pending_${name}] = useFrameworkHandler(${local}(injected), ${charted});`;
+) => {
+  const operations = operationsOf(code, file, { name })?.names ?? [];
+  const inline = `inline_${name}`;
+
+  return [
+    `  const ${inline} = shownFailures.includes("*") || shownFailures.includes(${JSON.stringify(name)});`,
+    ...operations.map(prepareHandlerOperation.bind(undefined, name, inline)),
+    `  const injected_${name} = { ...given${operations.length ? `, async: { ${operations.map(handlerOperationEntry.bind(undefined, name)).join(", ")} }` : ""} };`,
+    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline});`,
+  ].join("\n");
+};
+
+export const prepareHandlerOperation = (
+  handler: string,
+  inline: string,
+  name: string,
+) => `  const frameworkAsync_${handler}_${name} = useAsync_${name}(${inline});`;
+
+export const handlerOperationEntry = (handler: string, name: string) =>
+  `${JSON.stringify(name)}: frameworkAsync_${handler}_${name}`;
+
+export const failedEntry = ([name]: [string, string]) =>
+  `${JSON.stringify(name)}: failed_${name}`;
 
 export const handlerEntry = ([name]: [string, string]) =>
   `${JSON.stringify(name)}: handler_${name}`;

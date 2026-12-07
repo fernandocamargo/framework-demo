@@ -236,7 +236,7 @@ export const ignore = () => undefined;
 
 export const subscribe = () => ignore;
 
-export const isInvalid = () => false;
+export const isInvalid = () => undefined;
 
 export const start = () =>
   createFormControl({
@@ -247,7 +247,14 @@ export const start = () =>
 export const field = <Name extends keyof typeof defaults>(
   form: ReturnType<typeof start>,
   name: Name,
-) => ({ form, name, read: isInvalid, subscribe });
+) => ({
+  change: form.register(name).onChange,
+  form,
+  id: `${name}-error`,
+  name,
+  read: isInvalid,
+  subscribe,
+});
 
 export const connect = (form: ReturnType<typeof start>) => ({
   fields: {
@@ -290,12 +297,17 @@ export const messages = {
   loading: "Reading the product…",
   problems: {
     category: "Choose a category.",
-    price: "Enter a price above zero.",
-    priceMissing: "Enter a price.",
-    priceNumber: "Use digits for the price, for example 19.99.",
-    stock: "Enter a stock count of zero or more.",
-    stockMissing: "Enter a stock count.",
-    stockNumber: "Use digits for the stock count, for example 12.",
+    price: {
+      default: "Enter a price above zero.",
+      missing: "Enter a price.",
+      number: "Use digits for the price, for example 19.99.",
+    },
+    stock: {
+      default: "Enter a stock count of zero or more.",
+      integer: "Enter a whole stock count, for example 12.",
+      missing: "Enter a stock count.",
+      number: "Use digits for the stock count, for example 12.",
+    },
     title: "Enter a title.",
   },
   readOnly: "You do not have permission to change this product.",

@@ -20,6 +20,7 @@ import {
   object,
   printer,
   property,
+  reserveName,
 } from "./index.ts";
 import type { Alias, LayerInputs } from "./types.ts";
 
@@ -39,6 +40,7 @@ export const prepare = (
             ["createElement", alias("createFormElement")],
             ["Fragment", alias("FormFragment")],
             ["useState", alias("useState")],
+            ["useId", alias("useFormId")],
           ],
         }),
         importStatement(path.join(path.dirname(options.runtime), "forms.ts"), {
@@ -64,7 +66,8 @@ export const prepare = (
   const entries: ts.PropertyAssignment[] = [];
   const mounts: ts.Expression[] = [];
 
-  for (const { defaults, name, schema } of forms) {
+  for (const { defaults, name, options: formOptions, schema } of forms) {
+    const identifierOfForm = alias(`formId_${name}`);
     const seed = alias(`formDefaults_${name}`);
     const values = alias(`formValues_${name}`);
     const factory = isFactory(defaults);
@@ -81,6 +84,13 @@ export const prepare = (
         true,
       ),
     );
+
+    if (formOptions)
+      setup.push(
+        importStatement(formOptions, {
+          defaultName: alias(`formChoices_${name}`),
+        }),
+      );
 
     if (factory) {
       body.push(
@@ -112,9 +122,17 @@ export const prepare = (
     }
 
     body.push(
+      constant(identifierOfForm, call(identifier(alias("useFormId")))),
       constant(
         configuration,
         object([
+          ...(formOptions
+            ? [
+                ts.factory.createSpreadAssignment(
+                  identifier(alias(`formChoices_${name}`)),
+                ),
+              ]
+            : []),
           assignment("defaultValues", identifier(factory ? values : seed)),
           assignment("shouldUnregister", ts.factory.createTrue()),
           assignment(
@@ -147,6 +165,7 @@ export const prepare = (
             identifier("undefined"),
             identifier(form),
             identifier(factory ? values : seed),
+            identifier(identifierOfForm),
           ),
         ),
       ),
@@ -287,7 +306,7 @@ export const describe = (source: ts.SourceFile, node: ts.Node) => {
   const name = bindings.read(marker)?.text;
 
   return {
-    expression: `${name}.form.register(${name}.name)`,
+    expression: `tag="${node.tagName.getText(source)}" field={${name}}`,
     marker,
     name,
     node,
@@ -316,19 +335,30 @@ export const append = (
 export const lower = (
   edits: MagicString,
   source: ts.SourceFile,
+  control: string,
   node: ts.Node,
 ): void => {
   const selected = describe(source, node);
 
   if (selected) {
-    edits.remove(selected.marker.getStart(source), selected.marker.end);
-    edits.appendLeft(
-      selected.node.attributes.end,
-      ` {...${selected.expression}}`,
+    edits.overwrite(
+      selected.node.tagName.getStart(source),
+      selected.node.tagName.end,
+      control,
     );
+    edits.appendLeft(selected.node.attributes.end, ` ${selected.expression}`);
+    edits.remove(selected.marker.getStart(source), selected.marker.end);
+
+    if (
+      ts.isJsxOpeningElement(selected.node) &&
+      ts.isJsxElement(selected.node.parent)
+    ) {
+      const closing = selected.node.parent.closingElement.tagName;
+      edits.overwrite(closing.getStart(source), closing.end, control);
+    }
   }
 
-  ts.forEachChild(node, lower.bind(undefined, edits, source));
+  ts.forEachChild(node, lower.bind(undefined, edits, source, control));
 };
 
 export const transform = (root: string, code: string, id: string) => {
@@ -356,7 +386,13 @@ export const transform = (root: string, code: string, id: string) => {
     );
 
   const edits = new MagicString(code);
-  lower(edits, source, source);
+  const control = reserveName(code.match(/\w+/g) ?? [], "FrameworkControl");
+  lower(edits, source, control, source);
+
+  if (edits.hasChanged())
+    edits.prepend(
+      `import { RenderControl as ${control} } from ${JSON.stringify(path.resolve(import.meta.dirname, "../runtime/forms.ts"))};\n`,
+    );
 
   return edits.hasChanged()
     ? {
