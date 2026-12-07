@@ -36,6 +36,8 @@ export default defineConfig({
             use: {
               browserName: "firefox" as const,
               ...executable(process.env.FIREFOX),
+              // Headless Firefox on Linux refuses WebGL, so the live map needs a display there.
+              headless: process.platform !== "linux",
             },
           },
         ]

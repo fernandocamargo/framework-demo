@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { Page, Request, Route, TestInfo } from "@playwright/test";
+import type { Page, Request, Route } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -171,23 +171,21 @@ test(
 export const recordError = (errors: string[], error: Error) =>
   errors.push(error.message);
 
-export const isRoute = (name: string, route: (typeof ROUTES)[number]) =>
-  route.name === name;
+/** Each half keeps a switch between two skins and between both languages, so no test runs long. */
+export const PARTS = [CHOICES.slice(0, 3), CHOICES.slice(3)];
 
 export const checkChoices = async (
-  { page }: { page: Page },
-  information: TestInfo,
+  page: Page,
+  route: (typeof ROUTES)[number],
+  choices: typeof CHOICES,
 ) => {
-  const route = ROUTES.find(isRoute.bind(undefined, information.title));
-
-  if (!route) throw new Error("Missing settings test route");
   const errors: string[] = [];
 
   page.on("pageerror", recordError.bind(undefined, errors));
   await page.goto(route.path);
   await page.evaluate("window.__framework.idle()");
 
-  for (const choice of CHOICES) {
+  for (const choice of choices) {
     await choose(page, choice.locale, choice.skin);
     await verifySheets(page, choice.skin);
     await expect(
@@ -236,7 +234,11 @@ export const checkChoices = async (
   expect(errors).toEqual([]);
 };
 
-for (const route of ROUTES) test(route.name, checkChoices);
+for (const route of ROUTES)
+  for (const [index, choices] of PARTS.entries())
+    test(`${route.name}, part ${index + 1} of ${PARTS.length}`, async ({
+      page,
+    }) => checkChoices(page, route, choices));
 
 // A failure shows the nearest error layer, its folder's or its parents', up to
 // the app's, which the framework provides. Every skin arrives with its module, so a switch
@@ -354,11 +356,11 @@ export const checkMobile = async ({ page }: { page: Page }) => {
   ).toBeVisible();
   await footer.getByRole("button", { name: "Close tools" }).click();
   await expect(footer).toBeHidden();
-
-  for (const skin of SKINS) await checkSkinWidth(page, skin);
 };
 
 export const checkSkinWidth = async (page: Page, skin: string) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/report");
   await choose(page, "en-US", skin);
 
   for (const route of ROUTES) {
@@ -381,7 +383,9 @@ export const checkSkinWidth = async (page: Page, skin: string) => {
   }
 };
 
-test(
-  "each skin contains every page and both dialogs at 390 pixels",
-  checkMobile,
-);
+test("a phone shows the tab bar and opens the tools as a sheet", checkMobile);
+
+for (const skin of SKINS)
+  test(`the ${skin} skin contains every page and both dialogs at 390 pixels`, async ({
+    page,
+  }) => checkSkinWidth(page, skin));
