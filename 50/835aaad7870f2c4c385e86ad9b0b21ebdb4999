@@ -1,0 +1,79 @@
+framework/plugin/providers.test.ts
+  s_1e7f6b22a0f061::t_9b16d751fe32ba 328,332
+framework/plugin/routes.ts
+  s_1e7f6b22a0f061::t_6407b48fd2c170 10,317-321,369,403-407,464,469,479
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_1e7f6b22a0f061::t_81788ce153901e 3562,3571-3573,3575,3579,3591-3628,3630,3636-3639,3641,3651-3654,3657,3660,3663-3668,3670-3671,3678-3692,3695-3696
+  s_1e7f6b22a0f061::t_7a263892444e1c 3631,3635,3640,3642-3650,3655
+  s_1e7f6b22a0f061::t_2550006daf3659 3658
+  s_1e7f6b22a0f061::t_9225efc0874e72 3629,3632-3634,3656,3659,3661-3662,3669,3672-3677,3693-3694
+framework/plugin/index.ts
+  s_1e7f6b22a0f061::t_137396ced37865 1434-1440,2104,2114,2231-2235
+  s_39d33180b4360d::t_20ae289fddee7d 2236
+src/components/root/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_86b937b6b97498 291
+src/components/app/routes/products/components/product-row/render.tsx
+  s_399db9786b92e9::t_f2f89f7520d24d 77
+src/components/root/style/skins/dark/index.ts
+  s_2e1e73c861ea94::t_e1859c9fe03609 291
+framework/runtime/__tests__/storybook.test.ts
+  s_a51641e0d41265::t_8faf6fc3e41ca9 262-277,284
+framework/storybook/router.tsx
+  s_a51641e0d41265::t_d14adf2e6633a3 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "50835aaad7870f2c4c385e86ad9b0b21ebdb4999",
+  "prompts": {},
+  "sessions": {
+    "s_0a6af0b07f3e28": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2527a-273d-7f51-a02a-46c5f86a07f9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_1e7f6b22a0f061": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2526b-e472-79f1-84f2-83e2df4df057",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_399db9786b92e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251ba-ab6e-7cb2-8d1d-0feccd73162e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_39d33180b4360d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2524b-843a-7673-b3cd-107d97a41138",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_a51641e0d41265": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a252cc-9ff4-74d1-96c0-136133523d4e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
