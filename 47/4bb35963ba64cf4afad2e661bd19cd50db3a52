@@ -1,0 +1,23 @@
+framework/runtime/index.ts
+  s_90a509405fccce::t_3f4b772045594a 10-11,22-24
+package.json
+  s_90a509405fccce::t_46367b3042de45 65
+framework/runtime/dialog.tsx
+  s_90a509405fccce::t_15d2cacab23ae9 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "474bb35963ba64cf4afad2e661bd19cd50db3a52",
+  "prompts": {},
+  "sessions": {
+    "s_90a509405fccce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2540e-84da-7742-ac80-d43e996ffc6d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
