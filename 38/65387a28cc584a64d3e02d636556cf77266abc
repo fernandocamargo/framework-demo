@@ -1,0 +1,26 @@
+src/components/app/routes/observatory/components/trams/components/pins/style/skins/dark/index.ts
+  h_13ef50dd902405 14,19-20
+src/components/app/routes/observatory/components/trams/components/pins/style/skins/default/index.ts
+  h_13ef50dd902405 14,19-20
+src/components/app/routes/observatory/i18n.ts
+  h_13ef50dd902405 3
+src/components/app/routes/observatory/i18n/pt-br.json
+  h_13ef50dd902405 3,6
+src/components/app/routes/observatory/placeholder.tsx
+  h_13ef50dd902405 1,4-11
+src/components/app/routes/observatory/style/skins/dark/index.ts
+  h_13ef50dd902405 15-19
+src/components/app/routes/observatory/style/skins/default/index.ts
+  h_13ef50dd902405 15-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3865387a28cc584a64d3e02d636556cf77266abc",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
