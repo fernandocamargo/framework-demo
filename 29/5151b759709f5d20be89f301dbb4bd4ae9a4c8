@@ -1,0 +1,32 @@
+framework/runtime/__tests__/command-dialog.test.tsx
+  h_13ef50dd902405 192,197
+framework/runtime/__tests__/command-loading.test.tsx
+  h_13ef50dd902405 10,112,127,133,140
+framework/runtime/command-bindings.tsx
+  h_13ef50dd902405 12,128-131,139,157,176-196
+framework/runtime/commands.tsx
+  h_13ef50dd902405 1-2,39-40,44,48,51-83
+framework/runtime/interim.ts
+  h_13ef50dd902405 23-29
+src/components/app/components/lab/helpers/content.ts
+  h_13ef50dd902405 21,29-32,35
+src/components/app/components/lab/helpers/panel.ts
+  h_13ef50dd902405 1
+src/components/app/components/tour/helpers/content.ts
+  h_13ef50dd902405 31
+src/components/app/components/tour/helpers/panel.ts
+  h_13ef50dd902405 1
+src/components/app/components/tour/opening.test.tsx
+  h_13ef50dd902405 100-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "295151b759709f5d20be89f301dbb4bd4ae9a4c8",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
