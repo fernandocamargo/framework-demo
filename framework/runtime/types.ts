@@ -616,7 +616,6 @@ export type CommandProps = {
   getContainer: () => HTMLElement | null;
   hotkey?: "?" | "Mod+K";
   label: string;
-  load?: () => Promise<{ default: ComponentType<CommandViewProps> }>;
   searchable?: boolean;
   view: ComponentType<CommandViewProps>;
 };
