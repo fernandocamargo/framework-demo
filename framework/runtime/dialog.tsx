@@ -5,7 +5,10 @@ import { FocusScope } from "react-aria/FocusScope";
 // Keep deferred container focus from replacing the last focused control.
 export const render = ({ children, ...props }: ComponentProps<"section">) => (
   <section {...props}>
-    <FocusScope contain>{children}</FocusScope>
+    <FocusScope contain>
+      {/* Keep the scope's DOM root stable when Suspense replaces its content. */}
+      <div style={{ display: "contents" }}>{children}</div>
+    </FocusScope>
   </section>
 );
 

@@ -7,7 +7,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { Profiler, useState } from "react";
+import { Profiler, Suspense, use, useState } from "react";
 import type { ProfilerOnRenderCallback } from "react";
 import {
   Button,
@@ -64,7 +64,24 @@ export const View = ({
   </Dialog>
 );
 
-export const Fixture = () => {
+export const Route = ({
+  close,
+  ready,
+}: {
+  close: () => void;
+  ready?: Promise<void>;
+}) => {
+  if (ready) use(ready);
+
+  return (
+    <>
+      <Button>Route action</Button>
+      <Button onPress={close}>Close route</Button>
+    </>
+  );
+};
+
+export const Fixture = ({ ready }: { ready?: Promise<void> }) => {
   const [opened, setOpened] = useState(false);
   useHotkeys(
     prepare(
@@ -98,10 +115,12 @@ export const Fixture = () => {
               <ModalOverlay onOpenChange={setOpened} isOpen>
                 <Modal>
                   <Dialog aria-label="Route">
-                    <Button>Route action</Button>
-                    <Button onPress={setOpened.bind(undefined, false)}>
-                      Close route
-                    </Button>
+                    <Suspense fallback={<p>Loading route</p>}>
+                      <Route
+                        close={setOpened.bind(undefined, false)}
+                        ready={ready}
+                      />
+                    </Suspense>
                   </Dialog>
                 </Modal>
               </ModalOverlay>
@@ -197,22 +216,35 @@ export const advance = async () => {
   vi.advanceTimersToNextFrame();
 };
 
-export async function checkLayers() {
+export const settle = async (resolve: () => void, pending: Promise<void>) => {
+  resolve();
+  await pending;
+};
+
+export async function checkLayers(suspended = false) {
   // Keep the dialog's deferred focus request pending until the palette unmounts.
   vi.useFakeTimers({
     toFake: ["requestAnimationFrame", "cancelAnimationFrame"],
   });
-  mount(<Fixture />);
+  const ready = Promise.withResolvers<void>();
+  mount(<Fixture ready={suspended ? ready.promise : undefined} />);
   await act(loadBindings);
   const opener = screen.getByRole("button", { name: "Open route" });
   await act(focus.bind(undefined, opener));
   await act(fireEvent.click.bind(undefined, opener));
+  expect(Boolean(screen.queryByText("Loading route"))).toBe(suspended);
+
+  if (suspended)
+    await act(settle.bind(undefined, ready.resolve, ready.promise));
+
+  expect(screen.queryByText("Loading route")).toBeNull();
 
   const routeOpener = await screen.findByRole("button", {
     name: "Close route",
   });
 
   await act(focus.bind(undefined, routeOpener));
+  verifyRouteFocus();
   fireEvent.keyDown(routeOpener, { ctrlKey: true, key: "k" });
   fireEvent.keyUp(routeOpener, { ctrlKey: true, key: "k" });
   const palette = await screen.findByRole("dialog", { name: "Commands" });
@@ -234,10 +266,11 @@ export async function checkLayers() {
   fireEvent.keyDown(routeOpener, { code: "Escape", key: "Escape" });
   await act(advance);
   await waitFor(verifyPageFocus.bind(undefined, opener));
+  fireEvent.keyUp(document, { code: "Escape", key: "Escape" });
 }
 
-test(
-  "route and palette scopes preserve one-layer Escape, held Escape and both focus returns",
+test.each([false, true])(
+  "route and palette scopes preserve one-layer Escape, held Escape and both focus returns (suspended: %s)",
   checkLayers,
 );
 
