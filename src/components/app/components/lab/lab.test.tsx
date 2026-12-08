@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   act,
   cleanup,
@@ -5,11 +6,21 @@ import {
   render,
   screen,
 } from "@testing-library/react";
+import { Failure } from "framework-typescript-plugin/runtime/failure.ts";
+import { read as readLoader } from "framework-typescript-plugin/runtime/loader.ts";
+import { useFailure } from "framework-typescript-plugin/runtime/route.ts";
 import { store } from "framework-typescript-plugin/runtime/session.ts";
 import { Profiler, Suspense } from "react";
 import type { ProfilerOnRenderCallback } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { MemoryRouter } from "react-router";
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  Outlet,
+  useLocation,
+} from "react-router";
+import type { LoaderFunctionArgs, RouterState } from "react-router";
+import { RouterProvider } from "react-router/dom";
 
 import { people } from "@/clients/dummyjson/auth";
 import Lab from "@/components/app/components/lab";
@@ -172,3 +183,176 @@ test("the lazy nonmodal panel retains its controls and updates the launcher badg
     "750",
   );
 });
+
+export const request = vi.fn<() => Promise<string>>();
+
+export const prepare = (search: string) => ({
+  queryFn: request,
+  queryKey: ["lab-recovery", search],
+  retry: false,
+  staleTime: Infinity,
+});
+
+export const Show = () => {
+  const { search } = useLocation();
+  const { data } = useSuspenseQuery(prepare(search));
+
+  return (
+    <ul aria-label="Products">
+      <li>{data}</li>
+    </ul>
+  );
+};
+
+export const Fail = () => <Failure {...useFailure()} />;
+
+export const hide = () => null;
+
+export const fetch = ({ request: { signal, url } }: LoaderFunctionArgs) =>
+  readLoader(prepare(new URL(url).search), signal);
+
+export const finish = (resolve: () => void, state: RouterState) => {
+  if (state.revalidation === "idle" && state.navigation.state === "idle")
+    resolve();
+};
+
+export const retry = async (
+  scenario: string,
+  router: ReturnType<typeof createMemoryRouter>,
+  completed: Promise<void>,
+) => {
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+  if (scenario === "depart") await router.navigate("/other");
+  await completed;
+};
+
+export const verifyRecovered = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(request).toHaveBeenCalledTimes(3);
+  expect(queries.getQueryState(prepare("?q=lamp").queryKey)?.status).toBe(
+    "success",
+  );
+  expect(screen.getByRole("list", { name: "Products" }).textContent).toBe(
+    "Lamp A",
+  );
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(router.state.location).toMatchObject({
+    hash: "#catalogue",
+    pathname: "/products",
+    search: "?q=lamp",
+    state: { origin: "lab" },
+  });
+  expect(router.state.historyAction).toBe("REPLACE");
+  expect(router.state.preventScrollReset).toBe(true);
+};
+
+export const verifyRefused = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(request).toHaveBeenCalledTimes(3);
+  expect(screen.getByRole("alert")).toBeDefined();
+  expect(router.state.historyAction).toBe("PUSH");
+};
+
+export const verifyDeparted = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(screen.getByText("Other page")).toBeDefined();
+  expect(router.state.location.pathname).toBe("/other");
+  expect(router.state.historyAction).toBe("PUSH");
+};
+
+export async function verifyRecovery(
+  scenario: string,
+  verify: typeof verifyRecovered,
+) {
+  request.mockReset().mockResolvedValue("Lamp A");
+  const completed = Promise.withResolvers<void>();
+  const pending = Promise.withResolvers<string>();
+
+  const router = createMemoryRouter(
+    [
+      {
+        children: [
+          {
+            element: <Show />,
+            errorElement: <Fail />,
+            HydrateFallback: hide,
+            loader: fetch,
+            path: "products",
+          },
+          { element: <p>Other page</p>, path: "other" },
+        ],
+        element: (
+          <>
+            <Suspense fallback={null}>
+              <Lab />
+            </Suspense>
+            <Outlet />
+          </>
+        ),
+      },
+    ],
+    { initialEntries: ["/products"] },
+  );
+
+  const shown = render(
+    <Session>
+      <QueryClientProvider client={queries}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </Session>,
+  );
+
+  try {
+    await screen.findByRole("list", { name: "Products" });
+    fireEvent.click(await screen.findByRole("button", { name: "Network lab" }));
+    fireEvent.click(await screen.findByRole("radio", { name: /^500$/ }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Close the network lab" }),
+    );
+    request.mockRejectedValue(new Error("The server answered 500."));
+    await act(
+      router.navigate.bind(router, "/products?q=lamp#catalogue", {
+        state: { origin: "lab" },
+      }),
+    );
+    await screen.findByRole("button", { name: "Try again" });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Network lab, 1 fault on" }),
+    );
+    fireEvent.click(await screen.findByRole("radio", { name: "As it should" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Close the network lab" }),
+    );
+    expect(screen.queryByRole("complementary")).toBeNull();
+
+    if (scenario === "recover") request.mockResolvedValue("Lamp A");
+
+    if (scenario === "depart") request.mockReturnValue(pending.promise);
+
+    const stop = router.subscribe(finish.bind(undefined, completed.resolve));
+
+    try {
+      await act(retry.bind(undefined, scenario, router, completed.promise));
+      verify(router);
+    } finally {
+      stop();
+    }
+  } finally {
+    pending.resolve("Lamp A");
+    shown.unmount();
+    router.dispose();
+  }
+}
+
+test.each([
+  ["recover", verifyRecovered],
+  ["refuse", verifyRefused],
+  ["depart", verifyDeparted],
+] as const)(
+  "closing the lab then retrying a fast read handles %s",
+  verifyRecovery,
+);
