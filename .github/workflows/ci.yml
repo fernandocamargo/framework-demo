@@ -54,15 +54,16 @@ jobs:
         env:
           NODE_OPTIONS: --test-shard=${{ matrix.shard }}/4
 
-  # The stories as tests: one job for each engine and half of the stories, so that one browser
-  # session holds half of the story frames.
+  # The stories as tests: one job for each engine and a third of the stories, so that one browser
+  # session holds a third of the story frames. With halves, a Chromium session still lost its
+  # browser.
   stories:
     if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit, firefox]
-        shard: [1, 2]
+        shard: [1, 2, 3]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +74,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run stories
-      - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/2
+      - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/3
 
   # The build GitHub Pages serves, with Storybook beside it.
   pages:
