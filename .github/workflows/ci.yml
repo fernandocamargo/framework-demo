@@ -152,6 +152,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run perf:gate
+      # A failed gate keeps each scenario's runs and render cycles, so a render that only CI
+      # throws away can be read afterwards.
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders
+          path: perf/out/
+          retention-days: 14
 
   dead-code:
     permissions:
