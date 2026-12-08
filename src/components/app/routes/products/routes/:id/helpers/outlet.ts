@@ -15,9 +15,3 @@ export const provide = (
     { value: { ...context, outlet: createElement(Fragment, null, children) } },
     render(intent),
   );
-
-export const connect = (children: ReactNode, intent: EventTarget) => {
-  const properties = { children: provide.bind(undefined, children, intent) };
-
-  return createElement(RouteContext.Consumer, properties);
-};

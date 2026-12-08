@@ -118,23 +118,12 @@ export default () => css`
   &:is(:hover, :focus-within)
     [itemprop="offers"]
     > div
-    > button:is([data-hovered], :hover):not([data-pending], [data-disabled]) {
+    > button:is([data-hovered], :hover) {
     background: var(--ink);
     color: var(--sheet);
   }
   [itemprop="offers"] > div > button:is([data-disabled], :disabled) {
     border-style: dashed;
-  }
-  [itemprop="offers"] > div > button[aria-busy="true"] {
-    border-color: var(--line);
-    background: var(--paper-3);
-    color: var(--ink);
-    translate: none;
-  }
-  [itemprop="offers"] > div > button[data-disabled] {
-    border-color: var(--line);
-    background: transparent;
-    color: var(--dim);
   }
   [itemprop="price"] {
     grid-area: price;

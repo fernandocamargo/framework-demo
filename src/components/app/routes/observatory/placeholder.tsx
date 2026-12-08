@@ -1,14 +1,13 @@
-export default ({ className, i18n: { loading, seismic, title, trams } }) => (
+export default ({ className, i18n: { loading, title } }) => (
   <section className={className} aria-busy="true">
     <h2>{title}</h2>
-    <output>{loading}</output>
-    <section>
-      <h3>{trams}</h3>
-      <figure aria-hidden="true" />
-    </section>
-    <section>
-      <h3>{seismic}</h3>
-      <figure aria-hidden="true" />
-    </section>
+    <p>{loading}</p>
+    <ul aria-hidden="true">
+      <li />
+      <li />
+      <li />
+      <li />
+      <li />
+    </ul>
   </section>
 );

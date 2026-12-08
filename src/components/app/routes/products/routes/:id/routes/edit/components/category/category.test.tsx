@@ -42,8 +42,7 @@ export async function verifyIsolation() {
       </Session>
     </QueryClientProvider>,
   );
-  const select = await screen.findByDisplayValue("Lighting");
-  expect(select).toBe(screen.getByRole("combobox", { name: "Category" }));
+  const select = await screen.findByRole("combobox", { name: "Category" });
 
   expect(select).toHaveProperty("value", "lighting");
   expect(select.closest("form")).not.toBeNull();

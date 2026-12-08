@@ -281,7 +281,7 @@ test("a route that cannot be fetched shows an error layer, never a blank page", 
 export const isMapsModule = (file: string) =>
   file.endsWith(".js") &&
   readFileSync(path.resolve("dist/assets", file), "utf8").includes(
-    "Reading station picks",
+    "Seismic observatory",
   );
 
 export const refuse = (route: Route) => route.abort("connectionrefused");

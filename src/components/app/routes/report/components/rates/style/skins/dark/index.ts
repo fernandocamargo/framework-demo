@@ -190,11 +190,4 @@ export default () => css`
   &:not([itemscope]) {
     align-content: start;
   }
-  > [role="group"] {
-    margin-inline: calc(var(--gutter) * -1);
-    overflow: auto;
-  }
-  &[aria-busy="true"] tbody td {
-    block-size: 49px;
-  }
 `;

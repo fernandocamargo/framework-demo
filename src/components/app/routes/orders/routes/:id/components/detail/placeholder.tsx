@@ -1,19 +1,14 @@
 import { Button, Heading } from "react-aria-components";
 
-export default ({ className, i18n: { close, kind, loading } }) => (
-  <article className={className} aria-busy="true">
+export default ({ i18n: { close, loading } }) => (
+  <>
     <header>
-      <Heading slot="title">{kind}</Heading>
+      <Heading slot="title">{loading}</Heading>
       <Button aria-label={close} slot="close">
         <span aria-hidden="true">×</span>
         {close}
       </Button>
     </header>
-    <output>{loading}</output>
-    <ol aria-hidden="true">
-      <li />
-      <li />
-      <li />
-    </ol>
-  </article>
+    <output aria-busy="true">{loading}</output>
+  </>
 );

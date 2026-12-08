@@ -1,6 +1,6 @@
-export default ({ className, i18n: { caption } }) => (
+export default ({ className, i18n: { loading } }) => (
   <figure className={className} aria-busy="true">
-    <figcaption>{caption}</figcaption>
-    <div aria-hidden="true" />
+    <figcaption>{loading}</figcaption>
+    <ol aria-hidden="true" />
   </figure>
 );

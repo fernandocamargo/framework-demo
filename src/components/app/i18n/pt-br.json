@@ -12,7 +12,5 @@
   "components/app/close": "Fechar ferramentas",
   "components/app/more": "Mais",
   "components/app/tools": "Ferramentas",
-  "components/app/failed/title": "Não foi possível iniciar a página.",
-  "components/app/longWait": "Isso demora mais que o normal.",
-  "components/app/slow": "A conexão está lenta. A página aparece aqui quando chegar."
+  "components/app/failed/title": "Não foi possível iniciar a página."
 }

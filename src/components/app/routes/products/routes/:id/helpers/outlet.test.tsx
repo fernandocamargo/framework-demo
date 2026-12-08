@@ -7,7 +7,7 @@ import {
 } from "react-router";
 
 import { create } from "@/components/app/components/modal/helpers/intent";
-import { connect } from "@/components/app/routes/products/routes/:id/helpers/outlet";
+import { connect } from "@/components/app/routes/products/routes/:id/routes/edit/stage";
 
 export const Read = ({ intent }: { intent: EventTarget }) => {
   const context = useOutletContext<EventTarget>();

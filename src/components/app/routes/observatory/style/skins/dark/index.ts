@@ -12,19 +12,15 @@ export default () => css`
     line-height: 1;
     letter-spacing: -0.045em;
   }
-
+  &[aria-busy="true"] > p {
+    margin-block: -20px 32px;
+    color: var(--dim);
+    font: 400 var(--type-caption) / 16px var(--mono);
+  }
   &[aria-busy="true"] > ul[aria-hidden="true"] {
     margin-inline: calc(var(--gutter) * -1);
   }
   &:not([itemscope]) {
     align-content: start;
-  }
-  &[aria-busy="true"] > section > figure {
-    aspect-ratio: 2;
-    margin-block: 12px 32px;
-    border: 1px solid var(--line);
-  }
-  &[aria-busy="true"] > section > h3 {
-    margin-block-start: 32px;
   }
 `;

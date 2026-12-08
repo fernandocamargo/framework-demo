@@ -54,8 +54,4 @@ export default () => css`
   &[aria-busy="true"] ol {
     background: var(--placeholder);
   }
-  &[aria-busy="true"] > div {
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--border-strong);
-  }
 `;

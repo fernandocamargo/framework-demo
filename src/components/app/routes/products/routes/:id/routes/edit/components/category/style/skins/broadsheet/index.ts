@@ -21,7 +21,4 @@ export default () => css`
       serif;
     color: var(--text);
   }
-  &[aria-busy="true"] > output {
-    display: none;
-  }
 `;

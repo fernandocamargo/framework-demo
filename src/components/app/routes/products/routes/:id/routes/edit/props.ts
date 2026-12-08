@@ -3,7 +3,6 @@ import { matches } from "@/components/app/components/modal/helpers/intent";
 import { prepare } from "./helpers/product";
 
 export default ({
-  inert = false,
   intent,
   routes: {
     data,
@@ -13,7 +12,6 @@ export default ({
   },
 }) => ({
   ...prepare(data),
-  inert,
   intent: intent ?? (matches(outletContext) ? outletContext : undefined),
   navigate,
   query: search,

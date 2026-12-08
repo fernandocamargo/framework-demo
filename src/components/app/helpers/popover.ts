@@ -12,8 +12,6 @@ export const dismiss = ({ currentTarget, target }: MouseEvent<HTMLElement>) => {
   if (
     button &&
     !button.hasAttribute("popovertarget") &&
-    !button.hasAttribute("aria-expanded") &&
-    !button.classList.contains("react-aria-Button") &&
     button.closest("[popover]") === currentTarget &&
     currentTarget.matches(":popover-open")
   )

@@ -1,8 +1,7 @@
 {
-  "components/app/routes/products/routes/:id/components/detail/loading": "Lendo o produto…",
+  "components/app/routes/products/routes/:id/components/detail/loading": "Lendo o produto",
   "components/app/routes/products/routes/:id/components/detail/pictures/label": "Fotos",
   "components/app/routes/products/routes/:id/components/detail/pictures/picture": "{title}, foto {index, number}",
   "components/app/routes/products/routes/:id/components/detail/stock": "{level, select, out {Esgotado} low {Restam {count, number}} other {{count, number} em estoque}}",
-  "components/app/routes/products/routes/:id/components/detail/close": "Fechar",
-  "components/app/routes/products/routes/:id/components/detail/title": "Produto"
+  "components/app/routes/products/routes/:id/components/detail/close": "Fechar"
 }

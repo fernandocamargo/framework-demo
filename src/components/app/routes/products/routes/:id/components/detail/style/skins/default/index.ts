@@ -113,18 +113,4 @@ export default () => css`
       padding: 12px 16px 20px;
     }
   }
-  &[aria-busy="true"] {
-    position: relative;
-  }
-  &[aria-busy="true"] > output {
-    position: absolute;
-    inset-block-start: 109px;
-    inset-inline-start: 272px;
-  }
-  @media (width < 48rem) {
-    &[aria-busy="true"] > output {
-      inset-block-start: 347px;
-      inset-inline-start: 16px;
-    }
-  }
 `;

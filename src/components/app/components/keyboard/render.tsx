@@ -11,7 +11,6 @@ export default ({ className, i18n: { label } }) => (
   <Commands
     className={className}
     label={label}
-    load={load}
     getContainer={find}
     hotkey="?"
     view={List}

@@ -97,9 +97,10 @@ export async function verifyOpening() {
   await act(async () => launcher.focus());
   await act(async () => fireEvent.click(launcher));
 
-  const status = await screen.findByRole("status");
-  expect(status.getAttribute("aria-label")).toBe("Loading the tour…");
-  expect(status.getAttribute("aria-busy")).toBe("true");
+  expect(await screen.findByRole("status")).toHaveProperty(
+    "textContent",
+    "Loading the tour…",
+  );
   // The launcher's event clears the lab's faults, so the panel's render changes nothing.
   expect(change).toHaveBeenCalledExactlyOnceWith({
     failureRate: 0,

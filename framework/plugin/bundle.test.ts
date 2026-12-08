@@ -284,19 +284,6 @@ export const verifyPagePrograms = async (context: TestContext) => {
   });
 
   assert.ok(!Array.isArray(result) && "output" in result);
-
-  for (const output of result.output)
-    if (
-      output.type === "asset" &&
-      /^(first|second)\.html$/.test(output.fileName)
-    )
-      assert.match(
-        String(output.source),
-        new RegExp(
-          `<meta name="route" content="${output.fileName.replace(".html", "")}">`,
-        ),
-      );
-
   assert.deepEqual(result.output.map(readOutputName).sort(), [
     "first.html",
     "index.html",

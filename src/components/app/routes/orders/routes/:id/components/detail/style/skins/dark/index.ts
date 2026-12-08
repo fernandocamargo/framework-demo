@@ -46,13 +46,4 @@ export default () => css`
       font-size: 26px;
     }
   }
-  &[aria-busy="true"] > output {
-    display: block;
-    min-block-size: 48px;
-    padding: 14px 24px;
-  }
-  &[aria-busy="true"] > ol > li {
-    block-size: 80px;
-    border-block-end: 1px solid var(--pencil);
-  }
 `;

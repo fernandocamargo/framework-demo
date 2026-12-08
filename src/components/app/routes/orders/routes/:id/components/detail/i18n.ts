@@ -2,8 +2,7 @@
 export default {
   close: "Close",
   items: "Items",
-  kind: "Order",
-  loading: "Reading the order…",
+  loading: "Reading the order",
   quantity: "{quantity, number} ×",
   title: "Order {number}",
   total: "Total",

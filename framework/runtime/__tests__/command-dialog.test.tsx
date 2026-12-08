@@ -189,18 +189,12 @@ export async function checkLoading() {
   await act(loadBindings);
   fireEvent.keyDown(document, { ctrlKey: true, key: "k" });
   fireEvent.keyUp(document, { ctrlKey: true, key: "k" });
-  expect(
-    screen.getByRole("button", { name: "Commands" }).getAttribute("aria-busy"),
-  ).toBe("true");
+  expect(screen.getByRole("status").textContent).toContain("Commands");
   expect(screen.queryByRole("dialog", { name: "Commands" })).toBeNull();
   await act(load);
   expect(await screen.findByRole("button", { name: "Next page" })).toBeTruthy();
   await waitFor(verifyPaletteFocus);
-  expect(
-    screen
-      .getByRole("button", { hidden: true, name: "Commands" })
-      .getAttribute("aria-busy"),
-  ).toBeNull();
+  expect(screen.queryByRole("status")).toBeNull();
 }
 
 test(

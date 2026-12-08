@@ -166,9 +166,4 @@ export default () => css`
       content: none;
     }
   }
-  &[aria-busy="true"] footer > output {
-    margin-inline-end: auto;
-    min-inline-size: 0;
-    flex: 1;
-  }
 `;
