@@ -3,6 +3,7 @@ import { load as loadAccess } from "framework-typescript-plugin/runtime/acl.ts";
 import { read as readAccess } from "framework-typescript-plugin/runtime/loader.ts";
 import { queries } from "framework-typescript-plugin/runtime/queries.ts";
 import { store } from "framework-typescript-plugin/runtime/session.ts";
+import { queryObjects } from "node:v8";
 
 import { people } from "@/clients/dummyjson/auth";
 import { createHttp, HttpError } from "@/helpers/http";
@@ -172,8 +173,12 @@ test("the final access observer aborts the shared profile request", async () => 
   const wire = vi.fn<Wire>().mockReturnValue(pending.promise);
   const controller = new AbortController();
 
+  const readProfile = vi.fn<ReturnType<typeof profile>>(
+    make(profile, connect(wire)),
+  );
+
   const options = {
-    queryFn: loadAccess.bind(undefined, make(profile, connect(wire))),
+    queryFn: loadAccess.bind(undefined, readProfile),
     queryKey: ["auth", "access", "abort"],
     retry: false,
   };
@@ -187,10 +192,14 @@ test("the final access observer aborts the shared profile request", async () => 
   expect(wire.mock.calls[0]?.[0]).toBe("https://example.test/auth/me");
   const signal = wire.mock.calls[0]?.[1].signal;
   expect(signal?.aborted).toBe(false);
+  // Collect the temporary transport Request before the last observer leaves.
+  queryObjects(AbortController);
   controller.abort();
   expect(await result).toContain("AbortError");
   expect(signal?.aborted).toBe(false);
   stop();
+  expect(observer.getCurrentQuery().getObserversCount()).toBe(0);
+  expect(readProfile.mock.calls[0]?.[0]?.aborted).toBe(true);
   expect(signal?.aborted).toBe(true);
   pending.resolve(Response.json(person));
   queries.clear();
