@@ -325,11 +325,11 @@ export const verifyNested = (context: TestContext) => {
   );
   assert.match(
     code,
-    /queries.ensureQueryData\(frameworkRoute0\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id", "components\/app\/routes\/parent\/routes\/:id", false\)/,
+    /queries.ensureQueryData\(frameworkRoute0\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id", "components\/app\/routes\/parent\/routes\/:id"\)/,
   );
   assert.match(
     code,
-    /queries.ensureQueryData\(frameworkRoute1\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id\/routes\/leaf", "components\/app\/routes\/parent\/routes\/:id\/routes\/leaf", false\)/,
+    /queries.ensureQueryData\(frameworkRoute1\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id\/routes\/leaf", "components\/app\/routes\/parent\/routes\/:id\/routes\/leaf"\)/,
   );
   assert.match(
     parent,

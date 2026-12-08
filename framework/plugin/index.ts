@@ -1425,7 +1425,10 @@ function componentModuleAst(input: ComponentInputs) {
     imports.push(
       importStatement(input.aclFile, {
         named: [
-          ["framework:acl", "ProvideAccess"],
+          [
+            input.errorAccess ? "framework:error-acl" : "framework:acl",
+            "ProvideAccess",
+          ],
           ["framework:interim-acl", "ProvideInterimAccess"],
         ],
       }),
@@ -1506,7 +1509,11 @@ function componentModuleAst(input: ComponentInputs) {
             "ErrorFallback",
             call(identifier("lazy"), arrow(dynamicImport(error))),
           )
-        : importStatement(error, { defaultName: "ErrorFallback" }),
+        : input.aclFile && folders.isSplitRoute(options.root, input.dir)
+          ? importStatement(error, {
+              named: [["framework:error", "ErrorFallback"]],
+            })
+          : importStatement(error, { defaultName: "ErrorFallback" }),
     );
   }
 
@@ -1830,6 +1837,7 @@ function boundaryAst(
     children,
     className,
     error,
+    errorAccess,
     errorMessages,
     fallbacks,
     i18n,
@@ -2194,6 +2202,9 @@ function boundaryAst(
       ],
       true,
     ),
+    ...(errorAccess && aclFile
+      ? [expose("WithBoundaries", "framework:error")]
+      : []),
     ...(aclFile
       ? [
           functionOf(
@@ -4001,9 +4012,9 @@ export function inspectComponentModule(
 
   const input = {
     ...bindings,
-    aclFile: isError ? null : bindings.aclFile,
     children: isError ? [] : childrenOf(options, render),
     error,
+    errorAccess: isError,
     errorMessages: Boolean(
       i18n && error && reads.byLayer.error?.includes("i18n"),
     ),

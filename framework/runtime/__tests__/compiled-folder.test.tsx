@@ -3590,13 +3590,15 @@ test(
 );
 
 export async function verifyResolvedFailure(decision: boolean) {
-  const profile = vi.fn<typeof readAccess>(readAccess);
+  const profile = vi
+    .fn<() => Promise<{ role: string }>>()
+    .mockResolvedValue({ role: decision ? "admin" : "guest" });
 
   const Folder = compile(
     "app/routes/protected",
     {
       "../../render.tsx": "export default () => null;",
-      "acl.ts": `export default () => ${decision};`,
+      "acl.ts": 'export default ({ acl: { role } }) => role === "admin";',
       "error.tsx":
         'export default ({ acl: { allowed } }) => <p role="status">{allowed ? "ACL: allowed" : "ACL: refused"}</p>;',
       "render.tsx": 'export default () => { throw Error("Render failed"); };',
@@ -3619,6 +3621,13 @@ export async function verifyResolvedFailure(decision: boolean) {
     decision ? "ACL: allowed" : "ACL: refused",
   );
   expect(profile).toHaveBeenCalledOnce();
+  queries.setQueryData(
+    ["framework", "read", "operation", "services/auth/index.ts", "profile", []],
+    { role: decision ? "guest" : "admin" },
+  );
+  expect(
+    await shown.findByText(decision ? "ACL: refused" : "ACL: allowed"),
+  ).toBeTruthy();
 }
 
 test.each([true, false])(
@@ -3693,4 +3702,75 @@ export async function verifyRoutePermissionFailure(nested: boolean) {
 test.each([false, true])(
   "a route loader refuses an unresolved permission and recovers inline, nested %s",
   verifyRoutePermissionFailure,
+);
+
+export async function verifyAuthorizedReadFailure(nested: boolean) {
+  const trees = Promise.withResolvers<ReactRouter.RouteObject[]>();
+
+  const directory = nested
+    ? "../app/routes/reading/routes/protected"
+    : "../app/routes/reading";
+
+  const profile = vi
+    .fn<() => Promise<{ role: string }>>()
+    .mockResolvedValue({ role: "admin" });
+
+  const read = vi
+    .fn<() => Promise<string>>()
+    .mockRejectedValueOnce(new Error("Route data unavailable"))
+    .mockResolvedValue("answer");
+
+  const layers = { ...splitLayers };
+
+  if (nested) {
+    layers["../app/routes/reading/async.ts"] =
+      "export default async () => null;";
+    layers["../app/routes/reading/render.tsx"] =
+      "export default ({ routes: { outlet } }) => outlet;";
+  }
+
+  compile(
+    "root",
+    {
+      ...layers,
+      [`${directory}/acl.ts`]:
+        'export default ({ acl: { role } }) => role === "admin";',
+      [`${directory}/async.ts`]: splitLayers["../app/routes/reading/async.ts"],
+      [`${directory}/error.tsx`]:
+        'export default ({ acl: { allowed }, resetErrorBoundary }) => <><p role="status">{allowed ? "ACL: allowed" : "ACL: refused"}</p><button onClick={resetErrorBoundary}>Try again</button></>;',
+      [`${directory}/render.tsx`]:
+        splitLayers["../app/routes/reading/render.tsx"],
+    },
+    { auth: profile, read },
+    { routes: trees.resolve },
+  );
+
+  const router = ReactRouter.createMemoryRouter(await trees.promise, {
+    initialEntries: [nested ? "/reading/protected" : "/reading"],
+  });
+
+  const shown = render(
+    <aclRuntime.Acl value={aclRuntime.REFUSED}>
+      <ReactRouter.RouterProvider router={router} />
+    </aclRuntime.Acl>,
+    { onCaughtError: ignoreCaught },
+  );
+
+  try {
+    expect((await shown.findByRole("status")).textContent).toBe("ACL: allowed");
+    expect(profile).toHaveBeenCalledOnce();
+    expect(read).toHaveBeenCalledOnce();
+    fireEvent.click(shown.getByRole("button", { name: "Try again" }));
+    expect(await shown.findByText("Reading:answer")).toBeTruthy();
+    expect(profile).toHaveBeenCalledOnce();
+    expect(read).toHaveBeenCalledTimes(2);
+  } finally {
+    shown.unmount();
+    router.dispose();
+  }
+}
+
+test.each([false, true])(
+  "a route data failure keeps its resolved permission and recovers inline, nested %s",
+  verifyAuthorizedReadFailure,
 );

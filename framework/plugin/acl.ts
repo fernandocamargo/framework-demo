@@ -46,8 +46,11 @@ export const enhance = (
   const names = topLevelNames(code, file);
   const source = reserve(names, "decideAccess");
   const provider = reserve(names, "ProvideAccess");
+  const errorProvider = reserve(names, "ProvideErrorAccess");
   const useAuth = reserve(names, "useAccessAuth");
   const useQuery = reserve(names, "useAccessQuery");
+  const useErrorQuery = reserve(names, "useErrorAccessQuery");
+  const select = reserve(names, "selectErrorAccess");
   const create = reserve(names, "createAccessElement");
   const context = reserve(names, "AccessContext");
   const allowed = reserve(names, "ACCESS_ALLOWED");
@@ -73,7 +76,7 @@ export const enhance = (
   edits.append(`
 export default ${source};
 import { createElement as ${create} } from "react";
-import { useSuspenseQueries as ${useQuery} } from "@tanstack/react-query";
+import { useSuspenseQueries as ${useQuery}, useQuery as ${useErrorQuery} } from "@tanstack/react-query";
 import { ${hookOf(auth)} as ${useAuth} } from ${JSON.stringify(auth.index)};
 import { ${preparationOf(auth)} as prepareAccessAuth } from ${JSON.stringify(auth.index)};
 import { read as readAccess } from ${JSON.stringify(path.join(path.dirname(runtime), "loader.ts"))};
@@ -97,6 +100,18 @@ export function ${provider}({ children }) {
   return ${create}(${context}, { value: allowed ? ${allowed} : ${refused} }, children);
 }
 export { ${provider} as "framework:acl" };
+export function ${select}(permissions, ${flags.keys.length ? "flags, " : ""}data) {
+  return ${source}({ ${flags.keys.length ? "flags, " : ""}acl: permissions(data) });
+}
+// An unsubscribed read preserves the retry request when its error layer unmounts.
+export function ${errorProvider}({ children }) {
+  ${flags.keys.length ? `const flags = ${flags.value};` : ""}
+  const { permissions, profile } = ${useAuth}();
+  const options = { queryKey: [...${JSON.stringify(operationKey(root, auth, "profile"))}, []], queryFn: ${load}.bind(undefined, profile), select: ${select}.bind(undefined, permissions${flags.keys.length ? ", flags" : ""}), enabled: false, subscribed: false, retry: false, staleTime: 1000, refetchOnMount: false };
+  const { data, isSuccess } = ${useErrorQuery}(options);
+  return ${create}(${context}, { value: isSuccess && data ? ${allowed} : ${refused} }, children);
+}
+export { ${errorProvider} as "framework:error-acl" };
 ${mocks ? declareMock(mockPermissions) : ""}
 export function ${interim}({ children }) {
   ${flags.keys.length ? `const flags = ${flags.value};` : ""}

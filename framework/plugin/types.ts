@@ -69,6 +69,7 @@ export type ComponentInputs = {
   className: string;
   dir: string;
   error: null | string;
+  errorAccess?: boolean;
   /** The error layer shows the folder's messages, so it is rendered inside their provider. */
   errorMessages: boolean;
   fallbacks: boolean;
@@ -92,6 +93,7 @@ export type BoundaryInputs = Pick<
   | "children"
   | "className"
   | "error"
+  | "errorAccess"
   | "errorMessages"
   | "fallbacks"
   | "i18n"

@@ -7,7 +7,7 @@ import { scanRoutes } from "#framework/shared/routes.ts";
 import type { ScannedRoute } from "#framework/shared/types.ts";
 
 import { uses } from "./flag-routes.ts";
-import { locate, writeDeclaration } from "./index.ts";
+import { writeDeclaration } from "./index.ts";
 import {
   demandsIn,
   pathOf,
@@ -314,11 +314,6 @@ export const guard = ({ error, index }: Planned, parent: Planned | undefined) =>
 
 export const isGuarded = ({ error, split }: Planned) => split && Boolean(error);
 
-export const ownsAccess = ({ access, error }: Planned) =>
-  Boolean(
-    error && access.includes(folders.findLayer(locate(error).dir, "acl") ?? ""),
-  );
-
 export const expose = ({ error, route }: Planned) =>
   `export { default as ${identify(route.folder)} } from ${JSON.stringify(error)};`;
 
@@ -366,7 +361,7 @@ export const print = (plans: Planned[], plan: Planned): string => {
   const parent = plans.find(isNested.bind(undefined, plan));
 
   const content = split
-    ? `HydrateFallback: FrameworkPending.bind(undefined, { Component: FrameworkPending${index} }), lazy: { Component: loadFrameworkComponent${index}${reads.length || access.length ? `, loader: loadFrameworkLoader${index}` : ""}${error && parent?.split ? `, ErrorBoundary: loadFrameworkFailure${index}` : ""} }${error && !parent?.split ? `, errorElement: createFrameworkElement(FrameworkLoadFailure, { failure: FrameworkRouteFailure${index}, folder: ${JSON.stringify(route.folder)}, refused: ${ownsAccess(plan)} })` : ""}`
+    ? `HydrateFallback: FrameworkPending.bind(undefined, { Component: FrameworkPending${index} }), lazy: { Component: loadFrameworkComponent${index}${reads.length || access.length ? `, loader: loadFrameworkLoader${index}` : ""}${error && parent?.split ? `, ErrorBoundary: loadFrameworkFailure${index}` : ""} }${error && !parent?.split ? `, errorElement: createFrameworkElement(FrameworkLoadFailure, { failure: FrameworkRouteFailure${index}, folder: ${JSON.stringify(route.folder)} })` : ""}`
     : `element: createFrameworkElement(FrameworkRoute${index})`;
 
   const value = `{ id: ${JSON.stringify(route.folder)}, ${route.name === "index" ? "index: true" : `path: ${JSON.stringify(route.name)}`}, ${content}${children.length ? `, children: [${children.map(print.bind(undefined, plans)).join(", ")}]` : ""} }`;
@@ -400,11 +395,6 @@ export const declare = (
     'import { lazy as lazyFrameworkPending, Suspense as FrameworkPendingBoundary } from "react";',
     `import { subscribe as subscribeFrameworkFailures, ignore as ignoreFrameworkFailures } from ${JSON.stringify(path.join(runtime, "snapshot.ts"))};`,
     `import { useFailure as useFrameworkFailure } from ${JSON.stringify(path.join(runtime, "route.ts"))};`,
-    ...(plans.some(isGuarded)
-      ? [
-          `import { Acl as FrameworkAcl, REFUSED as FRAMEWORK_REFUSED } from ${JSON.stringify(path.join(runtime, "acl.ts"))};`,
-        ]
-      : []),
     'import { queryOptions as frameworkQueryOptions } from "@tanstack/react-query";',
     'import { createBrowserRouter as createFrameworkBrowserRouter, Outlet as FrameworkOutlet } from "react-router";',
     'import { RouterProvider as FrameworkRouterProvider } from "react-router/dom";',
@@ -461,12 +451,12 @@ export const describe = (plans: Planned[]) => [
     : []),
   ...(plans.some(isGuarded)
     ? [
-        "export function FrameworkLoadFailure({ failure: Failure, folder, refused }) { const failure = createFrameworkElement(Failure, useFrameworkFailure(folder)); return refused ? createFrameworkElement(FrameworkAcl, { value: FRAMEWORK_REFUSED }, failure) : failure; }",
+        "export function FrameworkLoadFailure({ failure: Failure, folder }) { return createFrameworkElement(Failure, useFrameworkFailure(folder)); }",
       ]
     : []),
   ...(plans.some(hasParent.bind(undefined, plans))
     ? [
-        "function bindFrameworkFailure(name, folder, refused, module) { return FrameworkLoadFailure.bind(undefined, { failure: module[name], folder, refused }); }",
+        "function bindFrameworkFailure(name, folder, module) { return FrameworkLoadFailure.bind(undefined, { failure: module[name], folder }); }",
       ]
     : []),
 ];
@@ -476,7 +466,7 @@ export const includeFailure = (plans: Planned[], plan: Planned) => {
 
   return isGuarded(plan) && parent?.split
     ? [
-        `function loadFrameworkFailure${plan.index}() { return queries.ensureQueryData(frameworkRoute${parent.index}).then(bindFrameworkFailure.bind(undefined, ${identify(plan.route.folder)}, ${JSON.stringify(plan.route.folder)}, ${ownsAccess(plan)})); }`,
+        `function loadFrameworkFailure${plan.index}() { return queries.ensureQueryData(frameworkRoute${parent.index}).then(bindFrameworkFailure.bind(undefined, ${identify(plan.route.folder)}, ${JSON.stringify(plan.route.folder)})); }`,
       ]
     : [];
 };
