@@ -33,6 +33,10 @@ export default defineConfig({
       ? [
           {
             name: "firefox",
+            // Headed Firefox under Xvfb crashes (SIGSEGV in its content process) when the Maps
+            // page stays busy while the seismic catalogue is held. The layout test holds it, so
+            // it runs in Chromium and WebKit until a Firefox or Playwright fix.
+            testIgnore: ["observatory-layout.spec.ts"],
             use: {
               browserName: "firefox" as const,
               ...executable(process.env.FIREFOX),
