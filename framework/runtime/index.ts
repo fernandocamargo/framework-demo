@@ -7,6 +7,8 @@
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
+import { lazy } from "react";
+
 export { whenIdle } from "./activity";
 
 export { default as Commands } from "./commands";
@@ -17,7 +19,9 @@ export { SOURCE_LOCALE } from "./constants";
 
 export const css = String.raw;
 
-export { default as DialogScope } from "./dialog";
+export const load = () => import("./dialog");
+
+export const DialogScope = lazy(load);
 
 export { callbacks, failures, report, toasts } from "./errors";
 

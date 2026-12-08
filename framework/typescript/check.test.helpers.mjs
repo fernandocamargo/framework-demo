@@ -15,7 +15,6 @@ import typescript from "typescript";
 import diagnostics from "#framework/shared/diagnostics.cjs";
 
 export const require = createRequire(import.meta.url);
-export const __dirname = import.meta.dirname;
 
 const createDiagnosticFixture = (
   context,

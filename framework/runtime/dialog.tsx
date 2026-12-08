@@ -17,7 +17,7 @@ export const DIALOG = { render };
 // The outer focus scope must contain focus before the dialog's initial focus.
 export const MODAL = { UNSTABLE_deferUntilEntered: true };
 
-export const Provide = ({ children }: PropsWithChildren) => (
+const Provide = ({ children }: PropsWithChildren) => (
   <ModalContext value={MODAL}>
     <DialogContext value={DIALOG}>{children}</DialogContext>
   </ModalContext>
