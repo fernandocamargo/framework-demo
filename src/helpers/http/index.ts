@@ -1,3 +1,4 @@
+import { isString } from "effect/Predicate";
 import ky, { isHTTPError } from "ky";
 import type { AfterResponseHook, Hooks, KyInstance } from "ky";
 
@@ -65,7 +66,13 @@ export const send = async (
     credentials: request.credentials,
     headers: Object.fromEntries(request.headers),
     method: request.method,
-    signal: request.signal,
+    // Node can collect the temporary Request's controller before transport completion.
+    signal:
+      options?.signal !== undefined
+        ? options.signal
+        : !isString(input) && "signal" in input
+          ? input.signal
+          : request.signal,
   });
 };
 
