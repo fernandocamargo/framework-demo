@@ -1,0 +1,32 @@
+src/components/app/routes/products/routes/:id/routes/edit/props.ts
+  s_399db9786b92e9::t_6cfc655cee6e17 6,16
+src/components/app/routes/products/placeholder.tsx
+  s_399db9786b92e9::t_6cfc655cee6e17 84
+src/components/app/routes/products/routes/:id/routes/edit/render.tsx
+  s_399db9786b92e9::t_6cfc655cee6e17 70,98,183
+src/components/app/routes/products/routes/:id/routes/edit/types.ts
+  s_399db9786b92e9::t_6cfc655cee6e17 5
+e2e/editor-loading.spec.ts
+  s_399db9786b92e9::t_2ad199735aaf7e 3,9,43-46,56,61,75,100,111,116
+  s_399db9786b92e9::t_d6dca50885d3e9 112-113,115,117,120-124,127
+  s_399db9786b92e9::t_4ff8656212bc6b 7
+  s_399db9786b92e9::t_5616679196bc14 1-2,4-6,8,10-13,17,29-38,40,47,55,57-58,60,62-63,70,73,93,97,99,102,104
+  s_399db9786b92e9::t_c7a1826a4b92e8 49-54
+  s_399db9786b92e9::t_1188e0cb881220 14-16,18-28,39,41-42,48,59,64-69,71-72,74,76-92,94-96,98,101,103,105-110,114,118-119,125-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "73e470a525127d972cb84d78071d581d240fb872",
+  "prompts": {},
+  "sessions": {
+    "s_399db9786b92e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a251ba-ab6e-7cb2-8d1d-0feccd73162e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}

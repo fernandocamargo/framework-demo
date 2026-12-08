@@ -1,0 +1,23 @@
+src/components/app/routes/observatory/components/seismic/i18n.ts
+  s_2e1e73c861ea94::t_e7f27161c71150 12
+src/components/app/routes/observatory/components/seismic/i18n/pt-br.json
+  s_2e1e73c861ea94::t_2e047e5a97d701 11
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_2e1e73c861ea94::t_7bd089bb728518 41-42,44,199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e01ae6330912133ae783e3ad587d6662b8110734",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
