@@ -188,30 +188,4 @@ export default () => css`
   &:not([itemscope]) {
     align-content: start;
   }
-  &[aria-busy="true"] {
-    margin-block-start: 32px;
-  }
-  &[aria-busy="true"] > header {
-    padding-block: 0 12px;
-  }
-  &[aria-busy="true"] > div[aria-hidden="true"] {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-  &[aria-busy="true"] figure > div {
-    aspect-ratio: 2;
-  }
-  &[aria-busy="true"] ul {
-    padding-block: 16px;
-    border-inline-start: 1px solid var(--line);
-  }
-  &[aria-busy="true"] li {
-    block-size: 40px;
-    border-block-end: 1px solid var(--pencil);
-  }
-  @media (width < 48rem) {
-    &[aria-busy="true"] > div[aria-hidden="true"] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 `;

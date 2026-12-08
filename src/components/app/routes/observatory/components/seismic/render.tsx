@@ -38,31 +38,10 @@ export default ({
 }) => {
   if (catalogue !== "ready")
     return (
-      <section
-        className={className}
-        aria-busy={catalogue === "loading" || undefined}
-        aria-labelledby="observatory-title"
-      >
-        <header>
-          <h3 id="observatory-title">{title}</h3>
-        </header>
+      <section className={className} aria-labelledby="observatory-title">
+        <h3 id="observatory-title">{title}</h3>
         {catalogue === "loading" ? (
-          <>
-            <output>{loading}</output>
-            <div aria-hidden="true">
-              <figure>
-                <figcaption>{atlas}</figcaption>
-                <div />
-              </figure>
-              <ul>
-                <li />
-                <li />
-                <li />
-                <li />
-                <li />
-              </ul>
-            </div>
-          </>
+          <p>{loading}</p>
         ) : (
           <Failure
             message={failureMessage}
@@ -217,11 +196,7 @@ export default ({
               </table>
             )}
             {picks.length === 0 && (
-              <p aria-busy={state.picking || undefined}>
-                <span role={state.picking ? "status" : undefined}>
-                  {state.picking ? i18n.picking : noArrivals}
-                </span>
-              </p>
+              <p>{state.picking ? i18n.picking : noArrivals}</p>
             )}
           </section>
         </section>
