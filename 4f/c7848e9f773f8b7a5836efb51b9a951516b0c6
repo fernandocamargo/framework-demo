@@ -1,0 +1,19 @@
+public/authorship/index.html
+  s_2e1e73c861ea94::t_3cd199ad1fc147 9,17,37,42,54,2126-2129,2240,19130-19131,20716-20718,20730-20733,27048-27049,27283-27285,27543-27547
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4fc7848e9f773f8b7a5836efb51b9a951516b0c6",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
