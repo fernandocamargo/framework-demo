@@ -1,0 +1,14 @@
+{
+ "text-01.md": "P0-gpt-6-luna.md",
+ "text-02.md": "P0-deepseek-v4.1-flash.md",
+ "text-03.md": "P0-gpt-6.2-sol.md",
+ "text-04.md": "P0-gpt-6.1-sol.md",
+ "text-05.md": "P2-gpt-6.2-sol.md",
+ "text-06.md": "P2-gpt-6.1-sol.md",
+ "text-07.md": "P2-gpt-6-luna.md",
+ "text-08.md": "P1-deepseek-v4.1-flash.md",
+ "text-09.md": "P2-deepseek-v4.1-flash.md",
+ "text-10.md": "P1-gpt-6-luna.md",
+ "text-11.md": "P1-gpt-6.1-sol.md",
+ "text-12.md": "P1-gpt-6.2-sol.md"
+}

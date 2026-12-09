@@ -1,0 +1,259 @@
+[
+ {
+  "condition": "P0",
+  "model": "deepseek-v4.1-flash",
+  "D_both": [
+   "D13",
+   "D14"
+  ],
+  "D_either": [
+   "D1",
+   "D4",
+   "D13",
+   "D14",
+   "D25"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P0",
+  "model": "gpt-6-luna",
+  "D_both": [
+   "D21"
+  ],
+  "D_either": [
+   "D4",
+   "D14",
+   "D21"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P0",
+  "model": "gpt-6.1-sol",
+  "D_both": [
+   "D14"
+  ],
+  "D_either": [
+   "D4",
+   "D13",
+   "D14"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P0",
+  "model": "gpt-6.2-sol",
+  "D_both": [
+   "D14"
+  ],
+  "D_either": [
+   "D1",
+   "D4",
+   "D13",
+   "D14"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P1",
+  "model": "deepseek-v4.1-flash",
+  "D_both": [
+   "D7",
+   "D13",
+   "D14",
+   "D21"
+  ],
+  "D_either": [
+   "D7",
+   "D13",
+   "D14",
+   "D21",
+   "D25"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P1",
+  "model": "gpt-6-luna",
+  "D_both": [
+   "D13",
+   "D14",
+   "D21"
+  ],
+  "D_either": [
+   "D13",
+   "D14",
+   "D21"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P1",
+  "model": "gpt-6.1-sol",
+  "D_both": [
+   "D14"
+  ],
+  "D_either": [
+   "D10",
+   "D14",
+   "D21",
+   "D25"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P1",
+  "model": "gpt-6.2-sol",
+  "D_both": [
+   "D14"
+  ],
+  "D_either": [
+   "D14"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G4",
+   "G5"
+  ]
+ },
+ {
+  "condition": "P2",
+  "model": "deepseek-v4.1-flash",
+  "D_both": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D13",
+   "D14"
+  ],
+  "D_either": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D13",
+   "D14",
+   "D17"
+  ],
+  "G_both": [
+   "G1",
+   "G2"
+  ]
+ },
+ {
+  "condition": "P2",
+  "model": "gpt-6-luna",
+  "D_both": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13"
+  ],
+  "D_either": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13",
+   "D17"
+  ],
+  "G_both": [
+   "G1",
+   "G2"
+  ]
+ },
+ {
+  "condition": "P2",
+  "model": "gpt-6.1-sol",
+  "D_both": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13",
+   "D14"
+  ],
+  "D_either": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13",
+   "D14",
+   "D17"
+  ],
+  "G_both": [
+   "G1",
+   "G2"
+  ]
+ },
+ {
+  "condition": "P2",
+  "model": "gpt-6.2-sol",
+  "D_both": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13",
+   "D14"
+  ],
+  "D_either": [
+   "D1",
+   "D2",
+   "D4",
+   "D5",
+   "D13",
+   "D14",
+   "D17"
+  ],
+  "G_both": [
+   "G1",
+   "G2",
+   "G5"
+  ]
+ }
+]

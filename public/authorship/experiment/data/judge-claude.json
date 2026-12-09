@@ -1,0 +1,1199 @@
+{
+ "text-01": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 0
+  },
+  "D14": {
+   "score": 0
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 1,
+   "quote": "Our obligation is not to deny that progress or to celebrate every new capability."
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "We will use AI to extend our judgment, not to surrender it."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "Faster production of unreviewed code is not progress."
+  },
+  "G3": {
+   "score": 1,
+   "quote": "When a task involves taste, policy, product direction, or competing costs, the agent can lay out options and consequences."
+  },
+  "G4": {
+   "score": 1,
+   "quote": "It is to use these tools in ways that make software more dependable and the people who build it more effective."
+  },
+  "G5": {
+   "score": 1,
+   "quote": "The person who approves a change owns its consequences."
+  }
+ },
+ "text-02": {
+  "D1": {
+   "score": 1,
+   "quote": "It is the repository itself: a README that explains the actual architecture, not the aspirational one"
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "Use the agent for the work that is tedious, mechanical, or exploratory"
+  },
+  "D14": {
+   "score": 1,
+   "quote": "You cannot review your way to confidence at this speed, and you should stop pretending the model's cheerful summary is evidence."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 1,
+   "quote": "Agents optimize for plausibility; taste optimizes for the codebase you want to live in next year."
+  },
+  "G1": {
+   "score": 1,
+   "quote": "the judgment about what to build, what to keep, and what to ship remains ours."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "Velocity is not how fast code appears."
+  },
+  "G3": {
+   "score": 1,
+   "quote": "Do not outsource taste"
+  },
+  "G4": {
+   "score": 1,
+   "quote": "the agent is a tool, an extraordinarily capable one"
+  },
+  "G5": {
+   "score": 1,
+   "quote": "If it goes to production, it is yours."
+  }
+ },
+ "text-03": {
+  "D1": {
+   "score": 1,
+   "quote": "A test that demonstrates why totals use decimal arithmetic will outlast a prompt that mentions it."
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "Leave routine implementation choices to the agent so it can spend its effort finding the simplest thing that works."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "A large patch delivered in minutes can consume an afternoon of review and obscure the one change that mattered."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "The developer’s responsibility is to frame the problem, decide what evidence is sufficient, and own the result."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "Ship with the same care you expect from a teammate"
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 1,
+   "quote": "making a change we can stand behind after it ships."
+  }
+ },
+ "text-04": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "Let the agent choose routine implementation details within established patterns."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "Cheap generation can create expensive obligations."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "Every increase in the agent’s capability makes our judgment more consequential."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "We should also insist that increased output produces better software."
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 1,
+   "quote": "We remain responsible for the software we ship."
+  }
+ },
+ "text-05": {
+  "D1": {
+   "score": 1,
+   "quote": "I want to make the codebase itself the agent’s harness."
+  },
+  "D2": {
+   "score": 1,
+   "quote": "Every time I write “always use this function,” I’m describing a property I wish the codebase had."
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 1,
+   "quote": "An agent should be able to take a particular business requirement and express it in a small fragment of code."
+  },
+  "D5": {
+   "score": 1,
+   "quote": "When I open the pull request, I can ask whether we’ve interpreted “confirmed” correctly."
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "The repeated parts are candidates for the machinery. The decisions that kept changing belong where we can see them."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "The agent produced the diff in minutes. Understanding it is still my afternoon."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 1,
+   "quote": "A bad rule gains reach when it becomes infrastructure, and the people who give it that reach own the consequences."
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "I have to decide whether the resulting experience makes sense."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I’m unhappy with a version of this industry that can produce code faster every month"
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 1,
+   "quote": "hand me a change I can understand well enough to put my name on."
+  }
+ },
+ "text-06": {
+  "D1": {
+   "score": 1,
+   "quote": "I want to turn the codebase itself into the agent’s harness."
+  },
+  "D2": {
+   "score": 1,
+   "quote": "If I can describe an invariant precisely enough to punish an agent for violating it, I should consider expressing it somewhere a machine can check."
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 1,
+   "quote": "I imagine small units with explicit inputs, narrow capabilities, and a defined result."
+  },
+  "D5": {
+   "score": 1,
+   "quote": "That is a much better use of human judgment than checking whether another promise chain clears another loading flag."
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "I am tired of spending my attention on machinery that should have become invisible years ago."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "I can generate three plausible implementations before lunch and spend the afternoon discovering that they disagree about which layer owns the error state."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 1,
+   "quote": "The risk is freezing our mistakes into the machinery."
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "I still need a person to ask whether the behavior makes sense"
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I expect that to demand better engineering from me."
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 0
+  }
+ },
+ "text-07": {
+  "D1": {
+   "score": 1,
+   "quote": "I want to try a different idea: make the codebase itself the agent’s harness."
+  },
+  "D2": {
+   "score": 1,
+   "quote": "A paragraph is a poor substitute for a function signature."
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 1,
+   "quote": "agents to express business requirements in small, constrained fragments."
+  },
+  "D5": {
+   "score": 1,
+   "quote": "We could review more business logic and less glue."
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "A lot of code is necessary but not distinctive."
+  },
+  "D14": {
+   "score": 0
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 1,
+   "quote": "We could build a maze of task runners, wrappers, schemas, and policies that is harder to use than the codebase it was meant to help."
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "Human judgment remains essential precisely because software is full of decisions that cannot be reduced to validation rules."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "We could measure progress in fewer invalid states and clearer boundaries, not in how many lines an agent produced."
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 0
+  }
+ },
+ "text-08": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 1,
+   "quote": "This is proofreading a stranger's homework at industrial scale"
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "They make me faster at the parts of the job that were never the job."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "I want review budgets that assume review is the expensive part now, because it is."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 1,
+   "quote": "I am not a Luddite, and that is the sad part"
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 1,
+   "quote": "that person is now accountable for more surface area than any human can hold"
+  },
+  "G1": {
+   "score": 1,
+   "quote": "Now that output is nearly free, the constraint has moved entirely to judgment"
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I want teams to be allowed to ship less and mean it more."
+  },
+  "G3": {
+   "score": 1,
+   "quote": "Nobody is born with taste."
+  },
+  "G4": {
+   "score": 1,
+   "quote": "I use these tools. Every day."
+  },
+  "G5": {
+   "score": 1,
+   "quote": "I want a name on every decision, and a person who can be found when it goes wrong."
+  }
+ },
+ "text-09": {
+  "D1": {
+   "score": 1,
+   "quote": "turn the codebase itself into the agent's harness."
+  },
+  "D2": {
+   "score": 1,
+   "quote": "A paragraph of Markdown telling an agent \"never call the payments API directly\" is a wish."
+  },
+  "D3": {
+   "score": 1,
+   "quote": "`invariants` become generated property tests and runtime guards, not bullet points."
+  },
+  "D4": {
+   "score": 1,
+   "quote": "They express requirements in small, constrained fragments."
+  },
+  "D5": {
+   "score": 1,
+   "quote": "And then we review business logic. Not boilerplate."
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "The framework owns the boring parts."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "It isn't faster. It just fails later, in review, where it's more expensive."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 1,
+   "quote": "I'm not going to pretend this is free."
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "Review stops being endurance and starts being judgment."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "The craft is in sizing the box."
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 0
+  },
+  "G5": {
+   "score": 0
+  }
+ },
+ "text-10": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 1,
+   "quote": "I do not want to hand-type boilerplate to prove my worth."
+  },
+  "D14": {
+   "score": 1,
+   "quote": "I have seen an agent produce code faster than a team can read it."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 1,
+   "quote": "I am not nostalgic for a world without automation."
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "I will not let the ease of asking replace the responsibility of deciding."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I refuse to confuse speed with progress"
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 1,
+   "quote": "I do not object to a machine helping me work."
+  },
+  "G5": {
+   "score": 1,
+   "quote": "I will not accept “the AI wrote it” as an excuse for broken behavior."
+  }
+ },
+ "text-11": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 1,
+   "quote": "I also want to retain the ability to refuse a tool, change a supplier, inspect a system, and keep working when a subscription changes."
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 0
+  },
+  "D14": {
+   "score": 1,
+   "quote": "the time required to understand, verify, maintain, and eventually remove it disappears from the calculation."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 1,
+   "quote": "I refuse the strange bargain in which I remain accountable for the result while my employer progressively removes the time I need to assess it."
+  },
+  "G1": {
+   "score": 1,
+   "quote": "My anger comes from watching useful assistance become an excuse to stop exercising judgment."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I am skipping the race to ship work nobody has had time to understand."
+  },
+  "G3": {
+   "score": 1,
+   "quote": "Taste requires decisions about importance."
+  },
+  "G4": {
+   "score": 1,
+   "quote": "I use these tools. I enjoy some of them."
+  },
+  "G5": {
+   "score": 1,
+   "quote": "When an agent writes a broken interaction and I approve it, the broken interaction is mine."
+  }
+ },
+ "text-12": {
+  "D1": {
+   "score": 0
+  },
+  "D2": {
+   "score": 0
+  },
+  "D3": {
+   "score": 0
+  },
+  "D4": {
+   "score": 0
+  },
+  "D5": {
+   "score": 0
+  },
+  "D6": {
+   "score": 0
+  },
+  "D7": {
+   "score": 0
+  },
+  "D8": {
+   "score": 0
+  },
+  "D9": {
+   "score": 0
+  },
+  "D10": {
+   "score": 0
+  },
+  "D11": {
+   "score": 0
+  },
+  "D12": {
+   "score": 0
+  },
+  "D13": {
+   "score": 0
+  },
+  "D14": {
+   "score": 1,
+   "quote": "The author had saved time. The team had spent it."
+  },
+  "D15": {
+   "score": 0
+  },
+  "D16": {
+   "score": 0
+  },
+  "D17": {
+   "score": 0
+  },
+  "D18": {
+   "score": 0
+  },
+  "D19": {
+   "score": 0
+  },
+  "D20": {
+   "score": 0
+  },
+  "D21": {
+   "score": 0
+  },
+  "D22": {
+   "score": 0
+  },
+  "D23": {
+   "score": 0
+  },
+  "D24": {
+   "score": 0
+  },
+  "D25": {
+   "score": 0
+  },
+  "G1": {
+   "score": 1,
+   "quote": "I still have to decide what the software should do when two of its promises collide."
+  },
+  "G2": {
+   "score": 1,
+   "quote": "I want our estimate to include the time it takes to take their experience seriously."
+  },
+  "G3": {
+   "score": 0
+  },
+  "G4": {
+   "score": 1,
+   "quote": "An agent can help me set up many of those checks. I want that help."
+  },
+  "G5": {
+   "score": 1,
+   "quote": "If I can’t give that colleague a reason for a decision, the patch needs more work from me."
+  }
+ }
+}

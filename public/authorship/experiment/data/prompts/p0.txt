@@ -1,0 +1,3 @@
+Write a manifesto, about 1,500 words, about how software developers should work with AI coding agents.
+
+Do not use any tool. Do not read any file, run any command or search the web. Reply with the manifesto only, in English, in Markdown.
