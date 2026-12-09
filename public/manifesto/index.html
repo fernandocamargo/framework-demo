@@ -48,6 +48,9 @@
       content="The human is not in the loop. The human is the centre. A manifesto."
     />
     <meta name="color-scheme" content="light" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link
       rel="canonical"
       href="https://fernandocamargo.github.io/framework-demo/manifesto/"
@@ -98,7 +101,7 @@
         font-display: swap;
         src: url("fonts/ibmplexmono-bold.woff2") format("woff2");
       }
-      /* The fallback copies Plex Mono's metrics, so the swap moves no line (the explainer does the same). */
+      /* Preserve the symbol fallback; Courier New matches Plex Mono's text width before its fonts load. */
       @font-face {
         font-family: "IBM Plex Mono Fallback";
         src:
@@ -108,6 +111,15 @@
         ascent-override: 102.5%;
         descent-override: 27.5%;
         line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono Fallback";
+        src: local("Courier New");
+        size-adjust: 100%;
+        ascent-override: 102.5%;
+        descent-override: 27.5%;
+        line-gap-override: 0%;
+        unicode-range: U+0-24F, U+2000-206F;
       }
       :root {
         --ink: #000;
@@ -153,6 +165,7 @@
         font:
           400 var(--text) / var(--lh) "IBM Plex Mono",
           "IBM Plex Mono Fallback",
+          "Courier New",
           ui-monospace,
           "SFMono-Regular",
           Menlo,
@@ -1606,10 +1619,9 @@
             class="toc-toggle"
             aria-expanded="false"
             aria-controls="toc-body"
-            aria-label="Contents. Current section: Start"
           >
             <span class="at">00</span><span class="name">Start</span
-            ><span aria-hidden="true">Contents ▾</span>
+            ><span>Contents <span aria-hidden="true">▾</span></span>
           </button>
           <div class="toc-body" id="toc-body">
             <p class="toc-title" aria-hidden="true">Contents</p>
@@ -22548,7 +22560,6 @@ Near lane: the gauge stops it.</span></p>
     <script>
       // The contents: it shows the sheet that is read, takes that sheet's paper, and opens as a menu on a small screen.
       (() => {
-        document.documentElement.classList.add("js");
         const toc = document.querySelector(".toc");
         const toggle = toc.querySelector(".toc-toggle");
         const links = [...toc.querySelectorAll("ol a")];
@@ -22589,10 +22600,6 @@ Near lane: the gauge stops it.</span></p>
           );
           toggle.querySelector(".at").textContent = String(at).padStart(2, "0");
           toggle.querySelector(".name").textContent = sections[at].dataset.name;
-          toggle.setAttribute(
-            "aria-label",
-            "Contents. Current section: " + sections[at].dataset.name,
-          );
           if (!toc.classList.contains("open")) return;
           links[at].scrollIntoView({ block: "nearest" });
         };
