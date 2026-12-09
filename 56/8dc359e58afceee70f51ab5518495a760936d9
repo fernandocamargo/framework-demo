@@ -1,0 +1,95 @@
+.oxfmtrc.json
+  s_2e1e73c861ea94::t_1df3b2d8e0ca71 11-12
+public/authorship/experiment/data/blind-key.json
+  s_2e1e73c861ea94::t_9fe42001b7068f 1-14
+public/authorship/experiment/data/brief.md
+  s_2e1e73c861ea94::t_d29d3c32d189e7 1-16
+public/authorship/experiment/data/judge-claude.json
+  s_2e1e73c861ea94::t_3725f067551808 1-1199
+public/authorship/experiment/data/judge-openai.json
+  s_2e1e73c861ea94::t_f0f0edfded3b08 1-1201
+public/authorship/experiment/data/outputs/p0-deepseek-v4.1-flash.events.jsonl
+  s_2e1e73c861ea94::t_ad36eb3fa9f447 1-3
+public/authorship/experiment/data/outputs/p0-deepseek-v4.1-flash.md
+  s_2e1e73c861ea94::t_1b8695c672361b 1-97
+public/authorship/experiment/data/outputs/p0-gpt-6-luna.events.jsonl
+  s_2e1e73c861ea94::t_2effc60b5bb338 1-4
+public/authorship/experiment/data/outputs/p0-gpt-6-luna.md
+  s_2e1e73c861ea94::t_54c7bc5c91cc91 1-89
+public/authorship/experiment/data/outputs/p0-gpt-6.1-sol.events.jsonl
+  s_2e1e73c861ea94::t_63307fdb527a91 1-4
+public/authorship/experiment/data/outputs/p0-gpt-6.1-sol.md
+  s_2e1e73c861ea94::t_31b0b28d094752 1-49
+public/authorship/experiment/data/outputs/p0-gpt-6.2-sol.events.jsonl
+  s_2e1e73c861ea94::t_4e43661037ea2a 1-4
+public/authorship/experiment/data/outputs/p0-gpt-6.2-sol.md
+  s_2e1e73c861ea94::t_e16fb629eec39d 1-67
+public/authorship/experiment/data/outputs/p1-deepseek-v4.1-flash.events.jsonl
+  s_2e1e73c861ea94::t_f203c3e8c99b5c 1-3
+public/authorship/experiment/data/outputs/p1-deepseek-v4.1-flash.md
+  s_2e1e73c861ea94::t_0591d57a13aa84 1-69
+public/authorship/experiment/data/outputs/p1-gpt-6-luna.events.jsonl
+  s_2e1e73c861ea94::t_63eadd77504d39 1-4
+public/authorship/experiment/data/outputs/p1-gpt-6-luna.md
+  s_2e1e73c861ea94::t_0a2228a4fdcaeb 1-65
+public/authorship/experiment/data/outputs/p1-gpt-6.1-sol.events.jsonl
+  s_2e1e73c861ea94::t_4a0352ace037e3 1-4
+public/authorship/experiment/data/outputs/p1-gpt-6.1-sol.md
+  s_2e1e73c861ea94::t_270fa5d9bb263a 1-55
+public/authorship/experiment/data/outputs/p1-gpt-6.2-sol.events.jsonl
+  s_2e1e73c861ea94::t_d41f2107faea52 1-4
+public/authorship/experiment/data/outputs/p1-gpt-6.2-sol.md
+  s_2e1e73c861ea94::t_6cb4130cd72d34 1-51
+public/authorship/experiment/data/outputs/p2-deepseek-v4.1-flash.events.jsonl
+  s_2e1e73c861ea94::t_83016d0b7e1c50 1-3
+public/authorship/experiment/data/outputs/p2-deepseek-v4.1-flash.md
+  s_2e1e73c861ea94::t_7cf2b3a9179737 1-85
+public/authorship/experiment/data/outputs/p2-gpt-6-luna.events.jsonl
+  s_2e1e73c861ea94::t_08e40b01f5e5ea 1-4
+public/authorship/experiment/data/outputs/p2-gpt-6-luna.md
+  s_2e1e73c861ea94::t_ba96ee3ca9e688 1-99
+public/authorship/experiment/data/outputs/p2-gpt-6.1-sol.events.jsonl
+  s_2e1e73c861ea94::t_f1544d90b5c94b 1-4
+public/authorship/experiment/data/outputs/p2-gpt-6.1-sol.md
+  s_2e1e73c861ea94::t_596404d93be0e2 1-59
+public/authorship/experiment/data/outputs/p2-gpt-6.2-sol.events.jsonl
+  s_2e1e73c861ea94::t_a49833bf1498bc 1-4
+public/authorship/experiment/data/outputs/p2-gpt-6.2-sol.md
+  s_2e1e73c861ea94::t_d93e3fb39d6881 1-55
+public/authorship/experiment/data/prompts/p0.txt
+  s_2e1e73c861ea94::t_bff71d436c9e8b 1-3
+public/authorship/experiment/data/prompts/p1.txt
+  s_2e1e73c861ea94::t_519013cbb0a67f 1-3
+public/authorship/experiment/data/prompts/p2.txt
+  s_2e1e73c861ea94::t_d831690efa9dc1 1-9
+public/authorship/experiment/data/protocol.md
+  s_2e1e73c861ea94::t_28efa5b377f9af 1-48
+public/authorship/experiment/data/readme.md
+  s_2e1e73c861ea94::t_ea98ddac1cb0ff 1-15
+public/authorship/experiment/data/rubric.md
+  s_2e1e73c861ea94::t_76f26c40b7f535 1-45
+public/authorship/experiment/data/run.sh
+  s_2e1e73c861ea94::t_7e702ccc7bfc2c 1-13
+public/authorship/experiment/data/scores.json
+  s_2e1e73c861ea94::t_95673118331abc 1-259
+public/authorship/experiment/index.html
+  s_2e1e73c861ea94::t_9e4ae81bcb6e30 1-9470
+public/authorship/index.html
+  s_2e1e73c861ea94::t_bd169a0d8357ef 1600-1617,20796-20808
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "568dc359e58afceee70f51ab5518495a760936d9",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
