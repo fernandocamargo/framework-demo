@@ -1,0 +1,16 @@
+perf/stock.mjs
+  h_13ef50dd902405 37-42
+perf/stock.test.jsx
+  h_13ef50dd902405 59,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d2d51fc2bf42f1e198ea6918e85d95677d5b237f",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
