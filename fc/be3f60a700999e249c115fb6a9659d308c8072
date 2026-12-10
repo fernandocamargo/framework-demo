@@ -1,0 +1,14 @@
+e2e/cancellation.spec.ts
+  h_13ef50dd902405 5,31-34,65-71,84-92,119-120,126-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fcbe3f60a700999e249c115fb6a9659d308c8072",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
