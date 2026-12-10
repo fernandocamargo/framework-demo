@@ -14,12 +14,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Classifies whether a push or pull request touches only standalone static article directories
+  # under public/. Fails open (app=true) whenever the diff base is missing or ambiguous.
+  classify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+          TARGET_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ] && [ "$REF" = "refs/heads/main" ]; then
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              FILES=$(git diff --name-only "$BEFORE" HEAD)
+            else
+              echo "app=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            git fetch origin "$TARGET_REF" || true
+            BASE=$(git merge-base "origin/$TARGET_REF" HEAD 2>/dev/null || echo "")
+            if [ -n "$BASE" ]; then
+              FILES=$(git diff --name-only "$BASE" HEAD)
+            else
+              echo "app=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          printf '%s\n' "$FILES" | node tools/classify-changes.ts >> "$GITHUB_OUTPUT"
+
   # The parts of `npm run check` that need no shard: the lockfile, the convention and style
   # checks, the linters, the format check, the types (tsc, and the framework's checker with its
   # convention checks), the compiled transforms, the Vitest unit project and a build. The
   # framework's own tests run beside it, in shards.
   check:
-    if: github.event_name != 'schedule'
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +78,8 @@ jobs:
   # path and gives each shard every fourth file. NODE_OPTIONS carries the flag,
   # because Node reads a flag after the file list as one more file.
   framework-tests:
-    if: github.event_name != 'schedule'
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -58,13 +100,17 @@ jobs:
   # session holds a third of the story frames. With halves, a Chromium session still lost its
   # browser.
   stories:
-    if: github.event_name != 'schedule'
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit, firefox]
         shard: [1, 2, 3]
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,7 +118,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run stories
       - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/3
 
@@ -113,12 +158,16 @@ jobs:
   # The main flows, in the production build, with fixture rates: one job for each engine, so a
   # failure reruns only its engine and each machine carries one browser.
   e2e:
-    if: github.event_name != 'schedule'
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit, firefox]
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -126,7 +175,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
       # Headless Firefox on Linux refuses WebGL, so the Playwright configuration runs Firefox
       # headed on Linux, and Xvfb gives it a display with Mesa's software driver. Chromium and
       # WebKit stay headless: headed WebKit under Xvfb crashes on every View Transition.
@@ -141,8 +189,12 @@ jobs:
 
   # Navigation within the report keeps the report mounted without framework rerenders.
   renders:
-    if: github.event_name != 'schedule'
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -150,7 +202,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run perf:gate
       # A failed gate keeps each scenario's runs and render cycles, so a render that only CI
       # throws away can be read afterwards.
@@ -160,6 +211,22 @@ jobs:
           name: renders
           path: perf/out/
           retention-days: 14
+
+  # Lightweight validation for static-article-only changes under public/.
+  static-check:
+    needs: classify
+    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:references
+      - run: npm run format:check
+      - run: npm run check:playwright-image
 
   dead-code:
     permissions:
@@ -194,9 +261,50 @@ jobs:
             reports/dead-code/report.md
           if-no-files-found: warn
 
+  # Single required status check for branch protection so skipped app jobs never deadlock merges.
+  ci-gate:
+    if: always() && github.event_name != 'schedule'
+    needs:
+      [classify, check, framework-tests, stories, e2e, renders, static-check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate CI gate
+        env:
+          APP_CHANGED: ${{ needs.classify.outputs.app }}
+          NEEDS_JSON: ${{ toJson(needs) }}
+        run: |
+          node -e '
+            const needs = JSON.parse(process.env.NEEDS_JSON);
+            if (needs.classify?.result !== "success") {
+              console.error("CI gate failed: classify did not succeed:", needs.classify?.result);
+              process.exit(1);
+            }
+            const app = process.env.APP_CHANGED;
+            const required =
+              app === "true"
+                ? ["check", "framework-tests", "stories", "e2e", "renders"]
+                : app === "false"
+                  ? ["static-check"]
+                  : null;
+            if (!required) {
+              console.error("CI gate failed: unexpected classify app output:", JSON.stringify(app));
+              process.exit(1);
+            }
+            const missing = required.filter((name) => needs[name]?.result !== "success");
+            if (missing.length > 0) {
+              console.error("CI gate failed:", missing.map((name) => `${name}=${needs[name]?.result}`).join(", "));
+              process.exit(1);
+            }
+            const bad = Object.entries(needs).filter(([, data]) => data.result === "failure" || data.result === "cancelled");
+            if (bad.length > 0) {
+              console.error("CI gate failed:", bad.map(([name, data]) => `${name}=${data.result}`).join(", "));
+              process.exit(1);
+            }
+          '
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, framework-tests, stories, pages, e2e, renders]
+    needs: [ci-gate, pages]
     runs-on: ubuntu-latest
     permissions:
       pages: write
