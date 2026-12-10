@@ -1,0 +1,16 @@
+framework/runtime/__tests__/shortcuts.test.tsx
+  h_13ef50dd902405 1,14,282-318
+framework/runtime/command-bindings.tsx
+  h_13ef50dd902405 4,7-8,13,126,128-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9698fe1eb8cdc435bbf3afc9921a51ddb55a492a",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
