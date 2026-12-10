@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import type { Page, Request, Route } from "@playwright/test";
 
 import { serve } from "./fixtures/cancellation.ts";
+import { settle } from "./fixtures/navigation.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { API_URL, enter } from "./fixtures/session.ts";
@@ -26,6 +27,10 @@ export const countFailures = (failed: Request[], held: Route[]) =>
 
 export const hasFailed = (failed: Request[], route: Route) =>
   failed.includes(route.request());
+
+export const ignore = () => undefined;
+
+export const abortHeld = (route: Route) => route.abort().catch(ignore);
 
 export const release = (route: Route) => route.fallback();
 
@@ -57,9 +62,13 @@ export const checkProducts = async ({ page }: { page: Page }) => {
   await expect(
     page.getByText("You do not have permission to read orders."),
   ).toBeVisible();
-  await Promise.all(held.map(release));
-  await expect.poll(countFailures.bind(undefined, failed, held)).toBe(1);
-  held.forEach(checkAborted);
+
+  try {
+    await expect.poll(countFailures.bind(undefined, failed, held)).toBe(1);
+    held.forEach(checkAborted);
+  } finally {
+    await Promise.all(held.map(abortHeld));
+  }
 
   await page.getByRole("link", { exact: true, name: "Products" }).click();
   await expect.poll(count.bind(undefined, categories)).toBe(1);
@@ -72,9 +81,15 @@ export const checkProducts = async ({ page }: { page: Page }) => {
   await expect(
     page.getByText("You do not have permission to read orders."),
   ).toBeVisible();
-  await Promise.all(categories.map(release));
-  await expect.poll(countFailures.bind(undefined, failed, categories)).toBe(1);
-  categories.forEach(checkAborted);
+
+  try {
+    await expect
+      .poll(countFailures.bind(undefined, failed, categories))
+      .toBe(1);
+    categories.forEach(checkAborted);
+  } finally {
+    await Promise.all(categories.map(abortHeld));
+  }
 };
 
 export const checkOrders = async ({ page }: { page: Page }) => {
@@ -101,14 +116,21 @@ export const checkOrders = async ({ page }: { page: Page }) => {
   const before = requested.filter(isOrder);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await settle(page);
+  await page.requestGC();
   await page.getByRole("link", { exact: true, name: "Products" }).click();
   await expect(page).toHaveURL("/products");
   await expect(
     page.locator('[itemtype="https://schema.org/OfferCatalog"]'),
   ).toBeVisible();
-  await Promise.all(held.map(release));
-  await expect.poll(countFailures.bind(undefined, failed, held)).toBe(3);
-  held.forEach(checkAborted);
+
+  try {
+    await expect.poll(countFailures.bind(undefined, failed, held)).toBe(3);
+    held.forEach(checkAborted);
+  } finally {
+    await Promise.all(held.map(abortHeld));
+  }
+
   expect(requested.filter(isOrder)).toEqual(before);
 };
 
