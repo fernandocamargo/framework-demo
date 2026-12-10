@@ -1,0 +1,14 @@
+public/manifesto/index.html
+  h_13ef50dd902405 2002,2014,6429-6477,22660-22668
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a7706c5403e516fdb656c2c2ac605b87f0307fa",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
