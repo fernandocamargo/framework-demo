@@ -1,0 +1,19 @@
+public/authorship/backstage/index.html
+  s_2e1e73c861ea94::t_afb93e62efb6b7 2465,2470-2484,5123-5130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8e164fa94bf11a0c8a7f29b92d2464743bbd7989",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "unknown"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
