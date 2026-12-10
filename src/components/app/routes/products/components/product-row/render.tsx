@@ -57,7 +57,7 @@ export default ({
     <div itemProp="offers" itemType="https://schema.org/Offer" itemScope>
       <div>
         <link href={availability} itemProp="availability" />
-        {stockCount && (
+        {Boolean(stockCount) && (
           <Button
             aria-label={remove}
             isDisabled={count === 0}
@@ -72,7 +72,7 @@ export default ({
         <data itemProp="inventoryLevel" value={count}>
           {describe({ count, level })}
         </data>
-        {stockCount && (
+        {Boolean(stockCount) && (
           <Button
             aria-label={add}
             isPending={adding || removing}

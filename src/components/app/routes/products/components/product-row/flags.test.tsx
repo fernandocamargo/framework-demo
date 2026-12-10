@@ -33,7 +33,9 @@ export const RenderRow = () => {
 
   return (
     <Profiler id="row" onRender={commits}>
-      <li>{stockCount && <button type="button">Add one to stock</button>}</li>
+      <li>
+        {Boolean(stockCount) && <button type="button">Add one to stock</button>}
+      </li>
     </Profiler>
   );
 };

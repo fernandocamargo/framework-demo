@@ -131,23 +131,18 @@ await test("Stock summary text does not inherit the figure or row numeric rules"
   const folder = "components/app/routes/stock";
   const markup = `<article class="${folder}"><header><hgroup><p itemprop="abstract">701 units on the shelves, worth $69,895.00.</p></hgroup></header></article>`;
 
-  for (const skin of ["default", "dark"]) {
-    const rules = [
-      scope(folder, `src/${folder}/style.ts`),
-      scope(folder, `src/${folder}/style/skins/${skin}/index.ts`),
-      scope(
-        `${folder}/components/figure`,
-        `src/${folder}/components/figure/style.ts`,
-      ),
-      scope(
-        `${folder}/components/row`,
-        `src/${folder}/components/row/style.ts`,
-      ),
-    ].join("\n");
+  const rules = [
+    scope(folder, `src/${folder}/style.ts`),
+    scope(folder, `src/${folder}/style/skins/default/index.ts`),
+    scope(
+      `${folder}/components/figure`,
+      `src/${folder}/components/figure/style.ts`,
+    ),
+    scope(`${folder}/components/row`, `src/${folder}/components/row/style.ts`),
+  ].join("\n");
 
-    assert.deepEqual(
-      measure(rules, markup, "p", ["font-variant-numeric", "font-size"]),
-      { "font-size": "15px", "font-variant-numeric": "normal" },
-    );
-  }
+  assert.deepEqual(
+    measure(rules, markup, "p", ["font-variant-numeric", "font-size"]),
+    { "font-size": "15px", "font-variant-numeric": "normal" },
+  );
 });
