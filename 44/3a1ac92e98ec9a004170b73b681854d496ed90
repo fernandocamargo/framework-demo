@@ -1,0 +1,16 @@
+framework/plugin/dead.test.ts
+  h_13ef50dd902405 193-202
+framework/plugin/dead.ts
+  h_13ef50dd902405 249-252,259,307-313,317,321-322,331-336,452
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "443a1ac92e98ec9a004170b73b681854d496ed90",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
