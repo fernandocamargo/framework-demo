@@ -2066,7 +2066,7 @@
                 <dl class="issue">
                   <div class="wide">
                     <dt>Length</dt>
-                    <dd>About 6,200 words · 28 minutes</dd>
+                    <dd>About 6,400 words · 29 minutes</dd>
                   </div>
                   <div>
                     <dt>Published</dt>
@@ -2078,7 +2078,7 @@
                   </div>
                   <div>
                     <dt>Changes</dt>
-                    <dd><a href="#revisions">2 revisions</a></dd>
+                    <dd><a href="#revisions">3 revisions</a></dd>
                   </div>
                 </dl>
               </div>
@@ -22414,6 +22414,47 @@ Near lane: the gauge stops it.</span></p>
                 ><span>ash-hq.org</span><span>alchemy.run</span>
               </div>
               <p class="p">
+                The oldest cousin may prove the point best. Since Ericsson
+                released Erlang/OTP as
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.erlang.org/news/96"
+                  >open source in 1998</a
+                >, its community has written servers, state machines and
+                supervisors as
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.erlang.org/doc/system/design_principles.html"
+                  >behaviours</a
+                >: the code is split into &quot;a generic part (a behaviour
+                module) and a specific part (a callback module)&quot;. The
+                framework owns the process, the message loop, the timeouts and
+                the restarts. The programmer writes a few
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.erlang.org/doc/apps/stdlib/gen_server.md"
+                  >callbacks</a
+                >, <code>init</code>, <code>handle_call</code>,
+                <code>handle_cast</code>, one decision each. Those callbacks
+                have barely changed in more than 25 years: the biggest addition,
+                <code>handle_continue</code>, came in 2018.
+              </p>
+              <div class="src" aria-hidden="true"><span>erlang.org</span></div>
+              <p class="p">
+                A whole community agreed on a set of contracts, and then mostly
+                consumed it. That is the plateau I am after: a team, an
+                organisation or a community maps its factory to the fullest, and
+                then only uses it. It stays intact until something as disruptive
+                as a new HTTP verb arrives. A harness cannot reach that plateau
+                on purpose. It can only hope for the best.
+              </p>
+              <p class="p">
                 The agent world is moving the same way.
                 <a
                   target="_blank"
@@ -22731,6 +22772,15 @@ Near lane: the gauge stops it.</span></p>
               >Who pays: a paragraph on being logged out of your own factory,
               with the case of a company that lost its accounts for a day, and
               the principle it breaks.</span
+            >
+          </li>
+          <li>
+            <time datetime="2026-12-11T00:14:00+01:00"
+              >11 December 2026, 00:14 UTC+01:00</time
+            ><span
+              >Not my invention: the plateau, and its oldest proof, Erlang/OTP's
+              behaviours, a set of contracts a whole community agreed on in 1998
+              and has barely changed since.</span
             >
           </li>
         </ol>

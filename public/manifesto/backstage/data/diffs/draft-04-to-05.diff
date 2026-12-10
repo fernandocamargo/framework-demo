@@ -1,0 +1,9 @@
+--- draft-04.md
++++ draft-05.md
+@@ -287,2 +287,6 @@
+ 
++The oldest cousin may prove the point best. Since Ericsson released Erlang/OTP as [open source in 1998](https://www.erlang.org/news/96), its community has written servers, state machines and supervisors as [behaviours](https://www.erlang.org/doc/system/design_principles.html): the code is split into "a generic part (a behaviour module) and a specific part (a callback module)". The framework owns the process, the message loop, the timeouts and the restarts. The programmer writes a few [callbacks](https://www.erlang.org/doc/apps/stdlib/gen_server.md), `init`, `handle_call`, `handle_cast`, one decision each. Those callbacks have barely changed in more than 25 years: the biggest addition, `handle_continue`, came in 2018.
++
++A whole community agreed on a set of contracts, and then mostly consumed it. That is the plateau I am after: a team, an organisation or a community maps its factory to the fullest, and then only uses it. It stays intact until something as disruptive as a new HTTP verb arrives. A harness cannot reach that plateau on purpose. It can only hope for the best.
++
+ The agent world is moving the same way. [DSPy](https://dspy.ai/): "Program, don't prompt, your LLMs." [TypeChat](https://github.com/microsoft/TypeChat) "replaces prompt engineering with schema engineering". [BAML](https://github.com/BoundaryML/baml) calls itself "the programming language for agents". [Outlines](https://github.com/dottxt-ai/outlines) "guarantees structured outputs during generation". Even Claude Code's [hooks](https://code.claude.com/docs/en/hooks-guide) exist so that some actions happen "rather than relying on the LLM to choose to run them". These tools constrain what a model *says*. I am trying to constrain what it *builds*.

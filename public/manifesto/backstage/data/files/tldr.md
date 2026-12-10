@@ -46,6 +46,8 @@ The agent writes a small fragment: this button adds one unit. A [build step](htt
 
 A model can ignore a request. It cannot ship past a wall, because the build does not have bad days.
 
+None of this is new. Since 1998, Erlang's community has split its servers into [a generic part the framework owns and a specific part you write](https://www.erlang.org/doc/system/design_principles.html), and those contracts have barely changed since. A whole community agreed on them, and then mostly consumed them.
+
 ## The math
 
 Writing code became cheap. [Reading did not](https://en.wikipedia.org/wiki/Baumol_effect). [GitHub](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/) says it: "Throughput has scaled exponentially. Human review capacity hasn't."

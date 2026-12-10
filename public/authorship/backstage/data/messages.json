@@ -974,5 +974,21 @@
   "filed": "the articles (release the counter fix now, ahead of the CI branch)",
   "words": "Yes, release now",
   "translation": null
+ },
+ {
+  "n": 1310,
+  "date": "2026-12-10",
+  "context": "While the counter fix was released",
+  "filed": "process and the articles (every page published from now on needs the tracker)",
+  "words": "Every single page published from now onwards needs the tracker",
+  "translation": null
+ },
+ {
+  "n": 1330,
+  "date": "2026-12-11",
+  "context": "While the manifesto's Erlang/OTP revision was prepared",
+  "filed": "process and the articles (make sure, and make it impossible to skip, that every satellite file is updated)",
+  "words": "Make sure (and make it impossible to skip) to update all the other satellite files",
+  "translation": null
  }
 ]

@@ -15,6 +15,10 @@
   {
    "file": "drafts/draft-04.md",
    "words": 6446
+  },
+  {
+   "file": "drafts/draft-05.md",
+   "words": 6601
   }
  ],
  "files": [
@@ -26,6 +30,7 @@
   "files/design-review-2.md",
   "files/how-this-was-made.md",
   "files/addition-factory-2026-12-10.md",
+  "files/addition-otp-2026-12-11.md",
   "files/tldr-before-links.md",
   "files/brief-manifesto-audit.md",
   "files/brief-manifesto-design-qa-2.md",
@@ -49,6 +54,11 @@
   },
   {
    "file": "diffs/draft-03-to-04.diff",
+   "added": 4,
+   "removed": 0
+  },
+  {
+   "file": "diffs/draft-04-to-05.diff",
    "added": 4,
    "removed": 0
   }
