@@ -395,17 +395,29 @@
         margin-top: auto;
         border-top: 1px solid var(--ink);
       }
-      .toc .more a {
+      .toc .more a,
+      .toc .more button {
         display: block;
         padding: 10px var(--pad);
         font-weight: 700;
         text-decoration: none;
         border-bottom: 1px solid var(--ink);
       }
+      .toc .more button {
+        width: 100%;
+        border-width: 0 0 1px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+      }
       .toc .more a:last-child {
         border-bottom: 0;
       }
-      .toc .more a:focus-visible {
+      .toc .more a:focus-visible,
+      .toc .more button:focus-visible {
         outline-offset: -3px;
       }
       .toc .meter {
@@ -2404,6 +2416,7 @@
             </ol>
             <p class="more">
               <a href="#revisions">Revisions</a
+              ><button type="button" data-dialog="how">How this was made</button
               ><a
                 target="_blank"
                 rel="noopener noreferrer"
@@ -28380,7 +28393,7 @@ Same planks. Another course.</span></p>
           open(!toc.classList.contains("open")),
         );
         toc.addEventListener("click", (event) => {
-          if (event.target.closest("a")) open(false);
+          if (event.target.closest("a, [data-dialog]")) open(false);
         });
         document.addEventListener("keydown", (event) => {
           if (event.key !== "Escape" || !toc.classList.contains("open")) return;
@@ -28395,12 +28408,14 @@ Same planks. Another course.</span></p>
         read();
       })();
 
-      // "How this was made": a native dialog. A click on the backdrop closes it, as Escape does.
+      // "How this was made": a native dialog, opened from the header or the contents menu. A click on the backdrop closes it, as Escape does.
       (() => {
         const dialog = document.getElementById("how");
-        const opener = document.querySelector("[data-dialog='how']");
-        if (!dialog || !opener) return;
-        opener.addEventListener("click", () => dialog.showModal());
+        const openers = document.querySelectorAll("[data-dialog='how']");
+        if (!dialog) return;
+        openers.forEach((opener) =>
+          opener.addEventListener("click", () => dialog.showModal()),
+        );
         dialog.addEventListener("click", (event) => {
           if (event.target === dialog) dialog.close();
         });
