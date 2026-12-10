@@ -1,13 +1,16 @@
 import type {
   HotkeyRegistrationView,
   HotkeyScopesState,
+  useFormatForDisplay,
 } from "@tanstack/react-hotkeys";
 import {
+  detectPlatform,
+  formatForDisplay,
   HotkeyManager,
   HotkeysProvider,
-  useFormatForDisplay,
   useHotkey,
   useHotkeys,
+  useHotkeysContext,
 } from "@tanstack/react-hotkeys";
 import type { Dispatch, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
@@ -120,9 +123,11 @@ export const load = () => import("./command-panel");
 export const Panel = lazy(load);
 
 export const Hint = ({ hotkey }: Required<Pick<Props, "hotkey">>) => {
-  const format = useFormatForDisplay();
+  const context = useHotkeysContext();
 
-  return format(hotkey);
+  return formatForDisplay(hotkey, {
+    platform: context?.defaultOptions.platform ?? detectPlatform(),
+  });
 };
 
 export const Wait = ({

@@ -1,4 +1,4 @@
-import { HotkeyManager } from "@tanstack/react-hotkeys";
+import { HotkeyManager, HotkeysProvider } from "@tanstack/react-hotkeys";
 import {
   act,
   cleanup,
@@ -11,6 +11,7 @@ import { vi } from "vitest";
 
 import {
   belongs,
+  Hint,
   read,
   remains,
   select,
@@ -278,3 +279,40 @@ export function checkFocus() {
 }
 
 test("focus bindings select the field in their folder", checkFocus);
+
+export const flush = async () => undefined;
+
+export async function checkHint() {
+  const getLayoutMap = vi.fn<() => Promise<Map<string, string>>>();
+  const descriptor = Object.getOwnPropertyDescriptor(navigator, "keyboard");
+  Object.defineProperty(navigator, "keyboard", {
+    configurable: true,
+    value: { getLayoutMap },
+  });
+
+  try {
+    const shown = render(
+      <HotkeysProvider defaultOptions={{ platform: "mac" }}>
+        <Hint hotkey="Mod+K" />
+      </HotkeysProvider>,
+    );
+
+    expect(shown.container.textContent).toBe("⌘ K");
+    shown.rerender(
+      <HotkeysProvider defaultOptions={{ platform: "windows" }}>
+        <Hint hotkey="Mod+K" />
+      </HotkeysProvider>,
+    );
+    expect(shown.container.textContent).toBe("Ctrl+K");
+    await act(flush);
+    expect(getLayoutMap).not.toHaveBeenCalled();
+  } finally {
+    if (descriptor) Object.defineProperty(navigator, "keyboard", descriptor);
+    else Reflect.deleteProperty(navigator, "keyboard");
+  }
+}
+
+test(
+  "Hint formats synchronously from provider platform without querying keyboard layout",
+  checkHint,
+);
