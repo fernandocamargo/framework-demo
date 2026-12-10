@@ -1,0 +1,34 @@
+public/authorship/backstage/data/messages.json
+  h_13ef50dd902405 977-992
+public/authorship/backstage/index.html
+  h_13ef50dd902405 2551,2571,5716-5749
+public/manifesto-tldr/index.html
+  h_13ef50dd902405 2059,13239-13252,13694-13701
+public/manifesto/backstage/data/diffs/draft-04-to-05.diff
+  h_13ef50dd902405 1-9
+public/manifesto/backstage/data/drafts/draft-05.md
+  h_13ef50dd902405 1-343
+public/manifesto/backstage/data/files/addition-otp-2026-12-11.md
+  h_13ef50dd902405 1-20
+public/manifesto/backstage/data/files/tldr.md
+  h_13ef50dd902405 49-50
+public/manifesto/backstage/data/index.json
+  h_13ef50dd902405 18-21,33,59-63
+public/manifesto/backstage/data/messages.json
+  h_13ef50dd902405 657-688
+public/manifesto/backstage/index.html
+  h_13ef50dd902405 1959,1980,2000,2005,2286-2301,4125-4191
+public/manifesto/index.html
+  h_13ef50dd902405 2069,2081,22416-22456,22777-22785
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2a594e3c20044f9c6ac7268487780ed9cc6c6e84",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
