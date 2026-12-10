@@ -246,14 +246,17 @@ export const readRoute = (
   route: ReturnType<typeof scanRoutes>[number],
 ): Mount => ({ directory: path.join(root, route.folder), uncertain: false });
 
+export const isMounted = (root: string, mounts: Mount[], directory: string) =>
+  directory === path.join(root, "components/root") ||
+  mounts.some(hasMount.bind(undefined, directory));
+
 export const scanComponent = (
   project: string,
   root: string,
   mounts: Mount[],
   directory: string,
 ) =>
-  directory === path.join(root, "components/root") ||
-  mounts.some(hasMount.bind(undefined, directory))
+  isMounted(root, mounts, directory)
     ? []
     : [
         create(
@@ -301,15 +304,22 @@ export const scanMessages = (
   );
 };
 
-export const scanSkins = (project: string, directory: string) =>
-  folders.findLayer(directory, "style")
+export const scanSkins = (
+  project: string,
+  root: string,
+  mounts: Mount[],
+  directory: string,
+) =>
+  isMounted(root, mounts, directory)
     ? []
     : folders
         .listSkins(directory)
-        .flatMap(describeSkin.bind(undefined, project));
+        .flatMap(describeSkin.bind(undefined, project, mounts, directory));
 
 export const describeSkin = (
   project: string,
+  mounts: Mount[],
+  directory: string,
   skin: ReturnType<typeof folders.listSkins>[number],
 ) =>
   skin.file
@@ -318,7 +328,12 @@ export const describeSkin = (
           project,
           "skin",
           skin.file,
-          "This skin has no folder style layer.",
+          mounts.some(hasImport.bind(undefined, directory))
+            ? "This skin belongs to a folder that may mount dynamically, with no static mount."
+            : "This skin belongs to an unmounted component folder.",
+          mounts.some(hasImport.bind(undefined, directory))
+            ? "review"
+            : "certain",
         ),
       ]
     : [];
@@ -434,7 +449,7 @@ export const scan = (root: string, project = path.dirname(root)): Finding[] => {
     ),
     ...directories.flatMap(scanMessages.bind(undefined, project, root)),
     ...graph.services.flatMap(scanMocks.bind(undefined, project, selected)),
-    ...directories.flatMap(scanSkins.bind(undefined, project)),
+    ...directories.flatMap(scanSkins.bind(undefined, project, root, mounts)),
     ...flags
       .read(root)
       .flatMap(scanFlag.bind(undefined, project, root, inputs)),

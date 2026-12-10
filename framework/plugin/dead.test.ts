@@ -190,3 +190,13 @@ await test("interim lowering keeps shorthand variation values and reads only nam
   assert.match(declareMock(selected[0]), /empty = \[\]/);
   assert.deepEqual(scan(root), []);
 });
+
+await test("keeps skins on mounted folders even without a base style layer", (context) => {
+  const root = rootOf(context, {
+    ...used,
+    "components/root/components/panel/style/skins/default/index.ts":
+      "export default () => '.panel { color: inherit; }';",
+  });
+
+  assert.deepEqual(scan(root), []);
+});
