@@ -958,5 +958,21 @@
   "filed": "process and the articles (always update the relevant complementary documents)",
   "words": "Let's make sure to always update relevant complementary documents",
   "translation": null
+ },
+ {
+  "n": 1308,
+  "date": "2026-12-10",
+  "context": "While the experiment's control run went again",
+  "filed": "the articles (is the essay page tracked? not one visit counted, though he clicked it many times)",
+  "words": "Do we have tracking on the `authorship` page? Not a single visit on it, despite of myself have clicked it multiple times",
+  "translation": null
+ },
+ {
+  "n": 1309,
+  "date": "2026-12-10",
+  "context": "After the curator found the counter missing on the essay's pages",
+  "filed": "the articles (release the counter fix now, ahead of the CI branch)",
+  "words": "Yes, release now",
+  "translation": null
  }
 ]

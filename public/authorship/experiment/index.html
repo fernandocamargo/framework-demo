@@ -9879,7 +9879,38 @@ Elements approved: 1</span><span class="ghost" aria-hidden="true">Research he as
         ],
       });
     </script>
-
+    <script>
+      (() => {
+        const nav = navigator;
+        if (
+          nav.globalPrivacyControl === true ||
+          nav.doNotTrack === "1" ||
+          window.doNotTrack === "1" ||
+          nav.webdriver
+        )
+          return;
+        if (location.hostname !== "fernandocamargo.github.io") return;
+        const campaign = new URLSearchParams(
+          [...new URLSearchParams(location.search)].filter(([key]) =>
+            key.startsWith("utm_"),
+          ),
+        );
+        const params = new URLSearchParams({
+          p: location.pathname,
+          t: document.title,
+          rnd: Math.random().toString(36).slice(2),
+        });
+        if (document.referrer)
+          params.set("r", new URL(document.referrer).origin + "/");
+        if ([...campaign].length) params.set("q", "?" + campaign);
+        fetch("https://fernandocamargo.goatcounter.com/count?" + params, {
+          mode: "no-cors",
+          credentials: "omit",
+          keepalive: true,
+          referrerPolicy: "no-referrer",
+        }).catch(() => {});
+      })();
+    </script>
     <span id="new-tab-note" hidden>Opens in a new tab.</span>
   </body>
 </html>
