@@ -742,6 +742,9 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
 
   // The component as it runs: with each example of what a parent passes, or with nothing.
   // Each variation checks its args against the component props.
+  const variationSet = new Set(propVariations);
+  const addressSet = new Set(addresses);
+
   if (router) {
     const tree = children
       .map(printChild.bind(undefined, routes, id, render, parameterPattern))
@@ -756,7 +759,7 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
         isRoot
           ? `export const render${identifier} = (args: ComponentProps<typeof Component>["root"]) => <Component createRouter={createAt.bind(undefined, [${JSON.stringify(address)}])} root={args} />`
           : `export const render${identifier} = (Story: ComponentType) => <WithRoutes initialEntries={[${JSON.stringify(substitute(base + (address === "/" && base ? "" : address)))}]} routes={[{ ${index && base ? `path: ${JSON.stringify(substitute(base))}, ` : ""}${element}children: [${tree}] }${fallback}]}><Story /></WithRoutes>`,
-        `export const ${identifier} = { name: ${JSON.stringify(name)}, ${propVariations.includes(name) ? `args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ` : ""}${isRoot ? `render: render${identifier}` : `render: (args: ComponentProps<typeof Component>) => <Component {...args} />, decorators: [render${identifier}]`}, ${tag(propVariations.length ? name === "typical" : identifier === routeStories[0]?.identifier)} }`,
+        `export const ${identifier} = { name: ${JSON.stringify(name)}, ${variationSet.has(name) ? `args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ` : ""}${isRoot ? `render: render${identifier}` : `render: (args: ComponentProps<typeof Component>) => <Component {...args} />, decorators: [render${identifier}]`}, ${tag(propVariations.length ? name === "typical" : identifier === routeStories[0]?.identifier)} }`,
       );
     }
   } else if (propVariations.length) {
@@ -767,7 +770,7 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
         ? `<RouteData value={routeExamples[${JSON.stringify(name)}].data}>${component}</RouteData>`
         : component;
 
-      const location = addresses.includes(name)
+      const location = addressSet.has(name)
         ? `parameters: { storyAddress: addressExamples[${JSON.stringify(name)}] satisfies string }, `
         : "";
 

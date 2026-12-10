@@ -129,6 +129,8 @@ export const measure = ({
       pending.push({ element: candidate, position: String(index + 1) });
     }
 
+    const ariaStateSet = new Set(ariaStates);
+
     for (const { element, position } of pending) {
       const style = getComputedStyle(element);
       const values: Record<string, string> = {};
@@ -138,7 +140,7 @@ export const measure = ({
         values[property] = style.getPropertyValue(property);
 
       for (const { name, value } of Array.from(element.attributes))
-        if (name.startsWith("data-") || ariaStates.includes(name))
+        if (name.startsWith("data-") || ariaStateSet.has(name))
           state[name] = value;
 
       const parentDisplay =
