@@ -1,0 +1,18 @@
+src/helpers/http/http.test.ts
+  h_13ef50dd902405 408-443
+src/helpers/http/index.ts
+  h_13ef50dd902405 51-55,64-84
+src/services/auth/auth.test.ts
+  h_13ef50dd902405 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c9d1acd5d06d9c1cfe258cd8b126629c1883c4df",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
