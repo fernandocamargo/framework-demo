@@ -396,29 +396,18 @@
         margin-top: auto;
         border-top: 1px solid var(--ink);
       }
-      .toc .more a,
-      .toc .more button {
+      .toc .more a {
         display: block;
         padding: 10px var(--pad);
         font-weight: 700;
         text-decoration: none;
         border-bottom: 1px solid var(--ink);
       }
-      .toc .more button {
-        width: 100%;
-        border-width: 0 0 1px;
-        background: none;
-        color: inherit;
-        font: inherit;
-        font-weight: 700;
-        text-align: left;
-        cursor: pointer;
-      }
       .toc .more a:last-child {
         border-bottom: 0;
       }
-      /* "How this was made" stays in view: pinned to the foot of the contents menu on wide screens. On narrow screens it sits in the menu's list instead. */
-      .toc .more [data-dialog] {
+      /* The link to the full record stays in view: pinned to the foot of the contents menu on wide screens. On narrow screens it sits in the menu's list instead. */
+      .toc .more .record {
         display: none;
       }
       .toc:has(.how-pin) .toc-body {
@@ -432,29 +421,24 @@
         border-top: 1px solid var(--ink);
         background: var(--toc-paper, #f8efcd);
       }
-      .how-pin button {
+      .how-pin a {
         display: block;
-        width: 100%;
         padding: 12px var(--pad);
-        border: 0;
         background: var(--ink);
         color: #fff;
-        font: inherit;
         font-weight: 700;
-        text-align: left;
-        cursor: pointer;
+        text-decoration: none;
       }
-      .how-pin button:hover {
+      .how-pin a:hover {
         background: var(--toc-paper, #f8efcd);
         color: var(--ink);
       }
-      .how-pin button:focus-visible {
+      .how-pin a:focus-visible {
         outline: 3px solid var(--ink);
         outline-offset: -6px;
         box-shadow: inset 0 0 0 3px #fff;
       }
-      .toc .more a:focus-visible,
-      .toc .more button:focus-visible {
+      .toc .more a:focus-visible {
         outline-offset: -3px;
       }
       .toc .meter {
@@ -1468,7 +1452,7 @@
         .how-pin {
           display: none;
         }
-        .toc .more [data-dialog] {
+        .toc .more .record {
           display: block;
         }
         .layout {
