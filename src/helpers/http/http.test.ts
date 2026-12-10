@@ -405,3 +405,39 @@ test(
   "DELETE validates answers, refreshes once and never retries uncertain failures",
   checkDeletion,
 );
+
+export async function checkAbortRetention() {
+  const pending = Promise.withResolvers<Response>();
+  const signals: Array<AbortSignal | undefined> = [];
+  const controller = new AbortController();
+
+  const wire: Wire = (_url, init) => {
+    signals.push(init.signal ?? undefined);
+
+    return pending.promise;
+  };
+
+  const http = createHttp({
+    baseUrl: "https://memory.invalid",
+    wire,
+  });
+
+  const result = http
+    .get("/status", isText, { signal: controller.signal })
+    .catch(String);
+
+  await vi.waitFor(() => expect(signals).toHaveLength(1));
+
+  const [signal] = signals;
+  expect(signal?.aborted).toBe(false);
+  globalThis.gc?.();
+  controller.abort();
+  expect(signal?.aborted).toBe(true);
+  pending.resolve(Response.json("ready"));
+  await result;
+}
+
+test(
+  "send retains the request signal across garbage collection until wire settles",
+  checkAbortRetention,
+);

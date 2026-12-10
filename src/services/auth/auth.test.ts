@@ -48,6 +48,7 @@ export const fail = async () =>
 
 export const clear = () => {
   sessionStorage.clear();
+  queries.clear();
   store.dispatch({
     payload: initialize(),
     type: "lab/settings/set",
