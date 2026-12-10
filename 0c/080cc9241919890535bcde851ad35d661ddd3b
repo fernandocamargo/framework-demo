@@ -1,0 +1,22 @@
+framework/storybook/styles.test.mjs
+  h_13ef50dd902405 134-147
+src/components/app/routes/products/components/product-row/flags.test.tsx
+  h_13ef50dd902405 36-38
+src/components/app/routes/products/components/product-row/render.tsx
+  h_13ef50dd902405 60,75
+src/components/app/routes/report/components/trades/helpers/rows.test.tsx
+  h_13ef50dd902405 1-53,57-64
+src/components/app/routes/report/components/trades/helpers/rows.ts
+  h_13ef50dd902405 7,10-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0c080cc9241919890535bcde851ad35d661ddd3b",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}

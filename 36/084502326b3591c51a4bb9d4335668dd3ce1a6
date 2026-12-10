@@ -1,0 +1,18 @@
+framework/storybook/parity.ts
+  h_13ef50dd902405 132-133,143
+framework/storybook/stories.ts
+  h_13ef50dd902405 745-747,762,773
+src/clients/dummyjson/index.ts
+  h_13ef50dd902405 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36084502326b3591c51a4bb9d4335668dd3ce1a6",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
