@@ -1,0 +1,50 @@
+public/authorship-tldr/index.html
+  h_13ef50dd902405 88-89,432-433,438-439,1461
+public/authorship/backstage/data/files/posts-authorship-2026-12-10.md
+  h_13ef50dd902405 1-33
+public/authorship/backstage/data/files/tldr-before-links.md
+  h_13ef50dd902405 1-47
+public/authorship/backstage/data/files/tldr.md
+  h_13ef50dd902405 9,15,25,29,31,33,37,39,41,48-49
+public/authorship/backstage/data/index.json
+  h_13ef50dd902405 113-115
+public/authorship/backstage/data/messages.json
+  h_13ef50dd902405 737-960
+public/authorship/backstage/index.html
+  h_13ef50dd902405 82-83,428-429,434-435,1457,2497,2509,2528-2533,2551,5155-5662,5689-5697
+public/authorship/experiment/index.html
+  h_13ef50dd902405 88-89,434-435,440-441,1463
+public/authorship/index.html
+  h_13ef50dd902405 88-89,432-433,438-439,1461
+public/manifesto-tldr/index.html
+  h_13ef50dd902405 82-83,426-427,432-433,1455
+public/manifesto/backstage/data/diffs/draft-03-to-04.diff
+  h_13ef50dd902405 1-9
+public/manifesto/backstage/data/drafts/draft-04.md
+  h_13ef50dd902405 1-339
+public/manifesto/backstage/data/files/addition-factory-2026-12-10.md
+  h_13ef50dd902405 1-21
+public/manifesto/backstage/data/files/tldr-before-links.md
+  h_13ef50dd902405 1-72
+public/manifesto/backstage/data/files/tldr.md
+  h_13ef50dd902405 9,19,25,31,35,39,43,51,53,60,64,72
+public/manifesto/backstage/data/index.json
+  h_13ef50dd902405 14-17,28-29,49-53
+public/manifesto/backstage/data/messages.json
+  h_13ef50dd902405 449-640
+public/manifesto/backstage/index.html
+  h_13ef50dd902405 76-77,420-421,426-427,1449,1939,1951,1956-1963,1980,1985,2250-2265,3627-4055,4074-4082
+public/manifesto/index.html
+  h_13ef50dd902405 82-83,426-427,432-433,1455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "371f84c9172f60f5eb72a0a79db0c03a00f2662a",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
