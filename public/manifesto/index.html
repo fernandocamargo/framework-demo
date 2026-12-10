@@ -413,6 +413,26 @@
         height: auto;
         flex: 1 0 auto;
       }
+      /* At the top of the page the title band sits above the menu, so the menu's foot is below the screen.
+   A scroll-driven animation lifts the pinned link by the band's height there, and lowers it to the foot as the band scrolls away.
+   Only the link's sticky offset moves: no box changes size. */
+      @keyframes pin-reach {
+        from {
+          bottom: var(--title-h);
+        }
+        to {
+          bottom: 0;
+        }
+      }
+      @media (min-width: 1101px) {
+        @supports (animation-timeline: scroll()) {
+          .how-pin {
+            animation: pin-reach linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 var(--title-h);
+          }
+        }
+      }
       .how-pin {
         position: sticky;
         bottom: 0;
