@@ -85,7 +85,8 @@
     <style>
       /* The manifesto pages: members of the explainer's family. One typeface, black hairlines on pastel paper,
    one paper stock per sheet at one OKLCH lightness, code on dark plates in Catppuccin Mocha.
-   Green and red mean only passed and refused. Orange hatching means only what the build does. */
+   Green and red mean only passed and refused. Orange hatching means only what the build does.
+   Flag yellow means only "look here": a fact still to check, or the way to the full record. */
       @font-face {
         font-family: "IBM Plex Mono";
         font-style: normal;
@@ -430,19 +431,18 @@
       .how-pin a {
         display: block;
         padding: 12px var(--pad);
-        background: var(--ink);
-        color: #fff;
+        background: var(--flag);
+        color: var(--ink);
         font-weight: 700;
         text-decoration: none;
       }
       .how-pin a:hover {
-        background: var(--toc-paper, #f8efcd);
-        color: var(--ink);
+        background: var(--ink);
+        color: var(--flag);
       }
       .how-pin a:focus-visible {
         outline: 3px solid var(--ink);
         outline-offset: -6px;
-        box-shadow: inset 0 0 0 3px #fff;
       }
       .toc .more a:focus-visible {
         outline-offset: -3px;
@@ -1460,6 +1460,7 @@
         }
         .toc .more .record {
           display: block;
+          background: var(--flag);
         }
         .layout {
           grid-template-columns: minmax(0, 1fr);

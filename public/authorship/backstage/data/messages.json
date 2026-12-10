@@ -734,5 +734,229 @@
   "filed": "the articles (the \"How this was made\" dialog, #1112, on both articles: full transparency about the backstage, with the evidence; the line about methods and results is a joke, a Brazilian rap reference)",
   "words": "Let's work on the dialog revealing all the backstage. Full transparency. They can question my methods, but they cannot question my results. I'm joking. This is brazillian rap. But show the evidences. Both articles.",
   "translation": null
+ },
+ {
+  "n": 1248,
+  "date": "2026-12-10",
+  "context": "Answering the curator's questions on the backstage evidence",
+  "filed": "the articles (scope: a dialog on each article plus a full record; his messages in the original with a translation; the journalist's name redacted; remove nothing else, unless illegal, which was never intended: keep his reply to the journalist, the silence remark and the unsent email; keep the harsh line about former colleagues; remove only the pasted work Slack reply that names an internal library)",
+  "words": "(answers in the question dialog) Depth: \"Dialog + full record\". Language: \"Original + translation\". Journalist: \"Redact his name\". Sensitive messages: \"Nothing actually, unless ilegal, which was not intentional\". Removals: \"Keep the colleagues line\".",
+  "translation": null
+ },
+ {
+  "n": 1249,
+  "date": "2026-12-10",
+  "context": "After the backstage pages were built",
+  "filed": "the articles (are the conversations displayed well, in the identity? if so, draw attention to the most relevant, interesting and appealing parts, chosen together)",
+  "words": "Are we displaying the dialogues nicely, like our identity?\nIf so, there is an opportunity to draw attention on parts more relevant, intersting, appealing, we can judge together",
+  "translation": null
+ },
+ {
+  "n": 1250,
+  "date": "2026-12-10",
+  "context": "After the curator proposed a conversation layout and highlight picks for the record pages",
+  "filed": "the articles (go with the curator's highlight picks)",
+  "words": "Go with your picks",
+  "translation": null
+ },
+ {
+  "n": 1252,
+  "date": "2026-12-10",
+  "context": "After the curator asked for his read of the two \"How this was made\" notes",
+  "filed": "the articles (both notes sound like him; release)",
+  "words": "Sound like me",
+  "translation": null
+ },
+ {
+  "n": 1254,
+  "date": "2026-12-10",
+  "context": "After the backstage went live on both articles",
+  "filed": "the articles (a backstage for the manifesto too? the second article alone could look like a performance for the audience, which it was not, unless unconsciously)",
+  "words": "I wonder if we should do a backstage from the manifest too, what do you think? Because the second article could be all performance for the audience, which we both know was not the case (unless unconsciously)",
+  "translation": null
+ },
+ {
+  "n": 1255,
+  "date": "2026-12-10",
+  "context": "After the curator proposed stating that the manifesto's record predates the reply",
+  "filed": "the articles (add the line to the essay's record)",
+  "words": "Yes, add it",
+  "translation": null
+ },
+ {
+  "n": 1262,
+  "date": "2026-12-10",
+  "context": "After the curator said he would leave the essay out of the explainer's links, unless asked",
+  "filed": "the explainer (publish the essay link if the curator wants)",
+  "words": "You can publish that if you want",
+  "translation": null
+ },
+ {
+  "n": 1263,
+  "date": "2026-12-10",
+  "context": "After the explainer links went out",
+  "filed": "promotion (a post for his X and one for LinkedIn on the essay; motto: tried to publish the manifesto in a magazine, got intellectual dysmorphia; the question of intellectual property in close collaboration with AI)",
+  "words": "Now I need a post for my own Twitter and another for LinkedIn.\n\nI want the motto to be something in the lines of: \"I tried to get my first article ever, a manifesto, published into a magazine and I all I got was intellectual dysmorphia.\n\nHave you ever considered intelectual property in terms of such constrict collaboration with AI?\"",
+  "translation": null
+ },
+ {
+  "n": 1264,
+  "date": "2026-12-10",
+  "context": "After the curator drafted the posts for X and LinkedIn",
+  "filed": "promotion (copy a well-formatted LinkedIn version to the clipboard)",
+  "words": "Can you copy to my OS clipboard a well formatted version for LinkedIn?",
+  "translation": null
+ },
+ {
+  "n": 1265,
+  "date": "2026-12-10",
+  "context": "After the LinkedIn post went to the clipboard",
+  "filed": "promotion (copy it again; he had copied something else over it)",
+  "words": "Do it again, I think I had copied myself something else",
+  "translation": null
+ },
+ {
+  "n": 1266,
+  "date": "2026-12-10",
+  "context": "After the LinkedIn post was copied to the clipboard again",
+  "filed": "promotion (the paste lost the formatting; the curator composes the post in the browser, he clicks Post)",
+  "words": "It's not formatted. There is no break lines, no bold, italic, links, etc. Do you want to take over and format directly on the browser? Then I will simply click `Post`",
+  "translation": null
+ },
+ {
+  "n": 1267,
+  "date": "2026-12-10",
+  "context": "After the built-in browser showed LinkedIn's sign-in page",
+  "filed": "promotion (compose the LinkedIn post in his Chrome)",
+  "words": "Use my Chrome",
+  "translation": null
+ },
+ {
+  "n": 1268,
+  "date": "2026-12-10",
+  "context": "While the LinkedIn post waited in the composer",
+  "filed": "promotion (not \"could not tell which ideas were mine\": a blur at both ends, mine and not mine, that caused dizziness and then curiosity)",
+  "words": "I think I want to change the message you wrote. Is not like I could not tell which ideas are mine. It was more of a feeling blurry both ends (being and not being mine), which caused some sort of dizziness and posterior curiosity",
+  "translation": null
+ },
+ {
+  "n": 1269,
+  "date": "2026-12-10",
+  "context": "After the curator updated the paragraph in the LinkedIn composer",
+  "filed": "promotion (paste the post in the chat; he posts it himself)",
+  "words": "You can just paste it here and I will do it myself",
+  "translation": null
+ },
+ {
+  "n": 1270,
+  "date": "2026-12-10",
+  "context": "After the LinkedIn post",
+  "filed": "the articles (\"How this was made\" in the contents menu too? he fears readers never find it)",
+  "words": "I wonder if `How it was made` should be part of the content table menu too, or being already on the header, I don't know. I am afraid that people could not have the chance to discover it at all",
+  "translation": null
+ },
+ {
+  "n": 1271,
+  "date": "2026-12-10",
+  "context": "While the curator added the note to the contents menu",
+  "filed": "promotion (first, the X post updated from the last LinkedIn version)",
+  "words": "Before, make the Twitter version based on this last message",
+  "translation": null
+ },
+ {
+  "n": 1272,
+  "date": "2026-12-10",
+  "context": "After the curator proposed one release for the menu link and the explainer's essay link",
+  "filed": "the articles (release both)",
+  "words": "Yes, release both",
+  "translation": null
+ },
+ {
+  "n": 1273,
+  "date": "2026-12-10",
+  "context": "While both changes were released",
+  "filed": "the articles (keep all the links on the short versions too; were they stripped?)",
+  "words": "I think we need to keep all the links on the TLDR versions too, did you stripe them?",
+  "translation": null
+ },
+ {
+  "n": 1275,
+  "date": "2026-12-10",
+  "context": "After both changes went live",
+  "filed": "the articles (publish the linked short versions)",
+  "words": "Yes, publish",
+  "translation": null
+ },
+ {
+  "n": 1280,
+  "date": "2026-12-10",
+  "context": "After the menu link went live",
+  "filed": "the articles (a screenshot of the essay at desktop width: the contents menu shows the browser's default scrollbar; make its scrolling look better with modern platform features, no hacks)",
+  "words": "[image: the essay's contents menu with a grey default scrollbar]\n\nI think we should make the scroll from the content table to look better (with whatever platform modern techniques, no hacks)",
+  "translation": null
+ },
+ {
+  "n": 1281,
+  "date": "2026-12-10",
+  "context": "After the curator wrote the menu's scrollbar CSS",
+  "filed": "the articles (what about the other engines?)",
+  "words": "What about the other engines?",
+  "translation": null
+ },
+ {
+  "n": 1282,
+  "date": "2026-12-10",
+  "context": "After the curator checked the scrollbar in the other engines",
+  "filed": "the articles (a sticky link to the backstage, reachable all the time; this content needs a push to be seen)",
+  "words": "Also, I wonder if we should not have a link to the backstage kinda sticky, accessible all the time. I think this is the type of the content that you really need to push if you want someone to put an eye on it",
+  "translation": null
+ },
+ {
+  "n": 1283,
+  "date": "2026-12-10",
+  "context": "After the curator wrote the pinned button and the thin scrollbar",
+  "filed": "the articles (tell him when the latest changes and the new section are live)",
+  "words": "Let me know when the latest changes (and new section) are live",
+  "translation": null
+ },
+ {
+  "n": 1284,
+  "date": "2026-12-10",
+  "context": "After everything went live",
+  "filed": "CI (Gemini to propose a fix, soon) and the articles (the pinned label undersells the record: it should say, explicitly and briefly, that every artifact of the process is given; \"How this was made\" reads like more slop and is not inviting)",
+  "words": "Let's address the CD/CI soon. I will ask Gemini to come with an idea of how to fix. By now, what is your take on having the `How this was made` as a sticky link? I think the label doesn't make justice to what we are offering. It should more explicitly, but also shortly, tells that we are literally giving all the artifacts involved on the process. `How this was made` suggests another pile of (possible, for some audience) slop, being very little inviting if you ask me",
+  "translation": null
+ },
+ {
+  "n": 1285,
+  "date": "2026-12-10",
+  "context": "After the curator recommended a direct link to the record, named for what is inside",
+  "filed": "the articles (the pinned link: \"Every prompt, draft, audit\")",
+  "words": "Every prompt, draft, audit",
+  "translation": null
+ },
+ {
+  "n": 1286,
+  "date": "2026-12-10",
+  "context": "While the pinned record link was released",
+  "filed": "the articles (are the new artifacts and conversations added to the record when a text gets a revision?)",
+  "words": "Are we adding the new artifacts/conversations to the pile when we have a revision?",
+  "translation": null
+ },
+ {
+  "n": 1287,
+  "date": "2026-12-10",
+  "context": "After the curator proposed keeping the records current",
+  "filed": "the articles (the pinned record link in the yellow/orange tone of the Published placeholder; it may grab too much attention, but that is the point)",
+  "words": "Maybe we use that tone of yellow/orange that you used for the placeholder for `Published`. It would be a bit annoying because it would fish our attention way too much, but you got my point",
+  "translation": null
+ },
+ {
+  "n": 1288,
+  "date": "2026-12-10",
+  "context": "While the record link was set in flag yellow",
+  "filed": "process and the articles (always update the relevant complementary documents)",
+  "words": "Let's make sure to always update relevant complementary documents",
+  "translation": null
  }
 ]
