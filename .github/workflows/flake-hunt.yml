@@ -34,6 +34,8 @@ jobs:
       - run: npm ci
       # The same display setup as CI: Firefox headed under Xvfb, the others headless.
       - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }} --repeat-each=5
+        env:
+          HOME: /root
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

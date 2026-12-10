@@ -120,6 +120,8 @@ jobs:
       - run: npm ci
       - run: npm run stories
       - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/3
+        env:
+          HOME: /root
 
   # The build GitHub Pages serves, with Storybook beside it.
   pages:
@@ -179,6 +181,8 @@ jobs:
       # headed on Linux, and Xvfb gives it a display with Mesa's software driver. Chromium and
       # WebKit stay headless: headed WebKit under Xvfb crashes on every View Transition.
       - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }}
+        env:
+          HOME: /root
       # A failed run keeps its traces, so a failure seen only on CI can be read afterwards.
       - if: failure()
         uses: actions/upload-artifact@v4
@@ -203,6 +207,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run perf:gate
+        env:
+          HOME: /root
       # A failed gate keeps each scenario's runs and render cycles, so a render that only CI
       # throws away can be read afterwards.
       - if: failure()
