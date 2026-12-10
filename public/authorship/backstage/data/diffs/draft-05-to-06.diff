@@ -1,0 +1,19 @@
+--- draft-05.md
++++ draft-06.md
+@@ -1,4 +1,4 @@
+-# Draft 5, with the experiment (2026-12-09)
++# Draft 6, the tone (2026-12-09)
+ 
+-*Draft 4 plus five paragraphs on the counterfactual experiment (#1165 to #1167), after the "thousand developers" paragraph. The audit's corrections from draft 4 stay; the list is at the end. The new paragraphs are not audited yet.*
++*Draft 5 plus one paragraph on the tone, after the opening (#1169). The experiment paragraphs (accepted, #1168) are under audit. The audit's corrections from draft 4 stay; the list is at the end.*
+ 
+@@ -9,2 +9,4 @@
+ I'm a developer, not a writer. My first article, a manifesto, says on its first line that humans and agents wrote it, and that the idea is mine. I meant both halves of that sentence. Since then, the word I keep meeting for anything an agent touched is "slop". I want to argue about that word.
++
++This piece does not come from resentment. The reply, and the idea behind it that anything an AI touched is slop with no coherence, did something useful: it made me think. Everything in that text felt like it came out of me, and still it made me doubt whether I am really its author, and whether I deserve the credit. I respect the choice to decline the debate. I just don't have the answer, and I want to go to the bottom of it.
+ 
+@@ -57,2 +59,4 @@
+ 
++**The tone paragraph (new in draft 6):** all from your words in #1169: not resentment; the reply made you think; the doubt about authorship and credit; respect for the choice to decline; no answer yet, go to the bottom of it. Left out: the silence and your expectation (#1171: context for the editor, not for the text), your girlfriend (private), and "revanchism" (the paragraph says it without the word). The paragraph sets up the experiment as the answer you did not have; the line "What they could not average was me" now closes that doubt.
++
+ **The experiment paragraphs (new in draft 5):**

@@ -1,0 +1,34 @@
+--- draft-06.md
++++ draft-07.md
+@@ -1,4 +1,4 @@
+-# Draft 6, the tone (2026-12-09)
++# Draft 7, the voice-note themes (2026-12-09)
+ 
+-*Draft 5 plus one paragraph on the tone, after the opening (#1169). The experiment paragraphs (accepted, #1168) are under audit. The audit's corrections from draft 4 stay; the list is at the end.*
++*Draft 6 plus four paragraphs on the themes of voice note 1 (#1162, #1173): the tool continuum and Theseus, and what is at stake, after the law; class and category purism, after disclosure; slop or knowledge, after acceptance. The new paragraphs are not audited yet. The audit's corrections from draft 4 stay; the list is at the end.*
+ 
+@@ -38,2 +38,6 @@
+ 
++So how is this different from Grammarly? If I followed every suggestion a tool gave me, how much of the idea would still be mine? Plutarch tells of the ship in which Theseus sailed home from Crete. The Athenians kept it by taking out the old timbers and putting in sound ones, and philosophers argued about whether it was still the same ship. My answer is about who decides which plank goes. A tool can propose a thousand planks. The shape of the ship, where it sails and why, is still mine. If the tool ever decides the course, it stops being my ship.
++
++So what is actually at stake? Plagiarism is a precise charge. Nature defines it as "unacknowledged copying or an attempt to misattribute original authorship". It is about taking somebody else's work and hiding it. Some universities extend "somebody else" to an AI tool, but only when its use is hidden or not allowed. Nature's own policy on AI draws the line where I would: polishing language is fine, extensive writing support needs disclosure, and passing off a machine's hypotheses or conclusions as your own is not allowed. In its words, "human accountability is non-transferable". The limit is not who typed. It is who decided, and whether they told you.
++
+ And judging by style does not work. When Stanford researchers ran seven AI detectors on essays by non-native English writers, the detectors wrongly flagged 61 percent of them on average, and 98 percent were flagged by at least one. "It reads like a model" is a feeling, not evidence.
+@@ -42,3 +46,7 @@
+ 
++Then there is the question I find hardest. If someone has ideas but not the craft to write them, must they accept that they cannot be a communicator? In one experiment with 293 writers, the ones who scored lowest on creativity gained the most from AI help. I also suspect that where you work shapes how you see this. A Cambridge survey found 87 percent of UK novelists extremely negative about AI writing even short sections of a novel, while 78.5 percent of developers in Stack Overflow's 2025 survey use AI tools. The two surveys ask different questions, so this is my reading, not a finding. I don't think the writers are wrong: their craft is the sentence, and mine is not. But a rule that only people who already write well may speak is a purism of class, and of category.
++
+ Not everyone has to accept this, and that is fine. People choose whom they talk to and what about, and I have nothing left but acceptance. But the question deserves a human debate, not a filter.
++
++So is this slop? It is not academic. I am not part of academia, and this was not made under its norms. But it is an attempt to make knowledge: take one point of reality, stress it, and look at it from other sides until the phenomenon makes sense. The answers are not permanent, and they are not temporary either. What I care about most is the debate.
+ 
+@@ -58,2 +66,9 @@
+ 5. Whether to add Willison's definition of slop (risky) or the ICMJE authorship rule (safe).
++
++**The theme paragraphs (new in draft 7):**
++- From your words (#1162): how is this different from Grammarly; if I follow every instruction, how much stays mine; the planks of a ship; what is at stake (plagiarism, authorship of the idea, or the assistance) and where the limit is; a person without writing skill who must accept not being a communicator; class purism and category purism; how your working class shapes your view of AI, "not that it's wrong"; not academic, no scientific rigour; trying to create knowledge by stressing a point of reality from other perspectives; answers neither temporary nor permanent; what interests you most is the debate.
++- Lines with no source in your words, accepted as your voice (#1174): "My answer is about who decides which plank goes. A tool can propose a thousand planks. The shape of the ship, where it sails and why, is still mine. If the tool ever decides the course, it stops being my ship."; "Plagiarism is a precise charge."; "The limit is not who typed. It is who decided, and whether they told you."; "their craft is the sentence, and mine is not"; "a rule that only people who already write well may speak".
++- Facts (`dossier-originality.md`, primary unless noted): Plutarch, *Theseus* 23.1 (§8; Loeb 1914 via LacusCurtius, cross-read at Perseus); Nature's plagiarism definition (§9, quoted from its policy page); universities extending plagiarism to undisclosed or unpermitted AI text (§9, USC primary; others from a search listing); Nature Portfolio's AI policy, green, amber and red, and "Human accountability is non-transferable" (§5; the page shows no date); Doshi and Hauser 2024, 293 writers, the least creative gained most (§2, PMC copy; the AI supplied story ideas, not sentences); Cambridge, 20 Nov 2025, 87 percent of UK novelists "extremely negative" about AI writing short sections (§6); Stack Overflow 2025, 78.5 percent use AI tools (§6).
++- Left out on purpose: Science and COPE (pages blocked, only secondary); Noy and Zhang (only a university summary read); the Si novelty study (its follow-up reverses it, and it tests research ideas, not authorship); Pew (it does not show a class split).
++- Open choice: in the class paragraph, whether to say you are a non-native English writer.
+ 

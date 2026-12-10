@@ -1,0 +1,77 @@
+--- draft-01.md
++++ draft-02.md
+@@ -1,4 +1,4 @@
+-# Draft 1, for flags (2026-12-09)
++# Draft 2 (2026-12-09), accepted by the author: "It all sounds like me" (#1154)
+ 
+-*Built only from the author's own words of 2026-12-09 (owner log #1147 to #1152). Each paragraph names its source. `[FACT …]` marks a fact that waits for the verified dossier. `[YOUR CALL …]` marks a position only the author can take. Flag any sentence that does not sound like you, or that you could not defend live.*
++*From the author's own words (owner log #1147 to #1153) and the verified dossier (`dossier.md`, section numbers in brackets). Each paragraph names its sources. Sentences marked ⟨curator⟩ are the curator's words: flag any you would not say. The journalist is not mentioned (#1152).*
+ 
+@@ -12,3 +12,7 @@
+ 
+-*(#1147: "I am a developer and not a writer"; the manifesto's credit line.)*
++*(#1147; the manifesto's credit line.)*
++
++In that manifesto I described what I called the goofy way. We write prose rules for agents, and then we check their output after the fact. I think we are treating slop the same goofy way: we judge who typed a text, instead of what it says and who decided it.
++
++*(#1152, #1153: the reading is confirmed as yours. "The goofy way": the manifesto's section of that name.)*
+ 
+@@ -16,3 +20,3 @@
+ 
+-*(#1149: "you nailed my sentiment from the early beginning", "You brought facts from the past, which in fact I would never be able to connect", "I gave you my idea and you iterated". The prototypes, the voice message and the decisions: owner log #949 to #994.)*
++*(#1149; owner log #949 to #994.)*
+ 
+@@ -20,3 +24,3 @@
+ 
+-*(#1148: "How can that be so different from a tool which tells me a paragraph is redundant? With you is like we could have gone through this loop 1000x until we reach the version you wrote.")*
++*(#1148.)*
+ 
+@@ -24,11 +28,23 @@
+ 
+-*(#1149: the thousand developers, "Just for not being deterministic, it makes almost as original as any painting", "their execution is different in many levels of dimensions".)*
++*(#1149. Note for you: no source tests this claim; it is your argument, and the text presents it as yours.)*
+ 
+-`[FACT: Rubens' workshop. Assistants painted, the master designed, corrected and signed, and buyers knew. Waits for the dossier.]`
++Painting has an old answer to this. Rubens ran a workshop. He designed the picture, assistants painted parts of it, specialists painted the animals and the landscapes, and he retouched the result. Nobody calls those paintings forgeries, because he did not hide it: in 1618 he told an English buyer which pictures were "Original by my own hand", and which had other hands in them.
+ 
+-`[FACT: the US Copyright Office on human authorship with AI: what it protects (selection, arrangement, expressive input) and what it does not (prompts alone). Waits for the dossier.]`
++*(Dossier §2: the workshop and the 1618 Carleton list. ⟨curator⟩ "Nobody calls those paintings forgeries". Caution: the Carleton quote is from a secondary source; the primary letter was not opened.)*
+ 
+-`[FACT: a heavy editor in literature, for example Gordon Lish and Raymond Carver, and who is remembered as the author. Waits for the dossier.]`
++Literature has one too. Gordon Lish edited Raymond Carver's *What We Talk About When We Talk About Love* until it was less than half its length, with new titles on ten stories and fourteen endings rewritten. Carver is still the author. Years later, he kept eight of the edited versions in his own selection.
+ 
+-`[YOUR CALL: "we may be taking this AI slop in a goofy way too" (#1152). In the manifesto, the goofy way is writing prose rules for agents, then checking their output after the fact. One possible reading, for you to accept, change or reject: we fight slop the same way, by judging who typed a text instead of what it says and who decided it. That reading is mine, not yours yet. Tell me what you meant.]`
++*(Dossier §3: one NYRB review for the figures; the 1988 selection.)*
++
++The law is less on my side, and I should say so. The US Copyright Office says prompts alone are like instructions to a commissioned artist: the machine decides the expression, so a prompt does not make you its author. But the same Office says you own the human expression you put in: your own work used as input, and your creative selection, arrangement and changes. My voice message, my phrases and my decisions are that kind of input. "I prompted it" would not be my defence. "These are my words and my decisions" is.
++
++*(Dossier §1: the 2023 guidance and the January 2025 report, Part 2. ⟨curator⟩ the last three sentences connect the rule to your case; flag them if you would not defend them live.)*
++
++And judging by style does not work. When Stanford researchers ran seven AI detectors on essays by non-native English writers, the detectors wrongly flagged 61 percent of them on average, and 98 percent were flagged by at least one. "It reads like a model" is a feeling, not evidence.
++
++*(Dossier §5: Liang et al., 2023, the arXiv version. ⟨curator⟩ last sentence. Your call: you are a non-native writer; say so here, or not.)*
++
++I know what disclosure costs. Studies keep finding that readers trust a text less once they learn AI helped, even when nothing else changes. I disclosed anyway, because the alternative is the thing I would actually be ashamed of.
++
++*(Dossier §6: Li et al. 2024, Schilke and Reimann 2025, Nakano et al. 2026. ⟨curator⟩ "the alternative is the thing I would actually be ashamed of": your stance is "I tried to be totally upfront" (#1147); flag this wording if it is not yours.)*
+ 
+@@ -36,3 +52,3 @@
+ 
+-*(#1152: "He is an individual whom can choose who to talk to and what is this about. So I have nothing left but acceptance." #1150: "This is also very complex and worth a human debate." "Not a filter" is the curator's phrase: flag it if it is not yours.)*
++*(#1152, #1150. ⟨curator⟩ "not a filter".)*
+ 
+@@ -40,3 +56,3 @@
+ 
+-*(#1151: "I want to be able to sign these documents", "defend myself in a live conversation with my own words and even come with more arguments", "You're not ghost writing for me. You're sharping my words". #1150: "editor, researcher, lawyer, marketing consultant".)*
++*(#1151, #1150. The medical journals' authorship rule (ICMJE, dossier §4) says the same: authorship rests on conception, final approval and accountability, and a chatbot cannot be an author because it cannot take responsibility.)*
+ 
+@@ -44,2 +60,8 @@
+ 
+-*(#1147: "I am anything but an apologist of whatever big techie, this is an article based on pure worker class hatred." You wrote "hatred"; the draft says "anger". Your call. The last sentence is the curator's: flag it if it is not yours.)*
++*(#1147: you wrote "hatred"; the draft says "anger". ⟨curator⟩ last sentence.)*
++
++---
++
++**Left out on purpose, so you can decide:**
++- Simon Willison's definition of slop is "unwanted AI-generated content" sent to someone who did not ask (dossier §7). It defends the manifesto, but an unsolicited pitch fits it. Using it invites the reply "your pitch was exactly that".
++- The ICMJE rule is in a note, not in the text. It could support the "my rule is simple" paragraph if you want a source there.

@@ -513,6 +513,54 @@
         background: var(--paper);
         color: var(--ink);
       }
+      .how {
+        margin: -24px 0 40px;
+      }
+      .how-open {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .how-dialog {
+        margin: auto;
+        inset: 0;
+        max-width: min(68ch, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        padding: 32px var(--pad) 24px;
+        border: 1px solid var(--ink);
+        background: var(--paper, #fff);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .how-dialog::backdrop {
+        background: rgb(0 0 0 / 0.55);
+      }
+      .how-dialog h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .how-dialog p + p {
+        margin-top: 14px;
+      }
+      .how-dialog form {
+        margin-top: 24px;
+      }
+      .how-close {
+        padding: 10px 16px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper, #fff);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
       .actions a:not(:first-child):hover {
         background: var(--ink);
         color: var(--paper);
@@ -1580,6 +1628,130 @@
           white-space: normal;
         }
       }
+
+      /* The full record: key moments, then the messages as a timeline. */
+      .moments {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        border-top: 1px solid var(--ink);
+      }
+      .moment {
+        padding: 22px var(--pad) 26px;
+        border-right: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        background: var(--paper, #fff);
+      }
+      .moment-number {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .moment-why {
+        margin-top: 8px;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .moment-words {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+      .messages {
+        border-top: 1px solid var(--ink);
+      }
+      .msg {
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr);
+        border-bottom: 1px solid var(--ink);
+      }
+      .msg-rail {
+        padding: 18px 12px 18px var(--pad);
+        border-right: 1px solid var(--ink);
+        font-size: 12px;
+        line-height: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .msg-rail a {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .msg:target .msg-rail {
+        background: var(--ink);
+        color: var(--paper, #fff);
+      }
+      .msg:target .msg-rail a {
+        color: inherit;
+      }
+      .msg-main {
+        padding: 18px var(--pad) 22px;
+        min-width: 0;
+      }
+      .msg-note {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--dim);
+        font-style: italic;
+        max-width: 90ch;
+      }
+      .msg-words {
+        margin-top: 12px;
+        display: grid;
+        gap: 20px;
+      }
+      .msg.two .msg-words {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .msg-words blockquote {
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        max-width: 72ch;
+      }
+      .msg-words blockquote p + p {
+        margin-top: 10px;
+      }
+      .msg-label {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .msg-english blockquote {
+        color: var(--dim);
+      }
+      .msg details {
+        margin-top: 10px;
+      }
+      .msg summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .msg details[open] summary {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 900px) {
+        .msg {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .msg-rail {
+          border-right: 0;
+          border-bottom: 1px solid var(--ink);
+          flex-direction: row;
+          gap: 12px;
+          align-items: baseline;
+          padding-block: 10px;
+        }
+        .msg.two .msg-words {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
       /* The top bar keeps the manifesto's columns: the running title is as wide as the contents rail. */
       .authorship .more a,
       .authorship .actions a {
@@ -2293,6 +2465,7 @@
                     >Repository</a
                   >
                 </p>
+
                 <dl class="issue">
                   <div class="wide">
                     <dt>Length</dt>
@@ -8021,6 +8194,17 @@ Elements approved: 1</span><span class="ghost" aria-hidden="true">Research he as
         window.addEventListener("scroll", queue, { passive: true });
         window.addEventListener("resize", queue);
         read();
+      })();
+
+      // "How this was made": a native dialog. A click on the backdrop closes it, as Escape does.
+      (() => {
+        const dialog = document.getElementById("how");
+        const opener = document.querySelector("[data-dialog='how']");
+        if (!dialog || !opener) return;
+        opener.addEventListener("click", () => dialog.showModal());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
       })();
 
       window.FIG = (cfg) => {

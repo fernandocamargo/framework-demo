@@ -1,0 +1,27 @@
+--- draft-08.md
++++ draft-09.md
+@@ -1,4 +1,4 @@
+-# Draft 8, after audits 2 and 3 (2026-12-09)
++# Draft 9, facing Flusser (2026-12-09)
+ 
+-*Draft 7 with the corrections proved by audit 2 (the experiment, `audit-2.md`: 26 claims, 2 wrong, 6 partly) and audit 3 (the themes, `audit-3.md`: 21 claims, 0 wrong, 4 partly). Every paragraph is accepted as the author's voice (#1154, #1168, #1174); the audit changes are listed in the notes. The audit's corrections from draft 4 stay; the list is at the end.*
++*Draft 8 plus Nietzsche's typewriter in the tools paragraph and a Flusser paragraph after the ship of Theseus (#1179, #1180). [verify] marks the quotations still being checked (`dossier-philosophy.md`). The page build reads `article.md`, which is still draft 8.*
+ 
+@@ -18,3 +18,3 @@
+ 
+-Many tools that helped us think met this suspicion first. In Plato's *Phaedrus*, a king warns that writing will give people "the show of wisdom without the reality". Twenty years after photography arrived, Baudelaire called it "the refuge of every would-be painter". Then, in 1884, the US Supreme Court decided that a photograph of Oscar Wilde had an author after all: the photographer had posed him, chosen the costume and arranged the light. The machine made the image, and the human choices made it his. The same Copyright Office that refuses prompts as authorship still cites that case in its guidance and its report on AI.
++Many tools that helped us think met this suspicion first. In Plato's *Phaedrus*, a king warns that writing will give people "the show of wisdom without the reality". Twenty years after photography arrived, Baudelaire called it "the refuge of every would-be painter". In 1882, Nietzsche, his eyesight failing, began to write on a typewriter, and told a friend that "our writing tools also work on our thoughts" [verify]. Then, in 1884, the US Supreme Court decided that a photograph of Oscar Wilde had an author after all: the photographer had posed him, chosen the costume and arranged the light. The machine made the image, and the human choices made it his. The same Copyright Office that refuses prompts as authorship still cites that case in its guidance and its report on AI.
+ 
+@@ -39,2 +39,4 @@
+ So how is this different from Grammarly? If I followed every suggestion a tool gave me, how much of the idea would still be mine? Plutarch tells of the ship in which Theseus sailed home from Crete. The Athenians kept it by taking out the old timbers and putting in sound ones, and philosophers argued about whether it was still the same ship. My answer is about who decides which plank goes. A tool can propose a thousand planks. The shape of the ship, where it sails and why, is still mine. If the tool ever decides the course, it stops being my ship.
++
++But I have to face a harder version of my own answer. Vilém Flusser, a philosopher who lived in Brazil for decades, wrote that the photographer believes he is free while he only carries out what the camera's program already allows. In every function of the apparatus, he wrote, the functionary and the apparatus merge [verify]. If he is right, my hand on the helm proves nothing. I could feel like the author while I steer only where the tool lets me steer. I cannot rule that out from the inside, and it is the very doubt that started this piece. What I can do is look from the outside. Without me, no model reached my thirteen elements. With my thesis, every one of them carried it. That does not refute Flusser. It only shows that whatever the program is, it did not write my part by itself.
+ 
+@@ -66,2 +68,7 @@
+ 5. Whether to add Willison's definition of slop (risky) or the ICMJE authorship rule (safe).
++
++**Draft 9 (#1180, face the challenge):**
++- From your words: the doubt (#1169: "Everything in that text felt like it came out of me, and still it made me doubt whether I am really its author"); "subjectivity emulated by probability" (#1162).
++- Lines with no source in your words, accepted as your voice (#1181): "my hand on the helm proves nothing"; "I could feel like the author while I steer only where the tool lets me steer"; "What I can do is look from the outside"; "it did not write my part by itself".
++- Sources: from a ChatGPT conversation you shared (notes/2026-12-09-chatgpt-share.md), being verified at primary sources. The pointers are research leads; the article quotes the philosophers, not ChatGPT. Open choice: credit the lead ("a conversation with ChatGPT pointed me to Flusser") or not. Its own phrase, "alienation of intention", is not used.
+ 

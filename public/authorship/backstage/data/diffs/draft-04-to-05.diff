@@ -1,0 +1,32 @@
+--- draft-04.md
++++ draft-05.md
+@@ -1,4 +1,4 @@
+-# Draft 4, after the independent audit (2026-12-09)
++# Draft 5, with the experiment (2026-12-09)
+ 
+-*Draft 3 with the corrections proved by the independent audit (`audit-1.md`: 37 claims, 0 wrong, 9 partly right, all fixed here; the Darcy line is verified separately, p. 72, `dossier-tools.md` §9b). The list of changes is at the end.*
++*Draft 4 plus five paragraphs on the counterfactual experiment (#1165 to #1167), after the "thousand developers" paragraph. The audit's corrections from draft 4 stay; the list is at the end. The new paragraphs are not audited yet.*
+ 
+@@ -19,2 +19,12 @@
+ Now give a thousand developers the same dissatisfaction and the same model. You would get a thousand different documents, and none of them would be this one, because nobody else has my words, my prototypes or my decisions. The model is not deterministic, and neither am I. It is like painting: two people can paint the same subject and still differ in every dimension of the execution.
++
++That was a claim, so I asked my agent to test it. My question was the one I could not answer: how close could it have come to my manifesto if I had never talked to it? Neither of us could answer that by looking inward. So we ran an experiment. Four models from two vendors, OpenAI and DeepSeek, each wrote a manifesto with no access to me: no files, no web, no memory of our conversations. They got one of three prompts: the topic alone; a frustrated senior frontend developer in Berlin; or that same developer plus one paragraph of mine, the thesis. Before any text existed, we wrote down the method, the scoring list and our prediction, and committed them. Then two judges from two different vendors scored the twelve texts blind. They agreed on 93 percent of their calls.
++
++Without my paragraph, the models wrote the mood of the debate: human judgement matters, craft matters, somebody has to be accountable. Of the 25 elements that make my manifesto mine, they found one or two on average. With my paragraph, every one of them rebuilt the core: the codebase as the harness, typed contracts instead of prose rules, small fragments, humans who review decisions instead of boilerplate. The idea travels. That is what ideas are for.
++
++Thirteen of the 25 elements appeared in none of the twelve texts: my grief, the class conflict over who owns the compute, the eight years of prototypes, the orchestra, Palantir, and more. Then I traced each of those thirteen back through the log of our conversations. Nine start in my own messages. The other four came in through the agent, as research I asked for or proposals I chose to keep. None of them is in the manifesto without my decision.
++
++One result went against me. My point that review now costs more than generation saves appeared in ten of the twelve texts, without me. It is in the air. Being right about something is not the same as being the only one to say it. And twelve texts are an illustration, not statistics. The model that drafted my manifesto was not among them, and a longer conversation might have reached further. But a longer conversation needs somebody on the other side of it.
++
++To me, the texts sounded like what I would expect from subjectivity emulated by probability: the closest average of what everybody is already saying. What they could not average was me.
+ 
+@@ -47,2 +57,9 @@
+ 
++**The experiment paragraphs (new in draft 5):**
++- From your words: the question (#1162: "how close you could have come to the manifesto if I had never talked to you"); "subjectivity emulated by simulation, proximity, probability" (#1162); the thousand developers and "I gave you my idea and you iterated" (both #1149).
++- Lines with no source in your words, accepted as your voice (#1168): "The idea travels. That is what ideas are for."; "Being right about something is not the same as being the only one to say it."; "But a longer conversation needs somebody on the other side of it."; "the closest average of what everybody is already saying"; "What they could not average was me."
++- Facts, from `experiment/`: four models from two vendors (gpt-6.2-sol, gpt-6.1-sol, gpt-6-luna, deepseek-v4.1-flash); method, rubric and prediction committed before any run (`23c29abc`); two blind judges, agreement 92.8 percent, kappa 0.81 (`RESULTS.md`); 1.25 and 2.25 elements on average without the thesis; D1, D2, D4 and D5 in 4 of 4 texts with it; 13 of 25 in no text; the trace: 9 in your messages, 1 research you asked for, 3 proposals you kept (`TRACE.md`); review costs in 10 of 12 texts.
++- Open choices: (a) publish the `experiment/` folder (prompts, texts, scores, trace) so readers can check it, and link it; (b) name the models, or keep "four models from two vendors"; (c) "my agent" or "Claude".
++- Not claimed: the method, texts and scores are not public yet, so the paragraph does not say they are.
++
+ **Sources, by paragraph** (details in `dossier.md`):

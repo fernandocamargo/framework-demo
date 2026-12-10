@@ -1,0 +1,27 @@
+--- draft-14.md
++++ draft-15.md
+@@ -1,4 +1,4 @@
+-# Draft 14, after audit 4 (2026-12-09)
++# Draft 15, the confession and open source (2026-12-09)
+ 
+-*Draft 13 with the corrections of audit 4 (`audit-4.md`: 15 verified, 7 partly, 0 wrong; the poem matches the Grey Room text word for word). Three changes touch lines you accepted; they are listed first in the notes.*
++*Draft 14 plus three paragraphs from #1191, after the class paragraph: the magazine confession, open source, and vibe coding. Facts: `dossier-oss-publications.md`. Not audited yet. The page reads `article.md`, which is draft 14.*
+ 
+@@ -69,2 +69,8 @@
+ 
++I also have a silly ambition to confess. I wanted the manifesto in a major magazine of our field, or somewhere close to academia. With an agent in the loop, most of the doors I wanted are closed. [CSS-Tricks](https://css-tricks.com/guest-writing/) does not accept articles written with the help of AI, because "writing is as much a craft as code and design". [MIT Technology Review](https://www.technologyreview.com/how-to-pitch-mit-technology-review/) deletes pitches written with AI. [WIRED](https://www.niemanlab.org/2023/03/wired-tells-readers-what-it-will-use-generative-ai-for-and-whats-off-limits/) and [IEEE Spectrum](https://spectrum.ieee.org/about) publish only text that humans wrote. Even arXiv would stop a manifesto for another reason first: in computer science, [position papers now need peer review](https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/) somewhere else before they go up. I am not complaining. They have their reasons, and I have seen those reasons up close.
++
++I saw them in open source. Since AI made a pull request cheap, maintainers have been drowning in contributions from people who want the badge more than the fix. curl [ended its bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) in January 2026, after valid reports fell below one in twenty. GitHub's director of open source programs [put it plainly](https://blog.github.com/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/): "The cost to create has dropped but the cost to review has not." And the disease is older than the tool. In 2020, [Hacktoberfest](https://www.theregister.com/2020/10/01/digitalocean_hacktoberfest_pull_request_spam/) offered a T-shirt for pull requests, and maintainers got a flood of punctuation added to READMEs. AI did not create the hunger for credit. It made credit cheap.
++
++So what happens when more people feel entitled to speak in public? We already have a rehearsal: anyone can now be a [vibe coder](https://simonwillison.net/2025/Mar/19/vibe-coding/), and some developers take that personally, in the same category defence I just criticised in writers. Simon Willison draws the line where I would: not at the tool, but at whether you reviewed the result and can explain it. The filters are not wrong to exist. What got cheap is the credit. What cannot get cheap is being able to defend what you signed.
++
+ Not everyone has to accept this, and that is fine. People choose whom they talk to and what about, and I have nothing left but acceptance. But the question deserves a human debate, not a filter.
+@@ -87,2 +93,8 @@
+ 5. Whether to add Willison's definition of slop (risky) or the ICMJE authorship rule (safe).
++
++**Draft 15 (#1191, three paragraphs):**
++- From your words: the silly ambition, a major magazine or near academia, closed with AI; not a complaint, they have reasons; open source flooded by people who want contributor credit for lame PRs; what happens when more people feel entitled and enabled to speak; anyone is a vibe coder now; devs who take it personally, a category defence.
++- Lines with no source in your words, accepted as your voice (#1195): "most of the doors I wanted are closed"; "I have seen those reasons up close" and "I saw them in open source" (you have seen it as a developer; say if not); "people who want the badge more than the fix"; "the disease is older than the tool"; "AI did not create the hunger for credit. It made credit cheap."; "We already have a rehearsal"; "Simon Willison draws the line where I would"; the last three sentences.
++- Softened on purpose: "completely impossible" became "most of the doors I wanted are closed": InfoQ accepts AI help with disclosure, IEEE journals and arXiv accept it with disclosure, and arXiv's CS rule on position papers applies to every author, with or without AI.
++- Facts and limits: WIRED's policy is known through Nieman Lab (wired.com blocked the checker). Hacktoberfest: a T-shirt for pull requests and README punctuation edits (The Register, 1 Oct 2020). curl: valid reports below 5 percent from 2025, bounty ended 31 Jan 2026 (Stenberg's blog). Willison: vibe coding is building with an LLM without reviewing the code (19 Mar 2025). No source attacks vibe coders as a class; "some developers take that personally" is your observation.
+ 

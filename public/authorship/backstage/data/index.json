@@ -1,0 +1,212 @@
+{
+ "drafts": [
+  {
+   "file": "drafts/draft-01.md",
+   "words": 902
+  },
+  {
+   "file": "drafts/draft-02.md",
+   "words": 1162
+  },
+  {
+   "file": "drafts/draft-03.md",
+   "words": 1412
+  },
+  {
+   "file": "drafts/draft-04.md",
+   "words": 1618
+  },
+  {
+   "file": "drafts/draft-05.md",
+   "words": 2282
+  },
+  {
+   "file": "drafts/draft-06.md",
+   "words": 2456
+  },
+  {
+   "file": "drafts/draft-07.md",
+   "words": 3276
+  },
+  {
+   "file": "drafts/draft-08.md",
+   "words": 3797
+  },
+  {
+   "file": "drafts/draft-09.md",
+   "words": 4088
+  },
+  {
+   "file": "drafts/draft-10.md",
+   "words": 4126
+  },
+  {
+   "file": "drafts/draft-11.md",
+   "words": 4145
+  },
+  {
+   "file": "drafts/draft-12.md",
+   "words": 4519
+  },
+  {
+   "file": "drafts/draft-13.md",
+   "words": 4763
+  },
+  {
+   "file": "drafts/draft-14.md",
+   "words": 5153
+  },
+  {
+   "file": "drafts/draft-15.md",
+   "words": 5736
+  },
+  {
+   "file": "drafts/draft-16.md",
+   "words": 6014
+  },
+  {
+   "file": "drafts/draft-17.md",
+   "words": 6798
+  },
+  {
+   "file": "drafts/draft-18.md",
+   "words": 6836
+  },
+  {
+   "file": "drafts/draft-19.md",
+   "words": 7496
+  },
+  {
+   "file": "drafts/draft-20.md",
+   "words": 8030
+  }
+ ],
+ "files": [
+  "files/article.md",
+  "files/tldr.md",
+  "files/experiment-report.md",
+  "files/further-reading.md",
+  "files/readme.md",
+  "files/risks.md",
+  "files/audit-1.md",
+  "files/audit-2.md",
+  "files/audit-3.md",
+  "files/audit-4.md",
+  "files/audit-5.md",
+  "files/audit-6.md",
+  "files/audit-7.md",
+  "files/audit-8.md",
+  "files/audit-9.md",
+  "files/dossier-authorship-research.md",
+  "files/dossier-originality.md",
+  "files/dossier-oss-publications.md",
+  "files/dossier-philosophy.md",
+  "files/dossier-tools.md",
+  "files/dossier.md",
+  "files/note-2026-12-09-chatgpt-share.md",
+  "files/note-2026-12-09-voice-1.md",
+  "files/note-2026-12-09-voice-2.md",
+  "files/brief-authorship-page.md",
+  "files/brief-experiment-page.md",
+  "files/brief-factory-figure-2.md",
+  "files/brief-factory-figure.md",
+  "files/brief-hero-email.md"
+ ],
+ "diffs": [
+  {
+   "file": "diffs/draft-01-to-02.diff",
+   "added": 35,
+   "removed": 13
+  },
+  {
+   "file": "diffs/draft-02-to-03.diff",
+   "added": 49,
+   "removed": 56
+  },
+  {
+   "file": "diffs/draft-03-to-04.diff",
+   "added": 21,
+   "removed": 10
+  },
+  {
+   "file": "diffs/draft-04-to-05.diff",
+   "added": 19,
+   "removed": 2
+  },
+  {
+   "file": "diffs/draft-05-to-06.diff",
+   "added": 6,
+   "removed": 2
+  },
+  {
+   "file": "diffs/draft-06-to-07.diff",
+   "added": 17,
+   "removed": 2
+  },
+  {
+   "file": "diffs/draft-07-to-08.diff",
+   "added": 19,
+   "removed": 9
+  },
+  {
+   "file": "diffs/draft-08-to-09.diff",
+   "added": 10,
+   "removed": 3
+  },
+  {
+   "file": "diffs/draft-09-to-10.diff",
+   "added": 14,
+   "removed": 14
+  },
+  {
+   "file": "diffs/draft-10-to-11.diff",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "file": "diffs/draft-11-to-12.diff",
+   "added": 10,
+   "removed": 2
+  },
+  {
+   "file": "diffs/draft-12-to-13.diff",
+   "added": 21,
+   "removed": 3
+  },
+  {
+   "file": "diffs/draft-13-to-14.diff",
+   "added": 28,
+   "removed": 12
+  },
+  {
+   "file": "diffs/draft-14-to-15.diff",
+   "added": 14,
+   "removed": 2
+  },
+  {
+   "file": "diffs/draft-15-to-16.diff",
+   "added": 15,
+   "removed": 5
+  },
+  {
+   "file": "diffs/draft-16-to-17.diff",
+   "added": 26,
+   "removed": 3
+  },
+  {
+   "file": "diffs/draft-17-to-18.diff",
+   "added": 6,
+   "removed": 5
+  },
+  {
+   "file": "diffs/draft-18-to-19.diff",
+   "added": 44,
+   "removed": 29
+  },
+  {
+   "file": "diffs/draft-19-to-20.diff",
+   "added": 48,
+   "removed": 18
+  }
+ ]
+}

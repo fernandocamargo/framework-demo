@@ -1,0 +1,62 @@
+--- draft-03.md
++++ draft-04.md
+@@ -1,4 +1,4 @@
+-# Draft 3, the whole article together (2026-12-09)
++# Draft 4, after the independent audit (2026-12-09)
+ 
+-*Draft 2, accepted by the author (#1154), plus his addition to the closing (#1155) and the tools paragraph (#1156, from the verified `dossier-tools.md`; its sentences are the curator's, flag any you would not say). The closing credits Darcy Ribeiro, as worded (#1161). The notes at the end list the sources and the open choices.*
++*Draft 3 with the corrections proved by the independent audit (`audit-1.md`: 37 claims, 0 wrong, 9 partly right, all fixed here; the Darcy line is verified separately, p. 72, `dossier-tools.md` §9b). The list of changes is at the end.*
+ 
+@@ -6,3 +6,3 @@
+ 
+-## [Title: your call]
++## Hi Fernando. Please do not email me Claude-slop.
+ 
+@@ -12,3 +12,3 @@
+ 
+-Here is what actually happened. I brought the thesis, eight years of prototypes, a thirteen-minute voice message full of anger, and a few dozen decisions about what stayed and what went. The agent brought sentences, and some history I would never have been able to connect on my own. Then we went around the loop: I read, I said "that's not me", it tried again. I kept its sentences when they nailed what I felt, and from the very beginning, a lot of them did.
++Here is what actually happened. I brought the thesis, eight years of prototypes, a thirteen-minute voice message full of anger, and a few dozen decisions about what stayed and what went. The agent brought sentences, and some history I would never have been able to connect on my own. Then we went around the loop: I read, I said that wasn't me, it tried again. I kept its sentences when they nailed what I felt, and from the very beginning, a lot of them did.
+ 
+@@ -16,3 +16,3 @@
+ 
+-Every tool that helped us think met this suspicion first. In Plato's *Phaedrus*, a king warns that writing will give people "the show of wisdom without the reality". When photography arrived, Baudelaire called it "the refuge of every would-be painter". Then, in 1884, the US Supreme Court decided that a photograph of Oscar Wilde had an author after all: the photographer had posed him, chosen the costume and arranged the light. The machine made the image, and the human choices made it his. The same Copyright Office that refuses prompts as authorship still cites that case in its reports on AI.
++Many tools that helped us think met this suspicion first. In Plato's *Phaedrus*, a king warns that writing will give people "the show of wisdom without the reality". Twenty years after photography arrived, Baudelaire called it "the refuge of every would-be painter". Then, in 1884, the US Supreme Court decided that a photograph of Oscar Wilde had an author after all: the photographer had posed him, chosen the costume and arranged the light. The machine made the image, and the human choices made it his. The same Copyright Office that refuses prompts as authorship still cites that case in its guidance and its report on AI.
+ 
+@@ -20,3 +20,3 @@
+ 
+-Painting has an old answer to this. Rubens ran a workshop. He designed the picture, assistants painted parts of it, specialists painted the animals and the landscapes, and he retouched the result. Nobody calls those paintings forgeries, because he did not hide it: in 1618 he told an English buyer which pictures were "Original by my own hand", and which had other hands in them.
++Painting has an old answer to this. Rubens ran a workshop. He designed the picture, assistants painted parts of it, specialists painted the animals and the landscapes, and he retouched the result. Nobody calls those paintings forgeries, because he did not hide it: in 1618 he told an English buyer which pictures were "Original, by my hand", and which had other hands in them.
+ 
+@@ -24,3 +24,3 @@
+ 
+-The law is less on my side, and I should say so. The US Copyright Office says prompts alone are like instructions to a commissioned artist: the machine decides the expression, so a prompt does not make you its author. But the same Office says you own the human expression you put in: your own work used as input, and your creative selection, arrangement and changes. My voice message, my phrases and my decisions are that kind of input. "I prompted it" would not be my defence. "These are my words and my decisions" is.
++The law is less on my side, and I should say so. The US Copyright Office says prompts alone are like instructions to a commissioned artist: the machine decides the expression, so a prompt does not make you its author. But the same Office says you own the human expression you put in, where it stays perceptible in the output, and your creative selection, arrangement and changes. My phrases, where they survive, and my decisions about what stayed and what went are that kind of contribution. "I prompted it" would not be my defence. "These are my words and my decisions" is.
+ 
+@@ -28,3 +28,3 @@
+ 
+-I know what disclosure costs. Studies keep finding that readers trust a text less once they learn AI helped, even when nothing else changes. I disclosed anyway, because the alternative is the thing I would actually be ashamed of.
++I know what disclosure costs. Several studies have found that readers rate a text lower, or trust its author less, once they learn AI helped. I disclosed anyway, because the alternative is the thing I would actually be ashamed of.
+ 
+@@ -34,3 +34,3 @@
+ 
+-And for the record, I am anything but an apologist for big tech. My first article came out of pure worker-class anger at who owns the machines. Using their machines to say so is not a contradiction. And even if it were, historical and dialectical materialism has room for it: there is no reality outside this one. Darcy Ribeiro wrote that the same ideology that convinces the masters also shapes the minds of the oppressed, who learn to see the social order as sacred. Accepting reality as it is is also an ideology. So I have to reform mine from inside it, with whatever runs through my own existence, from ideas to tools.
++And for the record, I am anything but an apologist for big tech. My first article carries a lot of worker-class anger at who owns the machines. Using their machines to say so is not a contradiction. And even if it were, historical and dialectical materialism has room for it: there is no reality outside this one. Darcy Ribeiro wrote that the same ideology that convinces the masters also shapes the minds of the oppressed, who learn to see the social order as sacred. Accepting reality as it is is also an ideology. So I have to reform mine from inside it, with whatever runs through my own existence, from ideas to tools.
+ 
+@@ -41,3 +41,3 @@
+ **Open choices, all the author's:**
+-1. The title. Your proposal (#1157) quotes the journalist's private reply word for word, which conflicts with not mentioning him (#1152). Other options: "The loop is mine", "Who typed it is the wrong question", "Sharpening, not ghostwriting", "Please don't send me slop".
++1. The title is set (#1164), to revisit later. It quotes the journalist's private reply word for word, which conflicts with not mentioning him (#1152). Other options: "The loop is mine", "Who typed it is the wrong question", "Sharpening, not ghostwriting", "Please don't send me slop".
+ 2. "anger" (now) or "hatred" (your word, #1147).
+@@ -59 +59,12 @@
+ **Before publishing:** an independent audit of every factual claim against its source.
++
++**Changes from the audit (`audit-1.md`):**
++1. Rubens: "Original, by my hand" (Sainsbury's 1859 translation of the 28 April 1618 letter), not "Original by my own hand" (secondary copies).
++2. The Copyright Office: added "where it stays perceptible in the output" (the 2025 report's condition).
++3. The voice message: the audio was transcribed and rewritten (#954), so it is not your perceptible expression; the sentence now claims your surviving phrases and your selection.
++4. Reader trust: the studies measure two things, quality ratings and trust in the author; the sentence now says both, with "several studies" (a review also reports studies without a consistent penalty).
++5. Baudelaire: the Salon of 1859, twenty years after photography arrived in 1839.
++6. "Every tool" became "Many tools" (three cases cannot prove a universal).
++7. "came out of pure worker-class anger" became "carries a lot of worker-class anger": the article started from the harness thesis (#949); the anger is in it, but it is not the whole origin.
++8. "that's not me" lost its quotation marks: the corrections are in the log, those exact words are not.
++9. Sarony: "its guidance and its report on AI" (the 2023 guidance and the 2025 Part 2 report).

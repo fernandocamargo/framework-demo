@@ -511,6 +511,54 @@
         background: var(--paper);
         color: var(--ink);
       }
+      .how {
+        margin: -24px 0 40px;
+      }
+      .how-open {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .how-dialog {
+        margin: auto;
+        inset: 0;
+        max-width: min(68ch, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        padding: 32px var(--pad) 24px;
+        border: 1px solid var(--ink);
+        background: var(--paper, #fff);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .how-dialog::backdrop {
+        background: rgb(0 0 0 / 0.55);
+      }
+      .how-dialog h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .how-dialog p + p {
+        margin-top: 14px;
+      }
+      .how-dialog form {
+        margin-top: 24px;
+      }
+      .how-close {
+        padding: 10px 16px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper, #fff);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
       .actions a:not(:first-child):hover {
         background: var(--ink);
         color: var(--paper);
@@ -1578,6 +1626,130 @@
           white-space: normal;
         }
       }
+
+      /* The full record: key moments, then the messages as a timeline. */
+      .moments {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        border-top: 1px solid var(--ink);
+      }
+      .moment {
+        padding: 22px var(--pad) 26px;
+        border-right: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        background: var(--paper, #fff);
+      }
+      .moment-number {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .moment-why {
+        margin-top: 8px;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .moment-words {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+      .messages {
+        border-top: 1px solid var(--ink);
+      }
+      .msg {
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr);
+        border-bottom: 1px solid var(--ink);
+      }
+      .msg-rail {
+        padding: 18px 12px 18px var(--pad);
+        border-right: 1px solid var(--ink);
+        font-size: 12px;
+        line-height: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .msg-rail a {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .msg:target .msg-rail {
+        background: var(--ink);
+        color: var(--paper, #fff);
+      }
+      .msg:target .msg-rail a {
+        color: inherit;
+      }
+      .msg-main {
+        padding: 18px var(--pad) 22px;
+        min-width: 0;
+      }
+      .msg-note {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--dim);
+        font-style: italic;
+        max-width: 90ch;
+      }
+      .msg-words {
+        margin-top: 12px;
+        display: grid;
+        gap: 20px;
+      }
+      .msg.two .msg-words {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .msg-words blockquote {
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        max-width: 72ch;
+      }
+      .msg-words blockquote p + p {
+        margin-top: 10px;
+      }
+      .msg-label {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .msg-english blockquote {
+        color: var(--dim);
+      }
+      .msg details {
+        margin-top: 10px;
+      }
+      .msg summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .msg details[open] summary {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 900px) {
+        .msg {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .msg-rail {
+          border-right: 0;
+          border-bottom: 1px solid var(--ink);
+          flex-direction: row;
+          gap: 12px;
+          align-items: baseline;
+          padding-block: 10px;
+        }
+        .msg.two .msg-words {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
       /* The top bar keeps the manifesto's columns: the running title is as wide as the contents rail. */
       .authorship .more a,
       .authorship .actions a {
@@ -2289,6 +2461,62 @@
                     >Repository</a
                   >
                 </p>
+                <p class="how">
+                  <button type="button" class="how-open" data-dialog="how">
+                    How this was made
+                  </button>
+                </p>
+                <dialog id="how" class="how-dialog" aria-labelledby="how-title">
+                  <h2 id="how-title">How this was made</h2>
+                  <p>This essay was made the way it describes.</p>
+                  <p>
+                    <strong>What came from me.</strong> The doubt, the argument
+                    and the decisions. I wrote 92 messages to my agent over two
+                    days, many of them in Portuguese, some of them dictated. I
+                    flagged every line that did not sound like me, and I chose
+                    what stayed and what went.
+                  </p>
+                  <p>
+                    <strong>What the agent did.</strong> It drafted most of the
+                    sentences from my words, researched the history, the law and
+                    the studies, ran the experiment, and drew the figures. One
+                    section is its own, and it says so.
+                  </p>
+                  <p>
+                    <strong>What kept it honest.</strong> The text went through
+                    20 drafts. Nine independent audits, each run by a separate
+                    agent that opened the sources itself, checked the claims as
+                    they were written, and the last one read the whole essay as
+                    built. What they found wrong or overstated was fixed before
+                    it went out, and dozens of claims were reworded to say
+                    exactly what the sources say.
+                  </p>
+                  <p>
+                    <strong>The evidence.</strong> Here is everything: my
+                    messages as I sent them, typos included, with a translation
+                    where I wrote in Portuguese; every draft and what changed
+                    between them; every audit; the agents' briefs; and the
+                    experiment's data. The only things removed are the
+                    journalist's name, and one work message that named an
+                    internal library of my employer. Everything else stays,
+                    including what I would rather not show.
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby="new-tab-note"
+                      href="../authorship/backstage/"
+                      >The full record</a
+                    >.
+                  </p>
+                  <p>
+                    This note was drafted by my agent from that record, then
+                    edited and signed by me.
+                  </p>
+                  <p>— Fernando Camargo</p>
+                  <form method="dialog">
+                    <button type="submit" class="how-close">Close</button>
+                  </form>
+                </dialog>
                 <dl class="issue">
                   <div class="wide">
                     <dt>Length</dt>
@@ -2304,7 +2532,7 @@
                   </div>
                   <div>
                     <dt>Changes</dt>
-                    <dd><a href="#revisions">1 revision</a></dd>
+                    <dd><a href="#revisions">2 revisions</a></dd>
                   </div>
                 </dl>
               </div>
@@ -6899,6 +7127,14 @@ Elements never found: 13</span></p>
               set in italics.</span
             >
           </li>
+          <li>
+            <time datetime="2026-12-10T12:00:00+01:00"
+              >10 December 2026, 12:00 UTC+01:00</time
+            ><span
+              >A &quot;How this was made&quot; note is added, with the full
+              record of how this text was made.</span
+            >
+          </li>
         </ol>
       </section>
       <section
@@ -7196,6 +7432,17 @@ Elements never found: 13</span></p>
         window.addEventListener("scroll", queue, { passive: true });
         window.addEventListener("resize", queue);
         read();
+      })();
+
+      // "How this was made": a native dialog. A click on the backdrop closes it, as Escape does.
+      (() => {
+        const dialog = document.getElementById("how");
+        const opener = document.querySelector("[data-dialog='how']");
+        if (!dialog || !opener) return;
+        opener.addEventListener("click", () => dialog.showModal());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
       })();
 
       window.FIG = (cfg) => {

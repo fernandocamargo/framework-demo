@@ -505,6 +505,54 @@
         background: var(--paper);
         color: var(--ink);
       }
+      .how {
+        margin: -24px 0 40px;
+      }
+      .how-open {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .how-dialog {
+        margin: auto;
+        inset: 0;
+        max-width: min(68ch, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        padding: 32px var(--pad) 24px;
+        border: 1px solid var(--ink);
+        background: var(--paper, #fff);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .how-dialog::backdrop {
+        background: rgb(0 0 0 / 0.55);
+      }
+      .how-dialog h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .how-dialog p + p {
+        margin-top: 14px;
+      }
+      .how-dialog form {
+        margin-top: 24px;
+      }
+      .how-close {
+        padding: 10px 16px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper, #fff);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
       .actions a:not(:first-child):hover {
         background: var(--ink);
         color: var(--paper);
@@ -1572,6 +1620,129 @@
           white-space: normal;
         }
       }
+
+      /* The full record: key moments, then the messages as a timeline. */
+      .moments {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        border-top: 1px solid var(--ink);
+      }
+      .moment {
+        padding: 22px var(--pad) 26px;
+        border-right: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        background: var(--paper, #fff);
+      }
+      .moment-number {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .moment-why {
+        margin-top: 8px;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .moment-words {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+      .messages {
+        border-top: 1px solid var(--ink);
+      }
+      .msg {
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr);
+        border-bottom: 1px solid var(--ink);
+      }
+      .msg-rail {
+        padding: 18px 12px 18px var(--pad);
+        border-right: 1px solid var(--ink);
+        font-size: 12px;
+        line-height: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .msg-rail a {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .msg:target .msg-rail {
+        background: var(--ink);
+        color: var(--paper, #fff);
+      }
+      .msg:target .msg-rail a {
+        color: inherit;
+      }
+      .msg-main {
+        padding: 18px var(--pad) 22px;
+        min-width: 0;
+      }
+      .msg-note {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--dim);
+        font-style: italic;
+        max-width: 90ch;
+      }
+      .msg-words {
+        margin-top: 12px;
+        display: grid;
+        gap: 20px;
+      }
+      .msg.two .msg-words {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .msg-words blockquote {
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        max-width: 72ch;
+      }
+      .msg-words blockquote p + p {
+        margin-top: 10px;
+      }
+      .msg-label {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .msg-english blockquote {
+        color: var(--dim);
+      }
+      .msg details {
+        margin-top: 10px;
+      }
+      .msg summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .msg details[open] summary {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 900px) {
+        .msg {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .msg-rail {
+          border-right: 0;
+          border-bottom: 1px solid var(--ink);
+          flex-direction: row;
+          gap: 12px;
+          align-items: baseline;
+          padding-block: 10px;
+        }
+        .msg.two .msg-words {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
     </style>
   </head>
   <body>
@@ -1734,6 +1905,84 @@
                     >Repository</a
                   >
                 </p>
+                <p class="how">
+                  <button type="button" class="how-open" data-dialog="how">
+                    How this was made
+                  </button>
+                </p>
+                <dialog id="how" class="how-dialog" aria-labelledby="how-title">
+                  <h2 id="how-title">How this was made</h2>
+                  <p>
+                    The manifesto opens with one sentence about its authorship:
+                    &quot;This manifesto was written by humans and agents. The
+                    idea is mine.&quot; Here is what that sentence means.
+                  </p>
+                  <p>
+                    <strong>What came from me.</strong> The thesis: the codebase
+                    itself can be the agent's harness, and old code generation
+                    plus small typed contracts hold a model far better than
+                    instructions do. Eight years of prototypes stand behind it,
+                    the first one from
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby="new-tab-note"
+                      href="https://github.com/fernandocamargo/architecture"
+                      >2018</a
+                    >. The feelings and the stance came from me too: the grief,
+                    the anger about who owns the compute, the hope. I gave them
+                    as written messages and as a thirteen-minute voice
+                    recording, in my own words.
+                  </p>
+                  <p>
+                    <strong>What the agents did.</strong> I did not ask them
+                    what is wrong with our industry. I told them how I felt and
+                    what I believe, and I asked them to research, clarify,
+                    polish and enhance. They drafted most of the sentences. They
+                    found the history I cite, from macros in the 1950s to
+                    Software Factories and Model-Driven Architecture. They
+                    narrowed claims I had made too broadly, and they listed
+                    costs that I then accepted as weaknesses.
+                  </p>
+                  <p>
+                    <strong>What I decided.</strong> Every claim went through
+                    me. The text went through three drafts, dozens of questions
+                    back to me, and dozens of decisions of mine: the title, the
+                    structure, the images, what stayed and what was cut. A
+                    separate audit checked 84 factual claims and found 3 wrong,
+                    and they were fixed before publication.
+                  </p>
+                  <p>
+                    <strong>Why I am telling you.</strong> Because this is the
+                    manifesto's argument, applied once to the manifesto itself.
+                    The agents wrote. A human set the direction, kept the taste
+                    and signed the decisions. I worked like the conductor of an
+                    orchestra: I chose the structure and made room for the
+                    musicians to solo.
+                  </p>
+                  <p>
+                    <strong>The evidence.</strong> Every one of those decisions
+                    is logged with a timestamp, and here it is: my 56 messages
+                    in my own words, the transcript of my voice recording, the
+                    three drafts and what changed between them, the audit, and
+                    the briefs the agents worked from.
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby="new-tab-note"
+                      href="backstage/"
+                      >The full record</a
+                    >.
+                  </p>
+                  <p>
+                    Like the manifesto, this note was drafted by an agent from
+                    that log, then edited and signed by me.
+                  </p>
+                  <p>— Fernando Camargo</p>
+                  <form method="dialog">
+                    <button type="submit" class="how-close">Close</button>
+                  </form>
+                </dialog>
                 <dl class="issue">
                   <div class="wide">
                     <dt>Length</dt>
@@ -1749,7 +1998,7 @@
                   </div>
                   <div>
                     <dt>Changes</dt>
-                    <dd>None since publication</dd>
+                    <dd><a href="#revisions">1 revision</a></dd>
                   </div>
                 </dl>
               </div>
@@ -22338,6 +22587,14 @@ Near lane: the gauge stops it.</span></p>
               >8 December 2026, 12:30 UTC+01:00</time
             ><span>First publication.</span>
           </li>
+          <li>
+            <time datetime="2026-12-10T12:00:00+01:00"
+              >10 December 2026, 12:00 UTC+01:00</time
+            ><span
+              >A &quot;How this was made&quot; note is added, with the full
+              record of how this text was made.</span
+            >
+          </li>
         </ol>
       </section>
       <section
@@ -22625,6 +22882,17 @@ Near lane: the gauge stops it.</span></p>
         window.addEventListener("scroll", queue, { passive: true });
         window.addEventListener("resize", queue);
         read();
+      })();
+
+      // "How this was made": a native dialog. A click on the backdrop closes it, as Escape does.
+      (() => {
+        const dialog = document.getElementById("how");
+        const opener = document.querySelector("[data-dialog='how']");
+        if (!dialog || !opener) return;
+        opener.addEventListener("click", () => dialog.showModal());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
       })();
 
       window.FIG = (cfg) => {

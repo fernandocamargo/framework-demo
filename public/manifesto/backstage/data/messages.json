@@ -1,0 +1,450 @@
+[
+ {
+  "n": 949,
+  "date": "2026-12-08",
+  "context": "While the loading states waited on a CI run that keeps the render gate's output ([an internal item])",
+  "filed": "an article on the codebase as the agent's harness (a frontier draft, an editable artifact for review)",
+  "words": "Ok. Can you spawn a parallel agent (the frontier) to draft an article about why I am doing this, from whatever perspective it can tracks from our dialogues so far. On top of that, I want to make sure that my intention behind it is to experiment another ideas of harnesses for agents. Using code generation (which is so old) and my expertise to create these small contracts which is much harder for the model to not follow, in comparisson to any non deterministic reinforcement. This is what I wrote to Matt Pocock:\n\n\"\n\nI've been experimenting with the idea of turning the codebase itself into the agent's harness. I think code generation can fundamentally invert how we think about software factories. Much of the machinery we're building around agents today (Markdown files, skills, hooks, etc.) could actually be expressed in code. Small black boxes with strictly typed contracts defining what agents receive, what they're allowed to do and what they're expected to deliver, with the TypeScript language server and linters providing continuous, deterministic feedback rather than relying on the agent following instructions.\n\nHumans design the machinery, agents express the business requirements in small, constrained fragments, and the framework takes care of the plumbing. As a nice side effect, humans get to review business logic rather than endless boilerplate.\n\n\"\n\nAnd how this is already used for web development, but not towards the direction of the software factory being created to build another projects/executions as much autonomously as possible. Macros, for example, has been proving to be the right too for the job, since code is much better interface between humans and machine rather than natural human language.\n\nWe want also to touch how the euphoria of adapting for modern times is forcing us on stupidly and blindly almost give up on our skins crafted over decades in order to simply nanny a very smart kid coming from UNI but has almost no empirical knowledge for not having built (yet) too many things to go through all the nuances which we need to develop to make the decisions which are equally suitable technically but also pragmatic, since we do all of this for profit and the orgs in which we are part need to keep their momentum regarding to revenue.\n\nMake sure to link and raise any other similar initiatives on the software development world, like alchemy, for example. I will refine it over the days, but I guess you have enough to start. Also make sure to challenge and highlight that the approach seems to be completely suitable for any field of computer science. If it's expressed through code and the language/environment/ecosystem provide the tools for write code programmatically on different time rather than runtime.\n\n\"\n\n[Removed by the author: a reply he had sent to a colleague at work, pasted here. It named an internal library of his employer. The manifesto's jMolecules reference first came in through that reply.]\n\n\"\n\nCreate a standalone artifact which we can edit over the message exchange so I can easily share it for review purposes",
+  "translation": null
+ },
+ {
+  "n": 950,
+  "date": "2026-12-08",
+  "context": "While the frontier agent drafted the harness article and the doc's outline was open in his browser",
+  "filed": "the harness article (tone)",
+  "words": "Try to slightly emulate the tone and irony from this folk here, but keep my linguistic style as much as possible: https://x.com/infinterenders",
+  "translation": null
+ },
+ {
+  "n": 951,
+  "date": "2026-12-08",
+  "context": "While the frontier agent drafted the harness article",
+  "filed": "the harness article (audience)",
+  "words": "Also, the article needs to ressonate on both the gurus from the internet (and people whom I admire and respect) but also for newcomers and much less experienced, like people who never authored libraries or frameworks, aka, the average consumer of the things we are trying to build",
+  "translation": null
+ },
+ {
+  "n": 952,
+  "date": "2026-12-08",
+  "context": "After draft 1 of the harness article went into his doc, with ten open questions",
+  "filed": "the harness article (draft 2 direction)",
+  "words": "Make sure to use diagrams, analogies, philosophy, political/economical reference and parallels, etc. It needs to be engaging, viral, touching. It's a hope for the community. Humans still have an important role on all of this and being on the loop is far from enough. We need to be the central figure. And this needs to make it very clear and bold that I never felt so empowered by AI. In fact, the framework is finally turning in reality (after eight years since the prototyping and initial version) because of AI. So this is by all means not a manifesto against modernity. I just think we hurried up on embrace it that we are doing it a a very goofy way, which is not advantageous to many thing but the owners of the AI empires. So you can also create the doubt about the engine of basically paying to train models and workflows.\n\nSo make sure to also touch the fear of how long the subsidies will exist, since is economically questionable the business logic behind the price of all this computation and the price being exercised for ordinary people like me (not orgs).\n\nAll of that compound for this intentionality of having more deterministic control over what is being merged to our codebases.\n\nAnd lately also approach how this do nothing but benefit of the main issues at the moment: human being the bottleneck on code review, since development now is cheap and agents creates hundreds to thousands of PR per day. This is not mathematically doable for us to keep track in a sane way, where we could put our asses at risk for the software shipped",
+  "translation": null
+ },
+ {
+  "n": 954,
+  "date": "2026-12-08",
+  "context": "After draft 2 of the harness article went into his doc",
+  "filed": "the harness article (an audio message to fold in; 13 min 38 s, file `WhatsApp Audio 2026-12-08 at 8.36.41 AM.mp4` in his Downloads)",
+  "words": "@\"~/Downloads/WhatsApp Audio 2026-12-08 at 8.36.41 AM.mp4\"\nExtract this, but translate into our existing narrative. You are not supposed to transcribe simply. Incorporate as much as possible, if not all, but not necerssarly in the way I put. Just try to enforce as much of the sentiments and the linguistic style of this audio. I may send others to complement or clarify. In the meantime I will read what we have so far",
+  "translation": null
+ },
+ {
+  "n": 955,
+  "date": "2026-12-08",
+  "context": "After the curator asked to download Whisper large-v3-turbo (about 1.6 GB, from Hugging Face) to transcribe the audio of #954 on this Mac",
+  "filed": "the harness article (local transcription)",
+  "words": "Yes, download it",
+  "translation": null
+ },
+ {
+  "n": 956,
+  "date": "2026-12-08",
+  "context": "While reading draft 2 in his doc, after draft 3 (with his audio) went into a second tab",
+  "filed": "the harness article (keep draft 2 as a copy, show draft 3, a list of what he must decide; authorship stated in the article)",
+  "words": "So can we keep the first version of the manifesto intact (as copy)? I really like it as it is, but I am dying to see the version incorporating my audio. As you show me that, you can make a list of what I need do decide or clarify, but it's almost good to go.\n\nWe will explicitly mention that this is a manifesto authored by humans and agents, but I own the idea",
+  "translation": null
+ },
+ {
+  "n": 957,
+  "date": "2026-12-08",
+  "context": "Reading draft 3 in his doc, answering the curator's short list (#956)",
+  "filed": "the harness article (title and subtitle; link the old prototype repositories, maybe made public and archived; the orchestra image; question 3c not understood)",
+  "words": "Title: The human is not in the loop. The human is the centre.\nSubtitle: We were promised centaurs\n\nWe can link the repositories, we should have it mapped since we talked about it on the beggining of the development. We may need to change them to public and archive. See if you can find.\n\n> The army wrote a large share of it with me\nIn this case you can do in a way as I was the regent of a huge orchestra. I choose most of the structure, but I also created room for musicians to solo\n\n> \"My machinery took far longer\": how long?\nDidn't get this one\n\nI will review the rest now",
+  "translation": null
+ },
+ {
+  "n": 958,
+  "date": "2026-12-08",
+  "context": "Still reading draft 3, answering items 5 and 6 of the short list (#956)",
+  "filed": "the harness article (remove anything about his job that could put him in a bad spot; the tone toward the AI companies: state his position, class struggle and friction, no legal exposure)",
+  "words": "> Your job. Three places mention it, with no names: \"a bit of a farce\" in a message at work, \"a backend colleague\", and \"one page at work\". Keep them, or make them neutral?\nI am still reading, let me check. But we can remove anything that could put me in a bad spot\n\n> Tone toward the AI companies: \"the owners of the AI empires\" and \"down the throat… in a dumb way\". Is it right, or do you want it harder or softer?\nI do hate them. I want to make clear the class struggle and the friction. I think at this point, after Palantir and stuff, everyone kinda explicitly or secretly hate or fear them. I don't want to omit my position. Let's not create any room to be persecuted legally, that's the limit.",
+  "translation": null
+ },
+ {
+  "n": 959,
+  "date": "2026-12-08",
+  "context": "After the curator asked whether to make the seven private prototype repositories (`architecture`, `titd`, `butws`, `heatug`, `sankara`, `post-future`, `nodh-sandbox`) public and archived, after a secret scan",
+  "filed": "the harness article (link the old repositories)",
+  "words": "Yes, after a scan",
+  "translation": null
+ },
+ {
+  "n": 960,
+  "date": "2026-12-08",
+  "context": "After the curator held `architecture`, `titd`, `butws` and `nodh-sandbox` (former employers' work emails as commit authors) and kept `post-future` private (committed live keys), and made `heatug` and `sankara` public and archived",
+  "filed": "the harness article (old repositories public; a GitHub warning in each README: archaeological purposes only)",
+  "words": "There is nothing serious there, you can also make it public. Perhaps you add to the README of all with that warning markup of Github that this is only for archeologic purposes",
+  "translation": null
+ },
+ {
+  "n": 961,
+  "date": "2026-12-08",
+  "context": "Reading \"The gold rush, and the mirror\" in draft 3, after the curator had used \"to trade gold for mirrors\" (question 21)",
+  "filed": "the harness article (the mirror passage: the dazzle lowers the guard; no gold)",
+  "words": "Wait, the analogy with mirrors has nothing to do with gold. It was about this bad saying that indigenous peoples got deceived by because they were dazzled upon seeing the technology of a mirror for the first time, and let their guard down",
+  "translation": null
+ },
+ {
+  "n": 962,
+  "date": "2026-12-08",
+  "context": "Reading draft 3, at \"Who pays, and for how long\", after the mirror passage was rewritten (#961)",
+  "filed": "the harness article (what is still open in the short list)",
+  "words": "Ok, so what else I need to decide? I am on the pricing part",
+  "translation": null
+ },
+ {
+  "n": 963,
+  "date": "2026-12-08",
+  "context": "Reading \"Who pays, and for how long\" in draft 3, answering item 2 of the remaining list (\"We are paying to train the models and the workflows\": keep as a doubt, or cut?)",
+  "filed": "the harness article (keep it as his inference: the community moves the bar, the companies take it in, we pay for their share of the lifting)",
+  "words": "> \"We are paying to train the models and the workflows.\" This is an inference, not a documented fact. Keep it as a doubt, or cut it?\nInference. I mean that we, as community, are moving the bars. People at the AI companies are developers too, reads reddit, use stuff from Github. Incorporate whatever is built outside into their own realms to feed the cycle, right? So people outside the castle are burning like crazy the tokens but the majesty also benefit from that. But we pay for their part of the weight lift",
+  "translation": null
+ },
+ {
+  "n": 964,
+  "date": "2026-12-08",
+  "context": "Answering item 9 of the remaining list (profanity: \"plainly pissed\" and \"my ass\")",
+  "filed": "the harness article (keep the profanity; no sexist, racist, ableist or class-separating language)",
+  "words": "> Profanity. Keep both \"plainly pissed\" and \"my ass\"?\nWe keep. Unless is something sexist, racist, ableist, anything which separate people into classes",
+  "translation": null
+ },
+ {
+  "n": 965,
+  "date": "2026-12-08",
+  "context": "Reading draft 3, after the profanity answer and the word fixes (#964)",
+  "filed": "the harness article (a fresh summary of the remaining gaps)",
+  "words": "Give me another summary of the gaps, but it's getting really cool",
+  "translation": null
+ },
+ {
+  "n": 966,
+  "date": "2026-12-08",
+  "context": "Answering the remaining-gaps summary (#965)",
+  "filed": "the harness article (training setting: he does not know where to look; class paragraph confirmed; \"machinery took far longer\" still unclear; taste: seen on Twitter, he will look; Pragmatic Programmer: did he say it?; \"Money\" and \"isen\" are two of his repositories)",
+  "words": "> Training on personal plans. What does your own plan's training setting say today?\nI don't know where to verify that.\n\n> The class-conflict paragraph (\"Let me take the academic gloves off\"). Please read the wording and confirm it.\nLooks great\n\n> \"My machinery took far longer\". Use \"five weeks with the agents, after eight years of attempts without them\"?\nDidn't get this\n> Taste. Who did you mean? The draft cites Greg Brockman.\nCould you show me where and how? I saw someone saying that on Twitter, I will try to find\n> The Pragmatic Programmer. Which passage did you mean? If there is none, I cut that sentence and keep YAGNI.\nDid I say something about it?\n\n> The audio. Is \"meu projeto Money\" no-joy? Who is \"isen\"?\nThis https://github.com/fernandocamargo/money and https://github.com/fernandocamargo/dry-in-react, which I created to oppose the common practices in the React community",
+  "translation": null
+ },
+ {
+  "n": 967,
+  "date": "2026-12-08",
+  "context": "Answering item 7 of the remaining gaps (frameworks: \"we barely have frameworks any more\", or \"many appear every day\"?)",
+  "filed": "the harness article (frameworks exist, but about the workflow, not the products or their abstractions)",
+  "words": "> Frameworks. Which claim do you want: \"we barely have frameworks any more\", or \"many appear every day\"?\nWe do have them, but mostly of them are about the workflow and not the actual products we are building or abstractions which describe them. Like we are polishing the machine and no longer the product",
+  "translation": null
+ },
+ {
+  "n": 968,
+  "date": "2026-12-08",
+  "context": "After the curator asked whether \"a explicação de isen\" in the audio (#954) is \"do zen\"",
+  "filed": "the harness article (he does not remember the quote; needs more context)",
+  "words": "I need more context of it, I don't remember the quote",
+  "translation": null
+ },
+ {
+  "n": 969,
+  "date": "2026-12-08",
+  "context": "After the curator sent the audio clip (0:50 to 1:32 of #954) with the transcript around \"a explicação de isen\"",
+  "filed": "the harness article (\"isen\" is \"easing\"; sensitivity, the thing you feel but cannot explain)",
+  "words": "Easing!\n\n> Easing is one of those design decisions that people feel long before they can name it. Two animations can travel the same distance in the same duration and still communicate completely different things depending on how they distribute speed over time.",
+  "translation": null
+ },
+ {
+  "n": 970,
+  "date": "2026-12-08",
+  "context": "After the curator said no published source was found for the easing paragraph (#969)",
+  "filed": "the harness article (the source of the easing quote)",
+  "words": "https://nonsense-that-works-despite-all-known-laws-of-logic.mango-media.eu/en/blog/the-science-of-easing-in-motion-design",
+  "translation": null
+ },
+ {
+  "n": 971,
+  "date": "2026-12-08",
+  "context": "Answering the length decision (\"First.\") after the easing quote was credited (#970)",
+  "filed": "the harness article (ship it as two pages on the demo's site, in the explainer's identity, with diagrams and illustrations; a full version and a TL;DR)",
+  "words": "First. We will ship this with a layout which is aligned with the identity of our explainer document. Since is a heavy reading, we will have diagrams (with the same identity and look and feel) and lots of nice illustrations (perhaps interactive, perhaps with motion) with that skill for awesome SVG.\n\nSo that said, I was thinking that we could have the full version under https://fernandocamargo.github.io/framework-demo/manifesto/\n\nAnd perhaps a second version: https://fernandocamargo.github.io/framework-demo/manifesto-tldr/\n\nWith the most succinct version you can think of without compromising its message",
+  "translation": null
+ },
+ {
+  "n": 972,
+  "date": "2026-12-08",
+  "context": "While the curator prepared the manifesto pages (#971)",
+  "filed": "the harness article (frontier agents for the creative work)",
+  "words": "You can spawn the frontier for whatever creative effort",
+  "translation": null
+ },
+ {
+  "n": 973,
+  "date": "2026-12-08",
+  "context": "Reading draft 3 while the page builder ran, after the curator asked whether to keep the 84.7% small-model figure",
+  "filed": "the harness article (refresh on the 84.7% figure; the pages get a sticky table of contents and keep the explainer's footer with his contact)",
+  "words": "> One decision is still open: do I keep the 84.7% small-model figure in the manifesto, or leave it out?\nI don't remember what this is about, please refresh my mind\n\nAnd also make sure to have a sticky table of contents. And keep that footer with my contact",
+  "translation": null
+ },
+ {
+  "n": 974,
+  "date": "2026-12-08",
+  "context": "After the curator recalled the 84.7% figure (README \"Smaller models\", November runs) and asked: keep the number, or the claim with no number",
+  "filed": "the harness article (the number stays in the full text)",
+  "words": "Keep the number",
+  "translation": null
+ },
+ {
+  "n": 976,
+  "date": "2026-12-08",
+  "context": "While the page builder and the claims audit ran",
+  "filed": "the harness article (the pages show the date and time of publication; revisions are stated after it goes live)",
+  "words": "Let's add date and time, once published we will make sure to state the revisions",
+  "translation": null
+ },
+ {
+  "n": 977,
+  "date": "2026-12-08",
+  "context": "Answering the six judgement calls after the claims audit",
+  "filed": "the harness article (1, 2, 4 and 5 as recommended; 3: the message to Matt Pocock was a public LinkedIn comment; 5: quote others who doubt code review, and his own position, discussion before implementation; 6: does `nodh-sandbox` reference any company?) and to a next article (company dynamics that punish developers for trying)",
+  "words": "1, 2: fine\n\n3: https://www.linkedin.com/feed/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7535278814239813633&highlightedUpdateType=REACTED_TO_YOUR_COMMENT&origin=inapp&showCommentBox=true\n\n4: fine\n\n5: fine, you can quote whoever else who puts in check if code review are really the way out. Me for example, always advocated to skip it entirely and spend the same amount of time involved on having the author to explain what he did and why like a small mailing, but giving room to create threads which could lead into actionables. Developers should be reading the code all the time. When someone put time already on it sounds a bit too late to decide. If I was a manager, I would push the discussion ahead of implementation. More effective\n\n6: Is there any reference to any company? If not, my colleagues can and will recognize. Most of those fuckers were narrow minded to most of my ideas. Perhaps theming for a next article, but the dynamics of most companies also put developers in positions in which they are encouraged to bash things which can put them out of their comfort zone. Almost like a punishment for trying. So they are much more likely to repel what they cannot understand. So my own framework (idea) was ditched in the past haha",
+  "translation": null
+ },
+ {
+  "n": 978,
+  "date": "2026-12-08",
+  "context": "After the curator reported that `nodh-sandbox` names no company in its code (traces: its name, and one commit email at a former employer) and asked: keep or rename",
+  "filed": "the harness article (keep it as it is)",
+  "words": "Keep it",
+  "translation": null
+ },
+ {
+  "n": 979,
+  "date": "2026-12-08",
+  "context": "After the curator showed the built manifesto pages (six figures, 24 browser runs) and asked: design review and more illustrations before publishing, or the review only",
+  "filed": "the harness article (a frontier design review and more figures)",
+  "words": "Review + more figures",
+  "translation": null
+ },
+ {
+  "n": 981,
+  "date": "2026-12-08",
+  "context": "While the design review and the illustrator ran",
+  "filed": "the manifesto pages (how readers learn that \"In the loop\" and \"In the centre\" are controls: a tooltip, or alternating until someone interacts?)",
+  "words": "I just wonder if we should add a tooltip to `In the loop` and `In the centre`, so people know for sure you can click. Or we simply alternate them until someone interacts. WDYT?",
+  "translation": null
+ },
+ {
+  "n": 982,
+  "date": "2026-12-08",
+  "context": "After the curator recommended an attract mode instead of a tooltip (cycle the states until the first interaction, a visible prompt, a progress fill, reduced motion still, pause off screen, live region only for the reader's choices) and asked to pass it to the illustrator",
+  "filed": "the manifesto pages",
+  "words": "Yes, pass it on",
+  "translation": null
+ },
+ {
+  "n": 983,
+  "date": "2026-12-08",
+  "context": "While the design review and the illustrator ran",
+  "filed": "the harness article (mention Palantir's manifesto)",
+  "words": "We forgot to mention Palantir's manifeto, which is one of the most depraved open letters in the history of mankind",
+  "translation": null
+ },
+ {
+  "n": 984,
+  "date": "2026-12-08",
+  "context": "While the illustrator worked on the figures, right after the Palantir paragraph went into draft 3",
+  "filed": "the manifesto pages (the hero: tokens move much faster when the human is in the centre)",
+  "words": "On the hero, by the way, I think the circles should walk much faster when the human is no longer blocking it",
+  "translation": null
+ },
+ {
+  "n": 986,
+  "date": "2026-12-08",
+  "context": "After the curator clarified that the question was about Palantir's manifesto in the short version",
+  "filed": "the harness article (Palantir's manifesto stays in the full text only)",
+  "words": "Full text only",
+  "translation": null
+ },
+ {
+  "n": 987,
+  "date": "2026-12-08",
+  "context": "After Palantir's manifesto was kept to the full text (#986)",
+  "filed": "the harness article (the TL;DR stays as free of politics as possible)",
+  "words": "We can keep the TLDR kinda political free, or as minimal as possible",
+  "translation": null
+ },
+ {
+  "n": 988,
+  "date": "2026-12-08",
+  "context": "While the illustrator worked on the design review's findings",
+  "filed": "the explainer and the manifesto pages (every link opens in a new window)",
+  "words": "We also need to make sure that both explainer and manifesto opens all links in new windows",
+  "translation": null
+ },
+ {
+  "n": 990,
+  "date": "2026-12-08",
+  "context": "While the illustrator worked on the new version of the manifesto pages",
+  "filed": "the manifesto pages and the explainer (no layout shifts, like lines that break again suddenly)",
+  "words": "It would be great also to avoid the layout shifts, like lines breaking suddenly",
+  "translation": null
+ },
+ {
+  "n": 991,
+  "date": "2026-12-08",
+  "context": "While the curator moved the explainer to self-hosted fonts (layout shift 0) and the illustrator worked on #990",
+  "filed": "the manifesto pages (the easing readout changes its line count with its values)",
+  "words": "This folk is breaking into two lines depending on the values: `At 0% of the time: the far sled is at 0% of the way, the near sled at 0%.\n\n`",
+  "translation": null
+ },
+ {
+  "n": 994,
+  "date": "2026-12-08",
+  "context": "After the illustrator's second version landed, while the curator checked it",
+  "filed": "the manifesto pages (credits at the end for the skills used to make it)",
+  "words": "Let's add to the end the credits to skills used on the manifesto",
+  "translation": null
+ },
+ {
+  "n": 995,
+  "date": "2026-12-08",
+  "context": "While the curator checked the second version of the manifesto pages",
+  "filed": "the harness article (make the empowerment line bolder)",
+  "words": "I think we should make this a bit bolder:\n> No. It is an incredible tool. I have never felt so empowered by AI. Never.",
+  "translation": null
+ },
+ {
+  "n": 996,
+  "date": "2026-12-08",
+  "context": "Right after the curator made the empowerment paragraph all bold in the doc (#995)",
+  "filed": "the manifesto pages (bigger, not bold: show the line large; the text keeps its own emphasis)",
+  "words": "I meant bigger, not as in bold",
+  "translation": null
+ },
+ {
+  "n": 997,
+  "date": "2026-12-08",
+  "context": "After the curator asked who to credit for the motion-grammar skill (no author or install record in his skills folder)",
+  "filed": "the manifesto pages (credits: motion-grammar's source, pending)",
+  "words": "I'll find the source",
+  "translation": null
+ },
+ {
+  "n": 998,
+  "date": "2026-12-08",
+  "context": "Looking for the source of the motion-grammar skill (#997)",
+  "filed": "the manifesto pages (credits: two candidate sources)",
+  "words": "Could be this? https://aiforui.dev/skills/animation-vocabulary or https://github.com/dzhng/skills/tree/main/skills/graphics/isometric-motion?",
+  "translation": null
+ },
+ {
+  "n": 999,
+  "date": "2026-12-08",
+  "context": "After the curator found in his local history that motion-grammar is his own skill (2026-08-27/28)",
+  "filed": "the manifesto pages (credits: a third candidate source)",
+  "words": "Maybe this? https://hub.19keys.com/skills/motion-grammar/?utm_source=chatgpt.com",
+  "translation": null
+ },
+ {
+  "n": 1000,
+  "date": "2026-12-08",
+  "context": "After the motion-grammar credit was settled (the 19keys page is another skill)",
+  "filed": "the manifesto pages (credit the other libraries used; add the sign-off line)",
+  "words": "Ok, cool. Make sure to mention also other relevant libraries used on it. Also add somewhere \"Built with love and class hatred, like everything else I do ☭\"",
+  "translation": null
+ },
+ {
+  "n": 1004,
+  "date": "2026-12-08",
+  "context": "After the second design QA (ready once the release data is set) and the curator's four polish items plus the font method",
+  "filed": "the manifesto release (fix the polish items, then release: the go-ahead to publish)",
+  "words": "Fix, then release",
+  "translation": null
+ },
+ {
+  "n": 1005,
+  "date": "2026-12-08",
+  "context": "While the polish agent worked, after the curator listed the release order (motion-grammar repository pushed before the pages)",
+  "filed": "the manifesto release (do not publish motion-grammar; keep it local to polish first; he needs the GitHub Pages link soon to start sharing)",
+  "words": "Wait, we don't need to publish the motion-grammar, let's keep local, I may have to polish it first. I just need the GH page link soon so I can start sharing it",
+  "translation": null
+ },
+ {
+  "n": 1006,
+  "date": "2026-12-08",
+  "context": "After the curator offered to release now with the polish as Revision 1",
+  "filed": "the manifesto release (wait for the polish, then release)",
+  "words": "Wait for the polish",
+  "translation": null
+ },
+ {
+  "n": 1007,
+  "date": "2026-12-08",
+  "context": "Right after \"Wait for the polish\" (#1006)",
+  "filed": "the manifesto release (confirmed: wait for the polish; motion-grammar is not published)",
+  "words": "We wait, but skip the skill being published",
+  "translation": null
+ },
+ {
+  "n": 1008,
+  "date": "2026-12-08",
+  "context": "While the polish agent worked, before the release",
+  "filed": "the explainer and the manifesto pages (analytics, to follow how many people read them once he promotes them; one consistent footer across the pages)",
+  "words": "And before we set it on, perhaps we need to add some analytics tracking for both explainer and manifesto (please make sure to have a consistent footer across the pages). I want to follow how much people are accessing it when we start promoting",
+  "translation": null
+ },
+ {
+  "n": 1009,
+  "date": "2026-12-08",
+  "context": "After the curator proposed GoatCounter or Cloudflare Web Analytics",
+  "filed": "the explainer and the manifesto pages (analytics: the least invasive, most privacy-respecting option; ethical tools only)",
+  "words": "Which one is the least invasive, as in as respecting more privacy settings from the actual users? We need to use ethical tools",
+  "translation": null
+ },
+ {
+  "n": 1010,
+  "date": "2026-12-08",
+  "context": "After the curator kept the sign-off on the full manifesto only and asked about analytics",
+  "filed": "the explainer and the manifesto pages (the consistent footer includes the sign-off (\"the communist phrase\") and the credits, on every page)",
+  "words": "I meant also the communist phrase and the credits too",
+  "translation": null
+ },
+ {
+  "n": 1011,
+  "date": "2026-12-08",
+  "context": "After the curator compared GoatCounter, Plausible and Cloudflare and recommended GoatCounter with a Do Not Track / Global Privacy Control guard",
+  "filed": "the explainer and the manifesto pages (the curator chooses the tracker)",
+  "words": "You can choose the tracker",
+  "translation": null
+ },
+ {
+  "n": 1012,
+  "date": "2026-12-08",
+  "context": "After the curator asked him to sign up at goatcounter.com and send the site code",
+  "filed": "the explainer and the manifesto pages (he signs up for GoatCounter)",
+  "words": "I'll sign up",
+  "translation": null
+ },
+ {
+  "n": 1014,
+  "date": "2026-12-08",
+  "context": "After the final checks passed (24 runs, layout shift 0), with his GoatCounter dashboard open",
+  "filed": "the explainer and the manifesto pages (the GoatCounter site code is `fernandocamargo`; his email still to verify)",
+  "words": "[pasted from his GoatCounter dashboard:]\nPlease verify your email by clicking the link sent to [email] [(Why?)](https://www.goatcounter.com/help/faq#verify-email)\nChange the email address in the [settings](https://fernandocamargo.goatcounter.com/user).\nResend email.\nNo data received – GoatCounter hasn't received any data yet.\nGetting started is pretty easy, just add the following JavaScript anywhere on the page:\n\n<script data-goatcounter=\"https://fernandocamargo.goatcounter.com/count\"\n        async src=\"//gc.zgo.at/count.js\"></script>\n\nCheck if your adblocker is blocking GoatCounter if you don't see any pageviews (goatcounter.com and/or gc.zgo.at domain).\nThis message will disappear once we receive data; see [Site code](https://fernandocamargo.goatcounter.com/help) in the top menu for further documentation and ready-made integrations.",
+  "translation": null
+ },
+ {
+  "n": 1015,
+  "date": "2026-12-08",
+  "context": "While the curator switched the counter on and ran the release build",
+  "filed": "the explainer and the manifesto pages (the counter on both pages)",
+  "words": "Can we use on both pages?",
+  "translation": null
+ }
+]

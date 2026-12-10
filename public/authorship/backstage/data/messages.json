@@ -1,0 +1,738 @@
+[
+ {
+  "n": 1146,
+  "date": "2026-12-09",
+  "context": "After the curator answered which editorial tools exist",
+  "filed": "the promotion (the journalist's reply to the batch 22 pitch, which said an agent wrote it down)",
+  "words": "the journalist\n5:30 PM (22 minutes ago)\nto me\n\nHi Fernando -\n\nPlease do not email me Claude-slop.\n\nCheers,\nthe journalist",
+  "translation": null
+ },
+ {
+  "n": 1147,
+  "date": "2026-12-09",
+  "context": "After the curator reported the 9b858641 audit and the frontier plan",
+  "filed": "the promotion (the author's own reply to the journalist, sent at 17:39 before the curator's advice)",
+  "words": "I had responded this before I prompted to you: ```\n\nFernando Camargo Del Buono <[email]>\n5:39 PM (14 minutes ago)\nto the journalist\n\nHey the journalist,\n\nThat's absolutely fair. And I am sorry I gave you that impression.\n\nBut this is an 100% original idea, which I authored and I used agents as editorial tools (Grammarly, Hemingway Editor, ProWritingAid, etc), and I tried to be totally upfront about it.\n\nIn fact I am anything but an apologist of whatever big techie, this is an article based on pure worker class hatred. But I am a developer and not a writer, so I tried to simply polish the message so more people could wrap their heads around it, despite the topic being not so trivial.\n\nBut I appreciate the time.\n\nKindest regards,\nFernando Camargo",
+  "translation": null
+ },
+ {
+  "n": 1148,
+  "date": "2026-12-09",
+  "context": "After the curator pointed out that the reply to the journalist named Grammarly, Hemingway and ProWritingAid while the pitch was drafted by an agent",
+  "filed": "the promotion (he meant the agents served the same purpose as editorial tools; the loop with the agent is the same loop, many times over; let's learn from the situation)",
+  "words": "I meant that the agents were used for the same purpose. How can that be so different from a tool which tells me a paragraph is redundant? With you is like we could have gone through this loop 1000x until we reach the version you wrote. But anyways, let's learn from the situation",
+  "translation": null
+ },
+ {
+  "n": 1149,
+  "date": "2026-12-09",
+  "context": "After the curator distinguished ownership of the ideas from who produced the sentences",
+  "filed": "the promotion (authorship: he kept the curator's sentences because they matched his sentiment; no one could reproduce the artefact without his exact words and decisions; he gave the idea and the agent iterated)",
+  "words": "There is something which was never spoken. I just went with your own words and sentences, because you nailed my sentiment from the early beginning. I don't know with my voice message left it more or less explicitly, but I have the feeling that if 1000 developers decide to write something on the same direction, or just start from the point where they are not satisfied with the way things are, it would be very unlikely to end on a document slightly similar. What are the chances someone could reproduce such artifact without the precises words and decisions I made? Just for not being deterministic, it makes almost as original as any painting. Even if two person try to draw the same thing, their execution is different in many levels of dimensions. Again, unless I had started from a very generic point of reflection, where you would draw me into conclusions of how things are, I really cannot see the problematic. You brought facts from the past, which in fact I would never be able to connect. But that's the other way around, I gave you my idea and you iterated",
+  "translation": null
+ },
+ {
+  "n": 1150,
+  "date": "2026-12-09",
+  "context": "After the curator suggested that the authorship debate is the second article",
+  "filed": "a second article, in tribute to the journalist (the author writes it; the curator is editor, researcher, lawyer and marketing consultant, never the writer; challenge claims without ballast, confirm impressions only with facts)",
+  "words": "Let's draft the second article and it will be in tribute to the journalist. This is also very complex and worth a human debate. Let's not distort our processes. I don't want you to confabulate about the issue, I did this myself. You will support and do what you're already doing, either challenging if I say something with no ballast in reality or you in fact confirm my empirical impression with actual facts which can support the thesis. And that's exactly how I see you: editor, researcher, lawyer, marketing consultant, anything but the writer",
+  "translation": null
+ },
+ {
+  "n": 1151,
+  "date": "2026-12-09",
+  "context": "After the curator set the rule that the author writes every sentence of the second article",
+  "filed": "the second article (correction: the curator writes the paragraphs from the author's words; the author flags what does not sound like him; he must be able to sign it and defend its essence live in his own words; not ghostwriting, sharpening his words for full blast and accuracy)",
+  "words": "You got me wrong. You will do write the paragraphs. And if I feel something doesn't sound like it came out of my mouth, I will flag it. I want to be able to sign these documents. So that mean I could elaborate on each thing, except the historical facts or languages which I never used in my life. But the essence of the article I could defend myself in a live conversation with my own words and even come with more arguments and perspectives. That's my goal. You're not ghost writing for me. You're sharping my words for full blast and accuracy",
+  "translation": null
+ },
+ {
+  "n": 1152,
+  "date": "2026-12-09",
+  "context": "After the curator asked whether to start the first draft from his words of the day",
+  "filed": "the second article (start the draft; do not mention the journalist at all, out of respect: he chooses whom to talk to; acceptance; new thought: we may be taking 'AI slop' in a goofy way too)",
+  "words": "Yes, go ahead. We will not mention him out of pure respect. He is an individual whom can choose who to talk to and what is this about. So I have nothing left but acceptance. But this just occurred to me that we may be taking this AI slop in a goofy way too",
+  "translation": null
+ },
+ {
+  "n": 1153,
+  "date": "2026-12-09",
+  "context": "After the curator offered a reading of 'the goofy way' for slop (judging who typed a text instead of what it says and who decided it)",
+  "filed": "the second article (that reading is his)",
+  "words": "Your reading is right",
+  "translation": null
+ },
+ {
+  "n": 1154,
+  "date": "2026-12-09",
+  "context": "After the curator showed draft 2 of the second article with its own lines marked ⟨curator⟩",
+  "filed": "the second article (every line of draft 2, the curator's included, sounds like him)",
+  "words": "It all sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1155,
+  "date": "2026-12-09",
+  "context": "After draft 2 was accepted (#1154), while the curator asked for the title",
+  "filed": "the second article (add to the closing: even a contradiction is covered by historical and dialectical materialism; no reality outside this one; Darcy Ribeiro: accepting reality as it is is also an ideology; reform reality from inside it with what runs through his existence, from ideas to tools)",
+  "words": "Eu ainda adicionaria que, ainda que fosse uma contradição, ela tá salvaguardada pelo materialismo histórico e dialético. Não existe uma realidade fora dessa. E como disse o Darcy Ribeiro, aceitar a realidade como ela é também é uma ideologia. No caso eu tenho que, de dentro da minha própria realidade, reformá-la com as coisas que atravessam minha própria existência, de idéias á ferramentas.",
+  "translation": "I would still add that, even if it were a contradiction, it is safeguarded by historical and dialectical materialism. There is no reality outside this one. And as Darcy Ribeiro said, accepting reality as it is is also an ideology. In my case I have to, from inside my own reality, reform it with the things that run through my own existence, from ideas to tools."
+ },
+ {
+  "n": 1156,
+  "date": "2026-12-09",
+  "context": "After the curator flagged that the Darcy Ribeiro line has no source found",
+  "filed": "the second article (see the whole article together; how to compare agents with other tools that support intellectual work)",
+  "words": "Are you updating the document so I can see all of it together? How do we draw comparisons with other tools who supports intelectual work?",
+  "translation": null
+ },
+ {
+  "n": 1157,
+  "date": "2026-12-09",
+  "context": "While the curator assembled draft 3",
+  "filed": "the second article (title proposal: the journalist's own reply, quoted)",
+  "words": "Also I think the title should be \"Hi Fernando. Please do not email me Claude-slop.\"",
+  "translation": null
+ },
+ {
+  "n": 1158,
+  "date": "2026-12-09",
+  "context": "After the curator offered the Freire attribution and the title choice",
+  "filed": "the second article (every claim confirmed twice and linked to evidence; a citation with no source is dropped; his fear of inaccuracy; awareness of what the machine can and cannot do; asks for the curator's own view of how it operates, where an idea comes from and where it gets adjusted)",
+  "words": "But you have to confirm and double confirm all the claims and link with evidences, right? I assumed you would do that. If you search returns empty, we can drop the citation for absolute sure. This is, in fact, a concern of mine. I didn't verify all of your links, citations or none of that. Which makes me afraid to death of any imprecision or inaccuracy. But even that I think deserves consideration because is not like the most skilled or most prepared people could not make mistakes. So I think it's more about the realization and awareness of what the machine can create or not. So, in this sense, perhaps you could give your own optics of how you would operate from your perspective. How an idea come to you and where it gets its enhancements or adjustments",
+  "translation": null
+ },
+ {
+  "n": 1159,
+  "date": "2026-12-09",
+  "context": "After the curator explained how it operates and offered an independent audit",
+  "filed": "the second article (run the independent claim audit of draft 3)",
+  "words": "Yes, audit it",
+  "translation": null
+ },
+ {
+  "n": 1160,
+  "date": "2026-12-09",
+  "context": "While the independent audit of draft 3 runs",
+  "filed": "the second article (a pasted answer from another source on Darcy Ribeiro: no verbatim quote for the exact line, but a passage from O Povo Brasileiro on ideology making the oppressed see the social order as sacred; the full paste is in the conversation, abridged here)",
+  "words": "There is no single, widely documented verbatim quote from Darcy Ribeiro using the exact phrase \"accepting things as they are is pure ideology.\" However, this exact argument is a central theme in his book O Povo Brasileiro (1995) and in his writings on education and university reform, where he argues that treating social inequality and the existing order as natural or inevitable is an ideological tool of the ruling class. [...] \"Tal é a força desta ideologia que ainda hoje impera, sobranceira. Faz a cabeça do senhorio classista convencido de que orienta e civiliza seus serviçais, forçando-os a superar sua preguiça inata para viverem vidas mais fecundas e mais lucrativas. Faz, também, a cabeça dos oprimidos, que aprendem a ver a ordem social como sagrada.\" [...] 2. On \"neutrality\" being submission to the status quo (A Universidade Necessária) [...]",
+  "translation": null
+ },
+ {
+  "n": 1161,
+  "date": "2026-12-09",
+  "context": "After the curator verified the Darcy Ribeiro passage (O povo brasileiro, p. 72) and offered a wording that keeps his conclusion separate",
+  "filed": "the second article (credit Darcy Ribeiro, as worded)",
+  "words": "Darcy, as worded",
+  "translation": null
+ },
+ {
+  "n": 1162,
+  "date": "2026-12-09",
+  "context": "After the closing credited Darcy Ribeiro (#1161), while the audit runs",
+  "filed": "the second article (new themes: submitting AI-assisted work to publications; AI as a sub-niche of tools, Grammarly; the ship of Theseus; what an AI can originate from scratch; what is at stake (plagiarism, authorship, assistance) and the limit; not outrage; is it slop or does it have value; knowledge-making, provisional answers; class purism against people without writing resources; how a working class shapes its view of AI; emulated subjectivity; the curator's task: show how close it could have come to the manifesto without him)",
+  "words": "Eu acho que a gente deveria tentar abordar também a problemática de quando você tenta submeter um conteúdo como esse, né, para publicações científicas ou não, de tecnologia ou não, e como a gente trata a AI como um subnicho das ferramentas, né, que é o que a gente conversou, que quão diferente isso é de Grammarly, certo? Se eu for continuar seguindo todas as instruções que ele der, quanto que vai ser, quanto que da informação do conteúdo, do conceito, da ideia, vai ser minha e quanto que vai ser da ferramenta, né? Aquela história não sei se é um paradoxo, mas da história de você substituir uma tábua de um barco, uma por uma, e quando você terminasse ainda é o mesmo barco. Eu nem sei se tem cabimento, mas de novo, naquela sensação do motion, do feeling, do que a gente não consegue explicar, eu sinto que de alguma forma a gente está caindo nesse buraco retórico de julgar ajuda, assistência da AI, por talvez até falta de conhecimento mesmo, porque essa é a parte que eu gostaria que você elaborasse mais, que realmente me falta conhecimento. Quanto que uma AI pode produzir de um conceito, de uma ideia, do zero, a partir do zero, sem estar de fato simulando ou replicando alguma coisa que ela foi submetida ou foi testada. Esse é um aspecto que eu acho que ia trazer clareza para as pessoas quando elas fossem julgar. Porque qual é o grande problema? É a questão de plagiarismo? O que estaria em jogo? Se eu de fato sou o autor dessa ideia ou ela é de uma outra pessoa? Ou é a questão realmente da assistência da ferramenta? E aí, nesse sentido, qual é o limite, né? A reflexão é essa, na verdade, porque até não foi nem uma questão assim de ficar ultrajado com a resposta da pessoa, porque é aquilo que a gente falou, né? Podia não ter sido feito por AI e ainda assim seria uma leitura não bem-vinda, não interessante, tá tudo bem. Não tem nada a ver com a rejeição ao artigo, né? Mas foi uma resposta assim que dá pelo menos a margem de entender que uma vez que seja maculado, né, pela presença de uma AI, que no caso é o Claude, que não é nem uma AI, né, uma harness, deixou de ser válido de atenção, de ponderação, de reflexão. E aí isso me deixou só confuso mesmo, se o que eu estou criando de fato é slop ou tem um valor, não vou dizer acadêmico, porque eu não faço parte, não tem rigor científico, né, não foi elaborado em cima dessas ferramentas, desse processo, dessas normas, mas a gente está tentando criar conhecimento, né? A gente está tentando pegar um ponto da realidade e estressar ele e ver de outras perspectivas para entender o fenômeno. Não estou querendo, que nem eu falei, o que me interessa mais é o debate e as respostas, acho que elas são estacionárias, né? Não, estacionárias não, quando elas não são temporárias, mas também não são permanentes. Então, o que eu gostaria de estressar mais a fundo é isso, onde se encontra no entendimento de valor, de ética, de credibilidade, e como prosseguir daqui diante. Então quer dizer que uma pessoa que não tem uma capacidade de escrita, de expressão, de elaborar articulação, ela talvez tenha que aceitar que ela não possa ser uma comunicadora, porque falta recurso, e tentar preencher essas lacunas com tecnologia vai contra. É um purismo de classe, é um purismo da categoria, do jornalismo, dos escritores, porque a gente percebe uma fricção, né? Como que é o nome? Não é fricção. Atrito, não é atrito também, é uma outra palavra. Resistência, né, da parte da classe artística, por exemplo. Que também cabe uma reflexão nesse aspecto, né, que como uma questão da sua classe de trabalho determina a tua percepção de AI, né? Não que seja errado, porque de fato acaba voltando ao loop do que é AI, né? Então a AI realmente, de fato, não é essa questão, não é a questão mais ideal para produzir subjetividade, vamos dizer dessa maneira. Porque não é uma subjetividade humana, é uma subjetividade emulada por simulação, por proximidade, por probabilidade. Mas é isso, eu acho que o nosso papel nesse artigo é tentar, da sua parte agora, é tentar desmistificar o quanto que você poderia ter chegado numa versão mais próxima do manifesto, se eu não tivesse nunca conversado com você, se eu nunca tivesse sido parte, ou ter sido a parte central do inteiro esforço de elaborar isso e registrar, né, e eventualmente compartilhar. É isso.",
+  "translation": "We should also address the problem of submitting content like this to publications, scientific or not, tech or not, and how we treat AI as a sub-niche of tools: how different is it from Grammarly? If I keep following every instruction it gives, how much of the content, the concept, the idea, stays mine and how much becomes the tool's? Like the story (maybe a paradox) of replacing a ship's planks one by one: when you finish, is it still the same ship? I don't know if it fits, but again, on that feeling we can't explain, I sense we fall into a rhetorical hole of judging AI help, maybe from plain lack of knowledge. That is the part I'd like you to elaborate, because I lack the knowledge: how much can an AI produce a concept or idea from scratch, without simulating or replicating something it was trained or tested on? That would bring clarity to people when they judge. What is the real problem? Plagiarism? What is at stake? Whether I am really the author of the idea, or someone else is? Or the tool's assistance itself? And then, where is the limit? I wasn't outraged by the person's reply: it could have been written without AI and still be unwelcome reading, that's fine; it has nothing to do with rejecting the article. But the reply suggests that once a text is tainted by the presence of an AI (Claude, which isn't even just an AI, it's a harness), it stops deserving attention, consideration, reflection. That left me confused: is what I'm creating slop, or does it have value? Not academic value (I'm not part of academia; it has no scientific rigour, it wasn't made with those tools, processes and norms), but we are trying to create knowledge: take a point of reality, stress it, and look at it from other perspectives to understand the phenomenon. What interests me most is the debate, and the answers, which are neither temporary nor permanent. So I want to stress where value, ethics and credibility sit, and how to go on from here. Does it mean that a person without writing skill, without the ability to express and articulate, must accept that they can't be a communicator because they lack resources, and that filling those gaps with technology is wrong? It's class purism, category purism, of journalism and writers; we see a resistance from, for example, the artistic class. That deserves reflection too: how your working class determines your perception of AI. Not that it's wrong, because it loops back to what AI is: AI is not the ideal for producing subjectivity, because it is not human subjectivity; it's subjectivity emulated by simulation, proximity, probability. So our role in this article, your part now, is to try to demystify how close you could have come to the manifesto if I had never talked to you, if I had never been part, or the central part, of the whole effort of elaborating it, recording it and eventually sharing it."
+ },
+ {
+  "n": 1163,
+  "date": "2026-12-09",
+  "context": "After the curator warned that the proposed title quotes the journalist's private reply word for word",
+  "filed": "the second article (keep the provocation in the title: he chose his terms, and that has consequences; nobody but the curator knows where the phrase came from; anyone could have written the same)",
+  "words": "Sobre o título, eu acho que cabe a provocação. Assim como ele escolheu cessar a conversação, ele escolheu como fazer isso nos termos que ele quis.E isso tem consequência. Ninguém além de você vai saber de onde veio a fase, então nem ele mesmo teria como confirmá-la, certo? Outra pessoa poderia ter feito o mesmo, respondido literalmente o mesmo, ou próximo disso.",
+  "translation": "On the title, I think the provocation fits. Just as he chose to end the conversation, he chose to do it on the terms he wanted. And that has consequences. Nobody but you will know where the phrase came from, so not even he could confirm it, right? Someone else could have done the same, replied literally the same, or close to it."
+ },
+ {
+  "n": 1164,
+  "date": "2026-12-09",
+  "context": "After the curator pointed out that the journalist would recognise his own words",
+  "filed": "the second article (keep the title for now: he thinks the journalist will never read it, and it is funny as the only reply so far; discuss later)",
+  "words": "Everyone out there is using slop. I never saw `Claude-slop` precisely like this, but c'mon. Let's discuss about it later, but for now, I would keep the title. First because I think he will never read it, secondly because it's really funny given it was the unique response I got so far haha",
+  "translation": null
+ },
+ {
+  "n": 1165,
+  "date": "2026-12-09",
+  "context": "After the curator proposed testing how close fresh models get to the manifesto without the author",
+  "filed": "the second article (run the experiment)",
+  "words": "Run the experiment",
+  "translation": null
+ },
+ {
+  "n": 1166,
+  "date": "2026-12-09",
+  "context": "After the counterfactual experiment found 13 elements in no generated text",
+  "filed": "the second article (trace each of the 13 to its source: the author's words, his request, or the curator's research)",
+  "words": "Trace them",
+  "translation": null
+ },
+ {
+  "n": 1167,
+  "date": "2026-12-09",
+  "context": "After the trace found 9 of the 13 elements in his own messages",
+  "filed": "the second article (draft the experiment section)",
+  "words": "Draft the section",
+  "translation": null
+ },
+ {
+  "n": 1168,
+  "date": "2026-12-09",
+  "context": "After draft 5 added the experiment section, with five lines marked as having no source in his words",
+  "filed": "the second article (the experiment paragraphs sound like him, including the five marked lines)",
+  "words": "They sound like me",
+  "translation": null
+ },
+ {
+  "n": 1169,
+  "date": "2026-12-09",
+  "context": "While the audit of the experiment paragraphs ran",
+  "filed": "the second article (the tone: not resentment, not revanchism; the silence of the people he hoped to hear bothered him more; the reply made him think and doubt whether he is the author and deserves the credit; he respects the choice to decline; the experiment starts to suggest an answer: his subjectivity was necessary)",
+  "words": "Enquanto isso, eu queria compartilhar outros pensamentos aqui, que, a princípio, minha ideia de escrever esse artigo não veio de ressentimento e nem raiva da resposta que eu obtive. Eu estava até comentando com a minha namorada que o que me incomodou de fato foi o silêncio, né? As pessoas que eu gostaria de ter ouvido alguma ponderação e não vieram ainda. Mas a falta de interesse, a contestação imediata de assumir que tudo que tem lá é slop porque foi criado por AI, que talvez não tenha coerência ou conexão, realmente não me afeta e, na verdade, me pôs a pensar mesmo. Apesar de eu sentir que tudo que tem lá naquele texto parecia ter saído de mim, me botou em dúvida se de fato eu sou o autor e se eu mereceria o crédito, suposto crédito por isso, né? Então, eu quero deixar bem claro que isso não é revanchismo. Eu respeito a opinião da pessoa de ter declinado o debate. Eu só quero ir ao fundo um pouco disso, porque não tenho a resposta, não consigo dizer. Apesar de que agora a gente está começando a tomar mais tons de que pode ser que tenha, né? A subjetividade era necessária para o resultado ser o que foi. Mas é isso. Só quero dizer que a tônica dessa peça não é o ressentimento.",
+  "translation": "Meanwhile, I want to share other thoughts. My idea of writing this article did not come from resentment or anger at the reply I got. I was even telling my girlfriend that what really bothered me was the silence: the people whose thoughts I wanted to hear, and who have not come yet. But the lack of interest, the immediate assumption that everything there is slop because AI made it, that it may have no coherence or connection, does not really affect me; in fact, it made me think. Although everything in that text felt like it came out of me, it put me in doubt whether I really am the author and whether I would deserve the credit, the supposed credit, for it. So I want to make very clear that this is not revanchism. I respect the person's choice to decline the debate. I just want to go to the bottom of this, because I do not have the answer, I cannot say. Although now we are starting to see signs that there may be one: the subjectivity was necessary for the result to be what it was. That is it. I just want to say that the keynote of this piece is not resentment."
+ },
+ {
+  "n": 1170,
+  "date": "2026-12-09",
+  "context": "After draft 6 added the tone paragraph",
+  "filed": "the second article (he will flag lines in the tone paragraph)",
+  "words": "I'll flag lines",
+  "translation": null
+ },
+ {
+  "n": 1171,
+  "date": "2026-12-09",
+  "context": "Flagging the tone paragraph (#1170)",
+  "filed": "the second article (drop the expectation and the silence from the text; they are context for the editor, to read the next revisions in that light)",
+  "words": "The part of my expectation and the silence is not necessary. I just want to inform you, since you are my editor. So you can review the next revision under this light.",
+  "translation": null
+ },
+ {
+  "n": 1173,
+  "date": "2026-12-09",
+  "context": "After the curator listed the voice-note themes still to write (#1162)",
+  "filed": "the second article (draft the themes)",
+  "words": "Draft the themes",
+  "translation": null
+ },
+ {
+  "n": 1174,
+  "date": "2026-12-09",
+  "context": "After draft 7 added the four theme paragraphs, with five lines marked as having no source in his words",
+  "filed": "the second article (the theme paragraphs sound like him, including the marked lines)",
+  "words": "Sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1175,
+  "date": "2026-12-09",
+  "context": "After audits 2 and 3 were applied in draft 8",
+  "filed": "the second article (publish the experiment's method and results in full; discuss how to organize it; the article gets the manifesto's presentation, with illustrations that fit)",
+  "words": "Before we get to any conclusions, I just want to tell you that we will share the method and its results on its fully shape. We need to simply discuss how to organize that. As you may know, I will like this article to same the same presentational aspects from the first one, including illustrations (of course, who fits better here)",
+  "translation": null
+ },
+ {
+  "n": 1176,
+  "date": "2026-12-09",
+  "context": "After the curator proposed three layers for publishing the experiment",
+  "filed": "the second article (the experiment as a rich, novel-format research report that researchers could start from; a piece in which the curator describes, in its own voice, how it brings an article to life, didactic and against myths, bounded in length; chapters to discuss later)",
+  "words": "Since I kinda liked the novel format from the manifesto. Perhaps you should present our 'research'/experiment with all the richness of details, so perhaps actual researchers could one day start from there as a provocation or food for thought. Secondly, I think we have an amazing chance here for you to be in the spotlight and describes your process of bring an article to life in the most illustrative, didactic way, perhaps put end to some many myths and diffused information out there. But of course, it cannot be endless. We discuss the chapters and everything in a later point",
+  "translation": null
+ },
+ {
+  "n": 1177,
+  "date": "2026-12-09",
+  "context": "After the publication plan was recorded (#1176)",
+  "filed": "the second article (the curator is free on the illustrations, as with the manifesto; add a credit or mention where it fits)",
+  "words": "I will you let you be free on the illustrations, as we did first. If it fits any credit or mention to that, feel free to add",
+  "translation": null
+ },
+ {
+  "n": 1178,
+  "date": "2026-12-09",
+  "context": "After the curator proposed the article page's illustrations (ship of Theseus, the loop, the experiment grid, the trace)",
+  "filed": "the second article (build the article page; private preview first)",
+  "words": "Build the article page",
+  "translation": null
+ },
+ {
+  "n": 1179,
+  "date": "2026-12-09",
+  "context": "While the Codex executor built the article page",
+  "filed": "the second article (a shared ChatGPT conversation with material for the article)",
+  "words": "We have some juicy stuff here: https://chatgpt.com/share/6b19b576-2490-83eb-8e14-6b2da327a4d5",
+  "translation": null
+ },
+ {
+  "n": 1180,
+  "date": "2026-12-09",
+  "context": "After the curator read the shared ChatGPT conversation and named Flusser as a challenge to the Theseus answer",
+  "filed": "the second article (face Flusser's challenge head-on, not only the parts that support him)",
+  "words": "Face the challenge",
+  "translation": null
+ },
+ {
+  "n": 1181,
+  "date": "2026-12-09",
+  "context": "After draft 9 added the Flusser paragraph and Nietzsche's typewriter, with four lines marked as having no source in his words",
+  "filed": "the second article (the Flusser paragraph sounds like him, including the marked lines)",
+  "words": "Sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1182,
+  "date": "2026-12-09",
+  "context": "While the philosophy check and the page build ran",
+  "filed": "the second article (a last appendix: a second shared ChatGPT conversation; he cannot tell why he feels he should bring it)",
+  "words": "Last appendix, which I cannot even tell why I feel like I should bring to this discussion, but is this: https://chatgpt.com/share/6b19b6a8-dea4-83ed-8b45-0d7a8c23dae6",
+  "translation": null
+ },
+ {
+  "n": 1183,
+  "date": "2026-12-09",
+  "context": "After the curator proposed a Farocki paragraph",
+  "filed": "the second article and every public text (link as many resources as possible; he loves rich, cross-linked material)",
+  "words": "Don't forget to link as much resources as possible. I always loved this type of rich and cross content material",
+  "translation": null
+ },
+ {
+  "n": 1184,
+  "date": "2026-12-09",
+  "context": "After the curator proposed a Farocki paragraph",
+  "filed": "the second article (is there a real correlation with Farocki's allegory? if not, use it only as an illustration)",
+  "words": "Do you see any way we can correlate to that excerpt? If not, then we can use it merely illustrative at some point",
+  "translation": null
+ },
+ {
+  "n": 1185,
+  "date": "2026-12-09",
+  "context": "After the curator mapped Farocki's worker, student and engineer onto the article",
+  "filed": "the second article (criticise the film as war propaganda only if specialised critics back it, with a disclaimer; illustrations are the SVG identity for now; he will think about other formats; a plain photo would not fit)",
+  "words": "We can also bash the movie as war propaganda if there is backing from specialized critic. I don't watch movies, so I cannot tell by myself. But if it's a known thing, we can have a disclaimer. And when you talk about images, are talking about the SVG illustrations, right? For now I think it's our identity, I need to think how I can expand that to other formats without compromise the aesthetics. I have the feeling that a simple photo would not fit this layout and style",
+  "translation": null
+ },
+ {
+  "n": 1186,
+  "date": "2026-12-09",
+  "context": "After the curator explained that Farocki's film is anti-war",
+  "filed": "the second article (the curator's earlier wording made the film sound apologist; if it is anti-war, how could it weaken any argument of the piece?)",
+  "words": "You gave me the wrong impression that the movie was apologist. If it's anti-war, how could it deflat any other argument from the piece?",
+  "translation": null
+ },
+ {
+  "n": 1187,
+  "date": "2026-12-09",
+  "context": "After the curator named the tension between Farocki's attack on the division of labour and the manifesto's small fragments",
+  "filed": "the second article (name the tension in the Farocki lines)",
+  "words": "Name the tension",
+  "translation": null
+ },
+ {
+  "n": 1188,
+  "date": "2026-12-09",
+  "context": "After draft 12 added the Farocki paragraph, with five lines marked as having no source in his words",
+  "filed": "the second article (the Farocki paragraph sounds like him, including the marked lines)",
+  "words": "Sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1189,
+  "date": "2026-12-09",
+  "context": "After the Farocki paragraph was accepted",
+  "filed": "the second article (set the film's excerpt as a poem, almost in place of an illustration; he loves it; his reading of it is \"way too revolutionary\", and he keeps it)",
+  "words": "But I really want that excerpt from the movie being illustrated as poem, almost taking the place of an image or illustration. I just love it. I discussed that with AI and my interpretation is way too revolutionary, but I keep it as it is <3",
+  "translation": null
+ },
+ {
+  "n": 1190,
+  "date": "2026-12-09",
+  "context": "After draft 13 set Farocki's worker as verse and added the engineer's line to the paragraph",
+  "filed": "the second article (the poem and the reworked paragraph work for him)",
+  "words": "They work",
+  "translation": null
+ },
+ {
+  "n": 1191,
+  "date": "2026-12-09",
+  "context": "After the poem was accepted",
+  "filed": "the second article (confess the ambition to publish the manifesto in a major magazine or near academia, impossible with AI; not a complaint; the parallel with AI slop in open source, people wanting contributor credit for lame PRs; what happens when more people feel entitled and enabled to speak publicly, as anyone is now a vibe coder; devs who take it personally, a category defense too)",
+  "words": "I think we could also confess our silly ambition of having the manifesto published on a major magazine of the sector or anything slightly close to the academia and how this is completely impossible with AI. Not to simply complain, I know there are plenty of reasons for that, we can trace a parallel with when AI came and how much damage was created by slop on open source projects simply because people wanted to be flagged as a contributor, doesn't matter how lame was their changes or PRs. So I want to inquiry how does that will fit in the near future, with more people feeling entitled and enabled to speak out publicly (the same way anyone today is a vide coder - and how funny how some devs get it really personal, in a also silly defense of category).",
+  "translation": null
+ },
+ {
+  "n": 1192,
+  "date": "2026-12-09",
+  "context": "After draft 14 changed three accepted lines (Farocki's target, the student's method and the trace, Flusser's way out)",
+  "filed": "the second article (the changed lines still sound like him)",
+  "words": "Still sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1193,
+  "date": "2026-12-09",
+  "context": "Looking at the article page preview",
+  "filed": "the article page (keep the first two paragraphs together; an illustration must not interrupt a chain of thought; perhaps never place one in the middle of something; he will check the manifesto later)",
+  "words": "I think the first two paragraphs should be close to each other. The illustration is interrupting the chain of thoughts. Perhaps we never use it in the middle of something, I guess. Not sure if we do that on the manifest, but I will check later.",
+  "translation": null
+ },
+ {
+  "n": 1194,
+  "date": "2026-12-09",
+  "context": "Looking at the poem on the rebuilt page",
+  "filed": "the article page (a submachine gun illustration next to the poem; improve how the poem's words are distributed among its lines)",
+  "words": "I think we need a submachine gun illustration next to the dialog. Perhaps the 'poem' distribution amongst the lines can be also improved",
+  "translation": null
+ },
+ {
+  "n": 1195,
+  "date": "2026-12-09",
+  "context": "After draft 15 added the magazine confession, open source and vibe coding, with lines marked as having no source in his words",
+  "filed": "the second article (the three paragraphs sound like him, including the marked lines)",
+  "words": "Sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1196,
+  "date": "2026-12-09",
+  "context": "After draft 16 changed three accepted lines (craft versus volume, credit more than the fix, the rule for writers)",
+  "filed": "the second article (the changed lines still sound like him)",
+  "words": "Still sounds like me",
+  "translation": null
+ },
+ {
+  "n": 1197,
+  "date": "2026-12-09",
+  "context": "After the page got the gun figure and draft 16",
+  "filed": "the second article (the agent's spotlight: explain, mathematically and for people who know no maths, how it can produce a concept never expressed before; remove the black-magic vibe; give to Caesar what is Caesar's; close the topic as deterministically as possible)",
+  "words": "I am missing your spotlight part, where you enlighten us on how you could produce a concept which was never expressed before, from mathematical perspective, so people can better understand it better. I mean, I know shit about Math, and I want to understand. I just want you to put away the black magic vibe which people think you carry. So we give to Cesar what is meant for Cesar and perhaps closes the topic in a deterministic way",
+  "translation": null
+ },
+ {
+  "n": 1198,
+  "date": "2026-12-09",
+  "context": "Looking at Fig. 5 beside the poem",
+  "filed": "the article page (the gun drawing is lame; improve it a lot; is the plain drawing censorship?)",
+  "words": "The illustration of the riffle is a bit lame. Could you improve a lot the weapon or is this cenrsorship?",
+  "translation": null
+ },
+ {
+  "n": 1199,
+  "date": "2026-12-09",
+  "context": "After draft 17 added the agent's own section on the maths",
+  "filed": "the second article (the agent's section reads clearly)",
+  "words": "Reads clearly",
+  "translation": null
+ },
+ {
+  "n": 1200,
+  "date": "2026-12-09",
+  "context": "After approving the agent's section (#1199)",
+  "filed": "the second article (the agent's section can open in a voice like \"now it's me, your model, on the mic\")",
+  "words": "You can even use a language like \"now it's me - your model - on the mic\"",
+  "translation": null
+ },
+ {
+  "n": 1201,
+  "date": "2026-12-09",
+  "context": "After the agent's section opened with \"Now it's me, your model, on the mic\"",
+  "filed": "the second article (the agent's section is the agent's alone: the author has no say on its content; his only feedback is whether he understood it)",
+  "words": "Because I have literally no saying on what you will describe in there. I will either tell you I got it or not",
+  "translation": null
+ },
+ {
+  "n": 1202,
+  "date": "2026-12-09",
+  "context": "After the curator proposed that the credit line mention the agent's own section",
+  "filed": "the second article (yes: the credit line mentions the agent's own section)",
+  "words": "Yes, mention it",
+  "translation": null
+ },
+ {
+  "n": 1203,
+  "date": "2026-12-09",
+  "context": "After draft 19 rewrote the agent's section from audit 6",
+  "filed": "the second article (he understood the agent's section)",
+  "words": "I got it",
+  "translation": null
+ },
+ {
+  "n": 1204,
+  "date": "2026-12-09",
+  "context": "Looking at the page while the agent's section moved to its own heading",
+  "filed": "the article page (\"So I tested it\" is a wall of text: italic on the numbers and claims; keep the section)",
+  "words": "The section `So I tested it` could use some italic on the numbers or claims. It became a wall of text and almost no formatting, a bit boring to go through, specially because it's less appealing part I guess (but I want to keep it of course)",
+  "translation": null
+ },
+ {
+  "n": 1206,
+  "date": "2026-12-09",
+  "context": "After the curator listed what is left before release",
+  "filed": "the experiment report (how to attach the experiment's details and results without making the article much longer)",
+  "words": "I wonder how we will attach the details and the results of our experiments. I don't want to make the article much longer",
+  "translation": null
+ },
+ {
+  "n": 1207,
+  "date": "2026-12-09",
+  "context": "Answering the open choices",
+  "filed": "the second article (say he is not a native speaker, very important; use both \"anger\" and \"hatred\" to avoid repetition; name the models, and is there legal risk?; a running title as appealing as \"We Were Promised Centaurs\", maybe about intellectual dysmorphia)",
+  "words": "Very important that I am not a native speaker.\n\nWe can use anger and hatred to not repeat the word.\n\nYou can name the models. Would this put us at any legal risk?\n\nI am thinking on the `We Were Promised Centaurs` for this article. I like it so much, we need something as appealing as it. Maybe something about intelectual dysmorphia",
+  "translation": null
+ },
+ {
+  "n": 1208,
+  "date": "2026-12-09",
+  "context": "While the author's choices went into draft 20",
+  "filed": "the second article (the title's second sentence goes in quotation marks)",
+  "words": "Also, `Please do not email me Claude-slop.` should be between quotes",
+  "translation": null
+ },
+ {
+  "n": 1209,
+  "date": "2026-12-09",
+  "context": "After the curator offered running titles for the second article",
+  "filed": "the second article (the running title is \"Intellectual Dysmorphia\", by far)",
+  "words": "`Intellectual Dysmorphia` by far",
+  "translation": null
+ },
+ {
+  "n": 1210,
+  "date": "2026-12-09",
+  "context": "After the curator offered a companion page or raw data only",
+  "filed": "the experiment report (a companion page)",
+  "words": "Companion page",
+  "translation": null
+ },
+ {
+  "n": 1211,
+  "date": "2026-12-09",
+  "context": "Looking at the page's top bar after the running title changed",
+  "filed": "the article page (the running-title box must be as wide as the table-of-contents column, for consistency)",
+  "words": "I think you need to make the size of the box of `Intellectual Dysmorphia` the same size of the table of contents column, for consistency",
+  "translation": null
+ },
+ {
+  "n": 1212,
+  "date": "2026-12-09",
+  "context": "After the curator proposed nine chapters for the experiment page",
+  "filed": "the experiment report (build it with those chapters)",
+  "words": "Build it",
+  "translation": null
+ },
+ {
+  "n": 1213,
+  "date": "2026-12-09",
+  "context": "While the Codex executor built the experiment page",
+  "filed": "the experiment report (does it need no illustrations?)",
+  "words": "I guess this document needs no illustrations, right?",
+  "translation": null
+ },
+ {
+  "n": 1214,
+  "date": "2026-12-09",
+  "context": "After the curator proposed one method diagram for the experiment page",
+  "filed": "the experiment report (add the diagram)",
+  "words": "Add the diagram",
+  "translation": null
+ },
+ {
+  "n": 1215,
+  "date": "2026-12-09",
+  "context": "After the experiment page was built, with its audit running",
+  "filed": "release (proceed until the essay and the report are published, while he is away for an hour; he will read the report live; audit everything again first)",
+  "words": "I need to leave for one hour and I wish you could proceed until it's published. I don't have much say about the report. I will read later, when is live. Just make sure to do some audit again on everything",
+  "translation": null
+ },
+ {
+  "n": 1216,
+  "date": "2026-12-09",
+  "context": "While the release ran",
+  "filed": "the second article (tempted to send the journalist a two-line email with a thank-you and the article's link; asks the curator's opinion)",
+  "words": "Last question I have is: I am really tempted to right a two lines email to the journalist. \n\nBasically saying:\n\n\"I am sorry, I want to respect your request, but I am also want to say thank you. I think you came hot towards me, but in fact you put a very legit question in my head and I had to try to answer it. By writing slop again.\"\n\nAnd linking the article\n\nWhat do you think?",
+  "translation": null
+ },
+ {
+  "n": 1217,
+  "date": "2026-12-09",
+  "context": "After the curator advised against emailing the journalist",
+  "filed": "the second article and release (he will not send the email; conclude the release)",
+  "words": "Ok, I will not send. You can conclude",
+  "translation": null
+ },
+ {
+  "n": 1218,
+  "date": "2026-12-09",
+  "context": "During the release, after the final audit started",
+  "filed": "the article page (the first image: not interactive, not the ship; a browser showing an email client, with the article's title readable)",
+  "words": "I think the first image of the article should not be interactive, should not be the boat and should be a browser open, simulating an email client, with the title of article readable",
+  "translation": null
+ },
+ {
+  "n": 1219,
+  "date": "2026-12-09",
+  "context": "While the email hero was being drawn",
+  "filed": "the article page (draw the browser at an angle, with depth, consistent with the other isometric figures)",
+  "words": "Could the browser be a bit with an angle? To give depth and 3D aspect, to be consistent with the rest",
+  "translation": null
+ },
+ {
+  "n": 1220,
+  "date": "2026-12-10",
+  "context": "After the render gate flaked on main and the deploy was skipped",
+  "filed": "release (can the curator simply skip the gate?)",
+  "words": "Can you simply skip?",
+  "translation": null
+ },
+ {
+  "n": 1221,
+  "date": "2026-12-10",
+  "context": "After the curator explained that the render gate cannot be skipped cleanly",
+  "filed": "release (is there a flag, like --no-check?)",
+  "words": "What about the flags? `--no-check` or something?",
+  "translation": null
+ },
+ {
+  "n": 1222,
+  "date": "2026-12-10",
+  "context": "After the curator found no flag to skip the render gate",
+  "filed": "release (authorised: edit the workflow temporarily to deploy, then revert and fix the flake properly)",
+  "words": "You can edit the workflow too, temporarly. After deploying, we revert and fix it properly",
+  "translation": null
+ },
+ {
+  "n": 1224,
+  "date": "2026-12-10",
+  "context": "While the render job's rerun ran",
+  "filed": "release (show at least the local version)",
+  "words": "Give me at least the local version",
+  "translation": null
+ },
+ {
+  "n": 1225,
+  "date": "2026-12-10",
+  "context": "After the local build opened in the browser pane",
+  "filed": "release (he cannot open it from his phone; use an IP?)",
+  "words": "I cannot access from my phone? Can we use an ip?",
+  "translation": null
+ },
+ {
+  "n": 1226,
+  "date": "2026-12-10",
+  "context": "After the essay and the report went live",
+  "filed": "the second article (the title's quotation marks embrace the whole title; make a short version too)",
+  "words": "Two things. We are using the quotes on the wrong place. Should embrace all. Let's make a tldr version too",
+  "translation": null
+ },
+ {
+  "n": 1227,
+  "date": "2026-12-10",
+  "context": "After the curator asked for his voice check on the short version",
+  "filed": "the second article (proceed and release; he checks the short version later)",
+  "words": "You can procceed and I check later",
+  "translation": null
+ },
+ {
+  "n": 1229,
+  "date": "2026-12-10",
+  "context": "While main deployed the short version",
+  "filed": "the second article (did we mean dysphoria (pt-BR \"disforia\") rather than dysmorphia for the running title?)",
+  "words": "I think we meant disforia mental?",
+  "translation": "I think we meant mental dysphoria?"
+ },
+ {
+  "n": 1230,
+  "date": "2026-12-10",
+  "context": "After the curator compared dysmorphia and dysphoria",
+  "filed": "the second article (what he means: not recognising your own brain, doubting whether the idea was yours; this is the dysmorphia reading, so the running title stays)",
+  "words": "Like not recognizing its own brain, by being in doubt if the idea was mine or not",
+  "translation": null
+ },
+ {
+  "n": 1231,
+  "date": "2026-12-10",
+  "context": "While main deployed the short version and the quoted title",
+  "filed": "release (what about the title changes?)",
+  "words": "What about the title changes?",
+  "translation": null
+ },
+ {
+  "n": 1232,
+  "date": "2026-12-10",
+  "context": "While the curator confirmed the quoted title live",
+  "filed": "the second article (or perhaps remove the title's quotation marks completely)",
+  "words": "Or perhaps remove the quotes completely",
+  "translation": null
+ },
+ {
+  "n": 1233,
+  "date": "2026-12-10",
+  "context": "After the curator advised keeping the title's quotation marks",
+  "filed": "the second article (remove the quotation marks, set \"slop\" in italics; does it count as a revision?)",
+  "words": "Remove, but make slop italic. Does it count as revision?",
+  "translation": null
+ },
+ {
+  "n": 1235,
+  "date": "2026-12-10",
+  "context": "After the curator listed three leftover ci/authorship branches on GitHub",
+  "filed": "release (delete them)",
+  "words": "Delete them",
+  "translation": null
+ },
+ {
+  "n": 1240,
+  "date": "2026-12-10",
+  "context": "After the weekend plan was recorded",
+  "filed": "the second article (a cheaper model searches for research on the limits of authorship in times of AI tools)",
+  "words": "Also, can you spawn a cheaper model to search if there are any researches in this regarding of limits of authoring in times of AI tools",
+  "translation": null
+ },
+ {
+  "n": 1241,
+  "date": "2026-12-10",
+  "context": "After the literature search on authorship limits",
+  "filed": "the second article (which field of science would be most interested in this discussion and its findings?)",
+  "words": "Which area of science would be more interested on the discussion (and eventual discoveries) behind the topic?",
+  "translation": null
+ },
+ {
+  "n": 1242,
+  "date": "2026-12-10",
+  "context": "After the curator named the fields most interested in the topic",
+  "filed": "the second article (add a list of the research to the article? can what we produced be substrate for research? do our tests add any new perspective to a debate that already exists?)",
+  "words": "I wonder if we enhance the article with a list of these researches. And I sincerely ask you with what we produced could be used as substrate to anything in this regard. As you show me, looks the debate already exists, but is our tests giving any new perspective?",
+  "translation": null
+ },
+ {
+  "n": 1243,
+  "date": "2026-12-10",
+  "context": "After the curator proposed a checked further-reading list",
+  "filed": "the second article (yes: check the works and add the list to the essay)",
+  "words": "Yes, check and add",
+  "translation": null
+ },
+ {
+  "n": 1244,
+  "date": "2026-12-10",
+  "context": "While the further-reading list was audited",
+  "filed": "the second article and his stance (no discovery, as expected, and that is fine; he hopes academics see research ideas in it; the role he wants for whatever he produces: not the answer but the question in the room)",
+  "words": "Also, I got it, we didn't discovered nothing and I am really fine with that, that was what I expected. I just wonder if any people from academia could look at it and have some ideas of research ignited or something like that. That's exactly the role I want for whatever I produce. Again, I don't plan to be the answer but rather the question in the room",
+  "translation": null
+ },
+ {
+  "n": 1245,
+  "date": "2026-12-10",
+  "context": "After the curator proposed an \"Open questions\" section for the experiment page",
+  "filed": "the experiment report (add it)",
+  "words": "Yes, add it",
+  "translation": null
+ },
+ {
+  "n": 1247,
+  "date": "2026-12-10",
+  "context": "After the further-reading release went online",
+  "filed": "the articles (the \"How this was made\" dialog, #1112, on both articles: full transparency about the backstage, with the evidence; the line about methods and results is a joke, a Brazilian rap reference)",
+  "words": "Let's work on the dialog revealing all the backstage. Full transparency. They can question my methods, but they cannot question my results. I'm joking. This is brazillian rap. But show the evidences. Both articles.",
+  "translation": null
+ }
+]

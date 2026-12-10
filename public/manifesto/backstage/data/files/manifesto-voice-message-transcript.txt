@@ -1,0 +1,131 @@
+[    0.5–   12.7] Uma questão central do meu manifesto é o fato de que modelos, por serem manifestações estatísticas de probabilidade,
+[   13.7–   18.5] não são tão bons seres inventivos, certo?
+[   19.2–   29.0] Precisa de lastro na realidade, é por isso que a gente precisa treinar os modelos com casos, cenários, padrões e tudo relacionado.
+[   30.1–   38.2] E nós, em contrapartida, humanos, levantamos tudo que existe, inclusive os modelos, as harness e tudo isso.
+[   39.4–   47.7] E eu não entendo porque a gente está tentando capacitar os modelos a terem essa habilidade, esse
+[   47.7–   55.9] trait humano, que é, primeiro, um problema complicadíssimo de resolver, que é a memória,
+[   55.9–   75.9] são todas suas referências, tudo que você já viu e experimentou né e essa é uma a segunda questão da sensibilidade é a questão
+[   75.9–   87.0] que você não sabe explicar por exemplo da explicação de isen que você só sente e se comporta de acordo.
+[   93.6–   95.7] E isso, eu não sei se vai ser possível transmitir, ensinar, simular.
+[   97.9–  109.0] E é o que alguém falou, que eu não me lembro agora, mas que uma das maiores qualidades de um Devon vai ser a estética e uma espécie de senso.
+[  109.6–  110.8] Gosto, né? Taste.
+[  112.4–  121.1] E realmente é o que eu tento expressar no meu projeto Money,
+[  121.1–  126.9] que existe esse problema, inclusive entre humanos, que na comunidade
+[  126.9–  136.0] React, por exemplo, até hoje, para muitos, não caiu a ficha que uma componente é uma
+[  136.0–  147.1] função. E há muito tempo a gente deixou de ter as assinaturas de funções, o método, os argumentos, com múltiplos argumentos, por exemplo.
+[  148.7–  154.3] E isso continua ocorrendo, eles criam componentes com milhares de props,
+[  155.1–  157.0] que jamais seriam usados como funções.
+[  158.6–  167.5] E tem soluções muito práticas e simples para isso, que é, por exemplo, a render props. Tem toda uma questão
+[  167.5–  176.8] de distribuir o interesse entre consumidor e provider, que também está lá. Então,
+[  176.8–  191.1] um módulo, uma peça, um pedaço de software, respeitando esse princípio milenar da separação de consulentes e fazer uma
+[  191.1–  195.0] coisa só e fazer muito bem feito
+[  197.0–  205.6] esqueci me distraí É... Puta que merda
+[  205.6–  207.5] Vou ter que ouvir de novo pra lembrar
+[  207.5–  209.7] Ó
+[  209.7–  212.6] Gosto
+[  212.6–  216.0] Enfim, então tá, isso é uma coisa, né
+[  216.0–  218.9] A gente vai revisar e vai pegar essa parte
+[  218.9–  227.3] Ah, outro aspecto Vamos falar falar sobre outro aspecto.
+[  227.4–  229.2] Ah, não, então do render props, tá, lembrei.
+[  229.6–  230.7] Consumidor e provider.
+[  232.6–  238.2] Uma questão que, por exemplo, agentes têm uma dificuldade enorme de perceber
+[  238.2–  241.9] e de proativamente, ou de até chegar nessa conclusão,
+[  241.9–  248.7] de que uma API, por exemplo, precisa de uma boa ergonomia.
+[  251.0–  254.0] Na minha experiência, por exemplo, com o meu próprio framework,
+[  255.4–  259.8] usando tanto os modelos de front-air como qualquer outro,
+[  261.1–  273.8] poucas das vezes eu fui surpreendido por uma solução ou proposta que fosse quase poética, artística, criativa de verdade.
+[  275.5–  282.6] A AI é bem pragmática, ela resolve excelentemente vários problemas, principalmente a assinatura com computação, com processamento,
+[  283.8–  285.8] executar uma rotina milhares de vezes, diferentes argumentos, né? Executar uma rotina melhor de vezes,
+[  286.0–  288.6] diferentes argumentos, diferentes samples,
+[  288.9–  289.8] tudo isso faz muito bem.
+[  289.9–  292.5] Mas essa questão da sensibilidade
+[  292.5–  298.5] de nomear alguma coisa, de dividir em camadas,
+[  300.0–  304.8] essa coisa ainda está muito difícil de ser atingida pela AI.
+[  304.8–  306.1] E ainda que chegue lá, eu acho que vai ser por base de simulação. Essa coisa ainda está muito difícil de ser atingida pela AI.
+[  309.0–  310.2] E ainda que chegue lá, eu acho que vai ser por base de simulação.
+[  311.5–  312.4] Então, tipo, o que eu quero dizer?
+[  314.9–  316.1] Nossos problemas, nossas complexidades vão surgir.
+[  331.9–  338.6] E a AI não vai conseguir necessariamente aplicar essa mesma saída, esse escape mais disruptivo,
+[  340.9–  342.1] quando esse momento chegar, certo? Por exemplo,
+[  345.5–  352.8] dificilmente, por exemplo, se você fosse pedir para uma AI resolver um problema de uma aplicação, ela não ia vir com um novo paradigma, nem que esse paradigma
+[  352.8–  359.1] fosse meia dúzia de funções, que fossem chamados em uma específica ordem, em uma
+[  359.1–  366.7] específica maneira, e fosse tipo um boost de produtividade enorme para o framework, entendeu?
+[  366.8–  372.5] Então como se eu fosse completar essa tarefa muito mais rápido, muito mais eficientemente.
+[  373.8–  376.7] Eu, pelo menos, não é a minha experiência que está no momento.
+[  377.7–  386.4] É sempre alguma coisa que já existe, adaptada, às vezes mal feita.
+[  392.1–  393.0] Se de repente não for a finalidade de origem, né?
+[  398.7–  399.9] Se tiver que usar um pouco de improvisação, um pouco de jeitinho brasileiro e, sei lá,
+[  407.1–  408.6] pegar um método de array pra fazer algum truque com um objeto, sei lá, alguma coisa assim, entende?
+[  415.1–  416.3] Ele vai poder se beneficiar de truques que já foram ensinados, que estão nas cartilhas, nos livros,
+[  432.7–  433.1] mas dificilmente criar novos. E isso leva para esse outro grande parte da filosofia do framework, que é essa questão social e política que a gente está sendo burro,
+[  448.8–  452.1] e pela gente eu digo assim, as corporações que estão sendo só gananciosas, não estão pensando muito no aspecto social da mudança, que ao invés de colocar AI para apertar os parafusos e deixar o humano pintando os quadros e escrevendo poesia, quer fazer o contrário.
+[  453.5–  458.7] E o que acaba nos obrigando a ensinar eles, literatura, arte, filosofia.
+[  459.9–  466.6] E o problema é que por mais que a gente entende, a transmissão de ideia tem sempre esse aspecto da perda, né?
+[  467.8–  475.3] Às vezes tem também do acréscimo, mas normalmente o que tá na minha cabeça, se eu for te passar uma ideia, é sempre um subset, né?
+[  476.5–  484.4] Dificilmente eu vou ter a oportunidade de realmente te dizer cada coisa, ou cada coisa por trás de cada coisa.
+[  484.5–  488.3] De falar, por que eu tô te dizendo isso, por que eu cheguei nessa conclusão,
+[  490.3–  495.2] e é isso, os humanos devem estar nessas posições de criatividade,
+[  495.2–  500.3] de cognição, de jogo de cintura, que você também tem que misturar
+[  500.3–  509.4] uma questão pragmática da da entrega do over engineering
+[  509.4–  516.7] você não vai usar microservices se você não tem nem com um cliente ainda enfim
+[  516.7–  525.8] questões da natureza humana que agora está tentando ensinar a AI a se comportar como nós,
+[  526.6–  529.2] e que na minha opinião vai continuar a ser falado por muito, muito tempo.
+[  530.8–  533.2] De novo, sempre um subset do que podia ser,
+[  534.1–  539.1] sendo que as menores cabeças do ecossistema poderiam estar se juntando
+[  539.1–  543.4] para chegar em conclusões de estándar, de padrão,
+[  544.5–  548.1] que é o que eu estou tentando fazer com o meu framework, resolver problemas em definitivo.
+[  550.9–  554.9] A gente está fazendo isso numa escala muito pior, porque agora nem frameworks a gente tem mais.
+[  555.4–  559.5] A gente não é encorajado a criar, apesar de terem muitos surgindo a cada dia,
+[  560.5–  566.1] mas o mercado meio que está empurrando para uma direção de mais código
+[  566.1–  575.1] proprietário, código efêmero, descartável, que você só vê alguma coisa e você copia, faz sua própria versão.
+[  577.1–  586.6] Sem pensar o quanto que isso é burro, porque às vezes é literalmente o caso de uma pessoa achar que ela pode criar do zero um módulo,
+[  587.6–  593.9] uma funcionalidade que tinha literalmente um time de pessoas por trás que gastaram tempo,
+[  594.0–  598.6] planejamento, tentativa e erro, método científico.
+[  600.0–  606.3] E a pessoa quer te dar essa confiança, né? De achar que você...
+[  606.3–  612.0] Pra ela te responder tantas coisas, ter esse aspecto tão extenso,
+[  612.0–  615.9] de poder te responder de filosofia à computação aplicada,
+[  616.0–  617.4] à matemática aplicada à computação,
+[  618.6–  620.4] fez os nossos olhos brilhar.
+[  621.6–  629.2] Como se fosse uma espécie de de ilusão de povos originários num primeiro contato
+[  629.2–  630.1] com um espelho.
+[  632.4–  638.2] E, de novo, quero deixar bem claro, muitas e muitas vezes, eu tive todas as minhas fases
+[  638.2–  649.0] do luto, eu fiquei um pouco desesperado, eu fiquei desacreditado, fiquei puto, porque tudo que eu lapidei, aprendi a duras custas, com muito prazer também.
+[  650.6–  659.0] A princípio pareceu tomado, e agora olhando com menos emoção, menos sentimento, menos alta distância, eu percebo que...
+[  660.1–  667.5] Não, na verdade não, é uma ferramenta incrível. Eu sinto agora que eu estou fazendo o par-programming com o exército inteiro.
+[  669.2–  673.8] E em muitos aspectos eles são muito mais qualificados que eu, e em muitos outros não.
+[  675.2–  687.0] E no momento que tem feito sentido é que eu dirijo esse carro, ou esse trem e que eles estejam em posições de passageiro
+[  687.0–  688.7] de garupa
+[  688.7–  690.7] e juntos a gente vai chegar
+[  690.7–  692.1] no destino que
+[  692.1–  694.7] é o que interessa, que é onde eu quero ir
+[  694.7–  696.7] eles podem até se manifestar
+[  696.7–  697.8] e falar onde eles querem ir, mas
+[  697.8–  700.5] o próprio trem foi inventado
+[  700.5–  702.2] pra me levar num lugar
+[  702.2–  703.9] não levar eles em algum lugar
+[  703.9–  705.4] e é isso que eu tô tentando criar para me levar a um lugar, não levar eles em algum lugar.
+[  710.6–  712.0] E é isso que eu estou tentando criar awareness,
+[  713.9–  715.6] botar essa discussão em perspectiva,
+[  717.4–  717.7] que eu acho que vai beneficiar todo mundo,
+[  720.5–  720.6] inclusive as empresas gananciosas,
+[  723.6–  725.1] que estão sendo burras e gastando milhões em tokens.
+[  727.8–  730.8] As empresas G&I que estão tentando ser popular numa estética de...
+[  730.8–  732.8] Estética não, desculpa, num aspecto de
+[  732.8–  736.4] tornar essa tecnologia democrática,
+[  736.6–  738.6] que eu acho ótimo, popular, acho ótimo.
+[  739.9–  742.3] Mas vai alcançar isso.
+[  742.3–  744.7] Eles estão tentando empurrar a goela abaixo
+[  744.7–  746.8] do consumidor,
+[  747.0–  750.6] um dos maiores consumidores, que são empresas de software, de tecnologia.
+[  752.3–  753.9] Dessa maneira, burra.
+[  755.2–  760.5] Dessa corrida do ouro que a gente está indo agora, de novos processos todo dia,
+[  760.7–  763.6] alguém vem de alguma empresa e fala que tem um novo jeito.
+[  766.0–  769.5] E as pessoas sentem que elas estão produzindo mais do que nunca, mas eu tenho a impressão
+[  769.5–  780.0] que nunca se perdeu tanto tempo cognitivo em falar da fábrica e não do que é produzido
+[  780.0–  780.4] por ela.
+[  780.4–  786.5] Não quis fazer uma analogia com a fábrica de software, mas entende, é o
+[  786.5–  793.7] meio, não mais a finalidade, sendo que tem literatura que se sente que aconselha, principalmente
+[  793.7–  800.2] desenvolvedores, a nunca se afastar desse pragmatismo de entregar solução, não ficar
+[  800.2–  807.4] pensando muito em DX, assim, acima da prioridade final, da finalidade que é vender,
+[  808.2–  813.7] resolver um serviço, resolver um problema, sei lá, qualquer coisa.
+[  814.1–  815.4] Enfim, é isso por agora.

@@ -1,0 +1,21 @@
+--- draft-17.md
++++ draft-18.md
+@@ -1,4 +1,4 @@
+-# Draft 17, the machine's side (2026-12-09)
+-
+-*Draft 16 plus the agent's own section, at the end of "So I tested it" (#1197). It is written by the agent in its own voice, not from the author's words; the author edits it. Not audited yet.*
++# Draft 18, the model on the mic (2026-12-09)
++
++*Draft 17 with the agent's section opening in the voice the author suggested: "Now it's me, your model, on the mic." (#1200). The section's audit (audit-6) is still running.*
+ 
+@@ -33,3 +33,3 @@
+ <!-- section: The machine's side, by the agent (#1197) -->
+-*This part is mine, the agent's. The author asked me to explain, without magic, how I can write something that nobody wrote before. I cannot look inside my own weights, so what follows comes from how models like me are built and from published research, not from introspection.*
++*Now it's me, your model, on the mic. The author asked me to explain, without magic, how I can write something that nobody wrote before. I cannot look inside my own weights, so what follows comes from how models like me are built and from published research, not from introspection.*
+ 
+@@ -112,3 +112,4 @@
+ **Draft 17 (#1197, the agent's section):**
+-- Voice: the agent's, signed in its first line. Your role here is editor. The rule is the reverse of the rest: flag what does not sound like a clear, honest machine, and anything you cannot defend standing next to it.
++- Voice and content: the agent's alone (#1201). The author has no say on what it describes; he says only whether he understood it. The agent answers for its accuracy, through the audits.
++- Decided (#1202): the credit line under the title says "The idea is mine". With a section that is not his, it could say so, for example: "This article was written by a human and an agent. The idea is mine. One section is the agent's own, and it says so."
+ - Placement: at the end of "So I tested it", right after "What they could not average was me." Open choice: a section of its own ("The machine's side"), or a separate, longer piece later (#1176).

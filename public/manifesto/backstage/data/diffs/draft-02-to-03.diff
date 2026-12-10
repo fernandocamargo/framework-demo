@@ -1,0 +1,253 @@
+--- draft-02.md
++++ draft-03.md
+@@ -2,13 +2,23 @@
+ 
+-*Draft 2, 2026-12-08. First person, for review. [verify] marks what I must confirm before this goes out.*
+-
+-## I have never felt so empowered
+-
+-Let me start with the part that people will not expect from an article like this one.
+-
+-I have never felt so empowered by AI. Never.
+-
+-Eight years ago [verify] I wrote the first prototype of an idea: a web screen as a folder of small files, where each file declares one thing and a machine writes the rest. I rebuilt it many times, in many repositories. It never became real. The idea was fine. The amount of work was not humanly reasonable for one person with a job.
+-
+-This year it became real. It is [public](https://github.com/fernandocamargo/framework-demo), it runs, and it exists because of AI. The models wrote a large share of it with me [verify]. I say this with gratitude and without irony.
++### We were promised centaurs
++
++*Draft 3, 2026-12-08. First person, for review. [verify] marks what I must confirm before this goes out.*
++
++*This manifesto was written by humans and agents. The idea is mine.*
++
++## I grieved first
++
++Let me start with a confession.
++
++When these models got good, I went through every stage of grief. First I was desperate. Then I did not believe it. Then I was plainly pissed. Everything I had polished over the years, everything I learned the hard way, and with a lot of pleasure too, looked like it had been taken from me and put behind a subscription.
++
++Then I got some distance, with less emotion, and I looked again.
++
++No. It is an incredible tool. **I have never felt so empowered by AI. Never.**
++
++Today it feels like pair programming with an entire army. In many aspects they are far more qualified than me. In many others they are not. And the arrangement that makes sense, right now, is this: I drive the train, and they ride in the back. They can even say where they would like to go. But the train was invented to take *me* somewhere, not to take them somewhere.
++
++Here is the proof that I mean it. Eight years ago I wrote the first prototype of an idea: a web screen as a folder of small files, where each file declares one thing and a machine writes the rest. I rebuilt it many times, in many repositories ([2018](https://github.com/fernandocamargo/architecture), [2020](https://github.com/fernandocamargo/titd), [2021](https://github.com/fernandocamargo/butws), [2021 again](https://github.com/fernandocamargo/heatug), [2023](https://github.com/fernandocamargo/sankara), [2025](https://github.com/fernandocamargo/nodh-sandbox), [early 2026](https://github.com/everything-dies/no-joy)). It never became real. The idea was fine. The amount of work was not reasonable for one person with a job.
++
++This year it became real. It is [public](https://github.com/fernandocamargo/framework-demo), it runs, and it exists because of AI. I worked like the conductor of a huge orchestra: I chose most of the structure, and I also made room for the musicians to solo.
+ 
+@@ -16,5 +26,5 @@
+ 
+-My complaint is another one. We embraced this technology in such a hurry that we are doing it in a very goofy way. A way that is not advantageous to many people, except the owners of the AI empires.
+-
+-This article is about a less goofy way. I think it is good news, and I think it puts us, the humans, back where we belong. Not "in the loop". In the centre.
++My complaint is another one. We embraced this technology in such a hurry that we are doing it in a very goofy way. A way that benefits very few people: the owners of the AI empires. I will not hide my position, because the rest of this text depends on it. I distrust them, and I hate what they are doing to our craft.
++
++This article is about a less goofy way. I think it is good news for everyone, the greedy included, and I think it puts us, the humans, back where we belong. Not "in the loop". In the centre.
+ 
+@@ -26,9 +36,9 @@
+ 
+-We took engineers with skills crafted over decades and gave them a new job: nanny to a very smart kid fresh out of university. The kid has read everything and built almost nothing. He has not yet lived through the nuances that make a decision both technically sound and pragmatic. And pragmatic is the word that matters, because we do this for profit, and the organisations we work for need to keep their revenue momentum.
+-
+-There is a name for the good version of human plus machine. After losing to Deep Blue, Garry Kasparov proposed a kind of chess where each player uses a computer, and the first match was played in 1998. A human-plus-computer team is called a [centaur](https://en.wikipedia.org/wiki/Advanced_chess). The human head decides, and the machine legs run. In a 2005 freestyle tournament, the winner was not a grandmaster. It was an amateur who was an expert in chess software.
+-
+-Hold on to that result. The winner was the person who knew how to *organise* the machine.
+-
+-There is also a name for the bad version. Cory Doctorow calls it the reverse centaur: a human "conscripted into acting as an assistant to a machine" [verify the wording in his 2026 book]. A machine head on a human body. On the human whose job is to check a model's output, [he wrote](https://pluralistic.net/2024/04/23/maximal-plausibility/): "The human in the loop isn't just being asked to spot mistakes – they're being actively deceived." The model's errors are the most plausible errors possible. That is what a model is.
++We took engineers with skills crafted over decades and gave them a new job: babysitter to a genius who has read everything and built almost nothing, and who has not yet lived through the nuances that make a decision both technically sound and pragmatic. And pragmatic is the word that matters, because we do this for profit, and the organisations we work for need to keep their revenue momentum.
++
++There is a name for the good version of human plus machine. After losing to Deep Blue, Garry Kasparov proposed a kind of chess where each player uses a computer, and the first match was played in 1998. A human-plus-computer team is called a [centaur](https://en.wikipedia.org/wiki/Advanced_chess). The human head decides, and the machine legs run. In a 2005 freestyle tournament, the winners were not grandmasters. They were [two amateurs with three computers](https://en.chessbase.com/post/dark-horse-zacks-wins-freestyle-che-tournament).
++
++The winners were the people who knew how to *organise* the machines.
++
++There is also a name for the bad version. Cory Doctorow calls it the reverse centaur: a human "[conscripted into acting as an assistant to a machine](https://ethicsunwrapped.utexas.edu/ai-ethics-enshittification-comes-for-ai)", or, in [his shorter words](https://pluralistic.net/2025/12/05/pop-that-bubble/), "a machine head on a human body". On the human whose job is to check a model's output, [he wrote](https://pluralistic.net/2024/04/23/maximal-plausibility/): "The human in the loop isn't just being asked to spot mistakes – they're being actively deceived." The model's errors are the most plausible errors possible. That is what a model is.
+ 
+@@ -36,6 +46,24 @@
+ 
++## The gold rush, and the mirror
++
++We are in a gold rush of process. Every day somebody from some company announces the new way of working: a new agent setup, a new file to keep, a new ritual. People feel they produce more than ever.
++
++My impression is the opposite. I think we have never lost so much cognitive time talking about the factory, and so little about what the factory produces. The means became the end.
++
++Our own literature warns against this. Extreme Programming gave us [YAGNI](https://martinfowler.com/bliki/Yagni.html), "You Aren't Gonna Need It". I read it as: a developer should never drift far from the delivery, and never put developer experience above the goal. The goal is to sell something, to serve someone, to solve a problem.
++
++Yes, I notice the irony. I am writing almost six thousand words about a factory, and I built a framework, which is the most classic way a developer has to avoid shipping. Guilty. My only defence is the intention: I want to solve the plumbing for good, once, so that I can stop talking about it.
++
++Because the market is pushing the other way. It pushes toward proprietary, ephemeral, disposable code. You see something, you ask for a copy, you get your own version by the afternoon. It gives one person the confidence to recreate from zero a module that had a whole team behind it, with planning, trial and error and something close to the scientific method. We still have frameworks, and new ones appear every week. But look at what they are about: the workflow. Agent setups, orchestrators, harnesses, rituals. Very few are about the products we build, or about the abstractions that describe them. We are polishing the machine, and no longer the product. Meanwhile the best minds of the ecosystem could be converging on standards for what we actually ship.
++
++Where does that confidence come from? The thing answers everything. Philosophy, applied mathematics, the bug on line forty. Of course our eyes shine.
++
++In Brazil there is an old and unfair saying from colonial times: the indigenous peoples were deceived because they saw a mirror for the first time, were dazzled, and let their guard down. It is a bad saying. It blames the people who looked, and not the people who came to take. But the mechanism inside it is real, and I recognise it in us. A new technology dazzles, and the dazzle lowers the guard. I was dazzled too, and there is no shame in that. The mistake is to keep the guard down while someone else writes the terms.
++
++The companies that make these models say they want the technology to be popular and democratic. The technology deserves that. But look at how they sell it: down the throat of their biggest customers, the software companies, in the most thoughtless way. And those companies swallow it and burn a fortune in tokens, and the fortune flows in one direction.
++
++So let us talk about the price.
++
+ ## Who pays, and for how long
+ 
+-Now the part about money, which engineers avoid and should not.
+-
+ I pay for my own subscription. I am not an organisation with a contract and a negotiated price. I am an ordinary person with a credit card, and I ask an ordinary question: how long will this price exist?
+@@ -47,6 +75,6 @@
+ - In January 2025 the chief executive of OpenAI said the company was losing money on its $200-a-month plan. "I personally chose the price," [he wrote](https://techcrunch.com/2025/01/05/openai-is-losing-money-on-its-pricey-chatgpt-pro-plan-ceo-sam-altman-says/), and he "thought we would make some money".
+-- In July 2025 Anthropic [added weekly limits](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) to its coding plans.
++- In July 2025 Anthropic [announced weekly limits](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) for its Pro and Max subscribers, aimed at heavy users of its coding tool.
+ - In April 2026 GitHub tightened Copilot's individual plans and paused new sign-ups, [saying](https://simonwillison.net/2026/Apr/22/changes-to-github-copilot/): "Agentic workflows have fundamentally changed Copilot's compute demands."
+ 
+-I do not know the real cost of the computation I use. Nobody outside those companies does, and I will not invent a number. But when the sellers say the flat price does not cover the heavy user, and the agentic workflow is by definition the heavy user, the direction is not hard to guess.
++I do not know the real cost of the computation I use, and I will not invent a number. But when the sellers say the flat price does not cover the heavy user, and the agentic workflow is by definition the heavy user, the direction is not hard to guess.
+ 
+@@ -57,5 +85,5 @@
+ 
+-There is a second doubt, quieter and stranger. In August 2025, Anthropic changed its consumer terms: chats and coding sessions on the personal plans would be used to train models unless the user opted out. The business plans [were not affected](https://www.techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/) [verify the current terms]. Read that as an ordinary person. The organisation pays and keeps its data. The individual pays, and by default also teaches.
+-
+-And it is not only the code. Every time I correct a model, I show it how a senior engineer decides. Every prompt file and every workflow I polish is a lesson in how the work is done. We are paying to train the models *and* the workflows. Maybe that is a fair trade. I only notice that nobody asked us to price it.
++There is a second doubt, quieter and stranger. In August 2025, Anthropic changed its consumer terms: chats and coding sessions on the personal plans would be used to train models unless the user opted out. The business plans [were not affected](https://www.techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/). Read that as an ordinary person. The organisation pays and keeps its data. The individual pays and, unless they switch it off, also teaches.
++
++And it is not only the data. We, the community, move the bar. The people inside the AI companies are developers too. I would bet they read the same forums, use the same repositories, and watch what we build around their models. The good ideas from outside, a workflow, a harness, a trick, find their way inside and feed the next cycle. I do not call that theft. Open work is meant to travel. But look at who pays for it. Outside the castle, we burn tokens without counting to find out what works, and the castle collects twice: once on the bill, and once on the lesson. We pay for their share of the heavy lifting, and nobody asked us to price it.
+ 
+@@ -63,2 +91,6 @@
+ 
++Let me take the academic gloves off. This is a class conflict, and it has two sides. On one side are the few who own the compute, the models and the terms of service. On the other are the many who own only their skill, and who now pay by the month to hand that skill over. The journalist Karen Hao called her 2025 book about OpenAI and its industry *Empire of AI*, and I do not think the word is an exaggeration. After Palantir took [about $30 million](https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/) to build a deportation system for ICE, and after the big labs [took defence contracts](https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733) of up to $200 million each in 2025, I think most people in our field either hate these companies or fear them, openly or in private. I am in the first group. That is my opinion, and I sign it as one.
++
++And then there is Palantir's manifesto. In April 2026 the company [posted a 22-point summary](https://techcrunch.com/2026/04/19/palantir-posts-mini-manifesto-denouncing-regressive-and-harmful-cultures/) of its chief executive's book, *The Technological Republic*. It says the question "is not whether A.I. weapons will be built", only who builds them. It regrets the "postwar neutering of Germany and Japan". It ranks cultures: some "have produced wonders", and others "have proven middling, and worse, regressive and harmful". I read it as one of the most depraved open letters in the history of mankind. That, too, is my opinion.
++
+ So the question was never "machine or no machine". It is: where does the skill go to live, and who owns that place?
+@@ -69,3 +101,3 @@
+ 
+-In 1983 a psychologist named Lisanne Bainbridge published five pages called "[Ironies of Automation](https://en.wikipedia.org/wiki/Ironies_of_Automation)". She studied industrial plants, not software. The central sentence could have been written this morning:
++In 1983 a psychologist named Lisanne Bainbridge published five pages called "[Ironies of Automation](https://en.wikipedia.org/wiki/Ironies_of_Automation)". She studied industrial plants, not software. The central sentence of [the paper](https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf) could have been written this morning:
+ 
+@@ -77,5 +109,57 @@
+ 
+-There is a deeper reason why the human cannot be removed. In 1966 Michael Polanyi put it in one line: "[we can know more than we can tell](https://en.wikipedia.org/wiki/Tacit_knowledge)". A senior engineer knows that this cache will hurt in six months, and cannot fully say why. That knowledge came from building things and watching them break. You cannot write it all in a Markdown file, because you cannot tell it all. The smart kid from university has read every book and has none of it.
+-
+-But you can do something else with tacit knowledge. You can *build it into a tool*. A carpenter's jig carries what the carpenter knows about the cut. The apprentice uses the jig and makes the right cut, without the lecture.
++There is a deeper reason why the human cannot be removed, and it starts with what a model is.
++
++A model is a statistical expression of probability. It is very good at what resembles its training, which is why we feed it cases, scenarios and patterns. It needs grounding in reality, and somebody has to supply the reality. We humans raised everything that exists in this field, the models and their harnesses included.
++
++So I do not understand why the industry's great project is to give the models our two most human traits.
++
++The first is memory. Not storage: *your* memory, all your references, everything you ever saw and tried.
++
++The second is sensitivity. The thing you cannot explain. You only feel it, and you act on it. My favourite example is easing in an animation. As the studio Mango Media [puts it](https://nonsense-that-works-despite-all-known-laws-of-logic.mango-media.eu/en/blog/the-science-of-easing-in-motion-design), easing is a decision "people feel long before they can name it": two animations can travel the same distance in the same time and still feel nothing alike. One feels confident, another feels cheap, and almost nobody can say why. Their page lets you compare the curves yourself.
++
++In 1966 Michael Polanyi put that second one in a single line: "[we can know more than we can tell](https://en.wikipedia.org/wiki/Tacit_knowledge)". A senior engineer knows that this cache will hurt in six months, and cannot fully say why.
++
++And even what we *can* tell, we tell with loss. What I pass to you is always a subset of what is in my head. I rarely get the chance to say each thing, and almost never the thing behind each thing: why I am saying this, how I reached that conclusion. A prompt is a subset of a subset. That is not a defect of the model. It is how transmission works, between humans too.
++
++### Taste
++
++People have started to say that taste will be the developer's most important quality. In February 2026 the president of OpenAI posted that "taste is a new core skill", and half of tech joined the [debate](https://www.businessinsider.com/taste-new-core-skill-ai-debate-memes-2026-2). I agree, and I have evidence from my own desk.
++
++I built my framework with the frontier models and with smaller ones. Very few times was I surprised by a proposal that was almost poetic. Creative for real.
++
++AI is pragmatic. It is excellent at computation and at repetition: run this routine a thousand times, with different arguments and different samples. It does that far better than me. But the sensitivity to *name* something, to split a problem into layers, to feel that an API has bad ergonomics: that is still very hard for it. If it gets there, I suspect it will be by simulation.
++
++What I get is almost always something that exists, adapted, sometimes badly. It knows every trick in the books. It rarely invents the next one. Ask a model to fix a problem in an application, and it will not come back with a new paradigm, even when the paradigm is half a dozen functions called in a specific order, and would make the whole work several times faster.
++
++Here is an example that needs no framework to understand. In React, a component is a function. The documentation [says so](https://react.dev/learn/your-first-component): "a React component is a JavaScript function". Many people still have not let that sink in. Our craft stopped accepting functions with a dozen arguments a long time ago. And still:
++
++```tsx
++// nobody would accept this as a function signature
++<Table rows={rows} loading={loading} error={error} emptyText="Nothing here"
++  striped compact onRowClick={open} rowActions={actions} headerExtra={filters} />
++```
++
++The practical answers are old and simple. One is the [render prop](https://legacy.reactjs.org/docs/render-props.html), "a function prop that a component uses to know what to render". The table does its one job, and the consumer decides what a row is:
++
++```tsx
++<Table rows={rows}>{(row) => <ProductRow product={row} />}</Table>
++```
++
++That is separation of concerns between who provides and who consumes. It is the Unix rule, [older than most of us](https://en.wikipedia.org/wiki/Unix_philosophy): "Make each program do one thing well."
++
++I have argued this for years, in two small repositories. [money](https://github.com/fernandocamargo/money) is a currency component that hands its consumer the atomic pieces, instead of twenty formatting props. [dry-in-react](https://github.com/fernandocamargo/dry-in-react) answers the popular idea that DRY is what bloats our components: the problem is configuration, and the answer is composition.
++
++Humans miss this all the time, which is exactly why it is taste and not knowledge. In my experience, agents rarely arrive there on their own. They add the thirteenth prop.
++
++### The screws and the poetry
++
++Now look at what we did with that.
++
++Instead of putting AI to tighten the screws and leaving the humans to paint and write poetry, the corporations want the opposite. The writer Joanna Maciejewska said it in 2024 in a post that travelled the world: "[I want AI to do my laundry and dishes so that I can do art and writing](https://wist.info/maciejewska-joanna/81891/)", and not the reverse.
++
++Software is doing the reverse. We ask the machine for the design, the names, the layers, the judgment, and we keep for ourselves the checking of semicolons. And because it has no taste, we then spend our days teaching it literature, art and philosophy, through a channel that loses most of what we send.
++
++The human belongs where the creativity is. The cognition. What Brazilians call *jogo de cintura*: the swing of the hips, the ability to improvise when the plan meets the street. Mixed with pragmatism, because taste without delivery is a hobby. You do not build microservices before you have a customer.
++
++But there is something you can do with tacit knowledge, even if you cannot say it. You can *build it into a tool*. A carpenter's jig carries what the carpenter knows about the cut. The apprentice uses the jig and makes the right cut, without the lecture, and without the loss.
+ 
+@@ -89,3 +173,3 @@
+ 
+-This is what I wrote to Matt Pocock:
++This is what I wrote to Matt Pocock, in a [comment on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7535278814239813633/):
+ 
+@@ -128,5 +212,5 @@
+ 
+-The cache, the invalidation, the loading and error states: a person decided them once, inside the machinery. That is the jig.
+-
+-Some vocabulary, once. A *typed contract* is a description, checked by the compiler, of what a piece of code receives and returns. A *language server* is the program behind the red squiggles in your editor. A *linter* checks for patterns the team forbids. They answer in seconds, and always with the same answer. So when the author, human or model, steps outside:
++The cache, the invalidation, the loading and error states: a person decided them once, inside the machinery. That is the jig. It is also the taste: somebody chose that a handler should be this small.
++
++Some vocabulary, once. A *typed contract* is a description, checked by the compiler, of what a piece of code receives and returns. A *language server* is the program behind the red squiggles in your editor. A *linter* checks for patterns the team forbids. They answer in seconds, and always with the same answer. So when the author, human or model, steps outside, the answer looks like this (an illustration, not real output):
+ 
+@@ -164,3 +248,3 @@
+ 
+-There is a slide from an internal IBM training in 1979, [made famous](https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/) decades later:
++There is a slide, said to be from an internal IBM training in 1979, [made famous](https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/) decades later:
+ 
+@@ -170,3 +254,7 @@
+ 
+-No person can sign for a thousand pull requests a day. It is not a matter of discipline or of better review tools. It is not mathematically doable. So one of two things happens. The human becomes the bottleneck, and the cheap code waits in a queue. Or the human stops really reading, and the signature becomes a ritual. I called code review "a bit of a farce" in a message at work, and I meant the second case: senior hours spent on what a linter settles in seconds, then an approval for the business logic because we are tired.
++No person can sign for a thousand pull requests a day. It is not a matter of discipline or of better review tools. It is not mathematically doable. So one of two things happens. The human becomes the bottleneck, and the cheap code waits in a queue. Or the human stops really reading, and the signature becomes a ritual. Code review becomes, frankly, a bit of a farce: senior hours spent on what a linter settles in seconds, then an approval for the business logic because we are tired.
++
++I am not the only one who doubts the ritual. A [study at Microsoft](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/) found that reviews "are less about defects than expected", and more about understanding and sharing knowledge. Rouan Wilsenach's [Ship / Show / Ask](https://martinfowler.com/articles/ship-show-ask.html) says what every team knows, "We also get tired of the number of Pull Requests we have to review", and lets some changes merge without review at all.
++
++My own position is more radical. I have always argued for skipping review as we know it, and for spending the same time on something else: the author explains what they did and why, in a short note, like a post to a mailing list, with room for threads that turn into actions. Developers should be reading code all the time, not only when a pull request asks them to. And when someone has already spent days on a change, it is a bit late to decide. If I were a manager, I would move the discussion ahead of the implementation. It is more effective.
+ 
+@@ -191,5 +279,5 @@
+ 
+-A backend colleague asked if I was proposing a fifteenth standard. No. Nothing crosses languages or replaces Spring. It is a thin convention layer inside one codebase, about the inside of each service: the observability, telemetry, migrations, retries and notifications that every endpoint repeats today. Services declare, and the platform applies.
+-
+-The JVM already has close cousins. [jMolecules](https://github.com/xmolecules/jmolecules) lets you "express architectural abstractions in Java code"; its [build plugin](https://github.com/xmolecules/jmolecules-integrations) writes the "boilerplate code required by JPA", and ArchUnit rules verify the result. [Spring Modulith](https://spring.io/projects/spring-modulith) verifies and documents the modules of an application. [Quarkus](https://quarkus.io/guides/writing-extensions) tells extension authors: "As much as possible favor doing work at build time." Elsewhere, [Encore](https://encore.dev/docs/ts) reads typed declarations and "generates the runtime wiring for you", [Ash](https://ash-hq.org/) says "Model your domain, derive the rest", and [Alchemy](https://alchemy.run/) describes infrastructure as "a single, type-safe TypeScript program".
++Backend engineers usually ask first if I am proposing a fifteenth standard. No. Nothing crosses languages or replaces Spring. It is a thin convention layer inside one codebase, about the inside of each service: the observability, telemetry, migrations, retries and notifications that every endpoint repeats today. Services declare, and the platform applies.
++
++The JVM already has close cousins. [jMolecules](https://github.com/xmolecules/jmolecules) lets you "express architectural abstractions in Java code"; its [build plugin](https://github.com/xmolecules/jmolecules-integrations) writes the "boilerplate code required by JPA", and ArchUnit rules verify the relationships between the building blocks. [Spring Modulith](https://spring.io/projects/spring-modulith) verifies and documents the modules of an application. [Quarkus](https://quarkus.io/guides/writing-extensions) tells extension authors: "As much as possible favor doing work at build time." Elsewhere, [Encore](https://encore.dev/docs/ts) reads typed declarations and "generates the runtime wiring for you", [Ash](https://ash-hq.org/) says "Model your domain, derive the rest", and [Alchemy](https://alchemy.run/) describes infrastructure as "a single, type-safe TypeScript program".
+ 
+@@ -206,3 +294,3 @@
+ 
+-And the idea has failed before. Microsoft's Software Factories (Greenfield, Short, Cook and Kent, 2004; the term comes from [Hitachi in 1969](https://en.wikipedia.org/wiki/Software_factory)) and the OMG's [Model-Driven Architecture](https://en.wikipedia.org/wiki/Model-driven_architecture) of 2001 promised what I am promising: design higher, generate the rest. The recorded problems were vendor lock-in, scarce specialists and generated code that was hard to adapt. [Martin Fowler](https://martinfowler.com/bliki/ModelDrivenArchitecture.html) saw the CASE tools of the 1980s coming back. My reading is that they moved the source of truth out of the code, into diagrams. I keep it in ordinary TypeScript files, on ordinary libraries. It may still fail. It would at least fail differently.
++And the idea has failed before. Microsoft's Software Factories (Greenfield, Short, Cook and Kent, 2004; the term was first adopted by [Hitachi in 1969](https://en.wikipedia.org/wiki/Software_factory)) and the OMG's [Model-Driven Architecture](https://en.wikipedia.org/wiki/Model-driven_architecture) of 2001 promised what I am promising: design higher, generate the rest. The recorded problems were vendor lock-in, scarce specialists and generated code that was hard to adapt. [Martin Fowler](https://martinfowler.com/bliki/ModelDrivenArchitecture.html) saw the CASE tools of the 1980s coming back. My reading is that they moved the source of truth out of the code, into diagrams. I keep it in ordinary TypeScript files, on ordinary libraries. It may still fail. It would at least fail differently.
+ 
+@@ -210,5 +298,5 @@
+ 
+-The other side is not stupid, so here it is at full strength.
+-
+-Prose is cheap. An instruction file takes ten minutes, and my machinery took far longer [verify]. Some knowledge has no type: why a decision was made, what the product is for, when to stop and ask. Markdown is the right tool for that, and I use it for that. [AGENTS.md](https://agents.md/), [skills](https://code.claude.com/docs/en/skills), [Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) are useful, and they travel between repositories, which my machinery does not. And models keep improving: a wall built for today's weakness may be tomorrow's inconvenience.
++The other side has real arguments, so here they are at full strength.
++
++Prose is cheap. An instruction file takes ten minutes, and my machinery took far longer. Some knowledge has no type: why a decision was made, what the product is for, when to stop and ask. Markdown is the right tool for that, and I use it for that. [AGENTS.md](https://agents.md/), [skills](https://code.claude.com/docs/en/skills), [Spec Kit](https://github.com/github/spec-kit) and [Kiro](https://kiro.dev/docs/specs/) are useful, and they travel between repositories, which my machinery does not. And models keep improving: a wall built for today's weakness may be tomorrow's inconvenience.
+ 
+@@ -221,6 +309,6 @@
+ - **Learning curve.** "It is just a folder of files" is what every framework author says.
+-- **Lock-in.** Fragments depend on the build that completes them, and one person maintains that build. I generate calls to well-known libraries, not to a runtime of my own, which limits the damage and does not remove it.
+-- **In-place rewriting.** The designers of C#, Kotlin and Swift decided that generated code may be added and never silently rewritten. My plugin rewrites. They may be right.
+-
+-And much is unproven. It has not scaled beyond a demo and one page at work. The smaller-model result is a hypothesis. Nobody has yet worked in it without me in the room, which is the test that counts. The repository lists what is not designed yet.
++- **Lock-in.** Fragments depend on the build that completes them, and one person maintains that build. The generated code calls a thin runtime of mine that sits on well-known libraries, which limits the damage and does not remove it.
++- **In-place rewriting.** The designers of C#'s source generators, Kotlin's KSP and Swift's macros decided that generated code may be added and never silently rewritten. My plugin rewrites. They may be right.
++
++And much is unproven. It has not scaled beyond a demo. The smaller-model result is a hypothesis. Nobody has yet worked in it without me in the room, which is the test that counts. The repository lists what is not designed yet.
+ 
+@@ -236,3 +324,3 @@
+ 
+-That is not a smaller role. It is the role the centaur had in 1998: the head.
++That is not a smaller role. It is the role the centaur had in 1998: the head. Or, in my own image: the one who drives the train.
+ 
+@@ -244,3 +332,3 @@
+ 
+-And to all of us: use the machine. Use it a lot. I do. But own the place where the skill lives.
++And to all of us, the companies burning tokens included: use the machine. Use it a lot. I do. Give it the screws. Keep the poetry. And own the place where the skill lives.
+ 

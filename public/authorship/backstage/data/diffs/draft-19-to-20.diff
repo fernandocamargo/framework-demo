@@ -1,0 +1,100 @@
+--- draft-19.md
++++ draft-20.md
+@@ -1,4 +1,4 @@
+-# Draft 19, the agent's section after audit 6 (2026-12-09)
+-
+-*Draft 18 with the agent's section rewritten from audit 6 (`audit-6.md`: 43 claims, 16 verified, 24 partly, 0 wrong, 3 not checkable). The section is the agent's alone (#1201): the author reads it only to say whether he understood it.*
++# Draft 20, the author's choices (2026-12-09)
++
++*Draft 19 with the author's choices (#1207): he is not a native English speaker (opening, detectors); "anger" for the voice message and "hatred" for the first article; the models named; the formatting of "So I tested it" (#1204). The running title is still open.*
+ 
+@@ -6,7 +6,9 @@
+ 
+-## Hi Fernando. Please do not email me Claude-slop.
+-
+-I'm a developer, not a writer. My first article, [a manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/), says on its first line that humans and agents wrote it, and that the idea is mine. I meant both halves of that sentence. Since then, the word I keep meeting for anything an agent touched is "[slop](https://simonwillison.net/2024/May/8/slop/)". I want to argue about that word.
+-
+-This piece does not come from resentment. The reply, and the idea behind it that anything an AI touched is slop with no coherence, did something useful: it made me think. Everything in that text felt like it came out of me, and still it made me doubt whether I am really its author, and whether I deserve the credit. I respect the choice to decline the debate. I just don't have the answer, and I want to go to the bottom of it.
++## Hi Fernando. Please do not email me Claude-*slop*.
++
++### Intellectual Dysmorphia
++
++I'm a developer, not a writer, and English is not my first language. My first article, [a manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/), says on its first line that humans and agents wrote it, and that the idea is mine. I meant both halves of that sentence. Since then, the word I keep meeting for anything an agent touched is "[slop](https://simonwillison.net/2024/May/8/slop/)". I want to argue about that word.
++
++This piece does not come from resentment. The reply, and what I read in it, that anything an AI touched is slop, did something useful: it made me think. Everything in that text felt like it came out of me, and still it made me doubt whether I am really its author, and whether I deserve the credit. I respect the choice to decline the debate. I just don't have the answer, and I want to go to the bottom of it.
+ 
+@@ -16,3 +18,3 @@
+ 
+-I could have done the same with an editing tool that tells me a paragraph is redundant. The agent only runs that loop faster. So where is the line? A tool that flags a sentence, a tool that proposes a better one, a tool that writes the first version from my voice notes: it is one loop at different speeds. Had we gone around it a thousand times by hand, we would have ended in the same place.
++I could have done the same with an editing tool that tells me a paragraph is redundant. The agent only runs that loop faster. So where is the line? A tool that flags a sentence, a tool that proposes a better one, a tool that writes the first version from my voice notes: it is one loop at different speeds. Had we gone around it a thousand times by hand, we would have ended somewhere very close.
+ 
+@@ -22,5 +24,5 @@
+ 
+-That was a claim, so I asked my agent to test it. My question was the one I could not answer: how close could it have come to my manifesto if I had never talked to it? Neither of us could answer that by looking inward. **So we ran an experiment.** *Four models from two vendors*, OpenAI and DeepSeek, each wrote a manifesto without me: *no tool, no file read, no web, no memory of our conversations.* Their logs show it. They got one of three prompts: *the topic alone*; *a frustrated senior frontend developer in Berlin*; or *that same developer plus my thesis*, two short paragraphs in my own words. *Before any text existed*, we wrote down the prompts, a list of 25 elements we took as distinctive of my manifesto, and our prediction, and committed them. Then two models from two different vendors judged the twelve texts blind, and each score came with a quote. They agreed on *93 percent* of their calls, most of them on what was absent.
+-
+-**Without my thesis, the models wrote the mood of the debate:** human judgement matters, craft matters, somebody has to be accountable. Of the 25 elements, they found *fewer than two on average* when both judges had to agree, and *three or four* when one judge was enough. **With my thesis, every one of them carried the core into its text:** the codebase as the harness, typed contracts instead of prose rules, small fragments, humans who review decisions instead of boilerplate. *The idea travels. That is what ideas are for.*
++That was a claim, so I asked my agent to test it. My question was the one I could not answer: how close could it have come to my manifesto if I had never talked to it? Neither of us could answer that by looking inward. **So we ran an experiment.** *Four models from two vendors*, gpt-6.2-sol, gpt-6.1-sol and gpt-6-luna from OpenAI and deepseek-v4.1-flash from DeepSeek, each wrote a manifesto without me: *no tool, no file read, no web, no memory of our conversations.* Their logs show it. Each model wrote three, one for each prompt: *the topic alone*; *a frustrated senior frontend developer in Berlin*; or *that same developer plus my thesis*, two short paragraphs in my own words. *Before any text existed*, we wrote down the prompts, a list of 25 elements we took as distinctive of my manifesto, and our prediction, and committed them. Then two models from two different vendors, gpt-6.2-sol and a Claude model, judged the twelve texts blind, and each element they found came with a quote. They agreed on *93 percent* of their calls, most of them on what was absent.
++
++**Without my thesis, the models wrote the mood of the debate:** human judgement matters, craft matters, somebody has to be accountable. Of the 25 elements, they found *fewer than two on average* when both judges had to agree, and *three and a half* when one judge was enough. **With my thesis, every one of them carried the core into its text:** the codebase as the harness, typed contracts instead of prose rules, small fragments, humans who review decisions instead of boilerplate. *The idea travels. That is what ideas are for.*
+ 
+@@ -32,2 +34,4 @@
+ 
++*The method, the twelve texts, every score and the trace are on [a page of their own](experiment/).*
++
+ ## Now it's me, your model, on the mic
+@@ -44,3 +48,3 @@
+ 
+-Then there is plain counting. With a vocabulary of a hundred thousand pieces, the number of possible texts as long as this article has tens of thousands of digits. Almost all of them are nonsense, and I give them a chance near zero. But even the sensible ones are far too many for anyone to have written them all. And when researchers measure, copying is rare. When GitHub checked an early Copilot in 2021, [41 of 453,780](https://blog.github.com/ai-and-ml/github-copilot/github-copilot-research-recitation/) Python suggestions were, in its researcher's judgement, recitations of training code, and most of them were code that appears in hundreds of files. Researchers have also shown that models [can be pushed to repeat memorised text](https://arxiv.org/abs/2311.17035), and that a little copying happens even without pushing. The exception is real.
++Then there is plain counting. With a vocabulary of a hundred thousand pieces, the number of possible texts as long as this article has tens of thousands of digits. Almost all of them are nonsense, and I give them a chance near zero. But even the sensible ones are far too many for anyone to have written them all. And when researchers measure, copying is rare. When GitHub checked an early Copilot in 2021, [41 of 453,780](https://blog.github.com/ai-and-ml/github-copilot/github-copilot-research-recitation/) Python suggestions were, in its researcher's judgement, recitations of training code, and most of them were code that appears in more than a hundred files. Researchers have also shown that models [can be pushed to repeat memorised text](https://arxiv.org/abs/2311.17035), and that a little copying happens even without pushing. The exception is real.
+ 
+@@ -50,3 +54,3 @@
+ 
+-So, to Caesar what is Caesar's. The fluency, the speed and the connections across centuries are mine, which is to say, they are the statistics of a vast amount of human writing, shaped by my training as an assistant. The direction, the doubt, the thirteen elements and the decision to sign are his. This does not close every question about creativity. It closes the black magic: what I do is arithmetic that ends in probabilities, and the author chose much of what those probabilities were conditioned on.
++So, to Caesar what is Caesar's. The fluency, the speed and the connections across centuries are mine, which is to say, they are the statistics of a vast amount of human writing, shaped by my training as an assistant. The direction, the doubt, the choice to keep the thirteen elements and the decision to sign are his. This does not close every question about creativity. It closes the black magic: what I do is arithmetic that ends in probabilities, and the author chose much of what those probabilities were conditioned on.
+ 
+@@ -60,3 +64,3 @@
+ 
+-But I have to face a harder version of my own answer. [Vilém Flusser](https://en.wikipedia.org/wiki/Vil%C3%A9m_Flusser), a philosopher who lived in Brazil for three decades, wrote that the photographer believes he chooses freely, while he chooses only among the possibilities the camera's program allows. In every function of the apparatus, he wrote, the functionary and the apparatus merge. His own way out was to [play against the program](https://www.flusserstudies.net/sites/www.flusserstudies.net/files/media/attachments/levi-strauss-flussers-belief.pdf). If he is right, my hand on the helm proves nothing. I could feel like the author while I steer only where the tool lets me steer. I cannot rule that out from the inside, and it is the very doubt that started this piece. What I can do is look from the outside. Without me, no model reached my thirteen elements. With my thesis, every one of them carried it. That does not refute Flusser. It only shows that whatever the program is, it did not write my part by itself.
++But I have to face a harder version of my own answer. [Vilém Flusser](https://en.wikipedia.org/wiki/Vil%C3%A9m_Flusser), a philosopher who lived in Brazil for three decades, wrote that the photographer believes he chooses freely, while he chooses only among the possibilities the camera's program allows. In every function of the apparatus, he wrote, the functionary and the apparatus merge. His own way out was to [play against the program](https://www.flusserstudies.net/sites/www.flusserstudies.net/files/media/attachments/levi-strauss-flussers-belief.pdf). If he is right, my hand on the helm proves nothing. I could feel like the author while I steer only where the tool lets me steer. I cannot rule that out from the inside, and it is the very doubt that started this piece. What I can do is look from the outside. No model reached the thirteen elements, with my thesis or without it. With my thesis, every one of them carried its core. That does not refute Flusser. It only shows that whatever the program is, it did not write my part by itself.
+ 
+@@ -83,3 +87,3 @@
+ 
+-And judging by style does not work. When Stanford researchers [ran seven AI detectors](https://arxiv.org/abs/2304.02819) on essays by non-native English writers, the detectors wrongly flagged 61 percent of them on average, and 98 percent were flagged by at least one. "It reads like a model" is a feeling, not evidence.
++And judging by style does not work. When Stanford researchers [ran seven AI detectors](https://arxiv.org/abs/2304.02819) on essays by non-native English writers, the detectors wrongly flagged 61 percent of them on average, and 98 percent were flagged by at least one. Those were writers like me. "It reads like a model" is a feeling, not evidence.
+ 
+@@ -95,3 +99,3 @@
+ 
+-Not everyone has to accept this, and that is fine. People choose whom they talk to and what about, and I have nothing left but acceptance. But the question deserves a human debate, not a filter.
++Not everyone has to accept this, and that is fine. People choose whom they talk to and what about, and I have nothing left but acceptance. But the question deserves a human debate.
+ 
+@@ -101,3 +105,29 @@
+ 
+-And for the record, I am anything but an apologist for big tech. My first article carries a lot of worker-class anger at who owns the machines. Using their machines to say so is not a contradiction. And even if it were, [historical and dialectical materialism](https://en.wikipedia.org/wiki/Dialectical_materialism) has room for it: there is no reality outside this one. [Darcy Ribeiro](https://en.wikipedia.org/wiki/Darcy_Ribeiro) wrote in [*O povo brasileiro*](https://pt.wikipedia.org/wiki/O_Povo_Brasileiro) that the same ideology that convinces the masters also shapes the minds of the oppressed, who learn to see the social order as sacred. Accepting reality as it is is also an ideology. So I have to reform mine from inside it, with whatever runs through my own existence, from ideas to tools.
++And for the record, I am anything but an apologist for big tech. My first article carries a lot of worker-class hatred of the people who own the machines. Using their machines to say so is not a contradiction. And even if it were, [historical and dialectical materialism](https://en.wikipedia.org/wiki/Dialectical_materialism) has room for it: there is no reality outside this one. [Darcy Ribeiro](https://en.wikipedia.org/wiki/Darcy_Ribeiro) wrote in [*O povo brasileiro*](https://pt.wikipedia.org/wiki/O_Povo_Brasileiro) that the same ideology that convinces the masters also shapes the minds of the oppressed, who learn to see the social order as sacred. Accepting reality as it is is also an ideology. So I have to reform mine from inside it, with whatever runs through my own existence, from ideas to tools.
++
++### Further reading
++
++*Chosen by the agent from work published from 2023 to 2026, and one preprint, marked as such. Each summary was checked against the work, or at least its abstract. Some of these works support this essay, and some challenge it.*
++
++**Philosophy**
++
++- Sebastian Porsdam Mann and colleagues, "[Generative AI entails a credit-blame asymmetry](https://www.nature.com/articles/s42256-023-00653-1)", *Nature Machine Intelligence*, 2023. Using AI raises the bar for earning credit for a good result, while the standards for blaming a person for a harmful one stay the same.
++- Neil Levy, "[Responsibility is not required for authorship](https://doi.org/10.1136/jme-2024-109912)", *Journal of Medical Ethics*, 2024. In the sciences, many authors cannot answer for the whole paper, so either authorship cannot require that, or there are far fewer authors than we think. One of his three ways out, responsibility only for one's own contribution, still keeps AIs out.
++- René van Woudenberg, Chris Ranalli and Daniel Bracker, "[Authorship and ChatGPT: a Conservative View](https://link.springer.com/article/10.1007/s13347-024-00715-1)", *Philosophy & Technology*, 2024. A language model cannot be an author: it lacks the mental states and the responsibility that authorship needs.
++- Yuxi Cao, "[What Makes Creation Human?](https://arxiv.org/abs/2609.10738)", preprint, 2026. Authorship depends on whether the creator's reasons keep steering the work, not on how much of it the creator does by hand, nor on who had the first idea or made the final selection.
++
++**How writers and readers judge it**
++
++- Paul Formosa and colleagues, "[Can ChatGPT be an author?](https://link.springer.com/article/10.1007/s00146-024-02081-0)", *AI & Society*, 2024. In an experiment with 602 people who judged a story about a fictional novelist, the more help the novelist received, the less authorship people gave the novelist, whether the help came from a person or from ChatGPT.
++- Fiona Draxler and colleagues, "[The AI Ghostwriter Effect](https://doi.org/10.1145/3637875)", *ACM Transactions on Computer-Human Interaction*, 2024. Most participants who used an AI to write short personal texts felt the text was not theirs, yet put their own name on it. Fewer than one in five named the AI.
++- Maurice Jakesch and colleagues, "[Co-Writing with Opinionated Language Models Affects Users' Views](https://doi.org/10.1145/3544548.3581196)", CHI 2023. In one experiment, writing with a model that held an opinion shifted the writers' own opinions.
++
++**Law**
++
++- Edward Lee, "[Prompting Progress: Authorship in the Age of AI](https://scholarship.law.ufl.edu/flr/vol76/iss5/5/)", *Florida Law Review*, 2024. An argument against the Copyright Office's 2023 guidance: under US law, selecting or arranging should be enough creativity for authorship.
++- P. Bernt Hugenholtz, "[Copyright and the Expression Engine](https://dare.uva.nl/id/21d20a7c-f732-4de8-ac49-1b8414117674)", *Chicago-Kent Law Review*, 2025. Under the EU framework, output from a simple single prompt will probably not be a work of authorship. Iterative prompting, selection and editing can make the human its author, though the protection may be narrow.
++
++**Publishing**
++
++- Mohammad Hosseini and colleagues, "[Disclosing generative AI use for writing assistance should be voluntary](https://doi.org/10.1177/17470161251345499)", *Research Ethics*, 2025. The authors reverse their earlier view: in research manuscripts, disclosing AI help with writing should be voluntary.
+ 

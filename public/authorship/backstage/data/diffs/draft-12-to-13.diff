@@ -1,0 +1,35 @@
+--- draft-12.md
++++ draft-13.md
+@@ -1,4 +1,4 @@
+-# Draft 12, Farocki and the tension (2026-12-09)
++# Draft 13, the worker as a poem (2026-12-09)
+ 
+-*Draft 11 plus a Farocki paragraph after Flusser, naming the tension with the manifesto's fragments (#1184 to #1187). Facts: `dossier-philosophy.md` §8 and §8b. Not audited yet. The page build reads `article.md`, which is still draft 8.*
++*Draft 12 with Farocki's worker set as verse before the Farocki paragraph, in place of a figure (#1189). The worker's 52 words are Ted Fendt's translation, *Grey Room* 79 (2020), pp. 93 to 95, as extracted by the checker; the line breaks are ours. The paragraph no longer retells the worker, and it now gives the engineer's conclusion (paraphrased). Not audited yet.*
+ 
+@@ -42,3 +42,16 @@
+ 
+-[Harun Farocki](https://www.harunfarocki.de/) made the same point with a factory. In a scene he [wrote in 1968](https://archiv.harun-farocki-institut.org/en/bibliografie/text/staubsauger-oder-maschinenpistolen-ein-wanderkino-fuer-technologen) and filmed a year later in [*Inextinguishable Fire*](https://de.wikipedia.org/wiki/Nicht_l%C3%B6schbares_Feuer), his film against napalm, a worker takes home one part a day from a vacuum-cleaner factory, to build one for his wife. "But whatever I do," he says, "[it always ends up as a submachine gun](https://greyroom.org/issues/79/163/vacuum-cleaner-or-submachine-gun-a-traveling-cinema-for-engineers)." A student who suspects that the factory makes weapons does the same, and always ends up with a vacuum cleaner. Farocki made that scene for engineers, the people who build the machines. My experiment did what the student did: it put the parts together and looked at what came out. But I have to name a tension. Farocki's target is the division of labour, workers who build parts without seeing the whole. My manifesto asks agents to write small, constrained fragments inside a design they never see. The difference I claim is who stands on the floor. In my factory the workers are machines, and the one who knows what is being built is a human. Farocki feared a factory where nobody knew the purpose. I want one where the purpose is the one thing the human never hands over.
++<!-- poem: Farocki's worker, set as verse, in place of a figure (#1189) -->
++> I am a worker  
++> and work in a vacuum cleaner factory.  
++> My wife could really use a vacuum cleaner.  
++> So every day,  
++> I take a single component of one with me.  
++> At home,  
++> I want to assemble the vacuum cleaner.  
++> But whatever I do,  
++> it always ends up as a submachine gun.
++>
++> — Harun Farocki, 1968, filmed in *Inextinguishable Fire* (1969). Translated by Ted Fendt, [*Grey Room* 79](https://greyroom.org/issues/79/163/vacuum-cleaner-or-submachine-gun-a-traveling-cinema-for-engineers) (2020). © 2020 Grey Room, Inc. and MIT. Set as verse here.
++
++[Harun Farocki](https://www.harunfarocki.de/) made the same point with a factory. He [wrote that worker in 1968](https://archiv.harun-farocki-institut.org/en/bibliografie/text/staubsauger-oder-maschinenpistolen-ein-wanderkino-fuer-technologen) and filmed him a year later in [*Inextinguishable Fire*](https://de.wikipedia.org/wiki/Nicht_l%C3%B6schbares_Feuer), his film against napalm. In the same scene, a student who believes the factory makes weapons does the same, and always ends up with a vacuum cleaner. Then an engineer says that what gets made depends on the workers, the students and the engineers. Farocki made that scene for engineers, the people who build the machines. My experiment did what the student did: it put the parts together and looked at what came out. But I have to name a tension. Farocki's target is the division of labour, workers who build parts without seeing the whole. My manifesto asks agents to write small, constrained fragments inside a design they never see. The difference I claim is who stands on the floor. In my factory the workers are machines, and the one who knows what is being built is a human. Farocki feared a factory where nobody knew the purpose. I want one where the purpose is the one thing the human never hands over.
+ 
+@@ -70,2 +83,7 @@
+ 5. Whether to add Willison's definition of slop (risky) or the ICMJE authorship rule (safe).
++
++**Draft 13 (#1189, the poem):**
++- The poem is a quotation of 52 words, credited to Farocki and the translator, with the journal's copyright line, as a critic quotes a film. The line breaks are a typographic choice, said so in the credit.
++- New in the paragraph: "Then an engineer says that what gets made depends on the workers, the students and the engineers." A paraphrase of the engineer's line in the same scene (dossier-philosophy §8; the checker's reading of the Grey Room text). It is the scene's own answer, and it is close to yours: who makes it decides.
++- To confirm before release: the exact printed typography (line breaks, apostrophes) of the 52 words, by one more reading of the PDF.
+ 

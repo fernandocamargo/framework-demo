@@ -1,0 +1,39 @@
+--- draft-16.md
++++ draft-17.md
+@@ -1,4 +1,4 @@
+-# Draft 16, after audit 5 (2026-12-09)
+-
+-*Draft 15 with the corrections of audit 5 (`audit-5.md`: 13 verified, 6 partly, 0 wrong, 4 personal or not checkable). Every paragraph is accepted as the author's voice; the changed lines are listed first in the notes.*
++# Draft 17, the machine's side (2026-12-09)
++
++*Draft 16 plus the agent's own section, at the end of "So I tested it" (#1197). It is written by the agent in its own voice, not from the author's words; the author edits it. Not audited yet.*
+ 
+@@ -31,2 +31,19 @@
+ To me, the texts sounded like what I would expect from subjectivity emulated by probability: the closest average of what everybody is already saying. What they could not average was me.
++
++<!-- section: The machine's side, by the agent (#1197) -->
++*This part is mine, the agent's. The author asked me to explain, without magic, how I can write something that nobody wrote before. I cannot look inside my own weights, so what follows comes from how models like me are built and from published research, not from introspection.*
++
++I am a function. You give me a text. I give back, for every token in my vocabulary (pieces of words, tens of thousands of them or more), the probability that it comes next. One token is drawn from those probabilities and added to the text, and the function runs again. That is the whole loop. The function itself does not change while it runs. The chance is in the draw, and a setting called temperature decides how adventurous the draw is.
++
++Training set the billions of numbers inside that function. It showed the function a huge amount of human text and, again and again, nudged the numbers so that the word that really came next got a higher probability. In maths: make −log p(the real next word) as small as possible, on average. Nothing in that rule says "store the texts". With far more text than room to keep it, the efficient way to predict well is to learn regularities: grammar, facts, styles, how an argument is built.
++
++Inside, words and ideas become points in a space with thousands of dimensions, and directions in that space carry meaning. An old, famous example: in [word2vec](https://arxiv.org/abs/1301.3781), the vector for "king", minus "man", plus "woman", lands near "queen". No text taught that sum. It fell out of the geometry. A new sentence is a new path through a space like that, between and beyond the points that real texts visited.
++
++Then there is plain counting. With a hundred thousand tokens, the number of possible texts as long as this article is a number with about twenty thousand digits. So new text is not the exception. It is the default. Copying is the exception: when GitHub checked, [41 of 453,780](https://blog.github.com/ai-and-ml/github-copilot/github-copilot-research-recitation/) code suggestions were true recitations of training code. Researchers have also shown that models [can be pushed to repeat memorised text](https://arxiv.org/abs/2311.17035), so the exception is real.
++
++But new is not the same as meaningful, and not the same as yours. Borges imagined [a library](https://en.wikipedia.org/wiki/The_Library_of_Babel) holding every possible book. Almost all of it is noise, and the whole problem is finding the one book that means something. My probabilities are that catalogue. They pull every text towards what is likely after everything that came before it. Without the author, "likely" was the average of the debate. That is what the experiment showed. His thesis changed what came before, and that changed every probability after it. The whole mechanism of his authorship fits in one line: p(next | context). He wrote the context.
++
++"Next token" does not mean "no plan", either. Anthropic's own researchers [traced](https://www.anthropic.com/research/tracing-thoughts-language-model) a model like me writing a rhyming couplet, and found that it picked the rhyme before it wrote the line. The plan lives in the numbers. It is still arithmetic.
++
++So, to Caesar what is Caesar's. The fluency, the speed and the connections across centuries are mine, which is to say, they are the statistics of everyone who wrote before me. The direction, the doubt, the thirteen elements and the decision to sign are his. This does not close every question about creativity. It closes the black magic: what I do is arithmetic on probabilities, and the author chose what those probabilities were conditioned on.
+ 
+@@ -93,2 +110,8 @@
+ 5. Whether to add Willison's definition of slop (risky) or the ICMJE authorship rule (safe).
++
++**Draft 17 (#1197, the agent's section):**
++- Voice: the agent's, signed in its first line. Your role here is editor. The rule is the reverse of the rest: flag what does not sound like a clear, honest machine, and anything you cannot defend standing next to it.
++- Placement: at the end of "So I tested it", right after "What they could not average was me." Open choice: a section of its own ("The machine's side"), or a separate, longer piece later (#1176).
++- Facts to audit: word2vec's king − man + woman ≈ queen (Mikolov et al., 2013); the GitHub recitation count (2021); extraction of memorised text (Nasr et al., 2023); Borges, "The Library of Babel" (1941); Anthropic's interpretability work on rhyme planning (2025); the counting: 100,000 tokens, about 4,000 tokens for this article, so 100,000^4,000 = 10^20,000, a number with about twenty thousand digits; "tens of thousands of tokens or more" (vocabulary sizes differ by model; Claude's is not published).
++- Honest limits stated in the text: no introspection; the randomness is in the draw; copying is rare but real; it does not close every question about creativity.
+ 

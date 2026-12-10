@@ -1,0 +1,45 @@
+{
+ "drafts": [
+  {
+   "file": "drafts/draft-01.md",
+   "words": 2932
+  },
+  {
+   "file": "drafts/draft-02.md",
+   "words": 4220
+  },
+  {
+   "file": "drafts/draft-03.md",
+   "words": 6261
+  }
+ ],
+ "files": [
+  "files/tldr.md",
+  "files/owner-questions.md",
+  "files/sources.md",
+  "files/audit.md",
+  "files/design-review.md",
+  "files/design-review-2.md",
+  "files/how-this-was-made.md",
+  "files/brief-manifesto-audit.md",
+  "files/brief-manifesto-design-qa-2.md",
+  "files/brief-manifesto-design-review.md",
+  "files/brief-manifesto-figures.md",
+  "files/brief-manifesto-pages.md",
+  "files/brief-manifesto-polish.md",
+  "files/brief-manifesto-tldr.md",
+  "files/manifesto-voice-message-transcript.txt"
+ ],
+ "diffs": [
+  {
+   "file": "diffs/draft-01-to-02.diff",
+   "added": 215,
+   "removed": 174
+  },
+  {
+   "file": "diffs/draft-02-to-03.diff",
+   "added": 139,
+   "removed": 51
+  }
+ ]
+}
