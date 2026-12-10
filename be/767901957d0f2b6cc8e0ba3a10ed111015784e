@@ -1,0 +1,26 @@
+public/authorship-tldr/index.html
+  h_13ef50dd902405 403,413-414,428,434,436,440,445,1459,2427-2433,2457-2463
+public/authorship/backstage/index.html
+  h_13ef50dd902405 399,409-410,424,430,432,436,441,1455
+public/authorship/experiment/index.html
+  h_13ef50dd902405 405,415-416,430,436,438,442,447,1461
+public/authorship/index.html
+  h_13ef50dd902405 403,413-414,428,434,436,440,445,1459,2450-2456,2480-2486
+public/manifesto-tldr/index.html
+  h_13ef50dd902405 397,407-408,422,428,430,434,439,1453,1871-1877,1895-1901
+public/manifesto/backstage/index.html
+  h_13ef50dd902405 391,401-402,416,422,424,428,433,1447
+public/manifesto/index.html
+  h_13ef50dd902405 397,407-408,422,428,430,434,439,1453,1893-1899,1917-1923
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "be767901957d0f2b6cc8e0ba3a10ed111015784e",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
