@@ -56,12 +56,12 @@ export const findByRole = (role, options) => ({
 export async function verifySavedSkin() {
   const shown = render(
     <>
-      <style data-component="components/app" data-skin="dark" media="all">
+      <style data-component="components/root" data-skin="dark" media="all">
         {"article { color-scheme: dark; }"}
       </style>
       <style
         data-component="components/app/routes/stock"
-        data-skin="dark"
+        data-skin="default"
         media="all"
       >
         {"article { color: white; }"}

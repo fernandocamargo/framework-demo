@@ -34,7 +34,12 @@ export const inspectSkin = async (page, locale = "en-US", skin = "dark") =>
   (await isPressed(page, skin)) &&
   (await page
     .locator(
-      `style[data-component="components/app/routes/stock"][data-skin="${skin}"][media="all"]`,
+      `style[data-component="components/root"][data-skin="${skin}"][media="all"]`,
+    )
+    .evaluateAll(isActive)) &&
+  (await page
+    .locator(
+      `style[data-component="components/app/routes/stock"][data-skin="${skin === "dark" ? "default" : skin}"][media="all"]`,
     )
     .evaluateAll(isActive));
 
