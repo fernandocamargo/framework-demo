@@ -1,0 +1,26 @@
+framework/runtime/field-error.ts
+  h_c82b19fdcb9818 6,26-33,37-38
+framework/runtime/index.ts
+  h_c82b19fdcb9818 102-103
+framework/runtime/testing.ts
+  h_c82b19fdcb9818 69,77
+framework/runtime/types.ts
+  h_c82b19fdcb9818 822-851,866-884,890,897,907,909,926,929,936,944-945
+framework/typescript/layer-types.test.cjs
+  h_c82b19fdcb9818 712-884
+framework/typescript/transform.cjs
+  h_c82b19fdcb9818 104-110,192-196,406-407,879-948,954,992,999,1017,1094,1104-1153
+src/environment.ts
+  h_c82b19fdcb9818 6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "66748e1b724a5eda5a6017bc3983fbda06018114",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
