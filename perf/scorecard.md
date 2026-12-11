@@ -1,5 +1,8 @@
 # Stockroom quality and performance scorecard
 
+> [!IMPORTANT]
+> Every point below is strictly binary (`0` or `1`) against a fixed threshold — no partial credit, no skipped tests, no retries, and no weakened lint or TypeScript rules.
+
 This ledger defines how Stockroom's score ranges work, how each point is asserted deterministically, and the latest audited results on `main` ([`1220054c`](https://github.com/fernandocamargo/framework-demo/commit/1220054cbfa7314d36886f8fbaae99e378b98517)).
 
 ## How the score ranges are defined

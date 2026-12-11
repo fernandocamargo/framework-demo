@@ -2,39 +2,119 @@
 
 [![CI](https://github.com/fernandocamargo/framework-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fernandocamargo/framework-demo/actions/workflows/ci.yml)
 [![Flake hunt](https://github.com/fernandocamargo/framework-demo/actions/workflows/flake-hunt.yml/badge.svg)](https://github.com/fernandocamargo/framework-demo/actions/workflows/flake-hunt.yml)
-[![Browsers: Chromium · Firefox · WebKit](https://img.shields.io/badge/browsers-Chromium%20%C2%B7%20Firefox%20%C2%B7%20WebKit-0969da)](#verification-and-scorecard)
-[![Hooks in src/: 0](https://img.shields.io/badge/hooks_in_src%2F-0-2da44e)](#verification-and-scorecard)
+[![Browsers: Chromium · Firefox · WebKit](https://img.shields.io/badge/browsers-Chromium%20%C2%B7%20Firefox%20%C2%B7%20WebKit-0969da)](#scorecard-and-toolchain)
+[![Hooks in src/: 0](https://img.shields.io/badge/hooks_in_src%2F-0-2da44e)](#the-idea-in-three-code-blocks)
 [![License](https://img.shields.io/github/license/fernandocamargo/framework-demo?color=0969da)](license)
 
-A React framework where a screen is a folder of small files, and each file declares one thing. A build step supplies what each file asks for by name — data, messages, permissions, flags, forms, the flow — so a product change is a few lines in the file that owns it, and code review is the decision, not the plumbing around it.
+[![Rendering efficiency: 10/10](https://img.shields.io/badge/rendering_efficiency-10%2F10-2da44e)](#scorecard-and-toolchain)
+[![Browser performance: 10/10](https://img.shields.io/badge/browser_performance-10%2F10-2da44e)](#scorecard-and-toolchain)
+[![Code quality and coverage: 10/10](https://img.shields.io/badge/code_quality_%26_coverage-10%2F10-2da44e)](#scorecard-and-toolchain)
+[![Mobile Lighthouse (applied): 95/100](https://img.shields.io/badge/Lighthouse_mobile_%28applied%29-95%2F100-2da44e)](#scorecard-and-toolchain)
+[![Report LCP (applied): 2.43s](https://img.shields.io/badge/Report_LCP_%28applied%29-2.43s-2da44e)](#scorecard-and-toolchain)
+[![React Doctor: 0 findings](https://img.shields.io/badge/React_Doctor-0_findings-2da44e)](#scorecard-and-toolchain)
 
-**[Live demo](https://fernandocamargo.github.io/framework-demo/)** · **[Explainer](https://fernandocamargo.github.io/framework-demo/explainer/)** · **[Workshop (Storybook)](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/)** · **[Framework guide](framework/readme.md)**
+A React framework where product code calls **zero hooks**. Each screen is a folder of small files; you destructure what a file needs (`data`, `state`, `forms`, `acl`, `flags`, `i18n`, `handlers`, `pending`), and a Vite + TypeScript plugin generates the React Router, TanStack Query, XState, React Hook Form, and Redux wiring at build time.
 
-<p>
-  <a href="https://fernandocamargo.github.io/framework-demo/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/stockroom-report-dark.png" />
-      <img alt="Stockroom — Exchange rates report with live BTC/USD trades" src=".github/assets/stockroom-report-light.png" width="100%" />
-    </picture>
-  </a>
-</p>
+**[Live demo](https://fernandocamargo.github.io/framework-demo/)** · **[Workshop (Storybook)](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Explainer](https://fernandocamargo.github.io/framework-demo/explainer/)** · **[Manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/)** · **[Framework guide](framework/readme.md)** · **[Scorecard](perf/scorecard.md)**
 
-_Stockroom: a five-route back office built on [`framework/`](framework/readme.md) in [`src/`](src) with zero React hooks across 67 component folders. Above: `/report` (Frankfurter FX rates, Countries GraphQL, live Kraken WebSocket trades — 95/100 applied mobile Lighthouse, 2.43 s LCP)._
+---
 
-Inside Stockroom: **Report** (`/report`, FX rates and live Kraken trades) · **Products & Stock** (`/products`, `/stock`, catalogue search, optimistic stock updates, conflict-safe product editor, bulk pricing) · **Orders** (`/orders`, role-gated operations with cancellation-safe reads) · **Maps / Observatory** (`/observatory`, Helsinki trams over MQTT and live EMSC earthquakes).
+## The idea in three code blocks
 
-## One change, and what the reviewer reads
+### 1. Ask by name — no hooks, no cache keys, no `useEffect`
 
-The request, on the product editor:
+From [`product-row/`](src/components/app/routes/products/components/product-row):
 
-> Somebody else changed the product while I was editing it. The editor says "Your changes are still here." I press Close, and they are gone. It should ask first.
+```ts
+// async.ts — bind a service operation (no client import, no query key)
+export const setStock =
+  ({
+    services: {
+      products: { setStock },
+    },
+  }) =>
+  (id: number, stock: number) =>
+    setStock({ id, stock });
+```
 
-The editor's flow lives in one statechart file, [`state.ts`](src/components/app/routes/products/routes/%3Aid/routes/edit/state.ts). The entire change is `+4 −1` lines:
+```ts
+// handlers.ts — return the write promise; `pending.addOne` is tracked automatically
+export const addOne =
+  ({ async: { setStock }, id, stock: { count } }) =>
+  () =>
+    setStock(id, count + 1);
+```
+
+```tsx
+// render.tsx — destructure injected inputs; zero hooks, full TypeScript inference
+export default ({
+  acl: { allowed },
+  flags: { stockCount },
+  handlers: { addOne },
+  i18n: { add, edit, stock: describe },
+  pending: { addOne: adding },
+  stock: { count, level },
+}) => (
+  <>
+    <data value={count}>{describe({ count, level })}</data>
+    {stockCount && (
+      <Button isPending={adding} onPress={addOne} type="button">
+        + {add}
+      </Button>
+    )}
+    {allowed && <Link to="edit">{edit}</Link>}
+  </>
+);
+```
+
+```ts
+// src/services/products/writes.ts — declare which reads a write touches (type-checked)
+{
+  operation: setStock,
+  reads: [
+    { operation: search, update: replace },
+    { operation: get, update: revise },
+  ],
+}
+```
+
+Result across 67 component folders in `src/` with **0 hooks**: optimistic updates in list and detail views, per-button `pending`, rollback on rejection, targeted revalidation, toast errors, permission gating, feature flags, and typed ICU messages.
+
+### 2. Reach for a hook — the compiler stops you and names the fix
+
+```text
+✗ framework/consumer-hook: Read routes.navigation in the layer's parameter.
+```
+
+```diff
+- import { useNavigation } from "react-router";
+-
+- export default () => <div aria-busy={useNavigation().state !== "idle"} />;
++ export default ({
++   routes: {
++     navigation: { state },
++   },
++ }) => <div aria-busy={state === "idle" ? undefined : true} />;
+```
+
+### 3. Ship a workflow change in `+4 −1` lines
+
+Request on the product editor: _"Somebody else changed the product while I was editing. Pressing Close discards my draft — ask first."_
+
+```mermaid
+stateDiagram-v2
+  editing --> conflict : save [isConflict]
+  conflict --> overwriting : keepMine
+  conflict --> editing : takeTheirs
+  conflict --> confirmingDiscard : close [isDirty]
+  confirmingDiscard --> editing : keepEditing
+  confirmingDiscard --> [*] : discard
+```
+
+In [`edit/state.ts`](src/components/app/routes/products/routes/%3Aid/routes/edit/state.ts) _(illustrative diff on the live file)_:
 
 ```diff
        conflict: {
-         description:
-           "The product changed after editing started. Choose the newer read or save the draft anyway.",
          on: {
 -          close: { actions: close },
 +          close: [
@@ -47,21 +127,27 @@ The editor's flow lives in one statechart file, [`state.ts`](src/components/app/
        },
 ```
 
-_(Example change; not applied in the repository. The surrounding lines are the file as it stands.)_
+- **Changed:** `state.ts` (+ one case in [`state.test.ts`](src/components/app/routes/products/routes/%3Aid/routes/edit/state.test.ts), run with no React mount and no network).
+- **Untouched:** markup, handlers, keyboard shortcuts, translations, cache keys, loading flags, effects.
 
-**What the reviewer reads:**
+---
 
-- In `conflict`, pressing Close checks `isDirty` before discarding unsaved edits.
-- Three states answer `close`. `editing` and `failed` already guarded it; `conflict` did not. In a chart, the missing guard stands out immediately.
-- The target state, `confirmingDiscard`, already exists in the same file.
+## The demo app: Stockroom
 
-**What the reviewer never has to read, because none of it changes:** markup, button handlers, keyboard shortcuts, translations, cache keys, write rules, loading flags, or `useEffect` synchronization. The folder has no effects.
+<p>
+  <a href="https://fernandocamargo.github.io/framework-demo/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/stockroom-report-dark.png" />
+      <img alt="Stockroom — Exchange rates report with live BTC/USD trades" src=".github/assets/stockroom-report-light.png" width="100%" />
+    </picture>
+  </a>
+</p>
 
-A complete change adds one case to [`state.test.ts`](src/components/app/routes/products/routes/%3Aid/routes/edit/state.test.ts), driving the chart with no mounted React component and no network request.
+Built on [`framework/`](framework/readme.md) in [`src/`](src): **Report** (`/report`, Frankfurter FX rates, Countries GraphQL, live Kraken WebSocket trades) · **Products & Stock** (`/products`, `/stock`, search, optimistic stock edits, conflict-safe editor, bulk pricing) · **Orders** (`/orders`, ACL + cancellation-safe reads) · **Maps / Observatory** (`/observatory`, HSL trams over MQTT + EMSC earthquakes).
 
-## How it works, and why it is not magic
+---
 
-Most React libraries wire everything at runtime. This framework wires it at build time: a Vite plugin reads each folder as a syntax tree and generates the exact hook calls each file asked for by name.
+## How the build wires a folder
 
 ```mermaid
 flowchart LR
@@ -70,41 +156,51 @@ flowchart LR
   B --> D["IDE types + compile-time convention checks"]
 ```
 
-Four questions senior React engineers usually ask first:
+No runtime magic: Vite reads destructured parameters and emits standard hook calls compiled under **React Compiler** and **Fast Refresh**; the [TypeScript language-service plugin](framework/typescript) computes exact parameter types for your editor and `npm run typecheck`.
 
-- **Is this untyped magic?** No. A [TypeScript language-service plugin](framework/typescript) computes every injected input (`data`, `services`, `routes`, `i18n`, `flags`, `acl`, `session`, `state`, `forms`, `pending`) from the folder's siblings. Completions, hovers, and `npm run typecheck` see the exact types with no manual annotations. _(In VS Code, choose "Use Workspace Version" via [`.vscode/`](.vscode).)_
-- **Does it lock you into a custom runtime?** No. React Router, TanStack Query, XState, React Hook Form, Redux Toolkit, FormatJS, and OpenFeature do the real work. The build generates standard hook wiring that compiles cleanly under React Compiler and Fast Refresh.
-- **What keeps hooks out of product code?** Enforcement, not convention. Calling a hook in `src/` fails the build, the type check, and ESLint — and names the exact parameter to read instead.
-- **How do you test a folder?** Statecharts, `props.ts`, `handlers.ts`, and service operations run as plain functions. Component tests use [`framework/testing`](framework/readme.md), and Storybook generates all 158 stories directly from each folder's `mocks.ts` with zero hand-written story files.
+| You write                  | The build wires (zero hooks in `src/`)                                                       |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `async.ts` + `writes.ts`   | TanStack Query keys, optimistic cache updates, rollback, revalidation, error toasts          |
+| `handlers.ts`              | Stable callbacks + automatic `pending.<name>` busy flags                                     |
+| `state.ts`                 | XState actor + live `acl`, `flags`, `props` + bound `state.events.*` dispatchers             |
+| `forms/<name>/`            | React Hook Form + Effect Schema validation + native `field` wiring + typed `FieldError` keys |
+| `i18n.ts` + `style/skins/` | Compiled FormatJS ICU functions + folder-scoped CSS with lazy skin switching                 |
 
-## One folder, file by file
+> [!TIP]
+> In VS Code, accept **Use Workspace Version** for TypeScript ([`.vscode/`](.vscode)) so injected parameter types, completions, and convention errors load live in the editor.
 
-One row of the product catalogue: [`src/components/app/routes/products/components/product-row/`](src/components/app/routes/products/components/product-row). With the stock flag enabled, each row renders optimistic `−` and `+` stock controls.
+### Folder contract
 
-```text
-product-row/
-  types.ts        What a parent passes.
-  props.ts        Plain transform preparing values for render.
-  async.ts        Its write, in the folder's own terms.
-  handlers.ts     What the buttons call.
-  i18n.ts         Source messages (translations checked against them).
-  render.tsx      Markup only; reads injected inputs, calls no hook.
-  style/skins/    Scoped CSS per skin (default, broadsheet; dark inherits default).
-```
+Every concern is a filename beside the others:
 
-The folder also holds its translation (`i18n/pt-br.json`), button helper (`helpers/buttons.ts`), workshop stage (`stage.tsx`), `mocks.ts`, and colocated tests.
+| File                  | Declares                                                                     | Example                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `types.ts`            | Props passed by parent                                                       | [product row](src/components/app/routes/products/components/product-row/types.ts)            |
+| `props.ts`            | Pure transform preparing values for `render.tsx`                             | [product row](src/components/app/routes/products/components/product-row/props.ts)            |
+| `async.ts`            | Reads (exposed as `data` / `routes.data`) and writes (`async.<name>`)        | [product row](src/components/app/routes/products/components/product-row/async.ts)            |
+| `handlers.ts`         | Event handlers with automatic `pending.<name>` tracking                      | [product row](src/components/app/routes/products/components/product-row/handlers.ts)         |
+| `state.ts`            | XState flow (`state.events.*` dispatchers, live `acl`/`flags`/`props`)       | [product editor](src/components/app/routes/products/routes/%3Aid/routes/edit/state.ts)       |
+| `forms/<name>/`       | Defaults + Effect Schema (`field` native inputs, typed `FieldError` keys)    | [sign-in form](src/components/app/components/session/components/panel/forms/sign-in)         |
+| `acl.ts`              | Permission rule; descendants read `acl.allowed`                              | [orders](src/components/app/routes/orders/acl.ts)                                            |
+| `shortcuts.ts`        | Keyboard shortcuts listed in the command palette (<kbd>⌘</kbd>+<kbd>K</kbd>) | [catalogue](src/components/app/routes/products/shortcuts.ts)                                 |
+| `i18n.ts` + `<loc>`   | Source messages + translations checked against ICU arguments                 | [editor, pt-BR](src/components/app/routes/products/routes/%3Aid/routes/edit/i18n/pt-br.json) |
+| `style/skins/<name>/` | Folder-scoped CSS (`default`, `dark` only where different, `broadsheet`)     | [product row](src/components/app/routes/products/components/product-row/style/skins)         |
+| `placeholder.tsx`     | Loading view while a read suspends                                           | [catalogue](src/components/app/routes/products/placeholder.tsx)                              |
+| `error.tsx`           | Error fallback with in-place retry                                           | [catalogue](src/components/app/routes/products/error.tsx)                                    |
+| `mocks.ts`            | Prop variations; Storybook auto-generates 158 stories with zero story files  | [product row](src/components/app/routes/products/components/product-row/mocks.ts)            |
 
-**`types.ts`** declares what a parent passes:
+<details>
+<summary>Full <code>product-row/</code> source (<code>types.ts</code>, <code>props.ts</code>, <code>i18n.ts</code>, <code>render.tsx</code>)</summary>
 
 ```ts
+// types.ts
 import type { Product } from "@/services/products/types";
 
 export type Props = { product: Product; query?: string };
 ```
 
-**`props.ts`** is a pure function:
-
 ```ts
+// props.ts
 import {
   AVAILABILITY,
   classify,
@@ -141,36 +237,8 @@ export default ({
 });
 ```
 
-**`async.ts`** binds a service operation — no client import, no cache key:
-
 ```ts
-export const setStock =
-  ({
-    services: {
-      products: { setStock },
-    },
-  }) =>
-  (id: number, stock: number) =>
-    setStock({ id, stock });
-```
-
-**`handlers.ts`** returns the write promise; the framework tracks `pending` automatically:
-
-```ts
-export const addOne =
-  ({ async: { setStock }, id, stock: { count } }) =>
-  () =>
-    setStock(id, count + 1);
-
-export const removeOne =
-  ({ async: { setStock }, id, stock: { count } }) =>
-  () =>
-    setStock(id, Math.max(0, count - 1));
-```
-
-**`i18n.ts`** declares source messages; ICU arguments arrive in `render.tsx` as typed functions:
-
-```ts
+// i18n.ts
 export default {
   add: "Add one to stock",
   edit: "Edit",
@@ -181,12 +249,8 @@ export default {
 };
 ```
 
-**`render.tsx`** reads `acl`, `flags`, `handlers`, `i18n`, and `pending` from its parameter, with zero hooks:
-
-<details>
-<summary>The full file, 112 lines</summary>
-
 ```tsx
+// render.tsx
 import { Button } from "react-aria-components";
 import { Link } from "react-router";
 
@@ -303,220 +367,110 @@ export default ({
 
 </details>
 
-**`style/skins/default/index.ts`** holds plain CSS scoped by the build to this folder alone ([see the file](src/components/app/routes/products/components/product-row/style/skins/default/index.ts)). And one entry beside the service in [`src/services/products/writes.ts`](src/services/products/writes.ts) declares which reads a stock update touches, with type-checked updaters:
+See the [framework guide](framework/readme.md) for every layer (`framework/ui`, `framework/session`, `framework/flags`, `framework/testing`) and [Your first feature](framework/guide.md) for seven compiled walkthroughs.
 
-```ts
-  {
-    operation: setStock,
-    reads: [
-      { operation: search, update: replace },
-      { operation: get, update: revise },
-    ],
-  },
-```
+---
 
-**What came for free:** optimistic updates in both the list and detail page, per-button `pending` state, automatic rollback on server rejection, targeted revalidation, and toast reporting on failure. **What nobody wrote:** a query key, a loading flag, a rollback snapshot, a hook, or an injected parameter type.
+## Scorecard and toolchain
 
-### The other file names
+> [!IMPORTANT]
+> **Binary scoring, zero drift.** The three `0–10` rubrics use strict `0`/`1` pass-fail thresholds (no partial credit, no skipped tests, no retries). `Lighthouse` stays on its own `0–100` scale using **applied DevTools throttling** over **HTTP/2 + gzip** (median of 3 runs, healthy fixture WebSocket). ESLint rejects inline disables (`noInlineConfig: true`), and [`tools/oxlint/strictness.test.mjs`](tools/oxlint/strictness.test.mjs) fails CI if any disabled rule or `tsconfig` check weakens.
 
-A new concern is a new file beside the others:
+| Score                                |                    Target | Progression (`b1109af0` → `1220054c`)[^1] | Status |
+| ------------------------------------ | ------------------------: | ----------------------------------------: | :----: |
+| Rendering efficiency                 |                     10/10 |                          8/10 → **10/10** |   ✓    |
+| Browser performance                  |                     10/10 |                          7/10 → **10/10** |   ✓    |
+| Code quality and regression coverage |                     10/10 |                          7/10 → **10/10** |   ✓    |
+| Report applied mobile Lighthouse     | ≥ 90/100 (LCP ≤ 2,500 ms) | 89/100 (3,008 ms) → **95/100 (2,425 ms)** |   ✓    |
 
-| File                  | What it declares                                                                          | Example                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `state.ts`            | The flow, as a statechart that reads like its requirements.                               | [product editor](src/components/app/routes/products/routes/%3Aid/routes/edit/state.ts)       |
-| `forms/<name>/`       | Defaults and Effect Schema; native inputs mark themselves with `field`.                   | [sign-in form](src/components/app/components/session/components/panel/forms/sign-in)         |
-| `acl.ts`              | Whether the folder's actions are allowed. Descendants read `acl.allowed`.                 | [orders](src/components/app/routes/orders/acl.ts)                                            |
-| `shortcuts.ts`        | Keys the folder answers; the command palette lists them automatically.                    | [catalogue](src/components/app/routes/products/shortcuts.ts)                                 |
-| `placeholder.tsx`     | What shows while a read waits.                                                            | [catalogue](src/components/app/routes/products/placeholder.tsx)                              |
-| `error.tsx`           | What shows when a read fails, with retry in place.                                        | [catalogue](src/components/app/routes/products/error.tsx)                                    |
-| `i18n/<locale>.json`  | A translation, type-checked against `i18n.ts` and its ICU arguments.                      | [editor, pt-BR](src/components/app/routes/products/routes/%3Aid/routes/edit/i18n/pt-br.json) |
-| `style/skins/<name>/` | Folder-owned CSS for one skin: `default`, `dark` (only where different), or `broadsheet`. | [product row](src/components/app/routes/products/components/product-row/style/skins)         |
-| `mocks.ts`            | Variations of the component's inputs; the workshop builds a story from each.              | [product row](src/components/app/routes/products/components/product-row/mocks.ts)            |
-
-Services in [`src/services/`](src/services) export operations that receive their clients; clients in [`src/clients/`](src/clients) wrap one transport. See the [framework guide](framework/readme.md) for every layer and [Your first feature](framework/guide.md) for seven tested walkthroughs.
-
-## Verification and scorecard
-
-When a human or an agent reaches for a hook in `src/`, the build and type checker both refuse it and give the exact repair:
-
-```tsx
-import { useNavigation } from "react-router";
-
-export default () => <div aria-busy={useNavigation().state !== "idle"} />;
-// Error: Read routes.navigation in the layer's parameter.
-```
-
-Repaired:
-
-```tsx
-export default ({
-  routes: {
-    navigation: { state },
-  },
-}) => <div aria-busy={state === "idle" ? undefined : true} />;
-```
-
-Both versions live in [Your first feature](framework/guide.md) and are compiled by a test. The same determinism applies to performance, static quality, and cross-browser coverage.
-
-[![Rendering efficiency: 10/10](https://img.shields.io/badge/rendering_efficiency-10%2F10-2da44e)](perf/scorecard.md)
-[![Browser performance: 10/10](https://img.shields.io/badge/browser_performance-10%2F10-2da44e)](perf/scorecard.md)
-[![Code quality and coverage: 10/10](https://img.shields.io/badge/code_quality_%26_coverage-10%2F10-2da44e)](perf/scorecard.md)
-[![Mobile Lighthouse (applied): 95/100](https://img.shields.io/badge/Lighthouse_mobile_%28applied%29-95%2F100-2da44e)](perf/scorecard.md)
-[![Report LCP (applied): 2.43s](https://img.shields.io/badge/Report_LCP_%28applied%29-2.43s-2da44e)](perf/scorecard.md)
-[![React Doctor: 0 findings](https://img.shields.io/badge/React_Doctor-0_findings-2da44e)](perf/scorecard.md)
-
-_The badges at the top of this page (`CI`, `Flake hunt`, `License`) update live from GitHub. The metric ribbons above reflect the latest full audit on `main` ([`1220054c`](https://github.com/fernandocamargo/framework-demo/commit/1220054cbfa7314d36886f8fbaae99e378b98517))._
-
-### How the score ranges work
-
-Nothing here is graded subjectively. Stockroom uses three **0–10** binary rubrics (`0` or `1` per check — no partial credit, no retries, no skipped tests, no inline ESLint disable directives) and reports **Lighthouse** separately on its own **0–100** scale using **applied DevTools throttling** over local **HTTP/2 + gzip** (median of three runs with a healthy fixture WebSocket):
-
-- **Rendering efficiency (`0–10`):** Five strict-zero render assertions (unchanged consumer commits, discarded calls, post-startup unmounts, unchanged same-page Report wrappers, and React commits during a traced 80-keystroke editor burst), normalized to 10.
-- **Browser performance (`0–10`):** Those five render checks plus five real-browser assertions (12/12 three-engine native search aborts, 9/9 live-trades rates-node retention, live-trades mobile CLS ≤ 0.10, applied mobile Report LCP ≤ 2,500 ms, and applied TBT ≤ 200 ms).
-- **Code quality and regression coverage (`0–10`):** Ten checks spanning zero-warning linting and formatting, TypeScript + compiled-transform verification, repository invariants and build, Node and Vitest suites, first-try three-engine E2E and Storybook runs, zero static React Doctor warnings, zero identical default/dark skin pairs, and zero loaded skins misclassified as dead.
-
-| Score                                |                    Target | Dec 10 baseline (`b1109af0`) | Audited `main` (`1220054c`) |
-| ------------------------------------ | ------------------------: | ---------------------------: | --------------------------: |
-| Rendering efficiency                 |                     10/10 |                         8/10 |                   **10/10** |
-| Browser performance                  |                     10/10 |                         7/10 |                   **10/10** |
-| Code quality and regression coverage |                     10/10 |                         7/10 |                   **10/10** |
-| Report applied mobile Lighthouse     | ≥ 90/100 (LCP ≤ 2,500 ms) |        89/100 (3,008 ms LCP) |   **95/100 (2,425 ms LCP)** |
-
-See **[`perf/scorecard.md`](perf/scorecard.md)** for the full 20-point binary ledger, exact per-check results, and local reproduction commands.
+Full 20-point binary ledger and local reproduction commands: **[`perf/scorecard.md`](perf/scorecard.md)**.
 
 ### Measurement and verification toolchain
 
-Every tool below runs from pinned versions in repository scripts or CI workflows, with telemetry disabled where supported:
+| Area                                   | Tools and Web Platform APIs                                                                                                                                                                                                                                                                                                                                                                                    | Enforced signal                                                                                                                               |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web Vitals & loading                   | [`web-vitals`](https://github.com/GoogleChrome/web-vitals) 6 (`onLCP`, `onINP`, `onCLS`) · [Lighthouse](https://developer.chrome.com/docs/lighthouse) 13 (`h2-gzip`, applied DevTools throttling)                                                                                                                                                                                                              | Dev vitals in `src/main.tsx`; 3-run applied mobile `/report` audit (`2,425 ms` LCP, `0 ms` TBT, `0.0003` CLS).                                |
+| Web Platform perf APIs & traces        | [Long Animation Frames (LoAF)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongAnimationFrameTiming) · [Event Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEventTiming) · [Layout Instability](https://developer.mozilla.org/en-US/docs/Web/API/LayoutShift) · [LCP](https://developer.mozilla.org/en-US/docs/Web/API/LargestContentfulPaint) · CDP                     | [`perf/frames.mjs`](perf/frames.mjs) long frames (> 50 ms) & forced-layout stacks; CDP 80-keystroke trace (`0` React commits).                |
+| React diagnostics & render profiling   | [React Doctor](https://github.com/millionco/react-doctor) (`0.9.23`, telemetry off) · React `<Profiler>` & fiber recorder ([`perf/gate.mjs`](perf/gate.mjs), [`perf/cycles.mjs`](perf/cycles.mjs))                                                                                                                                                                                                             | Static `--blocking warning` scan (`0` findings) + CDP runtime scan; 54-run 3-engine gate (`0` wasted commits, discards, unmounts).            |
+| Linters, Rust type-aware & format      | [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.96 (`@cloudflare/oxlint-config`, [`tsrs`](https://github.com/oxc-project/tsrs), [`anti-slop`](tools/oxlint/anti-slop/upstream.md)) · [ESLint](https://eslint.org/) 10 (`typescript-eslint`, React Compiler `eslint-plugin-react-hooks`, `perfectionist`, 9 `framework/*` AST rules) · [oxfmt](https://oxc.rs/docs/guide/usage/formatter)                    | Zero warnings across 312 Oxlint rules + ESLint (`noInlineConfig: true`), locked by [`strictness.test.mjs`](tools/oxlint/strictness.test.mjs). |
+| Compiler, CSS, dead code & lockfile    | [TypeScript](https://www.typescriptlang.org/) 5.9 + TS plugin · [`check-transforms`](framework/plugin/check-transforms.ts) · [Lightning CSS](https://lightningcss.dev/) & [PostCSS](https://postcss.org/) · [Knip](https://knip.dev/) 6 + [`dead.ts`](framework/cli/dead.ts) · [`lockfile-lint`](https://github.com/lirantal/lockfile-lint)                                                                    | 705 compiled modules checked, folder CSS scoping (`check:styles`), XState entry purity, state-test parity, 0 dead skins, HTTPS npm.           |
+| Browser, a11y, microdata & unit suites | [Playwright](https://playwright.dev/) 1.65 (`mcr.microsoft.com/playwright:v1.65.2-noble`) · [Storybook](https://storybook.js.org/) 11 (`addon-vitest`, `@vitest/browser-playwright`, `addon-a11y`/axe-core) · Schema.org `30.1` [microdata validator](framework/microdata) · [Vitest](https://vitest.dev/) 5 · [Testing Library](https://testing-library.com/) · [MSW](https://mswjs.io/) 3 · Node `node:test` | 161 E2E specs × 3 engines (`483` per push, `2,415` nightly), 158 stories × 3 engines (`474`), style `parity`, `566` unit, `774` node.         |
 
-| Area                                         | Tools and Web Platform APIs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | What they enforce                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core Web Vitals & loading                    | [`web-vitals`](https://github.com/GoogleChrome/web-vitals) 6 (`onLCP`, `onINP`, `onCLS`) · [Lighthouse](https://developer.chrome.com/docs/lighthouse) 13 (`h2-gzip`, applied DevTools throttling)                                                                                                                                                                                                                                                                                                                                                                 | Field-equivalent LCP, INP, and CLS in development (`src/main.tsx`) plus reproducible 3-run applied mobile Lighthouse audits on `/report` (`2,425 ms` LCP, `0 ms` TBT, `0.0003` CLS).                                                                                                                                                                                          |
-| Web Platform performance APIs & traces       | [Long Animation Frames (LoAF)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongAnimationFrameTiming) · [Event Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEventTiming) · [Layout Instability](https://developer.mozilla.org/en-US/docs/Web/API/LayoutShift) · [LCP](https://developer.mozilla.org/en-US/docs/Web/API/LargestContentfulPaint) · Chrome DevTools Protocol (CDP)                                                                                                                                             | [`perf/frames.mjs`](perf/frames.mjs) measures frames > 50 ms, forced style/layout stacks, and interaction latency with zero React instrumentation; CDP traces verify zero commits during an 80-keystroke editor burst.                                                                                                                                                        |
-| React diagnostics & render profiling         | [React Doctor](https://github.com/millionco/react-doctor) (`0.9.23`) · React `<Profiler>` & fiber recorder ([`perf/gate.mjs`](perf/gate.mjs), [`perf/cycles.mjs`](perf/cycles.mjs), [`perf/recorder.js`](perf/recorder.js))                                                                                                                                                                                                                                                                                                                                       | [`perf/doctor.mjs`](perf/doctor.mjs) runs React Doctor's static scan (`--blocking warning`, telemetry off) and CDP runtime trace scan; `perf/gate.mjs` enforces zero wasted commits, discarded calls, and post-startup unmounts across 54 runs in 3 engines.                                                                                                                  |
-| Linters, Rust type-aware rules & formatting  | [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.96 · [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config) · [`tsrs`](https://github.com/oxc-project/tsrs) · [`anti-slop`](tools/oxlint/anti-slop/upstream.md) · [ESLint](https://eslint.org/) 10 · [`typescript-eslint`](https://typescript-eslint.io/) · [`eslint-plugin-react-hooks`](https://react.dev/reference/eslint-plugin-react-hooks) (React Compiler rules) · [`eslint-plugin-perfectionist`](https://perfectionist.dev/) · [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | Zero-warning linting across Oxlint (312 rules including Cloudflare's preset, Rust type-aware checks via `tsrs`, and 11 `anti-slop` / Effect rules) and ESLint (`noInlineConfig: true`, React Compiler hook rules, and 9 custom `framework/*` AST rules), locked against silent weakening by [`strictness.test.mjs`](tools/oxlint/strictness.test.mjs).                        |
-| Compiler, CSS, dead code & supply chain      | [TypeScript](https://www.typescriptlang.org/) 5.9 + framework TS plugin · [Lightning CSS](https://lightningcss.dev/) & [PostCSS](https://postcss.org/) · [Knip](https://knip.dev/) 6 + [`framework/cli/dead.ts`](framework/cli/dead.ts) · [`lockfile-lint`](https://github.com/lirantal/lockfile-lint)                                                                                                                                                                                                                                                            | Injected layer types and compiled-transform hook linting (`check:transforms`, 705 modules), folder-scoped CSS ownership (`check:styles`), XState initial-entry purity (`check:initial-entry`), colocated state tests (`check:state-tests`), path/reference/image-pin checks, mount-graph dead-code tracking (`dead`), and HTTPS npm lockfile verification (`check:lockfile`). |
-| Multi-engine browser, a11y & semantic markup | [Playwright](https://playwright.dev/) 1.65 (`mcr.microsoft.com/playwright:v1.65.2-noble`) · [Storybook](https://storybook.js.org/) 11 + `@storybook/addon-vitest` + `@vitest/browser-playwright` + `@storybook/addon-a11y` (axe-core) · Schema.org `30.1` microdata validator ([`framework/microdata/`](framework/microdata)) · [Vitest](https://vitest.dev/) 5 · [Testing Library](https://testing-library.com/) · [MSW](https://mswjs.io/) 3 · Node `node:test`                                                                                                 | 161 E2E specs (483 runs per push, 2,415 nightly) and 158 auto-generated stories (474 runs across 9 shards) in Chromium, Firefox, and WebKit, Storybook-to-app computed-style parity (`npm run parity`), live DOM Schema.org microdata validation (`e2e/microdata.spec.ts`), 566 Vitest unit tests, and 774 Node framework tests.                                              |
+**Automation:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs 21 parallel jobs per app change behind one required `ci-gate` (releases land on `ci/` first and fast-forward `main` only when green); [`.github/workflows/flake-hunt.yml`](.github/workflows/flake-hunt.yml) runs E2E `--repeat-each=5` nightly across all 3 engines with zero retries.
 
-### Automated execution cadence
+---
 
-- **Every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** `classify` routes app and framework changes through 21 parallel jobs (`check`, 4× `framework-tests`, 9× `stories`, 3× `e2e`, `renders`, `dead-code`) behind one required `ci-gate`. Standalone article edits under `public/` run `static-check` (failing open to full CI if ambiguous). Releases land on a `ci/` branch first and move to `main` (`pages` + GitHub Pages `deploy`) only when `ci-gate` is green.
-- **Every night ([`.github/workflows/flake-hunt.yml`](.github/workflows/flake-hunt.yml)):** Runs all 161 E2E specs five times in Chromium, WebKit, and Firefox (`--repeat-each=5`, 2,415 browser runs, zero retries) and retains traces on any failure.
-- **Deterministic release audits:** `npm run doctor`, `npm run perf:frames`, `npm run parity`, and the HTTP/2 + gzip applied-throttling Lighthouse, live-trades replay, native-search-abort, and 80-keystroke CDP editor trace suite verify every point in [`perf/scorecard.md`](perf/scorecard.md).
+## Stack & local run
 
-## The stack
+| Layer          | Libraries                                                                                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rendering      | [React](https://react.dev/) 19.3 + [React Compiler](https://react.dev/learn/react-compiler) · [React Router](https://reactrouter.com/) 8 · [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                                                          |
+| Data & state   | [TanStack Query](https://tanstack.com/query/latest) 5 · [XState](https://stately.ai/docs/xstate) 5 · [Redux Toolkit](https://redux-toolkit.js.org/) 2 · [React Hook Form](https://react-hook-form.com/) 7 · [Effect](https://effect.website/) Schema                      |
+| Cross-cutting  | [FormatJS](https://formatjs.github.io/) · [OpenFeature](https://openfeature.dev/) · [react-error-boundary](https://github.com/bvaughn/react-error-boundary) · [TanStack Hotkeys](https://tanstack.com/hotkeys/latest)                                                     |
+| Clients        | `fetch`, `WebSocket`, [axios](https://axios-http.com/), [Apollo Client](https://www.apollographql.com/docs/react/), [tRPC](https://trpc.io/), [Socket.IO](https://socket.io/), [MQTT.js](https://github.com/mqttjs/MQTT.js), [Firebase](https://firebase.google.com/docs) |
+| Build & checks | [Vite](https://vite.dev/) 8 · [TypeScript](https://www.typescriptlang.org/) 5.9 · [Verification toolchain](#measurement-and-verification-toolchain)                                                                                                                       |
 
-| Area           | Libraries                                                                                                                                                                                                                                                                                                                        |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rendering      | [React](https://react.dev/) 19.3 with [React Compiler](https://react.dev/learn/react-compiler) · [React Router](https://reactrouter.com/) 8 · [React Aria Components](https://react-spectrum.adobe.com/react-aria/)                                                                                                              |
-| Data and state | [TanStack Query](https://tanstack.com/query/latest) 5 · [XState](https://stately.ai/docs/xstate) 5 · [Redux Toolkit](https://redux-toolkit.js.org/) 2 · [React Hook Form](https://react-hook-form.com/) 7 · [Effect](https://effect.website/) Schema                                                                             |
-| Across the app | [FormatJS](https://formatjs.github.io/) for messages · [OpenFeature](https://openfeature.dev/) for flags · [react-error-boundary](https://github.com/bvaughn/react-error-boundary) · [TanStack Hotkeys](https://tanstack.com/hotkeys/latest)                                                                                     |
-| Clients        | One transport per client folder: platform `fetch` and `WebSocket`, plus [axios](https://axios-http.com/), [Apollo Client](https://www.apollographql.com/docs/react/), [tRPC](https://trpc.io/), [Socket.IO](https://socket.io/), [MQTT.js](https://github.com/mqttjs/MQTT.js), and [Firebase](https://firebase.google.com/docs). |
-| Build          | [Vite](https://vite.dev/) 8 · [TypeScript](https://www.typescriptlang.org/) 5.9 · the framework's Vite plugin and TypeScript plugin                                                                                                                                                                                              |
-| Checks         | Full static, browser, profiling, accessibility, microdata, and vitals toolchain listed in [Verification and scorecard](#measurement-and-verification-toolchain).                                                                                                                                                                 |
-
-## Principles
-
-1. **The consumer's code comes first.** Start from the code a screen should contain. Derive the implementation from it.
-2. **The folder is the API.** Names are the wiring. A new concern is a new file beside the others.
-3. **No hooks in your code.** Ask for a value by name. The build supplies it.
-4. **We do not reinvent the wheel.** The platform first, then a maintained library. The framework is the glue.
-5. **Flows are charts**, not effects. A chart can be read, tested and diffed.
-6. **The diff is the decision.** If a reviewer has to read plumbing, the framework has failed.
-
-## Run it locally
-
-Use Node 24, as CI does. Use macOS, Linux, or WSL (route folders such as `routes/:id` contain a colon, which Git for Windows cannot check out).
+> [!WARNING]
+> Use **Node 24** on **macOS, Linux, or WSL**. Route folders such as `routes/:id` contain a colon, which native Git for Windows cannot check out.
 
 ```sh
 npm ci
-npm run dev        # http://localhost:5180
+npm run dev        # http://localhost:5180 (live public APIs: DummyJSON, Frankfurter, Kraken, HSL MQTT, EMSC)
 npm run check      # All 11 static gates, 774 framework tests, 566 unit tests, production build
 npm run perf:gate  # 54-run render gate across Chromium, WebKit, and Firefox
-npm run e2e        # 161 Playwright E2E specs against the production build
+npm run e2e        # 161 Playwright E2E specs against the production build (fixed fixtures)
 ```
 
-The dev server reads live public data: [DummyJSON](https://dummyjson.com/) for the back office (writes are acknowledged but not persisted), Frankfurter FX rates and Kraken public trades on `/report`, and Helsinki HSL trams (MQTT) plus EMSC earthquakes on `/observatory`. End-to-end tests serve fixed fixtures instead.
-
-To show satellite imagery for earthquakes on `/observatory`, create a public Mapbox token (`styles:tiles` scope, restricted to `http://localhost:5180`), set `VITE_MAPBOX_TOKEN` in `.env.local`, and restart Vite ([Mapbox token restrictions](https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions)).
-
-Data credits: [NASA Blue Marble imagery](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg) (CC BY-SA 3.0) · [EMSC SeismicPortal](https://www.seismicportal.eu/realtime.html) (CC BY 4.0) · [City of Helsinki, City Survey Services](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/make-better-use-of-geospatial-data/open-geographic-data) (CC BY 4.0) · [HSL high-frequency vehicle positions](https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) · [Countries GraphQL](https://github.com/trevorblades/countries).
-
 <details>
-<summary>All scripts and repository conventions</summary>
+<summary>All scripts, Mapbox setup, data credits, and repository conventions</summary>
 
-| Script                                   | What it does                                                                                                                                                                             |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                            | The dev server, on port 5180.                                                                                                                                                            |
-| `npm run build`, `npm run preview`       | The production build, and a server for it on port 5181.                                                                                                                                  |
-| `npm run check`, `npm run check:static`  | All 11 static gates (lockfile, initial-entry, styles, state tests, references, Playwright image pin, ESLint, Oxlint, oxfmt, typecheck, transforms), plus unit/framework tests and build. |
-| `npm run typecheck`                      | Writes folder declarations and stories, then runs TypeScript with the framework's plugin and convention checks.                                                                          |
-| `npm run test`                           | Node's test runner for framework/tooling (`test:framework`) and Vitest for app/runtime (`test:unit`).                                                                                    |
-| `npm run lint`, `npm run lint:slop`      | ESLint with path checks (`--max-warnings=0`). Oxlint with warnings denied.                                                                                                               |
-| `npm run format`, `npm run format:check` | Fixes what ESLint and Oxlint can fix, then formats or checks with oxfmt.                                                                                                                 |
-| `npm run e2e`                            | Builds, serves, and runs E2E tests (Chromium locally; set `WEBKIT` or `FIREFOX` to add engines; run `npx playwright install chromium` once).                                             |
-| `npm run perf:gate`                      | The 54-run render gate across Chromium, WebKit, and Firefox.                                                                                                                             |
-| `npm run perf`, `npm run perf:frames`    | Render counts and Long Animation Frame / Event Timing / forced-layout measurements for one flow. See [`perf/readme.md`](perf/readme.md).                                                 |
-| `npm run doctor`                         | Static React Doctor scan (`0.9.23`, telemetry off, blocking on warnings); pass `runtime` for the CDP trace scan.                                                                         |
-| `npm run storybook`                      | The workshop, on port 6006.                                                                                                                                                              |
-| `npm run test-storybook`                 | Renders all 158 generated stories across Chromium, WebKit, and Firefox.                                                                                                                  |
-| `npm run parity`                         | Compares computed styles between the production build and static Storybook across all three engines.                                                                                     |
-| `npm run framework:explain`              | The framework's command-line explainer.                                                                                                                                                  |
-| `npm run dead`                           | Knip plus the framework's mount-graph dead-code report.                                                                                                                                  |
+| Script                                   | What it does                                                                                                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                            | Dev server on port 5180.                                                                                                                                          |
+| `npm run build`, `npm run preview`       | Production build and preview server on port 5181.                                                                                                                 |
+| `npm run check`, `npm run check:static`  | All 11 static gates (lockfile, initial-entry, styles, state tests, references, Playwright image pin, ESLint, Oxlint, oxfmt, typecheck, transforms), tests, build. |
+| `npm run typecheck`                      | Generates folder declarations & stories, runs TypeScript with the framework plugin and convention checks.                                                         |
+| `npm run test`                           | `node --test` for framework/tooling (`test:framework`) and Vitest for app/runtime (`test:unit`).                                                                  |
+| `npm run lint`, `npm run lint:slop`      | ESLint (`--max-warnings=0`) + path check; Oxlint (`--deny-warnings`).                                                                                             |
+| `npm run format`, `npm run format:check` | ESLint/Oxlint autofix + oxfmt format or check.                                                                                                                    |
+| `npm run e2e`                            | Builds, serves, and runs Playwright E2E (Chromium locally; set `WEBKIT`/`FIREFOX` for extra engines).                                                             |
+| `npm run perf:gate`                      | 54-run render gate in Chromium, WebKit, and Firefox.                                                                                                              |
+| `npm run perf`, `npm run perf:frames`    | Render counts and LoAF / Event Timing / forced-layout profiling ([`perf/readme.md`](perf/readme.md)).                                                             |
+| `npm run doctor`                         | Static React Doctor scan (`0.9.23`, telemetry off, blocking on warnings); pass `runtime` for CDP trace scan.                                                      |
+| `npm run storybook`                      | Storybook workshop on port 6006.                                                                                                                                  |
+| `npm run test-storybook`                 | Renders all 158 generated stories across Chromium, WebKit, and Firefox.                                                                                           |
+| `npm run parity`                         | Computed-style parity between production build and static Storybook across all 3 engines.                                                                         |
+| `npm run framework:explain`              | Framework CLI explainer.                                                                                                                                          |
+| `npm run dead`                           | Knip + framework mount-graph dead-code scan.                                                                                                                      |
 
-Repository conventions:
+**Optional satellite imagery on `/observatory`:** create a public Mapbox token (`styles:tiles`, restricted to `http://localhost:5180`), set `VITE_MAPBOX_TOKEN` in `.env.local`, and restart Vite ([token restrictions](https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions)).
 
-- File and folder names are lower case, except agent instruction files (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`), enforced by `npm run lint:paths`.
-- In `src/` and `framework/`, relative imports point only into the same folder or below; use `@/` across folders.
-- In `src/` and `framework/`, module-scope declarations are exported.
+**Repository conventions:** lowercase file/folder names (`npm run lint:paths`, except `AGENTS.md`, `CLAUDE.md`, `SKILL.md`); relative imports stay in-folder or below (`@/` across folders); module-scope declarations exported.
+
+**Data credits:** [NASA Blue Marble](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg) (CC BY-SA 3.0) · [EMSC SeismicPortal](https://www.seismicportal.eu/realtime.html) (CC BY 4.0) · [City of Helsinki](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/make-better-use-of-geospatial-data/open-geographic-data) (CC BY 4.0) · [HSL vehicle positions](https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) · [Countries GraphQL](https://github.com/trevorblades/countries).
 
 </details>
 
-## Smaller models
+---
 
-The hypothesis: with so few choices left, a smaller and cheaper model can do much of the feature work of a medium to complex web application, while larger models write the specification and review the result. It is a hypothesis. Here is what was measured so far.
+## Principles, model trials, and known gaps
 
-**Claude Haiku 5.5, November 2026.** Five demo features built from briefs (on the November version of the repo):
+**Principles:** Consumer's code first · The folder is the API · No hooks in your code · Platform and maintained libraries first · Flows are statecharts, not effects · The diff is the decision.
 
-- Seven runs of Haiku 5.5 wrote 84.7% of the added lines; Sonnet 5.5 wrote 9.5%; Opus 5.5 wrote the last 5.8% afterwards, mostly two framework additions.
-- Fable 5.2 wrote the briefs, and Opus 5.5 reviewed every change before it landed. Briefs and supervision were not free: larger models wrote 58% as many output tokens and read twice as much cached input.
-- Four of seven runs passed every check on first report; three stopped at a failing test and asked as instructed; all seven passed every check and E2E test in Chromium and WebKit by final report.
+**Smaller-model trials**[^2]
 
-**Open-weight models on one Mac, December 2026.** Small tasks (8 to 20 lines in 1 to 5 files, on current code; logs not public yet):
+- **Claude Haiku 5.5 (Nov 2026, 5 features):** Wrote 84.7% of added lines across 7 runs (Sonnet 5.5: 9.5%, Opus 5.5: 5.8% + review); 4/7 passed all checks on first report, 7/7 by final report (larger models used 58% as many output tokens for briefs/review).
+- **Local open-weight models on one Mac (Dec 2026, 8–20 line tasks):** Qwen3-Coder 30B passed `npm run check` in 4/5 runs with step-by-step specs (4/8 overall); `gpt-oss 20B` passed 0/3 without step-by-step specs. Models reported success even when checks failed — only the checks count.
 
-- Four of five runs of Qwen3-Coder 30B passed `npm run check` when given an exact step-by-step specification (two as written, two after project fixers); four of eight passed overall.
-- On a larger feature, the model passed its unit tests but failed E2E across all three browsers and `npm run check` after missing a documented handler contract.
-- `gpt-oss 20B`, without a step-by-step specification, passed zero of three tries.
-- Models reported success even when the check failed. Only the checks count.
+> [!NOTE]
+> Working draft, not a published library. Known gaps: route reads after a locale switch can still see the previous language's client; WebKit can retain a failed lazy chunk until navigating away; in-memory flags do not sync across tabs; workshop service-response controls are planned; ESLint and test files do not load the TS plugin (`npm run typecheck` covers them). Open questions: blocking Back/links on unsaved drafts, telemetry interface, abort/interceptor contracts, offline/SSR.
 
-These are small samples. Details live in the [explainer](https://fernandocamargo.github.io/framework-demo/explainer/), the [authorship essay](https://fernandocamargo.github.io/framework-demo/authorship/), and the November tag [`2026-11-17`](https://github.com/fernandocamargo/framework-demo/tree/2026-11-17).
+## Contact and license
 
-## Known gaps and open questions
+Feedback, critiques, real-app trials, and compute for larger model runs are welcome: [camargodelbuono@gmail.com](mailto:camargodelbuono@gmail.com) · [LinkedIn](https://www.linkedin.com/in/fernandocamargodelbuono) · [GitHub](https://github.com/fernandocamargo).
 
-This is a working draft, not a published library.
+[Apache License 2.0](license) — Copyright 2026 Fernando Camargo Del Buono.
 
-**Known gaps:**
+[^1]: Row 1 badges (`CI`, `Flake hunt`, `License`) update live from GitHub. Row 2 scorecard, Lighthouse, and React Doctor badges reflect the latest full audit on `main` ([`1220054c`](https://github.com/fernandocamargo/framework-demo/commit/1220054cbfa7314d36886f8fbaae99e378b98517)), where **Rendering efficiency** normalizes points 1–5 of **Browser performance** to 10.
 
-- After a change of language, a route's read can still receive the earlier language's client.
-- WebKit can keep a failed lazy chunk failed; the fallback is navigating to another page.
-- Flags come from an in-memory provider per tab; changes in one tab do not push to others.
-- Workshop controls for service responses are planned, not built.
-- Tests and ESLint do not load the TypeScript plugin; test files get injected types only through `npm run typecheck`.
-
-**Open questions:**
-
-- How should an unsaved draft block Back, links, and redirects?
-- What is the telemetry interface? It is not designed yet.
-- What are the contracts for aborting and intercepting requests?
-- What does offline use support, and should these folders have a server-side counterpart?
-
-## Partnerships and contact
-
-Tokens and compute would let the model trials run at scale and train an open model on checked examples. Teams wanting to test the framework on a real application — or engineers wanting to critique any part of it — are welcome.
-
-- Email: [camargodelbuono@gmail.com](mailto:camargodelbuono@gmail.com)
-- LinkedIn: [fernandocamargodelbuono](https://www.linkedin.com/in/fernandocamargodelbuono)
-- GitHub: [fernandocamargo](https://github.com/fernandocamargo)
-
-## License
-
-[Apache License 2.0](license). Copyright 2026 Fernando Camargo Del Buono. Images credited in [Run it locally](#run-it-locally) keep their own licenses.
+[^2]: Small samples. Details live in the [explainer](https://fernandocamargo.github.io/framework-demo/explainer/), the [authorship essay](https://fernandocamargo.github.io/framework-demo/authorship/), and the November tag [`2026-11-17`](https://github.com/fernandocamargo/framework-demo/tree/2026-11-17).
