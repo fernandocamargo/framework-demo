@@ -42,6 +42,7 @@ export function verify() {
     { ...trade, id: 11 },
     { ...trade, id: 12 },
   ]);
+
   expect(afterTwo.map(idOf)).toEqual([9, 8, 7, 6, 5, 12, 11, 10]);
 }
 

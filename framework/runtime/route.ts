@@ -57,8 +57,9 @@ export const sameMatch = (
 ) => {
   const next = right[index];
 
+  if (!next) return false;
+
   return (
-    Boolean(next) &&
     previous.route.id === next.route.id &&
     previous.pathname === next.pathname &&
     sameEntries(previous.params, next.params)

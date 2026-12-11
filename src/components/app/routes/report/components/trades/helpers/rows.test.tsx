@@ -55,13 +55,10 @@ export async function check() {
         String(nextTrade?.id),
       );
 
-      if (nextTrade?.id === previousTrade?.id) {
-        // Surviving trades stay in their exact slot with the exact same DOM node.
-        expect(row).toBe(previousRows[index]);
-      } else {
-        // New trades replace evicted oldest slots with a fresh keyed row node.
-        expect(row).not.toBe(previousRows[index]);
-      }
+      // Surviving trades keep their exact DOM node and slot; evicted slots mount a fresh keyed row.
+      expect(row === previousRows[index]).toBe(
+        nextTrade?.id === previousTrade?.id,
+      );
     }
 
     state.rows = updatedRows;
