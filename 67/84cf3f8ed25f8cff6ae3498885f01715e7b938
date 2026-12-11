@@ -1,0 +1,16 @@
+perf/gate.mjs
+  h_c82b19fdcb9818 10,138-145
+perf/totals.test.mjs
+  h_c82b19fdcb9818 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6784cf3f8ed25f8cff6ae3498885f01715e7b938",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
