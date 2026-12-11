@@ -1,7 +1,8 @@
 // HTTP retry and response validation against fixed responses, without a network.
 
-import { createHttp, send } from "./index";
+import { createHttp } from "./index";
 import type { Wire } from "./types.ts";
+import { send } from "./wire";
 
 export const isText = (value: unknown): value is string =>
   typeof value === "string";

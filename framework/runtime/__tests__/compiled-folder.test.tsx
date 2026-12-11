@@ -226,6 +226,7 @@ function compile(
     ["test:spies", { __esModule: true, default: { services } }],
     [path.join(runtime, "clients.ts"), clientsRuntime],
     [path.join(runtime, "activity.ts"), activity],
+    [path.join(runtime, "activity-hook.ts"), activity],
     [path.join(runtime, "errors.ts"), errors],
     [path.join(runtime, "i18n.ts"), messages],
     [path.join(runtime, "statechart.ts"), statechart],

@@ -34,7 +34,11 @@ import { markFailure, PART, partOf } from "#framework/runtime/errors";
 import { Failure } from "#framework/runtime/failure";
 import { provide as provideLoader } from "#framework/runtime/loader";
 import { queries } from "#framework/runtime/queries";
-import { useFailure } from "#framework/runtime/route";
+import {
+  matchRoute,
+  registerPreload,
+  useFailure,
+} from "#framework/runtime/route";
 import { ignore, subscribe } from "#framework/runtime/snapshot";
 
 export const load = vi.fn<() => Promise<string>>();
@@ -64,6 +68,7 @@ export type Provided = {
 
 export const requireProvider = (source: string) => {
   switch (source) {
+    case "/framework/runtime/activity-hook.ts":
     case "/framework/runtime/activity.ts":
       return { ignore: ignoreActivity, subscribe: subscribeActivity };
     case "/framework/runtime/boundary.tsx":
@@ -79,7 +84,7 @@ export const requireProvider = (source: string) => {
     case "/framework/runtime/queries.ts":
       return { queries };
     case "/framework/runtime/route.ts":
-      return { useFailure };
+      return { matchRoute, registerPreload, useFailure };
     case "/framework/runtime/session.ts":
       return { Session: pass };
     case "/framework/runtime/snapshot.ts":

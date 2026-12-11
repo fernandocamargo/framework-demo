@@ -54,6 +54,10 @@ import type { Clients as ReactClients } from "./clients";
 import type { RAW_ROUTER } from "./constants";
 import type { persist } from "./session.ts";
 
+export type RoutePreloader = {
+  run?: () => Promise<void>;
+};
+
 export type {
   RouteHooks,
   Router,

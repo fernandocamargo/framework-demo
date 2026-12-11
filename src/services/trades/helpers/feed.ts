@@ -95,7 +95,7 @@ export const collect = (previous: Trade[], incoming: Trade[]): Trade[] => {
   return [...slotted, ...arrivals].slice(0, TRADE_LIMIT);
 };
 
-export const watch = (
+export const stream = (
   subscribe: (receive: (text: string) => void) => () => void,
 ) =>
   fromEventPattern<string>(subscribe, stop).pipe(
@@ -104,5 +104,8 @@ export const watch = (
     map(flatten),
     filter(hasItems),
     scan(collect, []),
-    startWith([]),
   );
+
+export const watch = (
+  subscribe: (receive: (text: string) => void) => () => void,
+) => stream(subscribe).pipe(startWith([]));

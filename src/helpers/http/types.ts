@@ -4,3 +4,36 @@ export type RequestOptions = {
   query?: Record<string, number | string | undefined>;
   signal?: AbortSignal;
 };
+
+export type ClientOptions = {
+  authenticate?: boolean;
+  backoff?: number;
+  baseUrl: string;
+  lab?: boolean;
+  random?: () => number;
+  wire: Wire;
+};
+
+export type HttpClient = {
+  delete: <Value>(
+    path: string,
+    accepts: (body: unknown) => body is Value,
+    options?: RequestOptions,
+  ) => Promise<Value>;
+  get: <Value>(
+    path: string,
+    accepts: (body: unknown) => body is Value,
+    options?: RequestOptions,
+  ) => Promise<Value>;
+  patch: <Value, Body>(
+    path: string,
+    changes: Body,
+    accepts: (body: unknown) => body is Value,
+    options?: RequestOptions,
+  ) => Promise<Value>;
+  post: <Body>(path: string, body: Body) => Promise<void>;
+};
+
+export type HttpSlot = {
+  client?: Promise<HttpClient>;
+};

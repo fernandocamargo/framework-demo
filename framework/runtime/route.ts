@@ -15,6 +15,7 @@ import { queries } from "./queries";
 import type {
   GatedRouter,
   GatedState,
+  RoutePreloader,
   RouterState,
   RouterSubscribeOptions,
   RouterSubscriber,
@@ -228,6 +229,31 @@ export const retry = async (
     replace: true,
     state: location.state,
   });
+};
+
+export const preloader: RoutePreloader = {};
+
+export const registerPreload = (run: () => Promise<void>) => {
+  preloader.run = run;
+};
+
+export const prepareRoute = () => preloader.run?.() ?? Promise.resolve();
+
+export const stripSlashes = (value: string) =>
+  value.replaceAll(/^\/+|\/+$/gu, "");
+
+export const matchRoute = (base: string, pathname: string, name: string) => {
+  const prefix = stripSlashes(base);
+  const current = stripSlashes(pathname);
+
+  const relative =
+    prefix && current.startsWith(`${prefix}/`)
+      ? current.slice(prefix.length + 1)
+      : current === prefix
+        ? ""
+        : current;
+
+  return relative === stripSlashes(name);
 };
 
 export const useFailure = (_folder?: string) => {

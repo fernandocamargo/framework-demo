@@ -7,7 +7,7 @@
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
-export { whenIdle } from "./activity";
+export { wait as whenIdle } from "./activity-hook";
 
 export { SOURCE_LOCALE } from "./constants";
 
@@ -33,6 +33,8 @@ export type {
 export type { I18n, Intl, Message } from "./i18n-types";
 
 export { identify, queries } from "./queries";
+
+export { prepareRoute } from "./route";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";
 
