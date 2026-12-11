@@ -1130,29 +1130,6 @@ export type GatedRouter = SnapshotRouter & {
   readonly [RAW_ROUTER]?: SnapshotRouter;
 };
 
-export type IdleState = {
-  busy: boolean;
-  done: boolean;
-  token: number;
-};
-
-export type DisclosureState = {
-  collapse: () => void;
-  expand: () => void;
-  isExpanded: boolean;
-  setExpanded: (isExpanded: boolean) => void;
-  toggle: () => void;
-};
-
-export type DisclosureProps = {
-  children: (props: {
-    isExpanded: boolean;
-    state: DisclosureState;
-  }) => ReactNode;
-  className?: string;
-  onExpandedChange?: (isExpanded: boolean) => void;
-};
-
 export type ToastItem = Parameters<
   Exclude<ToastRegionProps<Error>["children"], ReactNode>
 >[0];

@@ -261,7 +261,7 @@ export default () => css`
   :where(
       footer > :last-child:not([form]),
       [role] > menu > li:last-child:not(:only-child) > *
-    ):where(.react-aria-Button, .react-aria-Link)[data-hovered] {
+    ):where(.react-aria-Button, .react-aria-Link):is(:hover, [data-hovered]) {
     background: var(--sheet);
     color: var(--ink);
   }

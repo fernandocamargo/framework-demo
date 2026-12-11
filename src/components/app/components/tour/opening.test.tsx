@@ -93,9 +93,14 @@ export async function verifyOpening() {
   );
 
   const launcher = await screen.findByRole("button", { name: "Take the tour" });
+  const panelId = launcher.getAttribute("aria-controls");
+  expect(panelId).toBeTruthy();
   expect(load).not.toHaveBeenCalled();
   await act(async () => launcher.focus());
   await act(async () => fireEvent.click(launcher));
+
+  const disclosurePanel = panelId ? document.getElementById(panelId) : null;
+  expect(disclosurePanel?.getAttribute("role")).toBe("group");
 
   expect(await screen.findByRole("status")).toHaveProperty(
     "textContent",

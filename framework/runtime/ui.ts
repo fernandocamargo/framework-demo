@@ -13,8 +13,6 @@ export const load = () => import("./dialog");
 
 export const DialogScope = lazy(load);
 
-export { default as Disclosure } from "./disclosure";
-
 export { default as PopoverBody } from "./popover";
 
 export { default as ShortcutScope } from "./shortcut-scope";

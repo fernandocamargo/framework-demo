@@ -1,6 +1,5 @@
 import { lazy } from "react";
-
-import { Disclosure } from "framework/ui";
+import { Disclosure } from "react-aria-components";
 
 import { render } from "./helpers/content";
 import { count } from "./helpers/faults";
