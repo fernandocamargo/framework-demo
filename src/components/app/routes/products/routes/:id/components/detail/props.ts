@@ -8,19 +8,17 @@ import {
 } from "@/components/app/routes/stock/helpers/format";
 
 export default ({
-  intl: { formatNumber },
-  routes: {
-    data: {
-      brand = "",
-      category,
-      description,
-      images,
-      price,
-      stock,
-      thumbnail,
-      title,
-    },
+  data: {
+    brand = "",
+    category,
+    description,
+    images,
+    price,
+    stock,
+    thumbnail,
+    title,
   },
+  intl: { formatNumber },
 }) => ({
   brand,
   category: format(category),

@@ -206,7 +206,7 @@ export const transform = (options: Options, code: string, id: string) => {
 
   if (layer === "handlers")
     program.body.forEach(
-      expose.bind(undefined, edits, topLevelNames(code, file)),
+      expose.bind(undefined, edits, topLevelNames(code, file), false),
     );
 
   return {

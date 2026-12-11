@@ -44,8 +44,9 @@ export function verifyFactory() {
       )
       .join("\n");
 
+    expect(code).toContain("const formRead_product = useFormData(FormData);");
     expect(code).toContain("initializeForm(formDefaults_product");
-    expect(code).toContain("data: useFormData(FormData)");
+    expect(code).toContain("data: formRead_product");
     expect(code).toContain("defaultValues: formValues_product");
     expect(code).toContain("formValues_product");
     expect(result.values).toHaveLength(1);

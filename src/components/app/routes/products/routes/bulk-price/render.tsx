@@ -32,18 +32,7 @@ export default ({
       },
     },
   },
-  handlers: {
-    apply,
-    back,
-    category,
-    close,
-    confirm,
-    next,
-    preview: previewRule,
-    retry,
-    retryFailed,
-    submit,
-  },
+  handlers: { category, preview: previewRule, submit },
   i18n: {
     back: backLabel,
     choose: {
@@ -96,6 +85,7 @@ export default ({
       results,
       values,
     },
+    events: { apply, back, close, confirm, next, retry, retryFailed },
     loadingProducts,
     previewing,
     settingRule,

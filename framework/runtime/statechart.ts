@@ -326,6 +326,26 @@ export const collectFlags = (root: AnyStateNode): Flags => [
   ...new Set(listTags(root)),
 ];
 
+export const isAuthoredEvent = (name: string) => !name.startsWith("xstate.");
+
+/** The authored event names a state and every state below it listen for. */
+export const listEvents = (node: AnyStateNode): readonly string[] => [
+  ...Object.keys(node.on).filter(isAuthoredEvent),
+  ...Object.values(node.states).flatMap(listEvents),
+];
+
+/** Every authored event name handled by the chart, each once. */
+export const collectEvents = (root: AnyStateNode): Flags => [
+  ...new Set(listEvents(root)),
+];
+
+export const bindEvent = (actor: AnyActorRef, type: string) =>
+  [type, actor.send.bind(actor, { type })] as const;
+
+/** Stable bound dispatchers for zero-payload chart events. */
+export const bindEvents = (names: Flags, actor: AnyActorRef) =>
+  Object.fromEntries(names.map(bindEvent.bind(undefined, actor)));
+
 /** Where the tab keeps a flow: one entry per folder and version of its `state.ts`. */
 export const keyOf = (id: string, version: string) =>
   `framework:state:${id}:${version}`;
@@ -422,6 +442,7 @@ export const build = <
   const key = keyOf(id, version);
 
   return {
+    events: collectEvents(machine.root),
     flags: collectFlags(machine.root),
     key,
     latest,
@@ -448,9 +469,11 @@ export const present = <Context>(
   context: Context,
   actor: AnyActorRef,
   flags: Readonly<Record<string, boolean>>,
+  events: Readonly<Record<string, () => void>> = bindEvents([], actor),
 ) => ({
   ...flags,
   context,
+  events,
   // XState binds an actor's `send` to it.
   send: actor.send,
 });
@@ -573,9 +596,12 @@ export function useStatechart<
     shallowEqual,
   );
 
+  const initEvents = bindEvents.bind(undefined, built.events, actor);
+  const [events] = useState(initEvents);
+
   // A failure no transition handles reaches the folder's error layer: `useSelector` throws a failed
   // actor's error before it selects.
-  return present(context, actor, flags);
+  return present(context, actor, flags, events);
 }
 
 export const capture = (actor: AnyActorRef, router?: Router) =>

@@ -244,6 +244,11 @@ export type ReadResult<Module extends { default: unknown }> = Module extends {
   ? Selected
   : ReadValue<Created<Module["default"]>>;
 
+/** A folder's own default read result, exposed directly as top-level `data`. */
+export type OwnData<Module = undefined> = Module extends { default: unknown }
+  ? { data: ReadResult<Module> }
+  : unknown;
+
 /** The default read's result and React Router's hook values. */
 export type RouteProps<
   Module = undefined,
@@ -356,7 +361,27 @@ export type SentEvent<
   Events = undefined,
 > = Received<Events, EventNames<ReturnType<Module["default"]>>>;
 
-/** What the render receives as `state`: one boolean per state, the context, and `send`. */
+/** Events whose payload carries no required keys, callable directly without `{ type }`. */
+export type ZeroPayloadEventNames<
+  Module extends { default: (...args: never[]) => object },
+  Events = undefined,
+> = {
+  [Name in EventNames<ReturnType<Module["default"]>>]: Name extends keyof Events
+    ? Record<never, never> extends Events[Name]
+      ? Name
+      : never
+    : Name;
+}[EventNames<ReturnType<Module["default"]>>];
+
+/** Bound zero-argument dispatchers for every event that carries no required payload. */
+export type BoundEvents<
+  Module extends { default: (...args: never[]) => object },
+  Events = undefined,
+> = {
+  readonly [Name in ZeroPayloadEventNames<Module, Events>]: () => void;
+};
+
+/** What the render receives as `state`: one boolean per state, the context, bound zero-payload `events`, and `send`. */
 export type StateProps<
   Module extends { default: (...args: never[]) => object },
   Events = undefined,
@@ -368,6 +393,7 @@ export type StateProps<
   }
     ? Selected
     : StateContext<Module>;
+  events: BoundEvents<Module, Events>;
   send: (event: SentEvent<Module, Events>) => void;
 };
 

@@ -3,6 +3,7 @@ import { createActor, waitFor } from "xstate";
 
 import { queries } from "#framework/runtime/queries";
 import {
+  bindEvents,
   build,
   follow,
   present,
@@ -351,4 +352,37 @@ export function verifyLiveInputs() {
 test(
   "guards read updated acl, flags, and props without recreating the actor",
   verifyLiveInputs,
+);
+
+export function verifyBoundEvents() {
+  const built = build(
+    { id: "bound-events", services: {}, states: describeStates, version: "1" },
+    {},
+  );
+
+  const actor = createActor(built.machine, { input: {} }).start();
+
+  try {
+    expect(built.events).toEqual(["next", "finish"]);
+    const events = bindEvents(built.events, actor);
+
+    const view = present(
+      actor.getSnapshot().context,
+      actor,
+      selectFlags(built.flags, actor.getSnapshot()),
+      events,
+    );
+
+    view.events.next?.();
+    expect(actor.getSnapshot().value).toEqual({ second: "waiting" });
+    view.events.finish?.();
+    expect(actor.getSnapshot().value).toEqual({ second: "done" });
+  } finally {
+    actor.stop();
+  }
+}
+
+test(
+  "bound state.events dispatch zero-payload transitions directly",
+  verifyBoundEvents,
 );

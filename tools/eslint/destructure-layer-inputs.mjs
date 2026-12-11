@@ -140,7 +140,9 @@ export const isIndependent = (segments) => {
     (field === "handlers" && below.length === 1) ||
     (field === "i18n" && !needsReceiver(below.at(-1))) ||
     (field === "intl" && below.length === 1 && /^format[A-Z]/.test(below[0])) ||
-    (field === "state" && below.join(".") === "send")
+    (field === "state" &&
+      (below.join(".") === "send" ||
+        (below[0] === "events" && below.length === 2)))
   );
 };
 

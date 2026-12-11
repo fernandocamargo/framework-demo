@@ -54,13 +54,28 @@ export const prepare = (
       ]
     : [];
 
-  if (forms.some(hasFactory))
+  if (forms.some(hasFactory)) {
+    const features = folders.featuresOf(options.root, dir);
+
+    const ownContext =
+      features.async.callable &&
+      path.basename(path.dirname(dir)) !== "routes" &&
+      features.async.file;
+
     setup.push(
       importStatement("react", { named: [["use", alias("useFormData")]] }),
-      importStatement(path.join(path.dirname(options.runtime), "route.ts"), {
-        named: [["RouteData", alias("FormData")]],
-      }),
+      ownContext
+        ? importStatement(ownContext, {
+            named: [["framework:data", alias("FormData")]],
+          })
+        : importStatement(
+            path.join(path.dirname(options.runtime), "route.ts"),
+            {
+              named: [["RouteData", alias("FormData")]],
+            },
+          ),
     );
+  }
 
   const body: ts.Statement[] = [];
   const entries: ts.PropertyAssignment[] = [];
@@ -93,7 +108,13 @@ export const prepare = (
       );
 
     if (factory) {
+      const readData = alias(`formRead_${name}`);
+
       body.push(
+        constant(
+          readData,
+          call(identifier(alias("useFormData")), identifier(alias("FormData"))),
+        ),
         constant(
           values,
           call(
@@ -103,17 +124,10 @@ export const prepare = (
               ts.factory.createSpreadAssignment(
                 identifier(alias("incomingProps")),
               ),
+              assignment("data", identifier(readData)),
               assignment(
                 "routes",
-                object([
-                  assignment(
-                    "data",
-                    call(
-                      identifier(alias("useFormData")),
-                      identifier(alias("FormData")),
-                    ),
-                  ),
-                ]),
+                object([assignment("data", identifier(readData))]),
               ),
             ]),
           ),

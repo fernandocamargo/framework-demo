@@ -40,23 +40,32 @@ export const find = (callable: Callable) =>
     ?.properties.filter(isProperty)
     .find(hasKey.bind(undefined, "routes"));
 
+export const findData = (callable: Callable) =>
+  patternOf(callable)
+    ?.properties.filter(isProperty)
+    .find(hasKey.bind(undefined, "data"));
+
 export const collect = (callable: Callable) =>
   readNames(patternOf(callable) ?? null);
 
-export const reads = (declaration: ESTree.VariableDeclarator) =>
+export const reads = (
+  ownsData: boolean,
+  declaration: ESTree.VariableDeclarator,
+) =>
   declaration.init?.type === "ArrowFunctionExpression" &&
-  followsHooks(declaration.init);
+  followsHooks(ownsData, declaration.init);
 
 /** Keep handler exports stable while React sees the factories that read context as hooks. */
 export const expose = (
   edits: MagicString,
   names: readonly string[],
+  ownsData: boolean,
   statement: ESTree.Program["body"][number],
 ) => {
   const declarations = readDeclarations(statement);
 
   if (
-    !declarations.some(reads) ||
+    !declarations.some(reads.bind(undefined, ownsData)) ||
     statement.type !== "ExportNamedDeclaration" ||
     !statement.declaration
   )
@@ -97,23 +106,35 @@ export const isProgrammaticKey = (key: false | string): key is string =>
   typeof key === "string" && isProgrammatic(key);
 
 /** The route inputs selected before the emitter allocates local names. */
-export const describe = (available: readonly string[], callable: Callable) => {
+export const describe = (
+  available: readonly string[],
+  callable: Callable,
+  ownsData = false,
+) => {
   const pattern = patternOf(callable);
   const marker = find(callable);
+  const dataMarker = ownsData ? findData(callable) : undefined;
+
+  const routeKeys = !marker
+    ? []
+    : marker.value.type === "ObjectPattern"
+      ? marker.value.properties
+          .filter(isProperty)
+          .map(keyOf)
+          .flatMap(select.bind(undefined, available))
+      : available;
 
   return {
-    keys: !marker
-      ? []
-      : marker.value.type === "ObjectPattern"
-        ? marker.value.properties
-            .filter(isProperty)
-            .map(keyOf)
-            .flatMap(select.bind(undefined, available))
-        : available,
+    dataMarker,
+    keys: [...new Set([...routeKeys, ...(dataMarker ? ["data"] : [])])],
     marker,
-    markers: pattern?.properties.filter(isAddress) ?? [],
+    markers: [
+      ...(pattern?.properties.filter(isAddress) ?? []),
+      ...(dataMarker ? [dataMarker] : []),
+    ],
     parameters: readAddress(pattern, "params"),
     pattern,
+    routeKeys,
     search: readAddress(pattern, "search"),
   };
 };
@@ -148,12 +169,19 @@ export const rewrite = (
   names: readonly string[],
   layer: string,
   start: number,
+  ownsData: boolean,
   callable: Callable,
 ) => {
-  const { keys, marker, markers, parameters, pattern, search } = describe(
-    available,
-    callable,
-  );
+  const {
+    dataMarker,
+    keys,
+    marker,
+    markers,
+    parameters,
+    pattern,
+    routeKeys,
+    search,
+  } = describe(available, callable, ownsData);
 
   if (!pattern || !markers.length || !callable.body) return false;
 
@@ -189,13 +217,14 @@ export const rewrite = (
   ];
 
   const values = [
-    ...(keys.includes("data") ? [`data: ${use}(${context})`] : []),
-    ...(keys.includes("outlet") ? [`outlet: ${outlet}`] : []),
-    ...keys.filter(isProgrammatic).map(invoke.bind(undefined, names)),
+    ...(routeKeys.includes("data") ? [`data: ${use}(${context})`] : []),
+    ...(routeKeys.includes("outlet") ? [`outlet: ${outlet}`] : []),
+    ...routeKeys.filter(isProgrammatic).map(invoke.bind(undefined, names)),
   ];
 
   const injection = [
     ...address,
+    ...(dataMarker ? [`data: ${use}(${context})`] : []),
     ...(marker ? [`routes: { ${values.join(", ")} }`] : []),
   ];
 
@@ -255,13 +284,22 @@ export const transform = (options: Options, code: string, id: string) => {
     !["error", "handlers", "placeholder", "props", "render", "state"].includes(
       layer,
     ) ||
-    !folders.isComponentFolder(options.root, directory) ||
-    !(
-      code.includes("routes") ||
-      code.includes("search") ||
-      code.includes("params")
-    )
+    !folders.isComponentFolder(options.root, directory)
   )
+    return null;
+
+  const features = folders.featuresOf(options.root, directory);
+
+  const ownsData = Boolean(
+    features.async.callable && !["error", "placeholder"].includes(layer),
+  );
+
+  if (!(
+    code.includes("routes") ||
+    code.includes("search") ||
+    code.includes("params") ||
+    (ownsData && code.includes("data"))
+  ))
     return null;
 
   const source = typescript.createSourceFile(
@@ -300,8 +338,6 @@ export const transform = (options: Options, code: string, id: string) => {
 
   const outlet = `${create}(${outletComponent})`;
 
-  const features = folders.featuresOf(options.root, directory);
-
   const selected = available(options.root, file);
 
   const changed = callables.map(
@@ -316,13 +352,14 @@ export const transform = (options: Options, code: string, id: string) => {
       names,
       layer,
       program.body.find(isDefaultExport)?.start ?? 0,
+      ownsData,
     ),
   );
 
   if (!changed.some(Boolean)) return null;
 
   if (layer === "handlers")
-    program.body.forEach(expose.bind(undefined, edits, names));
+    program.body.forEach(expose.bind(undefined, edits, names, ownsData));
 
   const hooks = [...new Set(changed.flat().filter(isProgrammaticKey))];
 

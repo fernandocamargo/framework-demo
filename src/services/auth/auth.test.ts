@@ -6,7 +6,7 @@ import type { Wire } from "@/helpers/http/types";
 import type { Profile } from "@/services/auth/types";
 import { read as readLab, restore } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
-import { session } from "framework";
+import { session } from "framework/session";
 import {
   loadAccess,
   make,

@@ -13,7 +13,7 @@ export const observe = (form: Props["field"]["form"], callback: () => void) =>
 
 export const describe = (): Props => {
   const form = createFormControl<Values, unknown, Changes>({
-    defaultValues: defaults({ routes: { data: { category: "lighting" } } }),
+    defaultValues: defaults({ data: { category: "lighting" } }),
   });
 
   return {

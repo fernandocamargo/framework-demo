@@ -42,7 +42,7 @@ export default defineConfig({
             {
               name: "core",
               priority: 2,
-              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery)|react-aria[\\/]dist[\\/]private[\\/](?:ssr[\\/]SSRProvider|i18n[\\/](?:I18nProvider|useDefaultLocale|utils))\.mjs$|effect[\\/]dist[\\/](?:Predicate|Function|Pipeable)\.js$)|framework[\\/]runtime[\\/](?:activity|boundary|commands|constants|disclosure|errors|field-error|handlers|i18n|interim|loader|operations|platform|popover|prefetch|queries|route|session|shortcut-scope|style|toasts|writes)\.[jt]sx?$|src[\\/]helpers[\\/]http[\\/])/,
+              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery)|react-aria[\\/]dist[\\/]private[\\/](?:ssr[\\/]SSRProvider|i18n[\\/](?:I18nProvider|useDefaultLocale|utils))\.mjs$|effect[\\/]dist[\\/](?:Predicate|Function|Pipeable)\.js$)|framework[\\/]runtime[\\/](?:activity|boundary|commands|constants|disclosure|errors|field-error|handlers|i18n|index|interim|loader|operations|platform|popover|prefetch|queries|route|session|shortcut-scope|style|toasts|ui|writes)\.[jt]sx?$|src[\\/]helpers[\\/]http[\\/])/,
             },
           ],
         },
@@ -89,10 +89,24 @@ export default defineConfig({
         ),
       },
       {
+        find: "framework/session",
+        replacement: path.resolve(
+          import.meta.dirname,
+          "framework/runtime/session.ts",
+        ),
+      },
+      {
         find: "framework/testing",
         replacement: path.resolve(
           import.meta.dirname,
           "framework/runtime/testing.ts",
+        ),
+      },
+      {
+        find: "framework/ui",
+        replacement: path.resolve(
+          import.meta.dirname,
+          "framework/runtime/ui.ts",
         ),
       },
       { find: "framework", replacement: runtime },

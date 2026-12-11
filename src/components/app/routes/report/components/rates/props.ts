@@ -5,12 +5,10 @@ import { describe, describeMove, gained, percent } from "./helpers/quotes";
 import { summarize } from "./helpers/summary";
 
 export default ({
+  data: { places, rates },
   description,
   intl: { formatDate, formatDisplayName, formatList, formatNumber, locale },
   rateSource,
-  routes: {
-    data: { places, rates },
-  },
 }) => {
   const { asOf, days, moves, rows } = summarize(rates);
   const lead = moves[0];

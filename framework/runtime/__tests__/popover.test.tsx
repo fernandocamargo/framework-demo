@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 import { Interim } from "#framework/runtime/interim";
-import { PopoverBody } from "framework";
+import { PopoverBody } from "framework/ui";
 
 afterEach(cleanup);
 

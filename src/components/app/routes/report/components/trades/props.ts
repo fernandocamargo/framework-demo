@@ -1,1 +1,1 @@
-export default ({ routes: { data: feed } }) => ({ feed });
+export default ({ data: feed }) => ({ feed });

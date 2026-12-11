@@ -31,7 +31,9 @@
       "#environment": ["./.framework-types/environment.d.ts"],
       "framework": ["./framework/runtime"],
       "framework/flags": ["./framework/runtime/snapshot-flags"],
+      "framework/session": ["./framework/runtime/session"],
       "framework/testing": ["./framework/runtime/testing"],
+      "framework/ui": ["./framework/runtime/ui"],
       "@/*": ["./src/*", "./.framework-types/src/*"]
     },
     "plugins": [{ "name": "framework-typescript-plugin", "root": "./src" }]

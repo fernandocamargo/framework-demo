@@ -1,4 +1,4 @@
-import type { Command } from "framework";
+import type { Command } from "framework/ui";
 
 export type Props = {
   available: string;

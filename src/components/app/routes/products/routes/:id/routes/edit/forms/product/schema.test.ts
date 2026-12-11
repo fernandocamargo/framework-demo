@@ -52,13 +52,13 @@ export function verifySeeding() {
   const product = products[0];
 
   if (!product) throw new Error("Missing fixture.");
-  expect(seed({ routes: { data: { ...product, images: [] } } })).toMatchObject({
+  expect(seed({ data: { ...product, images: [] } })).toMatchObject({
     brand: "North",
     price: "30",
     stock: "0",
     title: product.title,
   });
-  expect(seed({ routes: { data: {} } })).toMatchObject({
+  expect(seed({ data: {} })).toMatchObject({
     price: "",
     stock: "0",
     title: "",

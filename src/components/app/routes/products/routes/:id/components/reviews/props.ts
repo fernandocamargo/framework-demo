@@ -1,4 +1,4 @@
 import { create } from "./helpers/reviews";
 
-export default ({ intl: { formatDate }, routes: { data: reviews } }) =>
+export default ({ data: reviews, intl: { formatDate } }) =>
   create(formatDate, reviews);

@@ -882,3 +882,95 @@ test(
   "FieldError rejects unknown issue keys against form schema message annotations",
   verifyFieldErrorIssues,
 );
+
+const verifyOwnDataAndBoundEvents = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-data-events-"));
+  const component = path.join(cwd, "src/components/panel");
+  const child = path.join(component, "components/chart");
+  const types = path.join(__dirname, "../runtime/types.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(child, { recursive: true });
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(types)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "preserve",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(component, "async.ts"),
+    "export default async () => ({ count: 42 });\n",
+  );
+  writeFileSync(
+    path.join(component, "props.ts"),
+    "export default ({ data: { count } }) => ({ doubled: count * 2 });\n",
+  );
+  writeFileSync(
+    path.join(component, "types.ts"),
+    "export type Events = { close: object; rename: { label: string } };\n",
+  );
+  writeFileSync(
+    path.join(component, "state.ts"),
+    'export default () => ({ open: { on: { close: "closed", rename: "open" } }, closed: {} });\n',
+  );
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default ({ doubled, state: { events: { close } } }) => { close(); return String(doubled); };\n",
+  );
+  writeFileSync(
+    path.join(child, "types.ts"),
+    "export type Props = { data: string };\n",
+  );
+  writeFileSync(
+    path.join(child, "render.tsx"),
+    "export default ({ data }) => data.toUpperCase();\n",
+  );
+
+  const check = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(__dirname, "check.cjs"), "-p", cwd],
+      { encoding: "utf8" },
+    );
+
+  const valid = check();
+
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default ({ state: { events: { rename } } }) => { rename(); return ''; };\n",
+  );
+
+  const rejectsPayloadEvent = check();
+
+  assert.notEqual(rejectsPayloadEvent.status, 0);
+  assert.match(
+    rejectsPayloadEvent.stdout + rejectsPayloadEvent.stderr,
+    /rename/,
+  );
+};
+
+module.exports.verifyOwnDataAndBoundEvents = verifyOwnDataAndBoundEvents;
+
+test(
+  "own async reads expose top-level data without shadowing children, and state.events exposes only zero-payload events",
+  verifyOwnDataAndBoundEvents,
+);

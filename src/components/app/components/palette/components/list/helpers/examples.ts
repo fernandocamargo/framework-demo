@@ -1,4 +1,4 @@
-import type { Command } from "framework";
+import type { Command } from "framework/ui";
 
 export const commands: Command[] = [
   { available: true, id: "next", keys: "]", label: "Next page" },

@@ -1,10 +1,10 @@
 import { describe } from "./helpers/categories";
 
 export default ({
+  data: categories,
   filter,
   filters,
   query,
-  routes: { data: categories },
   summary,
   title,
   total,

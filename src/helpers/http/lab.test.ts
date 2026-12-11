@@ -1,7 +1,7 @@
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
 import type { Settings } from "@/store/slices/lab/types";
-import { session } from "framework";
+import { session } from "framework/session";
 
 import { createHttp } from "./index";
 import type { Wire } from "./types";

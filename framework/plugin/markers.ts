@@ -21,6 +21,7 @@
 // Nothing called `environment` or `session` exists at runtime.
 
 import MagicString from "magic-string";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ESTree, Plugin } from "vite";
 import { parseAst } from "vite";
@@ -32,6 +33,7 @@ import folders from "#framework/shared/folders.cjs";
 import {
   readDefault as defaultOf,
   read as exported,
+  hasDefaultExport,
   isDefaultExport as isDefault,
   readDeclarations,
   reserve,
@@ -358,19 +360,41 @@ export const isClient = (root: string, file: string) =>
 export const isHook = (code: string, id: string) =>
   parse(code, id).body.flatMap(defaultOf).some(hasMarkers);
 
+export const hasOwnRead = (file: string) => {
+  const dir =
+    folders.stripExtension(path.basename(file)) === "index"
+      ? path.dirname(path.dirname(file))
+      : path.dirname(file);
+
+  const asyncFile = folders.findLayer(dir, "async");
+
+  return Boolean(
+    asyncFile && hasDefaultExport(readFileSync(asyncFile, "utf8"), asyncFile),
+  );
+};
+
 export const followsAddress = (fn: Callable) =>
   patternOf(fn)?.properties.some(isAddress) ?? false;
 
 export const isAddress = (member: Member) =>
   ["params", "routes", "search"].includes(keyOf(member) ?? "");
 
-export const followsHooks = (fn: Callable) =>
-  followsAddress(fn) || (patternOf(fn)?.properties.some(hasFlag) ?? false);
+export const isOwnData = (member: Member) => keyOf(member) === "data";
+
+export const followsData = (fn: Callable) =>
+  patternOf(fn)?.properties.some(isOwnData) ?? false;
+
+export const followsHooks = (ownsData: boolean, fn: Callable) =>
+  followsAddress(fn) ||
+  (ownsData && followsData(fn)) ||
+  (patternOf(fn)?.properties.some(hasFlag) ?? false);
 
 export const hasFlag = (member: Member) => keyOf(member) === "flags";
 
 export const isRouteHook = (code: string, file: string) =>
-  parse(code, file).body.flatMap(defaultOf).some(followsHooks);
+  parse(code, file)
+    .body.flatMap(defaultOf)
+    .some(followsHooks.bind(undefined, hasOwnRead(file)));
 
 export const hasMarkers = (fn: Callable) => {
   const { environment, session: marker } = markersOf(fn);
@@ -412,21 +436,26 @@ export const readsMarkers = (declaration: ESTree.VariableDeclarator) =>
   declaration.init?.type === "ArrowFunctionExpression" &&
   hasMarkers(declaration.init);
 
-export const readsAddress = (declaration: ESTree.VariableDeclarator) =>
+export const readsAddress = (
+  ownsData: boolean,
+  declaration: ESTree.VariableDeclarator,
+) =>
   declaration.init?.type === "ArrowFunctionExpression" &&
-  followsAddress(declaration.init);
+  (followsAddress(declaration.init) ||
+    (ownsData && followsData(declaration.init)));
 
 /** Name injected factories as hooks while retaining their public operation names. */
 export const expose = (
   edits: MagicString,
   names: readonly string[],
+  ownsData: boolean,
   statement: Statement,
 ) => {
   const declarations = readDeclarations(statement);
 
   if (
     !declarations.some(readsMarkers) ||
-    declarations.some(readsAddress) ||
+    declarations.some(readsAddress.bind(undefined, ownsData)) ||
     statement.type !== "ExportNamedDeclaration" ||
     !statement.declaration
   )
@@ -475,7 +504,7 @@ export const mark = (
 
   if (isHandler(id))
     program.body.forEach(
-      expose.bind(undefined, edits, topLevelNames(code, id)),
+      expose.bind(undefined, edits, topLevelNames(code, id), hasOwnRead(id)),
     );
 
   const paths = [...new Set(reads.map(join))].map(split);

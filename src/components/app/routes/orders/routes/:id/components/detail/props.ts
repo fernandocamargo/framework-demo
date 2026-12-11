@@ -5,19 +5,17 @@ import {
 } from "@/components/app/routes/orders/routes/:id/helpers/lines";
 
 export default ({
-  intl: { formatNumber },
-  routes: {
-    data: {
-      customer: {
-        address: { city, country, postalCode, region, street },
-        firstName,
-        lastName,
-      },
-      id,
-      lines,
-      total,
+  data: {
+    customer: {
+      address: { city, country, postalCode, region, street },
+      firstName,
+      lastName,
     },
+    id,
+    lines,
+    total,
   },
+  intl: { formatNumber },
 }) => ({
   city,
   country,

@@ -1,10 +1,8 @@
 import { format } from "./helpers/rows";
 
 export default ({
+  data: { count, name, orders, page, pages, region },
   intl: { formatNumber },
-  routes: {
-    data: { count, name, orders, page, pages, region },
-  },
 }) => ({
   name,
   orders: Array.from(orders, format.bind(undefined, formatNumber)),

@@ -14,7 +14,7 @@ import { createMemoryRouter, Link, MemoryRouter, Outlet } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
 import { render as renderOutlet } from "@/components/app/routes/products/routes/:id/helpers/outlet";
-import { DialogScope } from "framework";
+import { DialogScope } from "framework/ui";
 
 import Modal from ".";
 

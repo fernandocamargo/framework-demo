@@ -17,10 +17,13 @@ export const Hold = ({ children, ...story }: PropsWithChildren<StateStory>) =>
   createElement(StateContext, { value: story }, children);
 
 /** A completed snapshot keeps its flags and context, with no children or transitions running. */
-export function useStatechart<Context, Props, Services, View = Context>(
-  chart: Chart<Context, Props, Services, View>,
-  props: Props,
-) {
+export function useStatechart<
+  Context,
+  Props,
+  Services,
+  View = Context,
+  Evaluated = Record<never, never>,
+>(chart: Chart<Context, Props, Services, View, Evaluated>, props: Props) {
   const story = useContext(StateContext);
 
   return useRuntimeStatechart(

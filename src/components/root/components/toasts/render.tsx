@@ -1,7 +1,7 @@
 import { lazy } from "react";
 
 import { find } from "@/helpers/portal";
-import { ToastOutlet } from "framework";
+import { ToastOutlet } from "framework/ui";
 
 import { loadNotification } from "./helpers/queue";
 

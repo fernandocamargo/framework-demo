@@ -1,6 +1,6 @@
 import initialize from "@/store/slices/lab/settings";
 import type { Entry } from "@/store/slices/lab/types";
-import { session } from "framework";
+import { session } from "framework/session";
 
 // Transport and cache callbacks read the existing Redux session outside React.
 export const read = () => ({

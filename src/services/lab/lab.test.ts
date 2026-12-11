@@ -2,7 +2,8 @@ import { QueryObserver } from "@tanstack/react-query";
 
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
-import { queries, session } from "framework";
+import { queries } from "framework";
+import { session } from "framework/session";
 import { make } from "framework/testing";
 
 import "./helpers/activity";

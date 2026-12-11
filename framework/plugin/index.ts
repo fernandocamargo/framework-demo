@@ -1773,7 +1773,15 @@ function inlineLayerAst(
               "shortcuts",
               call(local("declareShortcuts"), layered(["handlers", "pending"])),
             ),
-            assignment("handlers", local("handlers")),
+            assignment(
+              "handlers",
+              charted
+                ? object([
+                    spread(property(local("state"), "events")),
+                    spread(local("handlers")),
+                  ])
+                : local("handlers"),
+            ),
           ]),
         ),
       ),
@@ -3247,6 +3255,27 @@ export const fallbackBindings = (
       }
     : undefined;
 
+export const RUNTIME_SUBPATHS = new Map<string, string>([
+  ["flags", "snapshot-flags.ts"],
+  ["session", "session.ts"],
+  ["testing", "testing.ts"],
+  ["ui", "ui.ts"],
+]);
+
+/** Resolves `framework/<subpath>` even when a Vite host aliases only `framework` as a prefix. */
+export const resolveRuntimeSubpath = (runtime: string, source: string) => {
+  const prefix = source.startsWith("framework/")
+    ? "framework/"
+    : source.startsWith(`${runtime}/`)
+      ? `${runtime}/`
+      : undefined;
+
+  if (!prefix) return null;
+  const entry = RUNTIME_SUBPATHS.get(source.slice(prefix.length));
+
+  return entry ? path.join(path.dirname(runtime), entry) : null;
+};
+
 export default function framework(userOptions: UserOptions) {
   const options = resolveOptions(userOptions);
   const isInside = (file: string) => file.startsWith(options.root + path.sep);
@@ -3414,6 +3443,10 @@ export default function framework(userOptions: UserOptions) {
       source: string,
       importer?: string,
     ) {
+      const subpath = resolveRuntimeSubpath(options.runtime, source);
+
+      if (subpath) return subpath;
+
       if (!importer || importer.startsWith("\0")) return null;
       const file = importer.split("?", 1)[0] ?? importer;
 

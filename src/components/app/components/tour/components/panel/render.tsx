@@ -7,7 +7,6 @@ import { describe } from "./helpers/step";
 
 export default ({
   className,
-  handlers: { back, leave, next },
   i18n: {
     back: backLabel,
     close,
@@ -22,6 +21,7 @@ export default ({
   state: {
     address,
     context: { error, remote },
+    events: { back, leave, next },
     failing,
     finished,
     flag,

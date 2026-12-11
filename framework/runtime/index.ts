@@ -7,23 +7,11 @@
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
-import { lazy } from "react";
-
 export { whenIdle } from "./activity";
-
-export { default as Commands } from "./commands";
-
-export type { Command, CommandViewProps } from "./commands";
 
 export { SOURCE_LOCALE } from "./constants";
 
 export const css = String.raw;
-
-export const load = () => import("./dialog");
-
-export const DialogScope = lazy(load);
-
-export { default as Disclosure } from "./disclosure";
 
 export { callbacks, failures, report, toasts } from "./errors";
 
@@ -44,24 +32,15 @@ export type {
 
 export type { I18n, Intl, Message } from "./i18n-types";
 
-export { default as PopoverBody } from "./popover";
-
 export { identify, queries } from "./queries";
 
-export { session } from "./session";
-
-export type { SliceActions, SlicePath } from "./session";
-
-export { default as ShortcutScope } from "./shortcut-scope";
-
 export type { Shortcut, Shortcuts } from "./shortcuts";
-
-export { default as ToastOutlet } from "./toasts";
 
 export type {
   Access,
   AclInjection,
   AsyncInjection,
+  BoundEvents,
   ChartedProps,
   Client,
   ClientInjection,
@@ -81,6 +60,7 @@ export type {
   Injection,
   Language,
   Mocks,
+  OwnData,
   PlaceholderProps,
   PreparedProps,
   ReadInjection,
@@ -91,6 +71,8 @@ export type {
   ServiceNode,
   ServiceTree,
   Session,
+  SliceActions,
+  SlicePath,
   StateArgs,
   StateContext,
   StateDone,
@@ -101,4 +83,5 @@ export type {
   StateStart,
   WriteEntry,
   WriteReadEntry,
+  ZeroPayloadEventNames,
 } from "./types";

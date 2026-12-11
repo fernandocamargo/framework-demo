@@ -1,6 +1,6 @@
 import { MenuItem } from "react-aria-components";
 
-import type { Command } from "framework";
+import type { Command } from "framework/ui";
 
 export default ({
   available,

@@ -135,14 +135,14 @@ Bindings use the bubble phase and `ignoreDefaultPrevented`, so widgets act first
 TanStack leaves plain typing keys to focused fields. Equivalent keys in one scope
 are errors. Different scopes may reuse keys.
 
-`ShortcutScope` uses a unique TanStack exclusive scope for each modal shell.
+`ShortcutScope` (from `framework/ui`) uses a unique TanStack exclusive scope for each modal shell.
 The scope remains outside its body, including while body content loads.
 Page commands pause during a dialog. The reserved `framework:commands` scope keeps
 only the help and palette launchers available over dialogs. While a command panel
 loads, its exclusive scope blocks page keys and a temporary TanStack Escape binding
 cancels opening. React Aria owns Escape after loading, ignores repeats and restores focus.
 
-`Commands` supplies the two launchers and passes live registration views to a
+`Commands` (from `framework/ui`, alongside `DialogScope`, `Disclosure`, `PopoverBody`, and `ToastOutlet`) supplies the two launchers and passes live registration views to a
 consumer component. It records the allowed scopes at opening. The keyboard list
 uses `?`; the searchable palette uses `Mod+K`. Selection checks the live entry,
 its enabled condition and the opening scope again. It closes the overlay before
@@ -165,9 +165,14 @@ no navigation logic. React Router supplies the value, its API, and its type. An 
 hook name stops the build and fails the type check.
 
 Name each hook key in the layer's parameter. Hooks resolve in React for `handlers.ts` and
-for the default export of `state.ts`. A flow receives the values before its machine builds.
+for the default export of `state.ts`. A flow receives the values before its machine builds, and
+its guards, actions, and invocation inputs receive live `acl`, `flags`, and `props` alongside
+narrowed incoming event types; `state.events.<name>` exposes stable bound dispatchers for every
+zero-payload event.
 The existing React layers (`render`, `props`, `placeholder`, and `error`) also support these
-keys. `routes.data` and `routes.outlet` retain their existing availability rules.
+keys. A folder with its own callable `async.ts` exposes its read directly as top-level `data`,
+while `routes.data` and `routes.outlet` retain their existing availability rules (including
+inherited ancestor route data).
 
 A product dialog can close on Escape or a press outside its content. This handler returns
 to the catalogue and retains its filters. The dialog's render connects both events to `close`.
@@ -249,7 +254,7 @@ export default {
 - The messages of a folder in a locale are built once and shared by every instance; react-intl makes each provider's `intl`.
 - Production builds precompile folder messages. Stockroom's production Vite config omits the browser ICU parser. Direct `intl.formatMessage` calls with raw ICU strings require that parser.
 - The declaration writer uses FormatJS’s parser to add message values to react-intl’s `FormatjsIntl.MessageArguments` registry. The folder’s `i18n` tree and direct `intl.formatMessage({ id }, values)` calls read those contracts; the checks also compare every translation with `i18n.ts` (see "Mistakes it names").
-- `framework/testing`'s `messagesOf(module, locale?, translations?, path?)` builds a folder's `i18n` for tests with react-intl's `createIntl`; pass the folder path to use its registered argument types. `intlOf(locale)` gives an `intl` without messages. `QueryClientProvider` and `queries` are exported alongside `Session` for component tests.
+- `framework/testing` exports `make` (deep-partial injection), `reset`, `createTestForm`, `startFlow`, `renderFolder`, `TestProviders`, `messagesOf(module, locale?, translations?, path?)`, `intlOf(locale)`, `loadAccess`, `readAccess`, `invokeOperation`, `QueryClientProvider`, `queries`, and `Session` for unit and component tests. Imperative session reads/writes outside React use `session.read(path)` / `session.write(path, action, payload)` from `framework/session`, and snapshot flag adapters use `framework/flags`.
 
 ### The idle signal
 
@@ -1052,9 +1057,11 @@ registration ref, so RHF retains its normal first-invalid-control focus behavior
 `FieldError` renders a span without an alert role. After submit, the focused
 control exposes its associated message to the screen reader.
 
-The UI calls a handler. The form's `submit` is RHF's `handleSubmit`. It validates
-before it passes decoded values to the callback. A returned promise keeps the
-handler's transition pending until validation and the callback settle:
+The UI calls a handler. Each form exposes `{ control, fields, submit }`: `control` is the
+mounted RHF control for programmatic reads or resets, and `submit` wraps RHF's `handleSubmit`
+so it accepts native form submit events, React Aria press events, keyboard events, or direct
+calls. It validates before it passes decoded values to the callback. A returned promise keeps
+the handler's transition pending until validation and the callback settle:
 
 ```ts
 import enter from "./helpers/enter";

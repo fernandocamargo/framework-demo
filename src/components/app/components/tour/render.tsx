@@ -1,6 +1,6 @@
 import { lazy } from "react";
 
-import { Disclosure } from "framework";
+import { Disclosure } from "framework/ui";
 
 import { render } from "./helpers/content";
 import load from "./helpers/panel";

@@ -447,7 +447,7 @@ export async function verifyReloadClose(editAfterReload: boolean) {
   };
 
   const current = { ...original, stock: 0 };
-  const initial = seed({ routes: { data: original } });
+  const initial = seed({ data: original });
   const product = createTestForm(schema, initial, { shouldUnregister: true });
   const { control: form } = product;
 

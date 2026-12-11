@@ -116,6 +116,14 @@ function createTransformer(ts, { root, runtime = "framework" }) {
       return schema ? { name: "form-options", schema } : null;
     }
 
+    if (parts.at(-3) === "forms" && base === "index") {
+      const dir = path.dirname(path.dirname(path.dirname(file)));
+
+      return isComponentFolder(root, dir)
+        ? { dir, name: "form-defaults" }
+        : null;
+    }
+
     // A layer is `<layer>.<ext>` in a component folder, or `<layer>/index.<ext>`.
     const candidates = [
       { dir: path.dirname(file), layer: base },
@@ -209,9 +217,12 @@ function createTransformer(ts, { root, runtime = "framework" }) {
     const read =
       fallback && features.async.callable ? null : features.route.read;
 
+    const own =
+      !fallback && features.async.callable ? features.async.file : null;
+
     const parameters = parametersOf(directory);
 
-    return `${types}.RouteProps<${read ? moduleType(read) : "undefined"}, ${outlet}${parameters === "never" ? "" : `, ${parameters}`}>${describeForms(directory)}`;
+    return `${types}.RouteProps<${read ? moduleType(read) : "undefined"}, ${outlet}${parameters === "never" ? "" : `, ${parameters}`}>${own ? ` & ${types}.OwnData<${moduleType(own)}>` : ""}${describeForms(directory)}`;
   };
 
   function annotation(found, text, fileName) {
@@ -337,13 +348,16 @@ function createTransformer(ts, { root, runtime = "framework" }) {
             `path: ${JSON.stringify(folders.posix(path.relative(root, found.dir)))}`,
           );
         const folder = `{ ${layers.join("; ")} }`;
-        const render = `${types}.RenderProps<${folder}>${describeForms(found.dir)}`;
+        const own = features.async.callable ? features.async.file : null;
+        const ownData = own ? ` & ${types}.OwnData<${moduleType(own)}>` : "";
+
+        const render = `${types}.RenderProps<${folder}>${ownData}${describeForms(found.dir)}`;
 
         if (["render", "shortcuts"].includes(found.name) && shaping)
           return `${types}.PreparedProps<${moduleType(shaping)}, ${handlerType}, ${render}> & ${types}.Access${state ? ` & ${types}.ChartedProps<${folder}>` : ""} & ${describe(features, found.dir)}`;
 
         return found.name === "handlers"
-          ? `${types}.HandlerArgs<${folder}, ${clients}, ${services}, ${shaping ? moduleType(shaping) : "undefined"}, ${features.async.file ? moduleType(features.async.file) : "undefined"}>${describeForms(found.dir)}`
+          ? `${types}.HandlerArgs<${folder}, ${clients}, ${services}, ${shaping ? moduleType(shaping) : "undefined"}, ${features.async.file ? moduleType(features.async.file) : "undefined"}>${ownData}${describeForms(found.dir)}`
           : render;
       }
 
@@ -398,6 +412,44 @@ function createTransformer(ts, { root, runtime = "framework" }) {
             },
           ]
         : [];
+    }
+
+    if (found.name === "form-defaults") {
+      const source = ts.createSourceFile(
+        fileName,
+        text,
+        ts.ScriptTarget.Latest,
+        true,
+      );
+
+      const fn = exportsOf.readDefault(ts, source);
+      const parameter = fn?.parameters[0];
+
+      if (!fn || !parameter || parameter.type || parameter.dotDotDotToken)
+        return [];
+
+      const features = folders.featuresOf(root, found.dir);
+      const read = features.route.read;
+
+      if (!read) return [];
+
+      const readsRoutes =
+        ts.isObjectBindingPattern(parameter.name) &&
+        parameter.name.elements.some(
+          exportsOf.matchesKey.bind(undefined, ts, source, "routes"),
+        );
+
+      const value = `${types}.ReadResult<${moduleType(read)}>`;
+
+      return [
+        {
+          at: (parameter.questionToken ?? parameter.name).end,
+          bare: bareParameter(fn, source),
+          type: readsRoutes
+            ? `{ routes: { data: ${value} } }`
+            : `{ data: ${value} }`,
+        },
+      ];
     }
 
     if (found.name === "session")

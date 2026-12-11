@@ -2,7 +2,7 @@ import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { UNSAFE_PortalProvider as PortalProvider } from "react-aria/PortalProvider";
 
 import { find } from "@/helpers/portal";
-import { ShortcutScope } from "framework";
+import { ShortcutScope } from "framework/ui";
 
 export default ({
   children,

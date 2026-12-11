@@ -45,7 +45,7 @@ export const reload = ({
     },
   },
 }) => {
-  control.reset(defaultsOf({ routes: { data: product } }));
+  control.reset(defaultsOf({ data: product }));
 
   return { baseline: product, changed: false, error: "" };
 };
