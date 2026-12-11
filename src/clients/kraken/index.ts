@@ -1,3 +1,3 @@
-import { subscribe } from "./helpers/socket";
+import { subscribe } from "./helpers/lazy";
 
 export default () => ({ subscribe });

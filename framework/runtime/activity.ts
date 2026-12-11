@@ -1,7 +1,18 @@
 import type { Query } from "@tanstack/query-core";
+import {
+  distinctUntilChanged,
+  EMPTY,
+  firstValueFrom,
+  fromEventPattern,
+  map,
+  merge,
+  startWith,
+  switchMap,
+} from "rxjs";
 
 import { queries } from "./queries";
-import type { IdleState, SnapshotRouter as Router } from "./types.ts";
+import type { SnapshotRouter as Router } from "./types.ts";
+import { unsubscribe } from "./unsubscribe";
 
 export const isPending = ({ state }: { state: string }) => state !== "idle";
 
@@ -30,65 +41,30 @@ export const wait = async () => {
   await nextIdlePeriod();
 };
 
+export const waitWhenQuiet = (busy: boolean) => (busy ? EMPTY : wait());
+
 export const ignore = () => undefined;
 
-export const settleQuiet = (
-  state: IdleState,
-  token: number,
-  router: Router | undefined,
-  cleanup: () => void,
-  resolve: () => void,
-) => {
-  if (state.done || state.token !== token || isBusy(router)) return;
-
-  state.done = true;
-  cleanup();
-  resolve();
-};
-
-export const checkIdle = (
-  state: IdleState,
-  router: Router | undefined,
-  cleanup: () => void,
-  resolve: () => void,
-) => {
-  if (state.done) return;
-
-  const busy = isBusy(router);
-
-  if (busy === state.busy) return;
-
-  state.busy = busy;
-  state.token += 1;
-
-  if (!busy)
-    void wait().then(
-      settleQuiet.bind(undefined, state, state.token, router, cleanup, resolve),
-    );
-};
-
-export const stopAll = (stops: readonly (() => void)[]) => {
-  for (const stop of stops) stop();
-};
-
-export const startIdle = (router: Router | undefined, resolve: () => void) => {
+/** Each wait owns its library subscriptions until two quiet frames and an idle period pass. */
+export const whenIdle = (router?: Router): Promise<void> => {
   const reads = queries.getQueryCache();
   const writes = queries.getMutationCache();
-  const state: IdleState = { busy: true, done: false, token: 0 };
-  const stops: (() => void)[] = [];
-  const cleanup = stopAll.bind(undefined, stops);
-  const check = checkIdle.bind(undefined, state, router, cleanup, resolve);
 
-  stops.push(reads.subscribe(check), writes.subscribe(check));
-
-  if (router) stops.push(router.subscribe(check));
-
-  check();
+  return firstValueFrom(
+    merge(
+      fromEventPattern(reads.subscribe.bind(reads), unsubscribe),
+      fromEventPattern(writes.subscribe.bind(writes), unsubscribe),
+      router
+        ? fromEventPattern(router.subscribe.bind(router), unsubscribe)
+        : EMPTY,
+    ).pipe(
+      startWith(undefined),
+      map(isBusy.bind(undefined, router)),
+      distinctUntilChanged(),
+      switchMap(waitWhenQuiet),
+    ),
+  );
 };
-
-/** Each wait owns its library subscriptions until two quiet frames and an idle period pass. */
-export const whenIdle = (router?: Router): Promise<void> =>
-  new Promise<void>(startIdle.bind(undefined, router));
 
 export const restore = (idle: () => Promise<void>) => {
   if (window.__framework?.idle === idle) window.__framework.idle = whenIdle;

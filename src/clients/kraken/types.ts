@@ -1,5 +1,4 @@
-export type SocketState = {
-  closed: boolean;
-  socket: null | WebSocket;
-  timer: null | ReturnType<typeof setTimeout>;
+export type SubscriptionState = {
+  active: boolean;
+  stop: () => void;
 };

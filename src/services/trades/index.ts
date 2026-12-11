@@ -1,4 +1,14 @@
-import { watch as follow } from "./helpers/feed";
+export const load = () =>
+  Promise.all([import("@/helpers/feed"), import("./helpers/feed")]);
+
+export const open = async (
+  subscribe: (receive: (text: string) => void) => () => void,
+  signal: AbortSignal,
+) => {
+  const [{ iterate }, { watch: follow }] = await load();
+
+  return iterate(follow(subscribe), signal);
+};
 
 export const watch =
   ({
@@ -7,4 +17,4 @@ export const watch =
     },
   }) =>
   (signal: AbortSignal) =>
-    follow(subscribe, signal);
+    open(subscribe, signal);

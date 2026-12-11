@@ -13,11 +13,3 @@ export type TradePayload = {
   timestamp: string;
   trade_id: number;
 };
-
-export type FeedState = {
-  buffer: Trade[];
-  closed: boolean;
-  current: Trade[];
-  stop: () => void;
-  timer: ReturnType<typeof setInterval>;
-};
