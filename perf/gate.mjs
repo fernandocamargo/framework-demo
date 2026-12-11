@@ -7,7 +7,7 @@ import path from "node:path";
 import { gateLabel } from "./evidence.mjs";
 import { MAP_STEPS } from "./maps.mjs";
 import { isUnexpectedRender } from "./stock.mjs";
-import { played, unexpectedDiscards } from "./totals.mjs";
+import { played } from "./totals.mjs";
 import { select } from "./visits.mjs";
 
 const here = (file) => path.join(import.meta.dirname, file);
@@ -135,14 +135,14 @@ for (const { seed, visit } of visits) {
       );
 
       if (run.thrown !== 0) {
-        const discarded = unexpectedDiscards(trace, { cold, owner });
+        const discarded = trace.calls.filter(
+          (call) => !call.kept && !call.suspend,
+        );
 
-        if (discarded.length > 0) {
-          fail(
-            `${engine} ${name}, run ${ordinal}: discarded render calls: ${discarded.map(({ path }) => path).join(", ")}.`,
-            output,
-          );
-        }
+        fail(
+          `${engine} ${name}, run ${ordinal}: discarded render calls: ${discarded.map(({ path }) => path).join(", ")}.`,
+          output,
+        );
       }
 
       if (
