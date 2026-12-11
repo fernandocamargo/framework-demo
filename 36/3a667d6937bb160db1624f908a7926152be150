@@ -1,0 +1,48 @@
+framework/plugin/flags.ts
+  h_c82b19fdcb9818 34-37,41,47,50,69-79,82-89,94-97
+framework/plugin/markers.test.ts
+  h_c82b19fdcb9818 1147-1157
+framework/plugin/services.ts
+  h_c82b19fdcb9818 19,25-29,919,923,978
+framework/runtime/__tests__/statechart.test.ts
+  h_c82b19fdcb9818 302-354
+framework/runtime/statechart.ts
+  h_c82b19fdcb9818 67,69,80,142-162,164-166,168-174,176-193,196,207-209,211,213-216,219-220,223-226,231,233,237-239,242-245,254-256,261-263,267-270,272-275,277-280,283-285,288,292-294,298-301,303-304,308-310,312,386-392,397,406,409-410,417,427,468-469,476-478,482-483,505-506,508-514,519,551-559
+framework/runtime/testing.ts
+  h_c82b19fdcb9818 80-102
+framework/runtime/types.ts
+  h_c82b19fdcb9818 300-303,305-315,644-655,657-658,662-667,670-671,678-683,685,690-696,698-700,704-705,707-708,710-712,720-721,723,725-726,729-730,734-740,744,757
+framework/shared/flags.cjs
+  h_c82b19fdcb9818 112
+framework/shared/marker-shape.cjs
+  h_c82b19fdcb9818 44
+framework/typescript/layer-types.test.cjs
+  h_c82b19fdcb9818 622-711
+framework/typescript/transform.cjs
+  h_c82b19fdcb9818 501-505,510,513-517,522,524,542-682,685-687,690,694-700,717-824,834,836,838,840,852,859-862
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  h_c82b19fdcb9818 7,37-38,53-56
+src/components/app/routes/products/routes/bulk-price/handlers.ts
+  h_c82b19fdcb9818 28,30,33,35,43,45
+src/components/app/routes/products/routes/bulk-price/helpers/flow.ts
+  h_c82b19fdcb9818 107-114,123-124,129,132-133
+src/components/app/routes/products/routes/bulk-price/rule.ts
+  h_c82b19fdcb9818 11-14
+src/components/app/routes/products/routes/bulk-price/state.test.ts
+  h_c82b19fdcb9818 51-52,73-74,81,96,104-105,115,161,170,202-203,245,252,254-255,257-259,261,264-265
+src/components/app/routes/products/routes/bulk-price/state.ts
+  h_c82b19fdcb9818 18,32,35,37,48-49,52,54,57-58,66-71,82,87,90,93,95-96,99,105-109
+src/components/app/routes/products/routes/bulk-price/types.ts
+  h_c82b19fdcb9818 27,31,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "363a667d6937bb160db1624f908a7926152be150",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
