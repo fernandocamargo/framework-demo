@@ -1,0 +1,21 @@
+perf/scorecard.md
+  s_2e1e73c861ea94::t_ae91c529a22abf 18-20,26-28,34-45,55,58,66
+readme.md
+  s_2e1e73c861ea94::t_eccb35f18f1447 10-13,378,381-386,394,399,421,476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "12a0635109ecec81e85cc703570bcb9a0beda406",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
