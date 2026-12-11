@@ -109,7 +109,7 @@ const check = (source, root, create, issues) => {
   for (const callable of exportsOf.read(
     typescript,
     source,
-    ["async", "handlers"].includes(layer),
+    ["async", "handlers", "state"].includes(layer),
   )) {
     const pattern = callable.parameters[0]?.name;
 

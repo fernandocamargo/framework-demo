@@ -297,16 +297,22 @@ export type StateContext<Module> = Module extends {
   : undefined;
 
 /**
- * What a state.ts's checks, changes and inputs receive: XState's context and event, and the folder's
- * prepared props. A check or a change a transition names receives that transition's event: `on`'s
- * events as the folder's `Events` type declares them, `onDone`'s and `onError`'s as XState sends
- * them. Elsewhere, the loose event.
+ * What a state.ts's checks, changes and inputs receive: XState's context and event, the nearest
+ * access decision, declared flags, and the folder's prepared props. A check, change, entry, always
+ * or invocation input receives the narrowed union of events that can trigger or enter it; elsewhere,
+ * the loose event.
  */
-export type StateArgs<Module, Props = Passed, Event = StateEvent> = {
-  context: StateContext<Module>;
-  event: Event;
-  props: Props;
-};
+export type StateArgs<
+  Module,
+  Props = Passed,
+  Event = StateEvent,
+  FlagMap = undefined,
+> = ([FlagMap] extends [undefined] ? unknown : { flags: FlagMap }) &
+  Access & {
+    context: StateContext<Module>;
+    event: Event;
+    props: Props;
+  };
 
 /** The event XState sends when an invocation's operation answers. */
 export type StateDone = DoneActorEvent;
@@ -635,51 +641,75 @@ export type Given<Context> = {
   readonly event: StateEvent;
 };
 
-/** What a check, a change or an input receives: XState's context and event, and the props. */
-export type Args<Context, Props> = Given<Context> & { readonly props: Props };
+/** What a check, a change or an input receives: XState's context and event, live access and flags, and the latest props. */
+export type Args<Context, Props, Evaluated = Record<never, never>> = Access &
+  Given<Context> & {
+    readonly flags: Evaluated;
+    readonly props: Props;
+  };
 
-export type Check<Context, Props> = {
-  check(args: Args<Context, Props>): boolean;
+/** Live holder of the component's latest prepared props and evaluated flags for a running chart. */
+export type StatechartLatest<Props, Evaluated = Record<never, never>> = {
+  flags?: Evaluated;
+  props: Props;
+};
+
+export type Check<Context, Props, Evaluated = Record<never, never>> = {
+  check(args: Args<Context, Props, Evaluated>): boolean;
 }["check"];
 
 /** A change returns what the context takes, or nothing. */
-export type StatechartChange<Context, Props> = {
-  change(args: Args<Context, Props>): Partial<Context> | undefined;
+export type StatechartChange<
+  Context,
+  Props,
+  Evaluated = Record<never, never>,
+> = {
+  change(args: Args<Context, Props, Evaluated>): Partial<Context> | undefined;
 }["change"];
 
-export type Input<Context, Props, Taken> = {
-  pick(args: Args<Context, Props>): Taken;
+export type Input<Context, Props, Taken, Evaluated = Record<never, never>> = {
+  pick(args: Args<Context, Props, Evaluated>): Taken;
 }["pick"];
 
 export type StatechartOperation<Taken, Output> = {
   run(input: Taken, signal: AbortSignal): Promise<Output>;
 }["run"];
 
-export type TransitionConfig<Context, Props> = {
-  readonly actions?: StatechartChange<Context, Props>;
+export type TransitionConfig<
+  Context,
+  Props,
+  Evaluated = Record<never, never>,
+> = {
+  readonly actions?: StatechartChange<Context, Props, Evaluated>;
   readonly description?: string;
-  readonly guard?: Check<Context, Props>;
+  readonly guard?: Check<Context, Props, Evaluated>;
   readonly reenter?: boolean;
   readonly target?: string;
 };
 
-export type Invocation<Context, Props, Taken, Output> = {
+export type Invocation<
+  Context,
+  Props,
+  Taken,
+  Output,
+  Evaluated = Record<never, never>,
+> = {
   readonly id?: string;
-  readonly input?: Input<Context, Props, Taken>;
-  readonly onDone?: Transition<Context, Props>;
-  readonly onError?: Transition<Context, Props>;
+  readonly input?: Input<Context, Props, Taken, Evaluated>;
+  readonly onDone?: Transition<Context, Props, Evaluated>;
+  readonly onError?: Transition<Context, Props, Evaluated>;
   readonly src: AnyActorLogic | StatechartOperation<Taken, Output>;
 };
 
-export type StateConfig<Context, Props> = {
-  readonly always?: Transition<Context, Props>;
+export type StateConfig<Context, Props, Evaluated = Record<never, never>> = {
+  readonly always?: Transition<Context, Props, Evaluated>;
   readonly description?: string;
-  readonly entry?: StatechartChange<Context, Props>;
-  readonly exit?: StatechartChange<Context, Props>;
+  readonly entry?: StatechartChange<Context, Props, Evaluated>;
+  readonly exit?: StatechartChange<Context, Props, Evaluated>;
   readonly initial?: string;
-  readonly invoke?: Invocation<Context, Props, unknown, unknown>;
-  readonly on?: Events<Context, Props>;
-  readonly states?: States<Context, Props>;
+  readonly invoke?: Invocation<Context, Props, unknown, unknown, Evaluated>;
+  readonly on?: Events<Context, Props, Evaluated>;
+  readonly states?: States<Context, Props, Evaluated>;
   readonly type?: "final" | "parallel";
 };
 
@@ -687,24 +717,31 @@ export type StateConfig<Context, Props> = {
  * Where a transition goes, as XState takes it: the target's name alone, the transition's config, or
  * a list of configs, of which XState takes the first whose check passes.
  */
-export type Transition<Context, Props> =
-  | readonly TransitionConfig<Context, Props>[]
+export type Transition<Context, Props, Evaluated = Record<never, never>> =
+  | readonly TransitionConfig<Context, Props, Evaluated>[]
   | string
-  | TransitionConfig<Context, Props>;
+  | TransitionConfig<Context, Props, Evaluated>;
 
-export type Events<Context, Props> = {
-  readonly [event: string]: Transition<Context, Props>;
+export type Events<Context, Props, Evaluated = Record<never, never>> = {
+  readonly [event: string]: Transition<Context, Props, Evaluated>;
 };
 
-export type States<Context, Props> = {
-  readonly [name: string]: StateConfig<Context, Props>;
+export type States<Context, Props, Evaluated = Record<never, never>> = {
+  readonly [name: string]: StateConfig<Context, Props, Evaluated>;
 };
 
 /** What the enhanced `state.ts` hands the hook. */
-export type Chart<Context, Props, Services, View = Context> = {
+export type Chart<
+  Context,
+  Props,
+  Services,
+  View = Context,
+  Evaluated = Record<never, never>,
+> = {
   async?: object;
   context?: { start(args: { input: Props }): Context }["start"];
   description?: string;
+  flags?: Evaluated;
   id: string;
   invoke?: AnyInvokeConfig;
   /** Whether the flow is saved for the tab and restored when the component comes back. */
@@ -717,7 +754,7 @@ export type Chart<Context, Props, Services, View = Context> = {
       async?: object;
       props: Props;
       services: Services;
-    }): States<Context, Props>;
+    }): States<Context, Props, Evaluated>;
   }["describe"];
   /** A hash of the `state.ts` the flow came from: a flow saved by an older file is not restored. */
   version: string;

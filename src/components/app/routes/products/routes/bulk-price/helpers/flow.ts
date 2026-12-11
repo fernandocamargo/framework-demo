@@ -104,8 +104,14 @@ export const write = (context: Context) => {
   return { id: item.id, price: change(item.price, context.values) };
 };
 
-export const read = (form: Form, category?: string) => ({
-  category: category ?? form.getValues("category"),
+export const read = (
+  form: Form,
+  event: { readonly category?: string; readonly type: string },
+) => ({
+  category:
+    event.type === "category" && event.category !== undefined
+      ? event.category
+      : form.getValues("category"),
   order: "asc" as const,
   page: 1,
   q: "",
@@ -114,15 +120,14 @@ export const read = (form: Form, category?: string) => ({
 
 export const permits = (
   values: Values,
-  allowed?: boolean,
-  priceChange?: null | number,
+  allowed: boolean,
+  priceChange: null | number,
 ) =>
   Boolean(
     allowed &&
     diagnose(values) === null &&
-    (priceChange === null ||
-      (priceChange !== undefined && values.percent <= priceChange)),
+    (priceChange === null || values.percent <= priceChange),
   );
 
-export const exceeds = (values: Values, limit?: number) =>
-  limit !== undefined && values.percent > limit;
+export const exceeds = (values: Values, limit: number) =>
+  values.percent > limit;

@@ -299,3 +299,56 @@ test(
   "resolved snapshots retain example or initial context without invocations or transitions",
   verifySnapshot,
 );
+
+export const checkLiveAccess = ({
+  acl: { allowed },
+  flags: { enabled },
+  props: { limit },
+}: Args<
+  object,
+  { acl: { allowed: boolean }; limit: number },
+  { enabled: boolean }
+>) => allowed && enabled && limit > 10;
+
+export const describeLiveStates = () => ({
+  idle: { on: { go: { guard: checkLiveAccess, target: "done" } } },
+  done: {},
+});
+
+export function verifyLiveInputs() {
+  const props = { acl: { allowed: false }, limit: 5 };
+  const flags = { enabled: false };
+
+  const built = build(
+    {
+      flags,
+      id: "live-inputs",
+      services: {},
+      states: describeLiveStates,
+      version: "1",
+    },
+    props,
+  );
+
+  const actor = createActor(built.machine, { input: props }).start();
+
+  try {
+    actor.send({ type: "go" });
+    expect(actor.getSnapshot().value).toBe("idle");
+
+    built.latest.props = { acl: { allowed: true }, limit: 20 };
+    actor.send({ type: "go" });
+    expect(actor.getSnapshot().value).toBe("idle");
+
+    built.latest.flags = { enabled: true };
+    actor.send({ type: "go" });
+    expect(actor.getSnapshot().value).toBe("done");
+  } finally {
+    actor.stop();
+  }
+}
+
+test(
+  "guards read updated acl, flags, and props without recreating the actor",
+  verifyLiveInputs,
+);

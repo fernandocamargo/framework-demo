@@ -619,3 +619,93 @@ test(
   "unknown flag keys have the same diagnostic in build, check and editor",
   verifyFlagDiagnostic,
 );
+
+const verifyStateInference = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-state-inference-"));
+  const component = path.join(cwd, "src/components/editor");
+  const types = path.join(__dirname, "../runtime/types.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(path.join(cwd, "src/clients/flags"), { recursive: true });
+  mkdirSync(component, { recursive: true });
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(types)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "src/clients/flags/definitions.ts"),
+    flagDefinitions[1],
+  );
+  writeFileSync(
+    path.join(cwd, "src/clients/flags/index.ts"),
+    "export default () => ({});\n",
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "preserve",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(component, "types.ts"),
+    "export type Props = { limit: number };\nexport type Events = { apply: { count: number }; retry: { count: number } };\n",
+  );
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default ({ state }) => String(state.saving);\n",
+  );
+  writeFileSync(
+    path.join(component, "state.ts"),
+    [
+      "export const canApply = ({ acl: { allowed }, flags: { deletions, largeChangeAt }, props: { limit } }) => allowed && deletions && limit < largeChangeAt;",
+      "export const isLarge = ({ event: { count }, props: { limit } }) => count > limit;",
+      "export const readInput = ({ event: { count } }) => count.toFixed(0);",
+      'export default () => ({ idle: { on: { apply: { guard: canApply, target: "checking" }, retry: "saving" } }, checking: { always: [{ guard: isLarge, target: "saving" }, { target: "idle" }] }, saving: { invoke: { input: readInput, onDone: "idle", src: () => Promise.resolve() } } });',
+    ].join("\n") + "\n",
+  );
+
+  const checked = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "check.cjs"), "-p", cwd],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(checked.status, 0, checked.stdout + checked.stderr);
+
+  writeFileSync(
+    path.join(component, "state.ts"),
+    [
+      "export const readInput = ({ event: { missing } }) => missing;",
+      'export default () => ({ idle: { on: { apply: "saving" } }, saving: { invoke: { input: readInput, onDone: "idle", src: () => Promise.resolve() } } });',
+    ].join("\n") + "\n",
+  );
+
+  const rejected = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "check.cjs"), "-p", cwd],
+    { encoding: "utf8" },
+  );
+
+  assert.notEqual(rejected.status, 0);
+  assert.match(rejected.stdout + rejected.stderr, /missing/);
+};
+
+module.exports.verifyStateInference = verifyStateInference;
+
+test(
+  "state.ts guards, always checks, and invoke inputs receive acl, flags, and narrowed incoming events",
+  verifyStateInference,
+);

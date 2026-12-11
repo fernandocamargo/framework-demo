@@ -1144,6 +1144,17 @@ export const verifyFlags = async (context: TestContext) => {
     state.code,
     /states: useSourceStatechart.bind\(undefined, \{ flags,/,
   );
+
+  const namedState = enhanceStatechart({
+    ...options,
+    className: "components/probe",
+    code: 'export const check = ({ flags: { stockCount } }) => stockCount;\nexport default () => ({ idle: { on: { NEXT: { guard: check, target: "idle" } } } });',
+    file: path.join(root, "components/probe/state.ts"),
+    services: [],
+  });
+
+  assert.match(namedState.code, /const flags = .*useBooleanFlagValue/);
+  assert.match(namedState.code, /useFrameworkStatechart\(\{ flags,/);
 };
 
 await test(

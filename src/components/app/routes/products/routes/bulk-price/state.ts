@@ -1,7 +1,4 @@
-import type { NavigateFunction } from "react-router";
-
 import { describe } from "@/components/app/routes/products/routes/:id/routes/edit/helpers/values";
-import type { StateEvent } from "framework";
 
 import {
   canPreview as canPreviewValue,
@@ -18,7 +15,7 @@ import {
   selectAll as selectAllValue,
   write as writeValue,
 } from "./helpers/flow";
-import type { Approval, Context, Events, Form } from "./types";
+import type { Context } from "./types";
 
 export const description =
   "Choose products, preview a price rule, confirm large changes, and retry failed saves.";
@@ -32,15 +29,12 @@ export const context = (): Context => ({
   values: { category: "", direction: "decrease", percent: 10, selected: [] },
 });
 
-export const hasQueue = ({ context: { queue } }: { context: Context }) =>
-  hasQueueValue(queue);
+export const hasQueue = ({ context: { queue } }) => hasQueueValue(queue);
 
 export const canRetry = ({
+  acl: { allowed },
   context: { results, values },
-  event: { allowed, priceChange },
-}: {
-  context: Context;
-  event: Partial<Approval> & StateEvent;
+  props: { priceChange },
 }) => permitsValue(values, allowed, priceChange) && hasFailuresValue(results);
 
 export const hasSelection = ({
@@ -49,33 +43,19 @@ export const hasSelection = ({
       change: { control },
     },
   },
-}: {
-  props: { forms: { change: { control: Form } } };
 }) => hasSelectionValue(control);
 
-export const isLarge = ({
-  context: { values },
-  event: { largeChangeAt },
-}: {
-  context: Context;
-  event: Partial<Events["apply"]> & StateEvent;
-}) => exceedsValue(values, largeChangeAt);
+export const isLarge = ({ context: { values }, flags: { largeChangeAt } }) =>
+  exceedsValue(values, largeChangeAt);
 
 export const isAllowed = ({
+  acl: { allowed },
   context: { values },
-  event: { allowed, priceChange },
-}: {
-  context: Context;
-  event: Partial<Approval> & StateEvent;
+  props: { priceChange },
 }) => permitsValue(values, allowed, priceChange);
 
-export const isValid = ({
-  context: { items },
-  event: { values },
-}: {
-  context: Context;
-  event: Partial<Events["preview"]> & StateEvent;
-}) => canPreviewValue(items, values);
+export const isValid = ({ context: { items }, event: { values } }) =>
+  canPreviewValue(items, values);
 
 export const rememberProblem = ({
   props: {
@@ -83,19 +63,12 @@ export const rememberProblem = ({
       change: { control },
     },
   },
-}: {
-  props: { forms: { change: { control: Form } } };
-}): Pick<Context, "problem"> => ({ problem: diagnoseFormValue(control) });
+}) => ({ problem: diagnoseFormValue(control) });
 
-export const rememberRule = ({
-  event: { values },
-}: {
-  event: Partial<Events["preview"]> & StateEvent;
-}): Pick<Context, "problem" | "values"> => {
-  if (!values) throw new Error("Missing validated price rule.");
-
-  return { problem: null, values };
-};
+export const rememberRule = ({ event: { values } }) => ({
+  problem: null,
+  values,
+});
 
 export const remember = ({
   event,
@@ -104,52 +77,36 @@ export const remember = ({
       change: { control },
     },
   },
-}: {
-  event: StateEvent;
-  props: { forms: { change: { control: Form } } };
 }) => selectAllValue(control, event);
 
-export const rememberError = ({ event: { error } }: { event: StateEvent }) => ({
+export const rememberError = ({ event: { error } }) => ({
   error: describe(error),
   items: [],
 });
 
-export const prepare = ({ context: { items, values } }: { context: Context }) =>
+export const prepare = ({ context: { items, values } }) =>
   prepareValue(items, values);
 
-export const retry = ({ context: { items, results } }: { context: Context }) =>
+export const retry = ({ context: { items, results } }) =>
   retryValue(items, results);
 
-export const rememberSaved = ({ context }: { context: Context }) =>
-  recordValue(context, null);
+export const rememberSaved = ({ context }) => recordValue(context, null);
 
-export const rememberFailed = ({
-  context,
-  event: { error },
-}: {
-  context: Context;
-  event: StateEvent;
-}) => recordValue(context, describe(error));
+export const rememberFailed = ({ context, event: { error } }) =>
+  recordValue(context, describe(error));
 
 export const read = ({
-  event: { category },
+  event,
   props: {
     forms: {
       change: { control },
     },
   },
-}: {
-  event: Partial<Events["category"]> & StateEvent;
-  props: { forms: { change: { control: Form } } };
-}) => readValue(control, category);
+}) => readValue(control, event);
 
-export const write = ({ context }: { context: Context }) => writeValue(context);
+export const write = ({ context }) => writeValue(context);
 
-export const close = ({
-  props: { navigate, query },
-}: {
-  props: { navigate: NavigateFunction; query: string };
-}) => {
+export const close = ({ props: { navigate, query } }) => {
   void navigate(
     { pathname: "/products", search: query },
     { flushSync: true, preventScrollReset: true, viewTransition: true },

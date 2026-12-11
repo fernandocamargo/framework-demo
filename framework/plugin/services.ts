@@ -16,12 +16,17 @@ import folders from "#framework/shared/folders.cjs";
 
 import {
   isDefaultExport,
+  read as readCallables,
   readDeclarations,
   reserve,
   runtimeExports,
   topLevelNames,
 } from "./exports.ts";
-import { describe as describeFlags, evaluate } from "./flags.ts";
+import {
+  describeAll as describeAllFlags,
+  describe as describeFlags,
+  evaluate,
+} from "./flags.ts";
 import { lower } from "./interim.ts";
 import {
   hasKey,
@@ -911,11 +916,11 @@ export function enhanceStatechart({
 
   diagnostics.validate(code, file, "state", root);
 
-  const flags = describeFlags(
+  const flags = describeAllFlags(
     root,
     code,
     file,
-    exported.declaration,
+    parseAst(code, { lang: "ts" }, file).body.flatMap(readCallables),
     "State",
     runtime,
   );
@@ -970,6 +975,7 @@ export function enhanceStatechart({
   const chart = [
     ...(context ? [`context: ${context}`] : []),
     ...(description ? [`description: ${description}`] : []),
+    ...(flags.keys.length ? ["flags"] : []),
     `id: ${JSON.stringify(className)}`,
     ...(persist ? [`persist: ${persist}`] : []),
     ...(read

@@ -77,11 +77,29 @@ export const createTestForm = <
   return bind(control, defaults) as Form<Input, Output, Names>;
 };
 
-/** Builds and starts an XState actor from a folder chart and props in one step. */
-export const startFlow = <Context, Props, Services, View = Context>(
-  chart: Chart<Context, Props, Services, View>,
-  props: Props,
-) => createActor(build(chart, props).machine, { input: props }).start();
+/** Builds and starts an XState actor from a folder chart and partial props or flags in one step. */
+export const startFlow = <
+  Context,
+  Props,
+  Services,
+  View = Context,
+  Evaluated = Record<never, never>,
+>(
+  chart: Omit<Chart<Context, Props, Services, View, Evaluated>, "flags"> & {
+    flags?: DeepPartial<Evaluated>;
+  },
+  props: DeepPartial<Props>,
+) => {
+  // SAFETY: the flow's guards, actions, and inputs destructure only what the test gives; the rest is never read.
+  const prepared = props as Props;
+
+  // SAFETY: the flow's guards and actions read only the flags the test gives; the rest are never read.
+  const configured = chart as Chart<Context, Props, Services, View, Evaluated>;
+
+  return createActor(build(configured, prepared).machine, {
+    input: prepared,
+  }).start();
+};
 
 /** The provider Root renders, so a test can render a folder that reads or writes `session`. */
 export { Session } from "./session";

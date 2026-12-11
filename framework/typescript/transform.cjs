@@ -498,20 +498,30 @@ function createTransformer(ts, { root, runtime = "framework" }) {
       : "undefined";
 
     const received = receivedEvents(charts, events, functions);
+    const flagDefs = flags.locate(root);
+
+    const flagType = flagDefs
+      ? `${types}.FlagValues<${moduleType(flagDefs)}.definitions>`
+      : undefined;
 
     for (const chart of charts)
       annotate(
         chart,
-        `${types}.StateInjection<${clients}, ${services}, ${prepared}, ${features.async.file ? moduleType(features.async.file) : "undefined"}> & ${describe(features, found.dir)}${flags.locate(root) ? ` & { flags: ${types}.FlagValues<${moduleType(flags.locate(root))}.definitions> }` : ""}`,
+        `${types}.StateInjection<${clients}, ${services}, ${prepared}, ${features.async.file ? moduleType(features.async.file) : "undefined"}> & ${describe(features, found.dir)}${flagType ? ` & { flags: ${flagType} }` : ""}`,
       );
 
-    for (const [name, fn] of functions)
+    for (const [name, fn] of functions) {
+      const eventType = received.has(name)
+        ? [...received.get(name)].join(" | ")
+        : `${types}.StateEvent`;
+
       annotate(
         fn,
         name === "context"
           ? `${types}.StateStart<${prepared}>`
-          : `${types}.StateArgs<${self}, ${prepared}${received.has(name) ? `, ${[...received.get(name)].join(" | ")}` : ""}>`,
+          : `${types}.StateArgs<${self}, ${prepared}${received.has(name) || flagType ? `, ${eventType}` : ""}${flagType ? `, ${flagType}` : ""}>`,
       );
+    }
 
     return result;
   }
@@ -529,19 +539,165 @@ function createTransformer(ts, { root, runtime = "framework" }) {
       (ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)
     );
 
+  const unwrapExpression = (node) =>
+    node &&
+    (ts.isParenthesizedExpression(node) ||
+      ts.isAsExpression(node) ||
+      ts.isSatisfiesExpression(node))
+      ? unwrapExpression(node.expression)
+      : node;
+
+  const returnedObject = (chart) => {
+    if (!ts.isArrowFunction(chart)) return undefined;
+    const body = unwrapExpression(chart.body);
+
+    if (body && ts.isObjectLiteralExpression(body)) return body;
+
+    if (body && ts.isBlock(body))
+      for (const statement of body.statements)
+        if (ts.isReturnStatement(statement) && statement.expression) {
+          const returned = unwrapExpression(statement.expression);
+
+          if (returned && ts.isObjectLiteralExpression(returned))
+            return returned;
+        }
+
+    return undefined;
+  };
+
+  const propertyNamed = (object, name) => {
+    for (const property of object.properties)
+      if (ts.isPropertyAssignment(property) && keyOf(property) === name)
+        return property.initializer;
+
+    return undefined;
+  };
+
+  const extractTargets = (transition) => {
+    const value = unwrapExpression(transition);
+
+    if (!value) return [];
+
+    if (ts.isStringLiteralLike(value)) return [value.text];
+
+    if (ts.isArrayLiteralExpression(value))
+      return value.elements.flatMap(extractTargets);
+
+    if (ts.isObjectLiteralExpression(value)) {
+      const target = propertyNamed(value, "target");
+
+      return target ? extractTargets(target) : [];
+    }
+
+    return [];
+  };
+
+  const buildStateNode = (ast, parent, name) => {
+    const typeProp = propertyNamed(ast, "type");
+    const initialProp = propertyNamed(ast, "initial");
+    const statesProp = propertyNamed(ast, "states");
+    const statesObject = unwrapExpression(statesProp);
+
+    const node = {
+      ast,
+      incoming: new Set(),
+      initial:
+        initialProp && ts.isStringLiteralLike(unwrapExpression(initialProp))
+          ? unwrapExpression(initialProp).text
+          : undefined,
+      isParallel:
+        typeProp &&
+        ts.isStringLiteralLike(unwrapExpression(typeProp)) &&
+        unwrapExpression(typeProp).text === "parallel",
+      name,
+      parent,
+      states: new Map(),
+    };
+
+    if (statesObject && ts.isObjectLiteralExpression(statesObject))
+      populateChildStates(node, statesObject);
+
+    return node;
+  };
+
+  const populateChildStates = (parent, object) => {
+    let first;
+
+    for (const property of object.properties) {
+      if (!ts.isPropertyAssignment(property)) continue;
+      const name = keyOf(property);
+      const childAst = unwrapExpression(property.initializer);
+
+      if (
+        name === undefined ||
+        !childAst ||
+        !ts.isObjectLiteralExpression(childAst)
+      )
+        continue;
+
+      first ??= name;
+      parent.states.set(name, buildStateNode(childAst, parent, name));
+    }
+
+    if (!parent.isParallel && parent.initial === undefined)
+      parent.initial = first;
+  };
+
+  const resolveStateTarget = (sourceState, targetText, rootNode) => {
+    if (!targetText || targetText.startsWith("#")) return undefined;
+
+    const relative = targetText.startsWith(".");
+    const segments = (relative ? targetText.slice(1) : targetText).split(".");
+    let current = relative ? sourceState : (sourceState.parent ?? rootNode);
+
+    for (const segment of segments) {
+      current = current?.states.get(segment);
+
+      if (!current) return undefined;
+    }
+
+    return current;
+  };
+
+  const addIncoming = (target, entries) => {
+    let changed = false;
+
+    for (const entry of entries)
+      if (!target.incoming.has(entry)) {
+        target.incoming.add(entry);
+        changed = true;
+      }
+
+    return changed;
+  };
+
+  const collectAllStates = (node, list = []) => {
+    for (const child of node.states.values()) {
+      list.push(child);
+      collectAllStates(child, list);
+    }
+
+    return list;
+  };
+
   /**
    * The events each of a flow's functions receives, by name: a check or a
-   * change a transition names receives that transition's event, `on`'s as the folder's `Events`
-   * declares it, `onDone`'s and `onError`'s as XState sends them. One referenced anywhere else in
-   * the chart, such as an input, receives the loose event there; one the chart never names keeps
-   * the loose event.
+   * change a transition names receives that transition's event (`on`'s as the folder's `Events`
+   * declares it, `onDone`'s and `onError`'s as XState sends them), and a state's `entry`,
+   * `always`, and `invoke.input` receive the narrowed union of events that can enter that state.
    */
   function receivedEvents(charts, events, functions) {
-    // The event of each reference a transition makes, by the reference's node.
+    // The event types of each reference a transition or state hook makes, by the reference's node.
     const transitions = new Map();
     const received = new Map();
 
-    const mark = (transition, event) => {
+    const record = (reference, eventTypes) => {
+      const existing = transitions.get(reference) ?? [];
+
+      transitions.set(reference, [...existing, ...eventTypes]);
+    };
+
+    const mark = (transition, eventTypes) => {
       const options = ts.isArrayLiteralExpression(transition)
         ? transition.elements
         : [transition];
@@ -558,7 +714,114 @@ function createTransformer(ts, { root, runtime = "framework" }) {
               )
                 ? property.initializer.elements
                 : [property.initializer])
-                transitions.set(reference, event);
+                record(reference, eventTypes);
+    };
+
+    const propagateChart = (chart) => {
+      const rootObject = returnedObject(chart);
+
+      if (!rootObject) return;
+
+      const rootNode = {
+        ast: rootObject,
+        incoming: new Set([`${types}.StateEvent`]),
+        initial: undefined,
+        isParallel: false,
+        name: "",
+        parent: undefined,
+        states: new Map(),
+      };
+
+      populateChildStates(rootNode, rootObject);
+      const states = collectAllStates(rootNode);
+
+      for (const state of states) {
+        const onProp = unwrapExpression(propertyNamed(state.ast, "on"));
+
+        if (onProp && ts.isObjectLiteralExpression(onProp))
+          for (const event of onProp.properties)
+            if (ts.isPropertyAssignment(event) && keyOf(event) !== undefined) {
+              const eventType = `${types}.Received<${events}, ${JSON.stringify(keyOf(event))}>`;
+
+              for (const target of extractTargets(event.initializer)) {
+                const resolved = resolveStateTarget(state, target, rootNode);
+
+                if (resolved) resolved.incoming.add(eventType);
+              }
+            }
+
+        const invokeProp = unwrapExpression(propertyNamed(state.ast, "invoke"));
+
+        if (invokeProp && ts.isObjectLiteralExpression(invokeProp)) {
+          const onDone = propertyNamed(invokeProp, "onDone");
+
+          if (onDone)
+            for (const target of extractTargets(onDone)) {
+              const resolved = resolveStateTarget(state, target, rootNode);
+
+              if (resolved) resolved.incoming.add(`${types}.StateDone`);
+            }
+
+          const onError = propertyNamed(invokeProp, "onError");
+
+          if (onError)
+            for (const target of extractTargets(onError)) {
+              const resolved = resolveStateTarget(state, target, rootNode);
+
+              if (resolved) resolved.incoming.add(`${types}.StateError`);
+            }
+        }
+      }
+
+      let grew = true;
+
+      while (grew) {
+        grew = false;
+
+        for (const node of [rootNode, ...states]) {
+          if (node.isParallel) {
+            for (const child of node.states.values())
+              if (addIncoming(child, node.incoming)) grew = true;
+          } else if (node.initial && node.states.has(node.initial)) {
+            if (addIncoming(node.states.get(node.initial), node.incoming))
+              grew = true;
+          }
+
+          if (node === rootNode) continue;
+          const alwaysProp = propertyNamed(node.ast, "always");
+
+          if (alwaysProp)
+            for (const target of extractTargets(alwaysProp)) {
+              const resolved = resolveStateTarget(node, target, rootNode);
+
+              if (resolved && addIncoming(resolved, node.incoming)) grew = true;
+            }
+        }
+      }
+
+      for (const state of states) {
+        if (!state.incoming.size) continue;
+        const incomingTypes = [...state.incoming];
+        const entryProp = propertyNamed(state.ast, "entry");
+
+        if (entryProp)
+          for (const reference of ts.isArrayLiteralExpression(entryProp)
+            ? entryProp.elements
+            : [entryProp])
+            record(reference, incomingTypes);
+
+        const alwaysProp = propertyNamed(state.ast, "always");
+
+        if (alwaysProp) mark(alwaysProp, incomingTypes);
+
+        const invokeProp = unwrapExpression(propertyNamed(state.ast, "invoke"));
+
+        if (invokeProp && ts.isObjectLiteralExpression(invokeProp)) {
+          const inputProp = propertyNamed(invokeProp, "input");
+
+          if (inputProp) record(inputProp, incomingTypes);
+        }
+      }
     };
 
     const visit = (node) => {
@@ -568,14 +831,13 @@ function createTransformer(ts, { root, runtime = "framework" }) {
         if (key === "on" && ts.isObjectLiteralExpression(node.initializer))
           for (const event of node.initializer.properties)
             if (ts.isPropertyAssignment(event) && keyOf(event) !== undefined)
-              mark(
-                event.initializer,
+              mark(event.initializer, [
                 `${types}.Received<${events}, ${JSON.stringify(keyOf(event))}>`,
-              );
+              ]);
 
-        if (key === "onDone") mark(node.initializer, `${types}.StateDone`);
+        if (key === "onDone") mark(node.initializer, [`${types}.StateDone`]);
 
-        if (key === "onError") mark(node.initializer, `${types}.StateError`);
+        if (key === "onError") mark(node.initializer, [`${types}.StateError`]);
       }
 
       if (
@@ -587,14 +849,17 @@ function createTransformer(ts, { root, runtime = "framework" }) {
           node.text,
           new Set([
             ...(received.get(node.text) ?? []),
-            transitions.get(node) ?? `${types}.StateEvent`,
+            ...(transitions.get(node) ?? [`${types}.StateEvent`]),
           ]),
         );
 
       ts.forEachChild(node, visit);
     };
 
-    for (const chart of charts) visit(chart);
+    for (const chart of charts) {
+      propagateChart(chart);
+      visit(chart);
+    }
 
     return received;
   }

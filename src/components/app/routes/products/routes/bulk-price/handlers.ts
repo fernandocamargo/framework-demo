@@ -25,19 +25,14 @@ export const close =
     send({ type: "close" });
 
 export const apply =
-  ({
-    acl: { allowed },
-    flags: { largeChangeAt },
-    priceChange,
-    state: { send },
-  }) =>
+  ({ state: { send } }) =>
   () =>
-    send({ allowed, largeChangeAt, priceChange, type: "apply" });
+    send({ type: "apply" });
 
 export const confirm =
-  ({ acl: { allowed }, priceChange, state: { send } }) =>
+  ({ state: { send } }) =>
   () =>
-    send({ allowed, priceChange, type: "confirm" });
+    send({ type: "confirm" });
 
 export const retry =
   ({ state: { send } }) =>
@@ -45,9 +40,9 @@ export const retry =
     send({ type: "retry" });
 
 export const retryFailed =
-  ({ acl: { allowed }, priceChange, state: { send } }) =>
+  ({ state: { send } }) =>
   () =>
-    send({ allowed, priceChange, type: "retryFailed" });
+    send({ type: "retryFailed" });
 
 export const category =
   ({ state: { send } }) =>

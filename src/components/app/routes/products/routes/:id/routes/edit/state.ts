@@ -1,11 +1,10 @@
 import { replaceEqualDeep } from "@tanstack/react-query";
 
 import { follow } from "@/components/app/components/modal/helpers/listener";
-import type { StateEvent } from "framework";
 
 import defaultsOf from "./forms/product";
 import { describe } from "./helpers/values";
-import type { Context, Events } from "./types";
+import type { Context } from "./types";
 
 export const description =
   "Read, edit and save a product, with confirmation before unsaved changes are discarded.";
@@ -35,11 +34,8 @@ export const rememberRead = ({ context: { baseline }, event: { data } }) => ({
   changed: replaceEqualDeep(baseline, data) !== baseline,
 });
 
-export const isConflict = ({
-  context: { baseline, changed },
-}: {
-  context: Context;
-}) => baseline?.id !== undefined && changed;
+export const isConflict = ({ context: { baseline, changed } }) =>
+  baseline?.id !== undefined && changed;
 
 export const reload = ({
   event: { product },
@@ -54,17 +50,10 @@ export const reload = ({
   return { baseline: product, changed: false, error: "" };
 };
 
-export const read = ({
-  event: { changes },
-  props: { id },
-}: {
-  event: Partial<Events["save"]> & StateEvent;
-  props: { id?: number };
-}) => {
-  if (!changes) throw new Error("Missing validated product changes.");
-
-  return { changes, id };
-};
+export const read = ({ event: { changes }, props: { id } }) => ({
+  changes,
+  id,
+});
 
 export const close = ({ props: { navigate, query } }) => {
   navigate(

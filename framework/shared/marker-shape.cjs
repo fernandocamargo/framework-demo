@@ -41,7 +41,7 @@ const check = (source, layer, create, issues) => {
   for (const callable of exportsOf.read(
     typescript,
     source,
-    ["async", "handlers"].includes(layer),
+    ["async", "handlers", "state"].includes(layer),
   ))
     for (const marker of markers) {
       const binding = read(callable, marker);

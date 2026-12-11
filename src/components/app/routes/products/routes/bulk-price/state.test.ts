@@ -18,7 +18,6 @@ import schema from "./forms/change/schema";
 import { send as submit } from "./helpers/submission";
 import messages from "./i18n";
 import describe, { context } from "./state";
-import type { Context } from "./types";
 
 export const start = (
   percent: number,
@@ -49,11 +48,12 @@ export const start = (
     .fn<(price: Price, signal?: AbortSignal) => Promise<Product>>()
     .mockResolvedValue(products[0]!);
 
+  const flags = { largeChangeAt: 50 };
+
   const props = {
     acl: { allowed },
     categories: [],
     className: "",
-    flags: { largeChangeAt: 50 },
     forms: { change },
     i18n: messagesOf(
       { default: messages },
@@ -70,15 +70,15 @@ export const start = (
 
   const states = () => make(describe, { async: { read, save } });
 
-  const actor = startFlow<Context, typeof props, object>(
-    { context, id: "bulk-price", services: {}, states, version: "test" },
+  const actor = startFlow(
+    { context, flags, id: "bulk-price", services: {}, states, version: "test" },
     props,
   );
 
   form.setValue("direction", "increase");
   form.setValue("percent", String(percent));
 
-  return { actor, form, navigate, props, read, save, unsubscribe };
+  return { actor, flags, form, navigate, props, read, save, unsubscribe };
 };
 
 export async function verifyThreshold(percent: number) {
@@ -93,12 +93,7 @@ export async function verifyThreshold(percent: number) {
     actor.send({ type: "next" });
     await form.handleSubmit(submit.bind(undefined, actor.send))();
     expect(actor.getSnapshot().hasTag("previewing")).toBe(true);
-    actor.send({
-      allowed: true,
-      largeChangeAt: 50,
-      priceChange: null,
-      type: "apply",
-    });
+    actor.send({ type: "apply" });
     expect(actor.getSnapshot().hasTag("confirmingLargeChange")).toBe(
       percent > 50,
     );
@@ -106,13 +101,8 @@ export async function verifyThreshold(percent: number) {
 
     if (percent > 50) {
       actor.send({ type: "back" });
-      actor.send({
-        allowed: true,
-        largeChangeAt: 50,
-        priceChange: null,
-        type: "apply",
-      });
-      actor.send({ allowed: true, priceChange: null, type: "confirm" });
+      actor.send({ type: "apply" });
+      actor.send({ type: "confirm" });
     }
 
     actor.send({ type: "close" });
@@ -122,7 +112,7 @@ export async function verifyThreshold(percent: number) {
       { id: 1, price: Math.round(30 * (1 + percent / 100) * 100) / 100 },
       expect.any(AbortSignal),
     );
-    actor.send({ allowed: true, priceChange: null, type: "retryFailed" });
+    actor.send({ type: "retryFailed" });
     expect(save).toHaveBeenCalledOnce();
     actor.send({ type: "close" });
     expect(navigate).toHaveBeenCalledExactlyOnceWith(
@@ -168,12 +158,7 @@ export async function verifyFailures() {
     });
     expect(actor.getSnapshot().hasTag("settingRule")).toBe(true);
     await form.handleSubmit(submit.bind(undefined, actor.send))();
-    actor.send({
-      allowed: true,
-      largeChangeAt: 50,
-      priceChange: null,
-      type: "apply",
-    });
+    actor.send({ type: "apply" });
     await waitFor(actor, (snapshot) => snapshot.hasTag("summary"));
     expect(save).toHaveBeenCalledTimes(2);
     expect(actor.getSnapshot().context).toMatchObject({
@@ -182,7 +167,7 @@ export async function verifyFailures() {
         { error: null, id: 2 },
       ],
     });
-    actor.send({ allowed: true, priceChange: null, type: "retryFailed" });
+    actor.send({ type: "retryFailed" });
     await waitFor(actor, (snapshot) => snapshot.hasTag("summary"));
     expect(save).toHaveBeenCalledTimes(3);
     expect(save).toHaveBeenLastCalledWith(
@@ -214,13 +199,8 @@ export async function verifyRefusal({
     await waitFor(actor, (snapshot) => snapshot.hasTag("choosing"));
     actor.send({ type: "next" });
     await form.handleSubmit(submit.bind(undefined, actor.send))();
-    actor.send({
-      allowed,
-      largeChangeAt: 50,
-      priceChange: limit,
-      type: "apply",
-    });
-    actor.send({ allowed, priceChange: limit, type: "confirm" });
+    actor.send({ type: "apply" });
+    actor.send({ type: "confirm" });
     expect(actor.getSnapshot().hasTag("previewing")).toBe(true);
     expect(save).not.toHaveBeenCalled();
   } finally {
@@ -262,33 +242,27 @@ test(
 export const ignore = () => undefined;
 
 export async function verifyConfirmationAccess() {
-  const { actor, form, save, unsubscribe } = start(60);
+  const { actor, form, props, save, unsubscribe } = start(60);
 
   try {
     await waitFor(actor, (snapshot) => snapshot.hasTag("choosing"));
     form.setValue("selected", ["1"]);
     actor.send({ type: "next" });
     await form.handleSubmit(submit.bind(undefined, actor.send))();
-    actor.send({
-      allowed: true,
-      largeChangeAt: 50,
-      priceChange: null,
-      type: "apply",
-    });
+    actor.send({ type: "apply" });
     expect(actor.getSnapshot().hasTag("confirmingLargeChange")).toBe(true);
-    actor.send({ allowed: false, priceChange: null, type: "confirm" });
+    props.acl = { allowed: false };
+    actor.send({ type: "confirm" });
     expect(save).not.toHaveBeenCalled();
-    actor.send({ allowed: true, priceChange: 20, type: "confirm" });
+    props.acl = { allowed: true };
+    props.priceChange = 20;
+    actor.send({ type: "confirm" });
     expect(save).not.toHaveBeenCalled();
+    props.priceChange = null;
     actor.send({ type: "close" });
     expect(actor.getSnapshot().hasTag("previewing")).toBe(true);
-    actor.send({
-      allowed: true,
-      largeChangeAt: 50,
-      priceChange: null,
-      type: "apply",
-    });
-    actor.send({ allowed: true, priceChange: null, type: "confirm" });
+    actor.send({ type: "apply" });
+    actor.send({ type: "confirm" });
     await waitFor(actor, (snapshot) => snapshot.hasTag("summary"));
     expect(save).toHaveBeenCalledOnce();
   } finally {

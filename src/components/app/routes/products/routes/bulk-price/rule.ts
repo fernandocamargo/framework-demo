@@ -8,7 +8,10 @@ export const change = (price: number, { direction, percent }: Rule) =>
     ) / 100,
   );
 
-export const diagnose = ({ direction, percent }: Rule) =>
+export const diagnose = ({
+  direction,
+  percent,
+}: Rule): "decreaseTooLarge" | "increaseTooLarge" | "none" | null =>
   !(percent > 0)
     ? "none"
     : direction === "decrease" && percent >= 100

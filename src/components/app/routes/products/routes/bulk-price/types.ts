@@ -23,19 +23,17 @@ export type Context = {
   values: Values;
 };
 
-export type Approval = { allowed: boolean; priceChange: null | number };
-
 export type Events = {
-  apply: Approval & { largeChangeAt: number };
+  apply: object;
   back: object;
   category: { category: string };
   close: object;
-  confirm: Approval;
+  confirm: object;
   invalid: object;
   next: object;
   preview: { values: Values };
   retry: object;
-  retryFailed: Approval;
+  retryFailed: object;
 };
 
 export type Form = Control<(typeof schema)["Encoded"], (typeof schema)["Type"]>;

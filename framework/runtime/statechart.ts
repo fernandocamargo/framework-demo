@@ -64,7 +64,9 @@ import { queries } from "./queries";
 import { unwrapRouter } from "./route";
 import { navigate, sanitize } from "./snapshot";
 import type {
+  Access,
   Action,
+  Args,
   StatechartChange as Change,
   Chart,
   Check,
@@ -75,6 +77,7 @@ import type {
   Given,
   Input,
   Invocation,
+  StatechartLatest as Latest,
   StatechartOperation as Operation,
   QueryEvent,
   SnapshotRouter as Router,
@@ -136,27 +139,61 @@ export const follow = (options: QueryObserverOptions): AnyInvokeConfig => ({
   src: fromCallback(watch.bind(undefined, options)),
 });
 
-/** Runs a check with the props. */
-export const check = <Context, Props>(
-  guard: Check<Context, Props>,
-  props: Props,
-  { context, event }: Given<Context>,
-) => guard({ context, event, props });
+export const DEFAULT_ACL: Access["acl"] = { allowed: true };
 
-/** Runs an invocation's input with the props. */
-export const pick = <Context, Props, Taken>(
-  input: Input<Context, Props, Taken>,
-  props: Props,
-  { context, event }: Given<Context>,
-) => input({ context, event, props });
+export const EMPTY_FLAGS: Record<never, never> = {};
 
-/** Runs a change with the props; when it returns an object, the context takes it. */
-export const change = <Context, Props>(
-  action: Change<Context, Props>,
-  props: Props,
+/** Reads the nearest access decision from props when present, defaulting to allowed. */
+export const readAcl = <Props>(props: Props): Access["acl"] =>
+  Predicate.isObject(props) &&
+  Predicate.hasProperty(props, "acl") &&
+  Predicate.isObject(props.acl) &&
+  Predicate.hasProperty(props.acl, "allowed") &&
+  Predicate.isBoolean(props.acl.allowed)
+    ? { allowed: props.acl.allowed }
+    : DEFAULT_ACL;
+
+/** Reads live evaluated flags from the chart, defaulting to empty when none are declared. */
+export function readFlags<Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+): Evaluated;
+export function readFlags<Props>(latest: Latest<Props>) {
+  return latest.flags ?? EMPTY_FLAGS;
+}
+
+/** Builds the arguments handed to every check, change, and invocation input from live state. */
+export const argsOf = <Context, Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+  { context, event }: Given<Context>,
+): Args<Context, Props, Evaluated> => ({
+  acl: readAcl(latest.props),
+  context,
+  event,
+  flags: readFlags(latest),
+  props: latest.props,
+});
+
+/** Runs a check with the latest props, acl, and flags. */
+export const check = <Context, Props, Evaluated>(
+  guard: Check<Context, Props, Evaluated>,
+  latest: Latest<Props, Evaluated>,
+  given: Given<Context>,
+) => guard(argsOf(latest, given));
+
+/** Runs an invocation's input with the latest props, acl, and flags. */
+export const pick = <Context, Props, Taken, Evaluated>(
+  input: Input<Context, Props, Taken, Evaluated>,
+  latest: Latest<Props, Evaluated>,
+  given: Given<Context>,
+) => input(argsOf(latest, given));
+
+/** Runs a change with the latest props, acl, and flags; when it returns an object, the context takes it. */
+export const change = <Context, Props, Evaluated>(
+  action: Change<Context, Props, Evaluated>,
+  latest: Latest<Props, Evaluated>,
   { context, enqueue, event }: Enqueued<Context>,
 ) => {
-  const patch = action({ context, event, props });
+  const patch = action(argsOf(latest, { context, event }));
 
   if (patch) enqueue.assign(patch);
 };
@@ -167,45 +204,45 @@ export const run = <Taken, Output>(
   { input, signal }: { input: Taken; signal: AbortSignal },
 ) => operation(input, signal);
 
-export const prepareAction = <Context, Props>(
-  action: Change<Context, Props> | undefined,
-  props: Props,
+export const prepareAction = <Context, Props, Evaluated>(
+  action: Change<Context, Props, Evaluated> | undefined,
+  latest: Latest<Props, Evaluated>,
 ): Action | undefined =>
-  action && enqueueActions(change.bind(undefined, action, props));
+  action && enqueueActions(change.bind(undefined, action, latest));
 
-/** A transition's config as XState takes it: its check and its change get the props. */
-export const prepareConfig = <Context, Props>(
-  props: Props,
-  transition: TransitionConfig<Context, Props>,
+/** A transition's config as XState takes it: its check and its change get the latest props. */
+export const prepareConfig = <Context, Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+  transition: TransitionConfig<Context, Props, Evaluated>,
 ): AnyTransitionConfig => ({
   ...transition,
-  actions: prepareAction(transition.actions, props),
-  guard: transition.guard && check.bind(undefined, transition.guard, props),
+  actions: prepareAction(transition.actions, latest),
+  guard: transition.guard && check.bind(undefined, transition.guard, latest),
 });
 
-/** A transition as XState takes it: a target's name passes as it is; each config, alone or in a list, gets the props. */
-export const prepareTransition = <Context, Props>(
-  props: Props,
-  transition: Transition<Context, Props>,
+/** A transition as XState takes it: a target's name passes as it is; each config, alone or in a list, gets the latest props. */
+export const prepareTransition = <Context, Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+  transition: Transition<Context, Props, Evaluated>,
 ): AnyTransitionConfig | readonly AnyTransitionConfig[] | string => {
   if (Predicate.isString(transition)) return transition;
 
   if (isList(transition))
-    return transition.map(prepareConfig.bind(undefined, props));
+    return transition.map(prepareConfig.bind(undefined, latest));
 
-  return prepareConfig(props, transition);
+  return prepareConfig(latest, transition);
 };
 
 /** Whether a transition is a list of configs. */
-export const isList = <Context, Props>(
-  transition: Transition<Context, Props>,
-): transition is readonly TransitionConfig<Context, Props>[] =>
+export const isList = <Context, Props, Evaluated>(
+  transition: Transition<Context, Props, Evaluated>,
+): transition is readonly TransitionConfig<Context, Props, Evaluated>[] =>
   Array.isArray(transition);
 
-export const prepareOptional = <Context, Props>(
-  transition: Transition<Context, Props> | undefined,
-  props: Props,
-) => transition && prepareTransition(props, transition);
+export const prepareOptional = <Context, Props, Evaluated>(
+  transition: Transition<Context, Props, Evaluated> | undefined,
+  latest: Latest<Props, Evaluated>,
+) => transition && prepareTransition(latest, transition);
 
 export const prepareSource = <Taken, Output>(
   source: AnyActorLogic | Operation<Taken, Output>,
@@ -214,63 +251,65 @@ export const prepareSource = <Taken, Output>(
     ? fromPromise(run.bind(undefined, source))
     : source;
 
-export const prepareInvocation = <Context, Props, Taken, Output>(
-  invocation: Invocation<Context, Props, Taken, Output> | undefined,
-  props: Props,
+export const prepareInvocation = <Context, Props, Taken, Output, Evaluated>(
+  invocation: Invocation<Context, Props, Taken, Output, Evaluated> | undefined,
+  latest: Latest<Props, Evaluated>,
 ) =>
   invocation &&
   ({
     ...invocation,
-    input: invocation.input && pick.bind(undefined, invocation.input, props),
-    onDone: prepareOptional(invocation.onDone, props),
-    onError: prepareOptional(invocation.onError, props),
+    input: invocation.input && pick.bind(undefined, invocation.input, latest),
+    onDone: prepareOptional(invocation.onDone, latest),
+    onError: prepareOptional(invocation.onError, latest),
     src: prepareSource(invocation.src),
   } satisfies AnyInvokeConfig);
 
-export const prepareEvents = <Context, Props>(
-  events: Events<Context, Props> | undefined,
-  props: Props,
-) => events && Object.entries(events).map(prepareEvent.bind(undefined, props));
+export const prepareEvents = <Context, Props, Evaluated>(
+  events: Events<Context, Props, Evaluated> | undefined,
+  latest: Latest<Props, Evaluated>,
+) => events && Object.entries(events).map(prepareEvent.bind(undefined, latest));
 
-export const prepareEvent = <Context, Props>(
-  props: Props,
-  [event, transition]: [string, Transition<Context, Props>],
-) => [event, prepareTransition(props, transition)] as const;
+export const prepareEvent = <Context, Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+  [event, transition]: [string, Transition<Context, Props, Evaluated>],
+) => [event, prepareTransition(latest, transition)] as const;
 
-export const prepareStates = <Context, Props>(
-  states: States<Context, Props> | undefined,
-  props: Props,
-) => states && Object.entries(states).map(prepareChild.bind(undefined, props));
+export const prepareStates = <Context, Props, Evaluated>(
+  states: States<Context, Props, Evaluated> | undefined,
+  latest: Latest<Props, Evaluated>,
+) => states && Object.entries(states).map(prepareChild.bind(undefined, latest));
 
 /** A named state carries its name as an XState tag, so the render's flag for it is `snapshot.hasTag(name)`. */
-export const prepareChild = <Context, Props>(
-  props: Props,
-  [name, state]: [string, StateConfig<Context, Props>],
+export const prepareChild = <Context, Props, Evaluated>(
+  latest: Latest<Props, Evaluated>,
+  [name, state]: [string, StateConfig<Context, Props, Evaluated>],
 ): readonly [string, AnyStateNodeConfig] => [
   name,
-  { ...prepareState(state, props), tags: [name] },
+  { ...prepareState(state, latest), tags: [name] },
 ];
 
 /** The first key of a level is where it starts, unless the level says otherwise or runs in parallel. */
-export const startOf = <Context, Props>(state: StateConfig<Context, Props>) =>
+export const startOf = <Context, Props, Evaluated>(
+  state: StateConfig<Context, Props, Evaluated>,
+) =>
   state.initial ??
   (state.type === "parallel" ? undefined : Object.keys(state.states ?? {})[0]);
 
-/** A state as XState takes it: its checks and changes get the props, its changes assign, its operations are promises, each level starts first-key-first. */
-export const prepareState = <Context, Props>(
-  state: StateConfig<Context, Props>,
-  props: Props,
+/** A state as XState takes it: its checks and changes get the latest props, its changes assign, its operations are promises, each level starts first-key-first. */
+export const prepareState = <Context, Props, Evaluated>(
+  state: StateConfig<Context, Props, Evaluated>,
+  latest: Latest<Props, Evaluated>,
 ): AnyStateNodeConfig => {
-  const events = prepareEvents(state.on, props);
-  const states = prepareStates(state.states, props);
+  const events = prepareEvents(state.on, latest);
+  const states = prepareStates(state.states, latest);
 
   return {
     ...state,
-    always: prepareOptional(state.always, props),
-    entry: prepareAction(state.entry, props),
-    exit: prepareAction(state.exit, props),
+    always: prepareOptional(state.always, latest),
+    entry: prepareAction(state.entry, latest),
+    exit: prepareAction(state.exit, latest),
     initial: startOf(state),
-    invoke: prepareInvocation(state.invoke, props),
+    invoke: prepareInvocation(state.invoke, latest),
     on: events && Object.fromEntries(events),
     states: states && Object.fromEntries(states),
   };
@@ -344,11 +383,18 @@ export const restore = (key: string) => {
 };
 
 /** The machine of a `state.ts`, the flag each of its states gives the render, and how it is saved. */
-export const build = <Context, Props, Services, View = Context>(
+export const build = <
+  Context,
+  Props,
+  Services,
+  View = Context,
+  Evaluated = Record<never, never>,
+>(
   {
     async: operations,
     context,
     description,
+    flags: evaluated,
     id,
     invoke,
     persist,
@@ -357,16 +403,18 @@ export const build = <Context, Props, Services, View = Context>(
     states,
     version,
     view,
-  }: Chart<Context, Props, Services, View>,
+  }: Chart<Context, Props, Services, View, Evaluated>,
   props: Props,
 ) => {
+  const latest: Latest<Props, Evaluated> = { flags: evaluated, props };
+
   const machine = createMachine({
     context,
     description,
     id,
     ...prepareState(
       { states: states({ async: operations, props, services }) },
-      props,
+      latest,
     ),
     invoke,
   });
@@ -376,6 +424,7 @@ export const build = <Context, Props, Services, View = Context>(
   return {
     flags: collectFlags(machine.root),
     key,
+    latest,
     machine,
     persist,
     snapshot: snapshot
@@ -416,17 +465,22 @@ export const selectContext = <Context, View = Context>(
 
 export const ignore = () => undefined;
 
-/** React commits the address to the running invocation without replacing the chart actor. */
-export const subscribe = (
+/** React commits the latest props, flags, and address to the running chart without replacing its actor. */
+export const subscribe = <Props, Evaluated>(
   actor: {
     getSnapshot(): {
       children: Record<string, CallbackActorRef<QueryEvent> | undefined>;
     };
   },
   machine: AnyStateMachine,
+  latest: Latest<Props, Evaluated>,
+  props: Props,
+  flags: Evaluated | undefined,
   options: QueryObserverOptions | undefined,
   _receive: () => void,
 ) => {
+  latest.props = props;
+  latest.flags = flags;
   const [invocation] = machine.root.invoke;
 
   if (invocation)
@@ -448,18 +502,21 @@ export const prepareObserver = (
 
 /**
  * The flow of one component: its actor lives as long as the component, held by XState. The machine
- * is built once, with the props the component first rendered with, as XState reads an actor's
- * `input` once: a new props object on a later render does not replace the actor.
+ * is built once, with initial `input` from the first render, while checks, changes, and inputs
+ * read the latest committed props, access decision, and flags without replacing the actor.
  */
-export function useStatechart<Context, Props, Services, View = Context>(
-  chart: Chart<Context, Props, Services, View>,
-  props: Props,
-) {
+export function useStatechart<
+  Context,
+  Props,
+  Services,
+  View = Context,
+  Evaluated = Record<never, never>,
+>(chart: Chart<Context, Props, Services, View, Evaluated>, props: Props) {
   const route = useContext(UNSAFE_DataRouterContext);
   const router = unwrapRouter(route?.router);
   const { showBoundary } = useErrorBoundary();
 
-  const start = (build<Context, Props, Services, View>).bind(
+  const start = (build<Context, Props, Services, View, Evaluated>).bind(
     undefined,
     chart,
     props,
@@ -491,7 +548,15 @@ export function useStatechart<Context, Props, Services, View = Context>(
     });
 
   useSyncExternalStore(
-    subscribe.bind(undefined, actor, built.machine, chart.query),
+    subscribe.bind(
+      undefined,
+      actor,
+      built.machine,
+      built.latest,
+      props,
+      chart.flags,
+      chart.query,
+    ),
     ignore,
     ignore,
   );

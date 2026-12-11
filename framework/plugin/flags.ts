@@ -31,20 +31,23 @@ export const find = (callable: Callable) =>
     ?.properties.filter(isProperty)
     .find(hasKey.bind(undefined, "flags"));
 
-export const describe = (
+export const readCallableNames = (callable: Callable) =>
+  readNames(patternOf(callable) ?? null);
+
+export const describeAll = (
   root: string,
   code: string,
   file: string,
-  callable: Callable,
+  callables: readonly Callable[],
   scope = "",
   runtime = path.resolve(import.meta.dirname, "../runtime/index.ts"),
 ) => {
   const names = [
     ...topLevelNames(code, file),
-    ...readNames(patternOf(callable) ?? null),
+    ...callables.flatMap(readCallableNames),
   ];
 
-  const selected = select(root, callable);
+  const selected = selectAll(root, callables);
 
   return {
     imports: [
@@ -63,17 +66,34 @@ export const describe = (
   };
 };
 
-/** The flag definitions selected by this callable's authored marker. */
-export const select = (root: string, callable: Callable) => {
+export const describe = (
+  root: string,
+  code: string,
+  file: string,
+  callable: Callable,
+  scope = "",
+  runtime = path.resolve(import.meta.dirname, "../runtime/index.ts"),
+) => describeAll(root, code, file, [callable], scope, runtime);
+
+/** The flag keys destructured by one callable's authored marker. */
+export const readKeys = (callable: Callable) => {
   const marker = find(callable);
 
-  const keys =
-    marker?.value.type === "ObjectPattern"
-      ? marker.value.properties.map(keyOf)
-      : [];
+  return marker?.value.type === "ObjectPattern"
+    ? marker.value.properties.map(keyOf)
+    : [];
+};
+
+/** The flag definitions selected by any callable in a layer. */
+export const selectAll = (root: string, callables: readonly Callable[]) => {
+  const keys = callables.flatMap(readKeys);
 
   return flags.read(root).filter(matches.bind(undefined, keys));
 };
+
+/** The flag definitions selected by this callable's authored marker. */
+export const select = (root: string, callable: Callable) =>
+  selectAll(root, [callable]);
 
 export const matches = (
   keys: readonly (string | undefined)[],
