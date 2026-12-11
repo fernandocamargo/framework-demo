@@ -21,11 +21,28 @@ export default () => css`
   > header a:hover {
     color: var(--sheet);
   }
+  table {
+    inline-size: 100%;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+  }
   table thead th {
     padding: 8px 12px;
     border-block: 1px solid var(--line);
     text-align: end;
     white-space: nowrap;
+  }
+  table thead th:nth-child(1) {
+    inline-size: 26%;
+  }
+  table thead th:nth-child(2) {
+    inline-size: 14%;
+  }
+  table thead th:nth-child(3) {
+    inline-size: 30%;
+  }
+  table thead th:nth-child(4) {
+    inline-size: 30%;
   }
   table thead th:first-child {
     padding-inline-start: var(--gutter);

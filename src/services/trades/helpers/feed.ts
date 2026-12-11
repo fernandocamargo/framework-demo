@@ -46,20 +46,54 @@ export const convert = ({
 
 export const compare = (first: Trade, second: Trade) => second.id - first.id;
 
-export const identify = (trade: Trade, index: number, trades: Trade[]) =>
-  trades.findIndex(has.bind(undefined, trade.id)) === index;
+export const idOf = (trade: Trade) => trade.id;
 
 export const has = (id: number, trade: Trade) => trade.id === id;
+
+export const isKept = (keptIds: ReadonlySet<number>, trade: Trade) =>
+  keptIds.has(trade.id);
+
+export const isNovel = (
+  previous: Trade[],
+  trade: Trade,
+  index: number,
+  trades: Trade[],
+) =>
+  !previous.some(has.bind(undefined, trade.id)) &&
+  trades.findIndex(has.bind(undefined, trade.id)) === index;
+
+export const isArrival = (previous: Trade[], trade: Trade) =>
+  !previous.some(has.bind(undefined, trade.id));
+
+export const place = (
+  keptIds: ReadonlySet<number>,
+  arrivals: Trade[],
+  trade: Trade,
+) => (keptIds.has(trade.id) ? trade : (arrivals.shift() ?? trade));
 
 export const flatten = (trades: Trade[][]) => trades.flat();
 
 export const hasItems = (trades: Trade[]) => trades.length > 0;
 
-export const collect = (previous: Trade[], incoming: Trade[]) =>
-  [...previous, ...incoming]
-    .filter(identify)
-    .sort(compare)
-    .slice(0, TRADE_LIMIT);
+/**
+ * Keep the TRADE_LIMIT newest trades while preserving every surviving trade's row slot so new
+ * arrivals replace evicted oldest trades in place instead of shifting rows under the reader.
+ */
+export const collect = (previous: Trade[], incoming: Trade[]): Trade[] => {
+  const fresh = incoming.filter(isNovel.bind(undefined, previous));
+
+  if (!fresh.length) return previous;
+
+  const kept = [...previous, ...fresh].sort(compare).slice(0, TRADE_LIMIT);
+  const keptIds = new Set(kept.map(idOf));
+
+  if (!previous.some(isKept.bind(undefined, keptIds))) return kept;
+
+  const arrivals = kept.filter(isArrival.bind(undefined, previous));
+  const slotted = previous.map(place.bind(undefined, keptIds, arrivals));
+
+  return [...slotted, ...arrivals].slice(0, TRADE_LIMIT);
+};
 
 export const watch = (
   subscribe: (receive: (text: string) => void) => () => void,

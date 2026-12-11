@@ -18,6 +18,8 @@ export const create = (_value: undefined, index: number) => ({
   id: index + 2,
 });
 
+export const idOf = ({ id }: Trade) => id;
+
 export function verify() {
   expect(decode("invalid")).toEqual([]);
   expect(
@@ -29,6 +31,18 @@ export function verify() {
   const result = collect([trade], Array.from({ length: 10 }, create));
   expect(result).toHaveLength(TRADE_LIMIT);
   expect(result[0]?.id).toBe(11);
+
+  const initial = collect([], Array.from({ length: TRADE_LIMIT }, create));
+  expect(initial.map(idOf)).toEqual([9, 8, 7, 6, 5, 4, 3, 2]);
+
+  const afterOne = collect(initial, [{ ...trade, id: 10 }]);
+  expect(afterOne.map(idOf)).toEqual([9, 8, 7, 6, 5, 4, 3, 10]);
+
+  const afterTwo = collect(afterOne, [
+    { ...trade, id: 11 },
+    { ...trade, id: 12 },
+  ]);
+  expect(afterTwo.map(idOf)).toEqual([9, 8, 7, 6, 5, 12, 11, 10]);
 }
 
 test("trades validate, deduplicate, order and bound their batches", verify);

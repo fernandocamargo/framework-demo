@@ -2,6 +2,7 @@ import { cleanup, render } from "@testing-library/react";
 import { Suspense } from "react";
 import { IntlProvider } from "react-intl";
 
+import { collect } from "@/services/trades/helpers/feed";
 import type { Trade } from "@/services/trades/types";
 
 import { render as write } from "./rows";
@@ -14,51 +15,63 @@ export const create = (id: number): Trade => ({
   time: "2026-11-23T10:00:00Z",
 });
 
-export const show = (ids: number[]) => {
-  const trades = ids.map(create);
-
-  return (
-    <IntlProvider locale="en-US">
-      <Suspense fallback={null}>
-        {!!trades.length && (
-          <table>
-            <tbody>
-              {trades.map(write.bind(undefined, { buy: "Buy", sell: "Sell" }))}
-            </tbody>
-          </table>
-        )}
-      </Suspense>
-    </IntlProvider>
-  );
-};
+export const show = (trades: Trade[]) => (
+  <IntlProvider locale="en-US">
+    <Suspense fallback={null}>
+      {!!trades.length && (
+        <table>
+          <tbody>
+            {trades.map(write.bind(undefined, { buy: "Buy", sell: "Sell" }))}
+          </tbody>
+        </table>
+      )}
+    </Suspense>
+  </IntlProvider>
+);
 
 export async function check() {
-  const shown = render(show([8, 7, 6, 5, 4, 3, 2, 1]));
-  const original = await shown.findAllByRole("row");
+  const initial = collect([], [1, 2, 3, 4, 5, 6, 7, 8].map(create));
+  const shown = render(show(initial));
+  const initialRows = await shown.findAllByRole("row");
 
-  for (const ids of [
-    [9, 8, 7, 6, 5, 4, 3, 2],
-    [11, 10, 9, 8, 7, 6, 5, 4],
-    [12, 11, 10, 9, 8, 7, 6, 5],
-    [14, 13, 12, 11, 10, 9, 8, 7],
-  ]) {
-    shown.rerender(show(ids));
-    const updated = await shown.findAllByRole("row");
+  const steps = [[9], [10, 11], [12], [13, 14]];
+  const state = { rows: initialRows, trades: initial };
 
-    expect(updated).toHaveLength(8);
+  for (const incoming of steps) {
+    const previousTrades = state.trades;
+    const previousRows = state.rows;
+    const nextTrades = collect(previousTrades, incoming.map(create));
 
-    for (const [index, row] of updated.entries()) {
-      expect(row).toBe(original[index]);
+    shown.rerender(show(nextTrades));
+    const updatedRows = await shown.findAllByRole("row");
+
+    expect(updatedRows).toHaveLength(8);
+
+    for (const [index, row] of updatedRows.entries()) {
+      const nextTrade = nextTrades[index];
+      const previousTrade = previousTrades[index];
+
       expect(row.querySelector("data")?.getAttribute("value")).toBe(
-        String(ids[index]),
+        String(nextTrade?.id),
       );
+
+      if (nextTrade?.id === previousTrade?.id) {
+        // Surviving trades stay in their exact slot with the exact same DOM node.
+        expect(row).toBe(previousRows[index]);
+      } else {
+        // New trades replace evicted oldest slots with a fresh keyed row node.
+        expect(row).not.toBe(previousRows[index]);
+      }
     }
+
+    state.rows = updatedRows;
+    state.trades = nextTrades;
   }
 }
 
 afterEach(cleanup);
 
 test(
-  "four trade batches update the eight row slots without moving or replacing them",
+  "live trade batches key rows by trade id and keep surviving rows pinned in place",
   check,
 );
