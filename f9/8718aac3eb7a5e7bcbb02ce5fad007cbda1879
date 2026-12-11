@@ -1,0 +1,22 @@
+framework/runtime/route.ts
+  h_c82b19fdcb9818 60-61
+src/components/app/routes/report/components/trades/helpers/rows.test.tsx
+  h_c82b19fdcb9818 58-61
+src/services/trades/helpers/feed.test.ts
+  h_c82b19fdcb9818 45
+src/services/trades/helpers/lazy.ts
+  h_c82b19fdcb9818 1-11
+src/services/trades/index.ts
+  h_c82b19fdcb9818 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f98718aac3eb7a5e7bcbb02ce5fad007cbda1879",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
