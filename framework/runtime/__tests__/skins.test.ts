@@ -530,3 +530,38 @@ test(
   "switching a parent skin keeps its stylesheet before descendant skins in head",
   verifyCascadeOrder,
 );
+
+export function verifyBottomUpMountOrder() {
+  install({
+    path: "components/app/routes/products/components/create-link",
+    rules: ".create-link { color: white; }",
+    skin: "default",
+  });
+  install({
+    path: "components/app/routes/products",
+    rules: ".products { color: gray; }",
+    skin: "default",
+  });
+  install({
+    path: "components/root",
+    rules: ".root a { color: black; }",
+    skin: "default",
+  });
+
+  const order = Array.from(
+    document.head.querySelectorAll<HTMLStyleElement>(
+      "style[data-component][data-skin]",
+    ),
+  ).map((sheet) => sheet.dataset.component);
+
+  expect(order).toEqual([
+    "components/root",
+    "components/app/routes/products",
+    "components/app/routes/products/components/create-link",
+  ]);
+}
+
+test(
+  "mounting descendant skins before root or ancestor skins still orders ancestors first",
+  verifyBottomUpMountOrder,
+);

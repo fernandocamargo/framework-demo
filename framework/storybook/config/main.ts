@@ -50,11 +50,34 @@ export default {
   stories: [
     {
       directory: path.relative(import.meta.dirname, stories.out),
-      files: "**/*.stories.tsx",
+      files: "**/*.{stories.tsx,mdx}",
     },
     "../router.stories.tsx",
     "../controls.stories.tsx",
   ],
-  tags: { variant: { defaultFilterSelection: "exclude" } },
+  storySorts: [
+    {
+      method: "alphabetical",
+      order: [
+        "Workshop",
+        ["Overview"],
+        "Pages",
+        [
+          "index",
+          "report",
+          "observatory",
+          "stock",
+          "products",
+          "orders",
+          "*",
+          "splat",
+        ],
+        "Shell",
+        ["app", "root", "*"],
+        "Components",
+        "*",
+      ],
+    },
+  ],
   viteFinal: configure,
 } satisfies StorybookConfig;

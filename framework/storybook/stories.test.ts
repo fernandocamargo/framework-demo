@@ -939,8 +939,12 @@ export const verifyTree = async () => {
   } = JSON.parse(output.stdout);
 
   const entries = Object.values(index.entries);
-  const canonical = entries.filter(isCanonical);
+  const stories = entries.filter(isStoryEntry);
+  const docs = entries.filter(isDocsEntry);
+  const canonical = stories.filter(isCanonical);
   assert.equal(canonical.length, listComponentFolders(options.root).length);
+  assert.ok(index.entries["workshop-overview--docs"]);
+  assert.equal(docs.length, listComponentFolders(options.root).length + 1);
 
   for (const directory of listComponentFolders(options.root)) {
     const title = titleOf(componentPath(options.root, directory));
@@ -949,31 +953,45 @@ export const verifyTree = async () => {
       1,
       title,
     );
+    assert.equal(
+      docs.filter(matchesTitle.bind(undefined, title)).length,
+      1,
+      `${title} docs`,
+    );
   }
 
   for (const entry of entries) {
+    assert.ok(titleToPath(entry.title).length > 0, entry.title);
+
+    if (entry.type === "docs") continue;
+
     assert.equal(entry.type, "story");
     assert.ok(entry.tags.includes("test"));
     assert.ok(
       entry.tags.includes("canonical") !== entry.tags.includes("variant"),
     );
-    assert.ok(titleToPath(entry.title).length > 0, entry.title);
   }
 
   for (const identifier of [
-    "components-app--index",
-    "components-app-routes-splat--live",
-    "components-root--index",
-    "components-app-routes-products--typical",
-    "components-app-routes-products-routes-id-routes-edit--typical",
+    "workshop-overview--docs",
+    "shell-app--index",
+    "shell-app--docs",
+    "pages-splat--live",
+    "shell-root--index",
+    "pages-products--typical",
+    "pages-products-id-edit--typical",
   ])
     assert.ok(index.entries[identifier], identifier);
   assert.ok(
-    index.entries[
-      "components-app-routes-products-routes-id-routes-edit--typical"
-    ]?.tags.includes("canonical"),
+    index.entries["pages-products-id-edit--typical"]?.tags.includes(
+      "canonical",
+    ),
   );
 };
+
+export const isStoryEntry = (entry: { type: string }) => entry.type === "story";
+
+export const isDocsEntry = (entry: { type: string }) => entry.type === "docs";
 
 export const matchesTitle = (title: string, entry: { title: string }) =>
   entry.title === title;
@@ -999,7 +1017,7 @@ export const verifyLifecycle = (context: TestContext) => {
       path.join(options.out, "components/app/routes/param-id.stories.tsx"),
       "utf8",
     ),
-    /title: "components\/app\/routes\/:id"/,
+    /title: "Pages\/:id"/,
   );
   renameSync(child, renamed);
   assert.equal(writeStories(options), 2);
@@ -1014,7 +1032,7 @@ export const verifyLifecycle = (context: TestContext) => {
       path.join(options.out, "components/app/routes/param-key.stories.tsx"),
       "utf8",
     ),
-    /title: "components\/app\/routes\/:key"/,
+    /title: "Pages\/:key"/,
   );
   rmSync(renamed, { recursive: true });
   assert.equal(writeStories(options), 1);
@@ -1071,26 +1089,41 @@ await test("mock variations share the literal and shorthand reader", (context) =
   assert.deepEqual(readVariations(file), ["typical", "empty"]);
 });
 
-await test("a single canonical entry shows its folder name", () => {
+await test("sidebar labels humanize story, group, and docs names", () => {
   const entry = {
-    depth: 4,
+    depth: 2,
     exportName: "index",
-    id: "components-app-routes-index--index",
+    id: "pages-index--index",
     importPath: "./index.stories.tsx",
     name: "index",
-    parent: "components-app-routes-index",
+    parent: "pages-index",
     prepared: false,
     subtype: "story",
     tags: ["canonical", "single"],
-    title: "components/app/routes/index",
+    title: "Pages/index",
     type: "story",
   } as const;
 
-  assert.equal(renderLabel({ ...entry, tags: [...entry.tags] }), "index");
-  assert.equal(renderLabel({ ...entry, tags: ["canonical"] }), "render.tsx");
+  assert.equal(renderLabel({ ...entry, tags: [...entry.tags] }), "Default");
   assert.equal(
-    renderLabel({ ...entry, name: "zero", tags: ["variant"] }),
-    "zero",
+    renderLabel({ ...entry, name: "typical", tags: ["canonical"] }),
+    "Typical",
+  );
+  assert.equal(
+    renderLabel({ ...entry, name: "filteredProducts", tags: ["variant"] }),
+    "Filtered products",
+  );
+  assert.equal(
+    renderLabel({
+      children: [],
+      depth: 1,
+      id: "pages-create-link",
+      name: "create-link",
+      parent: "pages",
+      tags: [],
+      type: "component",
+    }),
+    "Create link",
   );
 });
 
@@ -1129,7 +1162,7 @@ export const verifyControls = async () => {
   ]);
 
   // A run may print colours, by its environment. The match reads the text only.
-  assert.match(stripVTControlCharacters(output.stdout), /Tests\s+5 passed/);
+  assert.match(stripVTControlCharacters(output.stdout), /Tests\s+6 passed/);
 };
 
 await test(
@@ -1206,11 +1239,7 @@ export const verifySiblings = (context: TestContext) => {
       `${nameSegment(segment)}.stories.tsx`,
     );
 
-    assert.ok(
-      readFileSync(file, "utf8").includes(
-        `title: "components/app/routes/${segment}"`,
-      ),
-    );
+    assert.ok(readFileSync(file, "utf8").includes(`title: "Pages/${segment}"`));
   }
 
   assert.equal(nameSegment(":id"), "param-id");
@@ -1445,17 +1474,11 @@ export const verifySplatTitle = (context: TestContext) => {
   }
 
   assert.equal(writeStories(options), 4);
-  assert.equal(
-    titleOf("components/app/routes/*"),
-    "components/app/routes/splat",
-  );
-  assert.equal(
-    titleOf("components/app/routes/splat"),
-    "components/app/routes/literal-splat",
-  );
+  assert.equal(titleOf("components/app/routes/*"), "Pages/splat");
+  assert.equal(titleOf("components/app/routes/splat"), "Pages/literal-splat");
   assert.equal(
     titleOf("components/app/routes/literal-splat"),
-    "components/app/routes/literal-literal-splat",
+    "Pages/literal-literal-splat",
   );
 
   for (const segment of ["*", "splat", "literal-splat"]) {
@@ -1475,35 +1498,27 @@ export const verifySplatTitle = (context: TestContext) => {
 
   assert.equal(
     renderLabel({
-      depth: 4,
-      exportName: "Live",
-      id: "components-app-routes-splat--live",
-      importPath: "./splat.stories.tsx",
-      name: "Live",
-      parent: "components-app-routes-splat",
-      prepared: false,
-      subtype: "story",
-      tags: ["canonical", "single"],
-      title: "components/app/routes/splat",
-      type: "story",
+      children: [],
+      depth: 1,
+      id: "pages-splat",
+      name: "splat",
+      parent: "pages",
+      tags: [],
+      type: "component",
     }),
     "*",
   );
   assert.equal(
     renderLabel({
-      depth: 4,
-      exportName: "Live",
-      id: "components-app-routes-literal-splat--live",
-      importPath: "./literal-splat.stories.tsx",
-      name: "Live",
-      parent: "components-app-routes-literal-splat",
-      prepared: false,
-      subtype: "story",
-      tags: ["canonical", "single"],
-      title: "components/app/routes/literal-splat",
-      type: "story",
+      children: [],
+      depth: 1,
+      id: "pages-literal-splat",
+      name: "literal-splat",
+      parent: "pages",
+      tags: [],
+      type: "component",
     }),
-    "splat",
+    "Splat",
   );
 };
 

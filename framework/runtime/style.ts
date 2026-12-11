@@ -2,6 +2,46 @@ import type { Rules } from "./types.ts";
 
 export type { Rules } from "./types.ts";
 
+export const tier = (path: string) =>
+  path.startsWith("framework/") ? 0 : path === "components/root" ? 1 : 2;
+
+export const depth = (path: string) => path.split("/").length;
+
+export const compare = (left: string, right: string) =>
+  tier(left) - tier(right) ||
+  depth(left) - depth(right) ||
+  (left < right ? -1 : left > right ? 1 : 0);
+
+export const precedes = (path: string, element: HTMLStyleElement) =>
+  compare(path, element.dataset.component ?? "") < 0;
+
+export const position = (path: string, escaped: string, skin?: string) => {
+  if (skin) {
+    const peer = document.head.querySelector<HTMLStyleElement>(
+      `style[data-component="${escaped}"][data-skin]`,
+    );
+
+    if (peer) return peer.nextSibling;
+
+    return (
+      Array.from(
+        document.head.querySelectorAll<HTMLStyleElement>(
+          "style[data-component][data-skin]",
+        ),
+      ).find(precedes.bind(undefined, path)) ?? null
+    );
+  }
+
+  return (
+    Array.from(
+      document.head.querySelectorAll<HTMLStyleElement>(
+        "style[data-component]:not([data-skin])",
+      ),
+    ).find(precedes.bind(undefined, path)) ??
+    document.head.querySelector("style[data-component][data-skin]")
+  );
+};
+
 export const install = ({ path, rules, skin }: Rules) => {
   if (typeof document === "undefined") return;
 
@@ -24,22 +64,8 @@ export const install = ({ path, rules, skin }: Rules) => {
     sheet.media = "all";
   }
 
-  if (!existing) {
-    const peer = skin
-      ? document.head.querySelector<HTMLStyleElement>(
-          `style[data-component="${escaped}"][data-skin]`,
-        )
-      : null;
-
-    document.head.insertBefore(
-      sheet,
-      peer
-        ? peer.nextSibling
-        : skin
-          ? null
-          : document.head.querySelector("style[data-component][data-skin]"),
-    );
-  }
+  if (!existing)
+    document.head.insertBefore(sheet, position(path, escaped, skin));
 
   if (skin)
     for (const previous of Array.from(

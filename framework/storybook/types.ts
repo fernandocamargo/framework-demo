@@ -15,9 +15,42 @@ export type Folder = {
   sources: (() => Promise<{ default: string }>)[];
 };
 
+export type FolderGroup = "Components" | "Pages" | "Shell";
+
+export type OverviewFolder = {
+  docsId: string;
+  files: number;
+  group: FolderGroup;
+  layers: string[];
+  path: string;
+  reads: string[];
+  skins: number;
+  stories: number;
+  storyId: string;
+  title: string;
+};
+
+export type OverviewFilter =
+  | "all"
+  | "async"
+  | "Components"
+  | "Pages"
+  | "Shell"
+  | "state";
+
+export type StoryChannel = {
+  emit: (
+    event: string,
+    payload: { storyId: string; viewMode: "docs" | "story" },
+  ) => void;
+};
+
 export type StoriesOptionsInput = typeof storiesOptionsSchema.Type;
 
-export type StoriesOptions = Required<StoriesOptionsInput> & { docs: string };
+export type StoriesOptions = Required<StoriesOptionsInput> & {
+  docs: string;
+  overview: string;
+};
 
 export type StoryFile = { file: string; layer: string; name: string };
 

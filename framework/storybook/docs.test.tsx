@@ -1,10 +1,11 @@
 import { DocsContainer } from "@storybook/addon-docs/blocks";
-import { act, render, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, waitFor } from "@testing-library/react";
 import { Channel } from "storybook/internal/channels";
 import { DocsContext, StoryStore } from "storybook/preview-api";
 
 import { FolderDocs } from "./docs.tsx";
-import type { Folder } from "./types.ts";
+import { OverviewCatalog } from "./overview.tsx";
+import type { Folder, OverviewFolder } from "./types.ts";
 
 export const importEmpty = async () => ({});
 
@@ -50,5 +51,72 @@ test("raw sources load when the folder docs mount and remain stable during that 
     </DocsContainer>,
   );
   expect(load).toHaveBeenCalledTimes(1);
+  view.unmount();
+});
+
+test("overview catalog filters folders by group and search text and navigates via channel", async () => {
+  const folders: OverviewFolder[] = [
+    {
+      docsId: "pages-products-create-link--docs",
+      files: 4,
+      group: "Pages",
+      layers: ["render", "mocks", "style", "skin"],
+      path: "components/app/routes/products/components/create-link",
+      reads: ["settings/i18n/locale"],
+      skins: 2,
+      stories: 1,
+      storyId: "pages-products-create-link--typical",
+      title: "Pages/products/create-link",
+    },
+    {
+      docsId: "shell-palette--docs",
+      files: 6,
+      group: "Shell",
+      layers: ["render", "state", "mocks"],
+      path: "components/app/components/palette",
+      reads: [],
+      skins: 2,
+      stories: 4,
+      storyId: "shell-palette--typical",
+      title: "Shell/palette",
+    },
+  ];
+
+  const channel = new Channel({});
+  const emitted: unknown[] = [];
+
+  channel.on("selectStory", (payload) => {
+    emitted.push(payload);
+  });
+
+  const store = new StoryStore({ entries: {}, v: 5 }, importEmpty, {});
+  const context = new DocsContext(channel, store, renderEmpty, []);
+
+  const view = await act(async () =>
+    render(
+      <DocsContainer context={context}>
+        <OverviewCatalog folders={folders} />
+      </DocsContainer>,
+    ),
+  );
+
+  expect(view.getByText("Create link")).toBeTruthy();
+  expect(view.getByText("Palette")).toBeTruthy();
+
+  fireEvent.click(view.getByRole("button", { name: "Statecharts (1)" }));
+  expect(view.queryByText("Create link")).toBeNull();
+  expect(view.getByText("Palette")).toBeTruthy();
+
+  fireEvent.click(view.getByRole("button", { name: "All (2)" }));
+  fireEvent.change(view.getByRole("searchbox", { name: "Filter components" }), {
+    target: { value: "create-link" },
+  });
+  expect(view.getByText("Create link")).toBeTruthy();
+  expect(view.queryByText("Palette")).toBeNull();
+
+  fireEvent.click(view.getByRole("link", { name: "Open story →" }));
+  expect(emitted).toEqual([
+    { storyId: "pages-products-create-link--typical", viewMode: "story" },
+  ]);
   view.unmount();
 });

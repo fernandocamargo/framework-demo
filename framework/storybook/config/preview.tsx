@@ -1,14 +1,49 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
+import type { CSSProperties } from "react";
+
+import { theme } from "#framework/storybook/theme.ts";
+import { titleOf } from "#framework/storybook/titles.ts";
 
 import { LOCALES, ROOT_CLASS, SKINS } from "./constants.ts";
 
 import.meta.glob("/src/clients/flags/index.ts", { eager: true });
 
+export const ISOLATED_STAGE_STYLE: CSSProperties = {
+  boxSizing: "border-box",
+  padding: "32px",
+};
+
+export const ISOLATED_DOCS_STAGE_STYLE: CSSProperties = {
+  boxSizing: "border-box",
+  minBlockSize: "auto",
+  padding: "24px",
+};
+
+export const FULL_BLEED_DOCS_STAGE_STYLE: CSSProperties = {
+  minBlockSize: "auto",
+};
+
+export const stageStyle = (
+  fullBleed: boolean,
+  viewMode: string,
+): CSSProperties | undefined => {
+  if (viewMode === "docs")
+    return fullBleed ? FULL_BLEED_DOCS_STAGE_STYLE : ISOLATED_DOCS_STAGE_STYLE;
+
+  return fullBleed ? undefined : ISOLATED_STAGE_STYLE;
+};
+
 export const inRoot: Decorator = (Story, context) =>
-  context.title === ROOT_CLASS ? (
+  context.parameters.isRoot || context.title === titleOf(ROOT_CLASS) ? (
     <Story />
   ) : (
-    <div className={ROOT_CLASS}>
+    <div
+      className={ROOT_CLASS}
+      style={stageStyle(
+        Boolean(context.parameters.fullBleed),
+        context.viewMode,
+      )}
+    >
       <Story />
     </div>
   );
@@ -41,5 +76,8 @@ export default {
     },
   },
   initialGlobals: { locale: LOCALES[0], skin: SKINS[0] },
-  parameters: { layout: "padded" },
+  parameters: {
+    docs: { theme },
+    layout: "fullscreen",
+  },
 } satisfies Preview;

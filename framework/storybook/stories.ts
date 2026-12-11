@@ -30,12 +30,16 @@ import type { ScannedRoute } from "#framework/shared/types.ts";
 import type { Entry } from "#framework/shared/types.ts";
 
 import { HEADER } from "./constants.ts";
+import { folderGroup, titleOf } from "./titles.ts";
 import type {
+  OverviewFolder,
   StoriesOptions,
   StoriesOptionsInput,
   StoryFile,
   StoryProperty,
 } from "./types.ts";
+
+export { titleOf };
 
 export const {
   CODE,
@@ -69,6 +73,7 @@ export function resolveStoriesOptions({
     cwd,
     docs: path.resolve(import.meta.dirname, "docs.tsx"),
     out: path.resolve(cwd, out),
+    overview: path.resolve(import.meta.dirname, "overview.tsx"),
     root: path.resolve(cwd, root),
     skip,
   };
@@ -213,9 +218,31 @@ export const listNested = (prefix: string, property: StoryProperty) =>
     ? objectsOf(property.value).flatMap(listStates.bind(undefined, prefix))
     : [];
 
+export const isOtherVariation = (canonical: string, name: string) =>
+  name !== canonical;
+
+export const prioritizeCanonical = (variations: string[], canonical: string) =>
+  variations.includes(canonical)
+    ? [
+        canonical,
+        ...variations.filter(isOtherVariation.bind(undefined, canonical)),
+      ]
+    : variations;
+
+export const GROUP_RANK = new Map(
+  Object.entries({ Components: 2, Pages: 0, Shell: 1 }),
+);
+
+export const compareOverview = (left: OverviewFolder, right: OverviewFolder) =>
+  (GROUP_RANK.get(left.group) ?? 9) - (GROUP_RANK.get(right.group) ?? 9) ||
+  left.title.localeCompare(right.title);
+
 export const readVariations = (file: null | string) =>
   file
-    ? readEntries(readMock(file).value).map(readVariation).filter(isName)
+    ? prioritizeCanonical(
+        readEntries(readMock(file).value).map(readVariation).filter(isName),
+        "typical",
+      )
     : [];
 
 export const readVariation = (entry: Entry) => readName(entry.name) ?? null;
@@ -719,11 +746,13 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
       ? ['  args: propVariations["typical"],']
       : []),
     '  argTypes: { className: { control: "text" } },',
-    ...(states.length +
-      (router ? routeStories.length : Math.max(1, propVariations.length)) ===
-    1
-      ? ['  tags: ["single"],']
-      : []),
+    `  tags: ${JSON.stringify(
+      states.length +
+        (router ? routeStories.length : Math.max(1, propVariations.length)) ===
+        1
+        ? ["autodocs", "single"]
+        : ["autodocs"],
+    )},`,
     ...(!router
       ? [
           "  render: (args: ComponentProps<typeof Component>) => <Component {...args} />,",
@@ -735,7 +764,7 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
     ...(excluded.length
       ? [`  excludeStories: ${JSON.stringify(excluded)},`]
       : []),
-    `  parameters: { msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} /> } },`,
+    `  parameters: { fullBleed: ${JSON.stringify(router || isRoot)}, isRoot: ${JSON.stringify(isRoot)}, msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} /> } },`,
     "}",
     "",
   ];
@@ -813,23 +842,82 @@ export const isUsedImport = (code: string, line: string) => {
   );
 };
 
-export const isSplatTitleCollision = (segment: string) =>
-  segment === "splat" || /^(?:literal-)+splat$/.test(segment);
+export const isSkinFile = ({ layer }: StoryFile) => layer === "skin";
 
-/**
- * A Storybook title segment: `*` sanitizes to an empty ID in Storybook's sidebar (`titleToPath`),
- * so catch-all folders use `splat` and literal `splat` siblings add a `literal-` prefix to avoid
- * collisions. `labels.ts` restores `*` and `splat` for display in the sidebar.
- */
-export const titleSegment = (segment: string) =>
-  segment === "*"
-    ? "splat"
-    : isSplatTitleCollision(segment)
-      ? `literal-${segment}`
-      : segment;
+export const readLayer = ({ layer }: StoryFile) => layer;
 
-export const titleOf = (folder: string) =>
-  folder.split("/").map(titleSegment).join("/");
+export const isNotTestLayer = (layer: string) => layer !== "test";
+
+export const summarizeFolder = (
+  options: StoriesOptions,
+  dir: string,
+): OverviewFolder => {
+  const id = componentPath(options.root, dir);
+  const files = filesOf(dir);
+  const stateFile = findLayer(dir, "state");
+  const states = stateFile ? readStates(stateFile) : [];
+  const mocksFile = findLayer(dir, "mocks");
+  const propVariations = readVariations(mocksFile);
+  const reads = readsOf(options.root, dir);
+  const root = path.join(options.root, "components/root");
+  const isRoot = dir === root;
+  const routes = scanRoutes(options.root);
+  const owned = routes.filter(isOwned.bind(undefined, id));
+  const index = routes.find(isIndex.bind(undefined, id));
+  const routed = isRoot ? routes.filter(isTop.bind(undefined, routes)) : owned;
+  const router = Boolean(routed.length || index);
+  const title = titleOf(id);
+
+  const canonicalName = router
+    ? propVariations.length
+      ? propVariations.includes("typical")
+        ? "typical"
+        : (propVariations[0] ?? "Live")
+      : ((index ? [index] : routed.filter(isDefault))[0]?.name ?? "Live")
+    : propVariations.length
+      ? propVariations.includes("typical")
+        ? "typical"
+        : (propVariations[0] ?? "Live")
+      : "Live";
+
+  const stories =
+    states.length +
+    (router
+      ? propVariations.length ||
+        Math.max(1, (index ? [index] : routed.filter(isDefault)).length)
+      : Math.max(1, propVariations.length));
+
+  return {
+    docsId: toId(title, "docs"),
+    files: files.length,
+    group: folderGroup(id),
+    layers: [...new Set(files.map(readLayer).filter(isNotTestLayer))],
+    path: id,
+    reads: reads.all,
+    skins: files.filter(isSkinFile).length,
+    stories,
+    storyId: toId(
+      title,
+      storyNameFromExport(exportName(canonicalName, new Set())),
+    ),
+    title,
+  };
+};
+
+export const overviewFile = (
+  options: StoriesOptions,
+  target: string,
+  folders: OverviewFolder[],
+) =>
+  [
+    'import { Meta } from "@storybook/addon-docs/blocks";',
+    `import { OverviewCatalog } from ${JSON.stringify(module_(target, options.overview))};`,
+    "",
+    '<Meta title="Workshop/Overview" />',
+    "",
+    `<OverviewCatalog folders={${JSON.stringify(folders)}} />`,
+    "",
+  ].join("\n");
 
 /**
  * A story file's path segment: a `:name` route folder becomes `param-name`, and `*` becomes
@@ -855,6 +943,7 @@ export const nameSegment = (segment: string) =>
 export function writeStories(options: StoriesOptions) {
   const expected = new Map<string, string>();
   const skipped = new Set(options.skip);
+  const overviewFolders: OverviewFolder[] = [];
 
   for (const dir of listComponentFolders(options.root)) {
     if (skipped.has(componentPath(options.root, dir))) continue;
@@ -865,6 +954,18 @@ export function writeStories(options: StoriesOptions) {
     );
 
     expected.set(target, storyFile(options, dir, target));
+    overviewFolders.push(summarizeFolder(options, dir));
+  }
+
+  const storyCount = expected.size;
+
+  if (overviewFolders.length) {
+    overviewFolders.sort(compareOverview);
+    const overviewTarget = path.join(options.out, "overview.mdx");
+    expected.set(
+      overviewTarget,
+      overviewFile(options, overviewTarget, overviewFolders),
+    );
   }
 
   const existing: string[] = [];
@@ -893,7 +994,7 @@ export function writeStories(options: StoriesOptions) {
     renameSync(temporary, file);
   }
 
-  return expected.size;
+  return storyCount;
 }
 
 export const regenerate = (options: StoriesOptions, file: string) => {
