@@ -46,16 +46,12 @@ export const canRetry = ({
 export const hasSelection = ({
   props: {
     forms: {
-      change: {
-        fields: {
-          selected: { form },
-        },
-      },
+      change: { control },
     },
   },
 }: {
-  props: { forms: { change: { fields: { selected: { form: Form } } } } };
-}) => hasSelectionValue(form);
+  props: { forms: { change: { control: Form } } };
+}) => hasSelectionValue(control);
 
 export const isLarge = ({
   context: { values },
@@ -84,16 +80,12 @@ export const isValid = ({
 export const rememberProblem = ({
   props: {
     forms: {
-      change: {
-        fields: {
-          percent: { form },
-        },
-      },
+      change: { control },
     },
   },
 }: {
-  props: { forms: { change: { fields: { percent: { form: Form } } } } };
-}): Pick<Context, "problem"> => ({ problem: diagnoseFormValue(form) });
+  props: { forms: { change: { control: Form } } };
+}): Pick<Context, "problem"> => ({ problem: diagnoseFormValue(control) });
 
 export const rememberRule = ({
   event: { values },
@@ -109,17 +101,13 @@ export const remember = ({
   event,
   props: {
     forms: {
-      change: {
-        fields: {
-          selected: { form },
-        },
-      },
+      change: { control },
     },
   },
 }: {
   event: StateEvent;
-  props: { forms: { change: { fields: { selected: { form: Form } } } } };
-}) => selectAllValue(form, event);
+  props: { forms: { change: { control: Form } } };
+}) => selectAllValue(control, event);
 
 export const rememberError = ({ event: { error } }: { event: StateEvent }) => ({
   error: describe(error),
@@ -147,17 +135,13 @@ export const read = ({
   event: { category },
   props: {
     forms: {
-      change: {
-        fields: {
-          selected: { form },
-        },
-      },
+      change: { control },
     },
   },
 }: {
   event: Partial<Events["category"]> & StateEvent;
-  props: { forms: { change: { fields: { selected: { form: Form } } } } };
-}) => readValue(form, category);
+  props: { forms: { change: { control: Form } } };
+}) => readValue(control, category);
 
 export const write = ({ context }: { context: Context }) => writeValue(context);
 

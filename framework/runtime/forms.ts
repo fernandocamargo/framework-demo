@@ -1,17 +1,24 @@
 import type { Schema } from "effect";
 import { Predicate } from "effect";
-import type { ComponentPropsWithoutRef } from "react";
+import type { BaseSyntheticEvent, ComponentPropsWithoutRef } from "react";
 import { createElement, useSyncExternalStore } from "react";
 import type {
   FieldPath,
   FieldValues,
   Resolver,
+  SubmitErrorHandler,
+  SubmitHandler,
   UseFormProps,
 } from "react-hook-form";
 import { useForm } from "react-hook-form";
 
 import { clear } from "./field-error.ts";
-import type { Control, Field, NativeChange } from "./types.ts";
+import type {
+  Control,
+  Field,
+  FormTriggerEvent,
+  NativeChange,
+} from "./types.ts";
 
 export { clear, FieldError, isMessages, select } from "./field-error.ts";
 
@@ -22,6 +29,8 @@ export type {
   Form,
   FormFromSchema,
   FormOptions,
+  FormSubmit,
+  FormTriggerEvent,
   InitialValues,
   NativeField,
 } from "./types.ts";
@@ -100,15 +109,39 @@ export const pair = <Input extends FieldValues, Output>(
   ];
 };
 
+export const isPreventable = (
+  event: FormTriggerEvent | undefined,
+): event is BaseSyntheticEvent =>
+  Predicate.hasProperty(event, "preventDefault") &&
+  Predicate.isFunction(event.preventDefault);
+
+export const runSubmit = async <Input extends FieldValues, Output>(
+  run: ReturnType<Control<Input, Output>["handleSubmit"]>,
+  event?: FormTriggerEvent,
+) => {
+  await run(isPreventable(event) ? event : undefined);
+};
+
+export const createSubmit = <Input extends FieldValues, Output>(
+  form: Control<Input, Output>,
+  onValid: SubmitHandler<Output>,
+  onInvalid?: SubmitErrorHandler<Input>,
+) =>
+  (runSubmit<Input, Output>).bind(
+    undefined,
+    form.handleSubmit(onValid, onInvalid),
+  );
+
 export const bind = <Input extends FieldValues, Output>(
   form: Control<Input, Output>,
   defaults: Input,
   identifier = "form",
 ) => ({
+  control: form,
   fields: Object.fromEntries(
     list(defaults).map((pair<Input, Output>).bind(undefined, form, identifier)),
   ),
-  submit: form.handleSubmit,
+  submit: (createSubmit<Input, Output>).bind(undefined, form),
 });
 
 export const subscribe = <Input extends FieldValues, Output>(

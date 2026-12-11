@@ -145,3 +145,26 @@ test(
   "React Hook Form retains edits when a later read changes functional defaults",
   verifyRetention,
 );
+
+export async function verifyBoundForm() {
+  const form = createFormControl({ defaultValues: { title: "Lamp" } });
+  const bound = bind(form, { title: "Lamp" });
+  const accept = vi.fn<(values: { title: string }) => void>();
+  const handler = bound.submit(accept);
+  const preventDefault = vi.fn<() => void>();
+
+  expect(bound.control).toBe(form);
+  await handler();
+  await handler({ type: "press" });
+  await handler(new Event("submit"));
+  const formEvent = new Event("submit");
+  formEvent.preventDefault = preventDefault;
+  await handler(formEvent);
+  expect(accept).toHaveBeenCalledTimes(4);
+  expect(preventDefault).toHaveBeenCalledOnce();
+}
+
+test(
+  "bound forms expose control directly and accept form, press, or zero-arg submits",
+  verifyBoundForm,
+);

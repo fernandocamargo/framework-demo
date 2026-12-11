@@ -31,7 +31,16 @@ export type { Failure, Observers } from "./errors";
 
 export { FieldError } from "./field-error";
 
-export type { Field, Fields, Form, FormFromSchema, FormOptions } from "./forms";
+export type {
+  Control,
+  Field,
+  Fields,
+  Form,
+  FormFromSchema,
+  FormOptions,
+  FormSubmit,
+  FormTriggerEvent,
+} from "./forms";
 
 export type { I18n, Intl, Message } from "./i18n-types";
 

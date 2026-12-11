@@ -275,6 +275,7 @@ export const field = <Name extends keyof typeof defaults>(
 ) => ({ form, name, read: isInvalid, subscribe });
 
 export const connect = (form: ReturnType<typeof createForm>) => ({
+  control: form,
   fields: {
     category: field(form, "category"),
     direction: field(form, "direction"),

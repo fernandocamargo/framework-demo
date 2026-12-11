@@ -25,14 +25,11 @@ export const rememberError = ({ event: { error } }) => ({
 export const isDirty = ({
   props: {
     forms: {
-      product: {
-        fields: {
-          title: { form },
-        },
-      },
+      product: { control },
     },
   },
-}) => Object.keys(form.getValues(undefined, { dirtyFields: true })).length > 0;
+}) =>
+  Object.keys(control.getValues(undefined, { dirtyFields: true })).length > 0;
 
 export const rememberRead = ({ context: { baseline }, event: { data } }) => ({
   changed: replaceEqualDeep(baseline, data) !== baseline,
@@ -48,15 +45,11 @@ export const reload = ({
   event: { product },
   props: {
     forms: {
-      product: {
-        fields: {
-          title: { form },
-        },
-      },
+      product: { control },
     },
   },
 }) => {
-  form.reset(defaultsOf({ routes: { data: product } }));
+  control.reset(defaultsOf({ routes: { data: product } }));
 
   return { baseline: product, changed: false, error: "" };
 };

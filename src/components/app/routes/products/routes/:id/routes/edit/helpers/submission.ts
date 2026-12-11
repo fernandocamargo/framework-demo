@@ -10,5 +10,3 @@ export const send = (
 ) => {
   if (allowed) dispatch({ changes: prepare(values), type });
 };
-
-export const invoke = (submit: () => Promise<void>) => submit();

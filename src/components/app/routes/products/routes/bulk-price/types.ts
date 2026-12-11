@@ -1,6 +1,6 @@
 import type schema from "@/components/app/routes/products/routes/bulk-price/forms/change/schema";
 import type { Listed } from "@/services/products/types";
-import type { Field, Intl, Message } from "framework";
+import type { Control, Intl, Message } from "framework";
 
 import type { diagnose } from "./rule";
 
@@ -38,11 +38,7 @@ export type Events = {
   retryFailed: Approval;
 };
 
-export type Form = Field<
-  (typeof schema)["Encoded"],
-  "selected",
-  (typeof schema)["Type"]
->["form"];
+export type Form = Control<(typeof schema)["Encoded"], (typeof schema)["Type"]>;
 
 export type Values = Rule & { category: string; selected: readonly string[] };
 

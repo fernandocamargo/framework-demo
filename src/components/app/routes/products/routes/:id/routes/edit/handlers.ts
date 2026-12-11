@@ -1,4 +1,4 @@
-import { invoke, send as submitChanges } from "./helpers/submission";
+import { send as submitChanges } from "./helpers/submission";
 
 export const submit = ({
   acl: { allowed },
@@ -29,11 +29,7 @@ export const save = ({
     product: { submit },
   },
   state: { send },
-}) =>
-  invoke.bind(
-    undefined,
-    submit(submitChanges.bind(undefined, send, allowed, "save")),
-  );
+}) => submit(submitChanges.bind(undefined, send, allowed, "save"));
 
 export const takeTheirs =
   ({ product, state: { send } }) =>
@@ -46,8 +42,4 @@ export const keepMine = ({
     product: { submit },
   },
   state: { send },
-}) =>
-  invoke.bind(
-    undefined,
-    submit(submitChanges.bind(undefined, send, allowed, "keepMine")),
-  );
+}) => submit(submitChanges.bind(undefined, send, allowed, "keepMine"));

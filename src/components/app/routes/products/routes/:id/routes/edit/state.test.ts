@@ -257,6 +257,7 @@ export const field = <Name extends keyof typeof defaults>(
 });
 
 export const connect = (form: ReturnType<typeof start>) => ({
+  control: form,
   fields: {
     brand: field(form, "brand"),
     category: field(form, "category"),
@@ -265,7 +266,14 @@ export const connect = (form: ReturnType<typeof start>) => ({
     stock: field(form, "stock"),
     title: field(form, "title"),
   },
-  submit: form.handleSubmit,
+  submit:
+    (
+      onValid: Parameters<typeof form.handleSubmit>[0],
+      onInvalid?: Parameters<typeof form.handleSubmit>[1],
+    ) =>
+    async () => {
+      await form.handleSubmit(onValid, onInvalid)();
+    },
 });
 
 export const messages = {

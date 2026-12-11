@@ -17,13 +17,20 @@ import type {
   QueryState,
 } from "@tanstack/query-core";
 import type { Schema } from "effect";
-import type { ChangeEvent, ComponentType, ContextType, ReactNode } from "react";
+import type {
+  BaseSyntheticEvent,
+  ChangeEvent,
+  ComponentType,
+  ContextType,
+  ReactNode,
+} from "react";
 import type { ToastRegionProps } from "react-aria-components";
 import type { useErrorBoundary } from "react-error-boundary";
 import type {
   FieldPath,
   FieldValues,
-  UseFormHandleSubmit,
+  SubmitErrorHandler,
+  SubmitHandler,
   UseFormProps,
   UseFormRegisterReturn,
   UseFormReturn,
@@ -814,13 +821,24 @@ export type Fields<
   [Name in Names]: Field<Input, Name, Output>;
 };
 
+export type FormTriggerEvent =
+  | BaseSyntheticEvent
+  | Event
+  | { readonly type: string };
+
+export type FormSubmit<Input extends FieldValues, Output = Input> = (
+  onValid: SubmitHandler<Output>,
+  onInvalid?: SubmitErrorHandler<Input>,
+) => (event?: FormTriggerEvent) => Promise<void>;
+
 export type Form<
   Input extends FieldValues,
   Output = Input,
   Names extends FieldPath<Input> = FieldPath<Input>,
 > = {
+  control: Control<Input, Output>;
   fields: Fields<Input, Output, Names>;
-  submit: UseFormHandleSubmit<Input, Output>;
+  submit: FormSubmit<Input, Output>;
 };
 
 export type FormFromSchema<

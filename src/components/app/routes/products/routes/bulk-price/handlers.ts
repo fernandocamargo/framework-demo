@@ -1,6 +1,6 @@
 import type { ChangeEvent } from "react";
 
-import { invalid, invoke, send as sendPreview } from "./helpers/submission";
+import { invalid, send as sendPreview } from "./helpers/submission";
 
 export const submit = ({
   forms: {
@@ -59,8 +59,4 @@ export const preview = ({
     change: { submit },
   },
   state: { send },
-}) =>
-  invoke.bind(
-    undefined,
-    submit(sendPreview.bind(undefined, send), invalid.bind(undefined, send)),
-  );
+}) => submit(sendPreview.bind(undefined, send), invalid.bind(undefined, send));

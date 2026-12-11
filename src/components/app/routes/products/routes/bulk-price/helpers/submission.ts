@@ -11,7 +11,5 @@ export const send = (
   dispatch({ type: "preview", values });
 };
 
-export const invoke = (submit: () => Promise<void>) => submit();
-
 export const invalid = (send: (event: { type: "invalid" }) => void) =>
   send({ type: "invalid" });
