@@ -1,0 +1,24 @@
+src/components/app/routes/report/components/trades/components/trade/style/skins/default/index.ts
+  h_c82b19fdcb9818 4-6,12-13
+src/components/app/routes/report/components/trades/helpers/rows.test.tsx
+  h_c82b19fdcb9818 5,18-30,33-43,45-46,48-52,55,57-64,66-68,75
+src/components/app/routes/report/components/trades/helpers/rows.ts
+  h_c82b19fdcb9818 9-10
+src/components/app/routes/report/components/trades/style/skins/default/index.ts
+  h_c82b19fdcb9818 24-28,35-46
+src/services/trades/helpers/feed.test.ts
+  h_c82b19fdcb9818 21-22,34-45
+src/services/trades/helpers/feed.ts
+  h_c82b19fdcb9818 49,53-73,78-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aeddc9cb2f9e92a0973fb07da35c443c0748b75c",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
