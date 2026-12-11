@@ -1,0 +1,14 @@
+e2e/fixtures/cancellation.ts
+  h_c82b19fdcb9818 13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9ca9c9f061fb00ca64dd9d232d002cf533cd825f",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
