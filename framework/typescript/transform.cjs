@@ -101,6 +101,13 @@ function createTransformer(ts, { root, runtime = "framework" }) {
     )
       return { name: "service" };
 
+    if (
+      folders.findServiceRoot(root, file) &&
+      parts.length >= 3 &&
+      base === "writes"
+    )
+      return { name: "writes" };
+
     if (parts[0] !== "components") return null;
 
     if (parts.at(-3) === "forms" && base === "options") {
@@ -182,8 +189,11 @@ function createTransformer(ts, { root, runtime = "framework" }) {
       .map(quote)
       .join(" | ") || "never";
 
-  const describeForm = ({ defaults, name, schema }) =>
-    `${JSON.stringify(name)}: ${types}.FormFromSchema<typeof ${typeImport(schema)}.default, typeof ${typeImport(defaults)}.default>`;
+  const describeForm = ({ defaults, name, schema }) => {
+    const issues = schemaIssues(ts, schema);
+
+    return `${JSON.stringify(name)}: ${types}.FormFromSchema<typeof ${typeImport(schema)}.default, typeof ${typeImport(defaults)}.default${issues.length ? `, ${issues.map(quote).join(" | ")}` : ""}>`;
+  };
 
   const describeForms = (directory) => {
     const forms = folders.listForms(directory);
@@ -392,6 +402,8 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     if (found.name === "session")
       return session.check(ts, text, fileName, found.slice);
+
+    if (found.name === "writes") return writePoints(text, fileName);
 
     if (found.name === "i18n") return [];
 
@@ -864,12 +876,82 @@ function createTransformer(ts, { root, runtime = "framework" }) {
     return received;
   }
 
+  /**
+   * Checks every write declaration's optimistic updaters against the write operation's parameters
+   * and each read operation's result without changing the runtime `writes.ts` syntax.
+   */
+  function writePoints(text, fileName) {
+    const source = ts.createSourceFile(
+      fileName,
+      text,
+      ts.ScriptTarget.Latest,
+      true,
+    );
+
+    const exported = exportsOf.readDefault(ts, source);
+
+    if (!exported) return [];
+    const body = unwrapExpression(exported.body);
+
+    const array =
+      body && ts.isArrayLiteralExpression(body)
+        ? body
+        : body && ts.isBlock(body)
+          ? returnedArray(body)
+          : undefined;
+
+    if (!array) return [];
+    const result = [];
+
+    for (const element of array.elements) {
+      if (!ts.isObjectLiteralExpression(element)) continue;
+      const writeProp = propertyNamed(element, "operation");
+
+      if (!writeProp || !ts.isIdentifier(writeProp)) continue;
+      const writeOp = writeProp.text;
+
+      result.push({
+        at: element.end,
+        inserted: ` satisfies ${types}.WriteEntry<typeof ${writeOp}>`,
+      });
+
+      const readsProp = unwrapExpression(propertyNamed(element, "reads"));
+
+      if (!readsProp || !ts.isArrayLiteralExpression(readsProp)) continue;
+
+      for (const readElement of readsProp.elements) {
+        if (!ts.isObjectLiteralExpression(readElement)) continue;
+        const readProp = propertyNamed(readElement, "operation");
+
+        if (!readProp || !ts.isIdentifier(readProp)) continue;
+
+        result.push({
+          at: readElement.end,
+          inserted: ` satisfies ${types}.WriteReadEntry<typeof ${writeOp}, typeof ${readProp.text}>`,
+        });
+      }
+    }
+
+    return result;
+  }
+
+  const returnedArray = (block) => {
+    for (const statement of block.statements)
+      if (ts.isReturnStatement(statement) && statement.expression) {
+        const returned = unwrapExpression(statement.expression);
+
+        if (returned && ts.isArrayLiteralExpression(returned)) return returned;
+      }
+
+    return undefined;
+  };
+
   return {
     /** Whether the framework injects into this file. */
     isLayer: isLayer.bind(undefined, kind),
 
     /** Changes when the annotation's text would change for reasons outside the file. */
-    signature: describeSignature.bind(undefined, kind, trees, root),
+    signature: describeSignature.bind(undefined, ts, kind, trees, root),
 
     /**
      * The file as TypeScript should see it, and where text was inserted: `[{ at, length }]`,
@@ -907,12 +989,14 @@ module.exports = {
   addLength,
   compareEdits,
   comparePoints,
+  compareStrings,
   createMapping,
   createTransformer,
   declaredEvents,
   declaredProps,
   declaresType,
   describeClient,
+  describeFormSignature,
   describeService,
   describeSignature,
   findLayer,
@@ -930,6 +1014,7 @@ module.exports = {
   quote,
   readReturn,
   readsEnvironment,
+  schemaIssues,
   toOriginal,
   toSeen,
   transformSource,
@@ -1006,7 +1091,7 @@ function isLayer(kind, fileName) {
   return kind(fileName) !== null;
 }
 
-function describeSignature(kind, trees, root, fileName) {
+function describeSignature(typescript, kind, trees, root, fileName) {
   const found = kind(fileName);
 
   if (!found) return "";
@@ -1016,7 +1101,56 @@ function describeSignature(kind, trees, root, fileName) {
   const passed = found.dir ? declaredProps(found.dir) : null;
   const events = found.dir ? declaredEvents(found.dir) : null;
 
-  return `${trees(fileName).signature}:${passed ?? ""}:${events ?? ""}:${found.dir ? JSON.stringify(folders.featuresOf(root, found.dir)) : ""}`;
+  const issues = found.dir
+    ? folders
+        .listForms(found.dir)
+        .map(describeFormSignature.bind(undefined, typescript))
+        .join(",")
+    : "";
+
+  return `${trees(fileName).signature}:${passed ?? ""}:${events ?? ""}:${issues}:${found.dir ? JSON.stringify(folders.featuresOf(root, found.dir)) : ""}`;
+}
+
+function describeFormSignature(typescript, form) {
+  return `${form.name}=${schemaIssues(typescript, form.schema).join("|")}`;
+}
+
+/** Collects string literal `{ message: "..." }` and `{ issue: "..." }` keys declared in a form schema. */
+function schemaIssues(typescript, file) {
+  const text = typescript.sys.readFile(file);
+
+  if (text === undefined) return [];
+
+  const source = typescript.createSourceFile(
+    file,
+    text,
+    typescript.ScriptTarget.Latest,
+    true,
+  );
+
+  const found = new Set();
+
+  const visit = (node) => {
+    if (
+      typescript.isPropertyAssignment(node) &&
+      (typescript.isIdentifier(node.name) ||
+        typescript.isStringLiteral(node.name)) &&
+      (node.name.text === "message" || node.name.text === "issue") &&
+      typescript.isStringLiteralLike(node.initializer) &&
+      node.initializer.text.length > 0
+    )
+      found.add(node.initializer.text);
+
+    typescript.forEachChild(node, visit);
+  };
+
+  visit(source);
+
+  return [...found].sort(compareStrings);
+}
+
+function compareStrings(first, second) {
+  return first.localeCompare(second);
 }
 
 /** @param {string} fileName @param {string} text */

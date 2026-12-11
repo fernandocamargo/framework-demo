@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { createElement, isValidElement, useSyncExternalStore } from "react";
 import type { FieldPath, FieldValues } from "react-hook-form";
 
-import type { Field, FieldMessages } from "./types.ts";
+import type { Field, FieldErrorChildren, FieldMessages } from "./types.ts";
 
 export const clear = () => undefined;
 
@@ -23,12 +23,19 @@ export const select = (
       : messages.default
     : messages;
 
-export const FieldError = <Input extends FieldValues, Output>({
+export const FieldError = <
+  Input extends FieldValues,
+  Output,
+  Issues extends string = string,
+  Messages extends FieldMessages | ReactNode =
+    | FieldMessages<Issues>
+    | ReactNode,
+>({
   children,
   field: { id, read, subscribe },
 }: {
-  children: FieldMessages | ReactNode;
-  field: Field<Input, FieldPath<Input>, Output>;
+  children: FieldErrorChildren<Issues, Messages> & Messages;
+  field: Field<Input, FieldPath<Input>, Output, Issues>;
 }) => {
   const issue = useSyncExternalStore(subscribe, read, clear);
 

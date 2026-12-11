@@ -709,3 +709,176 @@ test(
   "state.ts guards, always checks, and invoke inputs receive acl, flags, and narrowed incoming events",
   verifyStateInference,
 );
+
+const verifyWriteTypes = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-write-types-"));
+  const service = path.join(cwd, "src/services/items");
+  const types = path.join(__dirname, "../runtime/types.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(service, { recursive: true });
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(types)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "preserve",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(service, "index.ts"),
+    [
+      "export const list = () => async () => [{ id: 1, title: 'Lamp' }];",
+      "export const rename = () => async (id: number, title: string) => ({ id, title });",
+    ].join("\n") + "\n",
+  );
+  writeFileSync(
+    path.join(service, "writes.ts"),
+    [
+      'import { list, rename } from "./index";',
+      "export default () => [{ operation: rename, reads: [{ operation: list, update: (items, id, title) => items.map((item) => (item.id === id ? { ...item, title } : item)) }] }];",
+    ].join("\n") + "\n",
+  );
+
+  const check = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(__dirname, "check.cjs"), "-p", cwd],
+      { encoding: "utf8" },
+    );
+
+  const valid = check();
+
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+
+  writeFileSync(
+    path.join(service, "writes.ts"),
+    [
+      'import { list, rename } from "./index";',
+      "const wrong = (items: { id: number; title: string }[], id: string) => items.filter((item) => String(item.id) !== id);",
+      "export default () => [{ operation: rename, reads: [{ operation: list, update: wrong }] }];",
+    ].join("\n") + "\n",
+  );
+
+  const mismatchedParam = check();
+
+  assert.notEqual(mismatchedParam.status, 0);
+  assert.match(mismatchedParam.stdout + mismatchedParam.stderr, /number/);
+
+  writeFileSync(
+    path.join(service, "writes.ts"),
+    [
+      'import { list, rename } from "./index";',
+      "const wrongReturn = (_items: { id: number; title: string }[], id: number) => id;",
+      "export default () => [{ operation: rename, reads: [{ operation: list, update: wrongReturn }] }];",
+    ].join("\n") + "\n",
+  );
+
+  const mismatchedReturn = check();
+
+  assert.notEqual(mismatchedReturn.status, 0);
+  assert.match(mismatchedReturn.stdout + mismatchedReturn.stderr, /number/);
+};
+
+const verifyFieldErrorIssues = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-field-issues-"));
+  const component = path.join(cwd, "src/components/price");
+  const runtime = path.join(__dirname, "../runtime/index.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(path.join(component, "forms/edit"), { recursive: true });
+  symlinkSync(
+    path.resolve("node_modules"),
+    path.join(cwd, "node_modules"),
+    "dir",
+  );
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(runtime)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "react-jsx",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(component, "forms/edit/index.ts"),
+    'export default { price: "" };\n',
+  );
+  writeFileSync(
+    path.join(component, "forms/edit/schema.ts"),
+    'import { Schema } from "effect"; export default Schema.Struct({ price: Schema.String.check(Schema.isNonEmpty({ message: "missing" })).pipe(Schema.decodeTo(Schema.NumberFromString.check(Schema.isFinite({ message: "number" })))) });\n',
+  );
+  writeFileSync(
+    path.join(component, "i18n.ts"),
+    'export default { problems: { default: "Bad price", missing: "Enter a price", number: "Use digits" } };\n',
+  );
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    'import { FieldError } from "framework"; export default ({ forms: { edit: { fields: { price } } }, i18n: { problems } }) => <FieldError field={price}>{problems}</FieldError>;\n',
+  );
+
+  const check = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(__dirname, "check.cjs"), "-p", cwd],
+      { encoding: "utf8" },
+    );
+
+  const valid = check();
+
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+
+  writeFileSync(
+    path.join(component, "i18n.ts"),
+    'export default { problems: { default: "Bad price", misisng: "Enter a price" } };\n',
+  );
+
+  const typoInI18n = check();
+
+  assert.notEqual(typoInI18n.status, 0);
+  assert.match(typoInI18n.stdout + typoInI18n.stderr, /misisng/);
+};
+
+module.exports.verifyFieldErrorIssues = verifyFieldErrorIssues;
+
+module.exports.verifyWriteTypes = verifyWriteTypes;
+
+test(
+  "writes.ts checks optimistic updaters against read results and write parameters",
+  verifyWriteTypes,
+);
+
+test(
+  "FieldError rejects unknown issue keys against form schema message annotations",
+  verifyFieldErrorIssues,
+);

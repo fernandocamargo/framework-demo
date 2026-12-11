@@ -99,4 +99,6 @@ export type {
   StateInjection,
   StateProps,
   StateStart,
+  WriteEntry,
+  WriteReadEntry,
 } from "./types";

@@ -819,6 +819,36 @@ export type Kept = {
   updatedAt?: number;
 };
 
+export type ServiceOperationResult<Factory> =
+  Created<Factory> extends (...parameters: never[]) => infer Result
+    ? ReadValue<Result>
+    : never;
+
+export type ServiceOperationParameters<Factory> =
+  Created<Factory> extends (...parameters: infer Parameters) => void
+    ? Parameters
+    : never;
+
+export type WriteReadEntry<WriteFactory, ReadFactory> = {
+  invalidate?: boolean;
+  operation: ReadFactory;
+  reset?: boolean;
+  update?: (
+    value: ServiceOperationResult<ReadFactory>,
+    ...parameters: ServiceOperationParameters<WriteFactory>
+  ) => ServiceOperationResult<ReadFactory>;
+};
+
+export type WriteEntry<WriteFactory> = {
+  operation: WriteFactory;
+  reads: readonly {
+    invalidate?: boolean;
+    operation: (injection: never) => (...parameters: never[]) => void;
+    reset?: boolean;
+    update?: (...parameters: never[]) => void;
+  }[];
+};
+
 export type FormOptions<Input extends FieldValues, Output = Input> = Omit<
   UseFormProps<Input, unknown, Output>,
   "defaultValues" | "resolver" | "shouldUnregister"
@@ -833,18 +863,38 @@ export type NativeChange = ChangeEvent<
   HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 >;
 
-export type FieldMessages = { [issue: string]: ReactNode; default: ReactNode };
+export type FieldMessages<Issues extends string = string> = {
+  [issue: string]: ReactNode;
+  default: ReactNode;
+} & { [Key in Issues]?: ReactNode };
+
+export type FieldErrorChildren<
+  Issues extends string,
+  Messages,
+> = Messages extends { default: ReactNode }
+  ? [Issues] extends [never]
+    ? FieldMessages
+    : [Exclude<keyof Messages, "default" | Issues>] extends [never]
+      ? FieldMessages<Issues>
+      : {
+          [Key in keyof Messages]: Key extends "default" | Issues
+            ? ReactNode
+            : never;
+        }
+  : FieldMessages<Issues> | ReactNode;
 
 export type Field<
   Input extends FieldValues,
   Name extends FieldPath<Input> = FieldPath<Input>,
   Output = Input,
+  Issues extends string = string,
 > = {
   change: (
     event: NativeChange,
   ) => ReturnType<UseFormRegisterReturn["onChange"]>;
   form: Control<Input, Output>;
   id: string;
+  readonly issues?: Issues;
   name: Name;
   read: () => string | undefined;
   subscribe: (callback: () => void) => () => void;
@@ -854,8 +904,9 @@ export type Fields<
   Input extends FieldValues,
   Output = Input,
   Names extends FieldPath<Input> = FieldPath<Input>,
+  Issues extends string = string,
 > = {
-  [Name in Names]: Field<Input, Name, Output>;
+  [Name in Names]: Field<Input, Name, Output, Issues>;
 };
 
 export type FormTriggerEvent =
@@ -872,15 +923,17 @@ export type Form<
   Input extends FieldValues,
   Output = Input,
   Names extends FieldPath<Input> = FieldPath<Input>,
+  Issues extends string = string,
 > = {
   control: Control<Input, Output>;
-  fields: Fields<Input, Output, Names>;
+  fields: Fields<Input, Output, Names, Issues>;
   submit: FormSubmit<Input, Output>;
 };
 
 export type FormFromSchema<
   Validation extends Schema.Top,
   Defaults,
+  Issues extends string = string,
 > = Validation["Encoded"] extends FieldValues
   ? Form<
       Validation["Encoded"],
@@ -888,7 +941,8 @@ export type FormFromSchema<
       Extract<
         FieldPath<InitialValues<Defaults>>,
         FieldPath<Validation["Encoded"]>
-      >
+      >,
+      Issues
     >
   : never;
 

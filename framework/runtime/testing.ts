@@ -66,7 +66,7 @@ export const createTestForm = <
     UseFormProps<Input, unknown, Output>,
     "defaultValues" | "resolver"
   >,
-): Form<Input, Output, Names> => {
+): Form<Input, Output, Names, never> => {
   const control = createFormControl<Input, unknown, Output>({
     ...options,
     defaultValues: defaults,
@@ -74,7 +74,7 @@ export const createTestForm = <
   });
 
   // SAFETY: `bind` populates every key of `defaults`, which matches `Names`.
-  return bind(control, defaults) as Form<Input, Output, Names>;
+  return bind(control, defaults) as Form<Input, Output, Names, never>;
 };
 
 /** Builds and starts an XState actor from a folder chart and partial props or flags in one step. */
