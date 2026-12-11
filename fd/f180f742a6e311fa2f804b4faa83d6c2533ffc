@@ -1,0 +1,34 @@
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  h_13ef50dd902405 28,31-32,48,52
+src/components/app/routes/products/routes/bulk-price/state.test.ts
+  h_13ef50dd902405 278
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  h_13ef50dd902405 260,269-276
+src/components/app/routes/products/routes/:id/routes/edit/handlers.ts
+  h_13ef50dd902405 1,32,45
+framework/runtime/types.ts
+  h_13ef50dd902405 20-26,32-33,824-833,839,841
+src/components/app/routes/products/routes/bulk-price/state.ts
+  h_13ef50dd902405 49,53-54,83,87-88,104,109-110,138,143-144
+src/components/app/routes/products/routes/bulk-price/types.ts
+  h_13ef50dd902405 3,41
+framework/runtime/forms.ts
+  h_13ef50dd902405 3,9-10,16-21,32-33,112-134,140,144
+framework/runtime/index.ts
+  h_13ef50dd902405 34-43
+src/components/app/routes/products/routes/bulk-price/handlers.ts
+  h_13ef50dd902405 3,62
+framework/runtime/__tests__/forms.test.ts
+  h_13ef50dd902405 148-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fdf180f742a6e311fa2f804b4faa83d6c2533ffc",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
