@@ -10,6 +10,9 @@ export const serve = async (route: Route) => {
         input: fileURLToPath(
           new URL("./cancellation-shared.html", import.meta.url),
         ),
+        output: {
+          codeSplitting: false,
+        },
       },
       write: false,
     },
