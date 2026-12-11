@@ -1,0 +1,126 @@
+framework/plugin/flags.ts
+  h_c82b19fdcb9818 209
+framework/plugin/forms.ts
+  h_c82b19fdcb9818 57-64,67-76,78,111-112,114-117,127,130
+framework/plugin/index.ts
+  h_c82b19fdcb9818 1776-1784
+framework/plugin/markers.ts
+  h_c82b19fdcb9818 24,36,363-375,382-390,395-397,439-442,444-445,451,458,507
+framework/plugin/route-data.ts
+  h_c82b19fdcb9818 43-47,51-54,56,62,68,109-113,116-125,128-129,131-134,137,172,175-184,220-222,227,287,291-304,355,362
+framework/readme.md
+  h_c82b19fdcb9818 138,145,168-171,173-175,257,1060-1064
+framework/runtime/__tests__/popover.test.tsx
+  h_c82b19fdcb9818 4
+framework/runtime/__tests__/statechart.test.ts
+  h_c82b19fdcb9818 6,356-388
+framework/runtime/index.ts
+  h_c82b19fdcb9818 47,67,88
+framework/runtime/statechart.ts
+  h_c82b19fdcb9818 329-348,445,472,476,599-601,604
+framework/runtime/types.ts
+  h_c82b19fdcb9818 247-251,364-384,396
+framework/runtime/ui.ts
+  h_c82b19fdcb9818 1-22
+framework/storybook/statechart.ts
+  h_c82b19fdcb9818 20-26
+framework/typescript/layer-types.test.cjs
+  h_c82b19fdcb9818 885-976
+framework/typescript/transform.cjs
+  h_c82b19fdcb9818 119-126,220-222,225,351-354,360,417-454
+src/components/app/components/flags/components/panel/types.ts
+  h_c82b19fdcb9818 1
+src/components/app/components/flags/render.tsx
+  h_c82b19fdcb9818 4
+src/components/app/components/keyboard/render.tsx
+  h_c82b19fdcb9818 4
+src/components/app/components/lab/render.tsx
+  h_c82b19fdcb9818 3
+src/components/app/components/modal/modal.test.tsx
+  h_c82b19fdcb9818 17
+src/components/app/components/modal/render.tsx
+  h_c82b19fdcb9818 5
+src/components/app/components/palette/components/list/components/command/render.tsx
+  h_c82b19fdcb9818 3
+src/components/app/components/palette/components/list/components/command/types.ts
+  h_c82b19fdcb9818 1
+src/components/app/components/palette/components/list/components/key/types.ts
+  h_c82b19fdcb9818 1
+src/components/app/components/palette/components/list/helpers/entries.ts
+  h_c82b19fdcb9818 5
+src/components/app/components/palette/components/list/helpers/examples.ts
+  h_c82b19fdcb9818 1
+src/components/app/components/palette/components/list/types.ts
+  h_c82b19fdcb9818 1
+src/components/app/components/palette/render.tsx
+  h_c82b19fdcb9818 4
+src/components/app/components/session/props.ts
+  h_c82b19fdcb9818 3
+src/components/app/components/session/render.tsx
+  h_c82b19fdcb9818 3
+src/components/app/components/tour/components/panel/render.tsx
+  h_c82b19fdcb9818 24
+src/components/app/components/tour/components/panel/shortcuts.ts
+  h_c82b19fdcb9818 5-8
+src/components/app/components/tour/render.tsx
+  h_c82b19fdcb9818 3
+src/components/app/routes/observatory/components/seismic/props.ts
+  h_c82b19fdcb9818 3
+src/components/app/routes/observatory/components/trams/components/pins/props.ts
+  h_c82b19fdcb9818 1
+src/components/app/routes/orders/components/ledger/props.ts
+  h_c82b19fdcb9818 4
+src/components/app/routes/orders/components/regions/props.ts
+  h_c82b19fdcb9818 3
+src/components/app/routes/orders/routes/:id/components/detail/props.ts
+  h_c82b19fdcb9818 8-12,14-16,18
+src/components/app/routes/products/components/results/props.ts
+  h_c82b19fdcb9818 4
+src/components/app/routes/products/routes/:id/components/detail/props.ts
+  h_c82b19fdcb9818 11-19,21
+src/components/app/routes/products/routes/:id/components/reviews/props.ts
+  h_c82b19fdcb9818 3
+src/components/app/routes/products/routes/:id/render.tsx
+  h_c82b19fdcb9818 3
+src/components/app/routes/products/routes/:id/routes/edit/components/category/helpers/examples.ts
+  h_c82b19fdcb9818 16
+src/components/app/routes/products/routes/:id/routes/edit/components/category/props.ts
+  h_c82b19fdcb9818 3
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/index.ts
+  h_c82b19fdcb9818 3
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/schema.test.ts
+  h_c82b19fdcb9818 55,61
+src/components/app/routes/products/routes/:id/routes/edit/helpers/product.ts
+  h_c82b19fdcb9818 5
+src/components/app/routes/products/routes/:id/routes/edit/render.tsx
+  h_c82b19fdcb9818 28,68
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  h_c82b19fdcb9818 450
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  h_c82b19fdcb9818 48
+src/components/app/routes/products/routes/bulk-price/render.tsx
+  h_c82b19fdcb9818 35,88
+src/components/app/routes/report/components/rates/props.ts
+  h_c82b19fdcb9818 8
+src/components/app/routes/report/components/trades/props.ts
+  h_c82b19fdcb9818 1
+src/components/root/components/toasts/render.tsx
+  h_c82b19fdcb9818 4
+tools/eslint/destructure-layer-inputs.mjs
+  h_c82b19fdcb9818 143-145
+tsconfig.json
+  h_c82b19fdcb9818 35
+vite.config.ts
+  h_c82b19fdcb9818 45,98-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "11b54287507e1008a87de4c865f68a6031ba0bfd",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
