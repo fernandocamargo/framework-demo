@@ -1,11 +1,15 @@
-import { effectTsResolver } from "@hookform/resolvers/effect-ts";
-import { createFormControl } from "react-hook-form";
 import type { NavigateOptions, To } from "react-router";
-import { createActor, waitFor } from "xstate";
+import { waitFor } from "xstate";
 
 import { create, send } from "@/components/app/components/modal/helpers/intent";
 import type { Changes } from "@/services/products/types";
-import { build, intlOf, make, messagesOf } from "framework/testing";
+import {
+  createTestForm,
+  intlOf,
+  make,
+  messagesOf,
+  startFlow,
+} from "framework/testing";
 
 import seed from "./forms/product";
 import schema from "./forms/product/schema";
@@ -29,10 +33,8 @@ export const changes: Changes = {
 };
 
 export function verifyConfirmation() {
-  const form = createFormControl({
-    defaultValues: defaults,
-    resolver: effectTsResolver(schema),
-  });
+  const product = createTestForm(schema, defaults);
+  const { control: form } = product;
 
   const navigate =
     vi.fn<(destination: number | To, options?: NavigateOptions) => void>();
@@ -41,9 +43,7 @@ export function verifyConfirmation() {
     acl: { allowed: true },
     className: "",
     defaults,
-    forms: {
-      product: connect(form),
-    },
+    forms: { product },
     i18n: messagesOf(
       { default: messages },
       "en-US",
@@ -83,13 +83,10 @@ export function verifyConfirmation() {
 
   const states = () => make(describe, { async: { save } });
 
-  const actor = createActor(
-    build(
-      { context, id: "editor-confirm", services: {}, states, version: "test" },
-      dirty,
-    ).machine,
-    { input: dirty },
-  ).start();
+  const actor = startFlow(
+    { context, id: "editor-confirm", services: {}, states, version: "test" },
+    dirty,
+  );
 
   try {
     expect(send(dirty.intent)).toBe(false);
@@ -113,10 +110,8 @@ export function verifyConfirmation() {
 }
 
 export async function verifySaving(confirmDiscard: boolean) {
-  const form = createFormControl({
-    defaultValues: defaults,
-    resolver: effectTsResolver(schema),
-  });
+  const product = createTestForm(schema, defaults);
+  const { control: form } = product;
 
   const navigate =
     vi.fn<(destination: number | To, options?: NavigateOptions) => void>();
@@ -137,9 +132,7 @@ export async function verifySaving(confirmDiscard: boolean) {
     acl: { allowed: true },
     className: "",
     defaults,
-    forms: {
-      product: connect(form),
-    },
+    forms: { product },
     i18n: messagesOf(
       { default: messages },
       "en-US",
@@ -155,13 +148,10 @@ export async function verifySaving(confirmDiscard: boolean) {
     query: "?q=lamp",
   };
 
-  const actor = createActor(
-    build(
-      { context, id: "editor-save", services: {}, states, version: "test" },
-      props,
-    ).machine,
-    { input: props },
-  ).start();
+  const actor = startFlow(
+    { context, id: "editor-save", services: {}, states, version: "test" },
+    props,
+  );
 
   const draft = { ...defaults, price: "42", stock: "3", title: changes.title };
 
@@ -234,47 +224,7 @@ test.each([false, true])(
 
 export const ignore = () => undefined;
 
-export const subscribe = () => ignore;
-
-export const isInvalid = () => undefined;
-
-export const start = () =>
-  createFormControl({
-    defaultValues: defaults,
-    resolver: effectTsResolver(schema),
-  });
-
-export const field = <Name extends keyof typeof defaults>(
-  form: ReturnType<typeof start>,
-  name: Name,
-) => ({
-  change: form.register(name).onChange,
-  form,
-  id: `${name}-error`,
-  name,
-  read: isInvalid,
-  subscribe,
-});
-
-export const connect = (form: ReturnType<typeof start>) => ({
-  control: form,
-  fields: {
-    brand: field(form, "brand"),
-    category: field(form, "category"),
-    description: field(form, "description"),
-    price: field(form, "price"),
-    stock: field(form, "stock"),
-    title: field(form, "title"),
-  },
-  submit:
-    (
-      onValid: Parameters<typeof form.handleSubmit>[0],
-      onInvalid?: Parameters<typeof form.handleSubmit>[1],
-    ) =>
-    async () => {
-      await form.handleSubmit(onValid, onInvalid)();
-    },
-});
+export const start = () => createTestForm(schema, defaults);
 
 export const messages = {
   cancel: "Cancel",
@@ -334,7 +284,8 @@ export async function verifyConflict(
 ) {
   const original = { ...changes, id: 1, stock: 8 };
   const current = { ...original, stock: 0 };
-  const form = start();
+  const product = start();
+  const { control: form } = product;
   form.reset({ ...defaults, price: "42", stock: "8", title: changes.title });
   form.setValue("title", "My draft", { shouldDirty: true });
   const save = vi.fn<() => Promise<void>>();
@@ -345,7 +296,7 @@ export async function verifyConflict(
 
   const props = {
     defaults,
-    forms: { product: connect(form) },
+    forms: { product },
     id: 1,
     intent: create(),
     navigate,
@@ -355,13 +306,10 @@ export async function verifyConflict(
 
   const states = () => make(describe, { async: { save } });
 
-  const actor = createActor(
-    build(
-      { context, id: "editor-conflict", services: {}, states, version: "test" },
-      props,
-    ).machine,
-    { input: props },
-  ).start();
+  const actor = startFlow(
+    { context, id: "editor-conflict", services: {}, states, version: "test" },
+    props,
+  );
 
   const draft = { ...original, title: "My draft" };
   const submitted = { ...changes, stock: draft.stock, title: draft.title };
@@ -440,7 +388,7 @@ export async function verifyConflict(
 }
 
 export const verifyRetained = (
-  form: ReturnType<typeof start>,
+  form: ReturnType<typeof start>["control"],
   choice: "keepMine" | "takeTheirs",
 ) => {
   expect(form.getValues().title).toBe(
@@ -500,12 +448,8 @@ export async function verifyReloadClose(editAfterReload: boolean) {
 
   const current = { ...original, stock: 0 };
   const initial = seed({ routes: { data: original } });
-
-  const form = createFormControl({
-    defaultValues: initial,
-    resolver: effectTsResolver(schema),
-    shouldUnregister: true,
-  });
+  const product = createTestForm(schema, initial, { shouldUnregister: true });
+  const { control: form } = product;
 
   const unsubscribe = form.subscribe({
     callback: ignore,
@@ -531,7 +475,7 @@ export async function verifyReloadClose(editAfterReload: boolean) {
 
   const props = {
     defaults: initial,
-    forms: { product: connect(form) },
+    forms: { product },
     id: original.id,
     intent: create(),
     navigate,
@@ -541,19 +485,16 @@ export async function verifyReloadClose(editAfterReload: boolean) {
 
   const states = () => make(describe, { async: { save } });
 
-  const actor = createActor(
-    build(
-      {
-        context,
-        id: "editor-reload-close",
-        services: {},
-        states,
-        version: "test",
-      },
-      props,
-    ).machine,
-    { input: props },
-  ).start();
+  const actor = startFlow(
+    {
+      context,
+      id: "editor-reload-close",
+      services: {},
+      states,
+      version: "test",
+    },
+    props,
+  );
 
   try {
     actor.send({ data: current, type: "read" });

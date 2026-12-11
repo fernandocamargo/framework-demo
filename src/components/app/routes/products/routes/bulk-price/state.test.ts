@@ -1,12 +1,16 @@
-import { effectTsResolver } from "@hookform/resolvers/effect-ts";
-import { createFormControl } from "react-hook-form";
 import type { NavigateOptions, To } from "react-router";
-import { createActor, waitFor } from "xstate";
+import { waitFor } from "xstate";
 
 import { products } from "@/clients/dummyjson/fixtures";
 import { read as permissions } from "@/services/auth/helpers/permissions";
 import type { Page, Price, Product, Query } from "@/services/products/types";
-import { build, intlOf, make, messagesOf } from "framework/testing";
+import {
+  createTestForm,
+  intlOf,
+  make,
+  messagesOf,
+  startFlow,
+} from "framework/testing";
 
 import decide from "./acl";
 import defaults from "./forms/change";
@@ -21,7 +25,8 @@ export const start = (
   allowed = true,
   priceChange: null | number = null,
 ) => {
-  const form = createForm();
+  const change = createTestForm(schema, defaults);
+  const { control: form } = change;
 
   const unsubscribe = form.subscribe({
     callback: ignore,
@@ -49,7 +54,7 @@ export const start = (
     categories: [],
     className: "",
     flags: { largeChangeAt: 50 },
-    forms: { change: connect(form) },
+    forms: { change },
     i18n: messagesOf(
       { default: messages },
       "en-US",
@@ -65,13 +70,10 @@ export const start = (
 
   const states = () => make(describe, { async: { read, save } });
 
-  const actor = createActor(
-    build<Context, typeof props, object>(
-      { context, id: "bulk-price", services: {}, states, version: "test" },
-      props,
-    ).machine,
-    { input: props },
-  ).start();
+  const actor = startFlow<Context, typeof props, object>(
+    { context, id: "bulk-price", services: {}, states, version: "test" },
+    props,
+  );
 
   form.setValue("direction", "increase");
   form.setValue("percent", String(percent));
@@ -257,33 +259,7 @@ test(
   verifyGrants,
 );
 
-export const createForm = () =>
-  createFormControl({
-    defaultValues: defaults,
-    resolver: effectTsResolver(schema),
-  });
-
 export const ignore = () => undefined;
-
-export const subscribe = () => ignore;
-
-export const isInvalid = () => false;
-
-export const field = <Name extends keyof typeof defaults>(
-  form: ReturnType<typeof createForm>,
-  name: Name,
-) => ({ form, name, read: isInvalid, subscribe });
-
-export const connect = (form: ReturnType<typeof createForm>) => ({
-  control: form,
-  fields: {
-    category: field(form, "category"),
-    direction: field(form, "direction"),
-    percent: field(form, "percent"),
-    selected: field(form, "selected"),
-  },
-  submit: form.handleSubmit,
-});
 
 export async function verifyConfirmationAccess() {
   const { actor, form, save, unsubscribe } = start(60);

@@ -1,8 +1,24 @@
+import { effectTsResolver } from "@hookform/resolvers/effect-ts";
+import type { Schema } from "effect";
+import { createFormControl } from "react-hook-form";
+import type {
+  DefaultValues,
+  FieldPath,
+  FieldValues,
+  UseFormProps,
+} from "react-hook-form";
 import { createIntl } from "react-intl";
+import { createActor } from "xstate";
 
 import { SOURCE_LOCALE } from "./constants.ts";
+import { toasts } from "./errors";
+import { bind } from "./forms";
 import { flatten, translate } from "./i18n";
-import type { I18n, MessageSource } from "./types.ts";
+import { queries } from "./queries";
+import { build } from "./statechart";
+import type { Chart, DeepPartial, Form, I18n, MessageSource } from "./types.ts";
+
+export { load as loadAccess } from "./acl";
 
 /** The clients' context Root provides, so a test can render what reads the services with the clients it needs. */
 export { Clients } from "./clients";
@@ -13,6 +29,10 @@ export { useBooleanFlagValue } from "./flags";
 
 export { Interim } from "./interim";
 
+export { read as readAccess } from "./loader";
+
+export { invoke as invokeOperation } from "./operations";
+
 export { queries, read } from "./queries";
 
 /**
@@ -21,15 +41,56 @@ export { queries, read } from "./queries";
  */
 export const make = <Made, Injection>(
   factory: (injection: Injection) => Made,
-  given: { [Key in keyof Injection]?: Partial<Injection[Key]> },
+  given: DeepPartial<Injection>,
 ) =>
   // SAFETY: the factory destructures only what the test gives; the rest of the injection is never read.
   factory(given as Injection);
+
+/** Clears framework query cache, toast queue, and tab session storage between tests. */
+export const reset = () => {
+  queries.clear();
+  toasts.clear();
+
+  if (typeof sessionStorage !== "undefined") sessionStorage.clear();
+};
+
+/** Builds a runtime-compatible form binding (`{ control, fields, submit }`) for unit tests. */
+export const createTestForm = <
+  Input extends FieldValues,
+  Output,
+  Names extends FieldPath<Input> = FieldPath<Input>,
+>(
+  schema: Schema.Codec<Output, Input, never, unknown>,
+  defaults: DefaultValues<Input> & Input,
+  options?: Omit<
+    UseFormProps<Input, unknown, Output>,
+    "defaultValues" | "resolver"
+  >,
+): Form<Input, Output, Names> => {
+  const control = createFormControl<Input, unknown, Output>({
+    ...options,
+    defaultValues: defaults,
+    resolver: effectTsResolver(schema),
+  });
+
+  // SAFETY: `bind` populates every key of `defaults`, which matches `Names`.
+  return bind(control, defaults) as Form<Input, Output, Names>;
+};
+
+/** Builds and starts an XState actor from a folder chart and props in one step. */
+export const startFlow = <Context, Props, Services, View = Context>(
+  chart: Chart<Context, Props, Services, View>,
+  props: Props,
+) => createActor(build(chart, props).machine, { input: props }).start();
 
 /** The provider Root renders, so a test can render a folder that reads or writes `session`. */
 export { Session } from "./session";
 
 export { build } from "./statechart";
+
+export { renderFolder, TestProviders } from "./testing-harness";
+
+export type { DeepPartial, RenderFolderOptions } from "./types.ts";
 
 /**
  * Builds a folder's messages for tests in the source language or with the supplied

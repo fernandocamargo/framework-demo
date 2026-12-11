@@ -1047,6 +1047,50 @@ export type ToastOutletProps = {
   title: string;
 };
 
+export type SlicePath = Extract<keyof FlatSession, string>;
+
+export type SliceAt<
+  Tree,
+  Path extends string,
+> = Path extends `${infer Head}/${infer Rest}`
+  ? Head extends keyof Tree
+    ? SliceAt<Tree[Head], Rest>
+    : never
+  : Path extends keyof Tree
+    ? Tree[Path]
+    : never;
+
+export type SliceActions<Path extends SlicePath> = {
+  [
+    Key in keyof SliceAt<Session, Path> as SliceAt<Session, Path>[Key] extends (
+      payload: never,
+    ) => { payload: unknown; type: string }
+      ? Key
+      : never
+  ]: SliceAt<Session, Path>[Key] extends (payload: infer Payload) => void
+    ? Payload
+    : never;
+};
+
+export type DeepPartial<Value> = Value extends (...args: infer Arguments) => {
+  payload: unknown;
+  type: string;
+}
+  ? (...args: Arguments) => void
+  : Value extends (...args: never[]) => void
+    ? Value
+    : Value extends readonly unknown[]
+      ? Value
+      : Value extends object
+        ? { [Key in keyof Value]?: DeepPartial<Value[Key]> }
+        : Value;
+
+export type RenderFolderOptions = {
+  clients?: Dependencies;
+  interim?: boolean;
+  route?: string;
+};
+
 declare module "react" {
   interface InputHTMLAttributes<T> {
     field?: NativeField;

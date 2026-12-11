@@ -1,17 +1,14 @@
-import { OpenFeatureProvider } from "@openfeature/react-sdk";
 import { OpenFeature } from "@openfeature/web-sdk";
 import { matchQuery } from "@tanstack/react-query";
 import type { QueryCacheNotifyEvent } from "@tanstack/react-query";
 import {
   cleanup,
   fireEvent,
-  render,
   screen,
   waitFor,
   within,
 } from "@testing-library/react";
-import { act, Suspense } from "react";
-import { MemoryRouter } from "react-router";
+import { act } from "react";
 
 import { people } from "@/clients/dummyjson/auth";
 import { ready } from "@/clients/flags";
@@ -21,11 +18,9 @@ import type { Wire } from "@/helpers/http/types";
 import { leave } from "@/services/auth/helpers/session";
 import { toasts } from "framework";
 import {
-  Clients,
-  Interim,
   queries,
-  QueryClientProvider,
-  Session,
+  renderFolder,
+  reset as resetFramework,
 } from "framework/testing";
 
 export const respond = async () => Response.json(people[0]);
@@ -34,31 +29,16 @@ export const isProfileRequest = ([url]: Parameters<Wire>) =>
   new URL(url).pathname === "/auth/me";
 
 export const show = (wire: Wire, interim = false) =>
-  render(
-    <OpenFeatureProvider>
-      <Session>
-        <Clients
-          value={{
-            dummyjson: createHttp({
-              backoff: 0,
-              baseUrl: "https://session.test",
-              wire,
-            }),
-          }}
-        >
-          <QueryClientProvider client={queries}>
-            <MemoryRouter>
-              <Suspense fallback={null}>
-                <Interim value={interim}>
-                  <Account popoverId="account" />
-                </Interim>
-              </Suspense>
-            </MemoryRouter>
-          </QueryClientProvider>
-        </Clients>
-      </Session>
-    </OpenFeatureProvider>,
-  );
+  renderFolder(<Account popoverId="account" />, {
+    clients: {
+      dummyjson: createHttp({
+        backoff: 0,
+        baseUrl: "https://session.test",
+        wire,
+      }),
+    },
+    interim,
+  });
 
 export const inspect = () => {
   const panel = document.getElementById("account");
@@ -88,9 +68,7 @@ export const open = async () => {
 
 export const reset = () => {
   cleanup();
-  queries.clear();
-  toasts.clear();
-  sessionStorage.clear();
+  resetFramework();
 };
 
 beforeEach(reset);

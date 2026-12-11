@@ -1,8 +1,4 @@
 import { QueryObserver } from "@tanstack/query-core";
-import { load as loadAccess } from "framework-typescript-plugin/runtime/acl.ts";
-import { read as readAccess } from "framework-typescript-plugin/runtime/loader.ts";
-import { queries } from "framework-typescript-plugin/runtime/queries.ts";
-import { store } from "framework-typescript-plugin/runtime/session.ts";
 
 import { people } from "@/clients/dummyjson/auth";
 import { createHttp, HttpError } from "@/helpers/http";
@@ -10,7 +6,14 @@ import type { Wire } from "@/helpers/http/types";
 import type { Profile } from "@/services/auth/types";
 import { read as readLab, restore } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
-import { make } from "framework/testing";
+import { session } from "framework";
+import {
+  loadAccess,
+  make,
+  queries,
+  readAccess,
+  reset,
+} from "framework/testing";
 
 import { read } from "./helpers/permissions";
 import { isProfile } from "./helpers/profile";
@@ -47,13 +50,9 @@ export const fail = async () =>
   Response.json({ message: "Unavailable." }, { status: 503 });
 
 export const clear = () => {
-  sessionStorage.clear();
-  queries.clear();
-  store.dispatch({
-    payload: initialize(),
-    type: "lab/settings/set",
-  });
-  store.dispatch({ payload: [], type: "lab/entries/set" });
+  reset();
+  session.write("lab/settings", "set", initialize());
+  session.write("lab/entries", "set", []);
 };
 
 beforeEach(clear);
@@ -217,24 +216,15 @@ test(
   checkSignOut,
 );
 
-export const provide = (readProfile: () => Promise<null | Profile>) => ({
-  services: {
-    auth: {
-      expire: vi.fn<ReturnType<typeof expire>>(),
-      permissions: vi.fn<ReturnType<typeof permissions>>(),
-      profile: readProfile,
-      revoke: vi.fn<ReturnType<typeof revoke>>(),
-      signIn: vi.fn<ReturnType<typeof signIn>>(),
-      signOut: vi.fn<ReturnType<typeof signOut>>(),
-    },
-  },
-});
-
 test("expiry marks only a verified cookie session and leaves a guest unchanged", async () => {
-  await make(expire, provide(make(profile, connect(respond))))();
+  await make(expire, {
+    services: { auth: { profile: make(profile, connect(respond)) } },
+  })();
   expect(readLab().settings.expired).toBe(true);
   restore();
-  await make(expire, provide(make(profile, connect(refuse))))();
+  await make(expire, {
+    services: { auth: { profile: make(profile, connect(refuse)) } },
+  })();
   expect(readLab().settings.expired).toBe(false);
 });
 
@@ -256,6 +246,6 @@ test("a late expiry check cannot change a session that signed out meanwhile", as
       return person;
     });
 
-  await make(expire, provide(readProfile))();
+  await make(expire, { services: { auth: { profile: readProfile } } })();
   expect(readLab().settings.expired).toBe(false);
 });

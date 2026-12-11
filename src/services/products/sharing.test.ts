@@ -1,7 +1,6 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 import { find, prepare } from "framework-typescript-plugin/plugin/interim.ts";
 import { prepareRead } from "framework-typescript-plugin/plugin/services.ts";
-import { invoke } from "framework-typescript-plugin/runtime/operations.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { runInNewContext } from "node:vm";
@@ -10,7 +9,7 @@ import { BASE_URL } from "@/clients/dummyjson/constants";
 import { categories as fixtures } from "@/clients/dummyjson/fixtures";
 import { createHttp } from "@/helpers/http";
 import type { Wire } from "@/helpers/http/types";
-import { make, queries, read } from "framework/testing";
+import { invokeOperation, make, queries, read } from "framework/testing";
 
 import { categories } from "./index";
 import type { Category } from "./types";
@@ -57,7 +56,7 @@ export const compile = (folder: string) => {
       .replaceAll(/^import .*$/gm, "")
       .replaceAll(/^export (?:default |\{).*$/gm, "")
       .replaceAll("export function ", "function ") + "\ninvokeRead;",
-    { frameworkReadOperation: invoke },
+    { frameworkReadOperation: invokeOperation },
   );
 
   if (!isRead(load)) throw new Error("Missing compiled folder read.");

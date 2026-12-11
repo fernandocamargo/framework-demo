@@ -1,22 +1,18 @@
-import { store } from "framework-typescript-plugin/runtime/session.ts";
-
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
 import type { Settings } from "@/store/slices/lab/types";
+import { session } from "framework";
 
 import { createHttp } from "./index";
 import type { Wire } from "./types";
 
 export const reset = () => {
-  store.dispatch({
-    payload: initialize(),
-    type: "lab/settings/set",
-  });
-  store.dispatch({ payload: [], type: "lab/entries/set" });
+  session.write("lab/settings", "set", initialize());
+  session.write("lab/entries", "set", []);
 };
 
 export const change = (payload: Partial<Settings>) =>
-  store.dispatch({ payload, type: "lab/settings/change" });
+  session.write("lab/settings", "change", payload);
 
 export const isText = (body: unknown): body is string =>
   typeof body === "string";

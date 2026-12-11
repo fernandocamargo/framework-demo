@@ -30,6 +30,7 @@
     "paths": {
       "#environment": ["./.framework-types/environment.d.ts"],
       "framework": ["./framework/runtime"],
+      "framework/flags": ["./framework/runtime/snapshot-flags"],
       "framework/testing": ["./framework/runtime/testing"],
       "@/*": ["./src/*", "./.framework-types/src/*"]
     },

@@ -82,6 +82,13 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: "framework/flags",
+        replacement: path.resolve(
+          import.meta.dirname,
+          "framework/runtime/snapshot-flags.ts",
+        ),
+      },
+      {
         find: "framework/testing",
         replacement: path.resolve(
           import.meta.dirname,

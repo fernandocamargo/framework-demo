@@ -25,7 +25,13 @@ import type { ModuleNamespace } from "vite/types/hot.d.ts";
 import type {} from "#framework/storybook/vite.d.ts";
 
 import { reducer } from "./reducers.ts";
-import type { Defaults, FlatSession, Slice } from "./types.ts";
+import type {
+  Defaults,
+  FlatSession,
+  Slice,
+  SliceActions,
+  SlicePath,
+} from "./types.ts";
 
 /** Where Redux Persist keeps the whole session, as the owner's store did. */
 export const key = "stockroom-session";
@@ -101,13 +107,31 @@ export const refresh = (
   store.dispatch({ type: "@@framework/session/update" });
 };
 
+export const readSlice = <Path extends SlicePath>(
+  path: Path,
+): FlatSession[Path] => store.getState()[path];
+
+export const writeSlice = <
+  Path extends SlicePath,
+  Action extends keyof SliceActions<Path> & string,
+>(
+  path: Path,
+  action: Action,
+  payload: SliceActions<Path>[Action],
+) => store.dispatch({ payload, type: `${path}/${action}` });
+
+export const session = {
+  read: readSlice,
+  write: writeSlice,
+};
+
 /** The provider the framework renders around Root, so every layer's `session` read reaches the store. */
 export const Session = (props: { children: ReactNode }) =>
   createElement(Provider, { ...props, store });
 
 export { combine } from "./reducers.ts";
 
-export type { Defaults, Slice } from "./types.ts";
+export type { Defaults, Slice, SliceActions, SlicePath } from "./types.ts";
 
 export const hasReducer = (
   module: ModuleNamespace | undefined,

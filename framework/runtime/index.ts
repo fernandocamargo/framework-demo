@@ -48,6 +48,10 @@ export { default as PopoverBody } from "./popover";
 
 export { identify, queries } from "./queries";
 
+export { session } from "./session";
+
+export type { SliceActions, SlicePath } from "./session";
+
 export { default as ShortcutScope } from "./shortcut-scope";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";

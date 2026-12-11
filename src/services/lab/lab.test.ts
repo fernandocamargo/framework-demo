@@ -1,9 +1,8 @@
 import { QueryObserver } from "@tanstack/react-query";
-import { store } from "framework-typescript-plugin/runtime/session.ts";
 
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
-import { queries } from "framework";
+import { queries, session } from "framework";
 import { make } from "framework/testing";
 
 import "./helpers/activity";
@@ -11,11 +10,8 @@ import { forget } from "./index";
 
 export const reset = () => {
   queries.clear();
-  store.dispatch({
-    payload: initialize(),
-    type: "lab/settings/set",
-  });
-  store.dispatch({ payload: [], type: "lab/entries/set" });
+  session.write("lab/settings", "set", initialize());
+  session.write("lab/entries", "set", []);
 };
 
 beforeEach(reset);
