@@ -1,18 +1,33 @@
-import { read, record } from "@/store/slices/lab/helpers/session";
+import type {
+  AfterResponseHook,
+  BeforeErrorHook,
+  BeforeRequestHook,
+  BeforeRetryHook,
+} from "ky";
 
-import type { Attempt } from "./types.ts";
+import { read, record } from "@/store/slices/lab/helpers/session";
 
 export const prepare = (
   baseUrl: string,
   random: () => number,
-  { address, body, credentials, headers, method, retryCount, signal }: Attempt,
+  {
+    options,
+    request,
+    retryCount,
+  }: Parameters<BeforeRequestHook>[0] | Parameters<BeforeRetryHook>[0],
 ) => {
   const {
     settings: { expired, failureRate, force, latency, offline },
   } = read();
 
+  const address = isAddress(options.context.labAddress)
+    ? options.context.labAddress
+    : request.url;
+
+  options.context.labAddress = address;
+
   if (offline) {
-    record("fault", `${method} ${new URL(address).pathname}: offline`);
+    record("fault", `${options.method} ${new URL(address).pathname}: offline`);
     throw new Error("The network is unreachable.");
   }
 
@@ -28,27 +43,33 @@ export const prepare = (
   if (latency) url.searchParams.set("delay", String(latency));
 
   if (status)
-    record("fault", `${method} ${new URL(address).pathname}: /http/${status}`);
+    record(
+      "fault",
+      `${options.method} ${new URL(address).pathname}: /http/${status}`,
+    );
 
-  record(retryCount ? "retry" : "request", `${method} ${url.pathname}`);
+  record(retryCount ? "retry" : "request", `${options.method} ${url.pathname}`);
 
   return new Request(url, {
-    body: status ? undefined : body,
-    credentials,
-    headers,
-    method: status ? "GET" : method,
-    signal,
+    body: status ? undefined : options.body,
+    credentials: request.credentials,
+    headers: request.headers,
+    method: status ? "GET" : options.method,
+    signal: request.signal,
   });
 };
 
-export const receive = (request: Request, response: Response) => {
+export const receive = ({
+  request,
+  response,
+}: Parameters<AfterResponseHook>[0]) => {
   record(
     response.ok ? "request" : "failed",
     `${request.method} ${new URL(request.url).pathname} → ${response.status}`,
   );
 };
 
-export const reject = (request: Request, error: Error) => {
+export const reject = ({ error, request }: Parameters<BeforeErrorHook>[0]) => {
   record(
     "failed",
     `${request.method} ${new URL(request.url).pathname}: ${error.name}`,
@@ -56,3 +77,16 @@ export const reject = (request: Request, error: Error) => {
 
   return error;
 };
+
+export const retry = (
+  baseUrl: string,
+  random: () => number,
+  state: Parameters<BeforeRetryHook>[0],
+) => {
+  if (state.options.method !== "GET") throw state.error;
+
+  return prepare(baseUrl, random, state);
+};
+
+export const isAddress = (value: unknown): value is string =>
+  typeof value === "string" && URL.canParse(value);

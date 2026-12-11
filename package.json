@@ -58,6 +58,7 @@
     "axios": "1.22.0",
     "firebase": "13.4.0",
     "graphql": "17.1.0",
+    "ky": "2.2.0",
     "maplibre-gl": "6.21.0",
     "mqtt": "5.17.0",
     "papaparse": "5.7.1",
