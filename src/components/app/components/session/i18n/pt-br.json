@@ -1,23 +1,8 @@
 {
-  "components/app/components/session/admin": "Entrar como Emily (administradora)",
-  "components/app/components/session/moderator": "Entrar como Olivia (moderadora)",
-  "components/app/components/session/user": "Entrar como Avery (usuário)",
   "components/app/components/session/guest": "Conta",
-  "components/app/components/session/signOut": "Sair",
-  "components/app/components/session/cookiesBlocked": "Os cookies de acesso estão indisponíveis. Permita os cookies da API e tente novamente.",
-  "components/app/components/session/refused": "O acesso foi recusado. Tente novamente.",
   "components/app/components/session/failed": "Conta indisponível",
   "components/app/components/session/retry": "Tentar novamente",
-  "components/app/components/session/password": "Senha",
   "components/app/components/session/signIn": "Entrar",
-  "components/app/components/session/title": "Entre na sua conta",
-  "components/app/components/session/username": "Nome de usuário",
-  "components/app/components/session/demos": "Contas de demonstração",
-  "components/app/components/session/roles/admin": "administradora",
-  "components/app/components/session/roles/moderator": "moderadora",
-  "components/app/components/session/roles/user": "usuário",
   "components/app/components/session/close": "Fechar conta",
-  "components/app/components/session/problems/username": "Informe seu nome de usuário.",
-  "components/app/components/session/problems/password": "Informe sua senha.",
   "components/app/components/session/message": "Não foi possível ler a conta. Tente consultar a conta novamente."
 }

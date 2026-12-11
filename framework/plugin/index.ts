@@ -67,6 +67,7 @@ import {
   TRANSFORMED_LAYERS,
   WATCH_KINDS,
 } from "./constants.ts";
+import { minifyCssTemplates } from "./css.ts";
 import { read as readEnvironment } from "./environment.ts";
 import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
@@ -774,7 +775,7 @@ export function precompileLiterals(
     );
 
   for (const { end, start, text } of literals)
-    edits.overwrite(start, end, JSON.stringify(parseMessage(text)));
+    edits.overwrite(start, end, JSON.stringify(compactMessage(text)));
 }
 
 function compileCatalog(root: string, file: string, code: string) {
@@ -3653,8 +3654,9 @@ export default function framework(userOptions: UserOptions) {
       )
         return null;
       const edits = new MagicString(code);
+      const parsed = parseAst(code, { lang: "ts" }, id);
 
-      for (const node of parseAst(code, { lang: "ts" }, id).body) {
+      for (const node of parsed.body) {
         if (node.type !== "ImportDeclaration") continue;
         const resolved = target(String(node.source.value), file);
 
@@ -3677,6 +3679,8 @@ export default function framework(userOptions: UserOptions) {
           `const ${name} = ${JSON.stringify(selector(componentPath(options.root, resolved)))};`,
         );
       }
+
+      if (isBuild) minifyCssTemplates(parsed, code, edits);
 
       const owner = isBuild ? undefined : styleOwnerOf(options, file);
 
@@ -3831,11 +3835,33 @@ export function describeConflict(
   return `${file}:${line} ${message}`;
 }
 
+export const PLAIN_ICU_SYNTAX = /[{'<#]/;
+
+/** Keeps plain literal ICU messages as compact strings; preserves AST arrays whenever ICU syntax is present. */
+export function compactMessage(
+  message: string,
+): ReturnType<typeof parseMessage> | string {
+  const parsed = parseMessage(message);
+
+  if (parsed.length === 0) return "";
+
+  const [single] = parsed;
+
+  if (
+    parsed.length === 1 &&
+    single?.type === 0 &&
+    !PLAIN_ICU_SYNTAX.test(single.value)
+  )
+    return single.value;
+
+  return parsed;
+}
+
 export function parseEntry([key, message]: [string, string]): [
   string,
-  ReturnType<typeof parseMessage>,
+  ReturnType<typeof compactMessage>,
 ] {
-  return [key, parseMessage(message)];
+  return [key, compactMessage(message)];
 }
 
 export function declaresScope({ id }: ESTree.VariableDeclarator) {

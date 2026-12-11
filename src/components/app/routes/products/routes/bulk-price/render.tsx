@@ -8,14 +8,13 @@ import { FieldError } from "framework";
 import Action from "./components/action";
 import {
   choose,
-  count,
-  countFailures,
-  describeRule,
   exceeds,
   renderCategories,
-  renderPreview,
-  renderResult,
-  renderSelection,
+  renderExecutionSection,
+  renderPreviewSection,
+  renderSelections,
+  renderSteps,
+  statusOf,
 } from "./helpers/view";
 
 export default ({
@@ -104,16 +103,36 @@ export default ({
   },
 }) => {
   const preview = choose(items, values);
+  const overLimit = exceeds(priceChange, values);
+
+  const { busy, dismiss, executing, reviewing, selecting } = statusOf(
+    allowed,
+    applying,
+    choosing,
+    confirmingLargeChange,
+    loadingProducts,
+    previewing,
+    summary,
+    close,
+  );
+
+  const stepItems = [
+    { current: selecting, label: productsStep, step: 1 },
+    { current: settingRule, label: ruleStep, step: 2 },
+    { current: reviewing, label: previewStep, step: 3 },
+    { current: applying, label: applyStep, step: 4 },
+    { current: summary, label: summaryStep, step: 5 },
+  ];
 
   return (
     <Modal
       labelledBy="bulk-price-title"
-      onDismiss={allowed || applying ? close : undefined}
+      onDismiss={dismiss}
       pathname="/products"
     >
       <section
         className={className}
-        aria-busy={loadingProducts || applying}
+        aria-busy={busy}
         itemType="https://schema.org/ReplaceAction"
         itemScope
       >
@@ -126,46 +145,10 @@ export default ({
             {closeLabel}
           </Button>
         </header>
-        <ol>
-          <li
-            aria-label={step({ count: 5, label: productsStep, step: 1 })}
-            aria-current={choosing || loadingProducts ? "step" : undefined}
-          >
-            {productsStep}
-          </li>
-          <li
-            aria-label={step({ count: 5, label: ruleStep, step: 2 })}
-            aria-current={settingRule ? "step" : undefined}
-          >
-            {ruleStep}
-          </li>
-          <li
-            aria-label={step({ count: 5, label: previewStep, step: 3 })}
-            aria-current={
-              previewing || confirmingLargeChange ? "step" : undefined
-            }
-          >
-            {previewStep}
-          </li>
-          <li
-            aria-label={step({ count: 5, label: applyStep, step: 4 })}
-            aria-current={applying ? "step" : undefined}
-          >
-            {applyStep}
-          </li>
-          <li
-            aria-label={step({ count: 5, label: summaryStep, step: 5 })}
-            aria-current={summary ? "step" : undefined}
-          >
-            {summaryStep}
-          </li>
-        </ol>
+        {renderSteps({ items: stepItems, step })}
         {!allowed && <p role="note">{none}</p>}
         <form aria-label={title} onSubmit={submit} noValidate>
-          <fieldset
-            hidden={!choosing && !loadingProducts}
-            disabled={loadingProducts || applying}
-          >
+          <fieldset disabled={busy} hidden={!selecting}>
             <legend>{selected}</legend>
             <label>
               {categoryLabel}
@@ -181,13 +164,9 @@ export default ({
                 <Button onPress={retry}>{retryLabel}</Button>
               </div>
             )}
-            {!!items.length && (
-              <div>
-                {items.map(renderSelection.bind(undefined, selectedField))}
-              </div>
-            )}
+            {renderSelections(items, selectedField)}
           </fieldset>
-          <fieldset hidden={!settingRule} disabled={applying}>
+          <fieldset disabled={applying} hidden={!settingRule}>
             <label>
               {direction}
               <select field={directionField}>
@@ -225,92 +204,57 @@ export default ({
             </footer>
           )}
         </form>
-        {(previewing || confirmingLargeChange) && (
-          <>
-            <p>
-              <strong>{describeRule(ruleText, values)}</strong>
-            </p>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{product}</th>
-                  <th scope="col">{now}</th>
-                  <th scope="col">{after}</th>
-                </tr>
-              </thead>
-              {!!preview.length && (
-                <tbody>
-                  {preview.map(
-                    renderPreview.bind(undefined, formatNumber, values),
-                  )}
-                </tbody>
-              )}
-            </table>
-            {exceeds(priceChange, values) && (
-              <p role="note">{over({ limit: priceChange ?? 0 })}</p>
-            )}
-            {confirmingLargeChange ? (
-              <FocusScope {...FOCUS}>
-                <section aria-labelledby="bulk-large-title" role="alertdialog">
-                  <h3 id="bulk-large-title">
-                    {largeTitle({ limit: largeChangeAt })}
-                  </h3>
-                  <Button onPress={back}>{backPreview}</Button>
-                  <Action
-                    enabled={allowed && !exceeds(priceChange, values)}
-                    label={confirmLabel}
-                    run={confirm}
-                    shortcut={applyKey}
-                  />
-                </section>
-              </FocusScope>
-            ) : (
-              <footer>
-                <Button onPress={back}>{backLabel}</Button>
-                {allowed && (
-                  <Action
-                    enabled={!exceeds(priceChange, values)}
-                    label={applyLabel({ count: preview.length })}
-                    run={apply}
-                    shortcut={applyKey}
-                  />
-                )}
-              </footer>
-            )}
-          </>
-        )}
-        {(applying || summary) && (
-          <>
-            {applying && (
-              <progress
-                aria-label={progressLabel}
-                max={count(results) + queued}
-                value={count(results)}
+        {reviewing &&
+          renderPreviewSection({
+            after,
+            allowed,
+            apply,
+            applyKey,
+            applyLabel,
+            back,
+            backLabel,
+            confirmingLargeChange,
+            formatNumber,
+            now,
+            over,
+            overLimit,
+            preview,
+            priceChange,
+            product,
+            ruleText,
+            values,
+          })}
+        {confirmingLargeChange && (
+          <FocusScope {...FOCUS}>
+            <dialog aria-labelledby="bulk-large-title" role="alertdialog" open>
+              <h3 id="bulk-large-title">
+                {largeTitle({ limit: largeChangeAt })}
+              </h3>
+              <Button onPress={back}>{backPreview}</Button>
+              <Action
+                enabled={allowed && !overLimit}
+                label={confirmLabel}
+                run={confirm}
+                shortcut={applyKey}
               />
-            )}
-            {summary && (
-              <output>
-                {summaryLabel({
-                  changed: count(results) - countFailures(results),
-                  failed: countFailures(results),
-                })}
-              </output>
-            )}
-            {!!results.length && (
-              <ul>{results.map(renderResult.bind(undefined, formatNumber))}</ul>
-            )}
-            {summary && (
-              <footer>
-                {allowed && countFailures(results) > 0 && (
-                  <Button onPress={retryFailed}>
-                    {retryFailedLabel({ count: countFailures(results) })}
-                  </Button>
-                )}
-                <Button onPress={close}>{done}</Button>
-              </footer>
-            )}
-          </>
+            </dialog>
+          </FocusScope>
         )}
+        {executing &&
+          renderExecutionSection({
+            allowed,
+            applying,
+            close,
+            done,
+            formatNumber,
+            progressLabel,
+            queued,
+            results,
+            retryFailed,
+            retryFailedLabel,
+            summary,
+            summaryLabel,
+          })}
       </section>
     </Modal>
   );

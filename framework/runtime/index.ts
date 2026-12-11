@@ -23,21 +23,27 @@ export const load = () => import("./dialog");
 
 export const DialogScope = lazy(load);
 
+export { default as Disclosure } from "./disclosure";
+
 export { callbacks, failures, report, toasts } from "./errors";
 
 export type { Failure, Observers } from "./errors";
 
-export { FieldError } from "./forms";
+export { FieldError } from "./field-error";
 
 export type { Field, Fields, Form, FormFromSchema, FormOptions } from "./forms";
 
 export type { I18n, Intl, Message } from "./i18n-types";
+
+export { default as PopoverBody } from "./popover";
 
 export { identify, queries } from "./queries";
 
 export { default as ShortcutScope } from "./shortcut-scope";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";
+
+export { default as ToastOutlet } from "./toasts";
 
 export type {
   Access,

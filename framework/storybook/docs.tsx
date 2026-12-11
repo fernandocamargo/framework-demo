@@ -20,7 +20,8 @@ export const load = (source: Folder["sources"][number]) => source();
 export const read = ({ sources }: Folder) => Promise.all(sources.map(load));
 
 export function FolderDocs({ folder }: { folder: Folder }) {
-  const [sources] = useState(read.bind(undefined, folder));
+  const loadSources = read.bind(undefined, folder);
+  const [sources] = useState(loadSources);
 
   return (
     <>

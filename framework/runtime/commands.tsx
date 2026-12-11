@@ -1,6 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
 import { lazy, Suspense, useId, useState } from "react";
-import { Button } from "react-aria-components";
 
 import { queries } from "./queries";
 import type { Origin, CommandProps as Props } from "./types.ts";
@@ -49,11 +48,12 @@ export const Show = (props: Props) => {
 
   return (
     <>
-      <Button
+      <button
         className={`${className} react-aria-Button`}
         aria-describedby={description}
         aria-label={label}
-        onPress={onOpen}
+        onClick={onOpen}
+        type="button"
       >
         <span id={description}>
           {hotkey ? (
@@ -71,7 +71,7 @@ export const Show = (props: Props) => {
             label
           )}
         </span>
-      </Button>
+      </button>
       <Suspense fallback={null}>
         <Bindings
           {...props}

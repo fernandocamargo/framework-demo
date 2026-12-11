@@ -8,6 +8,7 @@ import type { ScannedRoute } from "#framework/shared/types.ts";
 
 import { uses } from "./flag-routes.ts";
 import { writeDeclaration } from "./index.ts";
+import { usesSearch } from "./search-routes.ts";
 import {
   demandsIn,
   pathOf,
@@ -62,6 +63,7 @@ export const plan = (
     reads,
     render,
     route,
+    search: usesSearch(root, directory),
     split: features.route.split || reads.length > 0 || access.length > 0,
   };
 };
@@ -387,6 +389,14 @@ export const declare = (
   const routes = root ? scanRoutes(root) : [];
   const plans = routes.map(plan.bind(undefined, root ?? "", classification));
 
+  const gate = Boolean(
+    root &&
+    !usesSearch(root, path.join(root, "components/root")) &&
+    plans.some(skipsSearch),
+  );
+
+  const searchRoutes = plans.filter(hasSearch).map(folderOf);
+
   return [
     'import { use as useFrameworkContext, useState as useFrameworkState, useSyncExternalStore as useFrameworkStore } from "react";',
     `import { Clients as FrameworkRouterClients } from ${JSON.stringify(path.join(runtime, "clients.ts"))};`,
@@ -394,10 +404,15 @@ export const declare = (
     `import { subscribe as subscribeFrameworkActivity, ignore as ignoreFrameworkActivity } from ${JSON.stringify(path.join(runtime, "activity.ts"))};`,
     'import { lazy as lazyFrameworkPending, Suspense as FrameworkPendingBoundary } from "react";',
     `import { subscribe as subscribeFrameworkFailures, ignore as ignoreFrameworkFailures } from ${JSON.stringify(path.join(runtime, "snapshot.ts"))};`,
-    `import { useFailure as useFrameworkFailure } from ${JSON.stringify(path.join(runtime, "route.ts"))};`,
+    `import { ${gate ? "gateRouter as gateFrameworkRouter, " : ""}useFailure as useFrameworkFailure } from ${JSON.stringify(path.join(runtime, "route.ts"))};`,
     'import { queryOptions as frameworkQueryOptions } from "@tanstack/react-query";',
     'import { createBrowserRouter as createFrameworkBrowserRouter, Outlet as FrameworkOutlet } from "react-router";',
     'import { RouterProvider as FrameworkRouterProvider } from "react-router/dom";',
+    ...(gate
+      ? [
+          `const frameworkSearchRoutes = new Set(${JSON.stringify(searchRoutes)});`,
+        ]
+      : []),
     ...(plans.some(hasFlags)
       ? [
           'import { lazy as lazyFrameworkFlags, Suspense as FrameworkFlagsSuspense } from "react";',
@@ -428,9 +443,14 @@ export const declare = (
     "function FrameworkRouterContent({ createRouter, root: props }) {",
     "  const clients = useFrameworkContext(FrameworkRouterClients);",
     "  const [router] = useFrameworkState(createFrameworkRouter.bind(undefined, props, createRouter, clients));",
+    ...(gate
+      ? [
+          "  const [view] = useFrameworkState(gateFrameworkRouter.bind(undefined, router, frameworkSearchRoutes));",
+        ]
+      : []),
     "  useFrameworkStore(subscribeFrameworkActivity.bind(undefined, router), ignoreFrameworkActivity, ignoreFrameworkActivity);",
     "  useFrameworkStore(subscribeFrameworkFailures.bind(undefined, router), ignoreFrameworkFailures, ignoreFrameworkFailures);",
-    "  return createFrameworkElement(FrameworkRouterProvider, { router });",
+    `  return createFrameworkElement(FrameworkRouterProvider, { router${gate ? ": view" : ""} });`,
     "}",
     "export function FrameworkRoot(props) {",
     "  return createFrameworkElement(FrameworkRouter, { createRouter: createFrameworkBrowser, root: props });",
@@ -477,3 +497,9 @@ export const hasParent = (plans: Planned[], plan: Planned) =>
   isGuarded(plan) && plans.find(isNested.bind(undefined, plan))?.split;
 
 export const hasFlags = ({ flags }: Planned) => flags;
+
+export const hasSearch = ({ search }: Planned) => search;
+
+export const skipsSearch = ({ search }: Planned) => !search;
+
+export const folderOf = ({ route: { folder } }: Planned) => folder;

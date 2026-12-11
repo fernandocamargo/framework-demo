@@ -32,7 +32,8 @@ export default () => css`
     --ok: #176b2f;
     --ok-soft: oklch(0.93 0.04 150);
 
-    --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --sans:
+      "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
     --heading: var(--sans);
     --mono:
       "IBM Plex Mono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo,

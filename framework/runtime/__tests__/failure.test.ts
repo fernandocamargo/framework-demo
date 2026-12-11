@@ -193,6 +193,7 @@ export const parentRoute: Planned = {
     name: "parent",
     owner: "components/app",
   },
+  search: false,
   split: true,
 };
 
@@ -208,6 +209,7 @@ export const childRoute: Planned = {
     name: ":id",
     owner: "components/parent",
   },
+  search: false,
   split: true,
 };
 

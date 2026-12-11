@@ -38,7 +38,11 @@ export const encode = (
     { escapeFormulae: /^\s*[=+\-@\t\r\n＝＋－＠]/u, quotes: true },
   );
 
-export const save = (
+export const delay = (resolve: () => void) => setTimeout(resolve, 0);
+
+export const waitTick = () => new Promise<void>(delay);
+
+export const save = async (
   date: string,
   fields: string[],
   rows: readonly Row[],
@@ -58,8 +62,10 @@ export const save = (
 
   try {
     link.click();
+    link.remove();
+    await waitTick();
   } finally {
     link.remove();
-    setTimeout(URL.revokeObjectURL.bind(URL, url), 0);
+    URL.revokeObjectURL(url);
   }
 };

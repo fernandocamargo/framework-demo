@@ -1,5 +1,3 @@
-import { Button } from "react-aria-components";
-
 export default ({ className, message, onRetry, retryLabel, title }) => (
   <div
     className={className}
@@ -15,7 +13,9 @@ export default ({ className, message, onRetry, retryLabel, title }) => (
     <p itemProp="error">{message}</p>
     <menu>
       <li>
-        <Button onPress={onRetry}>{retryLabel}</Button>
+        <button className="react-aria-Button" onClick={onRetry} type="button">
+          {retryLabel}
+        </button>
       </li>
     </menu>
   </div>

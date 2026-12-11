@@ -1,15 +1,17 @@
-import { UNSTABLE_ToastRegion as ToastRegion } from "react-aria-components";
-import { UNSAFE_PortalProvider as PortalProvider } from "react-aria/PortalProvider";
+import { lazy } from "react";
 
 import { find } from "@/helpers/portal";
-import { toasts } from "framework";
+import { ToastOutlet } from "framework";
 
-import { render } from "./helpers/notifications";
+import { loadNotification } from "./helpers/queue";
+
+export const Notification = lazy(loadNotification);
 
 export default ({ className, i18n: { title } }) => (
-  <PortalProvider getContainer={find}>
-    <ToastRegion className={className} aria-label={title} queue={toasts}>
-      {render}
-    </ToastRegion>
-  </PortalProvider>
+  <ToastOutlet
+    className={className}
+    title={title}
+    getContainer={find}
+    notification={Notification}
+  />
 );

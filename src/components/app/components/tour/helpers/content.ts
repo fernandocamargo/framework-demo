@@ -1,6 +1,5 @@
 import { createElement, Fragment, Suspense } from "react";
 import type { ComponentType } from "react";
-import { DisclosurePanel } from "react-aria-components";
 import type { DisclosureRenderProps } from "react-aria-components";
 
 import Launcher from "@/components/app/components/tour/components/launcher";
@@ -16,20 +15,20 @@ export const render = (
     shortcut,
   }: { label: string; loading: string; shortcut: string },
   Panel: ComponentType<Props>,
-  { isExpanded, state }: DisclosureRenderProps,
+  { isExpanded, state }: Pick<DisclosureRenderProps, "isExpanded" | "state">,
 ) =>
   createElement(
     Fragment,
     null,
     createElement(Launcher, { disclosure: state, label, shortcut }),
-    createElement(
-      DisclosurePanel,
-      null,
-      isExpanded &&
+    isExpanded &&
+      createElement(
+        "div",
+        null,
         createElement(
           Suspense,
           { fallback: createElement("p", { role: "status" }, loading) },
           createElement(Panel, { close: close.bind(undefined, state) }),
         ),
-    ),
+      ),
   );

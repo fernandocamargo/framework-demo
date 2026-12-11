@@ -1,9 +1,12 @@
-import { Button } from "react-aria-components";
-
 export default ({ className, handlers: { select }, label, pressed }) => (
   <li className={className}>
-    <Button aria-pressed={pressed} onPress={select}>
+    <button
+      aria-pressed={pressed}
+      className="react-aria-Button"
+      onClick={select}
+      type="button"
+    >
       {label}
-    </Button>
+    </button>
   </li>
 );

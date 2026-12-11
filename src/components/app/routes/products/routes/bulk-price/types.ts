@@ -1,6 +1,6 @@
 import type schema from "@/components/app/routes/products/routes/bulk-price/forms/change/schema";
 import type { Listed } from "@/services/products/types";
-import type { Field } from "framework";
+import type { Field, Intl, Message } from "framework";
 
 import type { diagnose } from "./rule";
 
@@ -45,3 +45,49 @@ export type Form = Field<
 >["form"];
 
 export type Values = Rule & { category: string; selected: readonly string[] };
+
+export type StepItem = {
+  current: boolean;
+  label: string;
+  step: number;
+};
+
+export type StepsProps = {
+  items: readonly StepItem[];
+  step: Message<"components/app/routes/products/routes/bulk-price/step">;
+};
+
+export type PreviewSectionProps = {
+  after: string;
+  allowed: boolean;
+  apply: () => void;
+  applyKey: string;
+  applyLabel: Message<"components/app/routes/products/routes/bulk-price/preview/apply">;
+  back: () => void;
+  backLabel: string;
+  confirmingLargeChange: boolean;
+  formatNumber: Intl["formatNumber"];
+  now: string;
+  over: Message<"components/app/routes/products/routes/bulk-price/limits/over">;
+  overLimit: boolean;
+  preview: Listed[];
+  priceChange: null | number;
+  product: string;
+  ruleText: Message<"components/app/routes/products/routes/bulk-price/rule/text">;
+  values: Values;
+};
+
+export type ExecutionSectionProps = {
+  allowed: boolean;
+  applying: boolean;
+  close: () => void;
+  done: string;
+  formatNumber: Intl["formatNumber"];
+  progressLabel: string;
+  queued: number;
+  results: Result[];
+  retryFailed: () => void;
+  retryFailedLabel: Message<"components/app/routes/products/routes/bulk-price/retryFailed">;
+  summary: boolean;
+  summaryLabel: Message<"components/app/routes/products/routes/bulk-price/summary">;
+};

@@ -21,8 +21,19 @@ import type {
   Values,
 } from "./types.ts";
 
-export const messageAst = (message: Message) =>
-  Array.isArray(message) ? message : parse(message);
+export const PLAIN_ICU_SYNTAX = /[{'<#]/;
+
+export const isPlainMessage = (message: string) =>
+  !PLAIN_ICU_SYNTAX.test(message);
+
+export const messageAst = (message: Message): MessageFormatElement[] =>
+  Array.isArray(message)
+    ? message
+    : message.length === 0
+      ? []
+      : isPlainMessage(message)
+        ? [{ type: 0, value: message }]
+        : parse(message);
 
 export const format = (intl: Intl, message: MessageFormatter, values: never) =>
   message(values, intl);

@@ -102,7 +102,12 @@ export async function verifyDownload() {
     .spyOn(HTMLAnchorElement.prototype, "click")
     .mockImplementation(inspect);
 
-  save("2026-10-16", fields, mocks.typical.rows, await import("papaparse"));
+  const saving = save(
+    "2026-10-16",
+    fields,
+    mocks.typical.rows,
+    await import("papaparse"),
+  );
 
   expect(click).toHaveBeenCalledOnce();
   expect(createObjectURL).toHaveBeenCalledOnce();
@@ -111,7 +116,8 @@ export async function verifyDownload() {
   );
   expect(document.querySelector("a[download]")).toBeNull();
   expect(revokeObjectURL).not.toHaveBeenCalled();
-  vi.runAllTimers();
+  await vi.runAllTimersAsync();
+  await saving;
   expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith("blob:report");
 }
 

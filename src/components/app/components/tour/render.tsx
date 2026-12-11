@@ -1,5 +1,6 @@
 import { lazy } from "react";
-import { Disclosure } from "react-aria-components";
+
+import { Disclosure } from "framework";
 
 import { render } from "./helpers/content";
 import load from "./helpers/panel";

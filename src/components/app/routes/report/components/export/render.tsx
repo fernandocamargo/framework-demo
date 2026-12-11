@@ -1,19 +1,18 @@
-import { Button } from "react-aria-components";
-
 export default ({
   handlers: { download },
   i18n: { label },
   pending: { download: downloading },
   rows: { length },
 }) => (
-  <Button
+  <button
     aria-busy={downloading}
+    aria-disabled={downloading ? "true" : undefined}
     className=""
-    isDisabled={!length}
-    isPending={downloading}
-    onPress={download}
+    data-pending={downloading ? "true" : undefined}
+    disabled={!length}
+    onClick={downloading ? undefined : download}
     type="button"
   >
     {label}
-  </Button>
+  </button>
 );

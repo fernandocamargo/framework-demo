@@ -1,7 +1,7 @@
 import type { Schema } from "effect";
 import { Predicate } from "effect";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { createElement, isValidElement, useSyncExternalStore } from "react";
+import type { ComponentPropsWithoutRef } from "react";
+import { createElement, useSyncExternalStore } from "react";
 import type {
   FieldPath,
   FieldValues,
@@ -10,7 +10,10 @@ import type {
 } from "react-hook-form";
 import { useForm } from "react-hook-form";
 
-import type { Control, Field, FieldMessages, NativeChange } from "./types.ts";
+import { clear } from "./field-error.ts";
+import type { Control, Field, NativeChange } from "./types.ts";
+
+export { clear, FieldError, isMessages, select } from "./field-error.ts";
 
 export type {
   Control,
@@ -124,43 +127,11 @@ export const read = <Input extends FieldValues, Output>(
   return error ? (error.message ?? error.type) : undefined;
 };
 
-export const clear = () => undefined;
-
-export const FieldError = <Input extends FieldValues, Output>({
-  children,
-  field: { id, read, subscribe },
-}: {
-  children: FieldMessages | ReactNode;
-  field: Field<Input, FieldPath<Input>, Output>;
-}) => {
-  const issue = useSyncExternalStore(subscribe, read, clear);
-
-  return issue !== undefined
-    ? createElement("span", { id }, select(children, issue))
-    : null;
-};
-
 /** Evaluates defaults against the folder's inputs before React Hook Form retains them. */
 export const initialize = <Inputs, Values extends FieldValues>(
   defaults: ((inputs: Inputs) => Values) | Values,
   inputs: Inputs,
 ): Values => (typeof defaults === "function" ? defaults(inputs) : defaults);
-
-/** The resolver preserves the schema's message annotation as the issue key. */
-export const isMessages = (
-  messages: FieldMessages | ReactNode,
-): messages is FieldMessages =>
-  Predicate.hasProperty(messages, "default") && !isValidElement(messages);
-
-export const select = (
-  messages: FieldMessages | ReactNode,
-  issue: string,
-): ReactNode =>
-  isMessages(messages)
-    ? Object.hasOwn(messages, issue)
-      ? (messages[issue] ?? messages.default)
-      : messages.default
-    : messages;
 
 /** Each native binding observes only its own issue. RHF owns the registration ref. */
 export const RenderControl = <Input extends FieldValues, Output>({

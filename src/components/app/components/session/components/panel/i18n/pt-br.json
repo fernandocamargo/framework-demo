@@ -1,0 +1,18 @@
+{
+  "components/app/components/session/components/panel/admin": "Entrar como Emily (administradora)",
+  "components/app/components/session/components/panel/moderator": "Entrar como Olivia (moderadora)",
+  "components/app/components/session/components/panel/user": "Entrar como Avery (usuário)",
+  "components/app/components/session/components/panel/signOut": "Sair",
+  "components/app/components/session/components/panel/cookiesBlocked": "Os cookies de acesso estão indisponíveis. Permita os cookies da API e tente novamente.",
+  "components/app/components/session/components/panel/refused": "O acesso foi recusado. Tente novamente.",
+  "components/app/components/session/components/panel/password": "Senha",
+  "components/app/components/session/components/panel/signIn": "Entrar",
+  "components/app/components/session/components/panel/title": "Entre na sua conta",
+  "components/app/components/session/components/panel/username": "Nome de usuário",
+  "components/app/components/session/components/panel/demos": "Contas de demonstração",
+  "components/app/components/session/components/panel/roles/admin": "administradora",
+  "components/app/components/session/components/panel/roles/moderator": "moderadora",
+  "components/app/components/session/components/panel/roles/user": "usuário",
+  "components/app/components/session/components/panel/problems/username": "Informe seu nome de usuário.",
+  "components/app/components/session/components/panel/problems/password": "Informe sua senha."
+}

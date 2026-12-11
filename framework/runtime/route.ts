@@ -10,11 +10,178 @@ import {
 } from "react-router";
 import type { LoaderFunctionArgs, Location } from "react-router";
 
+import { RAW_ROUTER } from "./constants";
 import { queries } from "./queries";
-import type { SnapshotRouter } from "./types.ts";
+import type {
+  GatedRouter,
+  GatedState,
+  RouterState,
+  RouterSubscribeOptions,
+  RouterSubscriber,
+  SnapshotRouter,
+} from "./types.ts";
+
+export { RAW_ROUTER } from "./constants";
 
 /** The nearest folder's resolved route read. */
 export const RouteData = createContext<unknown>(undefined);
+
+export const unwrapRouter = (
+  router: GatedRouter | undefined,
+): SnapshotRouter | undefined =>
+  router ? (router[RAW_ROUTER] ?? router) : undefined;
+
+export const sameEntries = <Value>(
+  left: null | Record<string, Value> | undefined,
+  right: null | Record<string, Value> | undefined,
+): boolean => {
+  if (Object.is(left, right)) return true;
+
+  if (!left || !right) return false;
+
+  for (const key of Object.keys(left)) {
+    if (!Object.is(left[key], right[key])) return false;
+  }
+
+  for (const key of Object.keys(right)) {
+    if (!Object.is(left[key], right[key])) return false;
+  }
+
+  return true;
+};
+
+export const sameMatches = (
+  left: RouterState["matches"],
+  right: RouterState["matches"],
+): boolean => {
+  if (left.length !== right.length) return false;
+
+  for (let index = 0; index < left.length; index += 1) {
+    const previous = left[index];
+    const next = right[index];
+
+    if (
+      !previous ||
+      !next ||
+      previous.route.id !== next.route.id ||
+      previous.pathname !== next.pathname ||
+      !sameEntries(previous.params, next.params)
+    )
+      return false;
+  }
+
+  return true;
+};
+
+export const readsSearch = (
+  searchRoutes: ReadonlySet<string>,
+  match: RouterState["matches"][number],
+) => searchRoutes.has(match.route.id);
+
+export const isSearchOnlyNoop = (
+  previous: RouterState,
+  next: RouterState,
+  searchRoutes: ReadonlySet<string>,
+  deletedFetchers?: readonly string[],
+): boolean =>
+  previous.initialized &&
+  next.initialized &&
+  !previous.errors &&
+  !next.errors &&
+  previous.navigation.state === "idle" &&
+  next.navigation.state === "idle" &&
+  previous.revalidation === "idle" &&
+  next.revalidation === "idle" &&
+  previous.fetchers.size === 0 &&
+  next.fetchers.size === 0 &&
+  !deletedFetchers?.length &&
+  previous.location.pathname === next.location.pathname &&
+  previous.location.hash === next.location.hash &&
+  Object.is(previous.location.state, next.location.state) &&
+  sameMatches(previous.matches, next.matches) &&
+  sameEntries(previous.loaderData, next.loaderData) &&
+  sameEntries(previous.actionData, next.actionData) &&
+  !next.matches.some(readsSearch.bind(undefined, searchRoutes));
+
+export const readDelivered = (
+  router: SnapshotRouter,
+  state: GatedState,
+  searchRoutes: ReadonlySet<string>,
+) => {
+  const current = router.state;
+
+  if (
+    current !== state.delivered &&
+    !isSearchOnlyNoop(state.delivered, current, searchRoutes)
+  )
+    state.delivered = current;
+
+  return state.delivered;
+};
+
+export const deliver = (
+  state: GatedState,
+  searchRoutes: ReadonlySet<string>,
+  listener: RouterSubscriber,
+  next: RouterState,
+  options: RouterSubscribeOptions,
+) => {
+  if (
+    isSearchOnlyNoop(
+      state.delivered,
+      next,
+      searchRoutes,
+      options.deletedFetchers,
+    )
+  )
+    return;
+
+  state.delivered = next;
+  listener(next, options);
+};
+
+export const subscribeGated = (
+  router: SnapshotRouter,
+  state: GatedState,
+  searchRoutes: ReadonlySet<string>,
+  listener: RouterSubscriber,
+) => router.subscribe(deliver.bind(undefined, state, searchRoutes, listener));
+
+/**
+ * Gates RouterProvider notifications when a navigation only changes the URL search string
+ * on routes whose compiled layers never read search or location.
+ */
+export const gateRouter = (
+  router: SnapshotRouter,
+  searchRoutes: ReadonlySet<string>,
+): GatedRouter => {
+  const state: GatedState = { delivered: router.state };
+  const subscribe = subscribeGated.bind(undefined, router, state, searchRoutes);
+
+  return {
+    ...router,
+    get basename() {
+      return router.basename;
+    },
+    get future() {
+      return router.future;
+    },
+    get manifest() {
+      return router.manifest;
+    },
+    [RAW_ROUTER]: router,
+    get routes() {
+      return router.routes;
+    },
+    get state() {
+      return readDelivered(router, state, searchRoutes);
+    },
+    subscribe,
+    get window() {
+      return router.window;
+    },
+  };
+};
 
 /**
  * A failed route import or a departure releases the navigation's critical reads. The loader
@@ -76,7 +243,7 @@ export const useFailure = (_folder?: string) => {
     error,
     resetErrorBoundary: retry.bind(
       undefined,
-      context?.router,
+      unwrapRouter(context?.router),
       location,
       navigate,
       reset,

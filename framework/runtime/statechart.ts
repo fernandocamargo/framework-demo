@@ -61,6 +61,7 @@ import {
 import { note, report as notify } from "./errors";
 import { observe } from "./observe";
 import { queries } from "./queries";
+import { unwrapRouter } from "./route";
 import { navigate, sanitize } from "./snapshot";
 import type {
   Action,
@@ -455,11 +456,16 @@ export function useStatechart<Context, Props, Services, View = Context>(
   props: Props,
 ) {
   const route = useContext(UNSAFE_DataRouterContext);
+  const router = unwrapRouter(route?.router);
   const { showBoundary } = useErrorBoundary();
 
-  const [built] = useState(
-    (build<Context, Props, Services, View>).bind(undefined, chart, props),
+  const start = (build<Context, Props, Services, View>).bind(
+    undefined,
+    chart,
+    props,
   );
+
+  const [built] = useState(start);
 
   // Saving runs outside rendering, so a refused write reaches the error layer through the library's
   // own `showBoundary`.
@@ -469,7 +475,7 @@ export function useStatechart<Context, Props, Services, View = Context>(
     built.machine,
     {
       input: props,
-      inspect: inspect.bind(undefined, chart.id, route?.router),
+      inspect: inspect.bind(undefined, chart.id, router),
       snapshot: built.snapshot,
     },
     observer,
@@ -480,7 +486,7 @@ export function useStatechart<Context, Props, Services, View = Context>(
   if (failure.status === "error")
     note(failure.error, {
       folder: chart.id,
-      snapshot: capture.bind(undefined, actor, route?.router),
+      snapshot: capture.bind(undefined, actor, router),
       surface: "chart",
     });
 

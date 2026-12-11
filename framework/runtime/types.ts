@@ -18,6 +18,7 @@ import type {
 } from "@tanstack/query-core";
 import type { Schema } from "effect";
 import type { ChangeEvent, ComponentType, ContextType, ReactNode } from "react";
+import type { ToastRegionProps } from "react-aria-components";
 import type { useErrorBoundary } from "react-error-boundary";
 import type {
   FieldPath,
@@ -43,6 +44,7 @@ import type { RouteHooks } from "#framework/shared/route-hooks.ts";
 
 import type { whenIdle } from "./activity";
 import type { Clients as ReactClients } from "./clients";
+import type { RAW_ROUTER } from "./constants";
 import type { persist } from "./session.ts";
 
 export type {
@@ -980,6 +982,52 @@ export type Details = {
 };
 
 export type SnapshotRouter = RouterProviderProps["router"];
+
+export type RouterState = SnapshotRouter["state"];
+
+export type RouterSubscriber = Parameters<SnapshotRouter["subscribe"]>[0];
+
+export type RouterSubscribeOptions = Parameters<RouterSubscriber>[1];
+
+export type GatedState = { delivered: RouterState };
+
+export type GatedRouter = SnapshotRouter & {
+  readonly [RAW_ROUTER]?: SnapshotRouter;
+};
+
+export type IdleState = {
+  busy: boolean;
+  done: boolean;
+  token: number;
+};
+
+export type DisclosureState = {
+  collapse: () => void;
+  expand: () => void;
+  isExpanded: boolean;
+  setExpanded: (isExpanded: boolean) => void;
+  toggle: () => void;
+};
+
+export type DisclosureProps = {
+  children: (props: {
+    isExpanded: boolean;
+    state: DisclosureState;
+  }) => ReactNode;
+  className?: string;
+  onExpandedChange?: (isExpanded: boolean) => void;
+};
+
+export type ToastItem = Parameters<
+  Exclude<ToastRegionProps<Error>["children"], ReactNode>
+>[0];
+
+export type ToastOutletProps = {
+  className: string;
+  getContainer: () => HTMLElement | null;
+  notification: ComponentType<ToastItem>;
+  title: string;
+};
 
 declare module "react" {
   interface InputHTMLAttributes<T> {

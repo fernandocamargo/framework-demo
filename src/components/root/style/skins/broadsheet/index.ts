@@ -3,7 +3,8 @@ import { css } from "framework";
 export default () => css`
   & {
     --glyph-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 20h19L12 3zM12 10v4M12 17.2v.3'/%3E%3C/svg%3E");
-    --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --sans:
+      "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
     --heading: var(--sans);
     --mono:
       ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;

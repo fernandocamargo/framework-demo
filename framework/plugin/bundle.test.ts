@@ -1689,6 +1689,7 @@ export const disableEarlyReads = (code: string, file: string) => {
   const start = code.indexOf("import { use as useFrameworkContext");
   assert.ok(start >= 0);
   const end = code.indexOf("function createFrameworkRouter(", start);
+  const searchRoutes = code.match(/const frameworkSearchRoutes = [^\n]+;/)?.[0];
 
   return (
     code.slice(0, start) +
@@ -1701,6 +1702,12 @@ export const disableEarlyReads = (code: string, file: string) => {
       `import { provide as provideFrameworkContext } from ${JSON.stringify(path.join(path.dirname(runtime), "loader.ts"))};`,
       `import { subscribe as subscribeFrameworkActivity, ignore as ignoreFrameworkActivity } from ${JSON.stringify(path.join(path.dirname(runtime), "activity.ts"))};`,
       `import { subscribe as subscribeFrameworkFailures, ignore as ignoreFrameworkFailures } from ${JSON.stringify(path.join(path.dirname(runtime), "snapshot.ts"))};`,
+      ...(searchRoutes
+        ? [
+            `import { gateRouter as gateFrameworkRouter } from ${JSON.stringify(path.join(path.dirname(runtime), "route.ts"))};`,
+            searchRoutes,
+          ]
+        : []),
       ...plans.map(includePrevious.bind(undefined, plans)),
       `function createFrameworkRoutes(props) { return [{ element: createFrameworkElement(FrameworkProviders, null, createFrameworkElement(FrameworkView, props)), children: [${plans.filter(isTop.bind(undefined, plans)).map(printPrevious.bind(undefined, plans)).join(", ")}] }]; }`,
     ].join("\n") +
@@ -1812,8 +1819,56 @@ export const compressChunk = ({ code }: Rolldown.OutputChunk) =>
 
 export const addBytes = (total: number, size: number) => total + size;
 
-export const maskImportedNames = (code: string) =>
-  code.replaceAll(/(?<=import\{[^}]*)[\w$]+(?= as )/g, "_");
+export const readAlias = (specifier: string) =>
+  / as ([\w$]+)$/.exec(specifier.trim())?.[1];
+
+export const isPresent = (value: string | undefined): value is string =>
+  value !== undefined;
+
+export const firstUse = (body: string, alias: string) => {
+  const index = body.search(new RegExp(`(?<![.\\w$])${alias}(?![\\w$])`));
+
+  return index < 0 ? Number.POSITIVE_INFINITY : index;
+};
+
+export const compareUse = (body: string, left: string, right: string) =>
+  firstUse(body, left) - firstUse(body, right);
+
+export const matchesAt = (aliases: string[], alias: string, index: number) =>
+  aliases[index] === alias;
+
+export const remapAlias = (
+  ordered: string[],
+  aliases: string[],
+  match: string,
+) => aliases[ordered.indexOf(match)] ?? match;
+
+export const maskImportedNames = (code: string) => {
+  const masked = code.replaceAll(/(?<=import\{[^}]*)[\w$]+(?= as )/g, "_");
+  const entryImport = /import\{([^}]+)\}from"\.\/entry\.js";/.exec(masked);
+
+  if (!entryImport?.[1]) return masked;
+
+  const aliases = entryImport[1].split(",").map(readAlias).filter(isPresent);
+
+  if (aliases.length < 2) return masked;
+
+  const splitAt = entryImport.index + entryImport[0].length;
+  const body = masked.slice(splitAt);
+  const ordered = [...aliases].sort(compareUse.bind(undefined, body));
+
+  if (ordered.every(matchesAt.bind(undefined, aliases))) return masked;
+
+  const pattern = new RegExp(
+    `(?<![.\\w$])(?:${aliases.join("|")})(?![\\w$])`,
+    "g",
+  );
+
+  return (
+    masked.slice(0, splitAt) +
+    body.replaceAll(pattern, remapAlias.bind(undefined, ordered, aliases))
+  );
+};
 
 export const measureNavigation = (
   chunks: Rolldown.OutputChunk[],

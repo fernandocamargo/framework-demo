@@ -1,9 +1,15 @@
-import { createElement } from "react";
+import { createElement, Fragment } from "react";
+import { Button } from "react-aria-components";
 
+import Action from "@/components/app/routes/products/routes/bulk-price/components/action";
 import type schema from "@/components/app/routes/products/routes/bulk-price/forms/change/schema";
 import { change } from "@/components/app/routes/products/routes/bulk-price/rule";
 import type {
+  ExecutionSectionProps,
+  PreviewSectionProps,
   Result,
+  StepItem,
+  StepsProps,
   Values,
 } from "@/components/app/routes/products/routes/bulk-price/types";
 import { formatMoney } from "@/components/app/routes/stock/helpers/format";
@@ -68,6 +74,23 @@ export const choose = (items: Listed[], values: Values) =>
 export const exceeds = (limit: null | number, values: Values) =>
   limit !== null && values.percent > limit;
 
+export const statusOf = (
+  allowed: boolean,
+  applying: boolean,
+  choosing: boolean,
+  confirmingLargeChange: boolean,
+  loadingProducts: boolean,
+  previewing: boolean,
+  summary: boolean,
+  close: () => void,
+) => ({
+  busy: loadingProducts || applying,
+  dismiss: allowed || applying ? close : undefined,
+  executing: applying || summary,
+  reviewing: previewing || confirmingLargeChange,
+  selecting: choosing || loadingProducts,
+});
+
 export const count = (results: Result[]) => results.length;
 
 export const countFailures = (results: Result[]) =>
@@ -81,7 +104,160 @@ export const readProblem = (
 export const renderCategories = (categories: Category[]) =>
   categories.map(renderCategory);
 
+export const renderSelections = (
+  items: Listed[],
+  field: Parameters<typeof renderSelection>[0],
+) =>
+  items.length
+    ? createElement(
+        "div",
+        null,
+        items.map(renderSelection.bind(undefined, field)),
+      )
+    : null;
+
 export const describeRule = (
   format: (values: { direction: string; percent: number }) => string,
   values: Values,
 ) => format({ direction: values.direction, percent: values.percent });
+
+export const renderStep = (
+  format: StepsProps["step"],
+  total: number,
+  { current, label, step }: StepItem,
+) =>
+  createElement(
+    "li",
+    {
+      "aria-current": current ? "step" : undefined,
+      "aria-label": format({ count: total, label, step }),
+      key: step,
+    },
+    label,
+  );
+
+export const renderSteps = ({ items, step }: StepsProps) =>
+  createElement(
+    "ol",
+    null,
+    items.map(renderStep.bind(undefined, step, items.length)),
+  );
+
+export const renderPreviewSection = ({
+  after,
+  allowed,
+  apply,
+  applyKey,
+  applyLabel,
+  back,
+  backLabel,
+  confirmingLargeChange,
+  formatNumber,
+  now,
+  over,
+  overLimit,
+  preview,
+  priceChange,
+  product,
+  ruleText,
+  values,
+}: PreviewSectionProps) =>
+  createElement(
+    Fragment,
+    null,
+    createElement(
+      "p",
+      null,
+      createElement("strong", null, describeRule(ruleText, values)),
+    ),
+    createElement(
+      "table",
+      null,
+      createElement(
+        "thead",
+        null,
+        createElement(
+          "tr",
+          null,
+          createElement("th", { scope: "col" }, product),
+          createElement("th", { scope: "col" }, now),
+          createElement("th", { scope: "col" }, after),
+        ),
+      ),
+      !!preview.length &&
+        createElement(
+          "tbody",
+          null,
+          preview.map(renderPreview.bind(undefined, formatNumber, values)),
+        ),
+    ),
+    overLimit &&
+      createElement("p", { role: "note" }, over({ limit: priceChange ?? 0 })),
+    !confirmingLargeChange &&
+      createElement(
+        "footer",
+        null,
+        createElement(Button, { onPress: back }, backLabel),
+        allowed &&
+          createElement(Action, {
+            enabled: !overLimit,
+            label: applyLabel({ count: preview.length }),
+            run: apply,
+            shortcut: applyKey,
+          }),
+      ),
+  );
+
+export const renderExecutionSection = ({
+  allowed,
+  applying,
+  close,
+  done,
+  formatNumber,
+  progressLabel,
+  queued,
+  results,
+  retryFailed,
+  retryFailedLabel,
+  summary,
+  summaryLabel,
+}: ExecutionSectionProps) => {
+  const total = count(results);
+  const failures = countFailures(results);
+
+  return createElement(
+    Fragment,
+    null,
+    applying &&
+      createElement("progress", {
+        "aria-label": progressLabel,
+        max: total + queued,
+        value: total,
+      }),
+    summary &&
+      createElement(
+        "output",
+        null,
+        summaryLabel({ changed: total - failures, failed: failures }),
+      ),
+    !!results.length &&
+      createElement(
+        "ul",
+        null,
+        results.map(renderResult.bind(undefined, formatNumber)),
+      ),
+    summary &&
+      createElement(
+        "footer",
+        null,
+        allowed &&
+          failures > 0 &&
+          createElement(
+            Button,
+            { onPress: retryFailed },
+            retryFailedLabel({ count: failures }),
+          ),
+        createElement(Button, { onPress: close }, done),
+      ),
+  );
+};

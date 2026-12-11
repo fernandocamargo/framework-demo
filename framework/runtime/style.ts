@@ -31,8 +31,10 @@ export const install = ({ path, rules, skin }: Rules) => {
     );
 
   if (skin)
-    for (const previous of document.head.querySelectorAll<HTMLStyleElement>(
-      `style[data-component="${CSS.escape(path)}"][data-skin]`,
+    for (const previous of Array.from(
+      document.head.querySelectorAll<HTMLStyleElement>(
+        `style[data-component="${CSS.escape(path)}"][data-skin]`,
+      ),
     ))
       if (previous !== sheet) previous.media = "not all";
 };

@@ -3,6 +3,7 @@ import type { ErrorBoundaryProps } from "react-error-boundary";
 import { ErrorBoundary } from "react-error-boundary";
 import { UNSAFE_DataRouterContext } from "react-router";
 
+import { unwrapRouter } from "./route";
 import { navigate } from "./snapshot";
 import type { SnapshotRouter as Router } from "./types.ts";
 
@@ -74,14 +75,15 @@ export const Catch = ({
   ...props
 }: ErrorBoundaryProps & { folder?: string }) => {
   const context = useContext(UNSAFE_DataRouterContext);
+  const router = unwrapRouter(context?.router);
 
   const detail = {
     folder,
-    snapshot: context ? navigate.bind(undefined, context.router) : undefined,
+    snapshot: router ? navigate.bind(undefined, router) : undefined,
   };
 
-  return context ? (
-    <Located {...props} {...detail} router={context.router} />
+  return router ? (
+    <Located {...props} {...detail} router={router} />
   ) : (
     <ErrorBoundary {...props} {...detail} />
   );

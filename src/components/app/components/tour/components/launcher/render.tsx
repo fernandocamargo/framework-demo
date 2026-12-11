@@ -1,12 +1,13 @@
-import { Button } from "react-aria-components";
-
-export default ({ className, disclosure: { isExpanded }, label }) => (
-  <Button
+export default ({ className, disclosure: { isExpanded, toggle }, label }) => (
+  <button
     className={`${className} react-aria-Button`}
+    aria-disabled={isExpanded ? "true" : undefined}
+    aria-expanded={isExpanded}
     aria-keyshortcuts="T"
-    isPending={isExpanded}
-    slot="trigger"
+    data-pending={isExpanded ? "true" : undefined}
+    onClick={isExpanded ? undefined : toggle}
+    type="button"
   >
     {label}
-  </Button>
+  </button>
 );

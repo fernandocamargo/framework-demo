@@ -67,10 +67,14 @@ export default () => css`
     color: var(--danger);
   }
   [role="alertdialog"] {
+    position: static;
+    inline-size: auto;
+    margin: 0;
     display: grid;
     gap: var(--space-4);
     padding: var(--space-4);
     border: 1px solid var(--border-strong);
+    color: inherit;
   }
   h2 {
     font-family: var(--sans);

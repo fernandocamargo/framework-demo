@@ -1,15 +1,15 @@
-import { Group } from "react-aria-components";
-
 import Export from "@/components/app/routes/report/components/export";
 import { read } from "@/components/app/routes/report/components/export/helpers";
 import Trades from "@/components/app/routes/report/components/trades";
 
 import {
+  createColumn,
   createFigure,
   createLocation,
   createMetadata,
   createMove,
   createQuote,
+  createTableGroup,
 } from "./helpers/rows";
 
 export default ({
@@ -80,23 +80,17 @@ export default ({
       )}
       <Trades />
       {asOf && !!rows.length && <Export date={asOf} rows={rows.map(read)} />}
-      {!!rows.length && (
-        <Group aria-label={caption} tabIndex={0}>
+      {!!rows.length &&
+        createTableGroup(
+          caption,
           <table>
             <caption>{caption}</caption>
             <thead>
-              <tr>
-                <th scope="col">{currency}</th>
-                <th scope="col">{rate}</th>
-                <th scope="col">{change}</th>
-                <th scope="col">{low}</th>
-                <th scope="col">{high}</th>
-              </tr>
+              <tr>{[currency, rate, change, low, high].map(createColumn)}</tr>
             </thead>
             <tbody>{rows.map(createQuote.bind(undefined, range))}</tbody>
-          </table>
-        </Group>
-      )}
+          </table>,
+        )}
       {!!locations.length && (
         <details className="places">
           <summary>{title}</summary>

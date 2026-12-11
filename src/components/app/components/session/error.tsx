@@ -30,7 +30,7 @@ export default ({
           </button>
         </header>
       )}
-      <p>{message}</p>
+      <p className="message">{message}</p>
     </div>
   </section>
 );

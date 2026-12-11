@@ -360,6 +360,7 @@ export type RoutePlanned = {
   reads: string[];
   render: null | string;
   route: ScannedRoute;
+  search: boolean;
   split: boolean;
 };
 

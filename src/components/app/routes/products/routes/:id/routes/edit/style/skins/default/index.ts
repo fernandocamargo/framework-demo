@@ -62,6 +62,8 @@ export default () => css`
   form > [role="alertdialog"] {
     position: sticky;
     inset-block-end: 0;
+    inline-size: auto;
+    margin: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
@@ -70,6 +72,7 @@ export default () => css`
     border: 0;
     border-block-start: 1px solid var(--line);
     background: var(--paper);
+    color: inherit;
     box-shadow: none;
     > h3 {
       grid-area: 1 / 1;

@@ -6,6 +6,7 @@ import * as XStateReact from "@xstate/react";
 import compiler from "babel-plugin-react-compiler";
 import { Predicate, Schema } from "effect";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -237,9 +238,16 @@ function compile(
   ]);
 
   const require = (importer: string, sourceId: string) => {
-    const resolved = sourceId.startsWith(".")
+    const candidate = sourceId.startsWith(".")
       ? path.resolve(path.dirname(importer), sourceId)
       : sourceId;
+
+    const resolved =
+      existsSync(candidate) || !sourceId.startsWith(".")
+        ? candidate
+        : existsSync(`${candidate}.ts`)
+          ? `${candidate}.ts`
+          : candidate;
 
     const id = folders.isComponentFolder(path.join(cwd, "src"), resolved)
       ? (folders.findLayer(resolved, "render") ?? resolved)
@@ -3182,7 +3190,10 @@ export async function verifySessionForm() {
     .fn<(values: { password: string; username: string }) => Promise<void>>()
     .mockReturnValue(writing.promise);
 
-  const session = path.resolve("src/components/app/components/session");
+  const session = path.resolve(
+    "src/components/app/components/session/components/panel",
+  );
+
   const source = readFileSync(path.join(session, "render.tsx"), "utf8");
 
   const Folder = compile(
@@ -3202,14 +3213,18 @@ export async function verifySessionForm() {
       ),
       "handlers.ts":
         'import spies from "test:spies"; export const submit = ({ forms: { signIn: { submit } } }) => submit(spies.services.submitted); export const signIn = () => () => undefined; export const signOut = () => () => undefined;',
+      "helpers/prevent.ts": readFileSync(
+        path.join(session, "helpers/prevent.ts"),
+        "utf8",
+      ),
       "i18n.ts": readFileSync(path.join(session, "i18n.ts"), "utf8"),
       "props.ts":
         'export default ({ label }) => ({ image: "", name: "", signedIn: label === "signed" });',
       "render.tsx":
         'import spies from "test:spies";\n' +
         source.replace(
-          "  const problem =",
-          "  spies.services.rendered();\n  const problem =",
+          "  const { busy,",
+          "  spies.services.rendered();\n  const { busy,",
         ),
     },
     { rendered, submitted },

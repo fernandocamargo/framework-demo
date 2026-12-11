@@ -1,6 +1,3 @@
-import ky, { isHTTPError } from "ky";
-import type { AfterResponseHook, Hooks, KyInstance } from "ky";
-
 import {
   read as readLab,
   record,
@@ -8,8 +5,14 @@ import {
 } from "@/store/slices/lab/helpers/session";
 
 import { RETRIES } from "./constants.ts";
-import { prepare, receive, reject, retry } from "./lab";
-import type { RequestOptions, Wire } from "./types.ts";
+import { prepare, receive, reject } from "./lab";
+import type {
+  Attempt,
+  RequestOptions,
+  Transport,
+  WaitState,
+  Wire,
+} from "./types.ts";
 
 export class HttpError extends Error {
   override name = "HttpError";
@@ -34,18 +37,6 @@ export const refuseMalformed = (
   method = "GET",
 ): never => {
   throw new HttpError(status, `Malformed response for ${method} ${path}.`);
-};
-
-export const refuse = (error: Error): never => {
-  if (isHTTPError(error))
-    throw new HttpError(
-      error.response.status,
-      hasMessage(error.data)
-        ? error.data.message
-        : `The server answered ${error.response.status}.`,
-    );
-
-  throw error;
 };
 
 export const ignore = () => undefined;
@@ -90,60 +81,204 @@ export const wait = (backoff: number, attempt: number) =>
 export const scatter = (random: () => number, delay: number) =>
   delay * (0.5 + random() / 2);
 
-export const refresh = async (
-  baseUrl: string,
-  wire: Wire,
-  lab: boolean,
-  random: () => number,
-  { options, request, response }: Parameters<AfterResponseHook>[0],
-) => {
-  if (
-    response.status !== 401 ||
-    /\/auth\/(login|refresh)$/.test(new URL(request.url).pathname)
-  )
-    return;
+export const isRetryableStatus = (status: number) =>
+  status === 429 || (status >= 500 && status <= 599);
 
-  if (lab) record("refresh", "refreshing the access token");
+export const parseRetryAfter = (header: null | string) => {
+  if (!header) return undefined;
 
-  const refreshed = await ky.post(`${baseUrl}/auth/refresh`, {
-    credentials: "include",
-    fetch: send.bind(undefined, wire),
-    hooks: configure(baseUrl, wire, lab, false, random),
-    json: lab ? { expiresInMins: readLab().settings.tokenMinutes } : {},
-    retry: 0,
-    signal: request.signal,
-    throwHttpErrors: false,
-  });
+  const trimmed = header.trim();
 
-  if (!refreshed.ok) return response;
+  if (/^\d+(?:\.\d+)?$/.test(trimmed)) return Number(trimmed) * 1000;
 
-  if (lab) restore();
+  const timestamp = Date.parse(trimmed);
 
-  return ky(request, {
-    ...options,
-    fetch: send.bind(undefined, wire),
-    hooks: configure(baseUrl, wire, lab, false, random),
-    retry: 0,
-  });
+  return Number.isNaN(timestamp)
+    ? undefined
+    : Math.max(0, timestamp - Date.now());
 };
 
-export const configure = (
-  baseUrl: string,
-  wire: Wire,
-  lab: boolean,
-  authenticate: boolean,
+export const retryDelay = (
+  backoff: number,
   random: () => number,
-): Hooks => ({
-  afterResponse: [
-    ...(lab ? [receive] : []),
-    ...(authenticate
-      ? [refresh.bind(undefined, baseUrl, wire, lab, random)]
-      : []),
-  ],
-  beforeError: lab ? [reject] : [],
-  beforeRequest: lab ? [prepare.bind(undefined, baseUrl, random)] : [],
-  beforeRetry: lab ? [retry.bind(undefined, baseUrl, random)] : [],
-});
+  attempt: number,
+  response?: Response,
+) => {
+  const after = parseRetryAfter(response?.headers.get("retry-after") ?? null);
+
+  return after === undefined ? scatter(random, wait(backoff, attempt)) : after;
+};
+
+export const toAbortError = (signal?: AbortSignal) => {
+  if (signal?.reason instanceof Error) return signal.reason;
+
+  return new DOMException("The operation was aborted.", "AbortError");
+};
+
+export const cancelWait = (
+  state: WaitState,
+  signal: AbortSignal,
+  fail: (reason: Error) => void,
+) => {
+  if (state.timer !== undefined) clearTimeout(state.timer);
+  fail(toAbortError(signal));
+};
+
+export const finishWait = (
+  state: WaitState,
+  signal: AbortSignal | undefined,
+  done: () => void,
+) => {
+  if (signal && state.onAbort)
+    signal.removeEventListener("abort", state.onAbort);
+  done();
+};
+
+export const scheduleWait = (
+  delay: number,
+  signal: AbortSignal | undefined,
+  done: () => void,
+  fail: (reason: Error) => void,
+) => {
+  const state: WaitState = {};
+
+  state.timer = setTimeout(
+    finishWait.bind(undefined, state, signal, done),
+    delay,
+  );
+
+  if (signal) {
+    state.onAbort = cancelWait.bind(undefined, state, signal, fail);
+    signal.addEventListener("abort", state.onAbort, { once: true });
+  }
+};
+
+export const pause = (delay: number, signal?: AbortSignal) => {
+  if (signal?.aborted) return Promise.reject(toAbortError(signal));
+
+  if (delay <= 0) return Promise.resolve();
+
+  return new Promise<void>(scheduleWait.bind(undefined, delay, signal));
+};
+
+export const buildRequest = (transport: Transport, attempt: Attempt) =>
+  transport.lab
+    ? prepare(transport.baseUrl, transport.random, attempt)
+    : new Request(attempt.address, {
+        body: attempt.body,
+        credentials: attempt.credentials,
+        headers: attempt.headers,
+        method: attempt.method,
+        signal: attempt.signal,
+      });
+
+export const toHttpError = async (response: Response) => {
+  const data: unknown = await response.json().catch(ignore);
+
+  return new HttpError(
+    response.status,
+    hasMessage(data) ? data.message : `The server answered ${response.status}.`,
+  );
+};
+
+export const isAbort = (error: Error, signal?: AbortSignal) =>
+  Boolean(signal?.aborted || error.name === "AbortError");
+
+export const performRefresh = async (
+  transport: Transport,
+  signal?: AbortSignal,
+) => {
+  const request = buildRequest(transport, {
+    address: `${transport.baseUrl}/auth/refresh`,
+    body: JSON.stringify(
+      transport.lab ? { expiresInMins: readLab().settings.tokenMinutes } : {},
+    ),
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    method: "POST",
+    retryCount: 0,
+    signal,
+  });
+
+  const response = await send(transport.wire, request);
+
+  if (transport.lab) receive(request, response);
+
+  return response;
+};
+
+export const execute = async (
+  transport: Transport,
+  attempt: Attempt,
+  allowRetry: boolean,
+  allowAuthenticate: boolean,
+): Promise<Response> => {
+  const maxRetries = allowRetry && attempt.method === "GET" ? RETRIES : 0;
+
+  for (let retryCount = 0; ; retryCount += 1) {
+    if (attempt.signal?.aborted) throw toAbortError(attempt.signal);
+
+    const request = buildRequest(transport, { ...attempt, retryCount });
+    let response: Response;
+
+    try {
+      response = await send(transport.wire, request);
+    } catch (cause) {
+      const error = cause instanceof Error ? cause : new Error(String(cause));
+
+      if (retryCount < maxRetries && !isAbort(error, attempt.signal)) {
+        await pause(
+          retryDelay(transport.backoff, transport.random, retryCount + 1),
+          attempt.signal,
+        );
+        continue;
+      }
+
+      if (transport.lab) reject(request, error);
+
+      throw error;
+    }
+
+    if (transport.lab) receive(request, response);
+
+    if (
+      response.status === 401 &&
+      allowAuthenticate &&
+      !/\/auth\/(login|refresh)$/.test(new URL(request.url).pathname)
+    ) {
+      if (transport.lab) record("refresh", "refreshing the access token");
+
+      const refreshed = await performRefresh(transport, attempt.signal);
+
+      if (refreshed.ok) {
+        if (transport.lab) restore();
+
+        return execute(transport, attempt, false, false);
+      }
+    }
+
+    if (response.ok) return response;
+
+    if (retryCount < maxRetries && isRetryableStatus(response.status)) {
+      await pause(
+        retryDelay(
+          transport.backoff,
+          transport.random,
+          retryCount + 1,
+          response,
+        ),
+        attempt.signal,
+      );
+      continue;
+    }
+
+    const error = await toHttpError(response);
+
+    if (transport.lab) reject(request, error);
+
+    throw error;
+  }
+};
 
 export const locate = (
   baseUrl: string,
@@ -157,7 +292,7 @@ export const locate = (
       url.searchParams.set(key, String(value));
   }
 
-  return url;
+  return url.toString();
 };
 
 export const read = async <Value>(
@@ -179,22 +314,36 @@ export const read = async <Value>(
   return body;
 };
 
+export const credentialsOf = (authenticate: boolean): RequestCredentials =>
+  authenticate ? "include" : "same-origin";
+
 export const get =
-  (client: KyInstance, baseUrl: string) =>
+  (transport: Transport) =>
   async <Value>(
     path: string,
     accepts: (body: unknown) => body is Value,
     { query, signal }: RequestOptions = {},
   ) =>
     read(
-      await client.get(locate(baseUrl, path, query), { signal }).catch(refuse),
+      await execute(
+        transport,
+        {
+          address: locate(transport.baseUrl, path, query),
+          credentials: credentialsOf(transport.authenticate),
+          method: "GET",
+          retryCount: 0,
+          signal,
+        },
+        true,
+        transport.authenticate,
+      ),
       path,
       "GET",
       accepts,
     );
 
 export const patch =
-  (client: KyInstance, baseUrl: string) =>
+  (transport: Transport) =>
   async <Value, Body>(
     path: string,
     changes: Body,
@@ -202,23 +351,45 @@ export const patch =
     { signal }: RequestOptions = {},
   ) =>
     read(
-      await client
-        .patch(baseUrl + path, { json: changes, signal })
-        .catch(refuse),
+      await execute(
+        transport,
+        {
+          address: transport.baseUrl + path,
+          body: JSON.stringify(changes),
+          credentials: credentialsOf(transport.authenticate),
+          headers: { "content-type": "application/json" },
+          method: "PATCH",
+          retryCount: 0,
+          signal,
+        },
+        false,
+        transport.authenticate,
+      ),
       path,
       "PATCH",
       accepts,
     );
 
 export const remove =
-  (client: KyInstance, baseUrl: string) =>
+  (transport: Transport) =>
   async <Value>(
     path: string,
     accepts: (body: unknown) => body is Value,
     { signal }: RequestOptions = {},
   ) =>
     read(
-      await client.delete(baseUrl + path, { signal }).catch(refuse),
+      await execute(
+        transport,
+        {
+          address: transport.baseUrl + path,
+          credentials: credentialsOf(transport.authenticate),
+          method: "DELETE",
+          retryCount: 0,
+          signal,
+        },
+        false,
+        transport.authenticate,
+      ),
       path,
       "DELETE",
       accepts,
@@ -226,12 +397,23 @@ export const remove =
 
 // Login and refresh responses can contain tokens. Only the browser consumes their cookies.
 export const post = async <Body>(
-  client: KyInstance,
-  baseUrl: string,
+  transport: Transport,
   path: string,
   body: Body,
 ) => {
-  await client.post(baseUrl + path, { json: body }).catch(refuse);
+  await execute(
+    transport,
+    {
+      address: transport.baseUrl + path,
+      body: JSON.stringify(body),
+      credentials: credentialsOf(transport.authenticate),
+      headers: { "content-type": "application/json" },
+      method: "POST",
+      retryCount: 0,
+    },
+    false,
+    transport.authenticate,
+  );
 };
 
 export const createHttp = ({
@@ -249,29 +431,19 @@ export const createHttp = ({
   random?: () => number;
   wire: Wire;
 }) => {
-  const statuses = [429, ...Array.from({ length: 100 }, addStatus)];
-
-  const client = ky.create({
-    credentials: authenticate ? "include" : "same-origin",
-    fetch: send.bind(undefined, wire),
-    hooks: configure(baseUrl, wire, lab, authenticate, random),
-    retry: {
-      afterStatusCodes: statuses,
-      delay: wait.bind(undefined, backoff),
-      jitter: scatter.bind(undefined, random),
-      limit: RETRIES,
-      methods: ["get"],
-      statusCodes: statuses,
-    },
-    timeout: false,
-  });
+  const transport: Transport = {
+    authenticate,
+    backoff,
+    baseUrl,
+    lab,
+    random,
+    wire,
+  };
 
   return {
-    delete: remove(client, baseUrl),
-    get: get(client, baseUrl),
-    patch: patch(client, baseUrl),
-    post: post.bind(undefined, client, baseUrl),
+    delete: remove(transport),
+    get: get(transport),
+    patch: patch(transport),
+    post: post.bind(undefined, transport),
   };
 };
-
-export const addStatus = (_: undefined, index: number) => 500 + index;

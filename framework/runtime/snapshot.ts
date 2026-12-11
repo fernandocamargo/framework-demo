@@ -20,10 +20,9 @@ export const omit = <Value>(key: string, value: Value) => {
 };
 
 export const sanitize = async <Value>(value: Value) => {
-  const { formatJson } = await import("effect/Formatter");
-  const { decodeUnknownSync, JsonObject } = await import("effect/Schema");
+  const { sanitizeWith } = await import("./snapshot-sanitize");
 
-  return decodeUnknownSync(JsonObject)(JSON.parse(formatJson(value), omit));
+  return sanitizeWith(value, omit);
 };
 
 export const describe = ({ queryKey, state: { error, status } }: Query) => ({

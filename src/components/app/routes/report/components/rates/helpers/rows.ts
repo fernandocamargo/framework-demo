@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createElement } from "react";
 
 import Quote from "@/components/app/routes/report/components/quote";
@@ -42,7 +43,22 @@ export const createMove = ({ code, text, value }: Report["moves"][number]) =>
     createElement("data", { value }, text),
   );
 
+export const createColumn = (label: string, index: number) =>
+  createElement("th", { key: index, scope: "col" }, label);
+
 export const createMetadata = (
   labels: Record<Figure["key"], string>,
   { key, text }: Figure,
 ) => createElement("span", { key }, ` · ${labels[key]} ${text}`);
+
+export const createTableGroup = (label: string, content: ReactNode) =>
+  createElement(
+    "figure",
+    {
+      "aria-label": label,
+      className: "react-aria-Group",
+      role: "group",
+      tabIndex: 0,
+    },
+    content,
+  );

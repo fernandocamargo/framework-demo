@@ -3,6 +3,7 @@ import { css } from "framework";
 export default () => css`
   & {
     min-inline-size: 0;
+    font-family: var(--serif);
   }
   &:has(> button) {
     max-inline-size: clamp(6rem, 14vw, 12rem);
@@ -21,58 +22,20 @@ export default () => css`
       white-space: nowrap;
     }
   }
-  label {
-    color: var(--muted);
-    font-size: var(--type-caption);
-    font-weight: 500;
-  }
-  label > input {
-    color: var(--text);
-    font-size: var(--type-body);
-    font-weight: 400;
-  }
-  > div > div > button[value] {
-    justify-content: space-between;
-    min-block-size: var(--account-row);
-    padding: 6px 12px;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    &:is(:hover, [data-hovered]) {
-      background: var(--surface-2);
-    }
-  }
-  img {
+  > button img {
     flex: none;
+    border: 1px solid var(--text);
     object-fit: cover;
+    filter: grayscale(1);
   }
   [popover] {
     inset: calc(var(--header) + var(--popover-gap, 8px)) var(--space-3) auto
       auto;
     inline-size: min(20rem, calc(100vw - var(--space-5)));
+    border: 2px solid var(--text);
+    background: var(--surface);
+    box-shadow: var(--shadow);
     text-align: start;
-  }
-  > div > div {
-    display: grid;
-    gap: var(--space-2);
-  }
-  form {
-    display: grid;
-    gap: var(--space-3);
-    padding-block-end: var(--space-4);
-    margin-block-end: var(--space-2);
-    border-block-end: 1px solid var(--border);
-  }
-  label {
-    display: grid;
-    gap: 6px;
-    min-inline-size: 0;
-  }
-  input {
-    inline-size: 100%;
-  }
-  [role="alert"] {
-    font-size: var(--type-small);
   }
   @supports (position-area: block-end span-inline-start) {
     [popover] {
@@ -109,17 +72,5 @@ export default () => css`
       background: var(--surface-3);
       color: var(--text);
     }
-  }
-  & {
-    font-family: var(--serif);
-  }
-  img {
-    border: 1px solid var(--text);
-    filter: grayscale(1);
-  }
-  [popover] {
-    border: 2px solid var(--text);
-    background: var(--surface);
-    box-shadow: var(--shadow);
   }
 `;

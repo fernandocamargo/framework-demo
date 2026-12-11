@@ -105,61 +105,6 @@ export default () => css`
       color: var(--sheet);
     }
   }
-  [popover] > div {
-    display: grid;
-  }
-  /* Under each field a line is kept free for its message. */
-  form {
-    display: grid;
-    gap: 26px;
-    padding: 16px 16px 16px;
-    border-block-end: 1px solid var(--line);
-  }
-  form > label:nth-of-type(1),
-  form > label:nth-of-type(1) + span[id] {
-    grid-area: 1 / 1;
-  }
-  form > label:nth-of-type(2),
-  form > label:nth-of-type(2) + span[id] {
-    grid-area: 2 / 1;
-  }
-  form > label + span[id] {
-    align-self: end;
-    translate: 0 calc(100% + 5px);
-  }
-  input {
-    inline-size: 100%;
-  }
-  form > button {
-    grid-row: auto;
-  }
-  [popover] > div > small {
-    padding: 12px 16px 6px;
-    font-weight: 500;
-  }
-  [popover] > div > button[value] {
-    justify-content: space-between;
-    min-block-size: 44px;
-    padding-inline: 16px;
-    border: 0;
-    border-block-start: 1px solid var(--pencil);
-    background: transparent;
-    font-weight: 500;
-    translate: none;
-    > small {
-      font-family: var(--mono);
-    }
-    &:is(:hover, [data-hovered]) {
-      background: var(--ink);
-      color: var(--sheet);
-      > small {
-        color: inherit;
-      }
-    }
-  }
-  [popover] > div > button:not([value]) {
-    margin: 16px;
-  }
   @media (width < 48rem) {
     > button {
       max-inline-size: 11rem;
@@ -180,7 +125,7 @@ export default () => css`
       }
     }
   }
-  &&[role="alert"] {
+  section&&[role="alert"] {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -193,26 +138,26 @@ export default () => css`
       content: none;
     }
   }
-  &[role="alert"]:has(> [popover]) {
+  section&[role="alert"]:has(> [popover]) {
     block-size: calc(var(--header) - 1px);
     padding-inline: 8px;
   }
-  &[role="alert"] > button {
+  section&[role="alert"] > button {
     block-size: var(--control);
     max-inline-size: none;
     padding-inline: 8px;
     color: inherit;
     white-space: nowrap;
   }
-  &[role="alert"] > button:first-child {
+  section&[role="alert"] > button:first-child {
     min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  &[role="alert"] > button + button {
+  section&[role="alert"] > button + button {
     flex: none;
   }
-  &[role="alert"] > div > p {
+  section&[role="alert"] > div > p.message {
     padding: 16px;
     color: var(--dim);
   }

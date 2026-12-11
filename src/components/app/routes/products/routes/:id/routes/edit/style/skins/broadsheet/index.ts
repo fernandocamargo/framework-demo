@@ -56,11 +56,15 @@ export default () => css`
     color: var(--danger);
   }
   [role="alertdialog"] {
+    position: static;
+    inline-size: auto;
+    margin: 0;
     display: grid;
     gap: var(--space-4);
     padding: var(--space-4);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-s);
+    color: inherit;
   }
   > header {
     padding-inline-end: 0;

@@ -31,21 +31,19 @@ export function copy(
 export default defineConfig({
   // GitHub Pages serves the app under the repository's name; the workflow sets it.
   base: process.env.BASE_PATH ?? "/",
-  // The large libraries in chunks of their own, beside the entry, so the browser loads them in
-  // parallel with it (Rolldown's code-splitting groups, measured against the single entry).
+  // Cohesive code-splitting groups: keep heavy route-only libraries separate while consolidating
+  // always-loaded core runtime and vendor modules to maximize gzip sharing and cut HTTP/2 streams.
   build: {
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
-            { name: "mqtt", priority: 3, test: /node_modules[\\/]mqtt/ },
+            { name: "mqtt", priority: 5, test: /node_modules[\\/]mqtt/ },
             {
-              name: "i18n",
+              name: "core",
               priority: 2,
-              test: /node_modules[\\/](@formatjs|intl-messageformat|react-intl)/,
+              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery)|react-aria[\\/]dist[\\/]private[\\/](?:ssr[\\/]SSRProvider|i18n[\\/](?:I18nProvider|useDefaultLocale|utils))\.mjs$|effect[\\/]dist[\\/](?:Predicate|Function|Pipeable)\.js$)|framework[\\/]runtime[\\/](?:activity|boundary|commands|constants|disclosure|errors|field-error|handlers|i18n|interim|loader|operations|platform|popover|prefetch|queries|route|session|shortcut-scope|style|toasts|writes)\.[jt]sx?$|src[\\/]helpers[\\/]http[\\/])/,
             },
-            // The clients' configuration and everything it imports, as the checkpoint's bundle had it.
-            { name: "config", priority: 1, test: /virtual:framework\/config/ },
           ],
         },
       },
