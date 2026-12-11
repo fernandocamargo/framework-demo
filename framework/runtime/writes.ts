@@ -170,15 +170,13 @@ export const useWrite = <Parameters extends unknown[], Answer>(
   locations: readonly Location[],
   inline = false,
 ) => {
-  const invalidateReads = settle.bind(undefined, reads, locations);
-
   const { mutateAsync } = useMutation<Answer, Error, Parameters, Kept[]>(
     {
       meta: { frameworkInline: inline },
       mutationFn: (call<Parameters, Answer>).bind(undefined, operation),
       onError: rollback,
       onMutate: (prepare<Parameters>).bind(undefined, reads, locations),
-      onSettled: invalidateReads,
+      onSettled: settle.bind(undefined, reads, locations),
     },
     queries,
   );

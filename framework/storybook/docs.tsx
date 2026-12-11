@@ -187,8 +187,7 @@ export const renderSourceTab = (
 );
 
 export function FolderDocs({ folder }: { folder: Folder }) {
-  const loadSources = read.bind(undefined, folder);
-  const [sources] = useState(loadSources);
+  const [sources] = useState(read.bind(undefined, folder));
   const [selected, setSelected] = useState(0);
 
   const title = titleOf(folder.path);

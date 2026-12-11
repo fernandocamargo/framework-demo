@@ -13,7 +13,8 @@ import {
   useHotkeysContext,
 } from "@tanstack/react-hotkeys";
 import type { Dispatch, SetStateAction } from "react";
-import { lazy, Suspense, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense } from "react";
+import { flushSync } from "react-dom";
 
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
@@ -86,43 +87,10 @@ export const describe = (
   label: registration.options.meta?.name ?? "",
 });
 
-export const ignore = () => undefined;
-
-export const skip = () => ignore;
-
-/** Runs the chosen command after the overlay unmounts, releasing inert content and restoring focus. */
-export const dispatchPending = (
-  id: string,
-  setPending: Dispatch<SetStateAction<null | string>>,
-  _receive: () => void,
-) => {
-  setPending(null);
-  const manager = HotkeyManager.getInstance();
-  const current = manager.registrations.state.get(id);
-
-  if (
-    current &&
-    current.options.enabled !== false &&
-    manager.isScopeActive(current.options.scope)
-  )
-    current.callback(new KeyboardEvent("keydown"), current);
-
-  return ignore;
-};
-
-export const finishSelection = (
-  setPending: Dispatch<SetStateAction<null | string>>,
-  setOrigin: Dispatch<SetStateAction<null | Origin>>,
-  id: string,
-) => {
-  setPending(id);
-  close(setOrigin);
-};
-
 export const select = (
   origin: null | Origin,
   scope: string,
-  finish: (id: string) => void,
+  setOrigin: Dispatch<SetStateAction<null | Origin>>,
   id: number | string,
 ) => {
   const manager = HotkeyManager.getInstance();
@@ -136,7 +104,18 @@ export const select = (
   )
     return;
 
-  finish(String(id));
+  // React Aria must release inert content and restore focus before a focus command runs.
+  flushSync(close.bind(undefined, setOrigin));
+  const current = manager.registrations.state.get(String(id));
+
+  if (
+    !current ||
+    current.options.enabled === false ||
+    !manager.isScopeActive(current.options.scope)
+  )
+    return;
+
+  current.callback(new KeyboardEvent("keydown"), current);
 };
 
 export const load = () => import("./command-panel");
@@ -180,25 +159,10 @@ export const Show = ({
   scope: string;
   setOrigin: Dispatch<SetStateAction<null | Origin>>;
 }) => {
-  const [pending, setPending] = useState<null | string>(null);
   const onOpen = open.bind(undefined, setOrigin);
   const onClose = close.bind(undefined, setOrigin);
   const onOpenChange = dismiss.bind(undefined, setOrigin);
-
-  const onSelect = select.bind(
-    undefined,
-    origin,
-    scope,
-    finishSelection.bind(undefined, setPending, setOrigin),
-  );
-
-  useSyncExternalStore(
-    origin === null && pending !== null
-      ? dispatchPending.bind(undefined, pending, setPending)
-      : skip,
-    ignore,
-    ignore,
-  );
+  const onSelect = select.bind(undefined, origin, scope, setOrigin);
 
   useHotkeys(
     hotkey

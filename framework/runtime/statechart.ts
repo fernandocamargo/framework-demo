@@ -539,13 +539,13 @@ export function useStatechart<
   const router = unwrapRouter(route?.router);
   const { showBoundary } = useErrorBoundary();
 
-  const start = (build<Context, Props, Services, View, Evaluated>).bind(
-    undefined,
-    chart,
-    props,
+  const [built] = useState(
+    (build<Context, Props, Services, View, Evaluated>).bind(
+      undefined,
+      chart,
+      props,
+    ),
   );
-
-  const [built] = useState(start);
 
   // Saving runs outside rendering, so a refused write reaches the error layer through the library's
   // own `showBoundary`.
@@ -596,8 +596,7 @@ export function useStatechart<
     shallowEqual,
   );
 
-  const initEvents = bindEvents.bind(undefined, built.events, actor);
-  const [events] = useState(initEvents);
+  const [events] = useState(bindEvents.bind(undefined, built.events, actor));
 
   // A failure no transition handles reaches the folder's error layer: `useSelector` throws a failed
   // actor's error before it selects.

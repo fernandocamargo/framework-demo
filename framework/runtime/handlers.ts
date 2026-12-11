@@ -1,6 +1,6 @@
-import { MutationObserver } from "@tanstack/query-core";
+import { useMutation } from "@tanstack/react-query";
 import { Predicate } from "effect";
-import { useState, useSyncExternalStore, useTransition } from "react";
+import { useTransition } from "react";
 import type { TransitionStartFunction } from "react";
 
 import { partOf, report, toError } from "./errors";
@@ -30,48 +30,25 @@ export const start = <Parameters extends unknown[], Answer>(
   return answer;
 };
 
-export const createObserver = (inline: boolean) =>
-  new MutationObserver<void, Error, PromiseLike<unknown>>(queries, {
-    meta: { frameworkHandler: true, frameworkInline: inline },
-    mutationFn: finishPromise,
-  });
-
-export const subscribeObserver = (
-  observer: MutationObserver<void, Error, PromiseLike<unknown>>,
-  inline: boolean,
-  listener: () => void,
-) => {
-  observer.setOptions({
-    meta: { frameworkHandler: true, frameworkInline: inline },
-    mutationFn: finishPromise,
-  });
-
-  return observer.subscribe(listener);
-};
-
-export const readError = (
-  observer: MutationObserver<void, Error, PromiseLike<unknown>>,
-) => observer.getCurrentResult().error;
-
 export const useHandler = <Parameters extends unknown[], Answer>(
   handler: (...parameters: Parameters) => Answer,
   charted = false,
   inline = false,
 ) => {
   const [pending, transition] = useTransition();
-  const initObserver = createObserver.bind(undefined, inline);
-  const [observer] = useState(initObserver);
 
-  const error = useSyncExternalStore(
-    subscribeObserver.bind(undefined, observer, inline),
-    readError.bind(undefined, observer),
-    readError.bind(undefined, observer),
+  const { error, mutateAsync, reset } = useMutation(
+    {
+      meta: { frameworkHandler: true, frameworkInline: inline },
+      mutationFn: finishPromise,
+    },
+    queries,
   );
 
   const action = (start<Parameters, Answer | Promise<void>>).bind(
     undefined,
     transition,
-    (execute<Parameters, Answer>).bind(undefined, observer, handler),
+    (execute<Parameters, Answer>).bind(undefined, mutateAsync, reset, handler),
   );
 
   return [
@@ -90,19 +67,20 @@ export const finishPromise = async (answer: PromiseLike<unknown>) => {
 };
 
 export const execute = <Parameters extends unknown[], Answer>(
-  observer: MutationObserver<void, Error, PromiseLike<unknown>>,
+  track: (answer: PromiseLike<unknown>) => Promise<void>,
+  reset: () => void,
   handler: (...parameters: Parameters) => Answer,
   ...parameters: Parameters
 ) => {
-  observer.reset();
+  reset();
 
   try {
     const answer = handler(...parameters);
 
     return Predicate.isPromiseLike(answer)
-      ? observer.mutate(answer).catch(finish)
+      ? track(answer).catch(finish)
       : answer;
   } catch (cause) {
-    return observer.mutate(Promise.reject(cause)).catch(finish);
+    return track(Promise.reject(cause)).catch(finish);
   }
 };
