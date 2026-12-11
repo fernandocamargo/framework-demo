@@ -592,7 +592,8 @@ export default () => css`
     inline-size: auto !important;
   }
   @media (hover: none), (width < 64rem) {
-    [class~="components/app/components/palette"]:is(button) > span {
+    [class~="components/app/components/palette"]:is(button)
+      > span:not([data-command-label]) {
       display: none;
     }
   }

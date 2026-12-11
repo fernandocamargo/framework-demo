@@ -20,6 +20,7 @@ import { setInterval } from "node:timers/promises";
 import { promisify, stripVTControlCharacters } from "node:util";
 import { matchRoutes } from "react-router";
 import type { RouteObject } from "react-router";
+import { titleToPath } from "storybook/internal/csf";
 import ts from "typescript";
 import { build, createServer, resolveConfig } from "vite";
 
@@ -37,6 +38,7 @@ import {
   readVariations,
   resolveStoriesOptions,
   storiesPlugin,
+  titleOf,
   writeStories,
 } from "./stories.ts";
 
@@ -941,7 +943,7 @@ export const verifyTree = async () => {
   assert.equal(canonical.length, listComponentFolders(options.root).length);
 
   for (const directory of listComponentFolders(options.root)) {
-    const title = componentPath(options.root, directory);
+    const title = titleOf(componentPath(options.root, directory));
     assert.equal(
       canonical.filter(matchesTitle.bind(undefined, title)).length,
       1,
@@ -955,10 +957,12 @@ export const verifyTree = async () => {
     assert.ok(
       entry.tags.includes("canonical") !== entry.tags.includes("variant"),
     );
+    assert.ok(titleToPath(entry.title).length > 0, entry.title);
   }
 
   for (const identifier of [
     "components-app--index",
+    "components-app-routes-splat--live",
     "components-root--index",
     "components-app-routes-products--typical",
     "components-app-routes-products-routes-id-routes-edit--typical",
@@ -1421,4 +1425,89 @@ export const verifySourceLoading = (context: TestContext) => {
 await test(
   "folder source imports remain deferred and outside the story catalogue",
   verifySourceLoading,
+);
+
+export const verifySplatTitle = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-splat-"));
+  const parent = path.join(cwd, "src/components/app");
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(parent, { recursive: true });
+  writeFileSync(path.join(parent, "render.tsx"), "export default () => null;");
+
+  for (const segment of ["*", "splat", "literal-splat"]) {
+    const folder = path.join(parent, "routes", segment);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(
+      path.join(folder, "render.tsx"),
+      "export default () => null;",
+    );
+  }
+
+  assert.equal(writeStories(options), 4);
+  assert.equal(
+    titleOf("components/app/routes/*"),
+    "components/app/routes/splat",
+  );
+  assert.equal(
+    titleOf("components/app/routes/splat"),
+    "components/app/routes/literal-splat",
+  );
+  assert.equal(
+    titleOf("components/app/routes/literal-splat"),
+    "components/app/routes/literal-literal-splat",
+  );
+
+  for (const segment of ["*", "splat", "literal-splat"]) {
+    const title = titleOf(`components/app/routes/${segment}`);
+    assert.ok(titleToPath(title).length > 0, title);
+
+    const file = path.join(
+      options.out,
+      "components/app/routes",
+      `${nameSegment(segment)}.stories.tsx`,
+    );
+
+    assert.ok(
+      readFileSync(file, "utf8").includes(`title: ${JSON.stringify(title)}`),
+    );
+  }
+
+  assert.equal(
+    renderLabel({
+      depth: 4,
+      exportName: "Live",
+      id: "components-app-routes-splat--live",
+      importPath: "./splat.stories.tsx",
+      name: "Live",
+      parent: "components-app-routes-splat",
+      prepared: false,
+      subtype: "story",
+      tags: ["canonical", "single"],
+      title: "components/app/routes/splat",
+      type: "story",
+    }),
+    "*",
+  );
+  assert.equal(
+    renderLabel({
+      depth: 4,
+      exportName: "Live",
+      id: "components-app-routes-literal-splat--live",
+      importPath: "./literal-splat.stories.tsx",
+      name: "Live",
+      parent: "components-app-routes-literal-splat",
+      prepared: false,
+      subtype: "story",
+      tags: ["canonical", "single"],
+      title: "components/app/routes/literal-splat",
+      type: "story",
+    }),
+    "splat",
+  );
+};
+
+await test(
+  "catch-all route folders get valid Storybook titles and render as * in the sidebar",
+  verifySplatTitle,
 );

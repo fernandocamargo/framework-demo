@@ -11,9 +11,6 @@ export default () => css`
     color: var(--dim);
     font-weight: 500;
     translate: none;
-    &::before {
-      content: attr(aria-label);
-    }
     &:is(:hover, [data-hovered]) {
       background: var(--paper-2);
       color: var(--ink);
@@ -24,6 +21,14 @@ export default () => css`
       inline-size: 48px;
       padding: 0;
       color: var(--ink);
+    }
+    &:is(button) > [data-command-label] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     &:is(button)::before {
       content: "";

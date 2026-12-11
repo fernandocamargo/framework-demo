@@ -712,7 +712,7 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
     `const sources = [${files.map(referenceSource).join(", ")}]`,
     "",
     "export default {",
-    `  title: ${JSON.stringify(id)},`,
+    `  title: ${JSON.stringify(titleOf(id))},`,
     "  beforeEach: synchronize,",
     "  component: Component,",
     ...(propVariations.includes("typical")
@@ -813,17 +813,40 @@ export const isUsedImport = (code: string, line: string) => {
   );
 };
 
+export const isSplatTitleCollision = (segment: string) =>
+  segment === "splat" || /^(?:literal-)+splat$/.test(segment);
+
 /**
- * A story file's path segment: a `:name` route folder becomes `param-name`. Vite's file access
- * check refuses a path with a colon. Literal `param-` and `literal-` prefixes receive
- * one `literal-` prefix, so they cannot collide with parameter paths. Titles keep source paths.
+ * A Storybook title segment: `*` sanitizes to an empty ID in Storybook's sidebar (`titleToPath`),
+ * so catch-all folders use `splat` and literal `splat` siblings add a `literal-` prefix to avoid
+ * collisions. `labels.ts` restores `*` and `splat` for display in the sidebar.
  */
-export const nameSegment = (segment: string) =>
-  segment.startsWith(":")
-    ? `param-${segment.slice(1)}`
-    : segment.startsWith("param-") || segment.startsWith("literal-")
+export const titleSegment = (segment: string) =>
+  segment === "*"
+    ? "splat"
+    : isSplatTitleCollision(segment)
       ? `literal-${segment}`
       : segment;
+
+export const titleOf = (folder: string) =>
+  folder.split("/").map(titleSegment).join("/");
+
+/**
+ * A story file's path segment: a `:name` route folder becomes `param-name`, and `*` becomes
+ * `splat`. Vite's file access check refuses a path with a colon, and `*` breaks glob matching.
+ * Literal `param-`, `splat` and `literal-` names receive a `literal-` prefix so they cannot
+ * collide with route syntax folders.
+ */
+export const nameSegment = (segment: string) =>
+  segment === "*"
+    ? "splat"
+    : segment.startsWith(":")
+      ? `param-${segment.slice(1)}`
+      : segment === "splat" ||
+          segment.startsWith("param-") ||
+          segment.startsWith("literal-")
+        ? `literal-${segment}`
+        : segment;
 
 /**
  * Writes `<out>/<path>.stories.tsx` for every component folder, and removes those of folders that

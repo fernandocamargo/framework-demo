@@ -486,3 +486,47 @@ test(
   "following twice keeps one listener, and stopping ends it",
   verifyFollowing,
 );
+
+export function verifyCascadeOrder() {
+  install({
+    path: "components/root",
+    rules: ".root a { color: black; }",
+    skin: "default",
+  });
+  install({
+    path: "components/child",
+    rules: ".child { color: white; }",
+    skin: "default",
+  });
+  install({
+    path: "components/root",
+    rules: ".root a { color: white; }",
+    skin: "dark",
+  });
+
+  const sheets = Array.from(
+    document.head.querySelectorAll<HTMLStyleElement>(
+      "style[data-component][data-skin]",
+    ),
+  );
+
+  const rootDark = sheets.findIndex(
+    (sheet) =>
+      sheet.dataset.component === "components/root" &&
+      sheet.dataset.skin === "dark",
+  );
+
+  const childDefault = sheets.findIndex(
+    (sheet) =>
+      sheet.dataset.component === "components/child" &&
+      sheet.dataset.skin === "default",
+  );
+
+  expect(rootDark).toBeGreaterThan(-1);
+  expect(childDefault).toBeGreaterThan(rootDark);
+}
+
+test(
+  "switching a parent skin keeps its stylesheet before descendant skins in head",
+  verifyCascadeOrder,
+);

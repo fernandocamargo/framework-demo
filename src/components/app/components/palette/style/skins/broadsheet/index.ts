@@ -5,13 +5,18 @@ export default () => css`
     padding: 6px 12px;
     cursor: pointer;
   }
-  &:is(button)::before {
-    content: attr(aria-label);
-  }
   @media (hover: none), (width < 64rem) {
     &:is(button) {
       inline-size: 44px;
       padding: 0;
+    }
+    &:is(button) > [data-command-label] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     &:is(button)::before {
       content: "";

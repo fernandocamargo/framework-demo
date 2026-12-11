@@ -50,13 +50,13 @@ export const Show = (props: Props) => {
     <>
       <button
         className={`${className} react-aria-Button`}
-        aria-describedby={description}
-        aria-label={label}
+        aria-describedby={hotkey ? description : undefined}
         onClick={onOpen}
         type="button"
       >
-        <span id={description}>
-          {hotkey ? (
+        <span data-command-label="">{label}</span>
+        {hotkey && (
+          <span aria-hidden="true" id={description}>
             <kbd
               style={{
                 display: "inline-block",
@@ -67,10 +67,8 @@ export const Show = (props: Props) => {
                 <Hint hotkey={hotkey} />
               </Suspense>
             </kbd>
-          ) : (
-            label
-          )}
-        </span>
+          </span>
+        )}
       </button>
       <Suspense fallback={null}>
         <Bindings

@@ -13,12 +13,17 @@ export default () => css`
       inline-size: var(--control);
       padding: 0;
     }
+    &:is(button) > [data-command-label] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
   @media (width < 48rem) {
-    &:is(button)::before {
-      content: attr(aria-label);
-    }
-    &:is(button) > span {
+    &:is(button) > span:not([data-command-label]) {
       display: none;
     }
   }
