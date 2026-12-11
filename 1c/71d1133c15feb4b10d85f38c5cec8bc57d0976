@@ -1,0 +1,14 @@
+src/components/app/components/session/session.test.tsx
+  h_c82b19fdcb9818 51-56,73,241-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1c71d1133c15feb4b10d85f38c5cec8bc57d0976",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
