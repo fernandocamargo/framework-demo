@@ -1,0 +1,30 @@
+framework/readme.md
+  h_c82b19fdcb9818 145
+src/components/app/components/lab/helpers/content.ts
+  h_c82b19fdcb9818 2-3,14-16,20-21,25-35,37
+src/components/app/components/lab/render.tsx
+  h_c82b19fdcb9818 2
+src/components/app/components/tour/components/launcher/render.tsx
+  h_c82b19fdcb9818 1-4,7-8,11
+src/components/app/components/tour/helpers/content.ts
+  h_c82b19fdcb9818 3,19,25-28,34
+src/components/app/components/tour/opening.test.tsx
+  h_c82b19fdcb9818 96-97,102-104
+src/components/app/components/tour/render.tsx
+  h_c82b19fdcb9818 2
+src/components/root/style/skins/default/index.ts
+  h_c82b19fdcb9818 264
+vite.config.ts
+  h_c82b19fdcb9818 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b2eb624beb0f338554e47fe5991407b0ad38c120",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
