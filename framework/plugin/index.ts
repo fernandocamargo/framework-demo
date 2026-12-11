@@ -67,7 +67,6 @@ import {
   TRANSFORMED_LAYERS,
   WATCH_KINDS,
 } from "./constants.ts";
-import { minifyCssTemplates } from "./css.ts";
 import { read as readEnvironment } from "./environment.ts";
 import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
@@ -3712,8 +3711,6 @@ export default function framework(userOptions: UserOptions) {
           `const ${name} = ${JSON.stringify(selector(componentPath(options.root, resolved)))};`,
         );
       }
-
-      if (isBuild) minifyCssTemplates(parsed, code, edits);
 
       const owner = isBuild ? undefined : styleOwnerOf(options, file);
 

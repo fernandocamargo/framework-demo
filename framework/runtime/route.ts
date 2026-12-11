@@ -50,28 +50,26 @@ export const sameEntries = <Value>(
   return true;
 };
 
+export const sameMatch = (
+  right: RouterState["matches"],
+  previous: RouterState["matches"][number],
+  index: number,
+) => {
+  const next = right[index];
+
+  return (
+    Boolean(next) &&
+    previous.route.id === next.route.id &&
+    previous.pathname === next.pathname &&
+    sameEntries(previous.params, next.params)
+  );
+};
+
 export const sameMatches = (
   left: RouterState["matches"],
   right: RouterState["matches"],
-): boolean => {
-  if (left.length !== right.length) return false;
-
-  for (let index = 0; index < left.length; index += 1) {
-    const previous = left[index];
-    const next = right[index];
-
-    if (
-      !previous ||
-      !next ||
-      previous.route.id !== next.route.id ||
-      previous.pathname !== next.pathname ||
-      !sameEntries(previous.params, next.params)
-    )
-      return false;
-  }
-
-  return true;
-};
+): boolean =>
+  left.length === right.length && left.every(sameMatch.bind(undefined, right));
 
 export const readsSearch = (
   searchRoutes: ReadonlySet<string>,
