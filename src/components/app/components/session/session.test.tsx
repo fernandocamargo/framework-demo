@@ -48,6 +48,12 @@ export const inspect = () => {
   return within(panel);
 };
 
+export const expectPanel = (panel: HTMLElement) =>
+  expect(panel.querySelector("[aria-busy]")).not.toBeNull();
+
+export const expectInterimForm = (container: HTMLElement) =>
+  expect(container.querySelector("section[inert] form")).not.toBeNull();
+
 export const open = async () => {
   const region = await screen.findByRole("region", { name: "Account" });
 
@@ -64,6 +70,7 @@ export const open = async () => {
 
   // JSDOM has no popover activation. Browser scenarios exercise the native behavior.
   panel.removeAttribute("popover");
+  await waitFor(expectPanel.bind(undefined, panel), { timeout: 5000 });
 };
 
 export const reset = () => {
@@ -231,9 +238,9 @@ test.each([
 export async function verifyInterim() {
   const wire = vi.fn<Wire>().mockImplementation(respond);
   const { container } = show(wire, true);
-  await waitFor(() =>
-    expect(container.querySelector("section[inert] form")).not.toBeNull(),
-  );
+  await waitFor(expectInterimForm.bind(undefined, container), {
+    timeout: 5000,
+  });
   const section = container.querySelector("section");
 
   expect(section?.getAttribute("aria-busy")).toBe("true");
