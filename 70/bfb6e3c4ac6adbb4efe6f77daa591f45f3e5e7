@@ -1,0 +1,44 @@
+framework/runtime/index.ts
+  h_c82b19fdcb9818 51-54
+framework/runtime/session.ts
+  h_c82b19fdcb9818 28-34,110-127,134
+framework/runtime/testing-harness.tsx
+  h_c82b19fdcb9818 1-40
+framework/runtime/testing.ts
+  h_c82b19fdcb9818 1-9,11,14-15,17-21,32-35,44,49-85,91-94
+framework/runtime/types.ts
+  h_c82b19fdcb9818 1050-1093
+src/clients/flags/index.ts
+  h_c82b19fdcb9818 2-3,14
+src/components/app/components/session/session.test.tsx
+  h_c82b19fdcb9818 11,22-23,32-41,71
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  h_c82b19fdcb9818 2,6-12,36-37,46,86-89,113-114,135,151-154,227,287-288,299,309-312,391,451-452,478,488-497
+src/components/app/routes/products/routes/bulk-price/state.test.ts
+  h_c82b19fdcb9818 2,7-13,28-29,57,73-76
+src/helpers/http/lab.test.ts
+  h_c82b19fdcb9818 4,10-11,15
+src/services/auth/auth.test.ts
+  h_c82b19fdcb9818 9-16,53-55,220-222,225-227,249
+src/services/lab/lab.test.ts
+  h_c82b19fdcb9818 5,13-14
+src/services/products/sharing.test.ts
+  h_c82b19fdcb9818 12,59
+src/store/slices/lab/helpers/session.ts
+  h_c82b19fdcb9818 3,6-9,12,15,18-22
+tsconfig.json
+  h_c82b19fdcb9818 33
+vite.config.ts
+  h_c82b19fdcb9818 84-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "70bfb6e3c4ac6adbb4efe6f77daa591f45f3e5e7",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
