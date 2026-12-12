@@ -164,6 +164,7 @@ export const inspectLaterGuest = async ({ page }: { page: Page }) => {
     page.getByRole("region", { name: "Order ledger" }),
   ).toBeVisible();
   await page.getByRole("link", { exact: true, name: "Products" }).click();
+  await expect(page.getByRole("list", { name: "Products" })).toBeVisible();
   await open(page);
   await page
     .getByRole("region", { name: "Account" })

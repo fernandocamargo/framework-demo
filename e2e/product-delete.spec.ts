@@ -146,6 +146,7 @@ export const verifyFlag = async ({ page }: { page: Page }) => {
     .getByRole("dialog")
     .getByRole("button", { exact: true, name: "Close" })
     .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await open(page);
   await page
     .getByRole("region", { exact: true, name: "Account" })
