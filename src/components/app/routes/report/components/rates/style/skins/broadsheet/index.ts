@@ -37,26 +37,6 @@ export default () => css`
       font-variant-numeric: tabular-nums;
     }
   }
-  & > .react-aria-Group > table {
-    inline-size: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    caption {
-      padding-block-end: var(--space-2);
-      color: var(--muted);
-      text-align: start;
-    }
-    th {
-      padding: var(--space-2) var(--space-3);
-      border-block-end: 1px solid var(--border);
-      text-align: start;
-    }
-    thead th {
-      color: var(--muted);
-      font-size: var(--type-small);
-      font-weight: 600;
-    }
-  }
   details {
     padding-block: var(--space-2);
     border-block: 1px solid var(--border);
@@ -81,14 +61,6 @@ export default () => css`
       font-size: var(--type-small);
     }
   }
-  @media (max-width: 40rem) {
-    & > .react-aria-Group > table {
-      font-size: var(--type-small);
-      th {
-        padding-inline: var(--space-1);
-      }
-    }
-  }
   section > ul {
     display: grid;
     gap: var(--space-1);
@@ -111,11 +83,6 @@ export default () => css`
   }
   > p:has(> [itemprop="abstract"]) {
     display: none;
-  }
-  > .react-aria-Group {
-    min-inline-size: 0;
-    max-inline-size: 100%;
-    overflow: auto;
   }
   & {
     color-scheme: light;
@@ -148,39 +115,6 @@ export default () => css`
       margin: 0;
       font-variant-numeric: tabular-nums;
       font-weight: 600;
-    }
-  }
-  & table {
-    inline-size: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    caption {
-      font-family: var(--sans);
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-align: start;
-      padding-block-end: 0.4rem;
-    }
-    th {
-      padding: 0.4rem 0.6rem;
-      border-block-end: 1px solid var(--border-strong);
-      text-align: start;
-    }
-    thead th {
-      font-family: var(--sans);
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-block-end-width: 2px;
-    }
-  }
-  @media (max-width: 40rem) {
-    & table {
-      font-size: 0.8rem;
-      th {
-        padding-inline: 0.2rem;
-      }
     }
   }
   section > ul {

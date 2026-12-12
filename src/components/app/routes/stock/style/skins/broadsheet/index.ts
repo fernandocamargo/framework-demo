@@ -45,22 +45,6 @@ export default () => css`
     padding-block: 0.6rem;
     border-block: 1px solid var(--text);
   }
-  table {
-    caption {
-      font-family: var(--sans);
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding-block-end: 0.4rem;
-    }
-    thead th {
-      font-family: var(--sans);
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-block-end-width: 2px;
-    }
-  }
   section > h3 {
     font-family: var(--sans);
     font-size: 0.74rem;
@@ -79,12 +63,5 @@ export default () => css`
     break-inside: avoid;
     padding-block-end: 0.7rem;
     margin-block-end: 0.7rem;
-  }
-
-  table {
-    th {
-      padding: 0.4rem 0.6rem;
-      border-block-end: 1px solid var(--border-strong);
-    }
   }
 `;
