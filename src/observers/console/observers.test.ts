@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
 import { env } from "@/environment";
+import { HttpError } from "@/helpers/http";
 import observeBeacon, { send } from "@/observers/beacon/index.ts";
 import observeConsole, {
   log as logConsole,
@@ -37,12 +38,50 @@ export function verify() {
     );
     expect(sendBeacon).not.toHaveBeenCalled();
     env.failuresUrl = "https://example.test/failures";
-    report(new Error("Beacon proof"), { surface: "write" });
+
+    const cause = new HttpError(500, "Server failed", {
+      method: "PATCH",
+      path: "/api/products/1",
+    });
+
+    const wrapped = new Error("Beacon proof", { cause });
+
+    report(wrapped, {
+      folder: "components/stock",
+      inline: false,
+      location: "app.js:12:4",
+      source: "services/products.setStock",
+      status: 500,
+      statusText: "Internal Server Error",
+      surface: "write",
+    });
+    expect(consoleError).toHaveBeenLastCalledWith(
+      "[write] components/stock#services/products.setStock (app.js:12:4)",
+      wrapped,
+    );
+    expect(read().entries[0]?.text).toBe(
+      "[write] components/stock#services/products.setStock: Beacon proof (app.js:12:4)",
+    );
     expect(sendBeacon).toHaveBeenCalledTimes(1);
     const [url, body] = sendBeacon.mock.calls[0] ?? [];
     expect(url).toBe(env.failuresUrl);
     expect(JSON.parse(body ?? "{}")).toMatchObject({
-      error: { message: "Beacon proof" },
+      error: {
+        cause: {
+          message: "Server failed",
+          method: "PATCH",
+          name: "HttpError",
+          path: "/api/products/1",
+          status: 500,
+        },
+        message: "Beacon proof",
+      },
+      folder: "components/stock",
+      inline: false,
+      location: "app.js:12:4",
+      source: "services/products.setStock",
+      status: 500,
+      statusText: "Internal Server Error",
       surface: "write",
     });
   } finally {

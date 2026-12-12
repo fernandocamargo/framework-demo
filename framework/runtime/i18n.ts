@@ -152,6 +152,7 @@ export function fallBack(spec: MessagesSpec, locale: string, cause: unknown) {
     folder: spec.path,
     handled: true,
     inline: true,
+    source: `i18n:${locale}`,
     surface: "resource",
   });
 

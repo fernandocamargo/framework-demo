@@ -4,7 +4,13 @@ import { report } from "framework";
 export const ignore = () => undefined;
 
 export const reportLoadError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "resource" });
+  report(cause, {
+    folder: "clients/kraken",
+    handled: true,
+    inline: true,
+    source: "import",
+    surface: "resource",
+  });
 };
 
 export const load = () => import("./socket");

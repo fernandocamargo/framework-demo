@@ -75,6 +75,7 @@ export const loadSkinModule = async (
       folder: path,
       handled: true,
       inline: true,
+      source: `skin:${target}`,
       surface: "resource",
     });
 

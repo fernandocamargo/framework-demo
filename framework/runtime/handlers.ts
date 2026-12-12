@@ -9,6 +9,7 @@ import { queries } from "./queries";
 export const recover = (
   folder: string | undefined,
   inline: boolean,
+  source: string | undefined,
   cause: unknown,
 ) => {
   if (partOf(cause) !== "write")
@@ -16,6 +17,7 @@ export const recover = (
       folder,
       handled: true,
       inline,
+      source,
       surface: partOf(cause) ?? "handler",
     });
 };
@@ -28,9 +30,13 @@ export const keep = <Answer>(answer: Answer) => answer;
 export const run = <Answer>(
   folder: string | undefined,
   inline: boolean,
+  source: string | undefined,
   answer: PromiseLike<Answer>,
 ) =>
-  Promise.resolve(answer).then(finish, recover.bind(undefined, folder, inline));
+  Promise.resolve(answer).then(
+    finish,
+    recover.bind(undefined, folder, inline, source),
+  );
 
 export const start = <Parameters extends unknown[], Answer>(
   transition: TransitionStartFunction,
@@ -40,7 +46,7 @@ export const start = <Parameters extends unknown[], Answer>(
   const answer = handler(...parameters);
 
   if (Predicate.isPromiseLike(answer))
-    return transition(run.bind(undefined, undefined, false, answer));
+    return transition(run.bind(undefined, undefined, false, undefined, answer));
 
   return answer;
 };
@@ -48,6 +54,7 @@ export const start = <Parameters extends unknown[], Answer>(
 export const guard = <Parameters extends unknown[], Answer>(
   folder: string | undefined,
   inline: boolean,
+  source: string | undefined,
   handler: (...parameters: Parameters) => Answer,
   ...parameters: Parameters
 ) => {
@@ -57,11 +64,11 @@ export const guard = <Parameters extends unknown[], Answer>(
     return Predicate.isPromiseLike(answer)
       ? Promise.resolve(answer).then(
           keep,
-          recover.bind(undefined, folder, inline),
+          recover.bind(undefined, folder, inline, source),
         )
       : answer;
   } catch (cause) {
-    recover(folder, inline, cause);
+    recover(folder, inline, source, cause);
 
     return undefined;
   }
@@ -72,7 +79,9 @@ export const useHandler = <Parameters extends unknown[], Answer>(
   charted = false,
   inline = false,
   folder?: string,
+  name?: string,
 ) => {
+  const source = name ? `handlers.${name}` : undefined;
   const [pending, transition] = useTransition();
 
   const { error, mutateAsync, reset } = useMutation(
@@ -81,6 +90,7 @@ export const useHandler = <Parameters extends unknown[], Answer>(
         frameworkFolder: folder,
         frameworkHandler: true,
         frameworkInline: inline,
+        frameworkSource: source,
       },
       mutationFn: finishPromise,
     },
@@ -97,6 +107,7 @@ export const useHandler = <Parameters extends unknown[], Answer>(
     undefined,
     folder,
     inline,
+    source,
     handler,
   );
 

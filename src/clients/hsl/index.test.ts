@@ -71,8 +71,10 @@ export async function verifyStoppedAfterConnection() {
       expect(received).toHaveBeenCalledTimes(1);
       expect(received.mock.calls[0]?.[0].detail).toMatchObject({
         error: brokerError,
+        folder: "clients/hsl",
         handled: true,
         inline: true,
+        source: "mqtt",
         surface: "read",
       });
       expect(toasts.visibleToasts).toHaveLength(0);

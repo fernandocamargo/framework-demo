@@ -1105,6 +1105,17 @@ export type Surface =
   | "route"
   | Part;
 
+export type ErrorSummary = {
+  cause?: ErrorSummary | string;
+  code?: number | string;
+  message: string;
+  method?: string;
+  name: string;
+  path?: string;
+  stack?: string;
+  status?: number;
+};
+
 export type Failure = CustomEvent<{
   componentStack?: null | string;
   data?: unknown;
@@ -1112,7 +1123,9 @@ export type Failure = CustomEvent<{
   folder?: string;
   handled: boolean;
   inline?: boolean;
+  location?: string;
   snapshot: () => Promise<Schema.JsonObject> | Schema.JsonObject;
+  source?: string;
   status?: number;
   statusText?: string;
   surface: Surface;
@@ -1151,7 +1164,8 @@ export type Info = {
 export type Details = {
   folder?: string;
   snapshot?: Failure["detail"]["snapshot"];
-  surface?: "chart";
+  source?: string;
+  surface?: "chart" | "resource";
 };
 
 export type SnapshotRouter = RouterProviderProps["router"];

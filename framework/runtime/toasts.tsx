@@ -1,15 +1,18 @@
 import type { ErrorInfo } from "react";
 import { lazy, Suspense, useSyncExternalStore } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 
-import { report, toasts } from "./errors";
+import { Catch } from "./boundary";
+import { markResource, report, toasts } from "./errors";
 import type { ToastOutletProps } from "./types";
 
 export const subscribe = (listener: () => void) => toasts.subscribe(listener);
 
 export const hasVisible = () => toasts.visibleToasts.length > 0;
 
-export const loadRegion = () => import("./toast-region");
+export const loadRegion = () =>
+  import("./toast-region").catch(
+    markResource.bind(undefined, "framework/toasts", "toast-region"),
+  );
 
 export const Region = lazy(loadRegion);
 
@@ -19,8 +22,10 @@ export const reportRegionError = (
 ) => {
   report(cause, {
     componentStack,
+    folder: "framework/toasts",
     handled: true,
     inline: true,
+    source: "toast-region",
     surface: "resource",
   });
 };
@@ -29,11 +34,16 @@ export const ToastOutlet = (props: ToastOutletProps) => {
   const visible = useSyncExternalStore(subscribe, hasVisible, hasVisible);
 
   return visible ? (
-    <ErrorBoundary fallback={null} onError={reportRegionError}>
+    <Catch
+      fallback={null}
+      folder="framework/toasts"
+      onError={reportRegionError}
+      source="toast-region"
+    >
       <Suspense fallback={null}>
         <Region {...props} />
       </Suspense>
-    </ErrorBoundary>
+    </Catch>
   ) : null;
 };
 

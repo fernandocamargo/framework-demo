@@ -149,6 +149,8 @@ export async function checkWrite() {
   expect(await client.patch("/stock", { stock: 4 }, isText)).toBe("written");
 }
 
+export const captureError = (cause: unknown) => cause;
+
 export async function checkWriteFailures() {
   const invalid = createHttp({
     baseUrl: "https://example.test",
@@ -165,16 +167,40 @@ export async function checkWriteFailures() {
     wire: writeRefused,
   });
 
-  await expect(invalid.patch("/stock", {}, isText)).rejects.toThrow(
-    "Unexpected response for PATCH /stock.",
-  );
-  await expect(malformed.patch("/stock", {}, isText)).rejects.toThrow(
-    "Malformed response for PATCH /stock.",
-  );
-  await expect(refused.patch("/stock", {}, isText)).rejects.toMatchObject({
+  await expect(invalid.patch("/stock", {}, isText)).rejects.toMatchObject({
+    message: "Unexpected response for PATCH /stock.",
+    method: "PATCH",
+    path: "/stock",
+    status: 200,
+  });
+
+  const malformedError = await malformed
+    .patch("/stock", {}, isText)
+    .catch(captureError);
+
+  expect(malformedError).toMatchObject({
+    message: "Malformed response for PATCH /stock.",
+    method: "PATCH",
+    path: "/stock",
+    status: 200,
+  });
+  expect(
+    malformedError instanceof Error && malformedError.cause,
+  ).toBeInstanceOf(SyntaxError);
+
+  const refusedError = await refused
+    .patch("/stock", {}, isText)
+    .catch(captureError);
+
+  expect(refusedError).toMatchObject({
     message: "Refused",
+    method: "PATCH",
+    path: "/stock",
     status: 400,
   });
+  expect(refusedError instanceof Error && refusedError.cause).toBeInstanceOf(
+    Error,
+  );
   const controller = new AbortController();
   controller.abort();
   await expect(

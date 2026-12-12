@@ -706,7 +706,7 @@ export const verifyWrites = (context: TestContext) => {
 
   assert.match(
     code,
-    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline, frameworkFolder\)/,
+    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline, frameworkFolder, "services\/products\.setStock"\)/,
   );
   assert.match(
     code,

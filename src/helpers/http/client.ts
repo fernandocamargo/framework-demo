@@ -24,12 +24,25 @@ export const hasMessage = (body: unknown): body is { message: string } =>
   "message" in body &&
   typeof body.message === "string";
 
+export const pathnameOf = (address: string) => {
+  try {
+    return new URL(address).pathname;
+  } catch {
+    return address;
+  }
+};
+
 export const refuseMalformed = (
   status: number,
   path: string,
   method = "GET",
+  cause?: unknown,
 ): never => {
-  throw new HttpError(status, `Malformed response for ${method} ${path}.`);
+  throw new HttpError(status, `Malformed response for ${method} ${path}.`, {
+    cause,
+    method,
+    path,
+  });
 };
 
 export const refuse = (error: Error): never => {
@@ -39,6 +52,11 @@ export const refuse = (error: Error): never => {
       hasMessage(error.data)
         ? error.data.message
         : `The server answered ${error.response.status}.`,
+      {
+        cause: error,
+        method: error.request.method,
+        path: pathnameOf(error.request.url),
+      },
     );
 
   throw error;
@@ -134,6 +152,7 @@ export const read = async <Value>(
     throw new HttpError(
       response.status,
       `Unexpected response for ${method} ${path}.`,
+      { method, path },
     );
 
   return body;

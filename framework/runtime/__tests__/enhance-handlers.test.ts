@@ -18,7 +18,7 @@ export type Props = { title: string };
     "export function useCreateHandlers(given, shownFailures = [])",
   );
   expect(code).toContain(
-    "useFrameworkHandler(save(injected_save), false, inline_save)",
+    'useFrameworkHandler(save(injected_save), false, inline_save, undefined, "save")',
   );
   expect(code).toContain('"cancel": handler_cancel');
   expect(code).toContain('"save": pending_save');
@@ -40,7 +40,7 @@ export { shut as close };`,
   );
 
   expect(code).toContain(
-    "useFrameworkHandler(open(injected_open), false, inline_open)",
+    'useFrameworkHandler(open(injected_open), false, inline_open, undefined, "open")',
   );
   expect(code).not.toContain('"close": shut(given)');
   expect(code).not.toContain('"default"');

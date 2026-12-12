@@ -11,6 +11,7 @@ export const fail =
       folder: "components/app/routes/orders/components/regions/components/map",
       handled: true,
       inline: true,
+      source: "maplibre",
       surface: "resource",
     });
 

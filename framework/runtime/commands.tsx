@@ -1,8 +1,8 @@
 import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense, useId, useState } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 
-import { report } from "./errors";
+import { Catch } from "./boundary";
+import { markResource, report } from "./errors";
 import { queries } from "./queries";
 import type { Origin, CommandProps as Props } from "./types.ts";
 
@@ -13,7 +13,10 @@ export type {
   CommandProps as Props,
 } from "./types.ts";
 
-export const importBindings = () => import("./command-bindings");
+export const importBindings = () =>
+  import("./command-bindings").catch(
+    markResource.bind(undefined, "framework/commands", "bindings"),
+  );
 
 export const load = () =>
   queries.fetchQuery({
@@ -38,17 +41,25 @@ export const show = (
 ) => open(setOrigin);
 
 export const reportOpenError = (cause: unknown) => {
-  report(cause, { handled: true, surface: "handler" });
+  report(cause, {
+    folder: "framework/commands",
+    handled: true,
+    source: "open",
+    surface: "handler",
+  });
 };
 
 export const reportResourceError = (
+  source: string,
   cause: unknown,
   { componentStack }: ErrorInfo,
 ) => {
   report(cause, {
     componentStack,
+    folder: "framework/commands",
     handled: true,
     inline: true,
+    source,
     surface: "resource",
   });
 };
@@ -81,16 +92,26 @@ export const Show = (props: Props) => {
                 inlineSize: hotkey === "Mod+K" ? "6ch" : "1ch",
               }}
             >
-              <ErrorBoundary fallback={hotkey} onError={reportResourceError}>
+              <Catch
+                fallback={hotkey}
+                folder="framework/commands"
+                onError={reportResourceError.bind(undefined, "hint")}
+                source="hint"
+              >
                 <Suspense fallback={hotkey}>
                   <Hint hotkey={hotkey} />
                 </Suspense>
-              </ErrorBoundary>
+              </Catch>
             </kbd>
           </span>
         )}
       </button>
-      <ErrorBoundary fallback={null} onError={reportResourceError}>
+      <Catch
+        fallback={null}
+        folder="framework/commands"
+        onError={reportResourceError.bind(undefined, "bindings")}
+        source="bindings"
+      >
         <Suspense fallback={null}>
           <Bindings
             {...props}
@@ -99,7 +120,7 @@ export const Show = (props: Props) => {
             setOrigin={setOrigin}
           />
         </Suspense>
-      </ErrorBoundary>
+      </Catch>
     </>
   );
 };

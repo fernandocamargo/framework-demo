@@ -1,6 +1,7 @@
 import type { MapEvent } from "react-map-gl/maplibre";
 
 import { BOUNDS } from "@/components/app/routes/orders/components/regions/components/map/constants";
+import { report } from "framework";
 
 export const fit = ({ target }: MapEvent) => {
   const credits =
@@ -29,5 +30,13 @@ export const prepare = (
   target.once("webglcontextlost", fail.bind(undefined, send));
 };
 
-export const fail = (send: (event: { type: "fail" }) => void) =>
+export const fail = (send: (event: { type: "fail" }) => void) => {
+  report(new Error("WebGL context lost"), {
+    folder: "components/app/routes/orders/components/regions/components/map",
+    handled: true,
+    inline: true,
+    source: "webglcontextlost",
+    surface: "resource",
+  });
   send({ type: "fail" });
+};

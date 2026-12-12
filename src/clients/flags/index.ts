@@ -7,7 +7,13 @@ import { subscribe } from "./context";
 import { definitions } from "./definitions";
 
 export const reportProviderError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "read" });
+  report(cause, {
+    folder: "clients/flags",
+    handled: true,
+    inline: true,
+    source: "provider",
+    surface: "read",
+  });
 };
 
 export const provider = new InMemoryProvider(definitions);

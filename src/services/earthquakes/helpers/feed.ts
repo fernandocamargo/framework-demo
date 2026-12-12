@@ -98,7 +98,13 @@ export const connect = (source: FeedSource) =>
   );
 
 export const reconnect = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "read" });
+  report(cause, {
+    folder: "services/earthquakes",
+    handled: true,
+    inline: true,
+    source: "socket",
+    surface: "read",
+  });
 
   return timer(RECONNECT_MS);
 };
@@ -116,7 +122,9 @@ export const recover = (cause: unknown) =>
 export const accept = (snapshot: Snapshot, update: Update) => {
   if (update.catalogue instanceof Error)
     report(update.catalogue, {
+      folder: "services/earthquakes",
       inline: snapshot.catalogue !== "ready",
+      source: "catalogue",
       surface: "read",
     });
 

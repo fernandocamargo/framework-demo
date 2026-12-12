@@ -8,6 +8,7 @@ export const recover = (cause: unknown) => {
     folder: "components/app/routes/report/components/rates",
     handled: true,
     inline: true,
+    source: "countries",
     surface: "read",
   });
 

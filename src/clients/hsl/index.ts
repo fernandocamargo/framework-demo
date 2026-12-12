@@ -6,11 +6,23 @@ import { report } from "framework";
 import { HSL_SOCKET, TRAM_TOPIC } from "./constants";
 
 export const reportError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "read" });
+  report(cause, {
+    folder: "clients/hsl",
+    handled: true,
+    inline: true,
+    source: "mqtt",
+    surface: "read",
+  });
 };
 
 export const reportLoadError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "resource" });
+  report(cause, {
+    folder: "clients/hsl",
+    handled: true,
+    inline: true,
+    source: "import",
+    surface: "resource",
+  });
 };
 
 export const forward = (

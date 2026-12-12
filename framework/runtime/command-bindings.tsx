@@ -15,9 +15,9 @@ import {
 import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
-import { ErrorBoundary } from "react-error-boundary";
 
-import { report } from "./errors";
+import { Catch } from "./boundary";
+import { markResource, report } from "./errors";
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
 import type {
@@ -120,7 +120,10 @@ export const select = (
   current.callback(new KeyboardEvent("keydown"), current);
 };
 
-export const load = () => import("./command-panel");
+export const load = () =>
+  import("./command-panel").catch(
+    markResource.bind(undefined, "framework/commands", "panel"),
+  );
 
 export const Panel = lazy(load);
 
@@ -150,7 +153,13 @@ export const reportPanelError = (
   cause: unknown,
   { componentStack }: ErrorInfo,
 ) => {
-  report(cause, { componentStack, handled: true, surface: "handler" });
+  report(cause, {
+    componentStack,
+    folder: "framework/commands",
+    handled: true,
+    source: "panel",
+    surface: "handler",
+  });
 };
 
 export const Show = ({
@@ -189,7 +198,12 @@ export const Show = ({
   return (
     <>
       {origin && (
-        <ErrorBoundary fallback={null} onError={reportPanelError}>
+        <Catch
+          fallback={null}
+          folder="framework/commands"
+          onError={reportPanelError}
+          source="panel"
+        >
           <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
             <Context value={scope}>
               <Suspense fallback={<Wait label={label} onClose={onClose} />}>
@@ -207,7 +221,7 @@ export const Show = ({
               </Suspense>
             </Context>
           </HotkeysProvider>
-        </ErrorBoundary>
+        </Catch>
       )}
     </>
   );

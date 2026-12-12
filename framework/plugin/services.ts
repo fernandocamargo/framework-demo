@@ -536,7 +536,7 @@ export function enhanceService({
       : []),
     ...others.map(callInline),
     `  const frameworkMade = useFrameworkMemo(createFrameworkService.bind(undefined${clients ? ", frameworkClients" : ""}${others.length ? `, ${others.map(localOf).join(", ")}` : ""}), [${[...(clients ? ["frameworkClients"] : []), ...others.map(localOf)].join(", ")}]);`,
-    ...writes.map(writeHook),
+    ...writes.map(writeHook.bind(undefined, own)),
     ...(writes.length
       ? [
           `  return useFrameworkMemo(() => Object.assign({}, frameworkMade, { ${writes.map(writeEntry).join(", ")} }), [frameworkMade, ${writes.map(writeLocal).join(", ")}]);`,
@@ -1303,8 +1303,8 @@ export const hasLocal = (local: string, [name]: [string, string]) =>
 
 export const writeLocal = ({ index }: Write) => `frameworkWrite_${index}`;
 
-export const writeHook = (write: Write) =>
-  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations, frameworkInline, frameworkFolder);`;
+export const writeHook = (own: string, write: Write) =>
+  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations, frameworkInline, frameworkFolder, ${JSON.stringify(`services/${own}.${write.operation}`)});`;
 
 export const writeEntry = (write: Write) =>
   `${JSON.stringify(write.operation)}: ${writeLocal(write)}`;

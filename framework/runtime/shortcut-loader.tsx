@@ -1,7 +1,7 @@
 import type { ErrorInfo } from "react";
 import { lazy, Suspense } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 
+import { Catch } from "./boundary";
 import { report } from "./errors";
 import { queries } from "./queries";
 import type { ShortcutProps as Props } from "./types.ts";
@@ -29,19 +29,22 @@ export const reportShortcutError = (
     folder,
     handled: true,
     inline: true,
+    source: "shortcuts",
     surface: "resource",
   });
 };
 
 export const Register = (props: Props) => (
-  <ErrorBoundary
+  <Catch
     fallback={null}
+    folder={props.path}
     onError={reportShortcutError.bind(undefined, props.path)}
+    source="shortcuts"
   >
     <Suspense fallback={null}>
       <Registration {...props} />
     </Suspense>
-  </ErrorBoundary>
+  </Catch>
 );
 
 export default Register;

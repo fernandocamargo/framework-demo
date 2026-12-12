@@ -29,14 +29,21 @@ export const report = (
     state: { data },
   }: { meta?: QueryMeta; queryKey?: QueryKey; state: { data: unknown } },
 ) => {
-  mark("read", cause, locate(queryKey));
+  if (queryKey?.[0] === "framework" && queryKey[1] !== "read") return;
+
+  const folder = locate(queryKey);
+  const source = sourceOf(queryKey);
+  mark("read", cause, folder, source);
 
   if (data !== undefined && !meta?.frameworkOperation)
-    notify(cause, { folder: locate(queryKey), surface: "read" });
+    notify(cause, { folder, source, surface: "read" });
 };
 
 export const folderOf = (meta: QueryMeta | undefined) =>
   Predicate.isString(meta?.frameworkFolder) ? meta.frameworkFolder : undefined;
+
+export const sourceOfMeta = (meta: QueryMeta | undefined) =>
+  Predicate.isString(meta?.frameworkSource) ? meta.frameworkSource : undefined;
 
 export const reject: NonNullable<MutationCacheConfig["onError"]> = (
   cause,
@@ -47,6 +54,7 @@ export const reject: NonNullable<MutationCacheConfig["onError"]> = (
   notify(cause, {
     folder: folderOf(mutation.meta),
     inline: mutation.meta?.frameworkInline === true,
+    source: sourceOfMeta(mutation.meta),
     surface: mutation.meta?.frameworkHandler
       ? (partOf(cause) ?? "handler")
       : "write",
@@ -132,7 +140,27 @@ export const read = <Value, Selected = null | Value>(
     : prepared;
 };
 
-export const locate = (key: QueryKey | undefined) =>
-  key?.[0] === "framework" && key[1] === "read" && Predicate.isString(key[2])
-    ? key[2]
-    : undefined;
+export const stripIndex = (file: string) =>
+  file.replace(/\/index\.[jt]sx?$/u, "");
+
+export const locate = (key: QueryKey | undefined) => {
+  if (key?.[0] !== "framework" || key[1] !== "read") return undefined;
+
+  if (key[2] === "operation" && Predicate.isString(key[3]))
+    return stripIndex(key[3]);
+
+  return Predicate.isString(key[2]) ? key[2] : undefined;
+};
+
+export const sourceOf = (key: QueryKey | undefined) => {
+  if (key?.[0] !== "framework" || key[1] !== "read") return undefined;
+
+  if (
+    key[2] === "operation" &&
+    Predicate.isString(key[3]) &&
+    Predicate.isString(key[4])
+  )
+    return `${stripIndex(key[3])}.${key[4]}`;
+
+  return Predicate.isString(key[2]) ? "async" : undefined;
+};

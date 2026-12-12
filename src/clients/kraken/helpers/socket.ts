@@ -35,7 +35,13 @@ export const subscribe = (receive: (text: string) => void) => {
 };
 
 export const reconnect = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "read" });
+  report(cause, {
+    folder: "clients/kraken",
+    handled: true,
+    inline: true,
+    source: "socket",
+    surface: "read",
+  });
 
   return timer(RETRY_MS);
 };

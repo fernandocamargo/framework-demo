@@ -3810,7 +3810,7 @@ export const prepareHandler = (
       prepareHandlerOperation.bind(undefined, name, inline, folderArg),
     ),
     `  const injected_${name} = { ...given${operations.length ? `, async: { ${operations.map(handlerOperationEntry.bind(undefined, name)).join(", ")} }` : ""} };`,
-    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline}${folderArg});`,
+    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline}, ${folder ? JSON.stringify(folder) : "undefined"}, ${JSON.stringify(name)});`,
   ].join("\n");
 };
 

@@ -5,7 +5,7 @@ import { UNSAFE_DataRouterContext } from "react-router";
 
 import { unwrapRouter } from "./route";
 import { navigate } from "./snapshot";
-import type { SnapshotRouter as Router } from "./types.ts";
+import type { Details, SnapshotRouter as Router } from "./types.ts";
 
 export const read = (router: Router, failed: null | string) =>
   failed === null ? null : router.state.location.key;
@@ -72,14 +72,22 @@ export const Located = ({
 /** Outside a router (a test, an isolated story) nothing navigates, so nothing resets the boundary. */
 export const Catch = ({
   folder,
+  source,
+  surface,
   ...props
-}: ErrorBoundaryProps & { folder?: string }) => {
+}: ErrorBoundaryProps & {
+  folder?: string;
+  source?: string;
+  surface?: Details["surface"];
+}) => {
   const context = useContext(UNSAFE_DataRouterContext);
   const router = unwrapRouter(context?.router);
 
   const detail = {
     folder,
     snapshot: router ? navigate.bind(undefined, router) : undefined,
+    source,
+    surface,
   };
 
   return router ? (

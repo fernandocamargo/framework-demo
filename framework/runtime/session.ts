@@ -47,12 +47,27 @@ export const ignoredActions = [
   REHYDRATE,
 ];
 
-export const reportListenerError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "handler" });
+export const reportListenerError = (
+  cause: unknown,
+  { raisedBy }: { raisedBy: string },
+) => {
+  report(cause, {
+    folder: "framework/session",
+    handled: true,
+    inline: true,
+    source: `listener:${raisedBy}`,
+    surface: "handler",
+  });
 };
 
 export const reportStorageError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "resource" });
+  report(cause, {
+    folder: "framework/session",
+    handled: true,
+    inline: true,
+    source: "persist:write",
+    surface: "resource",
+  });
 };
 
 export const hasRehydrateError = (action: Action) =>
@@ -62,7 +77,13 @@ export const hasRehydrateError = (action: Action) =>
 
 export const reportRehydrateError = (action: Action) => {
   if (Predicate.hasProperty(action, "err") && action.err)
-    report(action.err, { handled: true, inline: true, surface: "resource" });
+    report(action.err, {
+      folder: "framework/session",
+      handled: true,
+      inline: true,
+      source: "persist:rehydrate",
+      surface: "resource",
+    });
 };
 
 export const listener = createListenerMiddleware<FlatSession>({

@@ -155,7 +155,7 @@ export const provided = (
     "  const { reset } = useQueryErrorResetBoundary();",
     "  return createFrameworkElement(",
     "    FrameworkBoundary,",
-    "    { FallbackComponent: FrameworkFailure, onReset: reset },",
+    '    { FallbackComponent: FrameworkFailure, folder: "components/root", onReset: reset },',
     "    createFrameworkElement(",
     "      Environment,",
     "      { value: frameworkEnvironment },",

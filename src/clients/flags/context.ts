@@ -25,7 +25,13 @@ export const synchronize = async (context: Context) => {
 };
 
 export const reportContextError = (cause: unknown) => {
-  report(cause, { handled: true, inline: true, surface: "read" });
+  report(cause, {
+    folder: "clients/flags",
+    handled: true,
+    inline: true,
+    source: "context",
+    surface: "read",
+  });
 };
 
 export const receive = ({ data, isSuccess }: QueryObserverResult<Context>) => {

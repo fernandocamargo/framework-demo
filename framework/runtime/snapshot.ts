@@ -1,6 +1,6 @@
 import type { Mutation, Query } from "@tanstack/query-core";
 
-import { failures, partOf, report } from "./errors";
+import { describeError, failures, partOf, report } from "./errors";
 import type { Failure, SnapshotRouter as Router } from "./types.ts";
 
 export type { SnapshotRouter as Router } from "./types.ts";
@@ -9,12 +9,7 @@ export const omit = <Value>(key: string, value: Value) => {
   if (/(?:tokens?|password|authorization|cookies?|secret)$/i.test(key))
     return undefined;
 
-  if (value instanceof Error)
-    return {
-      message: value.message,
-      name: value.name,
-      stack: value.stack,
-    };
+  if (value instanceof Error) return describeError(value);
 
   return value;
 };
@@ -56,11 +51,16 @@ export const capture = ({ detail }: Failure) => {
   detail.snapshot = complete.bind(undefined, detail.snapshot);
 };
 
+export const collectKey = (keys: string[], _value: string, key: string) => {
+  keys.push(key);
+};
+
 export const redact = (search: string) => {
   const parameters = new URLSearchParams(search);
 
   // Keep the keys stable while deleting parameters.
-  const keys = [...parameters.keys()];
+  const keys: string[] = [];
+  parameters.forEach(collectKey.bind(undefined, keys));
 
   for (const key of keys) {
     if (/(?:tokens?|password|authorization|cookies?|secret)$/i.test(key))
@@ -125,6 +125,7 @@ export const recover = (
       handled: true,
       inline: true,
       snapshot: navigate.bind(undefined, router),
+      source: "route",
       surface: partOf(error) ?? "route",
     });
   }

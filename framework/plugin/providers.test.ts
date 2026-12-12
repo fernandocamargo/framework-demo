@@ -93,7 +93,7 @@ await test("Root's route element wraps its providers with the app's last error b
   );
   assert.match(
     code,
-    /const \{ reset \} = useQueryErrorResetBoundary\(\);\s+return createFrameworkElement\(\s+FrameworkBoundary,\s+\{ FallbackComponent: FrameworkFailure, onReset: reset \},\s+createFrameworkElement\(\s+Environment,/,
+    /const \{ reset \} = useQueryErrorResetBoundary\(\);\s+return createFrameworkElement\(\s+FrameworkBoundary,\s+\{ FallbackComponent: FrameworkFailure, folder: "components\/root", onReset: reset \},\s+createFrameworkElement\(\s+Environment,/,
   );
 });
 

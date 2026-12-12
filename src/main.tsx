@@ -4,10 +4,19 @@ import { onCLS, onINP, onLCP } from "web-vitals";
 import type { Metric } from "web-vitals";
 
 import Root from "@/components/root";
-import { callbacks, prepareRoute } from "framework";
+import { callbacks, prepareRoute, report as reportFailure } from "framework";
 
 export const report = (metric: Metric) => {
   if (import.meta.env.DEV) console.info(metric);
+};
+
+export const reportStartupError = (cause: unknown) => {
+  reportFailure(cause, {
+    folder: "app",
+    handled: false,
+    source: "startup",
+    surface: "route",
+  });
 };
 
 export const mount = (application: ReturnType<typeof createRoot>) =>
@@ -29,4 +38,6 @@ export const render = async () => {
   startTransition(mount.bind(undefined, application));
 };
 
-void render();
+export const start = () => render().catch(reportStartupError);
+
+void start();

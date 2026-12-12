@@ -13,9 +13,9 @@ export { SOURCE_LOCALE } from "./constants";
 
 export const css = String.raw;
 
-export { callbacks, failures, report, toasts } from "./errors";
+export { callbacks, describeError, failures, report, toasts } from "./errors";
 
-export type { Failure, Observers } from "./errors";
+export type { ErrorSummary, Failure, Observers } from "./errors";
 
 export { FieldError } from "./field-error";
 

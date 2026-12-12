@@ -34,6 +34,12 @@ export type HttpClient = {
   post: <Body>(path: string, body: Body) => Promise<void>;
 };
 
+export type HttpErrorDetails = {
+  cause?: unknown;
+  method?: string;
+  path?: string;
+};
+
 export type HttpSlot = {
   client?: Promise<HttpClient>;
 };

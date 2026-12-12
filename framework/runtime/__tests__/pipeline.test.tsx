@@ -9,11 +9,22 @@ import { expect, test, vi } from "vitest";
 import { createActor, waitFor as waitForActor } from "xstate";
 
 import { Catch } from "#framework/runtime/boundary.tsx";
-import { callbacks, failures, report, toasts } from "#framework/runtime/errors";
+import {
+  callbacks,
+  describeError,
+  failures,
+  report,
+  toasts,
+} from "#framework/runtime/errors";
 import type { Failure, Info } from "#framework/runtime/errors";
 import { load as loadMessages } from "#framework/runtime/i18n";
 import { connect } from "#framework/runtime/platform";
-import { queries, read } from "#framework/runtime/queries";
+import {
+  locate as locateQuery,
+  queries,
+  read,
+  sourceOf as sourceOfQuery,
+} from "#framework/runtime/queries";
 import { loadRouteError, useFailure } from "#framework/runtime/route";
 import {
   listener,
@@ -23,7 +34,14 @@ import {
 import { loadSkinModule } from "#framework/runtime/skins";
 import { subscribe } from "#framework/runtime/snapshot";
 import { connect as connectFlags } from "#framework/runtime/snapshot-flags";
-import { build, inspect, useStatechart } from "#framework/runtime/statechart";
+import {
+  build,
+  inspect,
+  keyOf,
+  restore,
+  save,
+  useStatechart,
+} from "#framework/runtime/statechart";
 import { loadRegion, ToastOutlet } from "#framework/runtime/toasts.tsx";
 
 export const receive = vi.fn<(event: Failure) => void>();
@@ -95,6 +113,7 @@ export const renderFailure = async () => {
   expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
     componentStack: expect.stringContaining("explode"),
     folder: "components/rendering",
+    source: "boundary",
   });
 };
 
@@ -111,7 +130,10 @@ export const readFailure = async () => {
   );
 
   await shown.findByText("Read unavailable");
-  expect(receive.mock.calls[0]?.[0].detail.folder).toBe("components/reading");
+  expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+    folder: "components/reading",
+    source: "async",
+  });
 };
 
 export const writeFailure = async () => {
@@ -137,7 +159,10 @@ export const routeFailure = async () => {
 
   try {
     await shown.findByText("Route refused");
-    expect(receive.mock.calls[0]?.[0].detail.folder).toBe("components/routing");
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      folder: "components/routing",
+      source: "route",
+    });
   } finally {
     unsubscribe();
     router.dispose();
@@ -147,11 +172,17 @@ export const routeFailure = async () => {
 export const handlerFailure = () => {
   const event = new ErrorEvent("error", {
     cancelable: true,
+    colno: 7,
     error: new Error("Handler refused"),
+    filename: "https://app.test/bundle.js",
+    lineno: 42,
   });
 
   window.dispatchEvent(event);
   expect(event.defaultPrevented).toBe(false);
+  expect(receive.mock.calls[0]?.[0].detail.location).toBe(
+    "https://app.test/bundle.js:42:7",
+  );
   expect(toasts.visibleToasts).toHaveLength(0);
 };
 
@@ -177,6 +208,10 @@ export const resourceFailure = () => {
     const event = new Event("error", { cancelable: true });
     image.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      location: expect.stringMatching(/^img:.*\/missing\.png$/u),
+      source: "img",
+    });
   } finally {
     image.remove();
   }
@@ -501,6 +536,7 @@ export const recoverableFailure = () => {
     componentStack: "\n    at Recovered",
     handled: true,
     inline: true,
+    source: "recoverable",
     surface: "render",
   });
   expect(toasts.visibleToasts).toHaveLength(0);
@@ -578,6 +614,7 @@ export const handledChartFailure = async () => {
       folder: "components/handled-chart",
       handled: true,
       inline: true,
+      source: expect.stringMatching(/^recovered:xstate\.error\.actor\./u),
       surface: "chart",
     });
     expect(toasts.visibleToasts).toHaveLength(0);
@@ -640,12 +677,28 @@ export async function verifyAssetFallbacks() {
       receive.mock.calls.map(([event]) => ({
         folder: event.detail.folder,
         inline: event.detail.inline,
+        source: event.detail.source,
         surface: event.detail.surface,
       })),
     ).toEqual([
-      { folder: "components/skin-probe", inline: true, surface: "resource" },
-      { folder: "components/i18n-probe", inline: true, surface: "resource" },
-      { folder: "components/route-probe", inline: true, surface: "resource" },
+      {
+        folder: "components/skin-probe",
+        inline: true,
+        source: "skin:default",
+        surface: "resource",
+      },
+      {
+        folder: "components/i18n-probe",
+        inline: true,
+        source: "i18n:pt-BR",
+        surface: "resource",
+      },
+      {
+        folder: "components/route-probe",
+        inline: true,
+        source: "route:error",
+        surface: "resource",
+      },
     ]);
     expect(toasts.visibleToasts).toHaveLength(0);
   } finally {
@@ -683,14 +736,34 @@ export async function verifySessionPipeline() {
     await waitFor(() => expect(receive).toHaveBeenCalledTimes(3));
     expect(
       receive.mock.calls.map(([event]) => ({
+        folder: event.detail.folder,
         inline: event.detail.inline,
         message: event.detail.error.message,
+        source: event.detail.source,
         surface: event.detail.surface,
       })),
     ).toEqual([
-      { inline: true, message: "Listener failure", surface: "handler" },
-      { inline: true, message: "Storage quota exceeded", surface: "resource" },
-      { inline: true, message: "Corrupt storage", surface: "resource" },
+      {
+        folder: "framework/session",
+        inline: true,
+        message: "Listener failure",
+        source: "listener:effect",
+        surface: "handler",
+      },
+      {
+        folder: "framework/session",
+        inline: true,
+        message: "Storage quota exceeded",
+        source: "persist:write",
+        surface: "resource",
+      },
+      {
+        folder: "framework/session",
+        inline: true,
+        message: "Corrupt storage",
+        source: "persist:rehydrate",
+        surface: "resource",
+      },
     ]);
     expect(toasts.visibleToasts).toHaveLength(0);
   } finally {
@@ -740,8 +813,10 @@ export async function verifyToastBoundary() {
     const detail = receive.mock.calls[0]?.[0].detail;
     expect(detail?.error.message).toBe("Toast notification crashed");
     expect(detail).toMatchObject({
+      folder: "framework/toasts",
       handled: true,
       inline: true,
+      source: "toast-region",
       surface: "render",
     });
   } finally {
@@ -754,4 +829,118 @@ export async function verifyToastBoundary() {
 test(
   "a failing toast outlet reports inline without unmounting the root app",
   verifyToastBoundary,
+);
+
+export function verifyOperationQueryAndCauseChain() {
+  const key = [
+    "framework",
+    "read",
+    "operation",
+    "services/products/index.ts",
+    "search",
+    [{ page: 1 }],
+  ] as const;
+
+  expect(locateQuery(key)).toBe("services/products");
+  expect(sourceOfQuery(key)).toBe("services/products.search");
+  expect(locateQuery(["framework", "read", "components/products"])).toBe(
+    "components/products",
+  );
+  expect(sourceOfQuery(["framework", "read", "components/products"])).toBe(
+    "async",
+  );
+
+  const root = Object.assign(new Error("Upstream 502"), {
+    code: "ERR_BAD_GATEWAY",
+    method: "PATCH",
+    path: "/api/products/1",
+    status: 502,
+  });
+
+  const wrapped = new Error("Stock save failed", { cause: root });
+
+  expect(describeError(wrapped)).toMatchObject({
+    cause: {
+      code: "ERR_BAD_GATEWAY",
+      message: "Upstream 502",
+      method: "PATCH",
+      name: "Error",
+      path: "/api/products/1",
+      status: 502,
+    },
+    message: "Stock save failed",
+    name: "Error",
+  });
+
+  const circular = new Error("Circular root");
+  Object.defineProperty(circular, "cause", {
+    configurable: true,
+    value: circular,
+  });
+  expect(describeError(circular).message).toBe("Circular root");
+}
+
+test(
+  "operation query coordinates and recursive cause chains preserve where and why",
+  verifyOperationQueryAndCauseChain,
+);
+
+export const rejectQuota = () => {
+  throw new Error("Quota exceeded");
+};
+
+export function verifyStatechartPersistenceDiagnostics() {
+  receive.mockClear();
+  failures.addEventListener("failure", receive);
+  const key = keyOf("components/corrupt-chart", "1");
+  sessionStorage.setItem(key, "{not-valid-json");
+
+  const { machine } = build(
+    {
+      id: "components/corrupt-chart",
+      persist: true,
+      services: {},
+      states: describeHandled,
+      version: "1",
+    },
+    {},
+  );
+
+  const actor = createActor(machine, { input: {} });
+
+  const setItem = vi
+    .spyOn(Storage.prototype, "setItem")
+    .mockImplementation(rejectQuota);
+
+  try {
+    expect(restore(key, "components/corrupt-chart")).toBeUndefined();
+    const failSave = vi.fn<(cause: unknown) => void>();
+    save(key, machine, failSave, actor.getSnapshot());
+    expect(failSave).toHaveBeenCalledTimes(1);
+    report(failSave.mock.calls[0]?.[0]);
+
+    expect(receive).toHaveBeenCalledTimes(3);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      folder: "components/corrupt-chart",
+      handled: true,
+      inline: true,
+      source: "persist:parse",
+      surface: "chart",
+    });
+    expect(receive.mock.calls[2]?.[0].detail).toMatchObject({
+      folder: "components/corrupt-chart",
+      source: "persist:save",
+      surface: "chart",
+    });
+  } finally {
+    setItem.mockRestore();
+    sessionStorage.removeItem(key);
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "persisted statechart parse and storage failures report exact persistence sources",
+  verifyStatechartPersistenceDiagnostics,
 );

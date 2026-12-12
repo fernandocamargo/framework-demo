@@ -3,6 +3,7 @@ import type { Failure } from "framework";
 import { make } from "framework/testing";
 
 import { fail } from "./handlers";
+import { fail as failWebgl } from "./helpers/events";
 import { includes, render } from "./helpers/markers";
 import { supports } from "./helpers/support";
 import mocks from "./mocks";
@@ -72,15 +73,27 @@ export function verifyMapErrorReporting() {
 
   try {
     handler({ error: cause, target: null });
-    expect(send).toHaveBeenCalledExactlyOnceWith({ type: "fail" });
-    expect(receive).toHaveBeenCalledTimes(1);
+    failWebgl(send);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(receive).toHaveBeenCalledTimes(2);
     expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
       error: cause,
       folder: "components/app/routes/orders/components/regions/components/map",
       handled: true,
       inline: true,
+      source: "maplibre",
       surface: "resource",
     });
+    expect(receive.mock.calls[1]?.[0].detail).toMatchObject({
+      folder: "components/app/routes/orders/components/regions/components/map",
+      handled: true,
+      inline: true,
+      source: "webglcontextlost",
+      surface: "resource",
+    });
+    expect(receive.mock.calls[1]?.[0].detail.error.message).toBe(
+      "WebGL context lost",
+    );
     expect(toasts.visibleToasts).toHaveLength(0);
   } finally {
     failures.removeEventListener("failure", receive);

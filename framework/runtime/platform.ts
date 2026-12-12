@@ -48,10 +48,16 @@ export const isMedia = (
   hasProperty(target, "src") &&
   isString(target.src);
 
+export const formatLocation = (event: ErrorEvent) =>
+  event.filename
+    ? `${event.filename}:${event.lineno}:${event.colno}`
+    : undefined;
+
 export const fail = (event: Event) => {
   if (isError(event)) {
     report(event.error ?? event.message, {
       handled: false,
+      location: formatLocation(event),
       surface: "handler",
     });
 
@@ -67,11 +73,16 @@ export const fail = (event: Event) => {
         ? target.href
         : undefined;
 
-  if (address)
+  if (address && hasProperty(target, "tagName") && isString(target.tagName)) {
+    const tag = target.tagName.toLowerCase();
+
     report(new Error(`Resource failed: ${address}`), {
       handled: false,
+      location: `${tag}:${address}`,
+      source: tag,
       surface: "resource",
     });
+  }
 };
 
 export const connect = () => {

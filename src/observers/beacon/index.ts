@@ -1,8 +1,20 @@
 import { env } from "@/environment";
+import { describeError } from "framework";
 import type { Failure, Observers } from "framework";
 
 export const send = ({
-  detail: { componentStack, error, folder, handled, surface },
+  detail: {
+    componentStack,
+    error,
+    folder,
+    handled,
+    inline,
+    location,
+    source,
+    status,
+    statusText,
+    surface,
+  },
 }: Failure) => {
   if (!env.failuresUrl) return;
 
@@ -10,9 +22,14 @@ export const send = ({
     env.failuresUrl,
     JSON.stringify({
       componentStack,
-      error: { message: error.message, name: error.name, stack: error.stack },
+      error: describeError(error),
       folder,
       handled,
+      inline,
+      location,
+      source,
+      status,
+      statusText,
       surface,
     }),
   );

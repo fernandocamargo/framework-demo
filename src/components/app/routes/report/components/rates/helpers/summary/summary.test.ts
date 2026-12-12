@@ -40,6 +40,7 @@ export function verifyPlacesRecovery() {
       folder: "components/app/routes/report/components/rates",
       handled: true,
       inline: true,
+      source: "countries",
       surface: "read",
     });
     expect(toasts.visibleToasts).toHaveLength(0);

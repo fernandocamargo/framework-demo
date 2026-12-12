@@ -83,13 +83,13 @@ export async function checkFlow() {
       .mockRejectedValue(asyncProblem);
 
     const first = renderHook(() =>
-      useHandler(syncFail, true, false, "components/flow"),
+      useHandler(syncFail, true, false, "components/flow", "syncFail"),
     );
 
     await first.result.current[0]();
 
     const second = renderHook(() =>
-      useHandler(asyncFail, true, true, "components/flow"),
+      useHandler(asyncFail, true, true, "components/flow", "asyncFail"),
     );
 
     await second.result.current[0]();
@@ -100,6 +100,7 @@ export async function checkFlow() {
       folder: "components/flow",
       handled: true,
       inline: false,
+      source: "handlers.syncFail",
       surface: "handler",
     });
     expect(listener.mock.calls[1]?.[0].detail).toMatchObject({
@@ -107,6 +108,7 @@ export async function checkFlow() {
       folder: "components/flow",
       handled: true,
       inline: true,
+      source: "handlers.asyncFail",
       surface: "handler",
     });
     expect(failures.visibleToasts).toHaveLength(1);
@@ -175,9 +177,10 @@ export const useInline = (operation: () => Promise<void>, inline: boolean) => {
     [],
     inline,
     "components/inline-write",
+    "services/products.setStock",
   );
 
-  return useHandler(write, false, inline, "components/inline-write");
+  return useHandler(write, false, inline, "components/inline-write", "save");
 };
 
 export async function checkInline(inline: boolean) {
@@ -191,9 +194,11 @@ export async function checkInline(inline: boolean) {
   expect(result.current[1]).toBe(false);
   expect(result.current[2]).toBe(problem);
   expect(listener).toHaveBeenCalledTimes(1);
-  expect(listener.mock.calls[0]?.[0].detail.folder).toBe(
-    "components/inline-write",
-  );
+  expect(listener.mock.calls[0]?.[0].detail).toMatchObject({
+    folder: "components/inline-write",
+    source: "services/products.setStock",
+    surface: "write",
+  });
   expect(failures.visibleToasts).toHaveLength(inline ? 0 : 1);
   operation.mockResolvedValue();
   await act(result.current[0]);

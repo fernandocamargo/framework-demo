@@ -300,6 +300,7 @@ export const loadRouteError = async (
       folder,
       handled: true,
       inline: true,
+      source: "route:error",
       surface: "resource",
     });
 

@@ -50,6 +50,7 @@ import type {
   CallbackActorRef,
   CallbackLogicFunction,
   InspectionEvent,
+  StateValue,
 } from "xstate";
 import {
   createMachine,
@@ -368,6 +369,11 @@ export const save = (
     if (sessionStorage.getItem(key) !== saved)
       sessionStorage.setItem(key, saved);
   } catch (error) {
+    note(error, {
+      folder: machine.id,
+      source: "persist:save",
+      surface: "chart",
+    });
     fail(error);
   }
 };
@@ -388,8 +394,16 @@ export const revive = (saved: { status: "active" }) => ({
  * The flow the tab saved under that key, if any. A storage that refuses the read throws here, while
  * the component renders, so the folder's error layer shows.
  */
-export const restore = (key: string) => {
-  const entry = sessionStorage.getItem(key);
+export const restore = (key: string, folder?: string) => {
+  let entry: null | string;
+
+  try {
+    entry = sessionStorage.getItem(key);
+  } catch (error) {
+    note(error, { folder, source: "persist:restore", surface: "chart" });
+
+    throw error;
+  }
 
   if (entry === null) return undefined;
 
@@ -397,7 +411,15 @@ export const restore = (key: string) => {
     const value: unknown = JSON.parse(entry);
 
     return isSaved(value) ? revive(value) : undefined;
-  } catch {
+  } catch (cause) {
+    notify(cause, {
+      folder,
+      handled: true,
+      inline: true,
+      source: "persist:parse",
+      surface: "chart",
+    });
+
     return undefined;
   }
 };
@@ -454,7 +476,7 @@ export const build = <
           context: { ...context?.({ input: props }), ...snapshot.context },
         })
       : persist
-        ? restore(key)
+        ? restore(key, id)
         : undefined,
     view,
   };
@@ -567,6 +589,7 @@ export function useStatechart<
     note(failure.error, {
       folder: chart.id,
       snapshot: capture.bind(undefined, actor, router),
+      source: describeChartSource(failure, { type: "init" }),
       surface: "chart",
     });
 
@@ -611,6 +634,40 @@ export const capture = (actor: AnyActorRef, router?: Router) =>
     ),
   );
 
+export const isStateValue = (value: unknown): value is StateValue =>
+  Predicate.isString(value) || Predicate.isObject(value);
+
+export const formatStateEntry = ([key, child]: [
+  string,
+  StateValue | undefined,
+]) => {
+  const nested = child === undefined ? undefined : describeState(child);
+
+  return nested ? `${key}.${nested}` : key;
+};
+
+export const describeState = (value: StateValue): string | undefined => {
+  if (Predicate.isString(value)) return value;
+
+  const entries = Object.entries(value);
+
+  return entries.length ? entries.map(formatStateEntry).join("+") : undefined;
+};
+
+export const describeChartSource = (
+  snapshot: ActorSnapshot<unknown>,
+  event: { type: string },
+) => {
+  const state =
+    Predicate.isObject(snapshot) &&
+    Predicate.hasProperty(snapshot, "value") &&
+    isStateValue(snapshot.value)
+      ? describeState(snapshot.value)
+      : undefined;
+
+  return state ? `${state}:${event.type}` : event.type;
+};
+
 export const isActorError = (event: {
   type: string;
 }): event is { error: unknown; type: string } =>
@@ -624,11 +681,14 @@ export const report = (
   event: { type: string },
   router?: Router,
 ) => {
+  const source = describeChartSource(snapshot, event);
+
   if (snapshot.status === "error")
     notify(snapshot.error, {
       folder,
       handled: true,
       snapshot: capture.bind(undefined, actor, router),
+      source,
       surface: "chart",
     });
   else if (isActorError(event))
@@ -637,6 +697,7 @@ export const report = (
       handled: true,
       inline: true,
       snapshot: capture.bind(undefined, actor, router),
+      source,
       surface: partOf(event.error) ?? "chart",
     });
 };
