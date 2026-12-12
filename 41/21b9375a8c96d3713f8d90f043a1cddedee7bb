@@ -1,0 +1,24 @@
+framework/runtime/command-bindings.tsx
+  h_c82b19fdcb9818 20,201,224
+framework/runtime/commands.tsx
+  h_c82b19fdcb9818 5,95,104,109,123
+framework/runtime/isolate.tsx
+  h_c82b19fdcb9818 1-20
+framework/runtime/shortcut-loader.tsx
+  h_c82b19fdcb9818 5,38,47
+framework/runtime/shortcut-scope.tsx
+  h_c82b19fdcb9818 5,43,52
+framework/runtime/toasts.tsx
+  h_c82b19fdcb9818 5,37,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4121b9375a8c96d3713f8d90f043a1cddedee7bb",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
