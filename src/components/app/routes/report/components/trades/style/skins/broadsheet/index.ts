@@ -12,6 +12,11 @@ export default () => css`
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
+    color-scheme: light;
+    font:
+      16px / 1.5 var(--serif),
+      serif;
+    color: var(--text);
   }
   header {
     display: flex;
@@ -36,54 +41,13 @@ export default () => css`
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
     caption {
-      padding-block-end: var(--space-2);
-      color: var(--muted);
-      text-align: start;
-    }
-    th {
-      padding: var(--space-2) var(--space-3);
-      border-block-end: 1px solid var(--border);
-      text-align: start;
-    }
-    thead th {
-      color: var(--muted);
-      font-size: var(--type-small);
-      font-weight: 600;
-    }
-  }
-  thead > tr {
-    block-size: var(--trade-row);
-  }
-  @media (max-width: 40rem) {
-    table {
-      font-size: var(--type-small);
-      th {
-        padding-inline: var(--space-1);
-      }
-    }
-  }
-  > section[aria-busy="true"] > svg {
-    display: none;
-  }
-  & {
-    color-scheme: light;
-    font:
-      16px / 1.5 var(--serif),
-      serif;
-    color: var(--text);
-  }
-
-  table {
-    inline-size: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    caption {
       font-family: var(--sans);
       font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       text-align: start;
       padding-block-end: 0.4rem;
+      color: var(--muted);
     }
     th {
       padding: 0.4rem 0.6rem;
@@ -91,12 +55,20 @@ export default () => css`
       text-align: start;
     }
     thead th {
+      color: var(--muted);
       font-family: var(--sans);
       font-size: 0.66rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       border-block-end-width: 2px;
     }
+  }
+  thead > tr {
+    block-size: var(--trade-row);
+  }
+  > section[aria-busy="true"] > svg {
+    display: none;
   }
   @media (max-width: 40rem) {
     table {

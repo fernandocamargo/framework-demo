@@ -3,9 +3,13 @@ import { css } from "framework";
 export default () => css`
   & {
     --glyph-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 20h19L12 3zM12 10v4M12 17.2v.3'/%3E%3C/svg%3E");
+    --serif:
+      "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+      serif;
     --sans:
-      "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-    --heading: var(--sans);
+      "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue", Arial,
+      sans-serif;
+    --heading: var(--serif);
     --mono:
       ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     --type-title: 28px;
@@ -22,38 +26,55 @@ export default () => css`
     --space-5: 24px;
     --space-6: 32px;
     --space-7: 48px;
-    --radius-xs: 4px;
-    --radius-s: 8px;
-    --radius: 12px;
-    --radius-l: 16px;
+    --radius-xs: 0;
+    --radius-s: 0;
+    --radius: 0;
+    --radius-l: 0;
     --radius-full: 9999px;
     --overlay: rgb(0 0 0 / 48%);
     --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
     --ease: cubic-bezier(0.2, 0, 0, 1);
-    --header: 64px;
-    --shadow: none;
-    --placeholder: var(--surface-2);
-    --bg: #ffffff;
-    --surface: #f5f6f6;
-    --surface-2: #f6f7f7;
-    --surface-3: #eeefef;
-    --surface-4: #e8eaea;
-    --border: #dedfe2;
-    --border-strong: #858992;
-    --border-tertiary: #c6c8ce;
-    --text: #000000;
-    --muted: #4f525a;
-    --subtle: #62666d;
-    --link: #4e59b8;
-    --accent: #5e6ad2;
-    --accent-hover: #828fff;
-    --accent-pressed: #5e69d1;
-    --on-accent: #ffffff;
-    --on-accent-hover: #010102;
-    --danger: #c02626;
-    --danger-soft: #fde8e8;
-    --warn: #9a5200;
-    --warn-soft: #fff1dc;
+    --header: 80px;
+    --control: 44px;
+    --field: 44px;
+    --footer: 60px;
+    --content-width: 80rem;
+    --gutter: clamp(16px, 3vw, 32px);
+    --layer: var(--surface);
+    --layer-border: var(--text);
+    --popover-gap: 12px;
+    --segment: 44px;
+    --account-row: 44px;
+    --shadow: 6px 6px 0 var(--text);
+    /* Waiting content uses engraved hatching. */
+    --placeholder: repeating-linear-gradient(
+        -45deg,
+        var(--surface-2) 0 5px,
+        transparent 5px 10px
+      )
+      0 0 / 200% 100%;
+    --bg: #f1ebdf;
+    --surface: #f8f4ea;
+    --surface-2: #e6decd;
+    --surface-3: #e6decd;
+    --surface-4: #e6decd;
+    --border: #1c1a17;
+    --border-strong: #1c1a17;
+    --border-tertiary: #1c1a17;
+    --text: #1c1a17;
+    --muted: #5d564b;
+    --subtle: #5d564b;
+    --link: #a3201a;
+    --accent: #a3201a;
+    --accent-hover: #7f1813;
+    --accent-pressed: #7f1813;
+    --accent-soft: #f0dcd2;
+    --on-accent: #f8f4ea;
+    --on-accent-hover: #f8f4ea;
+    --danger: #a3201a;
+    --danger-soft: #f0dcd2;
+    --warn: #7a5600;
+    --warn-soft: #efe2bd;
     --ok: #24502f;
     --ok-soft: #dce6d2;
     min-block-size: 100dvh;
@@ -182,19 +203,6 @@ export default () => css`
   }
   :where(dialog)::backdrop {
     background: var(--overlay);
-  }
-  :where(button[type="submit"], button[aria-pressed="true"]) {
-    background: var(--accent);
-    color: var(--on-accent);
-    &:hover,
-    &[data-hovered] {
-      background: var(--accent-hover);
-      color: var(--on-accent-hover);
-    }
-    &:active {
-      background: var(--accent-pressed);
-      color: var(--on-accent);
-    }
   }
   :where(button, input, select, textarea)[data-pending],
   :where(button)[data-disabled],
@@ -354,66 +362,6 @@ export default () => css`
     *::after {
       forced-color-adjust: none;
     }
-  }
-  & {
-    --type-heading: 22px;
-    --control: 44px;
-    --field: 44px;
-    --footer: 60px;
-    --content-width: 80rem;
-    --gutter: clamp(16px, 3vw, 32px);
-    --layer: var(--surface);
-    --layer-border: var(--text);
-    --popover-gap: 12px;
-    --segment: 44px;
-    --account-row: 44px;
-    --bg: #f1ebdf;
-    --surface: #f8f4ea;
-    --surface-2: #e6decd;
-    --surface-3: #e6decd;
-    --surface-4: #e6decd;
-    --border: #1c1a17;
-    --border-strong: #1c1a17;
-    --border-tertiary: #1c1a17;
-    --text: #1c1a17;
-    --muted: #5d564b;
-    --subtle: #5d564b;
-    --link: #a3201a;
-    --accent: #a3201a;
-    --accent-hover: #7f1813;
-    --accent-pressed: #7f1813;
-    --on-accent-hover: #f8f4ea;
-    --on-accent: #f8f4ea;
-    --accent-soft: #f0dcd2;
-    --danger: #a3201a;
-    --danger-soft: #f0dcd2;
-    --warn: #7a5600;
-    --warn-soft: #efe2bd;
-    --ok: #24502f;
-    --ok-soft: #dce6d2;
-    --radius-xs: 0;
-    --radius-l: 0;
-    --radius: 0;
-    --radius-s: 0;
-    --shadow: 6px 6px 0 var(--text);
-    --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
-    --header: 80px;
-    --serif:
-      "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-      serif;
-    --sans:
-      "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue", Arial,
-      sans-serif;
-    --heading: var(--serif);
-    --mono:
-      ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    /* Waiting content uses engraved hatching. */
-    --placeholder: repeating-linear-gradient(
-        -45deg,
-        var(--surface-2) 0 5px,
-        transparent 5px 10px
-      )
-      0 0 / 200% 100%;
   }
 
   :where(h1, h2, h3) {

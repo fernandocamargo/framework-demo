@@ -14,6 +14,12 @@ export default () => css`
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
+    color-scheme: light;
+    font: 16px / 1.5 var(--serif);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+      var(--bg);
+    color: var(--text);
   }
   > header {
     position: sticky;
@@ -28,7 +34,7 @@ export default () => css`
         var(--gutter),
         calc((100% - var(--content-width)) / 2 + var(--gutter))
       );
-    border-block-end: 1px solid var(--border);
+    border-block-end: 4px double var(--text);
     background: var(--bg);
   }
   > header > a[href="#main"] {
@@ -48,8 +54,12 @@ export default () => css`
   }
   > header > h1 {
     flex: none;
-    font: 600 var(--type-heading) / 1.4 var(--heading);
-    letter-spacing: -0.4px;
+    font:
+      400 clamp(1.5rem, 3vw, 2.4rem) / 1.4 "Old English Text MT",
+      "Blackmoor LET",
+      "UnifrakturMaguntia",
+      var(--serif);
+    letter-spacing: 0.01em;
   }
   > header > nav {
     display: flex;
@@ -63,11 +73,12 @@ export default () => css`
     justify-content: center;
     min-block-size: var(--control);
     padding-inline: var(--space-3);
-    border-radius: 6px;
+    border-radius: 0;
     color: var(--muted);
     font-size: var(--type-small);
     font-weight: 500;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
     white-space: nowrap;
     &:hover {
       background: var(--surface-2);
@@ -76,6 +87,7 @@ export default () => css`
     &[aria-current="page"] {
       background: var(--surface-3);
       color: var(--text);
+      text-decoration: underline double;
       box-shadow: none;
     }
   }
@@ -91,7 +103,7 @@ export default () => css`
     animation: sweep 900ms var(--ease) infinite;
   }
   > main {
-    inline-size: min(var(--content-width), 100%);
+    inline-size: min(80rem, 100%);
     justify-self: center;
     min-inline-size: 0;
     padding: clamp(var(--space-4), 3vw, var(--space-6)) var(--gutter)
@@ -118,7 +130,7 @@ export default () => css`
         calc((100% - var(--content-width)) / 2 + var(--gutter))
       );
     border: 0;
-    border-block-start: 1px solid var(--border);
+    border-block-start: 4px double var(--text);
     border-radius: 0;
     background: var(--bg);
     color: var(--text);
@@ -219,41 +231,6 @@ export default () => css`
         border: 0;
       }
     }
-  }
-  & {
-    color-scheme: light;
-    font: 16px / 1.5 var(--serif);
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
-      var(--bg);
-    color: var(--text);
-  }
-  > header {
-    border-block-end: 4px double var(--text);
-    background: var(--bg);
-  }
-  > header > h1 {
-    font-family:
-      "Old English Text MT", "Blackmoor LET", "UnifrakturMaguntia", var(--serif);
-    font-size: clamp(1.5rem, 3vw, 2.4rem);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-  > header > nav > a {
-    border-radius: 0;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    &[aria-current="page"] {
-      text-decoration: underline double;
-      box-shadow: none;
-    }
-  }
-  > footer[popover] {
-    border-block-start: 4px double var(--text);
-    background: var(--bg);
-  }
-  > main {
-    inline-size: min(80rem, 100%);
   }
   @media (width < 64rem) {
     > header > nav {

@@ -5,6 +5,11 @@ export default () => css`
     display: grid;
     align-content: start;
     gap: var(--space-5);
+    color-scheme: light;
+    font:
+      16px / 1.5 var(--serif),
+      serif;
+    color: var(--text);
   }
   & > p {
     color: var(--muted);
@@ -14,13 +19,17 @@ export default () => css`
     }
   }
   dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-    gap: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
     margin: 0;
+    padding-block: 0.6rem;
+    border-block: 1px solid var(--text);
     div {
-      display: grid;
-      gap: var(--space-1);
+      display: flex;
+      gap: 0.4rem;
+      align-items: baseline;
       padding: var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -28,7 +37,10 @@ export default () => css`
     }
     dt {
       color: var(--muted);
-      font-size: var(--type-small);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
     dd {
       margin: 0;
@@ -62,8 +74,10 @@ export default () => css`
     }
   }
   section > ul {
-    display: grid;
-    gap: var(--space-1);
+    display: block;
+    columns: 3 14rem;
+    column-gap: 1.25rem;
+    column-rule: 1px solid var(--text);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -77,58 +91,12 @@ export default () => css`
     padding-block: var(--space-2);
     border-block-end: 1px solid var(--border);
   }
-  & > h3,
-  & > section[aria-labelledby="report-moves"] > h3 {
+  & > h3 {
     font-size: var(--type-heading);
   }
   > p:has(> [itemprop="abstract"]) {
     display: none;
   }
-  & {
-    color-scheme: light;
-    font:
-      16px / 1.5 var(--serif),
-      serif;
-    color: var(--text);
-  }
-
-  dl {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin: 0;
-    padding-block: 0.6rem;
-    border-block: 1px solid var(--text);
-    div {
-      display: flex;
-      gap: 0.4rem;
-      align-items: baseline;
-    }
-    dt {
-      font-family: var(--sans);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    dd {
-      margin: 0;
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-    }
-  }
-  section > ul {
-    columns: 3 14rem;
-    column-gap: 1.25rem;
-    column-rule: 1px solid var(--text);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  section > ul {
-    display: block;
-  }
-
   section[aria-labelledby="report-moves"] > h3 {
     font-family: var(--sans);
     font-size: 0.74rem;

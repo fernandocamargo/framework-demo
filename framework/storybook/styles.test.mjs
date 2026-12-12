@@ -105,9 +105,11 @@ await test("Broadsheet rows retain the narrow table typography and cell padding"
     const content = `<table><thead><tr><th>Currency</th></tr></thead><tbody><tr class="${folder}"><th>Currency</th><td>1.5400</td></tr></tbody></table>`;
     const markup = `<section class="${owner}">${table ? `<div class="${table}">${content}</div>` : content}</section>`;
     const parent = scope(owner, `src/${owner}/style/skins/broadsheet/index.ts`);
+
     const shared = table
       ? scope(table, `src/${table}/style/skins/broadsheet/index.ts`)
       : "";
+
     const current = `${parent}${shared}${scope(folder, `src/${folder}/style/skins/broadsheet/index.ts`)}`;
 
     assert.equal(
