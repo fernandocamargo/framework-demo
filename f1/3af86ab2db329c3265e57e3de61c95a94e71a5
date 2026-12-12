@@ -1,0 +1,14 @@
+framework/storybook/styles.test.mjs
+  h_c82b19fdcb9818 104-106,108-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f13af86ab2db329c3265e57e3de61c95a94e71a5",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
