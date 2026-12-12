@@ -1,0 +1,108 @@
+framework/plugin/index.ts
+  h_c82b19fdcb9818 3813
+framework/plugin/providers.test.ts
+  h_c82b19fdcb9818 96
+framework/plugin/providers.ts
+  h_c82b19fdcb9818 158
+framework/plugin/services.test.ts
+  h_c82b19fdcb9818 709
+framework/plugin/services.ts
+  h_c82b19fdcb9818 539,1306-1307
+framework/runtime/__tests__/enhance-handlers.test.ts
+  h_c82b19fdcb9818 21,43
+framework/runtime/__tests__/handlers.test.tsx
+  h_c82b19fdcb9818 86,92,103,111,180,183,197-201
+framework/runtime/__tests__/pipeline.test.tsx
+  h_c82b19fdcb9818 12-18,22-27,37-44,116,133-136,162-165,175,177-178,183-185,211-214,539,617,680,684-701,739,742,746-766,816,819,833-946
+framework/runtime/boundary.tsx
+  h_c82b19fdcb9818 8,75-76,78-82,89-90
+framework/runtime/command-bindings.tsx
+  h_c82b19fdcb9818 19-20,123-126,156-162,201-206,224
+framework/runtime/commands.tsx
+  h_c82b19fdcb9818 4-5,16-19,44-49,53,59,62,95-100,104,109-114,123
+framework/runtime/errors.ts
+  h_c82b19fdcb9818 5-12,16,54-56,63,73-78,201,222-224,227-228,237-239,242,245-247,249,259,266-271,284-288,299-309,314-382
+framework/runtime/handlers.ts
+  h_c82b19fdcb9818 12,20,33,36-39,49,57,67,71,82,84,93,110
+framework/runtime/i18n.ts
+  h_c82b19fdcb9818 155
+framework/runtime/index.ts
+  h_c82b19fdcb9818 16,18
+framework/runtime/platform.ts
+  h_c82b19fdcb9818 51-55,60,76-78,81-82,85
+framework/runtime/queries.ts
+  h_c82b19fdcb9818 32-36,39,45-47,57,143-166
+framework/runtime/route.ts
+  h_c82b19fdcb9818 303
+framework/runtime/session.ts
+  h_c82b19fdcb9818 50-60,64-70,80-86
+framework/runtime/shortcut-loader.tsx
+  h_c82b19fdcb9818 4,32,38,40,42,47
+framework/runtime/shortcut-scope.tsx
+  h_c82b19fdcb9818 4-5,11-13,28,31,43-48,52
+framework/runtime/skins.ts
+  h_c82b19fdcb9818 78
+framework/runtime/snapshot.ts
+  h_c82b19fdcb9818 3,12,54-57,62-63,128
+framework/runtime/statechart.ts
+  h_c82b19fdcb9818 53,372-376,397-406,414-422,479,592,637-670,684-685,691,700
+framework/runtime/toasts.tsx
+  h_c82b19fdcb9818 4-5,12-15,25,28,37-42,46
+framework/runtime/types.ts
+  h_c82b19fdcb9818 1108-1118,1126,1128,1167-1168
+framework/runtime/writes.ts
+  h_c82b19fdcb9818 173,177-181
+src/clients/flags/context.ts
+  h_c82b19fdcb9818 28-34
+src/clients/flags/index.ts
+  h_c82b19fdcb9818 10-16
+src/clients/hsl/index.test.ts
+  h_c82b19fdcb9818 74,77
+src/clients/hsl/index.ts
+  h_c82b19fdcb9818 9-15,19-25
+src/clients/kraken/helpers/lazy.ts
+  h_c82b19fdcb9818 7-13
+src/clients/kraken/helpers/socket.ts
+  h_c82b19fdcb9818 38-44
+src/components/app/routes/orders/components/regions/components/map/handlers.ts
+  h_c82b19fdcb9818 14
+src/components/app/routes/orders/components/regions/components/map/helpers/events.ts
+  h_c82b19fdcb9818 4,33-40,42
+src/components/app/routes/orders/components/regions/components/map/map.test.ts
+  h_c82b19fdcb9818 6,76-78,84,87-96
+src/components/app/routes/report/components/rates/helpers/places.ts
+  h_c82b19fdcb9818 11
+src/components/app/routes/report/components/rates/helpers/summary/summary.test.ts
+  h_c82b19fdcb9818 43
+src/helpers/http/client.ts
+  h_c82b19fdcb9818 27-34,39,41-45,55-59,155
+src/helpers/http/error.ts
+  h_c82b19fdcb9818 1-2,4,6,11,13-18
+src/helpers/http/http.test.ts
+  h_c82b19fdcb9818 152-153,170-195,197-198,201-203
+src/helpers/http/types.ts
+  h_c82b19fdcb9818 37-42
+src/main.tsx
+  h_c82b19fdcb9818 7,13-21,41-43
+src/observers/beacon/index.ts
+  h_c82b19fdcb9818 2,6-17,25,28-32
+src/observers/console/index.ts
+  h_c82b19fdcb9818 3-10,12-13,15
+src/observers/console/observers.test.ts
+  h_c82b19fdcb9818 4,41-64,69-84
+src/observers/lab/index.ts
+  h_c82b19fdcb9818 4-15
+src/services/earthquakes/helpers/feed.ts
+  h_c82b19fdcb9818 101-107,125,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "807a6cbcc50fdd19aab25c357d716cefe78d6aa9",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
