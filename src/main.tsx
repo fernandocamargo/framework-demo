@@ -1,4 +1,3 @@
-import { startTransition } from "react";
 import { createRoot } from "react-dom/client";
 import { onCLS, onINP, onLCP } from "web-vitals";
 import type { Metric } from "web-vitals";
@@ -9,9 +8,6 @@ import { callbacks, prepareRoute } from "framework";
 export const report = (metric: Metric) => {
   if (import.meta.env.DEV) console.info(metric);
 };
-
-export const mount = (application: ReturnType<typeof createRoot>) =>
-  application.render(<Root />);
 
 export const render = async () => {
   if (import.meta.env.DEV) {
@@ -25,8 +21,7 @@ export const render = async () => {
 
   if (!root) throw new Error("The app requires a root element.");
 
-  const application = createRoot(root, callbacks);
-  startTransition(mount.bind(undefined, application));
+  createRoot(root, callbacks).render(<Root />);
 };
 
 void render();
