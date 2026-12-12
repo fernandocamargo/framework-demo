@@ -1,0 +1,14 @@
+src/components/root/components/toasts/toasts.test.tsx
+  h_c82b19fdcb9818 6,11,58-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "216fab04ed7ecd64ce25dabfa591c1879bd31a06",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
