@@ -1,0 +1,30 @@
+e2e/report.spec.ts
+  h_c82b19fdcb9818 185,196
+src/components/app/components/table/helpers/columns.ts
+  h_c82b19fdcb9818 1-4
+src/components/app/components/table/mocks.ts
+  h_c82b19fdcb9818 1-19
+src/components/app/components/table/render.tsx
+  h_c82b19fdcb9818 1-13
+src/components/app/components/table/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 1-42
+src/components/app/components/table/style/skins/default/index.ts
+  h_c82b19fdcb9818 1-32
+src/components/app/components/table/types.ts
+  h_c82b19fdcb9818 1-7
+src/components/app/routes/report/components/rates/render.tsx
+  h_c82b19fdcb9818 1,83-85
+src/components/app/routes/stock/render.tsx
+  h_c82b19fdcb9818 1,44-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "04642d0b26f85894652bdec781ee329163972ddb",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
