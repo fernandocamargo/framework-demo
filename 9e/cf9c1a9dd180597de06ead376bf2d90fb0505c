@@ -1,0 +1,22 @@
+framework/storybook/styles.test.mjs
+  h_c82b19fdcb9818 108,112
+src/components/app/routes/report/components/rates/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 8-12,22-25,27-28,30-32,40-43,77-80,94
+src/components/app/routes/report/components/trades/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 15-19,50,58,61,67-72
+src/components/app/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 17-22,37,57-62,76,80-81,90,106,133
+src/components/root/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 6-8,10-12,29-32,37-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9ecf9c1a9dd180597de06ead376bf2d90fb0505c",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
