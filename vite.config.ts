@@ -11,6 +11,50 @@ import framework from "./framework/plugin/index.ts";
 
 const runtime = path.resolve(import.meta.dirname, "framework/runtime/index.ts");
 
+const INLINE_CSS_LIMIT = 4096;
+
+export const matchesHref = (href: string, fileName: string) =>
+  fileName.endsWith(".css") && href.endsWith(`/${fileName}`);
+
+export const replaceStylesheet = (
+  bundle: Rolldown.OutputBundle,
+  removed: Set<string>,
+  tag: string,
+  href: string,
+) => {
+  const fileName = Object.keys(bundle).find(matchesHref.bind(undefined, href));
+  const asset = fileName ? bundle[fileName] : undefined;
+
+  if (!fileName || asset?.type !== "asset") return tag;
+
+  const source = String(asset.source);
+
+  if (Buffer.byteLength(source) > INLINE_CSS_LIMIT) return tag;
+
+  removed.add(fileName);
+
+  return `<style>${source}</style>`;
+};
+
+export function inlineStylesheets(
+  this: Rolldown.PluginContext,
+  _options: Rolldown.OutputOptions,
+  bundle: Rolldown.OutputBundle,
+) {
+  const index = bundle["index.html"];
+
+  if (index?.type !== "asset") return;
+
+  const removed = new Set<string>();
+
+  index.source = String(index.source).replaceAll(
+    /<link\s+rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gu,
+    replaceStylesheet.bind(undefined, bundle, removed),
+  );
+
+  for (const fileName of removed) Reflect.deleteProperty(bundle, fileName);
+}
+
 export function copy(
   this: Rolldown.PluginContext,
   _options: Rolldown.OutputOptions,
@@ -42,7 +86,7 @@ export default defineConfig({
             {
               name: "core",
               priority: 2,
-              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\b)|react-stately[\\/]dist[\\/]private[\\/](?:flags[\\/]flags|disclosure[\\/]useDisclosureState)\.mjs$|react-aria-components[\\/]dist[\\/]private[\\/](?:Button|Disclosure|Group|ProgressBar|utils)\.mjs$|react-aria[\\/]dist[\\/]private[\\/](?:ssr[\\/]SSRProvider|i18n[\\/](?:I18nProvider|useDefaultLocale|utils)|button[\\/]useButton|collections[\\/]Hidden|disclosure[\\/]useDisclosure|focus[\\/]useFocusRing|live-announcer[\\/]LiveAnnouncer|interactions[\\/](?:context|createEventHandler|createKeyboardShortcutHandler|focusSafely|textSelection|useFocus|useFocusable|useFocusVisible|useFocusWithin|useHover|useKeyboard|usePress|utils)|utils[\\/](?:chain|domHelpers|filterDOMProps|focusWithoutScrolling|getMetaValue|getNonce|isElementVisible|isFocusable|isVirtualEvent|mergeProps|mergeRefs|openLink|platform|runAfterTransition|shadowdom[\\/]DOMFunctions|typeHelpers|useEffectEvent|useEvent|useGlobalListeners|useId|useLayoutEffect|useObjectRef|useSyncRef|useValueEffect))\.mjs$|effect[\\/]dist[\\/](?:Predicate|Function|Pipeable)\.js$)|framework[\\/]runtime[\\/](?:acl|activity-hook|boundary|clients|commands|constants|errors|handlers|i18n|index|interim|loader|operations|platform|popover|prefetch|queries|route|session|shortcut-scope|style|toasts)\.[jt]sx?$|src[\\/](?:helpers[\\/]http[\\/](?:index|error)\.ts$|store[\\/]slices[\\/]lab[\\/]helpers[\\/]session\.ts$|services[\\/]auth[\\/]|components[\\/]app[\\/]components[\\/]failure[\\/]))/,
+              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\b)|react-stately[\\/]dist[\\/]private[\\/](?:flags[\\/]flags|disclosure[\\/]useDisclosureState)\.mjs$|react-aria-components[\\/]dist[\\/]private[\\/](?:Button|Disclosure|Group|ProgressBar|utils)\.mjs$|react-aria[\\/]dist[\\/]private[\\/](?:ssr[\\/]SSRProvider|i18n[\\/](?:I18nProvider|useDefaultLocale|utils)|button[\\/]useButton|collections[\\/]Hidden|disclosure[\\/]useDisclosure|focus[\\/]useFocusRing|live-announcer[\\/]LiveAnnouncer|interactions[\\/](?:context|createEventHandler|createKeyboardShortcutHandler|focusSafely|textSelection|useFocus|useFocusable|useFocusVisible|useFocusWithin|useHover|useKeyboard|usePress|utils)|utils[\\/](?:chain|domHelpers|filterDOMProps|focusWithoutScrolling|getMetaValue|getNonce|isElementVisible|isFocusable|isVirtualEvent|mergeProps|mergeRefs|openLink|platform|runAfterTransition|shadowdom[\\/]DOMFunctions|typeHelpers|useEffectEvent|useEvent|useGlobalListeners|useId|useLayoutEffect|useObjectRef|useSyncRef|useValueEffect))\.mjs$|effect[\\/]dist[\\/](?:Predicate|Function|Pipeable)\.js$)|framework[\\/]runtime[\\/](?:acl|activity-hook|boundary|clients|commands|constants|errors|handlers|i18n|index|interim|loader|operations|platform|popover|prefetch|queries|route|session|shortcut-scope|style|toasts)\.[jt]sx?$|src[\\/](?:helpers[\\/]http[\\/](?:index|error)\.ts$|store[\\/]slices[\\/]lab[\\/]helpers[\\/]session\.ts$|services[\\/]auth[\\/]|components[\\/]app[\\/]components[\\/](?:failure|table)[\\/]))/,
             },
           ],
         },
@@ -51,6 +95,11 @@ export default defineConfig({
   },
   devtools: { apply: "serve" },
   plugins: [
+    {
+      apply: "build",
+      generateBundle: { handler: inlineStylesheets, order: "post" },
+      name: "stockroom:inline-fonts",
+    },
     // Before the framework: the environment, the session and the clients, and the markers that reach them.
     core({ root: "src", runtime }),
     framework({ root: "src", runtime }),
