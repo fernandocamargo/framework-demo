@@ -1,0 +1,32 @@
+framework/plugin/constants.ts
+  h_c82b19fdcb9818 7-8
+framework/plugin/error-i18n.ts
+  h_c82b19fdcb9818 1-207
+framework/plugin/index.ts
+  h_c82b19fdcb9818 64,73-78,161-170,508-509,511-513,522,622,625,632,635,670-672,769,772-775,811-817,824-829,973,975,987-1001,1435-1449,1465,1475,1477-1481,1483-1497,1540,1547,1549-1550,1552-1565,1578,1618-1623,1629-1636,1949,1963-1996,2196-2200,2202-2208,2357,2444,2447-2454,3572-3584,3652-3669,3773-3801,3855,4211,4223,4228-4294,4301,4351-4361,4364,4366,4368,4373,4375,4617-4626
+framework/plugin/types.ts
+  h_c82b19fdcb9818 70,96
+framework/runtime/i18n.ts
+  h_c82b19fdcb9818 193-195
+framework/runtime/message-folder.tsx
+  h_c82b19fdcb9818 1-40
+framework/runtime/session.ts
+  h_c82b19fdcb9818 48
+framework/runtime/skins.ts
+  h_c82b19fdcb9818 1-55
+framework/runtime/style.ts
+  h_c82b19fdcb9818 67-73,75-78,80
+framework/runtime/types.ts
+  h_c82b19fdcb9818 55,592,631-640
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6118f6dfebe38b0fb2e7d2e9c2762784d3bd8c85",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
