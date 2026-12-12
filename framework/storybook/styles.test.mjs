@@ -101,9 +101,14 @@ await test("Broadsheet rows retain the narrow table typography and cell padding"
   for (const child of ["quote", "trades/components/trade"]) {
     const owner = `components/app/routes/report/components/${child === "quote" ? "rates" : "trades"}`;
     const folder = `components/app/routes/report/components/${child}`;
-    const markup = `<section class="${owner}"><table><thead><tr><th>Currency</th></tr></thead><tbody><tr class="${folder}"><th>Currency</th><td>1.5400</td></tr></tbody></table></section>`;
+    const table = child === "quote" ? "components/app/components/table" : null;
+    const content = `<table><thead><tr><th>Currency</th></tr></thead><tbody><tr class="${folder}"><th>Currency</th><td>1.5400</td></tr></tbody></table>`;
+    const markup = `<section class="${owner}">${table ? `<div class="${table}">${content}</div>` : content}</section>`;
     const parent = scope(owner, `src/${owner}/style/skins/broadsheet/index.ts`);
-    const current = `${parent}${scope(folder, `src/${folder}/style/skins/broadsheet/index.ts`)}`;
+    const shared = table
+      ? scope(table, `src/${table}/style/skins/broadsheet/index.ts`)
+      : "";
+    const current = `${parent}${shared}${scope(folder, `src/${folder}/style/skins/broadsheet/index.ts`)}`;
 
     assert.equal(
       measure(current, markup, "td", ["font-size"], true)["font-size"],
