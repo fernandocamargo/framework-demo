@@ -1,0 +1,16 @@
+src/main.tsx
+  h_c82b19fdcb9818 24
+vite.config.ts
+  h_c82b19fdcb9818 81,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb8ad106b0d07e2ddf3e88550349e351741375cf",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
