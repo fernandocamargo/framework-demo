@@ -67,6 +67,7 @@ export type ComponentInputs = {
   asyncFile?: null | string;
   children: Child[];
   className: string;
+  compile?: boolean;
   dir: string;
   error: null | string;
   errorAccess?: boolean;
@@ -92,6 +93,7 @@ export type BoundaryInputs = Pick<
   | "aclFile"
   | "children"
   | "className"
+  | "compile"
   | "error"
   | "errorAccess"
   | "errorMessages"

@@ -64,10 +64,20 @@ export const install = ({ path, rules, skin }: Rules) => {
     sheet.media = "all";
   }
 
-  if (!existing)
-    document.head.insertBefore(sheet, position(path, escaped, skin));
+  const peer =
+    skin && !existing
+      ? document.head.querySelector<HTMLStyleElement>(
+          `style[data-component="${escaped}"][data-skin]`,
+        )
+      : null;
 
-  if (skin)
+  if (!existing)
+    document.head.insertBefore(
+      sheet,
+      peer ? peer.nextSibling : position(path, escaped, skin),
+    );
+
+  if (skin && (existing || peer))
     for (const previous of Array.from(
       document.head.querySelectorAll<HTMLStyleElement>(
         `style[data-component="${escaped}"][data-skin]`,

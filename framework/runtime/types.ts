@@ -52,6 +52,7 @@ import type { RouteHooks } from "#framework/shared/route-hooks.ts";
 import type { whenIdle } from "./activity";
 import type { Clients as ReactClients } from "./clients";
 import type { RAW_ROUTER } from "./constants";
+import type { query as queryMessages } from "./i18n.ts";
 import type { persist } from "./session.ts";
 
 export type RoutePreloader = {
@@ -588,6 +589,7 @@ export type MessagesSpec = {
   // for any locale are built synchronously and a switch never suspends it.
   loaded?: Record<string, { default: Record<string, Message> }>;
   path: string;
+  scope?: string;
   translations?: Record<
     string,
     () => Promise<{ default: Record<string, Message> }>
@@ -625,6 +627,16 @@ export type Parent = {
 };
 
 export type Rules = { path: string; rules: string; skin?: string };
+
+export type SkinModule = { default: () => string };
+
+export type MessageQuery = (locale: string) => ReturnType<typeof queryMessages>;
+
+export type MessageFolderProps = {
+  Component: ComponentType<Passed>;
+  props: Passed;
+  query: MessageQuery;
+};
 
 export type Shortcut = (
   | { focus: string; run?: never }

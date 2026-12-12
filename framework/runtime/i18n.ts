@@ -190,7 +190,9 @@ export const query = (spec: MessagesSpec, locale: string) =>
   queryOptions({
     initialData: initialOf(spec, locale),
     queryFn: load.bind(undefined, spec, locale),
-    queryKey: ["framework", "messages", spec.path, locale],
+    queryKey: spec.scope
+      ? ["framework", "messages", spec.path, spec.scope, locale]
+      : ["framework", "messages", spec.path, locale],
     retry: false,
     staleTime: decideStaleTime,
   });

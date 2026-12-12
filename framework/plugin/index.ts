@@ -61,6 +61,7 @@ import { enhance as enhanceAcl } from "./acl.ts";
 import {
   BURST_WINDOW,
   DECLARING_LAYERS,
+  ERROR_I18N_QUERY,
   HEADER,
   ICU_QUERY,
   RENDER,
@@ -69,6 +70,12 @@ import {
 } from "./constants.ts";
 import { minifyCssTemplates } from "./css.ts";
 import { read as readEnvironment } from "./environment.ts";
+import {
+  matchesKeyPrefix,
+  parseScopedKeys,
+  pruneI18nSource,
+  readErrorI18nKeys,
+} from "./error-i18n.ts";
 import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
 import {
@@ -151,8 +158,16 @@ export const describeProblem = ({
   message: string;
 }) => `${file} ${message}`;
 
-export const catalogId = (file: string, compile: boolean) =>
-  compile ? `${file}?${ICU_QUERY}` : file;
+export const catalogId = (
+  file: string,
+  compile: boolean,
+  keys?: readonly string[],
+) =>
+  compile
+    ? keys?.length
+      ? `${file}?${ICU_QUERY}&keys=${keys.join(",")}`
+      : `${file}?${ICU_QUERY}`
+    : file;
 
 export const factory = ts.factory;
 export const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -490,8 +505,12 @@ export function i18nAst(
   translations: Translations,
   runtime: string,
   compile: boolean,
+  scope?: string,
+  keys?: readonly string[],
 ) {
-  const eager = translations.map(importTranslation.bind(undefined, compile));
+  const eager = translations.map(
+    importTranslation.bind(undefined, compile, keys),
+  );
 
   // Development loaders retain the current catalog refresh behavior.
   const loaders = translations.map(
@@ -500,6 +519,7 @@ export function i18nAst(
 
   const fields = object([
     assignment("path", string(className)),
+    ...(scope ? [assignment("scope", string(scope))] : []),
     assignment("i18n", object([assignment("default", identifier("source"))])),
     assignment("translations", object(translations.map(reference))),
     assignment("loaded", object(translations.map(referenceLoaded))),
@@ -599,16 +619,20 @@ export function enhanceI18n({
   code,
   compile,
   file,
+  keys,
   root,
   runtime,
+  scope,
   translations,
 }: {
   className: string;
   code: string;
   compile: boolean;
   file: string;
+  keys?: readonly string[];
   root: string;
   runtime: string;
+  scope?: string;
   translations: Translations;
 }) {
   const exported = parseAst(code, { lang: "ts" }, file).body.find(
@@ -643,7 +667,9 @@ export function enhanceI18n({
   );
   edits.append(
     "\n" +
-      printer.printFile(i18nAst(className, translations, runtime, compile)),
+      printer.printFile(
+        i18nAst(className, translations, runtime, compile, scope, keys),
+      ),
   );
 
   return {
@@ -740,9 +766,13 @@ export const reference = ({ locale }: Translations[number], index: number) =>
 
 export const importTranslation = (
   compile: boolean,
+  keys: readonly string[] | undefined,
   { file }: Translations[number],
   index: number,
-) => importStatement(catalogId(file, compile), { namespace: `loaded${index}` });
+) =>
+  importStatement(catalogId(file, compile, keys), {
+    namespace: `loaded${index}`,
+  });
 
 export const referenceLoaded = (
   { locale }: Translations[number],
@@ -778,14 +808,25 @@ export function precompileLiterals(
     edits.overwrite(start, end, JSON.stringify(compactMessage(text)));
 }
 
-function compileCatalog(root: string, file: string, code: string) {
+function compileCatalog(
+  root: string,
+  file: string,
+  code: string,
+  className?: string,
+  keys?: readonly string[],
+) {
   if (file.endsWith(".json")) {
     const source: unknown = JSON.parse(code);
 
     if (!isMessageTable(source))
       throw new Error(`${file}: expected message strings`);
 
-    const entries = Object.entries(source);
+    const allEntries = Object.entries(source);
+
+    const entries =
+      className && keys?.length
+        ? allEntries.filter(matchesKeyPrefix.bind(undefined, className, keys))
+        : allEntries;
 
     const catalog = Object.fromEntries(entries.map(parseEntry));
 
@@ -929,8 +970,9 @@ export const skinListenerAst = () =>
 /** Static skin imports and the loaded folder's selection listener. */
 export const skinsAst = ({
   className,
+  compile,
   skins,
-}: Pick<ComponentInputs, "className" | "skins">) => {
+}: Pick<ComponentInputs, "className" | "compile" | "skins">) => {
   const statements: ts.Statement[] = [];
   const imported: ts.ObjectLiteralElementLike[] = [];
 
@@ -940,6 +982,21 @@ export const skinsAst = ({
     const module = `skin${position}`;
     statements.push(importStatement(file, { namespace: module }));
     imported.push(assignment(string(name), identifier(module)));
+  }
+
+  if (compile) {
+    statements.push(
+      statementOf(
+        call(
+          identifier("followSkins"),
+          string(className),
+          string(selector(className)),
+          object(imported),
+        ),
+      ),
+    );
+
+    return statements;
   }
 
   statements.push(
@@ -1375,6 +1432,21 @@ export const findModules = (
   return module ? [module] : [];
 };
 
+export const isSimpleMessageFolder = ({
+  aclFile,
+  children,
+  compile,
+  fallbacks,
+  i18n,
+  read,
+}: Pick<
+  ComponentInputs,
+  "aclFile" | "children" | "compile" | "fallbacks" | "i18n" | "read"
+>) =>
+  Boolean(
+    compile && i18n && !read && !aclFile && !fallbacks && !children.length,
+  );
+
 function componentModuleAst(input: ComponentInputs) {
   const {
     children,
@@ -1390,6 +1462,7 @@ function componentModuleAst(input: ComponentInputs) {
   } = input;
 
   const lazy = input.lazy;
+  const simpleMessageFolder = isSimpleMessageFolder(input);
 
   const lazyError = Boolean(
     error && placeholder && !folders.isSplitRoute(options.root, input.dir),
@@ -1399,21 +1472,29 @@ function componentModuleAst(input: ComponentInputs) {
     input.aclFile || fallbacks || input.i18n || lazy || children.length,
   );
 
-  const imports: ts.Statement[] = outer
+  const imports: ts.Statement[] = simpleMessageFolder
     ? [
-        importStatement("react", {
-          named: [
-            "memo",
-            ...(lazyError ? ["lazy"] : []),
-            "createElement",
-            "Suspense",
-            ...(children.length || (lazy && input.read && input.asyncFile)
-              ? ["Fragment"]
-              : []),
-          ],
-        }),
+        importStatement("react", { named: ["memo"] }),
+        importStatement(
+          path.join(path.dirname(options.runtime), "message-folder.tsx"),
+          { named: ["MessageFolder"] },
+        ),
       ]
-    : [];
+    : outer
+      ? [
+          importStatement("react", {
+            named: [
+              "memo",
+              ...(lazyError ? ["lazy"] : []),
+              "createElement",
+              "Suspense",
+              ...(children.length || (lazy && input.read && input.asyncFile)
+                ? ["Fragment"]
+                : []),
+            ],
+          }),
+        ]
+      : [];
 
   if (children.length || (lazy && input.read && input.asyncFile))
     imports.push(
@@ -1456,18 +1537,32 @@ function componentModuleAst(input: ComponentInputs) {
           }),
     );
 
-  if (style || skins.length)
+  if (style || (!input.compile && skins.length))
     imports.push(
       importStatement(path.join(path.dirname(options.runtime), "style.ts"), {
         named: [["install", "installRules"]],
       }),
     );
 
+  if (input.compile && skins.length)
+    imports.push(
+      importStatement(path.join(path.dirname(options.runtime), "skins.ts"), {
+        named: ["followSkins"],
+      }),
+    );
+
   if (skins.length)
     imports.push(
-      importStatement(path.join(path.dirname(options.runtime), "session.ts"), {
-        named: ["listener", "store"],
-      }),
+      ...(input.compile
+        ? []
+        : [
+            importStatement(
+              path.join(path.dirname(options.runtime), "session.ts"),
+              {
+                named: ["listener", "store"],
+              },
+            ),
+          ]),
       ...skinsAst(input),
     );
 
@@ -1480,7 +1575,7 @@ function componentModuleAst(input: ComponentInputs) {
       }),
     );
 
-  if (outer)
+  if (outer && !simpleMessageFolder)
     imports.push(
       importStatement(path.join(path.dirname(options.runtime), "interim.ts"), {
         named: ["useInterim", ["Interim", "InterimContext"]],
@@ -1520,19 +1615,25 @@ function componentModuleAst(input: ComponentInputs) {
 
   if (input.i18n)
     imports.push(
-      importStatement("react-aria-components", { named: ["useLocale"] }),
-      importStatement("react-intl", { named: ["IntlProvider"] }),
+      ...(simpleMessageFolder
+        ? []
+        : [
+            importStatement("react-aria-components", { named: ["useLocale"] }),
+            importStatement("react-intl", { named: ["IntlProvider"] }),
+          ]),
       importStatement(input.i18n, {
         named: ["query", ...(input.placeholderMessages ? ["show"] : [])],
       }),
     );
 
-  const tanstack = [
-    ...(input.i18n || lazy ? ["useSuspenseQueries"] : []),
-    ...(children.length ? ["usePrefetchQuery"] : []),
-    ...(input.placeholderMessages ? ["useQuery"] : []),
-    ...(error ? ["useQueryErrorResetBoundary"] : []),
-  ];
+  const tanstack = simpleMessageFolder
+    ? []
+    : [
+        ...(input.i18n || lazy ? ["useSuspenseQueries"] : []),
+        ...(children.length ? ["usePrefetchQuery"] : []),
+        ...(input.placeholderMessages ? ["useQuery"] : []),
+        ...(error ? ["useQueryErrorResetBoundary"] : []),
+      ];
 
   if (tanstack.length)
     imports.push(importStatement("@tanstack/react-query", { named: tanstack }));
@@ -1845,6 +1946,7 @@ function boundaryAst(
     aclFile,
     children,
     className,
+    compile,
     error,
     errorAccess,
     errorMessages,
@@ -1858,6 +1960,40 @@ function boundaryAst(
   }: BoundaryInputs,
 ) {
   const statements = [...ast.statements];
+
+  if (
+    isSimpleMessageFolder({
+      aclFile,
+      children,
+      compile,
+      fallbacks,
+      i18n,
+      read,
+    })
+  ) {
+    const wrapped = call(
+      identifier("memo"),
+      call(
+        property(identifier("MessageFolder"), "bind"),
+        identifier("undefined"),
+        identifier(RENDER),
+        identifier("query"),
+      ),
+    );
+
+    statements.push(
+      ...(errorAccess
+        ? [
+            constant("FrameworkMessages", wrapped),
+            expose("FrameworkMessages", "framework:error"),
+            publish(identifier("FrameworkMessages")),
+          ]
+        : [publish(wrapped)]),
+    );
+
+    return moduleAst(statements);
+  }
+
   const reads = Boolean(i18n);
 
   // The consumer render stays in this module; suspending queries wait for its internals.
@@ -2057,12 +2193,19 @@ function boundaryAst(
   }
 
   if (!aclFile && !fallbacks && !reads && !lazy && !children.length) {
+    const published =
+      reads || lazy
+        ? call(identifier("memo"), identifier(component))
+        : identifier(component);
+
     statements.push(
-      publish(
-        reads || lazy
-          ? call(identifier("memo"), identifier(component))
-          : identifier(component),
-      ),
+      ...(errorAccess
+        ? [
+            constant("FrameworkError", published),
+            expose("FrameworkError", "framework:error"),
+            publish(identifier("FrameworkError")),
+          ]
+        : [publish(published)]),
     );
 
     return moduleAst(statements);
@@ -2211,9 +2354,7 @@ function boundaryAst(
       ],
       true,
     ),
-    ...(errorAccess && aclFile
-      ? [expose("WithBoundaries", "framework:error")]
-      : []),
+    ...(errorAccess ? [expose("WithBoundaries", "framework:error")] : []),
     ...(aclFile
       ? [
           functionOf(
@@ -2300,9 +2441,17 @@ function componentModuleEffect(
   dir: string,
   layer = "render",
   classification?: Classification,
+  compile = false,
 ) {
   return Effect.gen(
-    buildComponentModule.bind(undefined, options, dir, layer, classification),
+    buildComponentModule.bind(
+      undefined,
+      options,
+      dir,
+      layer,
+      classification,
+      compile,
+    ),
   );
 }
 
@@ -3420,6 +3569,19 @@ export default function framework(userOptions: UserOptions) {
     load(this: Pick<Rolldown.PluginContext, "addWatchFile">, id: string) {
       const [file = id, query] = id.split("?");
 
+      if (
+        isBuild &&
+        query &&
+        (query.startsWith(`${ERROR_I18N_QUERY}=`) ||
+          query.startsWith(`${ICU_QUERY}&keys=`)) &&
+        isInside(file) &&
+        existsSync(file)
+      ) {
+        this.addWatchFile(file);
+
+        return readFileSync(file, "utf8");
+      }
+
       // Vite's filesystem loader rejects colons in source paths on some platforms.
       if (
         !query &&
@@ -3485,6 +3647,24 @@ export default function framework(userOptions: UserOptions) {
       if (isBuild && query === ICU_QUERY)
         return runSync(
           trySync(compileCatalog.bind(undefined, options.root, file, code)),
+        );
+
+      const scopedCatalogKeys = isBuild
+        ? parseScopedKeys(query, `${ICU_QUERY}&keys=`)
+        : null;
+
+      if (scopedCatalogKeys)
+        return runSync(
+          trySync(
+            compileCatalog.bind(
+              undefined,
+              options.root,
+              file,
+              code,
+              componentPath(options.root, path.dirname(path.dirname(file))),
+              scopedCatalogKeys,
+            ),
+          ),
         );
 
       if (!CODE.test(file)) return null;
@@ -3590,6 +3770,35 @@ export default function framework(userOptions: UserOptions) {
           });
         }
 
+        const scopedErrorKeys = isBuild
+          ? parseScopedKeys(query, `${ERROR_I18N_QUERY}=`)
+          : null;
+
+        if (
+          scopedErrorKeys &&
+          features.i18n.file === file &&
+          features.i18n.declared
+        ) {
+          const translations = features.translations;
+
+          for (const translation of translations)
+            this.addWatchFile(translation.file);
+
+          const pruned = pruneI18nSource(code, file, scopedErrorKeys);
+
+          return enhanceI18n({
+            className: componentPath(options.root, layerOwner),
+            code: pruned?.code ?? code,
+            compile: isBuild,
+            file,
+            keys: pruned?.pruned ? scopedErrorKeys : undefined,
+            root: options.root,
+            runtime: options.runtime,
+            scope: pruned?.pruned ? "error" : undefined,
+            translations,
+          });
+        }
+
         if (!query && features.i18n.file === file && features.i18n.declared) {
           const translations = features.translations;
 
@@ -3643,7 +3852,7 @@ export default function framework(userOptions: UserOptions) {
         const classification = viewInterim(this, options.runtime);
 
         const module = runSync(
-          componentModuleEffect(options, dir, layer, classification),
+          componentModuleEffect(options, dir, layer, classification, isBuild),
         );
 
         // The sibling layers the module reads are its dependencies in dev and tests too, so the
@@ -3999,6 +4208,7 @@ export function* buildComponentModule(
   directory: string,
   layer: string,
   classification?: Classification,
+  compile = false,
 ) {
   const bindings = yield* folderInputsEffect(options, directory);
 
@@ -4010,9 +4220,77 @@ export function* buildComponentModule(
       layer,
       options,
       classification,
+      compile,
     ),
   );
 }
+
+export const scopedErrorI18n = (
+  options: Options,
+  directory: string,
+  features: ReturnType<typeof featuresOf>,
+  compile: boolean,
+) => {
+  const i18nFile = features.i18n.declared ? features.i18n.file : null;
+
+  if (
+    !compile ||
+    !i18nFile ||
+    !features.error.file ||
+    !folders.isSplitRoute(options.root, directory)
+  )
+    return i18nFile;
+
+  const keys = readErrorI18nKeys(features.error.file);
+
+  if (!keys || keys.length === 0) return i18nFile;
+
+  const pruned = pruneI18nSource(
+    readFileSync(i18nFile, "utf8"),
+    i18nFile,
+    keys,
+  );
+
+  return pruned?.pruned
+    ? `${i18nFile}?${ERROR_I18N_QUERY}=${keys.join(",")}`
+    : i18nFile;
+};
+
+export const readsAccessName = (name: string) => name === "acl" || name === "*";
+
+export const folderReadsAcl = (root: string, directory: string) => {
+  const folder = featuresOf(root, directory);
+
+  return (
+    folder.acl.callable ||
+    folder.render.reads.some(readsAccessName) ||
+    folder.props.reads.some(readsAccessName) ||
+    folder.handlers.reads.some(readsAccessName) ||
+    folder.state.reads.some(readsAccessName)
+  );
+};
+
+export const subtreeReadsAcl = (
+  options: Options,
+  file: string,
+  seen: Set<string> = new Set(),
+): boolean => {
+  if (seen.has(file)) return false;
+
+  seen.add(file);
+
+  for (const child of childrenOf(options, file)) {
+    const childDir = path.dirname(child.render);
+
+    if (
+      folderReadsAcl(options.root, childDir) ||
+      subtreeReadsAcl(options, child.render, seen)
+    )
+      return true;
+  }
+
+  return false;
+};
 
 export function inspectComponentModule(
   bindings: Effect.Success<ReturnType<typeof folderInputsEffect>>,
@@ -4020,6 +4298,7 @@ export function inspectComponentModule(
   layer: string,
   options: Options,
   classification?: Classification,
+  compile = false,
 ) {
   const {
     asyncFile,
@@ -4069,17 +4348,31 @@ export function inspectComponentModule(
     needsInterim(options.root, asyncFile, classification),
   );
 
+  const errorNeedsAcl = Boolean(
+    isError &&
+    bindings.aclFile &&
+    (reads.names.error?.some(readsAccessName) ||
+      (errorFile && subtreeReadsAcl(options, errorFile))),
+  );
+
+  const errorI18n = isError
+    ? scopedErrorI18n(options, directory, features, compile)
+    : i18n;
+
   const input = {
     ...bindings,
+    aclFile: isError && !errorNeedsAcl ? null : bindings.aclFile,
     children: isError ? [] : childrenOf(options, render),
+    compile,
     error,
-    errorAccess: isError,
+    errorAccess: Boolean(isError && bindings.aclFile),
     errorMessages: Boolean(
       i18n && error && reads.byLayer.error?.includes("i18n"),
     ),
     fallbacks: Boolean(placeholder || error || interim),
+    i18n: errorI18n,
     interim,
-    lazy: Boolean((!isError && features.async.callable) || i18n),
+    lazy: Boolean((!isError && features.async.callable) || errorI18n),
     placeholder,
     placeholderMessages: Boolean(
       i18n &&
@@ -4321,7 +4614,16 @@ export function* transformLayer(
           }
         : undefined
       : fallbackBindings(
-          { className, dir: directory, i18n, options, translations },
+          {
+            className,
+            dir: directory,
+            i18n:
+              layer === "error"
+                ? scopedErrorI18n(options, directory, plan.features, isBuild)
+                : i18n,
+            options,
+            translations,
+          },
           reads.byLayer[layer] ?? [],
           isBuild,
           reads.names[layer] ?? [],

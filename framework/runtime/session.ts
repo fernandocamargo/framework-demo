@@ -45,7 +45,7 @@ export const ignoredActions = [
   REHYDRATE,
 ];
 
-export const listener = createListenerMiddleware();
+export const listener = createListenerMiddleware<FlatSession>();
 
 export const middleware = (getDefaultMiddleware: Defaults) =>
   getDefaultMiddleware({ serializableCheck: { ignoredActions } }).prepend(
