@@ -2262,65 +2262,44 @@
       .factory-wood > .iso-top {
         fill: #fffaf0;
       }
-      .factory-metal > .iso-fill,
-      .factory-metal > .iso-shade {
-        fill: #b6b1b8;
+      .factory-tube .tb-body {
+        fill: color-mix(in srgb, var(--ink) 6%, var(--paper));
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="0"] {
-        fill: #77727d;
+      .factory-tube .tb-shine {
+        fill: #fff;
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="1"] {
-        fill: #8e8993;
+      .factory-tube .tb-shade {
+        fill: color-mix(in srgb, var(--ink) 15%, var(--paper));
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="3"] {
-        fill: #d3ced2;
+      .factory-tube .tb-ring {
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.5;
+        stroke-width: 0.6;
+        stroke-linecap: butt;
       }
-      .factory-metal > .iso-top {
-        fill: #eae5e7;
-      }
-      .factory-dark-metal > .iso-fill,
-      .factory-dark-metal > .iso-shade {
-        fill: #77727d;
-      }
-      .factory-dark-metal > .iso-shade[data-shade="0"] {
-        fill: #4a454f;
-      }
-      .factory-dark-metal > .iso-top {
-        fill: #aaa4ad;
-      }
-      .factory-stock > .iso-fill,
-      .factory-stock > .iso-shade {
-        fill: #d7c798;
-      }
-      .factory-stock > .iso-shade[data-shade="0"] {
-        fill: #9d7c59;
-      }
-      .factory-stock > .iso-shade[data-shade="1"] {
-        fill: #bea478;
-      }
-      .factory-stock > .iso-top {
-        fill: #f0dfb6;
-      }
-      .factory-grain {
-        stroke: #765828;
-      }
-      .factory-metal-glint {
-        stroke: #f3edf0;
-        stroke-opacity: 0.85;
-      }
-      .factory-vents {
+      .factory-hole {
         fill: var(--ink);
-        stroke: #eae5e7;
-        stroke-width: 0.6px;
+        stroke: none;
       }
-      .factory-end-mark {
-        fill: var(--ink);
+      .factory-gun > path,
+      .factory-mark,
+      .factory-hole {
+        transition:
+          fill 0.3s,
+          stroke 0.3s;
       }
-      .factory-checkering {
-        fill: url(#hatch);
-        fill-opacity: 0.48;
+      @media (prefers-reduced-motion: reduce) {
+        .factory-gun > path,
+        .factory-mark,
+        .factory-hole {
+          transition: none;
+        }
       }
-      #fig-factory [data-travel] .factory-detail {
+      [data-travel] .factory-detail {
         opacity: 0;
       }
       @media (min-width: 701px) and (max-width: 1100px) {

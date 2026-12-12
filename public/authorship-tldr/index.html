@@ -2260,65 +2260,44 @@
       .factory-wood > .iso-top {
         fill: #fffaf0;
       }
-      .factory-metal > .iso-fill,
-      .factory-metal > .iso-shade {
-        fill: #b6b1b8;
+      .factory-tube .tb-body {
+        fill: color-mix(in srgb, var(--ink) 6%, var(--paper));
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="0"] {
-        fill: #77727d;
+      .factory-tube .tb-shine {
+        fill: #fff;
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="1"] {
-        fill: #8e8993;
+      .factory-tube .tb-shade {
+        fill: color-mix(in srgb, var(--ink) 15%, var(--paper));
+        stroke: none;
       }
-      .factory-metal > .iso-shade[data-shade="3"] {
-        fill: #d3ced2;
+      .factory-tube .tb-ring {
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.5;
+        stroke-width: 0.6;
+        stroke-linecap: butt;
       }
-      .factory-metal > .iso-top {
-        fill: #eae5e7;
-      }
-      .factory-dark-metal > .iso-fill,
-      .factory-dark-metal > .iso-shade {
-        fill: #77727d;
-      }
-      .factory-dark-metal > .iso-shade[data-shade="0"] {
-        fill: #4a454f;
-      }
-      .factory-dark-metal > .iso-top {
-        fill: #aaa4ad;
-      }
-      .factory-stock > .iso-fill,
-      .factory-stock > .iso-shade {
-        fill: #d7c798;
-      }
-      .factory-stock > .iso-shade[data-shade="0"] {
-        fill: #9d7c59;
-      }
-      .factory-stock > .iso-shade[data-shade="1"] {
-        fill: #bea478;
-      }
-      .factory-stock > .iso-top {
-        fill: #f0dfb6;
-      }
-      .factory-grain {
-        stroke: #765828;
-      }
-      .factory-metal-glint {
-        stroke: #f3edf0;
-        stroke-opacity: 0.85;
-      }
-      .factory-vents {
+      .factory-hole {
         fill: var(--ink);
-        stroke: #eae5e7;
-        stroke-width: 0.6px;
+        stroke: none;
       }
-      .factory-end-mark {
-        fill: var(--ink);
+      .factory-gun > path,
+      .factory-mark,
+      .factory-hole {
+        transition:
+          fill 0.3s,
+          stroke 0.3s;
       }
-      .factory-checkering {
-        fill: url(#hatch);
-        fill-opacity: 0.48;
+      @media (prefers-reduced-motion: reduce) {
+        .factory-gun > path,
+        .factory-mark,
+        .factory-hole {
+          transition: none;
+        }
       }
-      #fig-factory [data-travel] .factory-detail {
+      [data-travel] .factory-detail {
         opacity: 0;
       }
       @media (min-width: 701px) and (max-width: 1100px) {
@@ -2749,9 +2728,19 @@
                             <rect x="17" y="216" width="56" height="5" />
                             <rect x="17" y="226" width="36" height="3" />
                           </g>
+                          <path class="iso-line" d="M8 8H472V244H8Z" />
+                          <path class="iso-line" d="M58 15H463V31H58Z" />
+                          <path class="iso-line" d="M108 15V31" />
+                          <path class="iso-line" d="M8 39H472" />
+                          <path class="iso-line" d="M96 39V244" />
+                          <path class="iso-line" d="M8 80H96" />
+                          <path class="iso-line" d="M8 121H96" />
+                          <path class="iso-line" d="M8 162H96" />
+                          <path class="iso-line" d="M8 203H96" />
                           <path
                             class="iso-line"
-                            d="M8 8H472V244H8ZM58 15H463V31H58ZM108 15V31M8 39H472M96 39V244M8 80H96M8 121H96M8 162H96M8 203H96M116 178H460"
+                            data-free="both"
+                            d="M116 178H460"
                           />
                         </g>
                       </g>
@@ -2882,9 +2871,19 @@
                             <rect x="17" y="216" width="20" height="5" />
                             <rect x="17" y="226" width="13" height="3" />
                           </g>
+                          <path class="iso-line" d="M8 8H392V244H8Z" />
+                          <path class="iso-line" d="M58 15H383V31H58Z" />
+                          <path class="iso-line" d="M108 15V31" />
+                          <path class="iso-line" d="M8 39H392" />
+                          <path class="iso-line" d="M50 39V244" />
+                          <path class="iso-line" d="M8 80H50" />
+                          <path class="iso-line" d="M8 121H50" />
+                          <path class="iso-line" d="M8 162H50" />
+                          <path class="iso-line" d="M8 203H50" />
                           <path
                             class="iso-line"
-                            d="M8 8H392V244H8ZM58 15H383V31H58ZM108 15V31M8 39H392M50 39V244M8 80H50M8 121H50M8 162H50M8 203H50M62 178H380"
+                            data-free="both"
+                            d="M62 178H380"
                           />
                         </g>
                       </g>
