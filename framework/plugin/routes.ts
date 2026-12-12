@@ -280,57 +280,35 @@ export const importRead = (file: string, index: number) =>
 export const callRead = (_file: string, index: number) =>
   `  await read(prepare${index}(input), input.signal);`;
 
-export const include = (
-  types: string,
-  runtime: string,
-  plans: Planned[],
-  plan: Planned,
-) => {
-  const { access, index, reads, render, route, split } = plan;
+export const include = (types: string, runtime: string, plan: Planned) => {
+  const { access, error, index, reads, render, route, split } = plan;
 
   return split
     ? [
         `function loadFrameworkRoute${index}() { return import(${JSON.stringify(render)}); }`,
         `const frameworkRoute${index} = frameworkQueryOptions({ queryKey: ["framework:route", ${JSON.stringify(route.folder)}], queryFn: loadFrameworkRoute${index}, retry: false });`,
-        `function loadFrameworkComponent${index}() { return queries.fetchQuery(frameworkRoute${index}).then(readFrameworkComponent); }`,
+        `function loadFrameworkComponent${index}() { return queries.fetchQuery(frameworkRoute${index}).then(readyFrameworkRoute).then(readFrameworkComponent); }`,
         ...(reads.length || access.length
           ? [
               `function loadFrameworkLoader${index}() { return import(${JSON.stringify(write(types, runtime, plan))}).then(bindFrameworkLoader.bind(undefined, frameworkRoute${index})); }`,
             ]
           : []),
-        `function loadFrameworkPending${index}() { return queries.ensureQueryData(frameworkRoute${index}).then(readFrameworkPending); }`,
+        `function loadFrameworkPending${index}() { return queries.ensureQueryData(frameworkRoute${index}).then(readyFrameworkRoute).then(readFrameworkPending); }`,
         `const FrameworkPending${index} = lazyFrameworkPending(loadFrameworkPending${index});`,
-        ...guard(plan, plans.find(isNested.bind(undefined, plan))),
-        ...includeFailure(plans, plan),
+        ...(error
+          ? [
+              `function loadFrameworkError${index}() { return import(${JSON.stringify(error)}); }`,
+            ]
+          : []),
       ].join("\n")
     : `import FrameworkRoute${index} from ${JSON.stringify(render)};`;
 };
 
-export const identify = (folder: string) =>
-  JSON.stringify(`framework:route-error:${folder}`);
-
-export const guard = ({ error, index }: Planned, parent: Planned | undefined) =>
-  error && !parent?.split
-    ? [`import FrameworkRouteFailure${index} from ${JSON.stringify(error)};`]
-    : [];
-
 export const isGuarded = ({ error, split }: Planned) => split && Boolean(error);
 
-export const expose = ({ error, route }: Planned) =>
-  `export { default as ${identify(route.folder)} } from ${JSON.stringify(error)};`;
-
-/** A nested import can fail after its parent module has loaded. */
-export const carry = (
-  root: string,
-  directory: string,
-  code: string,
-  classification: Classification = {},
-) => {
+/** Exposes a split route's placeholder so HydrateFallback can show it while the route loads. */
+export const carry = (root: string, directory: string, code: string) => {
   if (path.basename(path.dirname(directory)) !== "routes") return code;
-
-  const plans = scanRoutes(root)
-    .filter(isOwned.bind(undefined, folders.componentPath(root, directory)))
-    .map(plan.bind(undefined, root, classification));
 
   return [
     code,
@@ -340,12 +318,8 @@ export const carry = (
           `export function FrameworkRoutePlaceholder() { return createElement(${/export function Pending\(/.test(code) ? "Pending, { props: {} }" : "Placeholder"}); }`,
         ]
       : []),
-    ...plans.filter(isGuarded).map(expose),
   ].join("\n");
 };
-
-export const isOwned = (owner: string, route: ScannedRoute) =>
-  route.owner === owner;
 
 export const isChild = (owner: string, { route }: Planned) =>
   route.owner === owner;
@@ -360,10 +334,8 @@ export const print = (plans: Planned[], plan: Planned): string => {
   const { access, error, index, reads, route, split } = plan;
   const children = plans.filter(isChild.bind(undefined, route.folder));
 
-  const parent = plans.find(isNested.bind(undefined, plan));
-
   const content = split
-    ? `HydrateFallback: FrameworkPending.bind(undefined, { Component: FrameworkPending${index} }), lazy: { Component: loadFrameworkComponent${index}${reads.length || access.length ? `, loader: loadFrameworkLoader${index}` : ""}${error && parent?.split ? `, ErrorBoundary: loadFrameworkFailure${index}` : ""} }${error && !parent?.split ? `, errorElement: createFrameworkElement(FrameworkLoadFailure, { failure: FrameworkRouteFailure${index}, folder: ${JSON.stringify(route.folder)} })` : ""}`
+    ? `HydrateFallback: FrameworkPending.bind(undefined, { Component: FrameworkPending${index} }), lazy: { Component: loadFrameworkComponent${index}${reads.length || access.length ? `, loader: loadFrameworkLoader${index}` : ""} }${error ? `, errorElement: createFrameworkElement(FrameworkRouteFailure, { fallback: FrameworkFailure, folder: ${JSON.stringify(route.folder)}, load: loadFrameworkError${index} })` : ""}`
     : `element: createFrameworkElement(FrameworkRoute${index})`;
 
   const value = `{ id: ${JSON.stringify(route.folder)}, ${route.name === "index" ? "index: true" : `path: ${JSON.stringify(route.name)}`}, ${content}${children.length ? `, children: [${children.map(print.bind(undefined, plans)).join(", ")}]` : ""} }`;
@@ -397,6 +369,20 @@ export const declare = (
 
   const searchRoutes = plans.filter(hasSearch).map(folderOf);
   const preloadable = plans.filter(isPreloadable.bind(undefined, plans));
+  const hasSplit = plans.some(isSplit);
+  const hasGuarded = plans.some(isGuarded);
+
+  const routeImports = [
+    ...(gate ? ["gateRouter as gateFrameworkRouter"] : []),
+    ...(preloadable.length
+      ? [
+          "matchRoute as matchFrameworkRoute",
+          "registerPreload as registerFrameworkPreload",
+        ]
+      : []),
+    ...(hasSplit ? ["readyRoute as readyFrameworkRoute"] : []),
+    ...(hasGuarded ? ["RouteFailure as FrameworkRouteFailure"] : []),
+  ];
 
   return [
     'import { use as useFrameworkContext, useState as useFrameworkState, useSyncExternalStore as useFrameworkStore } from "react";',
@@ -405,7 +391,11 @@ export const declare = (
     `import { subscribe as subscribeFrameworkActivity, ignore as ignoreFrameworkActivity } from ${JSON.stringify(path.join(runtime, "activity-hook.ts"))};`,
     'import { lazy as lazyFrameworkPending, Suspense as FrameworkPendingBoundary } from "react";',
     `import { subscribe as subscribeFrameworkFailures, ignore as ignoreFrameworkFailures } from ${JSON.stringify(path.join(runtime, "snapshot.ts"))};`,
-    `import { ${gate ? "gateRouter as gateFrameworkRouter, " : ""}${preloadable.length ? "matchRoute as matchFrameworkRoute, registerPreload as registerFrameworkPreload, " : ""}useFailure as useFrameworkFailure } from ${JSON.stringify(path.join(runtime, "route.ts"))};`,
+    ...(routeImports.length
+      ? [
+          `import { ${routeImports.join(", ")} } from ${JSON.stringify(path.join(runtime, "route.ts"))};`,
+        ]
+      : []),
     'import { queryOptions as frameworkQueryOptions } from "@tanstack/react-query";',
     'import { createBrowserRouter as createFrameworkBrowserRouter, Outlet as FrameworkOutlet } from "react-router";',
     'import { RouterProvider as FrameworkRouterProvider } from "react-router/dom";',
@@ -422,7 +412,7 @@ export const declare = (
           "export function FrameworkFlags() { return createFrameworkElement(FrameworkFlagsSuspense, { fallback: null }, createFrameworkElement(FrameworkFlagProvider, null, createFrameworkElement(FrameworkOutlet))); }",
         ]
       : []),
-    ...plans.map(include.bind(undefined, types, runtime, plans)),
+    ...plans.map(include.bind(undefined, types, runtime)),
     ...describe(plans),
     ...declarePreload(preloadable),
     "function createFrameworkRoutes(props) {",
@@ -462,8 +452,8 @@ export const declare = (
   ];
 };
 
-export const describe = (plans: Planned[]) => [
-  ...(plans.some(isSplit)
+export const describe = (plans: Planned[]) =>
+  plans.some(isSplit)
     ? [
         "function readFrameworkComponent({ default: Component }) { return Component; }",
         "function bindFrameworkLoader(module, { default: load }) { return load.bind(undefined, module); }",
@@ -471,33 +461,9 @@ export const describe = (plans: Planned[]) => [
         "export function FrameworkEmpty() { return null; }",
         "export function FrameworkPending({ Component }) { return createFrameworkElement(FrameworkPendingBoundary, { fallback: null }, createFrameworkElement(Component)); }",
       ]
-    : []),
-  ...(plans.some(isGuarded)
-    ? [
-        "export function FrameworkLoadFailure({ failure: Failure, folder }) { return createFrameworkElement(Failure, useFrameworkFailure(folder)); }",
-      ]
-    : []),
-  ...(plans.some(hasParent.bind(undefined, plans))
-    ? [
-        "function bindFrameworkFailure(name, folder, module) { return FrameworkLoadFailure.bind(undefined, { failure: module[name], folder }); }",
-      ]
-    : []),
-];
-
-export const includeFailure = (plans: Planned[], plan: Planned) => {
-  const parent = plans.find(isNested.bind(undefined, plan));
-
-  return isGuarded(plan) && parent?.split
-    ? [
-        `function loadFrameworkFailure${plan.index}() { return queries.ensureQueryData(frameworkRoute${parent.index}).then(bindFrameworkFailure.bind(undefined, ${identify(plan.route.folder)}, ${JSON.stringify(plan.route.folder)})); }`,
-      ]
     : [];
-};
 
 export const isSplit = ({ split }: Planned) => split;
-
-export const hasParent = (plans: Planned[], plan: Planned) =>
-  isGuarded(plan) && plans.find(isNested.bind(undefined, plan))?.split;
 
 export const hasFlags = ({ flags }: Planned) => flags;
 
@@ -530,7 +496,7 @@ export const declarePreload = (preloadable: Planned[]) =>
         '  if (typeof window === "undefined") return Promise.resolve();',
         "  const matched = frameworkPreloadRoutes.find(matchesFrameworkPreload.bind(undefined, window.location.pathname));",
         "  if (!matched || frameworkLoadedRoutes.has(matched[1])) return Promise.resolve();",
-        "  return queries.fetchQuery(matched[2]).then(storeFrameworkRoute.bind(undefined, matched[1]), ignoreFrameworkPreload);",
+        "  return queries.fetchQuery(matched[2]).then(readyFrameworkRoute).then(storeFrameworkRoute.bind(undefined, matched[1]), ignoreFrameworkPreload);",
         "}",
         "function resolveFrameworkRoute(route) {",
         "  const Component = frameworkLoadedRoutes.get(route.id);",

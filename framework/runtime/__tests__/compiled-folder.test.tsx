@@ -43,6 +43,7 @@ import * as boundaries from "#framework/runtime/boundary.tsx";
 import * as clientsRuntime from "#framework/runtime/clients";
 import * as environment from "#framework/runtime/environment";
 import * as errors from "#framework/runtime/errors";
+import * as failureRuntime from "#framework/runtime/failure";
 import * as formsRuntime from "#framework/runtime/forms";
 import * as handlersRuntime from "#framework/runtime/handlers";
 import * as messages from "#framework/runtime/i18n";
@@ -54,7 +55,14 @@ import * as prefetch from "#framework/runtime/prefetch";
 import * as queryModule from "#framework/runtime/queries";
 import { queries } from "#framework/runtime/queries";
 import * as route from "#framework/runtime/route";
-import { listener, Session, store } from "#framework/runtime/session";
+import {
+  isBootstrapped,
+  listener,
+  restoreSession,
+  Session,
+  store,
+} from "#framework/runtime/session";
+import * as skinsRuntime from "#framework/runtime/skins";
 import * as snapshots from "#framework/runtime/snapshot";
 import * as statechart from "#framework/runtime/statechart";
 import * as styles from "#framework/runtime/style";
@@ -214,7 +222,12 @@ function compile(
     [path.join(runtime, "route.ts"), route],
     [path.join(runtime, "prefetch.ts"), prefetch],
     [path.join(runtime, "environment.ts"), environment],
-    [path.join(runtime, "session.ts"), { listener, Session, store }],
+    [path.join(runtime, "failure.ts"), failureRuntime],
+    [
+      path.join(runtime, "session.ts"),
+      { isBootstrapped, listener, restoreSession, Session, store },
+    ],
+    [path.join(runtime, "skins.ts"), skinsRuntime],
     [path.join(runtime, "style.ts"), styles],
     ["react-redux", Redux],
     ["react/jsx-runtime", JSXRuntime],

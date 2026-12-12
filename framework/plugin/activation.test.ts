@@ -801,10 +801,10 @@ export const verifyPrefetch = (context: TestContext) => {
   );
   assert.match(read, /frameworkRead\(frameworkReadOptions.queryKey,/);
   assert.match(first, /import \* as style from .*first\/style.ts/);
-  assert.match(first, /import \* as skin\d+ from .*skins\/default.ts/);
-  // Every skin arrives with the module.
-  assert.match(first, /import \* as skin\d+ from .*skins\/dark.ts/);
-  assert.doesNotMatch(first, /import\(.*skins\//);
+  assert.match(first, /return import\(".*skins\/default.ts"\);/);
+  // Skins load dynamically on demand instead of arriving statically with the module.
+  assert.match(first, /return import\(".*skins\/dark.ts"\);/);
+  assert.doesNotMatch(first, /import \* as skin\d+/);
   assert.doesNotMatch(first, /queryReader|queryStyle|framework-skins:/);
 };
 

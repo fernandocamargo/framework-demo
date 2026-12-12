@@ -1,6 +1,10 @@
 import type { FetchQueryOptions } from "@tanstack/query-core";
-import { useQueryErrorResetBoundary } from "@tanstack/react-query";
-import { createContext, useContext } from "react";
+import {
+  useQueryErrorResetBoundary,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
+import { Predicate } from "effect";
+import { createContext, createElement, Suspense, useContext } from "react";
 import {
   UNSAFE_DataRouterContext,
   useLocation,
@@ -15,6 +19,8 @@ import { queries } from "./queries";
 import type {
   GatedRouter,
   GatedState,
+  LoadedRouteError,
+  RouteErrorProps,
   RoutePreloader,
   RouterState,
   RouterSubscribeOptions,
@@ -237,7 +243,85 @@ export const registerPreload = (run: () => Promise<void>) => {
   preloader.run = run;
 };
 
-export const prepareRoute = () => preloader.run?.() ?? Promise.resolve();
+export const registerSession = (restore: () => Promise<void>) => {
+  preloader.restore = restore;
+};
+
+export const readPending = (entry: { promise?: Promise<unknown> }) =>
+  entry.promise;
+
+export const awaitResources = async () => {
+  const cache = queries.getQueryCache();
+
+  const pending = [
+    ...cache.findAll({
+      fetchStatus: "fetching",
+      queryKey: ["framework", "skin"],
+    }),
+    ...cache.findAll({
+      fetchStatus: "fetching",
+      queryKey: ["framework", "messages"],
+    }),
+  ].map(readPending);
+
+  if (pending.length) await Promise.allSettled(pending);
+};
+
+export const prepareRoute = async () => {
+  await (preloader.restore?.() ?? Promise.resolve());
+  await Promise.all([awaitResources(), preloader.run?.() ?? Promise.resolve()]);
+};
+
+export const readyRoute = async <Module>(module: Module) => {
+  await awaitResources();
+
+  return module;
+};
+
+export const decideErrorStaleTime = (entry: { state: { data: unknown } }) =>
+  Predicate.hasProperty(entry.state.data, "fallback") &&
+  entry.state.data.fallback
+    ? 0
+    : Infinity;
+
+export const loadRouteError = async (
+  load: RouteErrorProps["load"],
+  fallback: RouteErrorProps["fallback"],
+): Promise<LoadedRouteError> => {
+  try {
+    const module = await load();
+    await awaitResources();
+
+    return { Component: module.default, fallback: false };
+  } catch {
+    return { Component: fallback, fallback: true };
+  }
+};
+
+export function RouteFailureContent({
+  fallback,
+  folder,
+  load,
+}: RouteErrorProps) {
+  const failure = useFailure(folder);
+
+  const { data } = useSuspenseQuery({
+    queryFn: loadRouteError.bind(undefined, load, fallback),
+    queryKey: ["framework:route-error", folder],
+    retry: false,
+    staleTime: decideErrorStaleTime,
+  });
+
+  return createElement(data.Component, failure);
+}
+
+export function RouteFailure(props: RouteErrorProps) {
+  return createElement(
+    Suspense,
+    { fallback: null },
+    createElement(RouteFailureContent, props),
+  );
+}
 
 export const stripSlashes = (value: string) =>
   value.replaceAll(/^\/+|\/+$/gu, "");

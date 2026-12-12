@@ -31,6 +31,7 @@ import {
 import path from "node:path";
 import ts from "typescript";
 import type {
+  ConfigEnv,
   EnvironmentModuleGraph,
   EnvironmentModuleNode,
   ESTree,
@@ -58,10 +59,10 @@ import folders from "#framework/shared/folders.cjs";
 import { storeOf } from "#framework/shared/session.cjs";
 
 import { enhance as enhanceAcl } from "./acl.ts";
+import { createAssetGroups } from "./assets.ts";
 import {
   BURST_WINDOW,
   DECLARING_LAYERS,
-  ERROR_I18N_QUERY,
   HEADER,
   ICU_QUERY,
   RENDER,
@@ -70,12 +71,6 @@ import {
 } from "./constants.ts";
 import { minifyCssTemplates } from "./css.ts";
 import { read as readEnvironment } from "./environment.ts";
-import {
-  matchesKeyPrefix,
-  parseScopedKeys,
-  pruneI18nSource,
-  readErrorI18nKeys,
-} from "./error-i18n.ts";
 import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
 import {
@@ -158,16 +153,8 @@ export const describeProblem = ({
   message: string;
 }) => `${file} ${message}`;
 
-export const catalogId = (
-  file: string,
-  compile: boolean,
-  keys?: readonly string[],
-) =>
-  compile
-    ? keys?.length
-      ? `${file}?${ICU_QUERY}&keys=${keys.join(",")}`
-      : `${file}?${ICU_QUERY}`
-    : file;
+export const catalogId = (file: string, compile: boolean) =>
+  compile ? `${file}?${ICU_QUERY}` : file;
 
 export const factory = ts.factory;
 export const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -406,7 +393,13 @@ export const failureAst = (name: string, query: string, fallback: string) =>
     name,
     ["input"],
     [
-      constant("locale", property(call(identifier("useLocale")), "locale")),
+      constant(
+        "locale",
+        call(
+          identifier("useDeferredValue"),
+          property(call(identifier("useLocale")), "locale"),
+        ),
+      ),
       constant(
         factory.createArrayBindingPattern([
           factory.createBindingElement(undefined, undefined, "messages"),
@@ -494,6 +487,7 @@ export const hotSourceAst = () =>
             call(identifier("refresh"), identifier("spec")),
           ),
         ),
+        hotCallAst("dispose", identifier("stopFollowingMessages")),
       ],
       true,
     ),
@@ -505,36 +499,25 @@ export function i18nAst(
   translations: Translations,
   runtime: string,
   compile: boolean,
-  scope?: string,
-  keys?: readonly string[],
 ) {
-  const eager = translations.map(
-    importTranslation.bind(undefined, compile, keys),
-  );
-
-  // Development loaders retain the current catalog refresh behavior.
-  const loaders = translations.map(
-    compile ? defineLoaded : define.bind(undefined, compile),
-  );
+  const loaders = translations.map(define.bind(undefined, compile));
 
   const fields = object([
     assignment("path", string(className)),
-    ...(scope ? [assignment("scope", string(scope))] : []),
     assignment("i18n", object([assignment("default", identifier("source"))])),
     assignment("translations", object(translations.map(reference))),
-    assignment("loaded", object(translations.map(referenceLoaded))),
   ]);
 
   return moduleAst([
     importStatement(path.join(path.dirname(runtime), "i18n.ts"), {
       named: [
+        "followMessages",
         ["query", "prepare"],
         ["show", "prepareShown"],
         ["translate", "prepareTranslation"],
         ...(compile ? [] : ["remove", "refresh"]),
       ],
     }),
-    ...eager,
     ...loaders,
     constant(
       "spec",
@@ -550,6 +533,14 @@ export function i18nAst(
             fields,
           ),
     ),
+    ...(compile
+      ? [statementOf(call(identifier("followMessages"), identifier("spec")))]
+      : [
+          constant(
+            "stopFollowingMessages",
+            call(identifier("followMessages"), identifier("spec")),
+          ),
+        ]),
     functionOf(
       "query",
       ["locale"],
@@ -596,6 +587,8 @@ export function i18nAst(
 /** The names `i18nAst` adds to a folder's i18n file. */
 export const i18nNames = (translations: Translations) => [
   "source",
+  "followMessages",
+  "stopFollowingMessages",
   "prepare",
   "prepareShown",
   "prepareTranslation",
@@ -619,20 +612,16 @@ export function enhanceI18n({
   code,
   compile,
   file,
-  keys,
   root,
   runtime,
-  scope,
   translations,
 }: {
   className: string;
   code: string;
   compile: boolean;
   file: string;
-  keys?: readonly string[];
   root: string;
   runtime: string;
-  scope?: string;
   translations: Translations;
 }) {
   const exported = parseAst(code, { lang: "ts" }, file).body.find(
@@ -667,9 +656,7 @@ export function enhanceI18n({
   );
   edits.append(
     "\n" +
-      printer.printFile(
-        i18nAst(className, translations, runtime, compile, scope, keys),
-      ),
+      printer.printFile(i18nAst(className, translations, runtime, compile)),
   );
 
   return {
@@ -743,41 +730,10 @@ export const define = (
     true,
   );
 
-/** A loader that hands back the translation the folder already imported. */
-export const defineLoaded = (
-  _translation: Translations[number],
-  index: number,
-) =>
-  functionOf(
-    `load${index}`,
-    [],
-    [
-      factory.createReturnStatement(
-        call(member("Promise", "resolve"), identifier(`loaded${index}`)),
-      ),
-    ],
-    true,
-  );
-
 export const resolve = ({ file }: Translations[number]) => string(file);
 
 export const reference = ({ locale }: Translations[number], index: number) =>
   assignment(string(locale), identifier(`load${index}`));
-
-export const importTranslation = (
-  compile: boolean,
-  keys: readonly string[] | undefined,
-  { file }: Translations[number],
-  index: number,
-) =>
-  importStatement(catalogId(file, compile, keys), {
-    namespace: `loaded${index}`,
-  });
-
-export const referenceLoaded = (
-  { locale }: Translations[number],
-  index: number,
-) => assignment(string(locale), identifier(`loaded${index}`));
 
 export function isMessageTable(
   value: unknown,
@@ -808,27 +764,14 @@ export function precompileLiterals(
     edits.overwrite(start, end, JSON.stringify(compactMessage(text)));
 }
 
-function compileCatalog(
-  root: string,
-  file: string,
-  code: string,
-  className?: string,
-  keys?: readonly string[],
-) {
+function compileCatalog(root: string, file: string, code: string) {
   if (file.endsWith(".json")) {
     const source: unknown = JSON.parse(code);
 
     if (!isMessageTable(source))
       throw new Error(`${file}: expected message strings`);
 
-    const allEntries = Object.entries(source);
-
-    const entries =
-      className && keys?.length
-        ? allEntries.filter(matchesKeyPrefix.bind(undefined, className, keys))
-        : allEntries;
-
-    const catalog = Object.fromEntries(entries.map(parseEntry));
+    const catalog = Object.fromEntries(Object.entries(source).map(parseEntry));
 
     const literal = ts.parseJsonText(file, JSON.stringify(catalog))
       .statements[0]?.expression;
@@ -921,67 +864,27 @@ export const installStyleAst = (
 export const readSkinFile = ({ file }: ReturnType<typeof listSkins>[number]) =>
   file;
 
-/** Reads a folder's available skin, falling back only to its own default. */
-export const readSkinAst = () => {
-  const name = factory.createElementAccessExpression(
-    identifier("state"),
-    string("settings/style/skin"),
-  );
-
-  return functionOf(
-    "readSkin",
-    ["state"],
-    [
-      constant("name", name),
-      factory.createReturnStatement(
-        factory.createConditionalExpression(
-          call(
-            member("Object", "hasOwn"),
-            identifier("skins"),
-            identifier("name"),
-          ),
-          undefined,
-          identifier("name"),
-          undefined,
-          factory.createConditionalExpression(
-            call(
-              member("Object", "hasOwn"),
-              identifier("skins"),
-              string("default"),
-            ),
-            undefined,
-            string("default"),
-            undefined,
-            factory.createVoidZero(),
-          ),
-        ),
-      ),
-    ],
-  );
-};
-
-/** The skin listener's options: the same predicate and effect on every start and stop. */
-export const skinListenerAst = () =>
-  object([
-    assignment("predicate", identifier("hasChangedSkin")),
-    assignment("effect", identifier("switchSkin")),
-  ]);
-
-/** Static skin imports and the loaded folder's selection listener. */
+/** Dynamic skin loaders and the loaded folder's selection listener. */
 export const skinsAst = ({
   className,
   compile,
   skins,
 }: Pick<ComponentInputs, "className" | "compile" | "skins">) => {
   const statements: ts.Statement[] = [];
-  const imported: ts.ObjectLiteralElementLike[] = [];
+  const loaders: ts.ObjectLiteralElementLike[] = [];
 
   for (const [position, { file, name }] of skins.entries()) {
     if (!file) continue;
 
-    const module = `skin${position}`;
-    statements.push(importStatement(file, { namespace: module }));
-    imported.push(assignment(string(name), identifier(module)));
+    const loader = `loadSkin${position}`;
+    statements.push(
+      functionOf(
+        loader,
+        [],
+        [factory.createReturnStatement(dynamicImport(file))],
+      ),
+    );
+    loaders.push(assignment(string(name), identifier(loader)));
   }
 
   if (compile) {
@@ -991,7 +894,7 @@ export const skinsAst = ({
           identifier("followSkins"),
           string(className),
           string(selector(className)),
-          object(imported),
+          object(loaders),
         ),
       ),
     );
@@ -1000,83 +903,15 @@ export const skinsAst = ({
   }
 
   statements.push(
-    constant("skins", object(imported)),
-    readSkinAst(),
-    functionOf(
-      "switchSkin",
-      [],
-      [
-        constant(
-          "name",
-          call(identifier("readSkin"), call(member("store", "getState"))),
-        ),
-        constant(
-          "module",
-          factory.createElementAccessExpression(
-            identifier("skins"),
-            identifier("name"),
-          ),
-        ),
-        factory.createExpressionStatement(
-          installRulesAst(
-            className,
-            "skin",
-            factory.createConditionalExpression(
-              identifier("module"),
-              undefined,
-              styleRulesAst(className, call(member("module", "default"))),
-              undefined,
-              string(""),
-            ),
-            factory.createBinaryExpression(
-              identifier("name"),
-              ts.SyntaxKind.QuestionQuestionToken,
-              string("default"),
-            ),
-          ),
-        ),
-      ],
-    ),
-    functionOf(
-      "hasChangedSkin",
-      ["action", "state", "previous"],
-      [
-        factory.createExpressionStatement(
-          factory.createVoidExpression(identifier("action")),
-        ),
-        factory.createReturnStatement(
-          factory.createStrictInequality(
-            factory.createElementAccessExpression(
-              identifier("state"),
-              string("settings/style/skin"),
-            ),
-            factory.createElementAccessExpression(
-              identifier("previous"),
-              string("settings/style/skin"),
-            ),
-          ),
-        ),
-      ],
-    ),
-    // Redux Toolkit identifies duplicate listeners by their predicate and effect.
-    functionOf(
-      "followSkin",
-      [],
-      [
-        factory.createExpressionStatement(
-          call(member("listener", "startListening"), skinListenerAst()),
-        ),
-        factory.createReturnStatement(call(identifier("switchSkin"))),
-      ],
-    ),
-    functionOf(
+    constant("skins", object(loaders)),
+    constant(
       "stopFollowingSkin",
-      [],
-      [
-        factory.createExpressionStatement(
-          call(member("listener", "stopListening"), skinListenerAst()),
-        ),
-      ],
+      call(
+        identifier("followSkins"),
+        string(className),
+        string(selector(className)),
+        identifier("skins"),
+      ),
     ),
     factory.createIfStatement(
       importMetaHot(),
@@ -1087,7 +922,6 @@ export const skinsAst = ({
         ),
       ),
     ),
-    statementOf(call(identifier("followSkin"))),
   );
 
   for (const [position, { file, name }] of skins.entries()) {
@@ -1102,32 +936,15 @@ export const skinsAst = ({
         [
           factory.createIfStatement(
             factory.createElementAccessExpression(identifier("modules"), 0),
-            factory.createBlock(
-              [
-                factory.createExpressionStatement(
-                  factory.createAssignment(
-                    factory.createElementAccessExpression(
-                      identifier("skins"),
-                      string(name),
-                    ),
-                    factory.createElementAccessExpression(
-                      identifier("modules"),
-                      0,
-                    ),
-                  ),
-                ),
-                factory.createIfStatement(
-                  factory.createStrictEquality(
-                    call(
-                      identifier("readSkin"),
-                      call(member("store", "getState")),
-                    ),
-                    string(name),
-                  ),
-                  statementOf(call(identifier("switchSkin"))),
-                ),
-              ],
-              true,
+            statementOf(
+              call(
+                identifier("refreshSkin"),
+                string(className),
+                string(selector(className)),
+                identifier("skins"),
+                string(name),
+                factory.createElementAccessExpression(identifier("modules"), 0),
+              ),
             ),
           ),
         ],
@@ -1464,9 +1281,11 @@ function componentModuleAst(input: ComponentInputs) {
   const lazy = input.lazy;
   const simpleMessageFolder = isSimpleMessageFolder(input);
 
-  const lazyError = Boolean(
-    error && placeholder && !folders.isSplitRoute(options.root, input.dir),
-  );
+  const lazyError =
+    input.lazyError ??
+    Boolean(
+      error && (placeholder || folders.isSplitRoute(options.root, input.dir)),
+    );
 
   const outer = Boolean(
     input.aclFile || fallbacks || input.i18n || lazy || children.length,
@@ -1488,6 +1307,7 @@ function componentModuleAst(input: ComponentInputs) {
               ...(lazyError ? ["lazy"] : []),
               "createElement",
               "Suspense",
+              ...(input.i18n ? ["useDeferredValue"] : []),
               ...(children.length || (lazy && input.read && input.asyncFile)
                 ? ["Fragment"]
                 : []),
@@ -1537,32 +1357,18 @@ function componentModuleAst(input: ComponentInputs) {
           }),
     );
 
-  if (style || (!input.compile && skins.length))
+  if (style)
     imports.push(
       importStatement(path.join(path.dirname(options.runtime), "style.ts"), {
         named: [["install", "installRules"]],
       }),
     );
 
-  if (input.compile && skins.length)
-    imports.push(
-      importStatement(path.join(path.dirname(options.runtime), "skins.ts"), {
-        named: ["followSkins"],
-      }),
-    );
-
   if (skins.length)
     imports.push(
-      ...(input.compile
-        ? []
-        : [
-            importStatement(
-              path.join(path.dirname(options.runtime), "session.ts"),
-              {
-                named: ["listener", "store"],
-              },
-            ),
-          ]),
+      importStatement(path.join(path.dirname(options.runtime), "skins.ts"), {
+        named: ["followSkins", ...(input.compile ? [] : ["refreshSkin"])],
+      }),
       ...skinsAst(input),
     );
 
@@ -1600,16 +1406,50 @@ function componentModuleAst(input: ComponentInputs) {
       importStatement(path.join(path.dirname(options.runtime), "errors.ts"), {
         named: ["toError", "partOf"],
       }),
-      lazyError
-        ? constant(
-            "ErrorFallback",
-            call(identifier("lazy"), arrow(dynamicImport(error))),
-          )
-        : input.aclFile && folders.isSplitRoute(options.root, input.dir)
-          ? importStatement(error, {
-              named: [["framework:error", "ErrorFallback"]],
-            })
-          : importStatement(error, { defaultName: "ErrorFallback" }),
+      ...(lazyError
+        ? input.aclFile && folders.isSplitRoute(options.root, input.dir)
+          ? [
+              functionOf(
+                "selectErrorFallback",
+                ["module"],
+                [
+                  factory.createReturnStatement(
+                    object([
+                      assignment(
+                        "default",
+                        factory.createElementAccessExpression(
+                          identifier("module"),
+                          string("framework:error"),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ],
+              ),
+              functionOf(
+                "loadErrorFallback",
+                [],
+                [
+                  factory.createReturnStatement(
+                    call(
+                      property(dynamicImport(error), "then"),
+                      identifier("selectErrorFallback"),
+                    ),
+                  ),
+                ],
+              ),
+              constant(
+                "ErrorFallback",
+                call(identifier("lazy"), identifier("loadErrorFallback")),
+              ),
+            ]
+          : [
+              constant(
+                "ErrorFallback",
+                call(identifier("lazy"), arrow(dynamicImport(error))),
+              ),
+            ]
+        : [importStatement(error, { defaultName: "ErrorFallback" })]),
     );
   }
 
@@ -1954,6 +1794,7 @@ function boundaryAst(
     i18n,
     interim,
     lazy,
+    lazyError,
     placeholder,
     placeholderMessages,
     read,
@@ -2043,7 +1884,10 @@ function boundaryAst(
             ? [
                 constant(
                   "locale",
-                  property(call(identifier("useLocale")), "locale"),
+                  call(
+                    identifier("useDeferredValue"),
+                    property(call(identifier("useLocale")), "locale"),
+                  ),
                 ),
               ]
             : []),
@@ -2090,7 +1934,10 @@ function boundaryAst(
             ? [
                 constant(
                   "locale",
-                  property(call(identifier("useLocale")), "locale"),
+                  call(
+                    identifier("useDeferredValue"),
+                    property(call(identifier("useLocale")), "locale"),
+                  ),
                 ),
                 constant(
                   "messages",
@@ -2261,6 +2108,18 @@ function boundaryAst(
     ]),
   );
 
+  const withErrorFallback = (fallback: ts.CallExpression) =>
+    placeholder || interim || reads || lazy
+      ? withPlaceholder(fallback)
+      : lazyError
+        ? call(
+            identifier("createElement"),
+            identifier("Suspense"),
+            object([assignment("fallback", factory.createNull())]),
+            fallback,
+          )
+        : fallback;
+
   const withError = (content: ts.CallExpression, fallback = errorFallback) =>
     error
       ? call(
@@ -2271,7 +2130,7 @@ function boundaryAst(
             assignment("onReset", identifier("reset")),
             assignment(
               "fallbackRender",
-              arrow(withPlaceholder(fallback), [
+              arrow(withErrorFallback(fallback), [
                 factory.createParameterDeclaration(
                   undefined,
                   undefined,
@@ -2978,6 +2837,29 @@ export const preBundle = ({ optimizeDeps }: UserConfig) =>
         },
       };
 
+export const configureFramework = (
+  root: string,
+  config: UserConfig,
+  env?: ConfigEnv,
+): undefined | UserConfig => {
+  const optimized = preBundle(config);
+
+  if (env?.command !== "build") return optimized;
+
+  return {
+    ...optimized,
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: createAssetGroups(root),
+          },
+        },
+      },
+    },
+  };
+};
+
 /** Whether a file can change which clients the services read: a service, or a folder's async, handlers or state layer. */
 /**
  * The folder a file belongs to, and the layer it holds there: `<layer>.<ext>`, or `<layer>/index.<ext>`
@@ -3465,7 +3347,7 @@ export default function framework(userOptions: UserOptions) {
     },
     closeServer: closeServers.bind(undefined, watching),
 
-    config: preBundle,
+    config: configureFramework.bind(undefined, options.root),
     configResolved(
       this: void,
       config: Pick<ResolvedConfig, "command"> & {
@@ -3569,19 +3451,6 @@ export default function framework(userOptions: UserOptions) {
     load(this: Pick<Rolldown.PluginContext, "addWatchFile">, id: string) {
       const [file = id, query] = id.split("?");
 
-      if (
-        isBuild &&
-        query &&
-        (query.startsWith(`${ERROR_I18N_QUERY}=`) ||
-          query.startsWith(`${ICU_QUERY}&keys=`)) &&
-        isInside(file) &&
-        existsSync(file)
-      ) {
-        this.addWatchFile(file);
-
-        return readFileSync(file, "utf8");
-      }
-
       // Vite's filesystem loader rejects colons in source paths on some platforms.
       if (
         !query &&
@@ -3647,24 +3516,6 @@ export default function framework(userOptions: UserOptions) {
       if (isBuild && query === ICU_QUERY)
         return runSync(
           trySync(compileCatalog.bind(undefined, options.root, file, code)),
-        );
-
-      const scopedCatalogKeys = isBuild
-        ? parseScopedKeys(query, `${ICU_QUERY}&keys=`)
-        : null;
-
-      if (scopedCatalogKeys)
-        return runSync(
-          trySync(
-            compileCatalog.bind(
-              undefined,
-              options.root,
-              file,
-              code,
-              componentPath(options.root, path.dirname(path.dirname(file))),
-              scopedCatalogKeys,
-            ),
-          ),
         );
 
       if (!CODE.test(file)) return null;
@@ -3770,35 +3621,6 @@ export default function framework(userOptions: UserOptions) {
           });
         }
 
-        const scopedErrorKeys = isBuild
-          ? parseScopedKeys(query, `${ERROR_I18N_QUERY}=`)
-          : null;
-
-        if (
-          scopedErrorKeys &&
-          features.i18n.file === file &&
-          features.i18n.declared
-        ) {
-          const translations = features.translations;
-
-          for (const translation of translations)
-            this.addWatchFile(translation.file);
-
-          const pruned = pruneI18nSource(code, file, scopedErrorKeys);
-
-          return enhanceI18n({
-            className: componentPath(options.root, layerOwner),
-            code: pruned?.code ?? code,
-            compile: isBuild,
-            file,
-            keys: pruned?.pruned ? scopedErrorKeys : undefined,
-            root: options.root,
-            runtime: options.runtime,
-            scope: pruned?.pruned ? "error" : undefined,
-            translations,
-          });
-        }
-
         if (!query && features.i18n.file === file && features.i18n.declared) {
           const translations = features.translations;
 
@@ -3810,8 +3632,6 @@ export default function framework(userOptions: UserOptions) {
             code,
             compile: isBuild,
             file,
-            // Every language's messages arrive with the module, so a switch of language loads
-            // nothing.
             root: options.root,
             runtime: options.runtime,
             translations,
@@ -3876,7 +3696,7 @@ export default function framework(userOptions: UserOptions) {
                 classification,
               )
             : layer === "render"
-              ? carry(options.root, dir, module.code, classification)
+              ? carry(options.root, dir, module.code)
               : module.code;
 
         return {
@@ -4028,7 +3848,7 @@ export function listTranslationNames(
   _translation: { file: string; locale: string },
   index: number,
 ) {
-  return [`load${index}`, `loaded${index}`, `refreshTranslation${index}`];
+  return [`load${index}`, `refreshTranslation${index}`];
 }
 
 export function isDefaultStatement(
@@ -4057,7 +3877,6 @@ export function refreshTranslation(
           ),
           locale,
         ),
-        setSpecAst("loaded", updated, locale),
         reload,
       ],
       true,
@@ -4225,37 +4044,6 @@ export function* buildComponentModule(
   );
 }
 
-export const scopedErrorI18n = (
-  options: Options,
-  directory: string,
-  features: ReturnType<typeof featuresOf>,
-  compile: boolean,
-) => {
-  const i18nFile = features.i18n.declared ? features.i18n.file : null;
-
-  if (
-    !compile ||
-    !i18nFile ||
-    !features.error.file ||
-    !folders.isSplitRoute(options.root, directory)
-  )
-    return i18nFile;
-
-  const keys = readErrorI18nKeys(features.error.file);
-
-  if (!keys || keys.length === 0) return i18nFile;
-
-  const pruned = pruneI18nSource(
-    readFileSync(i18nFile, "utf8"),
-    i18nFile,
-    keys,
-  );
-
-  return pruned?.pruned
-    ? `${i18nFile}?${ERROR_I18N_QUERY}=${keys.join(",")}`
-    : i18nFile;
-};
-
 export const readsAccessName = (name: string) => name === "acl" || name === "*";
 
 export const folderReadsAcl = (root: string, directory: string) => {
@@ -4322,19 +4110,14 @@ export function inspectComponentModule(
   const placeholder =
     !isError && features.placeholder.callable ? placeholderFile : null;
 
-  // A split route's error module installs only component-scoped appearance before navigation.
-  const ownsSkins =
-    isError || !features.route.split || !features.error.callable;
-
   const styleScope =
     features.style.declared && features.style.file
       ? readStyleScope(features.style.file)
       : "component";
 
-  const ownsStyle =
-    features.route.split && features.error.callable && styleScope === "global"
-      ? !isError
-      : ownsSkins;
+  // Both render and lazy error modules install component-scoped appearance on first load;
+  // global styles install only when the route's render module loads.
+  const ownsStyle = !isError || styleScope !== "global";
 
   const { skins } = bindings;
 
@@ -4355,10 +4138,6 @@ export function inspectComponentModule(
       (errorFile && subtreeReadsAcl(options, errorFile))),
   );
 
-  const errorI18n = isError
-    ? scopedErrorI18n(options, directory, features, compile)
-    : i18n;
-
   const input = {
     ...bindings,
     aclFile: isError && !errorNeedsAcl ? null : bindings.aclFile,
@@ -4370,16 +4149,19 @@ export function inspectComponentModule(
       i18n && error && reads.byLayer.error?.includes("i18n"),
     ),
     fallbacks: Boolean(placeholder || error || interim),
-    i18n: errorI18n,
+    i18n,
     interim,
-    lazy: Boolean((!isError && features.async.callable) || errorI18n),
+    lazy: Boolean((!isError && features.async.callable) || i18n),
+    lazyError: Boolean(
+      error && (placeholder || folders.isSplitRoute(options.root, directory)),
+    ),
     placeholder,
     placeholderMessages: Boolean(
       i18n &&
       (interim || (placeholder && reads.byLayer.placeholder?.includes("i18n"))),
     ),
     read: !isError && bindings.read,
-    skins: ownsSkins ? skins : [],
+    skins,
     style,
     styleScope,
   };
@@ -4617,10 +4399,7 @@ export function* transformLayer(
           {
             className,
             dir: directory,
-            i18n:
-              layer === "error"
-                ? scopedErrorI18n(options, directory, plan.features, isBuild)
-                : i18n,
+            i18n,
             options,
             translations,
           },

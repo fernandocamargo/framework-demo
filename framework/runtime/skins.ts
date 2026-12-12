@@ -1,9 +1,17 @@
 import type { Action } from "@reduxjs/toolkit";
+import { queryOptions } from "@tanstack/react-query";
 import { Predicate } from "effect";
+import { REHYDRATE } from "redux-persist";
 
-import { listener, store } from "./session.ts";
+import { queries } from "./queries.ts";
+import { isBootstrapped, listener, store } from "./session.ts";
 import { install } from "./style.ts";
-import type { FlatSession, SkinModule } from "./types.ts";
+import type {
+  FlatSession,
+  SkinEntry,
+  SkinLoaders,
+  SkinModule,
+} from "./types.ts";
 
 export const readSkin = (state: FlatSession) =>
   Predicate.hasProperty(state, "settings/style/skin") &&
@@ -11,45 +19,141 @@ export const readSkin = (state: FlatSession) =>
     ? state["settings/style/skin"]
     : undefined;
 
-export const hasChangedSkin = (
-  _action: Action,
+export const hasSkinReady = (
+  action: Action,
   state: FlatSession,
   previous: FlatSession,
-) => readSkin(state) !== readSkin(previous);
+) => action.type === REHYDRATE || readSkin(state) !== readSkin(previous);
 
-export const resolveSkin = (
-  skins: Record<string, SkinModule>,
-  state: FlatSession,
-) => {
+export const resolveSkin = (loaders: SkinLoaders, state: FlatSession) => {
   const name = readSkin(state);
 
-  if (name && Object.hasOwn(skins, name)) return name;
+  if (name && Object.hasOwn(loaders, name)) return name;
 
-  return Object.hasOwn(skins, "default") ? "default" : undefined;
+  return Object.hasOwn(loaders, "default") ? "default" : undefined;
 };
+
+export const skinKey = (path: string, name: string) =>
+  ["framework", "skin", path, name] as const;
+
+export const decideSkinStaleTime = (entry: { state: { data: unknown } }) =>
+  Predicate.hasProperty(entry.state.data, "fallback") ? 0 : Infinity;
+
+export const installSkin = (
+  path: string,
+  scope: string,
+  name: string,
+  module: SkinModule,
+) => {
+  install({
+    path,
+    rules: `${scope} {\n${module.default()}\n}`,
+    skin: name,
+  });
+};
+
+export const loadSkinModule = async (
+  path: string,
+  scope: string,
+  loaders: SkinLoaders,
+  target: string,
+): Promise<SkinEntry> => {
+  const loader = loaders[target];
+
+  if (!loader) return { fallback: true };
+
+  try {
+    const module = await loader();
+
+    if (resolveSkin(loaders, store.getState()) === target)
+      installSkin(path, scope, target, module);
+
+    return { module };
+  } catch {
+    return { fallback: true };
+  }
+};
+
+export const skinQuery = (
+  path: string,
+  scope: string,
+  loaders: SkinLoaders,
+  target: string,
+) =>
+  queryOptions({
+    queryFn: loadSkinModule.bind(undefined, path, scope, loaders, target),
+    queryKey: skinKey(path, target),
+    retry: false,
+    staleTime: decideSkinStaleTime,
+  });
 
 export const switchRegisteredSkin = (
   path: string,
   scope: string,
-  skins: Record<string, SkinModule>,
+  loaders: SkinLoaders,
 ) => {
-  const name = resolveSkin(skins, store.getState());
-  const module = name ? skins[name] : undefined;
+  const state = store.getState();
+  const target = resolveSkin(loaders, state);
 
-  install({
-    path,
-    rules: module ? `${scope} {\n${module.default()}\n}` : "",
-    skin: name ?? "default",
-  });
+  if (!target) {
+    install({ path, rules: "", skin: readSkin(state) ?? "default" });
+
+    return;
+  }
+
+  const cached = queries.getQueryData<SkinEntry>(skinKey(path, target));
+
+  if (cached?.module) {
+    installSkin(path, scope, target, cached.module);
+
+    return;
+  }
+
+  void queries.ensureQueryData(skinQuery(path, scope, loaders, target));
+};
+
+export const resolveUpdatedSkin = (module: SkinModule) =>
+  Promise.resolve(module);
+
+export const refreshSkin = (
+  path: string,
+  scope: string,
+  loaders: SkinLoaders,
+  name: string,
+  module: SkinModule,
+) => {
+  loaders[name] = resolveUpdatedSkin.bind(undefined, module);
+  queries.setQueryData<SkinEntry>(skinKey(path, name), { module });
+
+  if (resolveSkin(loaders, store.getState()) === name)
+    installSkin(path, scope, name, module);
 };
 
 export const followSkins = (
   path: string,
   scope: string,
-  skins: Record<string, SkinModule>,
+  loaders: SkinLoaders,
 ) => {
-  const switcher = switchRegisteredSkin.bind(undefined, path, scope, skins);
+  const switcher = switchRegisteredSkin.bind(undefined, path, scope, loaders);
 
-  listener.startListening({ effect: switcher, predicate: hasChangedSkin });
-  switcher();
+  const stop = listener.startListening({
+    effect: switcher,
+    predicate: hasSkinReady,
+  });
+
+  if (isBootstrapped()) switcher();
+
+  return stop;
+};
+
+export const readPending = (entry: { promise?: Promise<unknown> }) =>
+  entry.promise;
+
+export const awaitSkins = async () => {
+  const pending = queries
+    .getQueryCache()
+    .findAll({ fetchStatus: "fetching", queryKey: ["framework", "skin"] })
+    .map(readPending);
+
+  if (pending.length) await Promise.allSettled(pending);
 };

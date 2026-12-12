@@ -78,6 +78,7 @@ export type ComponentInputs = {
   interim?: boolean;
   /** The folder loads its internals through suspending queries on first demand. */
   lazy: boolean;
+  lazyError?: boolean;
   options: Options;
   placeholder: null | string;
   /** The placeholder shows the folder's messages, so its boundary reads them for it. */
@@ -101,6 +102,7 @@ export type BoundaryInputs = Pick<
   | "i18n"
   | "interim"
   | "lazy"
+  | "lazyError"
   | "placeholder"
   | "placeholderMessages"
   | "read"

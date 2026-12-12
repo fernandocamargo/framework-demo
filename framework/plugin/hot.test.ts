@@ -50,17 +50,19 @@ export const readDefault = () => "default.ts";
 export const resolve = (file: string) => Promise.resolve({ default: file });
 
 export type Folder = {
-  followSkin?: () => void;
-  switchSkin?: () => void;
+  skins?: Record<string, () => Promise<{ default: string }>>;
+  stopFollowingSkin?: () => void;
 };
 
-export const compile = (context: TestContext, skin = "default") => {
-  const installRules =
-    context.mock.fn<
-      (rules: { path: string; rules: string; skin?: string }) => void
-    >();
+export const compile = (context: TestContext) => {
+  const followSkins = context.mock.fn<
+    (
+      path: string,
+      scope: string,
+      loaders: Record<string, () => Promise<{ default: string }>>,
+    ) => () => void
+  >(() => ignore);
 
-  const getState = context.mock.fn(select.bind(undefined, skin));
   const load = context.mock.fn(resolve);
 
   const code = printer.printFile(
@@ -76,7 +78,7 @@ export const compile = (context: TestContext, skin = "default") => {
   );
 
   const { outputText } = typescript.transpileModule(
-    (code + "\nexport { followSkin, switchSkin };\n")
+    (code + "\nexport { skins, stopFollowingSkin };\n")
       .replaceAll(/^import .*$/gm, "")
       .replaceAll("import(", "load(")
       .replaceAll("import.meta.hot", "false"),
@@ -91,43 +93,33 @@ export const compile = (context: TestContext, skin = "default") => {
   const exports: Folder = {};
 
   runInNewContext(outputText, {
-    CustomEvent,
     exports,
-    installRules,
-    listener: { startListening: ignore, stopListening: ignore },
+    followSkins,
     load,
-    skin0: { default: readDark },
-    skin1: { default: readDefault },
-    store: { getState },
+    refreshSkin: ignore,
   });
 
-  assert.ok(exports.followSkin && exports.switchSkin);
+  assert.ok(exports.skins && exports.stopFollowingSkin);
 
   return {
-    follow: exports.followSkin,
-    getState,
-    installRules,
+    followSkins,
     load,
-    switch: exports.switchSkin,
+    skins: exports.skins,
   };
 };
 
-export const seed = (context: TestContext) => {
+export const seed = async (context: TestContext) => {
   const compiled = compile(context);
-  assert.equal(compiled.installRules.mock.callCount(), 1);
-
-  compiled.getState.mock.mockImplementation(select.bind(undefined, "dark"));
-  compiled.switch();
-  assert.equal(compiled.installRules.mock.callCount(), 2);
-
-  compiled.getState.mock.mockImplementation(select.bind(undefined, "default"));
-  compiled.switch();
-  assert.equal(compiled.installRules.mock.callCount(), 3);
+  assert.equal(compiled.followSkins.mock.callCount(), 1);
   assert.equal(compiled.load.mock.callCount(), 0);
+  assert.deepEqual(await compiled.skins.default?.(), { default: "default.ts" });
+  assert.equal(compiled.load.mock.callCount(), 1);
+  assert.deepEqual(await compiled.skins.dark?.(), { default: "dark.ts" });
+  assert.equal(compiled.load.mock.callCount(), 2);
 };
 
 await test(
-  "generated static skins install on startup and switches without downloads",
+  "generated dynamic skin loaders register with followSkins and import only when called",
   seed,
 );
 
@@ -208,10 +200,10 @@ await test("folder modules compose optional fallbacks and install static skins",
       plugin.load.call(hookContext, "\0framework-skins:" + dir),
       null,
     );
-    assert.ok(served.includes(`import * as skin1 from ${skin};`));
-    assert.ok(!served.includes(`import(${skin})`));
+    assert.ok(!served.includes(`import * as skin1 from ${skin};`));
+    assert.ok(served.includes(`import(${skin})`));
     assert.match(served, /const skins = \{/);
-    assert.match(served, /installRules\(\{/);
+    assert.match(served, /followSkins\(/);
     assert.doesNotMatch(served, /framework:style|CustomEvent/);
 
     const transformed = plugin.transform.call(
@@ -353,7 +345,8 @@ await test("folder modules without fallback layers have no per-folder boundaries
         resources === "skin" ? 0 : 2,
       );
       assert.equal(folder.includes("query(locale)"), resources !== "skin");
-      assert.doesNotMatch(folder, /querySkin|useSelector|loadedSkins|loadSkin/);
+      assert.doesNotMatch(folder, /querySkin|useSelector|loadedSkins/);
+      assert.equal(folder.includes("loadSkin0"), resources !== "messages");
       assert.equal(
         folder.includes("createElement(IntlProvider"),
         resources !== "skin",
@@ -873,10 +866,11 @@ await test("under the dev server, a folder's i18n file takes its own hot updates
   );
   assert.match(
     served,
-    /export function refreshTranslation0\(modules\) \{\s*spec\.translations\["pt-BR"\] = Promise\.resolve\.bind\(Promise, modules\[0\]\);\s*spec\.loaded\["pt-BR"\] = modules\[0\];\s*refresh\(spec\);/,
+    /export function refreshTranslation0\(modules\) \{\s*spec\.translations\["pt-BR"\] = Promise\.resolve\.bind\(Promise, modules\[0\]\);\s*refresh\(spec\);/,
   );
-  // Every language's messages arrive with the module.
-  assert.match(served, /import \* as loaded0 from "[^"\n]*i18n\/pt-br\.json";/);
+  // Translations load dynamically on demand instead of arriving statically with the module.
+  assert.match(served, /return import\("[^"\n]*i18n\/pt-br\.json"\);/);
+  assert.doesNotMatch(served, /import \* as loaded0/);
   assert.doesNotMatch(served, /invalidate\(\)/);
 });
 
@@ -914,8 +908,8 @@ await test("under the dev server, a folder's style and default skin take their o
     folder,
     /import\.meta\.hot\.accept\(\["[^"\n]*skins\/default\/index.ts"\], refreshSkin0\)/,
   );
-  assert.match(folder, /skins\["default"\] = modules\[0\]/);
-  assert.match(folder, /switchSkin\(\)/);
+  assert.match(folder, /refreshSkin\("components\/card", /);
+  assert.match(folder, /followSkins\("components\/card", /);
 
   const built = framework({ cwd, root: "src", runtime: "runtime.ts" });
 

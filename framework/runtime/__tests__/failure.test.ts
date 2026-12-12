@@ -22,8 +22,6 @@ import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import ts from "typescript";
 
 import { provide } from "#framework/plugin/providers.ts";
-import { describe, includeFailure } from "#framework/plugin/routes.ts";
-import type { Planned } from "#framework/plugin/routes.ts";
 import {
   ignore as ignoreActivity,
   subscribe as subscribeActivity,
@@ -36,9 +34,13 @@ import { provide as provideLoader } from "#framework/runtime/loader";
 import { queries } from "#framework/runtime/queries";
 import {
   matchRoute,
+  readyRoute,
   registerPreload,
+  registerSession,
+  RouteFailure,
   useFailure,
 } from "#framework/runtime/route";
+import { restoreSession } from "#framework/runtime/session";
 import { ignore, subscribe } from "#framework/runtime/snapshot";
 
 export const load = vi.fn<() => Promise<string>>();
@@ -63,7 +65,6 @@ export const pass = ({ children }: PropsWithChildren) => children;
 
 export type Provided = {
   FrameworkProviders?: ComponentType<PropsWithChildren>;
-  loadFrameworkFailure1?: () => Promise<ComponentType>;
 };
 
 export const requireProvider = (source: string) => {
@@ -84,9 +85,16 @@ export const requireProvider = (source: string) => {
     case "/framework/runtime/queries.ts":
       return { queries };
     case "/framework/runtime/route.ts":
-      return { matchRoute, registerPreload, useFailure };
+      return {
+        matchRoute,
+        readyRoute,
+        registerPreload,
+        registerSession,
+        RouteFailure,
+        useFailure,
+      };
     case "/framework/runtime/session.ts":
-      return { Session: pass };
+      return { restoreSession, Session: pass };
     case "/framework/runtime/snapshot.ts":
       return { ignore, subscribe };
     case "@tanstack/react-query":
@@ -186,81 +194,14 @@ export const verifyParts = () => {
   expect(partOf(frozen)).toBeUndefined();
 };
 
-export const parentRoute: Planned = {
-  access: [],
-  error: null,
-  flags: false,
-  index: 0,
-  reads: [],
-  render: "/parent/render.tsx",
-  route: {
-    folder: "components/parent",
-    name: "parent",
-    owner: "components/app",
-  },
-  search: false,
-  split: true,
-};
-
-export const childRoute: Planned = {
-  access: [],
-  error: "/child/error.tsx",
-  flags: false,
-  index: 1,
-  reads: [],
-  render: "/child/render.tsx",
-  route: {
-    folder: "components/parent/routes/:id",
-    name: ":id",
-    owner: "components/parent",
-  },
-  search: false,
-  split: true,
-};
+export const childFolder = "components/parent/routes/:id";
 
 export const LocalFailure = ({ resetErrorBoundary }: FallbackProps) =>
   createElement("button", { onClick: resetErrorBoundary }, "Retry local route");
 
-export const readParent = () =>
-  Promise.resolve({
-    "framework:route-error:components/parent/routes/:id": LocalFailure,
-  });
+export const readErrorLayer = () => Promise.resolve({ default: LocalFailure });
 
-export const loadParent = vi.fn<typeof readParent>(readParent);
-
-export const parentQuery = queryOptions({
-  queryFn: loadParent,
-  queryKey: ["framework:route", parentRoute.route.folder],
-});
-
-export const compileNested = async (): Promise<ComponentType> => {
-  const { outputText } = ts.transpileModule(
-    [
-      ...describe([parentRoute, childRoute]),
-      ...includeFailure([parentRoute, childRoute], childRoute),
-      "export { loadFrameworkFailure1 };",
-    ].join("\n"),
-    {
-      compilerOptions: { module: ts.ModuleKind.CommonJS },
-    },
-  );
-
-  const provided: Provided = {};
-
-  new Script(outputText).runInNewContext({
-    createFrameworkElement: createElement,
-    exports: provided,
-    frameworkRoute0: parentQuery,
-    queries,
-    useFrameworkFailure: useFailure,
-  });
-
-  const { loadFrameworkFailure1 } = provided;
-
-  if (!loadFrameworkFailure1) throw new Error("Missing nested route boundary");
-
-  return loadFrameworkFailure1();
-};
+export const loadErrorLayer = vi.fn<typeof readErrorLayer>(readErrorLayer);
 
 export const Recovered = () => createElement("p", null, "Recovered");
 
@@ -270,7 +211,7 @@ export const loadModule = vi.fn<typeof readModule>();
 
 export const moduleQuery = queryOptions({
   queryFn: loadModule,
-  queryKey: ["framework:route", childRoute.route.folder],
+  queryKey: ["framework:route", childFolder],
   retry: false,
 });
 
@@ -285,12 +226,11 @@ export const Pending = () => null;
 
 export const verifyNested = async () => {
   clean();
-  loadParent.mockClear();
+  loadErrorLayer.mockReset().mockImplementation(readErrorLayer);
   loadModule.mockReset();
   loadModule
     .mockRejectedValueOnce(new Error("Module unavailable"))
     .mockImplementation(readModule);
-  await queries.fetchQuery(parentQuery);
 
   const Providers = compile();
 
@@ -298,9 +238,14 @@ export const verifyNested = async () => {
     {
       children: [
         {
+          errorElement: createElement(RouteFailure, {
+            fallback: Failure,
+            folder: childFolder,
+            load: loadErrorLayer,
+          }),
           HydrateFallback: Pending,
           index: true,
-          lazy: { Component: importChild, ErrorBoundary: compileNested },
+          lazy: { Component: importChild },
         },
       ],
       element: createElement(
@@ -325,13 +270,77 @@ export const verifyNested = async () => {
     const parent = shown.getByText("Parent page");
     expect(shown.queryByRole("alert")).toBeNull();
     expect(loadModule).toHaveBeenCalledTimes(1);
+    expect(loadErrorLayer).toHaveBeenCalledTimes(1);
     fireEvent.click(button);
     expect(await shown.findByText("Recovered")).toBeDefined();
     expect(shown.getByText("Parent page")).toBe(parent);
     expect(loadModule).toHaveBeenCalledTimes(2);
-    expect(loadParent).toHaveBeenCalledTimes(1);
+    expect(loadErrorLayer).toHaveBeenCalledTimes(1);
   } finally {
     shown.unmount();
     router.dispose();
   }
 };
+
+export async function verifyOfflineRouteError() {
+  clean();
+  loadErrorLayer
+    .mockReset()
+    .mockRejectedValueOnce(new Error("Offline"))
+    .mockImplementation(readErrorLayer);
+  loadModule
+    .mockReset()
+    .mockRejectedValueOnce(new Error("Offline"))
+    .mockImplementation(readModule);
+
+  const Providers = compile();
+
+  const router = createMemoryRouter([
+    {
+      children: [
+        {
+          errorElement: createElement(RouteFailure, {
+            fallback: Failure,
+            folder: childFolder,
+            load: loadErrorLayer,
+          }),
+          HydrateFallback: Pending,
+          index: true,
+          lazy: { Component: importChild },
+        },
+      ],
+      element: createElement(
+        Fragment,
+        null,
+        createElement("p", null, "Parent page"),
+        createElement(Outlet),
+      ),
+      path: "/",
+    },
+  ]);
+
+  const shown = render(
+    createElement(Providers, null, createElement(RouterProvider, { router })),
+  );
+
+  try {
+    const button = await shown.findByRole("button", { name: "Try again" });
+    const parent = shown.getByText("Parent page");
+
+    expect(shown.getByRole("alert").textContent).toContain(
+      "Something went wrong.",
+    );
+    expect(loadErrorLayer).toHaveBeenCalledTimes(1);
+    fireEvent.click(button);
+    expect(await shown.findByText("Recovered")).toBeDefined();
+    expect(shown.getByText("Parent page")).toBe(parent);
+  } finally {
+    shown.unmount();
+    router.dispose();
+  }
+}
+
+test(
+  "when both a split route and its error layer fail to fetch, the framework fallback stays inside the parent and recovers",
+  verifyOfflineRouteError,
+);

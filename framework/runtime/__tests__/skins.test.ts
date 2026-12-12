@@ -1,6 +1,8 @@
 import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
 import type { ConfigureStoreOptions } from "@reduxjs/toolkit";
+import { QueryClient, queryOptions } from "@tanstack/react-query";
 import { act, cleanup, render } from "@testing-library/react";
+import { Predicate } from "effect";
 import {
   mkdirSync,
   mkdtempSync,
@@ -14,22 +16,37 @@ import { runInNewContext } from "node:vm";
 import { createElement, lazy, memo, Suspense, useReducer } from "react";
 import type { ComponentType } from "react";
 import { Provider } from "react-redux";
+import { REHYDRATE } from "redux-persist";
 import ts from "typescript";
 
 import { compileRender } from "#framework/plugin/fixture.ts";
 import framework from "#framework/plugin/index.ts";
 import { Interim, useInterim } from "#framework/runtime/interim";
 import { install } from "#framework/runtime/style";
+import type { SkinLoaders, SkinModule } from "#framework/runtime/types";
 
 export type State = { "settings/style/skin": string };
 
-export type Sheet = { default: () => string };
-
 export type Folder = {
-  followSkin: () => void;
-  readSkin: (state: State) => string | undefined;
-  refreshSkin0: (modules: (Sheet | undefined)[]) => void;
+  refreshSkin0: (modules: (SkinModule | undefined)[]) => void;
+  skins: SkinLoaders;
   stopFollowingSkin: () => void;
+};
+
+export type SkinsRuntime = {
+  followSkins: (
+    path: string,
+    scope: string,
+    loaders: SkinLoaders,
+  ) => () => void;
+  refreshSkin: (
+    path: string,
+    scope: string,
+    loaders: SkinLoaders,
+    name: string,
+    module: SkinModule,
+  ) => void;
+  resolveSkin: (loaders: SkinLoaders, state: State) => string | undefined;
 };
 
 export const roots: string[] = [];
@@ -61,6 +78,8 @@ export const ignore = () => undefined;
 
 export const readPadding = () => "padding: 1px;";
 
+export const isReady = () => true;
+
 export const dispose = (callback: () => void) => disposals.push(callback);
 
 export const reset = () => {
@@ -81,14 +100,21 @@ export const detach = (element: Element) => element.remove();
 export const isFolder = <Value>(value: Value): value is Folder & Value =>
   typeof value === "object" &&
   value !== null &&
-  "followSkin" in value &&
-  "readSkin" in value &&
+  "skins" in value &&
   "stopFollowingSkin" in value &&
   "refreshSkin0" in value &&
-  typeof value.followSkin === "function" &&
-  typeof value.readSkin === "function" &&
   typeof value.stopFollowingSkin === "function" &&
   typeof value.refreshSkin0 === "function";
+
+export const isSkinsRuntime = (value: unknown): value is SkinsRuntime =>
+  typeof value === "object" &&
+  value !== null &&
+  "followSkins" in value &&
+  "refreshSkin" in value &&
+  "resolveSkin" in value &&
+  typeof value.followSkins === "function" &&
+  typeof value.refreshSkin === "function" &&
+  typeof value.resolveSkin === "function";
 
 export const prepend = (
   listener: ReturnType<typeof createListenerMiddleware<State>>,
@@ -97,8 +123,22 @@ export const prepend = (
   >[0],
 ) => getDefaultMiddleware().prepend(listener.middleware);
 
+export const loadSkinsRuntime = (context: Context): SkinsRuntime => {
+  if (context.skinsRuntime) return context.skinsRuntime;
+
+  const source = readFileSync("framework/runtime/skins.ts", "utf8");
+  const evaluated = evaluate(context, source);
+
+  if (!isSkinsRuntime(evaluated))
+    throw new Error("Missing skins runtime exports");
+
+  context.skinsRuntime = evaluated;
+
+  return evaluated;
+};
+
 export const compile = (
-  lazy: boolean,
+  lazyRoute: boolean,
   skin = "default",
   includeDefault = true,
   interactive = false,
@@ -108,7 +148,7 @@ export const compile = (
 
   const directory = path.join(
     root,
-    lazy ? "src/components/app/routes/report" : "src/components/app",
+    lazyRoute ? "src/components/app/routes/report" : "src/components/app",
   );
 
   mkdirSync(directory, { recursive: true });
@@ -139,7 +179,7 @@ export const compile = (
     );
   }
 
-  if (lazy)
+  if (lazyRoute)
     writeFileSync(
       path.join(root, "src/components/app/render.tsx"),
       "export default () => null;",
@@ -164,18 +204,18 @@ export const compile = (
   if (!code) throw new Error("Missing generated folder");
   const requested: string[] = [];
 
-  const context = {
+  const context: Context = {
     directory,
     listener,
     plugin,
+    queries: new QueryClient(),
     requested,
     store,
   };
 
   const folder = evaluate(
     context,
-    code +
-      "\nexport { followSkin, readSkin, refreshSkin0, stopFollowingSkin };\n",
+    code + "\nexport { refreshSkin0, skins, stopFollowingSkin };\n",
   );
 
   if (!isFolder(folder)) throw new Error("Missing skin functions");
@@ -183,6 +223,7 @@ export const compile = (
   if (!isComponent(folder)) throw new Error("Missing component");
 
   const skinFolder = folder;
+  const skinsRuntime = loadSkinsRuntime(context);
 
   return {
     code,
@@ -192,6 +233,7 @@ export const compile = (
     plugin,
     requested,
     skinFolder,
+    skinsRuntime,
     store,
   };
 };
@@ -200,7 +242,9 @@ export type Context = {
   directory: string;
   listener: ReturnType<typeof createListenerMiddleware<State>>;
   plugin: ReturnType<typeof framework>;
+  queries: QueryClient;
   requested: string[];
+  skinsRuntime?: SkinsRuntime;
   store: ReturnType<typeof configureStore<State>>;
 };
 
@@ -210,16 +254,28 @@ export const isComponent = (
   typeof value === "object" && value !== null && "default" in value;
 
 export const read = (context: Context, file: string) => {
-  const { directory, listener, plugin, store } = context;
+  const { directory, listener, plugin, queries, store } = context;
 
   if (file === "react")
     return { createElement, lazy, memo, Suspense, useReducer };
 
-  if (file.endsWith("runtime/style.ts")) return { install };
+  if (file === "@tanstack/react-query") return { queryOptions };
+
+  if (file === "effect") return { Predicate };
+
+  if (file === "redux-persist") return { REHYDRATE };
+
+  if (file.endsWith("runtime/style.ts") || file === "./style.ts")
+    return { install };
+
+  if (file === "./queries.ts") return { queries };
+
+  if (file.endsWith("runtime/skins.ts")) return loadSkinsRuntime(context);
 
   if (file.endsWith("runtime/interim.ts")) return { Interim, useInterim };
 
-  if (file.endsWith("session.ts")) return { listener, store };
+  if (file.endsWith("session.ts"))
+    return { isBootstrapped: isReady, listener, store };
 
   if (file === path.join(directory, "style.ts"))
     return { default: readPadding };
@@ -292,25 +348,34 @@ export const switchTo = (
   skin: string,
 ) => store.dispatch({ payload: skin, type: "switch" });
 
-test("a folder without a read loads its selected skin and resolves unknown skins", async () => {
+export const isDark = (file: string) => file.includes("/skins/dark/");
+
+export const isDefault = (file: string) => file.includes("/skins/default/");
+
+test("a folder without a read loads only its selected skin on demand and resolves unknown skins", async () => {
   const compiled = compile(false);
-  const { code, requested, skinFolder } = compiled;
+  const { code, requested, skinFolder, skinsRuntime } = compiled;
   const shown = render(show(compiled));
   await act(settle);
-  expect(code).toContain("import * as skin");
-  expect(code).toContain("const skins =");
-  expect(code).not.toMatch(
-    /querySkin|loadedSkins|loadSkin|useSuspenseQueries|useSelector|function Folder/,
-  );
-  expect(code).toContain("listener.startListening");
+  expect(code).not.toContain("import * as skin");
+  expect(code).toContain("loadSkin");
+  expect(code).toContain("followSkins(");
   expect(code).toContain("import.meta.hot.dispose(stopFollowingSkin)");
-  expect(requested.filter(isDefault)).toHaveLength(0);
+  expect(code).not.toMatch(
+    /querySkin|loadedSkins|useSuspenseQueries|useSelector|function Folder/,
+  );
+  expect(requested.filter(isDefault)).toHaveLength(1);
+  expect(requested.filter(isDark)).toHaveLength(0);
   expect(shown.queryByRole("status")).toBeNull();
   expect(shown.getByText("Ready").hidden).toBe(false);
   expect(active()).toHaveLength(1);
   expect(active()[0]?.getAttribute("data-skin")).toBe("default");
-  expect(skinFolder.readSkin(state("missing"))).toBe("default");
-  expect(skinFolder.readSkin(state("toString"))).toBe("default");
+  expect(skinsRuntime.resolveSkin(skinFolder.skins, state("missing"))).toBe(
+    "default",
+  );
+  expect(skinsRuntime.resolveSkin(skinFolder.skins, state("toString"))).toBe(
+    "default",
+  );
 });
 
 export const finish = (resolve: () => void) => {
@@ -322,12 +387,18 @@ export const settle = () => new Promise<void>(finish);
 export async function verifySwitch() {
   const compiled = compile(false);
   const shown = render(show(compiled));
+  await act(settle);
   expect(active()[0]?.textContent).toContain("color: black;");
+  expect(compiled.requested.filter(isDefault)).toHaveLength(1);
+  expect(compiled.requested.filter(isDark)).toHaveLength(0);
+
   await act(switchTo.bind(undefined, compiled.store, "dark"));
+  await act(settle);
   expect(active()).toHaveLength(1);
   expect(active()[0]?.getAttribute("data-skin")).toBe("dark");
   expect(active()[0]?.textContent).toContain("color: white;");
   expect(active()[0]?.textContent).toMatch(/^@layer styles/);
+  expect(compiled.requested.filter(isDark)).toHaveLength(1);
 
   const base = document.head.querySelector<HTMLStyleElement>(
     "style[data-component]:not([data-skin])",
@@ -337,25 +408,28 @@ export async function verifySwitch() {
   expect(base?.textContent).toContain("padding: 1px;");
   expect(base?.media).toBe("");
   expect(shown.getByText("Ready").hidden).toBe(false);
-  expect(compiled.requested).toEqual([]);
+
   await act(switchTo.bind(undefined, compiled.store, "default"));
   expect(active()).toHaveLength(1);
   expect(active()[0]?.textContent).toContain("color: black;");
   expect(document.head.querySelectorAll("style[data-component]")).toHaveLength(
     3,
   );
-  expect(compiled.requested).toEqual([]);
+  expect(compiled.requested).toHaveLength(2);
+
+  await act(switchTo.bind(undefined, compiled.store, "dark"));
+  expect(active()[0]?.textContent).toContain("color: white;");
+  expect(compiled.requested).toHaveLength(2);
 }
 
 test(
-  "a skin switch activates only its stylesheet without starting imports",
+  "a skin switch loads the selected skin once on demand and reuses the cache",
   verifySwitch,
 );
 
-export const isDefault = (file: string) => file.includes("/skins/default/");
-
-export function verifyInactiveHot() {
+export async function verifyInactiveHot() {
   const compiled = compile(false);
+  await act(settle);
   const observer = new MutationObserver(ignore);
   observer.observe(document.head, {
     attributes: true,
@@ -380,6 +454,7 @@ test("an inactive skin edit changes no stylesheet", verifyInactiveHot);
 export async function verifyHot() {
   const compiled = compile(false, "default", true, true);
   const shown = render(show(compiled));
+  await act(settle);
   const button = shown.getByRole("button");
   act(button.click.bind(button));
   expect(button.textContent).toBe("1");
@@ -399,7 +474,7 @@ export async function verifyHot() {
   expect(active()[0]?.textContent).toContain("color: blue;");
   expect(shown.getByRole("button")).toBe(button);
   expect(button.textContent).toBe("1");
-  expect(compiled.requested).toEqual([]);
+  expect(compiled.requested.filter(isDark)).toHaveLength(0);
 }
 
 test(
@@ -424,7 +499,12 @@ test("a missing skin with no folder default renders without imports or active sk
   const shown = render(show(compiled));
   await act(settle);
 
-  expect(compiled.skinFolder.readSkin(state("missing"))).toBeUndefined();
+  expect(
+    compiled.skinsRuntime.resolveSkin(
+      compiled.skinFolder.skins,
+      state("missing"),
+    ),
+  ).toBeUndefined();
   expect(compiled.requested).toEqual([]);
   expect(shown.queryByRole("status")).toBeNull();
   expect(shown.getByText("Ready").hidden).toBe(false);
@@ -436,10 +516,16 @@ test("a missing skin with no folder default renders without imports or active sk
 export async function verifyMissing() {
   const compiled = compile(false, "dark", false);
   render(show(compiled));
+  await act(settle);
   expect(active()).toHaveLength(1);
   expect(active()[0]?.getAttribute("data-skin")).toBe("dark");
   await act(switchTo.bind(undefined, compiled.store, "default"));
-  expect(compiled.skinFolder.readSkin(state("default"))).toBeUndefined();
+  expect(
+    compiled.skinsRuntime.resolveSkin(
+      compiled.skinFolder.skins,
+      state("default"),
+    ),
+  ).toBeUndefined();
   expect(
     document.head.querySelector('[data-skin="dark"]')?.getAttribute("media"),
   ).toBe("not all");
@@ -450,7 +536,7 @@ export async function verifyMissing() {
   expect(active()).toHaveLength(1);
   expect(active()[0]?.textContent).toBe("");
   expect(active()[0]?.sheet?.cssRules).toHaveLength(0);
-  expect(compiled.requested).toEqual([]);
+  expect(compiled.requested.filter(isDark)).toHaveLength(1);
 }
 
 test(
@@ -458,23 +544,25 @@ test(
   verifyMissing,
 );
 
-export function verifyStored() {
+export async function verifyStored() {
   const compiled = compile(false, "dark");
+  await act(settle);
   expect(active()).toHaveLength(1);
   expect(active()[0]?.getAttribute("data-skin")).toBe("dark");
   expect(active()[0]?.textContent).toContain("color: white;");
-  expect(compiled.requested).toEqual([]);
+  expect(compiled.requested.filter(isDark)).toHaveLength(1);
+  expect(compiled.requested.filter(isDefault)).toHaveLength(0);
 }
 
-test("a stored skin applies before the first render", verifyStored);
+test("a stored skin loads on demand without fetching default", verifyStored);
 
 export async function verifyFollowing() {
   const { skinFolder, store } = compile(true);
+  await act(settle);
   const append = vi.spyOn(document.head, "insertBefore");
-  skinFolder.followSkin();
-  skinFolder.followSkin();
   append.mockClear();
   await act(switchTo.bind(undefined, store, "dark"));
+  await act(settle);
   expect(active()[0]?.getAttribute("data-skin")).toBe("dark");
   expect(append).toHaveBeenCalledTimes(1);
   skinFolder.stopFollowingSkin();
@@ -482,10 +570,7 @@ export async function verifyFollowing() {
   expect(active()[0]?.getAttribute("data-skin")).toBe("dark");
 }
 
-test(
-  "following twice keeps one listener, and stopping ends it",
-  verifyFollowing,
-);
+test("stopping ends the skin listener", verifyFollowing);
 
 export function verifyCascadeOrder() {
   install({

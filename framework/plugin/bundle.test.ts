@@ -38,8 +38,6 @@ import { planRegistry } from "./registry.ts";
 import routeData from "./route-data.ts";
 import {
   CLASSIFICATION,
-  guard,
-  identify,
   isChild,
   isNested,
   isTop,
@@ -622,14 +620,21 @@ await test("the production bundle carries only what is imported and defers stati
   const bundle = chunks.map(({ code }) => code).join("\n");
 
   assert.match(startup, /EAGER_INDEX/);
-  assert.match(startup, /EAGER_ERROR_LAYER/);
-  assert.match(startup, /EAGER_ERROR_MESSAGES/);
-  assert.match(startup, /EAGER_ERROR_PORTUGUESE/);
-  assert.match(startup, /EAGER_ERROR_STYLE/);
-  assert.match(startup, /EAGER_ERROR_DEFAULT_SKIN/);
-  assert.match(startup, /EAGER_ERROR_DARK_SKIN/);
-  assert.match(startup, /EAGER_GLOBAL_DEFAULT_SKIN/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_LAYER/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_MESSAGES/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_PORTUGUESE/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_STYLE/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_DEFAULT_SKIN/);
+  assert.doesNotMatch(startup, /EAGER_ERROR_DARK_SKIN/);
+  assert.doesNotMatch(startup, /EAGER_GLOBAL_DEFAULT_SKIN/);
   assert.doesNotMatch(startup, /DEFERRED_/);
+  assert.match(bundle, /EAGER_ERROR_LAYER/);
+  assert.match(bundle, /EAGER_ERROR_MESSAGES/);
+  assert.match(bundle, /EAGER_ERROR_PORTUGUESE/);
+  assert.match(bundle, /EAGER_ERROR_STYLE/);
+  assert.match(bundle, /EAGER_ERROR_DEFAULT_SKIN/);
+  assert.match(bundle, /EAGER_ERROR_DARK_SKIN/);
+  assert.match(bundle, /EAGER_GLOBAL_DEFAULT_SKIN/);
   assert.match(bundle, /DEFERRED_GLOBAL_STYLE/);
   assert.match(bundle, /DEFERRED_RECOVERABLE_VIEW/);
   assert.match(bundle, /DEFERRED_RECOVERABLE_PROPS/);
@@ -651,11 +656,9 @@ await test("the production bundle carries only what is imported and defers stati
   );
   const parent = [...initial].map(readCode).join("\n");
 
-  assert.match(parent, /DEFERRED_CHILD_FAILURE/);
-  assert.match(parent, /DEFERRED_DIALOG_SHELL/);
   assert.doesNotMatch(
     parent,
-    /DEFERRED_PARAMETER|DEFERRED_GRANDCHILD_FAILURE|DEFERRED_GRANDCHILD_VIEW/,
+    /DEFERRED_CHILD_FAILURE|DEFERRED_DIALOG_SHELL|DEFERRED_PARAMETER|DEFERRED_GRANDCHILD_FAILURE|DEFERRED_GRANDCHILD_VIEW|DEFERRED_SKIN/,
   );
 
   initial.clear();
@@ -672,8 +675,10 @@ await test("the production bundle carries only what is imported and defers stati
   );
   const child = [...initial].map(readCode).join("\n");
 
-  assert.match(child, /DEFERRED_GRANDCHILD_FAILURE/);
-  assert.doesNotMatch(child, /DEFERRED_GRANDCHILD_VIEW/);
+  assert.doesNotMatch(
+    child,
+    /DEFERRED_GRANDCHILD_FAILURE|DEFERRED_GRANDCHILD_VIEW/,
+  );
   assert.match(bundle, /DEFERRED_SINGLE_STYLE/);
   assert.match(bundle, /DEFERRED_SHARED_STYLE/);
   assert.match(bundle, /DEFERRED_SKIN/);
@@ -1716,6 +1721,17 @@ export const disableEarlyReads = (code: string, file: string) => {
   );
 };
 
+export const guardPrevious = (
+  { error, index }: Planned,
+  parent: Planned | undefined,
+) =>
+  error && !parent?.split
+    ? [`import FrameworkRouteFailure${index} from ${JSON.stringify(error)};`]
+    : [];
+
+export const identifyPrevious = (folder: string) =>
+  JSON.stringify(`framework:route-error:${folder}`);
+
 export const includePrevious = (plans: Planned[], plan: Planned) => {
   const { error, index, render, route, split } = plan;
   const parent = plans.find(isNested.bind(undefined, plan));
@@ -1726,10 +1742,10 @@ export const includePrevious = (plans: Planned[], plan: Planned) => {
         `function loadFrameworkRoute${index}() { return import(${JSON.stringify(render)}); }`,
         `const frameworkRoute${index} = frameworkQueryOptions({ queryKey: ["framework:route", ${JSON.stringify(route.folder)}], queryFn: loadFrameworkRoute${index}, retry: false });`,
         `export function FrameworkRoute${index}() { const { data: { default: Component } } = useFrameworkSuspenseQuery(frameworkRoute${index}); return createFrameworkElement(Component); }`,
-        ...guard(plan, parent),
+        ...guardPrevious(plan, parent),
         ...(error
           ? [
-              `export function FrameworkRouteBoundary${index}() { ${parent?.split ? `const { data: { ${identify(route.folder)}: FrameworkRouteFailure${index} } } = useFrameworkSuspenseQuery(frameworkRoute${parent.index}); ` : ""}const { reset } = useFrameworkQueryErrorResetBoundary(); return createFrameworkElement(FrameworkBoundary, { FallbackComponent: FrameworkRouteFailure${index}, onReset: reset }, createFrameworkElement(FrameworkRoute${index})); }`,
+              `export function FrameworkRouteBoundary${index}() { ${parent?.split ? `const { data: { ${identifyPrevious(route.folder)}: FrameworkRouteFailure${index} } } = useFrameworkSuspenseQuery(frameworkRoute${parent.index}); ` : ""}const { reset } = useFrameworkQueryErrorResetBoundary(); return createFrameworkElement(FrameworkBoundary, { FallbackComponent: FrameworkRouteFailure${index}, onReset: reset }, createFrameworkElement(FrameworkRoute${index})); }`,
             ]
           : []),
       ].join("\n");
@@ -2579,6 +2595,133 @@ await test(
 await test(
   "a minimal build rejects a route document and fallback with the same file name in either order",
   verifyPageCollision,
+);
+
+export const isOutputAsset = (
+  entry: Rolldown.OutputAsset | Rolldown.OutputChunk,
+): entry is Rolldown.OutputAsset => entry.type === "asset";
+
+export const verifyOnDemandPreload = async (context: TestContext) => {
+  const cwd = fixture(context, {
+    "components/app/i18n.ts": 'export default { brand: "BRAND_EN" };',
+    "components/app/i18n/es.json": '{"components/app/brand":"BRAND_ES"}',
+    "components/app/i18n/pt-br.json": '{"components/app/brand":"BRAND_PT"}',
+    "components/app/render.tsx":
+      "export default ({ i18n: { brand }, routes: { outlet } }) => [brand, outlet];",
+    "components/app/routes/index/render.tsx":
+      'export default () => "INDEX_VIEW";',
+    "components/app/routes/other/error.tsx":
+      'export default () => "OTHER_ERROR";',
+    "components/app/routes/other/render.tsx":
+      'export default () => "OTHER_VIEW";',
+    "components/app/routes/other/style/skins/aurora/index.ts":
+      'export default () => "AURORA_OTHER";',
+    "components/app/routes/report/error.tsx":
+      'export default () => "REPORT_ERROR";',
+    "components/app/routes/report/i18n.ts":
+      'export default { title: "REPORT_EN" };',
+    "components/app/routes/report/i18n/es.json":
+      '{"components/app/routes/report/title":"REPORT_ES"}',
+    "components/app/routes/report/i18n/pt-br.json":
+      '{"components/app/routes/report/title":"REPORT_PT"}',
+    "components/app/routes/report/render.tsx":
+      "export default ({ i18n: { title } }) => title;",
+    "components/app/routes/report/style/skins/aurora/index.ts":
+      'export default () => "AURORA_REPORT";',
+    "components/app/routes/report/style/skins/paper/index.ts":
+      'export default () => "PAPER_REPORT";',
+    "components/app/style/skins/default/index.ts":
+      'export default () => "DEFAULT_APP";',
+    "components/app/style/skins/paper/index.ts":
+      'export default () => "PAPER_APP";',
+    "components/root/render.tsx":
+      'import App from "@/components/app"; export default () => <App />;',
+    "components/root/style/skins/aurora/index.ts":
+      'export default () => "AURORA_ROOT";',
+    "components/root/style/skins/default/index.ts":
+      'export default () => "DEFAULT_ROOT";',
+    "components/root/style/skins/paper/index.ts":
+      'export default () => "PAPER_ROOT";',
+    "main.ts":
+      'import Root from "./components/root"; globalThis.fixtureApp = Root;',
+    "store/slices/settings/i18n/locale/index.ts":
+      'import options from "./options"; export default () => options[0];',
+    "store/slices/settings/i18n/locale/options.ts":
+      'export default ["pt-BR", "en-US", "es"] as const;',
+    "store/slices/settings/style/skin/index.ts":
+      'import options from "./options"; export default () => options[0];',
+    "store/slices/settings/style/skin/options.ts":
+      'export default ["aurora", "default", "paper"] as const;',
+  });
+
+  writeFileSync(
+    path.join(cwd, "index.html"),
+    '<!doctype html><html><head></head><body><script type="module" src="/src/main.ts"></script></body></html>',
+  );
+
+  const result = await build({
+    build: { reportCompressedSize: false, write: false },
+    cacheDir: path.join(cwd, ".vite"),
+    configFile: false,
+    logLevel: "silent",
+    plugins: [
+      core({ root: path.join(cwd, "src"), runtime }),
+      framework({ cwd, root: "src", runtime }),
+    ],
+    root: cwd,
+  });
+
+  assert.ok(!Array.isArray(result) && "output" in result);
+  const assets = result.output.filter(isOutputAsset);
+  const chunks = result.output.filter(isChunk);
+  const entry = chunks.find(isEntry);
+  const reportAsset = assets.find(hasFileName.bind(undefined, "report.html"));
+
+  assert.ok(entry);
+  assert.ok(reportAsset);
+
+  const reportHtml = String(reportAsset.source);
+
+  const preloaded = [...reportHtml.matchAll(/(?:src|href)="\/([^"]+\.js)"/g)]
+    .map(readCaptured)
+    .map(findChunkByFile.bind(undefined, chunks));
+
+  const preloadedCode = preloaded.map(readCode).join("\n");
+
+  assert.doesNotMatch(
+    entry.code,
+    /AURORA_ROOT|DEFAULT_ROOT|PAPER_ROOT|DEFAULT_APP|PAPER_APP|BRAND_PT|BRAND_ES|OTHER_ERROR|REPORT_ERROR/,
+  );
+  assert.match(preloadedCode, /AURORA_ROOT/);
+  assert.match(preloadedCode, /DEFAULT_APP/);
+  assert.match(preloadedCode, /AURORA_REPORT/);
+  assert.match(preloadedCode, /BRAND_PT/);
+  assert.match(preloadedCode, /REPORT_PT/);
+  assert.doesNotMatch(
+    preloadedCode,
+    /DEFAULT_ROOT|PAPER_ROOT|PAPER_APP|PAPER_REPORT|BRAND_ES|REPORT_ES|AURORA_OTHER|OTHER_VIEW|OTHER_ERROR|REPORT_ERROR/,
+  );
+};
+
+export const hasFileName = (fileName: string, asset: Rolldown.OutputAsset) =>
+  asset.fileName === fileName;
+
+export const readCaptured = (match: RegExpExecArray) => match[1] ?? "";
+
+export const findChunkByFile = (
+  chunks: Rolldown.OutputChunk[],
+  fileName: string,
+) => {
+  const found = chunks.find(matchesFile.bind(undefined, fileName));
+
+  assert.ok(found, fileName);
+
+  return found;
+};
+
+await test(
+  "on-demand asset splitting and route preloads follow the declared initial skin and locale without hardcoding",
+  verifyOnDemandPreload,
 );
 
 await test(

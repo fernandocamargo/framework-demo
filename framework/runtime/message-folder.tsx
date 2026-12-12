@@ -1,5 +1,5 @@
 import { useSuspenseQueries } from "@tanstack/react-query";
-import { Suspense } from "react";
+import { Suspense, useDeferredValue } from "react";
 import { useLocale } from "react-aria-components";
 import { IntlProvider } from "react-intl";
 
@@ -12,7 +12,8 @@ export const MessageContent = ({
   query,
 }: MessageFolderProps) => {
   const { locale } = useLocale();
-  const [messages] = useSuspenseQueries({ queries: [query(locale)] });
+  const deferred = useDeferredValue(locale);
+  const [messages] = useSuspenseQueries({ queries: [query(deferred)] });
 
   return (
     <IntlProvider

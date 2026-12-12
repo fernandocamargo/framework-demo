@@ -5,13 +5,18 @@
 
 import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { parse } from "@formatjs/icu-messageformat-parser";
+import type { Action } from "@reduxjs/toolkit";
 import { keepPreviousData } from "@tanstack/query-core";
 import { queryOptions } from "@tanstack/react-query";
+import { Predicate } from "effect";
 import type { MessageDescriptor } from "react-intl";
+import { REHYDRATE } from "redux-persist";
 
 import { SOURCE_LOCALE } from "./constants.ts";
 import { queries } from "./queries";
+import { isBootstrapped, listener, store } from "./session.ts";
 import type {
+  FlatSession,
   Intl,
   Message,
   MessageFormatter,
@@ -166,26 +171,15 @@ export function decideStaleTime(query: { state: { data: unknown } }) {
   return loaded instanceof Object && "fallback" in loaded ? 0 : Infinity;
 }
 
-/** A translation a folder imported with its first load: its region's, else its language's. */
-export function loadedOf(spec: MessagesSpec, locale: string) {
-  const language = locale.split("-")[0] ?? locale;
-
-  return spec.loaded?.[locale] ?? spec.loaded?.[language];
-}
-
-/** The messages a render can read without suspending: the source's, or a translation already imported. */
+/** The messages a render can read without suspending: the source's, or any locale with no file. */
 export function initialOf(spec: MessagesSpec, locale: string) {
-  if (!fileOf(spec, locale)) return flatten.bind(undefined, spec, locale, {});
-  const loaded = loadedOf(spec, locale);
-
-  return loaded
-    ? flatten.bind(undefined, spec, locale, read(loaded))
-    : undefined;
+  return fileOf(spec, locale)
+    ? undefined
+    : flatten.bind(undefined, spec, locale, {});
 }
 
-// Messages with no file to load, the source's, and messages a folder imported with its first load
-// are the query's initial data, built synchronously, so a render reads them without suspending; only
-// a translation's file still to load makes a render wait.
+// Messages with no file to load are the query's initial data, built synchronously, so a render
+// reads them without suspending; translations load on demand when their locale is active.
 export const query = (spec: MessagesSpec, locale: string) =>
   queryOptions({
     initialData: initialOf(spec, locale),
@@ -206,6 +200,50 @@ export const show = (spec: MessagesSpec, locale: string) =>
     ...query(spec, locale),
     placeholderData: keepPreviousData,
   });
+
+export const readLocale = (state: FlatSession) =>
+  Predicate.hasProperty(state, "settings/i18n/locale") &&
+  Predicate.isString(state["settings/i18n/locale"])
+    ? state["settings/i18n/locale"]
+    : undefined;
+
+export const hasLocaleReady = (
+  action: Action,
+  state: FlatSession,
+  previous: FlatSession,
+) => action.type === REHYDRATE || readLocale(state) !== readLocale(previous);
+
+export const preloadMessages = (spec: MessagesSpec) => {
+  const locale = readLocale(store.getState());
+
+  if (locale && fileOf(spec, locale))
+    void queries.ensureQueryData(query(spec, locale));
+};
+
+export const followMessages = (spec: MessagesSpec) => {
+  const preloader = preloadMessages.bind(undefined, spec);
+
+  const stop = listener.startListening({
+    effect: preloader,
+    predicate: hasLocaleReady,
+  });
+
+  if (isBootstrapped()) preloader();
+
+  return stop;
+};
+
+export const readPending = (entry: { promise?: Promise<unknown> }) =>
+  entry.promise;
+
+export const awaitMessages = async () => {
+  const pending = queries
+    .getQueryCache()
+    .findAll({ fetchStatus: "fetching", queryKey: ["framework", "messages"] })
+    .map(readPending);
+
+  if (pending.length) await Promise.allSettled(pending);
+};
 
 /** A hot update of a folder's messages: every locale it holds loads again from the updated spec. */
 export const refresh = (spec: MessagesSpec) =>

@@ -25,7 +25,7 @@ import type {
   ReactNode,
 } from "react";
 import type { ToastRegionProps } from "react-aria-components";
-import type { useErrorBoundary } from "react-error-boundary";
+import type { FallbackProps, useErrorBoundary } from "react-error-boundary";
 import type {
   FieldPath,
   FieldValues,
@@ -56,6 +56,7 @@ import type { query as queryMessages } from "./i18n.ts";
 import type { persist } from "./session.ts";
 
 export type RoutePreloader = {
+  restore?: () => Promise<void>;
   run?: () => Promise<void>;
 };
 
@@ -585,9 +586,6 @@ export type Message = MessageFormatElement[] | string;
 /** What a component folder's generated module carries about its messages. */
 export type MessagesSpec = {
   i18n?: { default?: MessageSource };
-  // A folder without a placeholder imports every translation with its first load, so its messages
-  // for any locale are built synchronously and a switch never suspends it.
-  loaded?: Record<string, { default: Record<string, Message> }>;
   path: string;
   scope?: string;
   translations?: Record<
@@ -629,6 +627,30 @@ export type Parent = {
 export type Rules = { path: string; rules: string; skin?: string };
 
 export type SkinModule = { default: () => string };
+
+export type SkinLoader = () => Promise<SkinModule>;
+
+export type SkinLoaders = Record<string, SkinLoader>;
+
+export type SkinEntry =
+  | { fallback: true; module?: never }
+  | { fallback?: never; module: SkinModule };
+
+export type RouteFailureProps = {
+  error: unknown;
+  resetErrorBoundary: () => Promise<void> | void;
+};
+
+export type RouteErrorProps = {
+  fallback: ComponentType<FallbackProps>;
+  folder: string;
+  load: () => Promise<{ default: ComponentType<RouteFailureProps> }>;
+};
+
+export type LoadedRouteError = {
+  Component: ComponentType<FallbackProps> | ComponentType<RouteFailureProps>;
+  fallback: boolean;
+};
 
 export type MessageQuery = (locale: string) => ReturnType<typeof queryMessages>;
 

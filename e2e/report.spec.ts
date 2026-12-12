@@ -178,31 +178,24 @@ test("the report is the default route and loads its styles", async ({
   await expect(rootStyle).toHaveCount(1);
   // Root's and the App's skins, the header's account, keyboard help and command palette, the
   // footer's preferences and their choices, the skins of the active Report and its loaded children,
-  // the other top-level split routes' error layers, and the toasts container (notifications load
-  // on first failure).
-  // The first chunk carries the route error layers. A nested route's error layer ships
-  // in its parent's chunk, so no dialog is here.
-  await expect(skins).toHaveCount(19);
+  // and the toasts container. Unvisited routes, error layers, and lazy panels load no skins on
+  // startup.
+  await expect(skins).toHaveCount(14);
   const owners = await Promise.all((await skins.all()).map(readOwner));
 
   expect(owners.sort(compareOwners)).toEqual([
     "components/app",
-    "components/app/components/failure",
     "components/app/components/keyboard",
     "components/app/components/palette",
     "components/app/components/session",
     "components/app/components/settings",
     "components/app/components/settings/components/choice",
     "components/app/components/table",
-    "components/app/routes/observatory",
-    "components/app/routes/orders",
-    "components/app/routes/products",
     "components/app/routes/report",
     "components/app/routes/report/components/quote",
     "components/app/routes/report/components/rates",
     "components/app/routes/report/components/trades",
     "components/app/routes/report/components/trades/components/trade",
-    "components/app/routes/stock",
     "components/root",
     "components/root/components/toasts",
   ]);

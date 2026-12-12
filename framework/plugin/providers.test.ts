@@ -155,20 +155,17 @@ export const verifySplit = (context: TestContext) => {
   );
   assert.match(
     code,
-    /queries.fetchQuery\(frameworkRoute\d+\).then\(readFrameworkComponent\)/,
+    /queries.fetchQuery\(frameworkRoute\d+\).then\(readyFrameworkRoute\).then\(readFrameworkComponent\)/,
   );
   assert.match(
     code,
-    /path: "stock", HydrateFallback: FrameworkPending.bind\(undefined, \{ Component: FrameworkPending\d+ \}\), lazy: \{ Component: loadFrameworkComponent\d+, loader: loadFrameworkLoader\d+ \}, errorElement: createFrameworkElement\(FrameworkLoadFailure/,
+    /path: "stock", HydrateFallback: FrameworkPending.bind\(undefined, \{ Component: FrameworkPending\d+ \}\), lazy: \{ Component: loadFrameworkComponent\d+, loader: loadFrameworkLoader\d+ \}, errorElement: createFrameworkElement\(FrameworkRouteFailure/,
   );
   assert.match(
     code,
-    /import FrameworkRouteFailure\d+ from ".*\/routes\/observatory\/error\.tsx";/,
+    /function loadFrameworkError\d+\(\) \{ return import\(".*\/routes\/observatory\/error\.tsx"\); \}/,
   );
-  assert.match(
-    code,
-    /createFrameworkElement\(Failure, useFrameworkFailure\(folder\)\)/,
-  );
+  assert.doesNotMatch(code, /import FrameworkRouteFailure\d+ from/);
   assert.doesNotMatch(code, /frameworkLazy/);
 };
 
@@ -315,28 +312,25 @@ export const verifyNested = (context: TestContext) => {
     "CHILD",
   );
 
+  assert.doesNotMatch(code, /import FrameworkRouteFailure\d+ from/);
   assert.match(
     code,
-    /import FrameworkRouteFailure0 from ".*\/parent\/error\.tsx"/,
-  );
-  assert.doesNotMatch(
-    code,
-    /import FrameworkRouteFailure\d+ from ".*\/routes\/:id\//,
+    /function loadFrameworkError0\(\) \{ return import\(".*\/parent\/error\.tsx"\); \}/,
   );
   assert.match(
     code,
-    /queries.ensureQueryData\(frameworkRoute0\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id", "components\/app\/routes\/parent\/routes\/:id"\)/,
+    /function loadFrameworkError1\(\) \{ return import\(".*\/routes\/:id\/error\.tsx"\); \}/,
   );
   assert.match(
     code,
-    /queries.ensureQueryData\(frameworkRoute1\).then\(bindFrameworkFailure.bind\(undefined, "framework:route-error:components\/app\/routes\/parent\/routes\/:id\/routes\/leaf", "components\/app\/routes\/parent\/routes\/:id\/routes\/leaf"\)/,
+    /function loadFrameworkError2\(\) \{ return import\(".*\/routes\/leaf\/error\.tsx"\); \}/,
   );
   assert.match(
-    parent,
-    /export \{ default as "framework:route-error:components\/app\/routes\/parent\/routes\/:id" \} from ".*\/:id\/error\.tsx"/,
+    code,
+    /errorElement: createFrameworkElement\(FrameworkRouteFailure, \{ fallback: FrameworkFailure, folder: "components\/app\/routes\/parent\/routes\/:id", load: loadFrameworkError1 \}\)/,
   );
-  assert.doesNotMatch(parent, /leaf|bare|index/);
-  assert.match(child, /leaf/);
+  assert.doesNotMatch(parent, /framework:route-error:/);
+  assert.doesNotMatch(child, /framework:route-error:/);
   assert.equal(carry(root, `${root}/components/app`, "APP"), "APP");
   assert.equal(
     carry(root, `${root}/components/app/routes/parent/routes/bare`, "BARE"),
@@ -345,7 +339,7 @@ export const verifyNested = (context: TestContext) => {
 };
 
 await test(
-  "nested split errors belong to their immediate parent while top-level errors stay eager",
+  "both top-level and nested split errors load lazily on demand",
   verifyNested,
 );
 

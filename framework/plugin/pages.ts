@@ -1,12 +1,15 @@
+import { Predicate } from "effect";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import typescript from "typescript";
 import type { Plugin, Rolldown } from "vite";
 
+import { SOURCE_LOCALE } from "#framework/runtime/constants";
 import folders from "#framework/shared/folders.cjs";
 import { scanRoutes } from "#framework/shared/routes.ts";
 import type { ScannedRoute } from "#framework/shared/types.ts";
 
+import { readI18nAsset, readSkinAsset } from "./assets.ts";
 import { locate } from "./index.ts";
 import { prefixOf } from "./registry.ts";
 import {
@@ -197,6 +200,113 @@ export const preconnect = (own: string | undefined, origin: string) =>
     ? []
     : [`<link rel="preconnect" crossorigin href="${escape(origin)}">`];
 
+export const isEntryChunk = ({ isEntry }: Rolldown.OutputChunk) => isEntry;
+
+export const readDynamicImports = (
+  bundle: Rolldown.OutputBundle,
+  file: string,
+) => {
+  const chunk = bundle[file];
+
+  return chunk?.type === "chunk" ? chunk.dynamicImports : [];
+};
+
+export const firstOptionOf = (directory: string, fallback: string): string => {
+  const options: null | { names?: unknown } = folders.readOptions(directory);
+
+  const first: unknown = Array.isArray(options?.names)
+    ? options.names[0]
+    : undefined;
+
+  return Predicate.isString(first) && first.length ? first : fallback;
+};
+
+export const initialSkinOf = (root: string): string =>
+  firstOptionOf(path.join(root, "store/slices/settings/style/skin"), "default");
+
+export const initialLocaleOf = (root: string): string =>
+  firstOptionOf(
+    path.join(root, "store/slices/settings/i18n/locale"),
+    SOURCE_LOCALE,
+  );
+
+export const hasSkinName = (target: string, { name }: { name: string }) =>
+  name === target;
+
+export const hasTranslationLocale = (
+  target: string,
+  { locale }: { locale: string },
+) => locale === target;
+
+export const isInitialSkinModule = (
+  root: string,
+  rootPosix: string,
+  initialSkin: string,
+  id: string,
+) => {
+  const asset = readSkinAsset(rootPosix, id);
+
+  if (!asset) return false;
+
+  const available = folders.listSkins(path.join(root, asset.folder));
+
+  const expected = available.some(hasSkinName.bind(undefined, initialSkin))
+    ? initialSkin
+    : available.some(hasSkinName.bind(undefined, "default"))
+      ? "default"
+      : null;
+
+  return asset.name === expected;
+};
+
+export const isInitialI18nModule = (
+  root: string,
+  rootPosix: string,
+  initialLocale: string,
+  id: string,
+) => {
+  if (initialLocale === SOURCE_LOCALE) return false;
+
+  const asset = readI18nAsset(rootPosix, id);
+
+  if (!asset) return false;
+
+  const language = initialLocale.split("-")[0] ?? initialLocale;
+  const translations = folders.listTranslations(path.join(root, asset.folder));
+
+  const expected = translations.some(
+    hasTranslationLocale.bind(undefined, initialLocale),
+  )
+    ? initialLocale
+    : translations.some(hasTranslationLocale.bind(undefined, language))
+      ? language
+      : null;
+
+  return asset.locale === expected;
+};
+
+export const isInitialAssetChunk = (
+  bundle: Rolldown.OutputBundle,
+  root: string,
+  rootPosix: string,
+  initialSkin: string,
+  initialLocale: string,
+  file: string,
+) => {
+  const chunk = bundle[file];
+
+  if (chunk?.type !== "chunk" || !chunk.moduleIds.length) return false;
+
+  return (
+    chunk.moduleIds.every(
+      isInitialSkinModule.bind(undefined, root, rootPosix, initialSkin),
+    ) ||
+    chunk.moduleIds.every(
+      isInitialI18nModule.bind(undefined, root, rootPosix, initialLocale),
+    )
+  );
+};
+
 export function emit(
   this: Rolldown.PluginContext,
   source: string,
@@ -209,12 +319,21 @@ export function emit(
 
   const { base, root: directory, server } = this.environment.config;
   const root = path.resolve(directory, source);
+  const rootPosix = `${folders.posix(root)}/`;
+  const initialSkin = initialSkinOf(root);
+  const initialLocale = initialLocaleOf(root);
 
   const plans = scanRoutes(root)
     .filter(isTop)
     .map(describe.bind(undefined, root));
 
   const chunks = Object.values(bundle).filter(isChunk);
+  const entryVisited = new Set<string>();
+  chunks
+    .filter(isEntryChunk)
+    .map(readFileName)
+    .forEach(visit.bind(undefined, bundle, entryVisited));
+
   const services = folders.listServices(root);
   const files = folders.listClients(root).map(readIndex);
 
@@ -236,6 +355,22 @@ export function emit(
     chunks
       .filter(matches.bind(undefined, plan))
       .map(readFileName)
+      .forEach(visit.bind(undefined, bundle, visited));
+
+    const active = new Set([...entryVisited, ...visited]);
+
+    [...active]
+      .flatMap(readDynamicImports.bind(undefined, bundle))
+      .filter(
+        isInitialAssetChunk.bind(
+          undefined,
+          bundle,
+          root,
+          rootPosix,
+          initialSkin,
+          initialLocale,
+        ),
+      )
       .forEach(visit.bind(undefined, bundle, visited));
 
     const reads = chunks

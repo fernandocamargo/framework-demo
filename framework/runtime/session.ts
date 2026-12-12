@@ -87,6 +87,34 @@ export const store = create(storage, reducer);
 // Restores the stored session into the store, and stores it again as it changes.
 export const persistor = persistStore(store);
 
+export const isBootstrapped = () => persistor.getState().bootstrapped;
+
+export const waitBootstrap = (resolve: () => void) => {
+  if (isBootstrapped()) {
+    resolve();
+
+    return;
+  }
+
+  const stop = persistor.subscribe(
+    finishBootstrap.bind(undefined, resolve, unsubscribeBootstrap),
+  );
+
+  function unsubscribeBootstrap() {
+    stop();
+  }
+};
+
+export const finishBootstrap = (resolve: () => void, stop: () => void) => {
+  if (!isBootstrapped()) return;
+
+  stop();
+  resolve();
+};
+
+export const restoreSession = () =>
+  isBootstrapped() ? Promise.resolve() : new Promise<void>(waitBootstrap);
+
 export const configure = (reducer: Reducer<FlatSession>) => {
   store.replaceReducer(persist(storage, reducer));
   persistor.persist();

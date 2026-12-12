@@ -241,9 +241,9 @@ for (const route of ROUTES)
     }) => checkChoices(page, route, choices));
 
 // A failure shows the nearest error layer, its folder's or its parents', up to
-// the app's, which the framework provides. Every skin arrives with its module, so a switch
-// fetches nothing. With the server gone, a route never opened cannot be fetched, and the failure
-// shows an error layer: an error on screen, never a blank page.
+// the app's, which the framework provides. Skins load on demand when selected and stay cached.
+// With the server gone, a route never opened (and its lazy error layer) cannot be fetched, and
+// the built-in fallback renders under the header: an error on screen, never a blank page.
 test("a route that cannot be fetched shows an error layer, never a blank page", async ({
   page,
 }) => {
@@ -258,22 +258,22 @@ test("a route that cannot be fetched shows an error layer, never a blank page", 
   await expect(
     page.getByRole("heading", { name: "The dollar fell 4% against BRL" }),
   ).toBeVisible();
-  await page.evaluate("window.__framework.idle()");
-  server.gone = true;
   await choose(page, "en-US", "dark");
   await expect(page.getByRole("article")).toHaveCSS("color-scheme", "dark");
+  await page.evaluate("window.__framework.idle()");
+  server.gone = true;
   await page.getByRole("link", { exact: true, name: "Maps" }).click();
   await expect(page.getByRole("banner")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Live maps" })).toBeVisible();
   await expect(
     page
+      .getByRole("main")
       .getByRole("alert")
       .filter({ has: page.getByRole("button", { name: "Try again" }) }),
-  ).toContainText("The maps could not be loaded.");
+  ).toContainText("Something went wrong.");
   await expect(
     page
+      .getByRole("main")
       .getByRole("alert")
-      .filter({ has: page.getByRole("button", { name: "Try again" }) })
       .getByRole("button", { name: "Try again" }),
   ).toBeVisible();
 });

@@ -56,8 +56,10 @@ export const install = ({ path, rules, skin }: Rules) => {
   );
 
   const sheet = existing ?? document.createElement("style");
+  const content = rules ? `@layer styles {\n${rules}\n}` : "";
   sheet.dataset.component = path;
-  sheet.textContent = rules ? `@layer styles {\n${rules}\n}` : "";
+
+  if (sheet.textContent !== content) sheet.textContent = content;
 
   if (skin) {
     sheet.dataset.skin = skin;

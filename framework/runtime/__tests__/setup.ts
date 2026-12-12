@@ -8,10 +8,14 @@ export const load = (loader: () => Promise<Slice>) => loader();
 
 export const prepare = async () => {
   const { combineSlices } = await import("@reduxjs/toolkit");
-  const { configure } = await import("#framework/runtime/session");
+
+  const { configure, restoreSession } =
+    await import("#framework/runtime/session");
+
   const loaded = await Promise.all(Object.values(slices).map(load));
 
   configure(combineSlices(...loaded));
+  await restoreSession();
 };
 
 beforeAll(prepare);
