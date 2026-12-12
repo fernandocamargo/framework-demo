@@ -3,10 +3,12 @@ import { act, cleanup, render } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, expect, test } from "vitest";
 
+import { loadRegion } from "@/../framework/runtime/toasts";
 import { report, toasts } from "framework";
 import { queries } from "framework/testing";
 
 import Toasts from ".";
+import { loadNotification } from "./helpers/queue";
 
 export const clear = () => {
   cleanup();
@@ -53,7 +55,11 @@ export async function verifyMessages() {
   ).toBeNull();
 }
 
-export const deliver = async (cause: Error) => report(cause);
+export const deliver = async (cause: Error) => {
+  report(cause);
+  // The toast region and notification view have separate lazy imports.
+  await Promise.all([loadRegion(), loadNotification()]);
+};
 
 export const click = async (button: HTMLElement) => button.click();
 
