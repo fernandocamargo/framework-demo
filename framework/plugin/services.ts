@@ -393,7 +393,7 @@ export const callOf = (name: string) =>
   `  const ${localOf(name)} = ${hookLocalOf(name)}();`;
 
 export const callInline = (name: string) =>
-  `  const ${localOf(name)} = ${hookLocalOf(name)}(frameworkInline);`;
+  `  const ${localOf(name)} = ${hookLocalOf(name)}(frameworkInline, frameworkFolder);`;
 
 export const operationOf = ([name, local]: [string, string]) =>
   `${JSON.stringify(name)}: { configurable: true, enumerable: true, value: frameworkInvoke_${local} }`;
@@ -530,7 +530,7 @@ export function enhanceService({
       : []),
     "    return frameworkService;",
     "}",
-    `export function ${hook}(frameworkInline = false) {`,
+    `export function ${hook}(frameworkInline = false, frameworkFolder = ${JSON.stringify(`services/${own}`)}) {`,
     ...(clients
       ? ["  const frameworkClients = useFrameworkContext(FrameworkClients);"]
       : []),
@@ -1010,7 +1010,9 @@ export function enhanceStatechart({
     "export function useStatechart(props) {",
     ...(flags.keys.length ? [`  const flags = ${flags.value};`] : []),
     ...(read ? ["  const frameworkQuery = useFrameworkRead();"] : []),
-    ...operationNames.map(callHandledAsync.bind(undefined, code, file)),
+    ...operationNames.map(
+      callHandledAsync.bind(undefined, code, file, className),
+    ),
     ...(operations
       ? [
           `  const frameworkAsync = useFrameworkMemo(() => ({ ${operationNames.map(entryAsync).join(", ")} }), [${operationNames.map(readAsync).join(", ")}]);`,
@@ -1114,7 +1116,7 @@ export const enhanceOperations = (
             `import { useAcl as useAsyncAccess_${name} } from ${JSON.stringify(path.join(path.dirname(runtime), "acl.ts"))};`,
           ]
         : []),
-      `export function ${hook}(frameworkInline = false) {`,
+      `export function ${hook}(frameworkInline = false, frameworkFolder) {`,
       ...(flags.keys.length ? [`  const flags = ${flags.value};`] : []),
       ...named.map(callOperation.bind(undefined, name)),
       ...branchesOf(named),
@@ -1145,7 +1147,7 @@ export const importOperation = (
   `import { ${hookOf(serviceNamed(services, file, name))} as useAsync_${operation}_${identifierOf(name)} } from ${JSON.stringify(serviceNamed(services, file, name).index)};`;
 
 export const callOperation = (operation: string, name: string) =>
-  `  const ${localOf(name)} = useAsync_${operation}_${identifierOf(name)}(frameworkInline);`;
+  `  const ${localOf(name)} = useAsync_${operation}_${identifierOf(name)}(frameworkInline, frameworkFolder);`;
 
 /** Only state and handlers that explicitly read async reach their folder's named operations. */
 export const operationsOf = (
@@ -1198,7 +1200,7 @@ export const importAsync = (file: string, name: string) =>
     // The folder's async.ts arrives with its module, as the read does, so a named operation is
     // there at once and never suspends.
     `import * as asyncSource_${name} from ${JSON.stringify(file)};`,
-    `export const useAsync_${name} = (inline = false) => asyncSource_${name}.useAsync_${name}(inline);`,
+    `export const useAsync_${name} = (inline = false, folder) => asyncSource_${name}.useAsync_${name}(inline, folder);`,
   ].join("\n");
 
 export const callAsync = (name: string) =>
@@ -1302,7 +1304,7 @@ export const hasLocal = (local: string, [name]: [string, string]) =>
 export const writeLocal = ({ index }: Write) => `frameworkWrite_${index}`;
 
 export const writeHook = (write: Write) =>
-  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations, frameworkInline);`;
+  `  const ${writeLocal(write)} = useFrameworkWrite(frameworkMade[${JSON.stringify(write.operation)}], frameworkWrites()[${write.index}], frameworkLocations, frameworkInline, frameworkFolder);`;
 
 export const writeEntry = (write: Write) =>
   `${JSON.stringify(write.operation)}: ${writeLocal(write)}`;
@@ -1365,8 +1367,13 @@ export const assignFlag = (name: string) =>
 export const namePreparation = (name: string) => `prepare${localOf(name)}`;
 
 /** XState owns a refusal when every invocation of that operation has onError. */
-export const callHandledAsync = (code: string, file: string, name: string) =>
-  `  const frameworkAsync_${name} = useAsync_${name}(${handles(code, file, name)});`;
+export const callHandledAsync = (
+  code: string,
+  file: string,
+  folder: string,
+  name: string,
+) =>
+  `  const frameworkAsync_${name} = useAsync_${name}(${handles(code, file, name)}, ${JSON.stringify(folder)});`;
 
 export const handles = (code: string, file: string, name: string) => {
   const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);

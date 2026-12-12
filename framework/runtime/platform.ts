@@ -33,6 +33,21 @@ export const isLink = (target: EventTarget | null): target is HTMLLinkElement =>
   hasProperty(target, "href") &&
   isString(target.href);
 
+export const MEDIA_TAGS = new Set(["AUDIO", "IFRAME", "SOURCE", "VIDEO"]);
+
+export const isMedia = (
+  target: EventTarget | null,
+): target is
+  | HTMLAudioElement
+  | HTMLIFrameElement
+  | HTMLSourceElement
+  | HTMLVideoElement =>
+  hasProperty(target, "tagName") &&
+  isString(target.tagName) &&
+  MEDIA_TAGS.has(target.tagName) &&
+  hasProperty(target, "src") &&
+  isString(target.src);
+
 export const fail = (event: Event) => {
   if (isError(event)) {
     report(event.error ?? event.message, {
@@ -46,7 +61,7 @@ export const fail = (event: Event) => {
   const target = event.target;
 
   const address =
-    isImage(target) || isScript(target)
+    isImage(target) || isScript(target) || isMedia(target)
       ? target.src
       : isLink(target)
         ? target.href

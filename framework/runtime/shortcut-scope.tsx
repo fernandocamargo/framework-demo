@@ -1,5 +1,8 @@
+import type { ErrorInfo, ReactNode } from "react";
 import { createContext, lazy, Suspense, use, useId } from "react";
-import type { ReactNode } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+
+import { report } from "./errors";
 
 export const LAUNCHERS = "framework:commands";
 export const EXCLUSIVE = { allow: [LAUNCHERS] };
@@ -14,6 +17,18 @@ export const Provider = lazy(load);
 
 export const Context = createContext<string | undefined>(undefined);
 
+export const reportScopeError = (
+  cause: unknown,
+  { componentStack }: ErrorInfo,
+) => {
+  report(cause, {
+    componentStack,
+    handled: true,
+    inline: true,
+    surface: "resource",
+  });
+};
+
 export const Provide = ({ children }: { children?: ReactNode }) => {
   const scope = useId();
   const parent = use(Context);
@@ -21,9 +36,11 @@ export const Provide = ({ children }: { children?: ReactNode }) => {
   return (
     <Context value={scope}>
       {children}
-      <Suspense fallback={null}>
-        <Provider parent={parent} scope={scope} />
-      </Suspense>
+      <ErrorBoundary fallback={null} onError={reportScopeError}>
+        <Suspense fallback={null}>
+          <Provider parent={parent} scope={scope} />
+        </Suspense>
+      </ErrorBoundary>
     </Context>
   );
 };

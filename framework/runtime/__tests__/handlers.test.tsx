@@ -54,11 +54,68 @@ export async function checkFailure() {
   failures.clear();
 }
 
-export function checkFlow() {
-  const operation = vi.fn<() => Promise<void>>().mockResolvedValue();
-  const { result } = renderHook(useProbe.bind(undefined, operation, true));
-  expect(result.current.handlers.addOne).toBe(operation);
-  expect(result.current.pending.addOne).toBe(false);
+export async function checkFlow() {
+  failures.clear();
+  const operation = vi.fn<() => string>().mockReturnValue("sent");
+
+  const { result } = renderHook(() =>
+    useHandler(operation, true, false, "components/flow"),
+  );
+
+  expect(result.current[1]).toBe(false);
+  expect(result.current[0]()).toBe("sent");
+  expect(operation).toHaveBeenCalledOnce();
+
+  const listener = vi.fn<(event: Failure) => void>();
+  events.addEventListener("failure", listener);
+
+  try {
+    const syncProblem = new Error("Charted sync throw");
+
+    const syncFail = vi.fn<() => void>(() => {
+      throw syncProblem;
+    });
+
+    const asyncProblem = new Error("Charted async reject");
+
+    const asyncFail = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValue(asyncProblem);
+
+    const first = renderHook(() =>
+      useHandler(syncFail, true, false, "components/flow"),
+    );
+
+    await first.result.current[0]();
+
+    const second = renderHook(() =>
+      useHandler(asyncFail, true, true, "components/flow"),
+    );
+
+    await second.result.current[0]();
+
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(listener.mock.calls[0]?.[0].detail).toMatchObject({
+      error: syncProblem,
+      folder: "components/flow",
+      handled: true,
+      inline: false,
+      surface: "handler",
+    });
+    expect(listener.mock.calls[1]?.[0].detail).toMatchObject({
+      error: asyncProblem,
+      folder: "components/flow",
+      handled: true,
+      inline: true,
+      surface: "handler",
+    });
+    expect(failures.visibleToasts).toHaveLength(1);
+    first.unmount();
+    second.unmount();
+  } finally {
+    events.removeEventListener("failure", listener);
+    failures.clear();
+  }
 }
 
 test(
@@ -112,22 +169,31 @@ test(
 );
 
 export const useInline = (operation: () => Promise<void>, inline: boolean) => {
-  const write = useWrite(operation, { reads: [] }, [], inline);
+  const write = useWrite(
+    operation,
+    { reads: [] },
+    [],
+    inline,
+    "components/inline-write",
+  );
 
-  return useHandler(write, false, inline);
+  return useHandler(write, false, inline, "components/inline-write");
 };
 
 export async function checkInline(inline: boolean) {
   failures.clear();
   const problem = new Error("Refused once");
   const operation = vi.fn<() => Promise<void>>().mockRejectedValue(problem);
-  const listener = vi.fn<() => void>();
+  const listener = vi.fn<(event: Failure) => void>();
   events.addEventListener("failure", listener);
   const { result, unmount } = renderHook(() => useInline(operation, inline));
   await act(result.current[0]);
   expect(result.current[1]).toBe(false);
   expect(result.current[2]).toBe(problem);
   expect(listener).toHaveBeenCalledTimes(1);
+  expect(listener.mock.calls[0]?.[0].detail.folder).toBe(
+    "components/inline-write",
+  );
   expect(failures.visibleToasts).toHaveLength(inline ? 0 : 1);
   operation.mockResolvedValue();
   await act(result.current[0]);

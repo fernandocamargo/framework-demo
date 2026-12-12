@@ -2757,7 +2757,12 @@ export function handlerBindings(code: string, file: string) {
  * Gives a handlers file, where it is, the function its folder's render calls: each handler factory,
  * called with the current render's values.
  */
-export function enhanceHandlers(code: string, file: string, source = code) {
+export function enhanceHandlers(
+  code: string,
+  file: string,
+  source = code,
+  folder?: string,
+) {
   const operations = operationsOf(source, file, "every");
   const names = operations?.names ?? [];
 
@@ -2776,7 +2781,7 @@ export function enhanceHandlers(code: string, file: string, source = code) {
   const runtime = path.resolve(import.meta.dirname, "../runtime/handlers.ts");
 
   edits.append(
-    `\nimport { useHandler as useFrameworkHandler } from ${JSON.stringify(runtime)};\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given, shownFailures = []) {\n${bindings.map(prepareHandler.bind(undefined, source, file, charted)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} }, failed: { ${bindings.map(failedEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
+    `\nimport { useHandler as useFrameworkHandler } from ${JSON.stringify(runtime)};\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given, shownFailures = []) {\n${bindings.map(prepareHandler.bind(undefined, source, file, charted, folder)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} }, failed: { ${bindings.map(failedEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
   );
 
   return {
@@ -3568,7 +3573,12 @@ export default function framework(userOptions: UserOptions) {
         if (features.handlers.file === file) {
           if (features.async.file) this.addWatchFile(features.async.file);
 
-          return enhanceHandlers(code, file, readFileSync(file, "utf8"));
+          return enhanceHandlers(
+            code,
+            file,
+            readFileSync(file, "utf8"),
+            componentPath(options.root, layerOwner),
+          );
         }
 
         if (!query && features.async.file === file) {
@@ -3787,24 +3797,30 @@ export const prepareHandler = (
   code: string,
   file: string,
   charted: boolean,
+  folder: string | undefined,
   [name, local]: [string, string],
 ) => {
   const operations = operationsOf(code, file, { name })?.names ?? [];
   const inline = `inline_${name}`;
+  const folderArg = folder ? `, ${JSON.stringify(folder)}` : "";
 
   return [
     `  const ${inline} = shownFailures.includes("*") || shownFailures.includes(${JSON.stringify(name)});`,
-    ...operations.map(prepareHandlerOperation.bind(undefined, name, inline)),
+    ...operations.map(
+      prepareHandlerOperation.bind(undefined, name, inline, folderArg),
+    ),
     `  const injected_${name} = { ...given${operations.length ? `, async: { ${operations.map(handlerOperationEntry.bind(undefined, name)).join(", ")} }` : ""} };`,
-    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline});`,
+    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline}${folderArg});`,
   ].join("\n");
 };
 
 export const prepareHandlerOperation = (
   handler: string,
   inline: string,
+  folderArg: string,
   name: string,
-) => `  const frameworkAsync_${handler}_${name} = useAsync_${name}(${inline});`;
+) =>
+  `  const frameworkAsync_${handler}_${name} = useAsync_${name}(${inline}${folderArg});`;
 
 export const handlerOperationEntry = (handler: string, name: string) =>
   `${JSON.stringify(name)}: frameworkAsync_${handler}_${name}`;

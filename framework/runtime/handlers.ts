@@ -6,16 +6,31 @@ import type { TransitionStartFunction } from "react";
 import { partOf, report, toError } from "./errors";
 import { queries } from "./queries";
 
-export const recover = (cause: unknown) => {
+export const recover = (
+  folder: string | undefined,
+  inline: boolean,
+  cause: unknown,
+) => {
   if (partOf(cause) !== "write")
-    report(cause, { handled: true, surface: partOf(cause) ?? "handler" });
+    report(cause, {
+      folder,
+      handled: true,
+      inline,
+      surface: partOf(cause) ?? "handler",
+    });
 };
 
 export const finish = () => undefined;
 
+export const keep = <Answer>(answer: Answer) => answer;
+
 /** The mutation cache reports write failures. A transition completes after recovery. */
-export const run = <Answer>(answer: PromiseLike<Answer>) =>
-  Promise.resolve(answer).then(finish, recover);
+export const run = <Answer>(
+  folder: string | undefined,
+  inline: boolean,
+  answer: PromiseLike<Answer>,
+) =>
+  Promise.resolve(answer).then(finish, recover.bind(undefined, folder, inline));
 
 export const start = <Parameters extends unknown[], Answer>(
   transition: TransitionStartFunction,
@@ -25,21 +40,48 @@ export const start = <Parameters extends unknown[], Answer>(
   const answer = handler(...parameters);
 
   if (Predicate.isPromiseLike(answer))
-    return transition(run.bind(undefined, answer));
+    return transition(run.bind(undefined, undefined, false, answer));
 
   return answer;
+};
+
+export const guard = <Parameters extends unknown[], Answer>(
+  folder: string | undefined,
+  inline: boolean,
+  handler: (...parameters: Parameters) => Answer,
+  ...parameters: Parameters
+) => {
+  try {
+    const answer = handler(...parameters);
+
+    return Predicate.isPromiseLike(answer)
+      ? Promise.resolve(answer).then(
+          keep,
+          recover.bind(undefined, folder, inline),
+        )
+      : answer;
+  } catch (cause) {
+    recover(folder, inline, cause);
+
+    return undefined;
+  }
 };
 
 export const useHandler = <Parameters extends unknown[], Answer>(
   handler: (...parameters: Parameters) => Answer,
   charted = false,
   inline = false,
+  folder?: string,
 ) => {
   const [pending, transition] = useTransition();
 
   const { error, mutateAsync, reset } = useMutation(
     {
-      meta: { frameworkHandler: true, frameworkInline: inline },
+      meta: {
+        frameworkFolder: folder,
+        frameworkHandler: true,
+        frameworkInline: inline,
+      },
       mutationFn: finishPromise,
     },
     queries,
@@ -51,8 +93,15 @@ export const useHandler = <Parameters extends unknown[], Answer>(
     (execute<Parameters, Answer>).bind(undefined, mutateAsync, reset, handler),
   );
 
+  const chartedAction = (guard<Parameters, Answer>).bind(
+    undefined,
+    folder,
+    inline,
+    handler,
+  );
+
   return [
-    charted ? handler : action,
+    charted ? chartedAction : action,
     charted ? false : pending,
     error,
   ] as const;

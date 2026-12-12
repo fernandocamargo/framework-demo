@@ -1,3 +1,8 @@
+import { failures, toasts } from "framework";
+import type { Failure } from "framework";
+import { make } from "framework/testing";
+
+import { fail } from "./handlers";
 import { includes, render } from "./helpers/markers";
 import { supports } from "./helpers/support";
 import mocks from "./mocks";
@@ -56,3 +61,34 @@ test("WebGL 2 support includes denied contexts and non-browser rendering", () =>
   vi.stubGlobal("document", undefined);
   expect(supports()).toBe(false);
 });
+
+export function verifyMapErrorReporting() {
+  const send = vi.fn<(event: { type: "fail" | "load" }) => void>();
+  const receive = vi.fn<(event: Failure) => void>();
+  const handler = make(fail, { state: { send } });
+  const cause = new Error("Style JSON unavailable");
+
+  failures.addEventListener("failure", receive);
+
+  try {
+    handler({ error: cause, target: null });
+    expect(send).toHaveBeenCalledExactlyOnceWith({ type: "fail" });
+    expect(receive).toHaveBeenCalledTimes(1);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      error: cause,
+      folder: "components/app/routes/orders/components/regions/components/map",
+      handled: true,
+      inline: true,
+      surface: "resource",
+    });
+    expect(toasts.visibleToasts).toHaveLength(0);
+  } finally {
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "map errors report through the failure pipeline before falling back",
+  verifyMapErrorReporting,
+);

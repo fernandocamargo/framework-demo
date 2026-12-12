@@ -169,10 +169,11 @@ export const useWrite = <Parameters extends unknown[], Answer>(
   { reads }: { reads: readonly Read<Parameters>[] },
   locations: readonly Location[],
   inline = false,
+  folder?: string,
 ) => {
   const { mutateAsync } = useMutation<Answer, Error, Parameters, Kept[]>(
     {
-      meta: { frameworkInline: inline },
+      meta: { frameworkFolder: folder, frameworkInline: inline },
       mutationFn: (call<Parameters, Answer>).bind(undefined, operation),
       onError: rollback,
       onMutate: (prepare<Parameters>).bind(undefined, reads, locations),

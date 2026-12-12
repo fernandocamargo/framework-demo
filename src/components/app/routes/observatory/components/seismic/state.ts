@@ -1,7 +1,6 @@
 import type { StateExamples } from "framework-typescript-plugin/storybook/types";
 
 import type { Quake } from "@/services/earthquakes/types";
-import { report } from "framework";
 
 import { read as readArrivals } from "./helpers/arrivals";
 import {
@@ -109,11 +108,9 @@ export const keepArrivals = ({ event: { output } }) => ({
 });
 
 /** None could be read: the arrivals shown stay, or none show. */
-export const keepShown = ({ context: { arrivals }, event: { error } }) => {
-  report(error);
-
-  return { arrivals: arrivals ?? [] };
-};
+export const keepShown = ({ context: { arrivals } }) => ({
+  arrivals: arrivals ?? [],
+});
 
 export default ({ async: { detail } }) => ({
   following: {

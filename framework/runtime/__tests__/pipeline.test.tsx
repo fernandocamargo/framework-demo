@@ -1,22 +1,30 @@
 import { InMemoryProvider, OpenFeature } from "@openfeature/web-sdk";
 import { QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { Suspense } from "react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import { REHYDRATE } from "redux-persist";
 import { expect, test, vi } from "vitest";
 import { createActor, waitFor as waitForActor } from "xstate";
 
 import { Catch } from "#framework/runtime/boundary.tsx";
 import { callbacks, failures, report, toasts } from "#framework/runtime/errors";
 import type { Failure, Info } from "#framework/runtime/errors";
+import { load as loadMessages } from "#framework/runtime/i18n";
 import { connect } from "#framework/runtime/platform";
 import { queries, read } from "#framework/runtime/queries";
-import { useFailure } from "#framework/runtime/route";
-import { store } from "#framework/runtime/session";
+import { loadRouteError, useFailure } from "#framework/runtime/route";
+import {
+  listener,
+  reportStorageError,
+  store,
+} from "#framework/runtime/session";
+import { loadSkinModule } from "#framework/runtime/skins";
 import { subscribe } from "#framework/runtime/snapshot";
 import { connect as connectFlags } from "#framework/runtime/snapshot-flags";
 import { build, inspect, useStatechart } from "#framework/runtime/statechart";
+import { loadRegion, ToastOutlet } from "#framework/runtime/toasts.tsx";
 
 export const receive = vi.fn<(event: Failure) => void>();
 
@@ -484,3 +492,266 @@ export const catchInitialization = (cause: unknown, info: Info) => {
   expect(receive).not.toHaveBeenCalled();
   callbacks.onCaughtError(cause, info);
 };
+
+export const recoverableFailure = () => {
+  callbacks.onRecoverableError(new Error("Hydration mismatch"), {
+    componentStack: "\n    at Recovered",
+  });
+  expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+    componentStack: "\n    at Recovered",
+    handled: true,
+    inline: true,
+    surface: "render",
+  });
+  expect(toasts.visibleToasts).toHaveLength(0);
+};
+
+export async function verifyRecoverableError() {
+  await verify("render", true, recoverableFailure);
+  expect(receive).toHaveBeenCalledTimes(1);
+}
+
+test(
+  "React recoverable errors reach observers inline without raising a toast",
+  verifyRecoverableError,
+);
+
+export function verifyFrozenAndReentrancy() {
+  receive.mockClear();
+  const frozen = Object.freeze(new Error("Frozen pipeline error"));
+
+  const throwFromObserver = () => {
+    report(new Error("Re-entrant observer error"));
+    throw new Error("Observer threw");
+  };
+
+  failures.addEventListener("failure", receive);
+  failures.addEventListener("failure", throwFromObserver);
+
+  try {
+    report(frozen, { inline: true, surface: "read" });
+    report(frozen, { inline: true, surface: "read" });
+    expect(receive).toHaveBeenCalledTimes(1);
+    expect(receive.mock.calls[0]?.[0].detail.error).toBe(frozen);
+  } finally {
+    failures.removeEventListener("failure", throwFromObserver);
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "frozen errors deduplicate and re-entrant observer reports do not recurse",
+  verifyFrozenAndReentrancy,
+);
+
+export const describeHandled = () => ({
+  loading: { invoke: { onError: { target: "recovered" }, src: fail } },
+  recovered: {},
+});
+
+export const isRecovered = ({ value }: { value: unknown }) =>
+  value === "recovered";
+
+export const handledChartFailure = async () => {
+  const { machine } = build(
+    {
+      id: "components/handled-chart",
+      services: {},
+      states: describeHandled,
+      version: "test",
+    },
+    {},
+  );
+
+  const actor = createActor(machine, {
+    input: {},
+    inspect: inspect.bind(undefined, "components/handled-chart", undefined),
+  });
+
+  actor.start();
+
+  try {
+    await waitForActor(actor, isRecovered);
+    await waitFor(expectOnce);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      folder: "components/handled-chart",
+      handled: true,
+      inline: true,
+      surface: "chart",
+    });
+    expect(toasts.visibleToasts).toHaveLength(0);
+    expect(await receive.mock.calls[0]?.[0].detail.snapshot()).toMatchObject({
+      chart: { status: "active" },
+    });
+  } finally {
+    actor.stop();
+  }
+};
+
+export async function verifyHandledChartFailure() {
+  await verify("chart", true, handledChartFailure);
+  expect(receive).toHaveBeenCalledTimes(1);
+}
+
+test(
+  "a handled statechart invoke.onError still reports inline to observers",
+  verifyHandledChartFailure,
+);
+
+export const rejectChunk = () => Promise.reject(new Error("Chunk missing"));
+
+export const fallbackView = () => <p>Fallback</p>;
+
+export async function verifyAssetFallbacks() {
+  receive.mockClear();
+  failures.addEventListener("failure", receive);
+
+  try {
+    const skin = await loadSkinModule(
+      "components/skin-probe",
+      ".probe",
+      { default: rejectChunk },
+      "default",
+    );
+
+    expect(skin).toEqual({ fallback: true });
+
+    const messages = await loadMessages(
+      {
+        i18n: { default: { title: "Title" } },
+        path: "components/i18n-probe",
+        translations: { "pt-BR": rejectChunk },
+      },
+      "pt-BR",
+    );
+
+    expect(messages).toMatchObject({ fallback: true, locale: "pt-BR" });
+
+    const routeError = await loadRouteError(
+      "components/route-probe",
+      rejectChunk,
+      fallbackView,
+    );
+
+    expect(routeError).toEqual({ Component: fallbackView, fallback: true });
+    expect(receive).toHaveBeenCalledTimes(3);
+    expect(
+      receive.mock.calls.map(([event]) => ({
+        folder: event.detail.folder,
+        inline: event.detail.inline,
+        surface: event.detail.surface,
+      })),
+    ).toEqual([
+      { folder: "components/skin-probe", inline: true, surface: "resource" },
+      { folder: "components/i18n-probe", inline: true, surface: "resource" },
+      { folder: "components/route-probe", inline: true, surface: "resource" },
+    ]);
+    expect(toasts.visibleToasts).toHaveLength(0);
+  } finally {
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "skin, i18n, and lazy route-error fallbacks report resource failures inline",
+  verifyAssetFallbacks,
+);
+
+export const triggerListenerError = () => {
+  throw new Error("Listener failure");
+};
+
+export async function verifySessionPipeline() {
+  receive.mockClear();
+  failures.addEventListener("failure", receive);
+
+  const stop = listener.startListening({
+    effect: triggerListenerError,
+    type: "test/trigger-listener-error",
+  });
+
+  try {
+    store.dispatch({ type: "test/trigger-listener-error" });
+    reportStorageError(new Error("Storage quota exceeded"));
+    store.dispatch({
+      err: new Error("Corrupt storage"),
+      key: "stockroom-session",
+      type: REHYDRATE,
+    });
+    await waitFor(() => expect(receive).toHaveBeenCalledTimes(3));
+    expect(
+      receive.mock.calls.map(([event]) => ({
+        inline: event.detail.inline,
+        message: event.detail.error.message,
+        surface: event.detail.surface,
+      })),
+    ).toEqual([
+      { inline: true, message: "Listener failure", surface: "handler" },
+      { inline: true, message: "Storage quota exceeded", surface: "resource" },
+      { inline: true, message: "Corrupt storage", surface: "resource" },
+    ]);
+    expect(toasts.visibleToasts).toHaveLength(0);
+  } finally {
+    stop();
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "Redux listener, storage write, and rehydration failures report to observers",
+  verifySessionPipeline,
+);
+
+export const findBody = () => document.body;
+
+export const explodeToast = () => {
+  throw new Error("Toast notification crashed");
+};
+
+export const triggerToast = async () => {
+  toasts.add(new Error("Original write error"));
+  await loadRegion();
+};
+
+export async function verifyToastBoundary() {
+  receive.mockClear();
+  failures.addEventListener("failure", receive);
+
+  const shown = render(
+    <div>
+      <p>App stays mounted</p>
+      <ToastOutlet
+        className="toasts"
+        getContainer={findBody}
+        notification={explodeToast}
+        title="Errors"
+      />
+    </div>,
+    { onCaughtError: callbacks.onCaughtError },
+  );
+
+  try {
+    await act(triggerToast);
+    await waitFor(expectOnce);
+    expect(shown.getByText("App stays mounted")).toBeTruthy();
+    const detail = receive.mock.calls[0]?.[0].detail;
+    expect(detail?.error.message).toBe("Toast notification crashed");
+    expect(detail).toMatchObject({
+      handled: true,
+      inline: true,
+      surface: "render",
+    });
+  } finally {
+    shown.unmount();
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "a failing toast outlet reports inline without unmounting the root app",
+  verifyToastBoundary,
+);

@@ -13,6 +13,7 @@ import type { MessageDescriptor } from "react-intl";
 import { REHYDRATE } from "redux-persist";
 
 import { SOURCE_LOCALE } from "./constants.ts";
+import { report } from "./errors.ts";
 import { queries } from "./queries";
 import { isBootstrapped, listener, store } from "./session.ts";
 import type {
@@ -146,7 +147,14 @@ export function fileOf(spec: MessagesSpec, locale: string) {
  * The source's messages in place of a translation that failed to load, marked so its query is stale
  * at once: the next use of that locale loads the translation again.
  */
-export function fallBack(spec: MessagesSpec, locale: string) {
+export function fallBack(spec: MessagesSpec, locale: string, cause: unknown) {
+  report(cause, {
+    folder: spec.path,
+    handled: true,
+    inline: true,
+    surface: "resource",
+  });
+
   return { ...flatten(spec, locale), fallback: true };
 }
 

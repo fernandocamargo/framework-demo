@@ -1,9 +1,10 @@
-import type { Reducer } from "@reduxjs/toolkit";
+import type { Action, Reducer } from "@reduxjs/toolkit";
 import {
   combineSlices,
   configureStore,
   createListenerMiddleware,
 } from "@reduxjs/toolkit";
+import { Predicate } from "effect";
 import type { ReactNode } from "react";
 import { createElement } from "react";
 import { Provider } from "react-redux";
@@ -24,6 +25,7 @@ import type { ModuleNamespace } from "vite/types/hot.d.ts";
 
 import type {} from "#framework/storybook/vite.d.ts";
 
+import { report } from "./errors.ts";
 import { reducer } from "./reducers.ts";
 import type {
   Defaults,
@@ -45,7 +47,32 @@ export const ignoredActions = [
   REHYDRATE,
 ];
 
-export const listener = createListenerMiddleware<FlatSession>();
+export const reportListenerError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "handler" });
+};
+
+export const reportStorageError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "resource" });
+};
+
+export const hasRehydrateError = (action: Action) =>
+  action.type === REHYDRATE &&
+  Predicate.hasProperty(action, "err") &&
+  Boolean(action.err);
+
+export const reportRehydrateError = (action: Action) => {
+  if (Predicate.hasProperty(action, "err") && action.err)
+    report(action.err, { handled: true, inline: true, surface: "resource" });
+};
+
+export const listener = createListenerMiddleware<FlatSession>({
+  onError: reportListenerError,
+});
+
+listener.startListening({
+  effect: reportRehydrateError,
+  predicate: hasRehydrateError,
+});
 
 export const middleware = (getDefaultMiddleware: Defaults) =>
   getDefaultMiddleware({ serializableCheck: { ignoredActions } }).prepend(
@@ -68,7 +95,13 @@ export const migrate = createMigrate({ 1: reset });
 
 export const persist = (adapter: Storage, reducer: Reducer<FlatSession>) =>
   persistReducer<FlatSession>(
-    { key, migrate, storage: adapter, version: 1 },
+    {
+      key,
+      migrate,
+      storage: adapter,
+      version: 1,
+      writeFailHandler: reportStorageError,
+    },
     reducer,
   );
 

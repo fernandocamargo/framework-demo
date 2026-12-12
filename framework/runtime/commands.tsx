@@ -1,6 +1,8 @@
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense, useId, useState } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 
+import { report } from "./errors";
 import { queries } from "./queries";
 import type { Origin, CommandProps as Props } from "./types.ts";
 
@@ -35,8 +37,24 @@ export const show = (
   { open }: Awaited<ReturnType<typeof load>>,
 ) => open(setOrigin);
 
+export const reportOpenError = (cause: unknown) => {
+  report(cause, { handled: true, surface: "handler" });
+};
+
+export const reportResourceError = (
+  cause: unknown,
+  { componentStack }: ErrorInfo,
+) => {
+  report(cause, {
+    componentStack,
+    handled: true,
+    inline: true,
+    surface: "resource",
+  });
+};
+
 export const open = (setOrigin: Dispatch<SetStateAction<null | Origin>>) => {
-  void load().then(show.bind(undefined, setOrigin));
+  void load().then(show.bind(undefined, setOrigin), reportOpenError);
 };
 
 export const Show = (props: Props) => {
@@ -63,21 +81,25 @@ export const Show = (props: Props) => {
                 inlineSize: hotkey === "Mod+K" ? "6ch" : "1ch",
               }}
             >
-              <Suspense fallback={hotkey}>
-                <Hint hotkey={hotkey} />
-              </Suspense>
+              <ErrorBoundary fallback={hotkey} onError={reportResourceError}>
+                <Suspense fallback={hotkey}>
+                  <Hint hotkey={hotkey} />
+                </Suspense>
+              </ErrorBoundary>
             </kbd>
           </span>
         )}
       </button>
-      <Suspense fallback={null}>
-        <Bindings
-          {...props}
-          origin={origin}
-          scope={scope}
-          setOrigin={setOrigin}
-        />
-      </Suspense>
+      <ErrorBoundary fallback={null} onError={reportResourceError}>
+        <Suspense fallback={null}>
+          <Bindings
+            {...props}
+            origin={origin}
+            scope={scope}
+            setOrigin={setOrigin}
+          />
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 };

@@ -88,6 +88,30 @@ export const toasts = new UNSTABLE_ToastQueue<Error>({ maxVisibleToasts: 3 });
 
 export const REPORTED = Symbol.for("framework.reported");
 
+export const FROZEN_LIMIT = 32;
+
+export const frozen: object[] = [];
+
+export const dispatching = { active: false };
+
+export const hasReported = (cause: unknown) =>
+  isObject(cause) && (REPORTED in cause || frozen.includes(cause));
+
+export const markReported = (cause: unknown) => {
+  if (!isObject(cause)) return;
+
+  if (Object.isExtensible(cause)) {
+    Object.defineProperty(cause, REPORTED, { value: true });
+
+    return;
+  }
+
+  if (!frozen.includes(cause)) {
+    if (frozen.length >= FROZEN_LIMIT) frozen.shift();
+    frozen.push(cause);
+  }
+};
+
 export const snapshot = () => ({});
 
 export const matches = (error: Error, { content }: { content: Error }) =>
@@ -129,35 +153,41 @@ export const report = (
   cause: unknown,
   detail: Partial<Omit<Failure["detail"], "error">> = {},
 ) => {
-  if (isObject(cause) && REPORTED in cause) return;
+  if (dispatching.active) return;
+
+  if (hasReported(cause)) return;
 
   const error = toError(cause);
 
-  if (REPORTED in error) return;
+  if (hasReported(error)) return;
 
-  if (isRouteErrorResponse(cause) && Object.isExtensible(cause))
-    Object.defineProperty(cause, REPORTED, { value: true });
+  markReported(cause);
+  markReported(error);
 
   const origin = inspect(error);
-  Reflect.deleteProperty(error, ORIGIN);
 
-  // shortcut: Non-extensible errors cannot carry the delivery mark. Change the tracking rule before supporting them.
-  if (Object.isExtensible(error))
-    Object.defineProperty(error, REPORTED, { value: true });
+  if (Object.isExtensible(error)) Reflect.deleteProperty(error, ORIGIN);
 
-  failures.dispatchEvent(
-    new CustomEvent("failure", {
-      detail: {
-        error,
-        handled: true,
-        ...(respond(cause) ?? respond(error.cause)),
-        ...detail,
-        folder: origin.folder ?? read(error) ?? detail.folder,
-        snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,
-        surface: origin.surface ?? detail.surface ?? partOf(error) ?? "render",
-      },
-    }),
-  );
+  dispatching.active = true;
+
+  try {
+    failures.dispatchEvent(
+      new CustomEvent("failure", {
+        detail: {
+          error,
+          handled: true,
+          ...(respond(cause) ?? respond(error.cause)),
+          ...detail,
+          folder: origin.folder ?? read(error) ?? detail.folder,
+          snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,
+          surface:
+            origin.surface ?? detail.surface ?? partOf(error) ?? "render",
+        },
+      }),
+    );
+  } finally {
+    dispatching.active = false;
+  }
 };
 
 /** React returns the boundary's props, including the framework's snapshot callback. */
@@ -190,12 +220,27 @@ export const caught = (cause: unknown, info: Info = {}) =>
     snapshot: capture(info),
   });
 
+export const recoverable = (
+  cause: unknown,
+  info: { componentStack?: null | string } = {},
+) =>
+  report(cause, {
+    componentStack: info.componentStack,
+    handled: true,
+    inline: true,
+    surface: "render",
+  });
+
 export const uncaught = (
   cause: unknown,
   info: { componentStack?: null | string } = {},
 ) => report(cause, { componentStack: info.componentStack, handled: false });
 
-export const callbacks = { onCaughtError: caught, onUncaughtError: uncaught };
+export const callbacks = {
+  onCaughtError: caught,
+  onRecoverableError: recoverable,
+  onUncaughtError: uncaught,
+};
 
 export const read = (cause: unknown) =>
   isObject(cause) && FOLDER in cause && isText(cause[FOLDER])
@@ -207,7 +252,7 @@ export const note = (cause: unknown, detail: Details) => {
   if (
     cause instanceof Error &&
     Object.isExtensible(cause) &&
-    !(REPORTED in cause)
+    !hasReported(cause)
   )
     Object.defineProperty(cause, ORIGIN, { configurable: true, value: detail });
 };

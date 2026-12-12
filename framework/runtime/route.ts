@@ -15,6 +15,7 @@ import {
 import type { LoaderFunctionArgs, Location } from "react-router";
 
 import { RAW_ROUTER } from "./constants";
+import { report } from "./errors";
 import { queries } from "./queries";
 import type {
   GatedRouter,
@@ -285,6 +286,7 @@ export const decideErrorStaleTime = (entry: { state: { data: unknown } }) =>
     : Infinity;
 
 export const loadRouteError = async (
+  folder: string,
   load: RouteErrorProps["load"],
   fallback: RouteErrorProps["fallback"],
 ): Promise<LoadedRouteError> => {
@@ -293,7 +295,14 @@ export const loadRouteError = async (
     await awaitResources();
 
     return { Component: module.default, fallback: false };
-  } catch {
+  } catch (cause) {
+    report(cause, {
+      folder,
+      handled: true,
+      inline: true,
+      surface: "resource",
+    });
+
     return { Component: fallback, fallback: true };
   }
 };
@@ -306,7 +315,7 @@ export function RouteFailureContent({
   const failure = useFailure(folder);
 
   const { data } = useSuspenseQuery({
-    queryFn: loadRouteError.bind(undefined, load, fallback),
+    queryFn: loadRouteError.bind(undefined, folder, load, fallback),
     queryKey: ["framework:route-error", folder],
     retry: false,
     staleTime: decideErrorStaleTime,

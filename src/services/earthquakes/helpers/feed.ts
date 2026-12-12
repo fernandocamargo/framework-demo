@@ -98,7 +98,7 @@ export const connect = (source: FeedSource) =>
   );
 
 export const reconnect = (cause: unknown) => {
-  report(cause);
+  report(cause, { handled: true, inline: true, surface: "read" });
 
   return timer(RECONNECT_MS);
 };

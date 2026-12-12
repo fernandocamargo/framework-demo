@@ -35,7 +35,7 @@ export const subscribe = (receive: (text: string) => void) => {
 };
 
 export const reconnect = (cause: unknown) => {
-  report(cause);
+  report(cause, { handled: true, inline: true, surface: "read" });
 
   return timer(RETRY_MS);
 };

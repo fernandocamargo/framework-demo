@@ -12,10 +12,12 @@ import {
   useHotkeys,
   useHotkeysContext,
 } from "@tanstack/react-hotkeys";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
+import { ErrorBoundary } from "react-error-boundary";
 
+import { report } from "./errors";
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
 import type {
@@ -144,6 +146,13 @@ export const Wait = ({
   return <output>{label}…</output>;
 };
 
+export const reportPanelError = (
+  cause: unknown,
+  { componentStack }: ErrorInfo,
+) => {
+  report(cause, { componentStack, handled: true, surface: "handler" });
+};
+
 export const Show = ({
   className,
   getContainer,
@@ -180,23 +189,25 @@ export const Show = ({
   return (
     <>
       {origin && (
-        <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
-          <Context value={scope}>
-            <Suspense fallback={<Wait label={label} onClose={onClose} />}>
-              <Panel
-                className={className}
-                getContainer={getContainer}
-                onClose={onClose}
-                onOpenChange={onOpenChange}
-                onSelect={onSelect}
-                origin={origin}
-                searchable={searchable}
-                view={view}
-                title={label}
-              />
-            </Suspense>
-          </Context>
-        </HotkeysProvider>
+        <ErrorBoundary fallback={null} onError={reportPanelError}>
+          <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
+            <Context value={scope}>
+              <Suspense fallback={<Wait label={label} onClose={onClose} />}>
+                <Panel
+                  className={className}
+                  getContainer={getContainer}
+                  onClose={onClose}
+                  onOpenChange={onOpenChange}
+                  onSelect={onSelect}
+                  origin={origin}
+                  searchable={searchable}
+                  view={view}
+                  title={label}
+                />
+              </Suspense>
+            </Context>
+          </HotkeysProvider>
+        </ErrorBoundary>
       )}
     </>
   );

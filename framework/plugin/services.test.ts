@@ -463,7 +463,7 @@ export const verifyAsync = async (context: TestContext) => {
 
   assert.match(
     state,
-    /const frameworkAsync_detail = useAsync_detail\(false\);/,
+    /const frameworkAsync_detail = useAsync_detail\(false, "panel"\);/,
   );
   assert.match(state, /async: frameworkAsync/);
   assert.match(state, /invoke: followFrameworkRead\(frameworkQuery\)/);
@@ -706,7 +706,7 @@ export const verifyWrites = (context: TestContext) => {
 
   assert.match(
     code,
-    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline\)/,
+    /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline, frameworkFolder\)/,
   );
   assert.match(
     code,
@@ -784,7 +784,7 @@ export const verifyNestedConsumers = (context: TestContext) => {
   );
   assert.match(
     operations,
-    /frameworkBilling\$invoices = useAsync_refresh_billing\$invoices\(frameworkInline\)/,
+    /frameworkBilling\$invoices = useAsync_refresh_billing\$invoices\(frameworkInline, frameworkFolder\)/,
   );
   assert.deepEqual(servicesNamed(code, file, discovered), ["billing.invoices"]);
   assert.deepEqual(

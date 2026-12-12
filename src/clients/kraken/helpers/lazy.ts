@@ -1,6 +1,11 @@
 import type { SubscriptionState } from "@/clients/kraken/types";
+import { report } from "framework";
 
 export const ignore = () => undefined;
+
+export const reportLoadError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "resource" });
+};
 
 export const load = () => import("./socket");
 
@@ -21,7 +26,7 @@ export const detach = (state: SubscriptionState) => {
 
 export const subscribe = (receive: (text: string) => void) => {
   const state: SubscriptionState = { active: true, stop: ignore };
-  void load().then(attach.bind(undefined, state, receive));
+  void load().then(attach.bind(undefined, state, receive), reportLoadError);
 
   return detach.bind(undefined, state);
 };

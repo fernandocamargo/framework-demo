@@ -1,8 +1,18 @@
 import type { Formats } from "@/components/app/routes/report/components/rates/types";
 import type { Place } from "@/services/countries/types";
+import { report } from "framework";
 import type { Intl } from "framework";
 
-export const recover = () => undefined;
+export const recover = (cause: unknown) => {
+  report(cause, {
+    folder: "components/app/routes/report/components/rates",
+    handled: true,
+    inline: true,
+    surface: "read",
+  });
+
+  return undefined;
+};
 
 export const name = (
   formatDisplayName: Intl["formatDisplayName"],

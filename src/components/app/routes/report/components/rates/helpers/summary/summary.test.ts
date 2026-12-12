@@ -1,4 +1,7 @@
 import { rates } from "@/clients/frankfurter/fixtures";
+import { recover } from "@/components/app/routes/report/components/rates/helpers/places";
+import { failures, toasts } from "framework";
+import type { Failure } from "framework";
 
 import { summarize } from "./index";
 
@@ -23,3 +26,30 @@ test("an empty feed has no observations or currency rows", () => {
     rows: [],
   });
 });
+
+export function verifyPlacesRecovery() {
+  const receive = vi.fn<(event: Failure) => void>();
+  const cause = new Error("Countries unavailable");
+  failures.addEventListener("failure", receive);
+
+  try {
+    expect(recover(cause)).toBeUndefined();
+    expect(receive).toHaveBeenCalledTimes(1);
+    expect(receive.mock.calls[0]?.[0].detail).toMatchObject({
+      error: cause,
+      folder: "components/app/routes/report/components/rates",
+      handled: true,
+      inline: true,
+      surface: "read",
+    });
+    expect(toasts.visibleToasts).toHaveLength(0);
+  } finally {
+    failures.removeEventListener("failure", receive);
+    toasts.clear();
+  }
+}
+
+test(
+  "a failed countries lookup reports inline before falling back",
+  verifyPlacesRecovery,
+);

@@ -58,7 +58,7 @@ import {
   fromPromise,
 } from "xstate";
 
-import { note, report as notify } from "./errors";
+import { note, report as notify, partOf } from "./errors";
 import { observe } from "./observe";
 import { queries } from "./queries";
 import { unwrapRouter } from "./route";
@@ -611,10 +611,17 @@ export const capture = (actor: AnyActorRef, router?: Router) =>
     ),
   );
 
+export const isActorError = (event: {
+  type: string;
+}): event is { error: unknown; type: string } =>
+  event.type.startsWith("xstate.error.actor.") &&
+  Predicate.hasProperty(event, "error");
+
 export const report = (
   folder: string,
   actor: AnyActorRef,
   snapshot: ActorSnapshot<unknown>,
+  event: { type: string },
   router?: Router,
 ) => {
   if (snapshot.status === "error")
@@ -623,6 +630,14 @@ export const report = (
       handled: true,
       snapshot: capture.bind(undefined, actor, router),
       surface: "chart",
+    });
+  else if (isActorError(event))
+    notify(event.error, {
+      folder,
+      handled: true,
+      inline: true,
+      snapshot: capture.bind(undefined, actor, router),
+      surface: partOf(event.error) ?? "chart",
     });
 };
 
@@ -636,7 +651,7 @@ export const inspect = (
     canPersist(event.actorRef) &&
     event.actorRef.sessionId === event.rootId
   )
-    report(folder, event.actorRef, event.snapshot, router);
+    report(folder, event.actorRef, event.snapshot, event.event, router);
 };
 
 export const canPersist = (

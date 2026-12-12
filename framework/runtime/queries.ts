@@ -35,6 +35,9 @@ export const report = (
     notify(cause, { folder: locate(queryKey), surface: "read" });
 };
 
+export const folderOf = (meta: QueryMeta | undefined) =>
+  Predicate.isString(meta?.frameworkFolder) ? meta.frameworkFolder : undefined;
+
 export const reject: NonNullable<MutationCacheConfig["onError"]> = (
   cause,
   _variables,
@@ -42,6 +45,7 @@ export const reject: NonNullable<MutationCacheConfig["onError"]> = (
   mutation,
 ) =>
   notify(cause, {
+    folder: folderOf(mutation.meta),
     inline: mutation.meta?.frameworkInline === true,
     surface: mutation.meta?.frameworkHandler
       ? (partOf(cause) ?? "handler")

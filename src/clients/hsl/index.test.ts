@@ -2,6 +2,9 @@ import { MqttClient } from "mqtt";
 import { Buffer } from "node:buffer";
 import { expect, test, vi } from "vitest";
 
+import { failures, toasts } from "framework";
+import type { Failure } from "framework";
+
 import { HSL_SOCKET, TRAM_TOPIC } from "./constants";
 import create from "./index";
 
@@ -58,6 +61,25 @@ export async function verifyStoppedAfterConnection() {
     expect(end).not.toHaveBeenCalled();
     publish(connection, "before");
     expect(receive).toHaveBeenCalledExactlyOnceWith("before");
+
+    const received = vi.fn<(event: Failure) => void>();
+    failures.addEventListener("failure", received);
+
+    try {
+      const brokerError = new Error("MQTT refused");
+      connection.emit("error", brokerError);
+      expect(received).toHaveBeenCalledTimes(1);
+      expect(received.mock.calls[0]?.[0].detail).toMatchObject({
+        error: brokerError,
+        handled: true,
+        inline: true,
+        surface: "read",
+      });
+      expect(toasts.visibleToasts).toHaveLength(0);
+    } finally {
+      failures.removeEventListener("failure", received);
+      toasts.clear();
+    }
 
     stop();
     expect(end).toHaveBeenCalledExactlyOnceWith(true);

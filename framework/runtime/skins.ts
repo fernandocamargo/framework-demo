@@ -3,6 +3,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { Predicate } from "effect";
 import { REHYDRATE } from "redux-persist";
 
+import { report } from "./errors.ts";
 import { queries } from "./queries.ts";
 import { isBootstrapped, listener, store } from "./session.ts";
 import { install } from "./style.ts";
@@ -69,7 +70,14 @@ export const loadSkinModule = async (
       installSkin(path, scope, target, module);
 
     return { module };
-  } catch {
+  } catch (cause) {
+    report(cause, {
+      folder: path,
+      handled: true,
+      inline: true,
+      surface: "resource",
+    });
+
     return { fallback: true };
   }
 };

@@ -1,7 +1,17 @@
 import type mqtt from "mqtt";
 import type { MqttClient, OnMessageCallback } from "mqtt";
 
+import { report } from "framework";
+
 import { HSL_SOCKET, TRAM_TOPIC } from "./constants";
+
+export const reportError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "read" });
+};
+
+export const reportLoadError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "resource" });
+};
 
 export const forward = (
   signal: AbortSignal,
@@ -26,18 +36,17 @@ export const connect = (
   signal.addEventListener("abort", end.bind(undefined, connection), {
     once: true,
   });
+  connection.on("error", reportError);
   connection.subscribe(TRAM_TOPIC);
   connection.on("message", forward.bind(undefined, signal, receive));
 };
-
-export const ignore = () => undefined;
 
 export const subscribe = (receive: (text: string) => void) => {
   const controller = new AbortController();
 
   void import("mqtt")
     .then(connect.bind(undefined, controller.signal, receive))
-    .catch(ignore);
+    .catch(reportLoadError);
 
   return controller.abort.bind(controller, undefined);
 };

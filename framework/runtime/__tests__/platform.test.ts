@@ -4,6 +4,7 @@ import {
   isError,
   isImage,
   isLink,
+  isMedia,
   isScript,
 } from "#framework/runtime/platform";
 
@@ -24,10 +25,15 @@ export function verifyTargets() {
   const image = document.createElement("img");
   const script = document.createElement("script");
   const link = document.createElement("link");
+  const video = document.createElement("video");
+  const iframe = document.createElement("iframe");
 
   expect(isImage(image)).toBe(true);
   expect(isScript(script)).toBe(true);
   expect(isLink(link)).toBe(true);
+  expect(isMedia(video)).toBe(true);
+  expect(isMedia(iframe)).toBe(true);
+  expect(isMedia(image)).toBe(false);
   expect(isImage(script)).toBe(false);
   expect(isScript(image)).toBe(false);
   expect(isLink(image)).toBe(false);

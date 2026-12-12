@@ -24,8 +24,12 @@ export const synchronize = async (context: Context) => {
   return context;
 };
 
+export const reportContextError = (cause: unknown) => {
+  report(cause, { handled: true, inline: true, surface: "read" });
+};
+
 export const receive = ({ data, isSuccess }: QueryObserverResult<Context>) => {
-  if (isSuccess) void synchronize(data).catch(report);
+  if (isSuccess) void synchronize(data).catch(reportContextError);
 };
 
 export const reconnect = (
