@@ -161,7 +161,21 @@ export const list = (values: string[] | undefined) =>
 
 export const load = (source: Folder["sources"][number]) => source();
 
-export const read = ({ sources }: Folder) => Promise.all(sources.map(load));
+export const CACHE = new Map<
+  Folder,
+  Promise<Awaited<ReturnType<typeof load>>[]>
+>();
+
+export const read = (folder: Folder) => {
+  const cached = CACHE.get(folder);
+
+  if (cached) return cached;
+
+  const pending = Promise.all(folder.sources.map(load));
+  CACHE.set(folder, pending);
+
+  return pending;
+};
 
 export const renderReadChip = (source: string) => (
   <span key={source} style={READ_CHIP_STYLE}>
@@ -187,7 +201,7 @@ export const renderSourceTab = (
 );
 
 export function FolderDocs({ folder }: { folder: Folder }) {
-  const [sources] = useState(read.bind(undefined, folder));
+  const sources = read(folder);
   const [selected, setSelected] = useState(0);
 
   const title = titleOf(folder.path);

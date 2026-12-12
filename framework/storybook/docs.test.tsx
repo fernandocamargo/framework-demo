@@ -51,6 +51,33 @@ test("raw sources load when the folder docs mount and remain stable during that 
     </DocsContainer>,
   );
   expect(load).toHaveBeenCalledTimes(1);
+
+  const nextCode = "export default () => <p>Next source text</p>;";
+
+  const loadNext = vi.fn<Folder["sources"][number]>(() =>
+    Promise.resolve({ default: nextCode }),
+  );
+
+  const nextFolder: Folder = {
+    files: [{ layer: "render", name: "render.tsx" }],
+    path: "components/next",
+    reads: { all: [], byLayer: {}, names: {} },
+    sources: [loadNext],
+  };
+
+  await act(async () =>
+    view.rerender(
+      <DocsContainer context={context}>
+        <FolderDocs folder={nextFolder} />
+      </DocsContainer>,
+    ),
+  );
+  await waitFor(() =>
+    expect(view.container.querySelector("pre")?.textContent).toContain(
+      "Next source text",
+    ),
+  );
+  expect(loadNext).toHaveBeenCalledTimes(1);
   view.unmount();
 });
 
