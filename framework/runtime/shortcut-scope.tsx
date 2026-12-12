@@ -1,8 +1,8 @@
 import type { ErrorInfo, ReactNode } from "react";
 import { createContext, lazy, Suspense, use, useId } from "react";
 
-import { Catch } from "./boundary";
 import { markResource, report } from "./errors";
+import { Isolate } from "./isolate";
 
 export const LAUNCHERS = "framework:commands";
 export const EXCLUSIVE = { allow: [LAUNCHERS] };
@@ -40,7 +40,7 @@ export const Provide = ({ children }: { children?: ReactNode }) => {
   return (
     <Context value={scope}>
       {children}
-      <Catch
+      <Isolate
         fallback={null}
         folder="framework/shortcuts"
         onError={reportScopeError}
@@ -49,7 +49,7 @@ export const Provide = ({ children }: { children?: ReactNode }) => {
         <Suspense fallback={null}>
           <Provider parent={parent} scope={scope} />
         </Suspense>
-      </Catch>
+      </Isolate>
     </Context>
   );
 };

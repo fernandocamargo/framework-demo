@@ -16,8 +16,8 @@ import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
 
-import { Catch } from "./boundary";
 import { markResource, report } from "./errors";
+import { Isolate } from "./isolate";
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
 import type {
@@ -198,7 +198,7 @@ export const Show = ({
   return (
     <>
       {origin && (
-        <Catch
+        <Isolate
           fallback={null}
           folder="framework/commands"
           onError={reportPanelError}
@@ -221,7 +221,7 @@ export const Show = ({
               </Suspense>
             </Context>
           </HotkeysProvider>
-        </Catch>
+        </Isolate>
       )}
     </>
   );

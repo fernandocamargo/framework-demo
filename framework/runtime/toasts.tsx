@@ -1,8 +1,8 @@
 import type { ErrorInfo } from "react";
 import { lazy, Suspense, useSyncExternalStore } from "react";
 
-import { Catch } from "./boundary";
 import { markResource, report, toasts } from "./errors";
+import { Isolate } from "./isolate";
 import type { ToastOutletProps } from "./types";
 
 export const subscribe = (listener: () => void) => toasts.subscribe(listener);
@@ -34,7 +34,7 @@ export const ToastOutlet = (props: ToastOutletProps) => {
   const visible = useSyncExternalStore(subscribe, hasVisible, hasVisible);
 
   return visible ? (
-    <Catch
+    <Isolate
       fallback={null}
       folder="framework/toasts"
       onError={reportRegionError}
@@ -43,7 +43,7 @@ export const ToastOutlet = (props: ToastOutletProps) => {
       <Suspense fallback={null}>
         <Region {...props} />
       </Suspense>
-    </Catch>
+    </Isolate>
   ) : null;
 };
 

@@ -1,8 +1,8 @@
 import type { Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense, useId, useState } from "react";
 
-import { Catch } from "./boundary";
 import { markResource, report } from "./errors";
+import { Isolate } from "./isolate";
 import { queries } from "./queries";
 import type { Origin, CommandProps as Props } from "./types.ts";
 
@@ -92,7 +92,7 @@ export const Show = (props: Props) => {
                 inlineSize: hotkey === "Mod+K" ? "6ch" : "1ch",
               }}
             >
-              <Catch
+              <Isolate
                 fallback={hotkey}
                 folder="framework/commands"
                 onError={reportResourceError.bind(undefined, "hint")}
@@ -101,12 +101,12 @@ export const Show = (props: Props) => {
                 <Suspense fallback={hotkey}>
                   <Hint hotkey={hotkey} />
                 </Suspense>
-              </Catch>
+              </Isolate>
             </kbd>
           </span>
         )}
       </button>
-      <Catch
+      <Isolate
         fallback={null}
         folder="framework/commands"
         onError={reportResourceError.bind(undefined, "bindings")}
@@ -120,7 +120,7 @@ export const Show = (props: Props) => {
             setOrigin={setOrigin}
           />
         </Suspense>
-      </Catch>
+      </Isolate>
     </>
   );
 };

@@ -1,8 +1,8 @@
 import type { ErrorInfo } from "react";
 import { lazy, Suspense } from "react";
 
-import { Catch } from "./boundary";
 import { report } from "./errors";
+import { Isolate } from "./isolate";
 import { queries } from "./queries";
 import type { ShortcutProps as Props } from "./types.ts";
 
@@ -35,7 +35,7 @@ export const reportShortcutError = (
 };
 
 export const Register = (props: Props) => (
-  <Catch
+  <Isolate
     fallback={null}
     folder={props.path}
     onError={reportShortcutError.bind(undefined, props.path)}
@@ -44,7 +44,7 @@ export const Register = (props: Props) => (
     <Suspense fallback={null}>
       <Registration {...props} />
     </Suspense>
-  </Catch>
+  </Isolate>
 );
 
 export default Register;
