@@ -45,6 +45,8 @@ export { prepareRoute } from "./route";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";
 
+export { transition } from "./transition";
+
 export type {
   Access,
   AclInjection,

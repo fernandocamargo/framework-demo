@@ -18,3 +18,5 @@ export { default as PopoverBody } from "./popover";
 export { default as ShortcutScope } from "./shortcut-scope";
 
 export { default as ToastOutlet } from "./toasts";
+
+export { ViewTransition } from "./transition";

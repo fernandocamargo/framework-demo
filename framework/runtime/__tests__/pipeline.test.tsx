@@ -650,7 +650,6 @@ export async function verifyAssetFallbacks() {
   try {
     const skin = await loadSkinModule(
       "components/skin-probe",
-      ".probe",
       { default: rejectChunk },
       "default",
     );

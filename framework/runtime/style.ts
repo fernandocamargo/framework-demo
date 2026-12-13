@@ -63,6 +63,14 @@ export const install = ({ path, rules, skin }: Rules) => {
 
   if (skin) {
     sheet.dataset.skin = skin;
+
+    for (const previous of Array.from(
+      document.head.querySelectorAll<HTMLStyleElement>(
+        `style[data-component="${escaped}"][data-skin]`,
+      ),
+    ))
+      if (previous !== sheet) previous.media = "not all";
+
     sheet.media = "all";
   }
 
@@ -78,12 +86,4 @@ export const install = ({ path, rules, skin }: Rules) => {
       sheet,
       peer ? peer.nextSibling : position(path, escaped, skin),
     );
-
-  if (skin && (existing || peer))
-    for (const previous of Array.from(
-      document.head.querySelectorAll<HTMLStyleElement>(
-        `style[data-component="${escaped}"][data-skin]`,
-      ),
-    ))
-      if (previous !== sheet) previous.media = "not all";
 };

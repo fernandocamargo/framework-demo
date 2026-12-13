@@ -645,6 +645,12 @@ export type SkinEntry =
   | { fallback: true; module?: never }
   | { fallback?: never; module: SkinModule };
 
+export type RegisteredSkin = {
+  loaders: SkinLoaders;
+  path: string;
+  scope: string;
+};
+
 export type RouteFailureProps = {
   error: unknown;
   resetErrorBoundary: () => Promise<void> | void;

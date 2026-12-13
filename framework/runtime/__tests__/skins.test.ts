@@ -709,3 +709,70 @@ test(
   "multiple skinned folders share a single Redux listener and dispose independently",
   verifySingleListenerHub,
 );
+
+export async function verifyAtomicBatchSwitch() {
+  const listener = createListenerMiddleware<State>();
+
+  const store = configureStore({
+    middleware: prepend.bind(undefined, listener),
+    preloadedState: state("default"),
+    reducer: reduce,
+  });
+
+  const context: Context = {
+    directory: "",
+    listener,
+    plugin: framework({
+      cwd: process.cwd(),
+      root: "src",
+      runtime: "runtime/index.ts",
+    }),
+    queries: new QueryClient(),
+    requested: [],
+    store,
+  };
+
+  const skinsRuntime = loadSkinsRuntime(context);
+  let resolveSlow: (value: SkinModule) => void = ignore;
+
+  const slowDark = new Promise<SkinModule>((resolve) => {
+    resolveSlow = resolve;
+  });
+
+  const stopFast = skinsRuntime.followSkins("components/fast", ".fast", {
+    dark: () => Promise.resolve(sheets.dark),
+    default: () => Promise.resolve(sheets.default),
+  });
+
+  const stopSlow = skinsRuntime.followSkins("components/slow", ".slow", {
+    dark: () => slowDark,
+    default: () => Promise.resolve(sheets.default),
+  });
+
+  await act(settle);
+  expect(
+    Array.from(active()).map((sheet) => sheet.getAttribute("data-skin")),
+  ).toEqual(["default", "default"]);
+
+  await act(switchTo.bind(undefined, store, "dark"));
+  await act(settle);
+
+  expect(
+    Array.from(active()).map((sheet) => sheet.getAttribute("data-skin")),
+  ).toEqual(["default", "default"]);
+
+  resolveSlow(sheets.dark);
+  await act(settle);
+
+  expect(
+    Array.from(active()).map((sheet) => sheet.getAttribute("data-skin")),
+  ).toEqual(["dark", "dark"]);
+
+  stopFast();
+  stopSlow();
+}
+
+test(
+  "switching skins waits until all mounted folders finish loading before committing atomically",
+  verifyAtomicBatchSwitch,
+);

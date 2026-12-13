@@ -8,6 +8,7 @@ import { isBootstrapped, listener, store } from "./session.ts";
 import { install } from "./style.ts";
 import type {
   FlatSession,
+  RegisteredSkin,
   SkinEntry,
   SkinLoaders,
   SkinModule,
@@ -55,7 +56,6 @@ export const installSkin = (
 
 export const loadSkinModule = async (
   path: string,
-  scope: string,
   loaders: SkinLoaders,
   target: string,
 ): Promise<SkinEntry> => {
@@ -65,9 +65,6 @@ export const loadSkinModule = async (
 
   try {
     const module = await loader();
-
-    if (resolveSkin(loaders, store.getState()) === target)
-      installSkin(path, scope, target, module);
 
     return { module };
   } catch (cause) {
@@ -83,24 +80,31 @@ export const loadSkinModule = async (
   }
 };
 
-export const skinQuery = (
-  path: string,
-  scope: string,
-  loaders: SkinLoaders,
-  target: string,
-) =>
+export const skinQuery = (path: string, loaders: SkinLoaders, target: string) =>
   queryOptions({
-    queryFn: loadSkinModule.bind(undefined, path, scope, loaders, target),
+    queryFn: loadSkinModule.bind(undefined, path, loaders, target),
     queryKey: skinKey(path, target),
     retry: false,
     staleTime: decideSkinStaleTime,
   });
 
-export const switchRegisteredSkin = (
-  path: string,
-  scope: string,
-  loaders: SkinLoaders,
+export const applySingleSkin = (
+  entry: RegisteredSkin,
+  target: string,
+  loaded: SkinEntry,
 ) => {
+  if (!registeredSkins.includes(entry)) return;
+
+  const current = store.getState();
+
+  if (resolveSkin(entry.loaders, current) !== target) return;
+
+  if (loaded.module)
+    installSkin(entry.path, entry.scope, target, loaded.module);
+};
+
+export const switchRegisteredSkin = (entry: RegisteredSkin) => {
+  const { loaders, path, scope } = entry;
   const state = store.getState();
   const target = resolveSkin(loaders, state);
 
@@ -118,7 +122,9 @@ export const switchRegisteredSkin = (
     return;
   }
 
-  void queries.ensureQueryData(skinQuery(path, scope, loaders, target));
+  void queries
+    .ensureQueryData(skinQuery(path, loaders, target))
+    .then(applySingleSkin.bind(undefined, entry, target));
 };
 
 export const resolveUpdatedSkin = (module: SkinModule) =>
@@ -138,10 +144,73 @@ export const refreshSkin = (
     installSkin(path, scope, name, module);
 };
 
-export const skinEvents = new globalThis.EventTarget();
+export const registeredSkins: RegisteredSkin[] = [];
+
+export const applyResolvedSkin = (
+  entry: RegisteredSkin,
+  state: FlatSession,
+  loaded?: SkinEntry,
+) => {
+  if (!registeredSkins.includes(entry)) return;
+
+  const { loaders, path, scope } = entry;
+  const target = resolveSkin(loaders, state);
+
+  if (!target) {
+    install({ path, rules: "", skin: readSkin(state) ?? "default" });
+
+    return;
+  }
+
+  const resolved =
+    loaded ?? queries.getQueryData<SkinEntry>(skinKey(path, target));
+
+  if (resolved?.module) installSkin(path, scope, target, resolved.module);
+};
+
+export const prepareSkinEntry = (
+  state: FlatSession,
+  entry: RegisteredSkin,
+): Promise<SkinEntry> | undefined => {
+  const target = resolveSkin(entry.loaders, state);
+
+  if (!target) return undefined;
+
+  const cached = queries.getQueryData<SkinEntry>(skinKey(entry.path, target));
+
+  if (cached?.module) return undefined;
+
+  return queries.ensureQueryData(skinQuery(entry.path, entry.loaders, target));
+};
+
+export const commitSkinBatch = (
+  expected: string | undefined,
+  entries: readonly RegisteredSkin[],
+  loaded: readonly (SkinEntry | undefined)[],
+) => {
+  const current = store.getState();
+
+  if (readSkin(current) !== expected) return;
+
+  for (const [index, entry] of entries.entries())
+    applyResolvedSkin(entry, current, loaded[index]);
+};
 
 export const dispatchSkinChange = () => {
-  skinEvents.dispatchEvent(new globalThis.Event("change"));
+  const state = store.getState();
+  const expected = readSkin(state);
+  const snapshot = registeredSkins.slice();
+  const pending = snapshot.map(prepareSkinEntry.bind(undefined, state));
+
+  if (!pending.some(Boolean)) {
+    for (const entry of snapshot) applyResolvedSkin(entry, state);
+
+    return;
+  }
+
+  void Promise.all(pending).then(
+    commitSkinBatch.bind(undefined, expected, snapshot),
+  );
 };
 
 listener.startListening({
@@ -149,8 +218,10 @@ listener.startListening({
   predicate: hasSkinReady,
 });
 
-export const unfollowSkin = (switcher: () => void) => {
-  skinEvents.removeEventListener("change", switcher);
+export const unfollowSkin = (entry: RegisteredSkin) => {
+  const index = registeredSkins.indexOf(entry);
+
+  if (index >= 0) registeredSkins.splice(index, 1);
 };
 
 export const followSkins = (
@@ -158,11 +229,11 @@ export const followSkins = (
   scope: string,
   loaders: SkinLoaders,
 ) => {
-  const switcher = switchRegisteredSkin.bind(undefined, path, scope, loaders);
+  const entry: RegisteredSkin = { loaders, path, scope };
 
-  skinEvents.addEventListener("change", switcher);
+  registeredSkins.push(entry);
 
-  if (isBootstrapped()) switcher();
+  if (isBootstrapped()) switchRegisteredSkin(entry);
 
-  return unfollowSkin.bind(undefined, switcher);
+  return unfollowSkin.bind(undefined, entry);
 };
