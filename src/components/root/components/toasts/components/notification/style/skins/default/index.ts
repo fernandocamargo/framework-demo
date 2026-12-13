@@ -18,13 +18,22 @@ export default () => css`
     font-size: 13px;
     line-height: 20px;
     pointer-events: auto;
-    clip-path: inset(0 -8px -8px -8px);
+    transform-origin: bottom right;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
     transition:
-      clip-path var(--sheet-in) var(--ease-arrive),
-      translate var(--sheet-in) var(--ease-arrive);
+      opacity 160ms var(--ease-arrive),
+      translate 210ms var(--ease-arrive),
+      scale 210ms var(--ease-arrive),
+      box-shadow 210ms var(--ease-arrive);
     @starting-style {
-      clip-path: inset(100% -8px -8px -8px);
+      opacity: 0;
       translate: 0 8px;
+      scale: 0.975;
+      box-shadow:
+        inset 4px 0 0 var(--danger),
+        0 0 0 var(--shadow-ink);
     }
   }
   > [role="alert"] {

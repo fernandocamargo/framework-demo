@@ -16,8 +16,8 @@ export default () => css`
     color: var(--ink);
     view-transition-name: scrim;
     transition:
-      background-color 200ms linear,
-      backdrop-filter 200ms linear;
+      background-color 140ms var(--ease-arrive),
+      backdrop-filter 140ms var(--ease-arrive);
   }
   /* React Aria marks the first frame of a direct mount; suppress when a View Transition owns arrival. */
   &[data-entering] {
@@ -34,15 +34,21 @@ export default () => css`
     background: var(--sheet);
     box-shadow: var(--lift);
     view-transition-name: sheet;
+    transform-origin: center top;
     opacity: 1;
     translate: 0 0;
+    scale: 1;
     transition:
-      opacity 220ms var(--ease-arrive),
-      translate 220ms var(--ease-arrive);
+      opacity 180ms var(--ease-arrive) 25ms,
+      translate 240ms var(--ease-arrive) 25ms,
+      scale 240ms var(--ease-arrive) 25ms,
+      box-shadow 240ms var(--ease-arrive) 25ms;
   }
   &[data-entering] > .react-aria-Modal {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 8px;
+    scale: 0.972;
+    box-shadow: 0 0 0 var(--shadow-ink);
   }
   :root:active-view-transition &,
   :root:active-view-transition & > .react-aria-Modal {
@@ -142,7 +148,8 @@ export default () => css`
     }
     &[data-entering] > .react-aria-Modal {
       opacity: 0;
-      translate: 0 36px;
+      translate: 0 28px;
+      scale: 1;
     }
     .react-aria-Dialog header > :is(h2, hgroup) {
       padding: 16px;

@@ -17,14 +17,20 @@ export default () => css`
   background: var(--sheet, var(--surface-3));
   color: var(--text);
   box-shadow: var(--shadow);
+  transform-origin: right center;
   opacity: 1;
   translate: 0 0;
+  scale: 1;
   transition:
-    opacity 200ms var(--ease-arrive, ease-out),
-    translate 220ms var(--ease-arrive, ease-out);
+    opacity 160ms var(--ease-arrive, ease-out),
+    translate 210ms var(--ease-arrive, ease-out),
+    scale 210ms var(--ease-arrive, ease-out),
+    box-shadow 210ms var(--ease-arrive, ease-out);
   @starting-style {
     opacity: 0;
-    translate: 12px 0;
+    translate: 10px 0;
+    scale: 0.985;
+    box-shadow: 0 0 0 var(--shadow-ink, transparent);
   }
 
   > header {

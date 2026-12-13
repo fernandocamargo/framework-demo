@@ -21,25 +21,27 @@ export default () => css`
   @keyframes sheet-arrive {
     from {
       opacity: 0;
-      translate: 0 12px;
+      translate: 0 8px;
+      scale: 0.972;
     }
   }
   @keyframes sheet-leave {
     to {
       opacity: 0;
       translate: 0 10px;
+      scale: 0.985;
     }
   }
   @keyframes sheet-rise {
     from {
       opacity: 0;
-      translate: 0 36px;
+      translate: 0 28px;
     }
   }
   @keyframes sheet-lower {
     to {
       opacity: 0;
-      translate: 0 44px;
+      translate: 0 36px;
     }
   }
   @keyframes scrim-arrive {
@@ -116,21 +118,22 @@ export default () => css`
     opacity: 0;
   }
 
-  /* The title block, foot, and phone tabs commit in unison with the active-sheet stroke,
-     never ghosting two active navigation links over each other. */
+  /* The title block, foot, and phone tabs stay crisp without bitmap crossfading while the
+     active-sheet stroke glides cleanly between navigation links. */
   ::view-transition-group(title-block),
   ::view-transition-group(foot),
   ::view-transition-group(tabs) {
     animation: none;
   }
   ::view-transition-old(title-block),
-  ::view-transition-new(title-block),
   ::view-transition-old(foot),
+  ::view-transition-old(tabs) {
+    display: none;
+  }
+  ::view-transition-new(title-block),
   ::view-transition-new(foot),
-  ::view-transition-old(tabs),
   ::view-transition-new(tabs) {
-    animation-duration: 220ms;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation: none;
   }
   ::view-transition-group(current-sheet) {
     animation-duration: 220ms;
@@ -145,7 +148,7 @@ export default () => css`
     opacity: 0;
   }
 
-  /* Sheets arrive as solid cards and release gently without clipping content or shadow. */
+  /* Scrim leads briefly, then the rigid card seats whole onto the table; exits run slower and gentler. */
   ::view-transition-group(scrim) {
     z-index: 1;
     animation: none;
@@ -155,16 +158,18 @@ export default () => css`
     animation: none;
   }
   ::view-transition-new(scrim):only-child {
-    animation: scrim-arrive 200ms linear both;
+    animation: scrim-arrive 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   ::view-transition-old(scrim):only-child {
-    animation: scrim-leave 340ms cubic-bezier(0.32, 0, 0.67, 0) both;
+    animation: scrim-leave 400ms cubic-bezier(0.32, 0, 0.67, 0) both;
   }
   ::view-transition-new(sheet):only-child {
-    animation: sheet-arrive 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: center top;
+    animation: sheet-arrive 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms both;
   }
   ::view-transition-old(sheet):only-child {
-    animation: sheet-leave 360ms cubic-bezier(0.32, 0, 0.67, 0) both;
+    transform-origin: center top;
+    animation: sheet-leave 380ms cubic-bezier(0.32, 0, 0.67, 0) both;
   }
 
   /* Directional specimen gallery transitions driven by transition() + View Transitions. */
@@ -212,10 +217,10 @@ export default () => css`
 
   @media (width < 48rem) {
     ::view-transition-new(sheet):only-child {
-      animation: sheet-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: sheet-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms both;
     }
     ::view-transition-old(sheet):only-child {
-      animation: sheet-lower 360ms cubic-bezier(0.32, 0, 0.67, 0) both;
+      animation: sheet-lower 380ms cubic-bezier(0.32, 0, 0.67, 0) both;
     }
   }
   @media (prefers-reduced-motion: reduce) {

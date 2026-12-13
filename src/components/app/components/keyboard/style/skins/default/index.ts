@@ -24,8 +24,8 @@ export default () => css`
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
     transition:
-      background-color var(--sheet-in) linear,
-      backdrop-filter var(--sheet-in) linear;
+      background-color 130ms var(--ease-arrive),
+      backdrop-filter 130ms var(--ease-arrive);
   }
   /* React Aria marks the first frame of an overlay. These are the values that it starts from. */
   &[data-entering] {
@@ -40,14 +40,21 @@ export default () => css`
     border: 1px solid var(--line);
     background: var(--sheet);
     box-shadow: var(--lift);
-    clip-path: inset(0 -8px -8px -8px);
+    transform-origin: top center;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
     transition:
-      clip-path var(--sheet-in) var(--ease-arrive),
-      translate var(--sheet-in) var(--ease-arrive);
+      opacity 150ms var(--ease-arrive) 20ms,
+      translate 190ms var(--ease-arrive) 20ms,
+      scale 190ms var(--ease-arrive) 20ms,
+      box-shadow 190ms var(--ease-arrive) 20ms;
   }
   &[data-entering] > .react-aria-Modal {
-    clip-path: inset(0 -8px 100% -8px);
-    translate: 0 -8px;
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.975;
+    box-shadow: 0 0 0 var(--shadow-ink);
   }
   @media (width < 48rem) {
     &.react-aria-ModalOverlay {

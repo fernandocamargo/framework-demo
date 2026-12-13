@@ -17,27 +17,37 @@ export default () => css`
       max(0px, calc((100vw - var(--content-width)) / 2));
     inline-size: min(21rem, 100vw);
     padding: 0 0 16px;
-    box-shadow: var(--lift-small);
+    box-shadow: 0 0 0 var(--shadow-ink);
     text-align: start;
-    clip-path: inset(100% -8px -8px -8px);
-    translate: 0 6px;
+    transform-origin: bottom left;
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.97;
     transition:
-      clip-path var(--door-out) var(--ease-leave),
+      opacity var(--door-out) var(--ease-leave),
       translate var(--door-out) var(--ease-leave),
+      scale var(--door-out) var(--ease-leave),
+      box-shadow var(--door-out) var(--ease-leave),
       display var(--door-out) allow-discrete,
       overlay var(--door-out) allow-discrete;
   }
   [popover]:popover-open {
-    clip-path: inset(0 -8px -8px -8px);
+    box-shadow: var(--lift-small);
+    opacity: 1;
     translate: 0 0;
+    scale: 1;
     transition:
-      clip-path var(--door-in) var(--ease-arrive),
+      opacity 140ms var(--ease-arrive),
       translate var(--door-in) var(--ease-arrive),
+      scale var(--door-in) var(--ease-arrive),
+      box-shadow var(--door-in) var(--ease-arrive),
       display var(--door-in) allow-discrete,
       overlay var(--door-in) allow-discrete;
     @starting-style {
-      clip-path: inset(100% -8px -8px -8px);
-      translate: 0 6px;
+      box-shadow: 0 0 0 var(--shadow-ink);
+      opacity: 0;
+      translate: 0 4px;
+      scale: 0.97;
     }
   }
   @supports (position-area: block-start span-inline-end) {

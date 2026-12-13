@@ -16,7 +16,7 @@ export default () => css`
       16px / 1.5 var(--serif),
       serif;
     view-transition-name: scrim;
-    transition: background-color 200ms linear;
+    transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   &[data-entering] {
     background-color: transparent;
@@ -31,15 +31,21 @@ export default () => css`
     background: var(--surface);
     box-shadow: 10px 10px 0 var(--text);
     view-transition-name: sheet;
+    transform-origin: center top;
     opacity: 1;
     translate: 0 0;
+    scale: 1;
     transition:
-      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
+      translate 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
+      scale 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
+      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms;
   }
   &[data-entering] > .react-aria-Modal {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 8px;
+    scale: 0.972;
+    box-shadow: 0 0 0 var(--text);
   }
   :root:active-view-transition &,
   :root:active-view-transition & > .react-aria-Modal {
@@ -68,7 +74,8 @@ export default () => css`
     }
     &[data-entering] > .react-aria-Modal {
       opacity: 0;
-      translate: 0 36px;
+      translate: 0 28px;
+      scale: 1;
     }
   }
 `;
