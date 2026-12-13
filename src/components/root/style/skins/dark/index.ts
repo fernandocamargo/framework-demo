@@ -24,4 +24,8 @@ export default () => css`
     --map-filter: brightness(0.78) contrast(1.08) saturate(0.85);
     color-scheme: dark;
   }
+  :root:has(&) {
+    color-scheme: dark;
+    background: oklch(0.165 0.018 var(--root-hue));
+  }
 `;

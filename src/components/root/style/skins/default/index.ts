@@ -145,6 +145,27 @@ export default () => css`
   &&&:has([class~="components/app/routes/*"]) {
     --hue: 92;
   }
+  /* Paint the document canvas to match the active skin and route paper stock so overscroll never flashes white. */
+  :root:has(&) {
+    --root-hue: 92;
+    color-scheme: light;
+    background: oklch(0.962 0.026 var(--root-hue));
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/report"]) {
+    --root-hue: 62;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/observatory"]) {
+    --root-hue: 232;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/stock"]) {
+    --root-hue: 158;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/orders"]) {
+    --root-hue: 304;
+  }
+  :root:has(& [class~="components/app/routes/*"]) {
+    --root-hue: 92;
+  }
   @media (pointer: fine) {
     & {
       --control: 32px;

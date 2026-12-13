@@ -88,6 +88,10 @@ export default () => css`
     font: 400 var(--type-body) / 1.5 var(--sans);
     letter-spacing: -0.05px;
   }
+  :root:has(&) {
+    color-scheme: light;
+    background: #f1ebdf;
+  }
 
   header > button[aria-label] > span[aria-hidden="true"] {
     display: none;
@@ -426,5 +430,20 @@ export default () => css`
     border-radius: 0;
     background: var(--surface);
     font-style: italic;
+  }
+  :where(
+    :is(section, article, div)[aria-busy="true"] > ul[aria-hidden="true"]
+  ) {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px 16px;
+    list-style: none;
+    > li {
+      display: block;
+      block-size: 32px;
+      border: 1px solid var(--interim-border);
+      background: var(--interim-fill);
+    }
   }
 `;
