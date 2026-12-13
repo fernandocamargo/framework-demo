@@ -1,0 +1,18 @@
+framework/storybook/config/manager.ts
+  h_c82b19fdcb9818 5-16
+framework/storybook/stories.test.ts
+  h_c82b19fdcb9818 44,1530-1562
+framework/storybook/titles.ts
+  h_c82b19fdcb9818 106-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "44e713e72e612e83453e65102a703029eabf897b",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
