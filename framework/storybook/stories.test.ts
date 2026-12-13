@@ -41,6 +41,7 @@ import {
   titleOf,
   writeStories,
 } from "./stories.ts";
+import { migrateLegacyPath } from "./titles.ts";
 
 await test("each example's props are written as they are, so the type check compares them with the component's", (t) => {
   const cwd = mkdtempSync(path.join(tmpdir(), "framework-stories-"));
@@ -1526,3 +1527,36 @@ await test(
   "catch-all route folders get valid Storybook titles and render as * in the sidebar",
   verifySplatTitle,
 );
+
+await test("legacy components-* Storybook paths migrate to their Pages and Shell IDs", () => {
+  assert.equal(
+    migrateLegacyPath("/story/components-app--index"),
+    "/story/shell-app--index",
+  );
+  assert.equal(
+    migrateLegacyPath("/docs/components-app--docs"),
+    "/docs/shell-app--docs",
+  );
+  assert.equal(
+    migrateLegacyPath("/story/components-app-routes-report--index"),
+    "/story/pages-report--index",
+  );
+  assert.equal(
+    migrateLegacyPath(
+      "/story/components-app-routes-products-routes-id-components-detail--index",
+    ),
+    "/story/pages-products-id-detail--index",
+  );
+  assert.equal(
+    migrateLegacyPath(
+      "/story/components-app-components-lab-components-panel--index",
+    ),
+    "/story/shell-lab-panel--index",
+  );
+  assert.equal(
+    migrateLegacyPath("/story/components-root--index"),
+    "/story/shell-root--index",
+  );
+  assert.equal(migrateLegacyPath("/story/shell-app--index"), undefined);
+  assert.equal(migrateLegacyPath("/docs/workshop-overview--docs"), undefined);
+});

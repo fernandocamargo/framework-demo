@@ -103,3 +103,37 @@ export const humanizeStoryName = (name: string | undefined) => {
 
 export const displayTitle = (title: string) =>
   title.split("/").map(humanizeSegment).join(" / ");
+
+export const LEGACY_STORY_PATH = /^\/(story|docs)\/(components-[^/?#]+)$/;
+
+export const stripLegacyGlue = (id: string) =>
+  id.replaceAll(/-(?:components|routes)(?=-)/g, "");
+
+/** Maps pre-redesign `components-*` Storybook `?path=` values to their current `Pages` / `Shell` / `Components` IDs. */
+export const migrateLegacyPath = (value: string): string | undefined => {
+  const match = LEGACY_STORY_PATH.exec(value);
+
+  if (!match) return undefined;
+
+  const [, mode, id] = match;
+
+  if (!mode || !id) return undefined;
+
+  const separator = id.indexOf("--");
+  const titlePart = separator === -1 ? id : id.slice(0, separator);
+  const storyPart = separator === -1 ? "" : id.slice(separator);
+
+  let next: string;
+
+  if (titlePart.startsWith("components-app-routes-"))
+    next = `pages-${stripLegacyGlue(titlePart.slice("components-app-routes-".length))}`;
+  else if (titlePart.startsWith("components-app-components-"))
+    next = `shell-${stripLegacyGlue(titlePart.slice("components-app-components-".length))}`;
+  else if (titlePart === "components-app") next = "shell-app";
+  else if (titlePart === "components-root") next = "shell-root";
+  else if (titlePart.startsWith("components-root-"))
+    next = `shell-root-${stripLegacyGlue(titlePart.slice("components-root-".length))}`;
+  else next = stripLegacyGlue(titlePart);
+
+  return next === titlePart ? undefined : `/${mode}/${next}${storyPart}`;
+};
