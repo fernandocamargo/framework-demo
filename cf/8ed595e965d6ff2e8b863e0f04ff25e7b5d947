@@ -1,0 +1,18 @@
+framework/runtime/__tests__/deferred.test.tsx
+  h_c82b19fdcb9818 3,5-6,17-34,120-142
+framework/runtime/deferred.ts
+  h_c82b19fdcb9818 106-113
+src/components/app/components/session/session.test.tsx
+  h_c82b19fdcb9818 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cf8ed595e965d6ff2e8b863e0f04ff25e7b5d947",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
