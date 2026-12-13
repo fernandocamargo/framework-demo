@@ -1,0 +1,20 @@
+src/components/app/components/modal/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 26
+src/components/app/components/modal/style/skins/default/index.ts
+  h_c82b19fdcb9818 30
+src/components/app/routes/products/routes/:id/routes/index/render.tsx
+  h_c82b19fdcb9818 1,3
+src/components/app/style/skins/default/index.ts
+  h_c82b19fdcb9818 121-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ea73470efb25d6afca0f55f5c3f4c19d4a247dac",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
