@@ -26,6 +26,12 @@ export default {
     label: "The API client's latest requests",
     none: "No request yet.",
   },
+  status: "{count, plural, =0 {Nominal} one {# fault on} other {# faults on}}",
+  summary: {
+    events: "Events",
+    failed: "Failed",
+    faults: "Faults",
+  },
   tabs: {
     flags: "Flags",
     flagsTitle: "Feature flags",

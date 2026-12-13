@@ -5,6 +5,27 @@ import type { Intl } from "framework";
 
 export const isEmpty = (entries: Entry[]) => entries.length === 0;
 
+export const isFailure = ({ kind }: Entry) =>
+  kind === "failed" || kind === "fault";
+
+export const countFailed = (entries: Entry[]) =>
+  entries.filter(isFailure).length;
+
+export const statusOf = (kind: Entry["kind"]) => {
+  switch (kind) {
+    case "failed":
+    case "fault":
+      return "https://schema.org/FailedActionStatus";
+    case "refresh":
+    case "retry":
+      return "https://schema.org/ActiveActionStatus";
+    case "stale":
+      return "https://schema.org/PotentialActionStatus";
+    default:
+      return "https://schema.org/CompletedActionStatus";
+  }
+};
+
 export const describe = (
   kinds: Record<Entry["kind"], string>,
   formatTime: Intl["formatTime"],
@@ -18,10 +39,7 @@ export const describe = (
       key: entry.id,
     },
     createElement("link", {
-      href:
-        entry.kind === "failed"
-          ? "https://schema.org/FailedActionStatus"
-          : "https://schema.org/CompletedActionStatus",
+      href: statusOf(entry.kind),
       itemProp: "actionStatus",
     }),
     createElement(
