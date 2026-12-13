@@ -8,7 +8,11 @@ import {
   mark,
 } from "#framework/runtime/errors";
 import type { Failure } from "#framework/runtime/errors";
-import { start, useHandler } from "#framework/runtime/handlers";
+import {
+  start,
+  useHandler,
+  usePendingHandler,
+} from "#framework/runtime/handlers";
 import { queries } from "#framework/runtime/queries";
 import { useWrite } from "#framework/runtime/writes";
 
@@ -358,4 +362,46 @@ export async function checkResponse() {
 test(
   "normalization retains route response details in the existing pipeline",
   checkResponse,
+);
+
+export async function checkPendingOnlyHandler() {
+  failures.clear();
+  const writing = new Subject<void>();
+
+  const operation = vi
+    .fn<() => Promise<void>>()
+    .mockReturnValue(firstValueFrom(writing));
+
+  const listener = vi.fn<(event: Failure) => void>();
+  events.addEventListener("failure", listener);
+
+  try {
+    const { result, unmount } = renderHook(() =>
+      usePendingHandler(operation, "components/export", "download"),
+    );
+
+    expect(result.current[1]).toBe(false);
+    void act(result.current[0]);
+    expect(result.current[1]).toBe(true);
+    await act(refuse.bind(undefined, writing));
+    expect(result.current[1]).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(listener.mock.calls[0]?.[0].detail).toMatchObject({
+      folder: "components/export",
+      handled: true,
+      inline: false,
+      source: "handlers.download",
+      surface: "handler",
+    });
+    expect(failures.visibleToasts).toHaveLength(1);
+    unmount();
+  } finally {
+    events.removeEventListener("failure", listener);
+    failures.clear();
+  }
+}
+
+test(
+  "a pending-only handler tracks transitions and reports failures without a mutation hook",
+  checkPendingOnlyHandler,
 );

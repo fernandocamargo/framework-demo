@@ -4,6 +4,7 @@ import { isRouteErrorResponse } from "react-router";
 
 import type {
   Details,
+  ErrorMeta,
   ErrorSummary,
   Failure,
   FailureDetail,
@@ -55,13 +56,28 @@ export const isText = (value: unknown): value is string =>
  */
 export const PART = Symbol.for("framework.part");
 
-/** The originating read folder, even when an ancestor handles its failure. */
-export const FOLDER = Symbol.for("framework.folder");
+/** Consolidates originating folder, site source, and transient boundary/actor origin metadata. */
+export const META = Symbol.for("framework.meta");
 
-/** The exact operation, handler, state, or asset site inside a folder. */
-export const SOURCE = Symbol.for("framework.source");
+export const readMeta = (cause: unknown): ErrorMeta | undefined => {
+  if (!isObject(cause) || !(META in cause)) return undefined;
 
-export const ORIGIN = Symbol.for("framework.origin");
+  const value: unknown = cause[META];
+
+  return isObject(value) ? value : undefined;
+};
+
+export const ensureMeta = (error: Error): ErrorMeta => {
+  const existing = readMeta(error);
+
+  if (existing) return existing;
+
+  const created: ErrorMeta = {};
+
+  Object.defineProperty(error, META, { configurable: true, value: created });
+
+  return created;
+};
 
 export const mark = (
   part: Part,
@@ -72,17 +88,13 @@ export const mark = (
   if (error instanceof Error && Object.isExtensible(error)) {
     Object.defineProperty(error, PART, { configurable: true, value: part });
 
-    if (folder)
-      Object.defineProperty(error, FOLDER, {
-        configurable: true,
-        value: folder,
-      });
+    if (folder || source) {
+      const meta = ensureMeta(error);
 
-    if (source && !(SOURCE in error))
-      Object.defineProperty(error, SOURCE, {
-        configurable: true,
-        value: source,
-      });
+      if (folder) meta.folder = folder;
+
+      if (source && !meta.source) meta.source = source;
+    }
   }
 
   return error;
@@ -290,8 +302,9 @@ export const report = (
   markReported(error);
 
   const origin = inspect(error);
+  const meta = readMeta(error);
 
-  if (Object.isExtensible(error)) Reflect.deleteProperty(error, ORIGIN);
+  if (meta) meta.origin = undefined;
 
   dispatching.active = true;
 
@@ -351,10 +364,6 @@ export const contains = (value: unknown): value is Details =>
 export const describe = ({ errorBoundary }: Info): Details =>
   contains(errorBoundary?.props) ? errorBoundary.props : {};
 
-export const locate = (info: Info) => describe(info).folder;
-
-export const capture = (info: Info) => describe(info).snapshot;
-
 export const caught = (cause: unknown, info: Info = {}) => {
   const details = describe(info);
 
@@ -397,15 +406,17 @@ export const callbacks = {
   onUncaughtError: uncaught,
 };
 
-export const read = (cause: unknown) =>
-  isObject(cause) && FOLDER in cause && isText(cause[FOLDER])
-    ? cause[FOLDER]
-    : undefined;
+export const read = (cause: unknown) => {
+  const folder = readMeta(cause)?.folder;
 
-export const readSource = (cause: unknown) =>
-  isObject(cause) && SOURCE in cause && isText(cause[SOURCE])
-    ? cause[SOURCE]
-    : undefined;
+  return isText(folder) ? folder : undefined;
+};
+
+export const readSource = (cause: unknown) => {
+  const source = readMeta(cause)?.source;
+
+  return isText(source) ? source : undefined;
+};
 
 /** Initial actor errors carry their detail until React reports them after rendering. */
 export const note = (cause: unknown, detail: Details) => {
@@ -414,7 +425,7 @@ export const note = (cause: unknown, detail: Details) => {
     Object.isExtensible(cause) &&
     !hasReported(cause)
   )
-    Object.defineProperty(cause, ORIGIN, { configurable: true, value: detail });
+    ensureMeta(cause).origin = detail;
 };
 
 /** Marks a rejected dynamic import as a resource failure before rethrowing to Suspense. */
@@ -428,10 +439,11 @@ export function markResource(
   throw cause;
 }
 
-export const inspect = (cause: unknown): Details =>
-  isObject(cause) && ORIGIN in cause && contains(cause[ORIGIN])
-    ? cause[ORIGIN]
-    : {};
+export const inspect = (cause: unknown): Details => {
+  const origin = readMeta(cause)?.origin;
+
+  return contains(origin) ? origin : {};
+};
 
 export const MAX_CAUSE_DEPTH = 6;
 

@@ -650,3 +650,62 @@ test(
   "mounting descendant skins before root or ancestor skins still orders ancestors first",
   verifyBottomUpMountOrder,
 );
+
+export async function verifySingleListenerHub() {
+  const listener = createListenerMiddleware<State>();
+  const startListening = vi.spyOn(listener, "startListening");
+
+  const store = configureStore({
+    middleware: prepend.bind(undefined, listener),
+    preloadedState: state("default"),
+    reducer: reduce,
+  });
+
+  const context: Context = {
+    directory: "",
+    listener,
+    plugin: framework({
+      cwd: process.cwd(),
+      root: "src",
+      runtime: "runtime/index.ts",
+    }),
+    queries: new QueryClient(),
+    requested: [],
+    store,
+  };
+
+  const skinsRuntime = loadSkinsRuntime(context);
+
+  const stopFirst = skinsRuntime.followSkins("components/one", ".one", {
+    dark: () => Promise.resolve(sheets.dark),
+    default: () => Promise.resolve(sheets.default),
+  });
+
+  const stopSecond = skinsRuntime.followSkins("components/two", ".two", {
+    dark: () => Promise.resolve(sheets.dark),
+    default: () => Promise.resolve(sheets.default),
+  });
+
+  expect(startListening).toHaveBeenCalledTimes(1);
+  await act(settle);
+  expect(active()).toHaveLength(2);
+  stopFirst();
+  await act(switchTo.bind(undefined, store, "dark"));
+  await act(settle);
+  expect(
+    document.head
+      .querySelector('style[data-component="components/one"][data-skin="dark"]')
+      ?.getAttribute("media"),
+  ).toBeUndefined();
+  expect(
+    document.head
+      .querySelector('style[data-component="components/two"][data-skin="dark"]')
+      ?.getAttribute("media"),
+  ).toBe("all");
+  stopSecond();
+}
+
+test(
+  "multiple skinned folders share a single Redux listener and dispose independently",
+  verifySingleListenerHub,
+);

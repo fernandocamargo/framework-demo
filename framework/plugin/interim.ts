@@ -740,6 +740,7 @@ export const view = (
     ? {
         describeRead: find.bind(undefined, prepared),
         getModuleInfo: context.getModuleInfo?.bind(context),
+        isReached: prepared.reached.has.bind(prepared.reached),
       }
     : context;
 };

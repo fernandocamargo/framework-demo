@@ -75,6 +75,20 @@ export const collect = (
   return message.length ? [[id, message]] : [];
 };
 
+export const readPlain = (
+  loaded: Message | undefined,
+  fallback: string,
+): string | undefined => {
+  if (loaded === undefined) return fallback;
+
+  if (Predicate.isString(loaded))
+    return isPlainMessage(loaded) ? loaded : undefined;
+
+  if (loaded.length === 1 && loaded[0]?.type === 0) return loaded[0].value;
+
+  return undefined;
+};
+
 export const describe = (
   intl: Intl,
   path: string,
@@ -87,6 +101,13 @@ export const describe = (
 
   if (!Array.isArray(value) && value instanceof Object)
     return [key, walk(intl, id, value)];
+
+  if (Predicate.isString(value) && value.length > 0 && isPlainMessage(value)) {
+    const plain = readPlain(intl.messages[id], value);
+
+    if (plain !== undefined) return [key, plain];
+  }
+
   const source = messageAst(value);
   const descriptor = { defaultMessage: source.length ? source : undefined, id };
 
@@ -126,8 +147,15 @@ export function flatten(
 }
 
 /** The folder's `i18n` for a layer: its source's shape, formatted by react-intl's `intl`. */
-export const translate = (spec: MessagesSpec, intl: Intl) =>
-  walk(intl, spec.path, spec.i18n?.default ?? {});
+export const translate = (spec: MessagesSpec, intl: Intl) => {
+  if (spec.cache?.intl === intl) return spec.cache.value;
+
+  const value = walk(intl, spec.path, spec.i18n?.default ?? {});
+
+  if (Object.isExtensible(spec)) spec.cache = { intl, value };
+
+  return value;
+};
 
 export const read = (module: { default: Record<string, Message> }) =>
   module.default;
@@ -229,34 +257,39 @@ export const preloadMessages = (spec: MessagesSpec) => {
     void queries.ensureQueryData(query(spec, locale));
 };
 
+export const localeEvents = new globalThis.EventTarget();
+
+export const dispatchLocaleChange = () => {
+  localeEvents.dispatchEvent(new globalThis.Event("change"));
+};
+
+listener.startListening({
+  effect: dispatchLocaleChange,
+  predicate: hasLocaleReady,
+});
+
+export const unfollowMessages = (preloader: () => void) => {
+  localeEvents.removeEventListener("change", preloader);
+};
+
 export const followMessages = (spec: MessagesSpec) => {
   const preloader = preloadMessages.bind(undefined, spec);
 
-  const stop = listener.startListening({
-    effect: preloader,
-    predicate: hasLocaleReady,
-  });
+  localeEvents.addEventListener("change", preloader);
 
   if (isBootstrapped()) preloader();
 
-  return stop;
-};
-
-export const readPending = (entry: { promise?: Promise<unknown> }) =>
-  entry.promise;
-
-export const awaitMessages = async () => {
-  const pending = queries
-    .getQueryCache()
-    .findAll({ fetchStatus: "fetching", queryKey: ["framework", "messages"] })
-    .map(readPending);
-
-  if (pending.length) await Promise.allSettled(pending);
+  return unfollowMessages.bind(undefined, preloader);
 };
 
 /** A hot update of a folder's messages: every locale it holds loads again from the updated spec. */
-export const refresh = (spec: MessagesSpec) =>
-  queries.refetchQueries({ queryKey: ["framework", "messages", spec.path] });
+export const refresh = (spec: MessagesSpec) => {
+  if (Object.isExtensible(spec)) spec.cache = undefined;
+
+  return queries.refetchQueries({
+    queryKey: ["framework", "messages", spec.path],
+  });
+};
 
 /** A hot update removes only this folder's messages, across its loaded locales. */
 export const remove = (path: string) =>

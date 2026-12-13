@@ -138,6 +138,21 @@ export const refreshSkin = (
     installSkin(path, scope, name, module);
 };
 
+export const skinEvents = new globalThis.EventTarget();
+
+export const dispatchSkinChange = () => {
+  skinEvents.dispatchEvent(new globalThis.Event("change"));
+};
+
+listener.startListening({
+  effect: dispatchSkinChange,
+  predicate: hasSkinReady,
+});
+
+export const unfollowSkin = (switcher: () => void) => {
+  skinEvents.removeEventListener("change", switcher);
+};
+
 export const followSkins = (
   path: string,
   scope: string,
@@ -145,24 +160,9 @@ export const followSkins = (
 ) => {
   const switcher = switchRegisteredSkin.bind(undefined, path, scope, loaders);
 
-  const stop = listener.startListening({
-    effect: switcher,
-    predicate: hasSkinReady,
-  });
+  skinEvents.addEventListener("change", switcher);
 
   if (isBootstrapped()) switcher();
 
-  return stop;
-};
-
-export const readPending = (entry: { promise?: Promise<unknown> }) =>
-  entry.promise;
-
-export const awaitSkins = async () => {
-  const pending = queries
-    .getQueryCache()
-    .findAll({ fetchStatus: "fetching", queryKey: ["framework", "skin"] })
-    .map(readPending);
-
-  if (pending.length) await Promise.allSettled(pending);
+  return unfollowSkin.bind(undefined, switcher);
 };

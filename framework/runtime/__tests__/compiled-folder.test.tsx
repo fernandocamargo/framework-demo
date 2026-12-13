@@ -218,6 +218,7 @@ function compile(
     [path.join(runtime, "operations.ts"), operationsRuntime],
     [path.join(runtime, "interim.ts"), interimRuntime],
     [path.join(runtime, "acl.ts"), aclRuntime],
+    [path.join(runtime, "handler-guard.ts"), handlersRuntime],
     [path.join(runtime, "handlers.ts"), handlersRuntime],
     [path.join(runtime, "route.ts"), route],
     [path.join(runtime, "prefetch.ts"), prefetch],

@@ -225,6 +225,7 @@ export const checkChoices = async (
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.evaluate("window.__framework.idle()");
       await verifySheets(page, choice.skin);
+      await expect(page.getByRole("dialog")).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(opener).toBeFocused();

@@ -378,3 +378,26 @@ test("a sibling reads the new context after another consumer suspends in a trans
   await act(async () => pending.resolve("ready"));
   expect(container.textContent).toBe("Switchdelayed:pt-BRsibling:pt-BR");
 });
+
+test("translate caches the formatted object per intl instance and updates on locale switch", () => {
+  const spec: MessagesSpec = {
+    i18n: { default: { count: "{n} items", title: "Inventory" } },
+    path: "components/cached",
+  };
+
+  const english = createIntl(flatten(spec, "en-US"));
+  const first = translate(spec, english);
+  const second = translate(spec, english);
+
+  expect(second).toBe(first);
+  expect(first.title).toBe("Inventory");
+
+  const portuguese = createIntl(
+    flatten(spec, "pt-BR", { "components/cached/title": "Estoque" }),
+  );
+
+  const switched = translate(spec, portuguese);
+
+  expect(switched).not.toBe(first);
+  expect(switched.title).toBe("Estoque");
+});

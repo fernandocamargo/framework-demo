@@ -26,6 +26,16 @@ export const MessageContent = ({
   );
 };
 
+export const StaticMessageFolder = (
+  Component: MessageFolderProps["Component"],
+  query: MessageQuery,
+  props: Passed,
+) => (
+  <Suspense fallback={null}>
+    <MessageContent Component={Component} props={props} query={query} />
+  </Suspense>
+);
+
 export const MessageFolder = (
   Component: MessageFolderProps["Component"],
   query: MessageQuery,

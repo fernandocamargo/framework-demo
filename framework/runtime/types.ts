@@ -585,6 +585,7 @@ export type Message = MessageFormatElement[] | string;
 
 /** What a component folder's generated module carries about its messages. */
 export type MessagesSpec = {
+  cache?: { intl: Intl; value: Messages };
   i18n?: { default?: MessageSource };
   path: string;
   scope?: string;
@@ -805,6 +806,7 @@ export type Chart<
   async?: object;
   context?: { start(args: { input: Props }): Context }["start"];
   description?: string;
+  eventNames?: Flags;
   flags?: Evaluated;
   id: string;
   invoke?: AnyInvokeConfig;
@@ -813,6 +815,7 @@ export type Chart<
   query?: QueryObserverOptions;
   services: Services;
   snapshot?: Parameters<AnyStateMachine["resolveState"]>[0];
+  stateNames?: Flags;
   states: {
     describe(injection: {
       async?: object;
@@ -1104,6 +1107,12 @@ export type Surface =
   | "resource"
   | "route"
   | Part;
+
+export type ErrorMeta = {
+  folder?: string;
+  origin?: Details;
+  source?: string;
+};
 
 export type ErrorSummary = {
   cause?: ErrorSummary | string;

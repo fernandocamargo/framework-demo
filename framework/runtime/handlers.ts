@@ -3,40 +3,19 @@ import { Predicate } from "effect";
 import { useTransition } from "react";
 import type { TransitionStartFunction } from "react";
 
-import { partOf, report, toError } from "./errors";
+import { toError } from "./errors";
+import { finish, guard, run } from "./handler-guard";
 import { queries } from "./queries";
 
-export const recover = (
-  folder: string | undefined,
-  inline: boolean,
-  source: string | undefined,
-  cause: unknown,
-) => {
-  if (partOf(cause) !== "write")
-    report(cause, {
-      folder,
-      handled: true,
-      inline,
-      source,
-      surface: partOf(cause) ?? "handler",
-    });
-};
-
-export const finish = () => undefined;
-
-export const keep = <Answer>(answer: Answer) => answer;
-
-/** The mutation cache reports write failures. A transition completes after recovery. */
-export const run = <Answer>(
-  folder: string | undefined,
-  inline: boolean,
-  source: string | undefined,
-  answer: PromiseLike<Answer>,
-) =>
-  Promise.resolve(answer).then(
-    finish,
-    recover.bind(undefined, folder, inline, source),
-  );
+export {
+  finish,
+  guard,
+  keep,
+  recover,
+  run,
+  startPending,
+  usePendingHandler,
+} from "./handler-guard";
 
 export const start = <Parameters extends unknown[], Answer>(
   transition: TransitionStartFunction,
@@ -49,29 +28,6 @@ export const start = <Parameters extends unknown[], Answer>(
     return transition(run.bind(undefined, undefined, false, undefined, answer));
 
   return answer;
-};
-
-export const guard = <Parameters extends unknown[], Answer>(
-  folder: string | undefined,
-  inline: boolean,
-  source: string | undefined,
-  handler: (...parameters: Parameters) => Answer,
-  ...parameters: Parameters
-) => {
-  try {
-    const answer = handler(...parameters);
-
-    return Predicate.isPromiseLike(answer)
-      ? Promise.resolve(answer).then(
-          keep,
-          recover.bind(undefined, folder, inline, source),
-        )
-      : answer;
-  } catch (cause) {
-    recover(folder, inline, source, cause);
-
-    return undefined;
-  }
 };
 
 export const useHandler = <Parameters extends unknown[], Answer>(

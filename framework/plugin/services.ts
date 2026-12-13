@@ -3,6 +3,7 @@
 // operation`. The framework appends, where the file is, the hook that gives it those:
 // the clients from Root's context, and the other services through their own hooks.
 
+import { Predicate } from "effect";
 import MagicString from "magic-string";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -886,6 +887,110 @@ export const prepareRead = ({
 export const reuseSearch = (entry: string) =>
   entry.startsWith("search:") ? "search" : entry;
 
+export const unwrapStaticExpression = (
+  node: ESTree.Expression | null | undefined,
+): ESTree.Expression | undefined => {
+  if (!node) return undefined;
+
+  if (
+    node.type === "ParenthesizedExpression" ||
+    node.type === "TSAsExpression" ||
+    node.type === "TSSatisfiesExpression"
+  )
+    return unwrapStaticExpression(node.expression);
+
+  return node;
+};
+
+export const staticKeyOf = (
+  property: ESTree.ObjectProperty,
+): string | undefined => {
+  if (property.computed) return undefined;
+
+  if (property.key.type === "Identifier") return property.key.name;
+
+  if (property.key.type === "Literal" && Predicate.isString(property.key.value))
+    return property.key.value;
+
+  return undefined;
+};
+
+export const collectStaticStates = (
+  expression: ESTree.ObjectExpression,
+  stateNames: Set<string>,
+  eventNames: Set<string>,
+): boolean => {
+  for (const entry of expression.properties) {
+    if (entry.type !== "Property") return false;
+
+    const stateName = staticKeyOf(entry);
+
+    if (!stateName) return false;
+    stateNames.add(stateName);
+
+    const stateValue = unwrapStaticExpression(entry.value);
+
+    if (stateValue?.type !== "ObjectExpression") return false;
+
+    for (const field of stateValue.properties) {
+      if (field.type !== "Property") return false;
+
+      const fieldName = staticKeyOf(field);
+
+      if (!fieldName) return false;
+
+      if (fieldName === "on") {
+        const onValue = unwrapStaticExpression(field.value);
+
+        if (onValue?.type !== "ObjectExpression") return false;
+
+        for (const eventEntry of onValue.properties) {
+          if (eventEntry.type !== "Property") return false;
+
+          const eventName = staticKeyOf(eventEntry);
+
+          if (!eventName) return false;
+
+          if (!eventName.startsWith("xstate.")) eventNames.add(eventName);
+        }
+      } else if (fieldName === "states") {
+        const nested = unwrapStaticExpression(field.value);
+
+        if (
+          nested?.type !== "ObjectExpression" ||
+          !collectStaticStates(nested, stateNames, eventNames)
+        )
+          return false;
+      }
+    }
+  }
+
+  return true;
+};
+
+export const describeStaticChart = (
+  declaration: Parameters<typeof patternOf>[0],
+): undefined | { eventNames: string[]; stateNames: string[] } => {
+  const rawBody =
+    declaration.body.type === "BlockStatement"
+      ? declaration.body.body.length === 1 &&
+        declaration.body.body[0]?.type === "ReturnStatement"
+        ? declaration.body.body[0].argument
+        : undefined
+      : declaration.body;
+
+  const object = unwrapStaticExpression(rawBody);
+
+  if (object?.type !== "ObjectExpression") return undefined;
+
+  const stateNames = new Set<string>();
+  const eventNames = new Set<string>();
+
+  if (!collectStaticStates(object, stateNames, eventNames)) return undefined;
+
+  return { eventNames: [...eventNames], stateNames: [...stateNames] };
+};
+
 /**
  * Appends to a folder's state file, where it is, the hook its render reads `state` with (a draft of
  * the state layer): `useStatechart(props)` gives XState the chart the
@@ -951,6 +1056,8 @@ export function enhanceStatechart({
     .digest("base64url")
     .slice(0, 12);
 
+  const staticChart = describeStaticChart(exported.declaration);
+
   const added = new Set([
     "useStatechart",
     "useSourceStatechart",
@@ -960,6 +1067,8 @@ export function enhanceStatechart({
     "followFrameworkRead",
     "frameworkQuery",
     "frameworkServices",
+    "frameworkStateNames",
+    "frameworkEventNames",
     ...named.map(localOf),
     ...named.map(hookLocalOf),
   ]);
@@ -971,6 +1080,7 @@ export function enhanceStatechart({
       );
 
   const forms = readNames(patternOf(exported.declaration), "forms").length > 0;
+  const needsMemo = Boolean(operations || named.length);
 
   const chart = [
     ...(context ? [`context: ${context}`] : []),
@@ -984,6 +1094,9 @@ export function enhanceStatechart({
     ...(view ? [`view: ${view}`] : []),
     "services: frameworkServices",
     ...(operations ? ["async: frameworkAsync"] : []),
+    ...(staticChart
+      ? ["eventNames: frameworkEventNames", "stateNames: frameworkStateNames"]
+      : []),
     flags.keys.length ||
     routes ||
     forms ||
@@ -996,7 +1109,9 @@ export function enhanceStatechart({
   const lines = [
     ...flags.imports,
     "export default useSourceStatechart;",
-    'import { useMemo as useFrameworkMemo } from "react";',
+    ...(needsMemo
+      ? ['import { useMemo as useFrameworkMemo } from "react";']
+      : []),
     `import { useStatechart as useFrameworkStatechart${read ? ", follow as followFrameworkRead" : ""} } from ${JSON.stringify(path.join(path.dirname(runtime), "statechart.ts"))};`,
     ...(read
       ? [
@@ -1007,6 +1122,13 @@ export function enhanceStatechart({
     ...(operations
       ? operationNames.map(importAsync.bind(undefined, operations.file))
       : []),
+    ...(staticChart
+      ? [
+          `const frameworkStateNames = ${JSON.stringify(staticChart.stateNames)};`,
+          `const frameworkEventNames = ${JSON.stringify(staticChart.eventNames)};`,
+        ]
+      : []),
+    ...(named.length ? [] : ["const frameworkServices = {};"]),
     "export function useStatechart(props) {",
     ...(flags.keys.length ? [`  const flags = ${flags.value};`] : []),
     ...(read ? ["  const frameworkQuery = useFrameworkRead();"] : []),
@@ -1020,7 +1142,11 @@ export function enhanceStatechart({
       : []),
     ...named.map(callOf),
     ...branchesOf(named),
-    `  const frameworkServices = useFrameworkMemo(() => (${treeOf(named)}), [${named.map(localOf).join(", ")}]);`,
+    ...(named.length
+      ? [
+          `  const frameworkServices = useFrameworkMemo(() => (${treeOf(named)}), [${named.map(localOf).join(", ")}]);`,
+        ]
+      : []),
     `  return useFrameworkStatechart({ ${chart.join(", ")} }, props);`,
     "}",
   ];

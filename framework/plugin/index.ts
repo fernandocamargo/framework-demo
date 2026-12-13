@@ -109,6 +109,8 @@ import type {
   Child,
   Classification,
   ComponentInputs,
+  HandlerMode,
+  HandlerTracking,
   HotContext,
   ImportBindings,
   LayerInputs,
@@ -455,7 +457,7 @@ export const hotCallAst = (method: string, ...args: ts.Expression[]) =>
  * one `spec` object the first kept in `import.meta.hot.data`, which the folder's layers still
  * read, then has the query cache load that folder's messages again.
  */
-export const hotSourceAst = () =>
+export const hotSourceAst = (hasTranslations: boolean) =>
   factory.createIfStatement(
     importMetaHot(),
     factory.createBlock(
@@ -488,7 +490,9 @@ export const hotSourceAst = () =>
             call(identifier("refresh"), identifier("spec")),
           ),
         ),
-        hotCallAst("dispose", identifier("stopFollowingMessages")),
+        ...(hasTranslations
+          ? [hotCallAst("dispose", identifier("stopFollowingMessages"))]
+          : []),
       ],
       true,
     ),
@@ -501,6 +505,7 @@ export function i18nAst(
   runtime: string,
   compile: boolean,
 ) {
+  const hasTranslations = translations.length > 0;
   const loaders = translations.map(define.bind(undefined, compile));
 
   const fields = object([
@@ -512,7 +517,7 @@ export function i18nAst(
   return moduleAst([
     importStatement(path.join(path.dirname(runtime), "i18n.ts"), {
       named: [
-        "followMessages",
+        ...(hasTranslations ? ["followMessages"] : []),
         ["query", "prepare"],
         ["show", "prepareShown"],
         ["translate", "prepareTranslation"],
@@ -534,14 +539,16 @@ export function i18nAst(
             fields,
           ),
     ),
-    ...(compile
-      ? [statementOf(call(identifier("followMessages"), identifier("spec")))]
-      : [
-          constant(
-            "stopFollowingMessages",
-            call(identifier("followMessages"), identifier("spec")),
-          ),
-        ]),
+    ...(hasTranslations
+      ? compile
+        ? [statementOf(call(identifier("followMessages"), identifier("spec")))]
+        : [
+            constant(
+              "stopFollowingMessages",
+              call(identifier("followMessages"), identifier("spec")),
+            ),
+          ]
+      : []),
     functionOf(
       "query",
       ["locale"],
@@ -581,7 +588,9 @@ export function i18nAst(
       ],
       true,
     ),
-    ...(compile ? [] : [hotSourceAst(), ...hotTranslationsAst(translations)]),
+    ...(compile
+      ? []
+      : [hotSourceAst(hasTranslations), ...hotTranslationsAst(translations)]),
   ]);
 }
 
@@ -1292,6 +1301,7 @@ function componentModuleAst(input: ComponentInputs) {
     styleScope,
   } = input;
 
+  const canInterim = input.canInterim ?? true;
   const lazy = input.lazy;
   const simpleMessageFolder = isSimpleMessageFolder(input);
 
@@ -1315,7 +1325,7 @@ function componentModuleAst(input: ComponentInputs) {
         importStatement("react", { named: ["memo"] }),
         importStatement(
           path.join(path.dirname(options.runtime), "message-folder.tsx"),
-          { named: ["MessageFolder"] },
+          { named: [canInterim ? "MessageFolder" : "StaticMessageFolder"] },
         ),
       ]
     : outer
@@ -1351,18 +1361,19 @@ function componentModuleAst(input: ComponentInputs) {
       }),
     );
 
-  if (input.aclFile)
-    imports.push(
-      importStatement(input.aclFile, {
-        named: [
-          [
-            input.errorAccess ? "framework:error-acl" : "framework:acl",
-            "ProvideAccess",
-          ],
-          ["framework:interim-acl", "ProvideInterimAccess"],
-        ],
-      }),
-    );
+  if (input.aclFile) {
+    const named: [string, string][] = [
+      [
+        input.errorAccess ? "framework:error-acl" : "framework:acl",
+        "ProvideAccess",
+      ],
+    ];
+
+    if (canInterim)
+      named.push(["framework:interim-acl", "ProvideInterimAccess"]);
+
+    imports.push(importStatement(input.aclFile, { named }));
+  }
 
   if (input.aclFile && error)
     imports.push(
@@ -1409,12 +1420,17 @@ function componentModuleAst(input: ComponentInputs) {
       }),
     );
 
-  if (outer && !simpleMessageFolder)
+  if (outer && canInterim && !simpleMessageFolder) {
+    const named: ([string, string] | string)[] = ["useInterim"];
+
+    if (interim) named.push(["Interim", "InterimContext"]);
+
     imports.push(
       importStatement(path.join(path.dirname(options.runtime), "interim.ts"), {
-        named: ["useInterim", ["Interim", "InterimContext"]],
+        named,
       }),
     );
+  }
 
   if (interim && input.asyncFile)
     imports.push(
@@ -1812,6 +1828,7 @@ function boundaryAst(
   ast: ts.SourceFile,
   {
     aclFile,
+    canInterim = true,
     children,
     className,
     compile,
@@ -1845,7 +1862,10 @@ function boundaryAst(
     const wrapped = call(
       identifier("memo"),
       call(
-        property(identifier("MessageFolder"), "bind"),
+        property(
+          identifier(canInterim ? "MessageFolder" : "StaticMessageFolder"),
+          "bind",
+        ),
         identifier("undefined"),
         identifier(RENDER),
         identifier("query"),
@@ -1938,7 +1958,7 @@ function boundaryAst(
     aclFile || failureFile || fallbacks || reads || lazy || children.length,
   );
 
-  if (outer) {
+  if (outer && canInterim) {
     const mocked = call(
       identifier("createElement"),
       identifier(RENDER),
@@ -2344,27 +2364,38 @@ function boundaryAst(
           ),
         ]
       : []),
-    functionOf(
-      "SelectContent",
-      ["props"],
-      [
-        factory.createReturnStatement(
-          call(
-            identifier("createElement"),
-            factory.createConditionalExpression(
-              call(identifier("useInterim")),
-              undefined,
-              identifier("InterimFolder"),
-              undefined,
+    ...(canInterim
+      ? [
+          functionOf(
+            "SelectContent",
+            ["props"],
+            [
+              factory.createReturnStatement(
+                call(
+                  identifier("createElement"),
+                  factory.createConditionalExpression(
+                    call(identifier("useInterim")),
+                    undefined,
+                    identifier("InterimFolder"),
+                    undefined,
+                    identifier(aclFile ? "ProvideFolder" : "WithBoundaries"),
+                  ),
+                  identifier("props"),
+                ),
+              ),
+            ],
+            true,
+          ),
+          publish(call(identifier("memo"), identifier("SelectContent"))),
+        ]
+      : [
+          publish(
+            call(
+              identifier("memo"),
               identifier(aclFile ? "ProvideFolder" : "WithBoundaries"),
             ),
-            identifier("props"),
           ),
-        ),
-      ],
-      true,
-    ),
-    publish(call(identifier("memo"), identifier("SelectContent"))),
+        ]),
   );
 
   return moduleAst(statements);
@@ -2836,6 +2867,154 @@ export function handlerBindings(code: string, file: string) {
   return bindings;
 }
 
+export const isRestElement = (
+  entry: ESTree.ObjectPattern["properties"][number],
+) => entry.type === "RestElement";
+
+export const isPatternProperty = (
+  entry: ESTree.ObjectPattern["properties"][number],
+): entry is Extract<
+  ESTree.ObjectPattern["properties"][number],
+  { type: "Property" }
+> => entry.type === "Property";
+
+export const hasPatternKey = (
+  marker: string,
+  entry: Extract<
+    ESTree.ObjectPattern["properties"][number],
+    { type: "Property" }
+  >,
+) =>
+  (entry.key.type === "Identifier" && entry.key.name === marker) ||
+  (entry.key.type === "Literal" && entry.key.value === marker);
+
+export const hasWildcardPattern = (
+  pattern: Parameters<typeof readSelectedNames>[0],
+  marker: string,
+): boolean => {
+  if (pattern?.type === "AssignmentPattern")
+    return hasWildcardPattern(pattern.left, marker);
+
+  if (pattern?.type !== "ObjectPattern") return true;
+
+  const member = pattern.properties
+    .filter(isPatternProperty)
+    .find(hasPatternKey.bind(undefined, marker));
+
+  if (!member) return true;
+
+  if (member.value.type !== "ObjectPattern") return true;
+
+  return member.value.properties.some(isRestElement);
+};
+
+export const readTrackedHandlers = (
+  file: null | string,
+  reads: readonly string[],
+  marker: "failed" | "pending",
+): string[] => {
+  if (!file || !reads.includes(marker)) return [];
+
+  const source = readFileSync(file, "utf8");
+
+  const ast = parseAst(
+    source,
+    { lang: /[jt]sx$/.test(file) ? "tsx" : "ts" },
+    file,
+  );
+
+  const exported = ast.body.find(isDefaultExport);
+
+  if (!exported) return ["*"];
+
+  const pattern = exported.declaration.params[0];
+
+  if (
+    !pattern ||
+    pattern.type === "RestElement" ||
+    pattern.type === "TSParameterProperty"
+  )
+    return ["*"];
+
+  if (hasWildcardPattern(pattern, marker)) return ["*"];
+
+  const selected = readSelectedNames(pattern, marker);
+
+  return selected.length ? selected : ["*"];
+};
+
+export const handlerTrackingOf = (
+  features: ReturnType<typeof featuresOf>,
+): HandlerTracking => ({
+  failed: [
+    ...readTrackedHandlers(
+      features.render.file,
+      features.render.reads,
+      "failed",
+    ),
+    ...readTrackedHandlers(
+      features.shortcuts.file,
+      features.shortcuts.reads,
+      "failed",
+    ),
+  ],
+  pending: [
+    ...readTrackedHandlers(
+      features.render.file,
+      features.render.reads,
+      "pending",
+    ),
+    ...readTrackedHandlers(
+      features.shortcuts.file,
+      features.shortcuts.reads,
+      "pending",
+    ),
+  ],
+});
+
+export const handlerMode = (
+  charted: boolean,
+  tracking: HandlerTracking | undefined,
+  name: string,
+): HandlerMode => {
+  if (charted) return "guard";
+
+  if (!tracking) return "full";
+
+  if (tracking.failed.includes("*") || tracking.failed.includes(name))
+    return "full";
+
+  if (tracking.pending.includes("*") || tracking.pending.includes(name))
+    return "pending";
+
+  return "guard";
+};
+
+export const handlerModeOf = (
+  charted: boolean,
+  tracking: HandlerTracking | undefined,
+  [name]: [string, string],
+): HandlerMode => handlerMode(charted, tracking, name);
+
+export const handlerRuntimeImport = (
+  modes: ReadonlySet<HandlerMode>,
+  handlersRuntime: string,
+  guardRuntime: string,
+) => {
+  const specifiers: string[] = [];
+
+  if (modes.has("guard")) specifiers.push("guard as guardFrameworkHandler");
+
+  if (modes.has("full")) specifiers.push("useHandler as useFrameworkHandler");
+
+  if (modes.has("pending"))
+    specifiers.push("usePendingHandler as useFrameworkPendingHandler");
+
+  const target = modes.has("full") ? handlersRuntime : guardRuntime;
+
+  return `import { ${specifiers.join(", ")} } from ${JSON.stringify(target)};`;
+};
+
 /**
  * Gives a handlers file, where it is, the function its folder's render calls: each handler factory,
  * called with the current render's values.
@@ -2845,6 +3024,7 @@ export function enhanceHandlers(
   file: string,
   source = code,
   folder?: string,
+  tracking?: HandlerTracking,
 ) {
   const operations = operationsOf(source, file, "every");
   const names = operations?.names ?? [];
@@ -2861,10 +3041,23 @@ export function enhanceHandlers(
       : path.dirname(file);
 
   const charted = Boolean(findLayer(directory, "state"));
-  const runtime = path.resolve(import.meta.dirname, "../runtime/handlers.ts");
+
+  const handlersRuntime = path.resolve(
+    import.meta.dirname,
+    "../runtime/handlers.ts",
+  );
+
+  const guardRuntime = path.resolve(
+    import.meta.dirname,
+    "../runtime/handler-guard.ts",
+  );
+
+  const modes = new Set(
+    bindings.map(handlerModeOf.bind(undefined, charted, tracking)),
+  );
 
   edits.append(
-    `\nimport { useHandler as useFrameworkHandler } from ${JSON.stringify(runtime)};\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given, shownFailures = []) {\n${bindings.map(prepareHandler.bind(undefined, source, file, charted, folder)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} }, failed: { ${bindings.map(failedEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
+    `\n${handlerRuntimeImport(modes, handlersRuntime, guardRuntime)}\n${names.map(importAsync.bind(undefined, operations?.file ?? "")).join("\n")}\nexport function useCreateHandlers(given, shownFailures = []) {\n${bindings.map(prepareHandler.bind(undefined, source, file, charted, folder, tracking)).join("\n")}\n  return { handlers: { ${bindings.map(handlerEntry).join(", ")} }, pending: { ${bindings.map(pendingEntry).join(", ")} }, failed: { ${bindings.map(failedEntry).join(", ")} } };\n}\nexport const createHandlers = useCreateHandlers;\n`,
   );
 
   return {
@@ -3524,6 +3717,17 @@ export default function framework(userOptions: UserOptions) {
 
       if (generated) this.environment.moduleGraph.invalidateModule(generated);
 
+      if (
+        findLayer(dir, "render") === file ||
+        findLayer(dir, "shortcuts") === file
+      ) {
+        const handlers = this.environment.moduleGraph.getModuleById(
+          findLayer(dir, "handlers") ?? "",
+        );
+
+        if (handlers) this.environment.moduleGraph.invalidateModule(handlers);
+      }
+
       // A read's file or a flow's: the answer the query cache keeps was read with the code the edit
       // replaces, the folder's `read` part and its render still hold that code, and a flow's machine is
       // built once per mount, so the page loads again rather than keep them stale.
@@ -3666,11 +3870,17 @@ export default function framework(userOptions: UserOptions) {
         if (features.handlers.file === file) {
           if (features.async.file) this.addWatchFile(features.async.file);
 
+          if (features.render.file) this.addWatchFile(features.render.file);
+
+          if (features.shortcuts.file)
+            this.addWatchFile(features.shortcuts.file);
+
           return enhanceHandlers(
             code,
             file,
             readFileSync(file, "utf8"),
             componentPath(options.root, layerOwner),
+            handlerTrackingOf(features),
           );
         }
 
@@ -3886,16 +4096,45 @@ export {
   readStyleScope,
 };
 
+export const formatHandlerBinding = (
+  mode: HandlerMode,
+  name: string,
+  local: string,
+  inline: string,
+  folderLit: string,
+) => {
+  if (mode === "full")
+    return [
+      `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), false, ${inline}, ${folderLit}, ${JSON.stringify(name)});`,
+    ];
+
+  if (mode === "pending")
+    return [
+      `  const [handler_${name}, pending_${name}] = useFrameworkPendingHandler(${local}(injected_${name}), ${folderLit}, ${JSON.stringify(name)});`,
+      `  const failed_${name} = null;`,
+    ];
+
+  return [
+    `  const handler_${name} = guardFrameworkHandler.bind(undefined, ${folderLit}, ${inline}, ${JSON.stringify(`handlers.${name}`)}, ${local}(injected_${name}));`,
+    `  const pending_${name} = false;`,
+    `  const failed_${name} = null;`,
+  ];
+};
+
 export const prepareHandler = (
   code: string,
   file: string,
   charted: boolean,
   folder: string | undefined,
+  tracking: HandlerTracking | undefined,
   [name, local]: [string, string],
 ) => {
   const operations = operationsOf(code, file, { name })?.names ?? [];
   const inline = `inline_${name}`;
-  const folderArg = folder ? `, ${JSON.stringify(folder)}` : "";
+  const folderLit = folder ? JSON.stringify(folder) : "undefined";
+  const folderArg = folder ? `, ${folderLit}` : "";
+  const mode = handlerMode(charted, tracking, name);
+  const binding = formatHandlerBinding(mode, name, local, inline, folderLit);
 
   return [
     `  const ${inline} = shownFailures.includes("*") || shownFailures.includes(${JSON.stringify(name)});`,
@@ -3903,7 +4142,7 @@ export const prepareHandler = (
       prepareHandlerOperation.bind(undefined, name, inline, folderArg),
     ),
     `  const injected_${name} = { ...given${operations.length ? `, async: { ${operations.map(handlerOperationEntry.bind(undefined, name)).join(", ")} }` : ""} };`,
-    `  const [handler_${name}, pending_${name}, failed_${name}] = useFrameworkHandler(${local}(injected_${name}), ${charted}, ${inline}, ${folder ? JSON.stringify(folder) : "undefined"}, ${JSON.stringify(name)});`,
+    ...binding,
   ].join("\n");
 };
 
@@ -4247,6 +4486,13 @@ export function inspectComponentModule(
     needsInterim(options.root, asyncFile, classification),
   );
 
+  const canInterim = Boolean(
+    !compile ||
+    interim ||
+    !classification?.isReached ||
+    ancestorsOf(options, directory).some(classification.isReached),
+  );
+
   const errorNeedsAcl = Boolean(
     isError &&
     bindings.aclFile &&
@@ -4257,6 +4503,7 @@ export function inspectComponentModule(
   const input = {
     ...bindings,
     aclFile: isError && !errorNeedsAcl ? null : bindings.aclFile,
+    canInterim,
     children: isError ? [] : childrenOf(options, render),
     compile,
     error,

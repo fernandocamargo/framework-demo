@@ -33,6 +33,13 @@ export type ImportBindings = {
 
 export type Alias = (name: string) => string;
 
+export type HandlerMode = "full" | "guard" | "pending";
+
+export type HandlerTracking = {
+  failed: readonly string[];
+  pending: readonly string[];
+};
+
 export type Translations = ReturnType<typeof listTranslations>;
 
 export type LayerInputs = {
@@ -65,6 +72,7 @@ export type ComponentInputs = {
   aclFile?: null | string;
   /** The folder's async file, whose read `Folder` waits for before the render runs. */
   asyncFile?: null | string;
+  canInterim?: boolean;
   children: Child[];
   className: string;
   compile?: boolean;
@@ -93,6 +101,7 @@ export type ComponentInputs = {
 export type BoundaryInputs = Pick<
   ComponentInputs,
   | "aclFile"
+  | "canInterim"
   | "children"
   | "className"
   | "compile"
@@ -376,6 +385,7 @@ export type Classification = Partial<
   describeRead?: (
     file: string,
   ) => undefined | { interim: boolean; live: boolean };
+  isReached?: (directory: string) => boolean;
 };
 
 export type TransformedOptions = { cwd: string; root: string; runtime: string };

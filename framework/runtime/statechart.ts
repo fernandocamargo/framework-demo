@@ -340,12 +340,16 @@ export const collectEvents = (root: AnyStateNode): Flags => [
   ...new Set(listEvents(root)),
 ];
 
+export const EMPTY_EVENTS: Readonly<Record<string, () => void>> = {};
+
 export const bindEvent = (actor: AnyActorRef, type: string) =>
   [type, actor.send.bind(actor, { type })] as const;
 
 /** Stable bound dispatchers for zero-payload chart events. */
 export const bindEvents = (names: Flags, actor: AnyActorRef) =>
-  Object.fromEntries(names.map(bindEvent.bind(undefined, actor)));
+  names.length
+    ? Object.fromEntries(names.map(bindEvent.bind(undefined, actor)))
+    : EMPTY_EVENTS;
 
 /** Where the tab keeps a flow: one entry per folder and version of its `state.ts`. */
 export const keyOf = (id: string, version: string) =>
@@ -436,12 +440,14 @@ export const build = <
     async: operations,
     context,
     description,
+    eventNames,
     flags: evaluated,
     id,
     invoke,
     persist,
     services,
     snapshot,
+    stateNames,
     states,
     version,
     view,
@@ -464,8 +470,8 @@ export const build = <
   const key = keyOf(id, version);
 
   return {
-    events: collectEvents(machine.root),
-    flags: collectFlags(machine.root),
+    events: eventNames ?? collectEvents(machine.root),
+    flags: stateNames ?? collectFlags(machine.root),
     key,
     latest,
     machine,
@@ -500,8 +506,12 @@ export const present = <Context>(
   send: actor.send,
 });
 
+export const EMPTY_BOOLEAN_FLAGS: Readonly<Record<string, boolean>> = {};
+
 export const selectFlags = (flags: Flags, snapshot: Snapshot) =>
-  Object.fromEntries(flags.map(flag.bind(undefined, snapshot)));
+  flags.length
+    ? Object.fromEntries(flags.map(flag.bind(undefined, snapshot)))
+    : EMPTY_BOOLEAN_FLAGS;
 
 export const selectContext = <Context, View = Context>(
   view: Chart<Context, unknown, unknown, View>["view"],
