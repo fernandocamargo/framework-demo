@@ -63,7 +63,7 @@ export default ({
       </nav>
       <Palette />
       <Session popoverId="account" />
-      <Activity only="busy" where={GLOBAL_ACTIVITY}>
+      <Activity delay={150} only="busy" where={GLOBAL_ACTIVITY}>
         {renderActivity}
       </Activity>
     </header>

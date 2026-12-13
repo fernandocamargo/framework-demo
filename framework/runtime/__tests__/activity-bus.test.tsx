@@ -239,3 +239,78 @@ test("Activity tracks exact count with custom predicate filters when only='count
 
   expect(view.getByRole("status").textContent).toBe("1");
 });
+
+test("Activity delay suppresses short flashes and clears immediately on settle", async () => {
+  vi.useFakeTimers();
+
+  try {
+    let renders = 0;
+
+    const renderBadge = ({ busy }: ActivitySnapshot) => {
+      renders += 1;
+
+      return <output>{busy ? "busy" : "idle"}</output>;
+    };
+
+    const view = render(
+      <Activity delay={150} only="busy" where={{ live: false }}>
+        {renderBadge}
+      </Activity>,
+    );
+
+    expect(view.getByRole("status").textContent).toBe("idle");
+    expect(renders).toBe(1);
+
+    await act(async () => {
+      emitActivity({
+        id: "fast-1",
+        kind: "request",
+        status: "pending",
+        text: "GET /fast",
+      });
+      vi.advanceTimersByTime(80);
+      emitActivity({
+        id: "fast-1",
+        kind: "request",
+        status: "settled",
+        text: "GET /fast → 200",
+      });
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(view.getByRole("status").textContent).toBe("idle");
+    expect(renders).toBe(1);
+
+    await act(async () => {
+      emitActivity({
+        id: "slow-1",
+        kind: "request",
+        status: "pending",
+        text: "GET /slow",
+      });
+    });
+
+    expect(view.getByRole("status").textContent).toBe("idle");
+
+    await act(async () => {
+      vi.advanceTimersByTime(150);
+    });
+
+    expect(view.getByRole("status").textContent).toBe("busy");
+    expect(renders).toBe(2);
+
+    await act(async () => {
+      emitActivity({
+        id: "slow-1",
+        kind: "request",
+        status: "settled",
+        text: "GET /slow → 200",
+      });
+    });
+
+    expect(view.getByRole("status").textContent).toBe("idle");
+    expect(renders).toBe(3);
+  } finally {
+    vi.useRealTimers();
+  }
+});

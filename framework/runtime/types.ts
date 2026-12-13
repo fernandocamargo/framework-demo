@@ -1255,6 +1255,7 @@ export type ActivitySnapshot = {
 
 export type ActivityViewProps = {
   readonly children: (state: ActivitySnapshot) => ReactNode;
+  readonly delay?: number;
   readonly only?: "busy" | "count";
   readonly where?: ActivityFilter;
 };
@@ -1267,6 +1268,7 @@ export type ActivityBusState = {
 
 export type ActivityHolder = {
   current: ActivitySnapshot;
+  timer?: ReturnType<typeof setTimeout>;
 };
 
 export type Failure = CustomEvent<FailureDetail>;
