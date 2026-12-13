@@ -1,0 +1,58 @@
+framework/plugin/pages.ts
+  h_c82b19fdcb9818 30-124,449,451-456,474-476
+framework/plugin/routes.ts
+  h_c82b19fdcb9818 11,418,488-512,519
+framework/plugin/virtual.test.ts
+  h_c82b19fdcb9818 193-204
+framework/runtime/__tests__/deferred.test.tsx
+  h_c82b19fdcb9818 1-98
+framework/runtime/activity.ts
+  h_c82b19fdcb9818 12-13,23,55
+framework/runtime/deferred.ts
+  h_c82b19fdcb9818 1-260
+framework/runtime/field-error.ts
+  h_c82b19fdcb9818 5,14
+framework/runtime/handlers.ts
+  h_c82b19fdcb9818 5,26,95
+framework/runtime/i18n.ts
+  h_c82b19fdcb9818 254-255,260
+framework/runtime/index.ts
+  h_c82b19fdcb9818 46
+framework/runtime/queries.ts
+  h_c82b19fdcb9818 3,31-33
+framework/runtime/skins.ts
+  h_c82b19fdcb9818 106-107,129,215
+framework/runtime/types.ts
+  h_c82b19fdcb9818 1384-1409
+framework/runtime/ui.ts
+  h_c82b19fdcb9818 14-17,27-28
+src/components/app/helpers/tools.ts
+  h_c82b19fdcb9818 1-3
+src/components/app/i18n.ts
+  h_c82b19fdcb9818 11,21
+src/components/app/i18n/pt-br.json
+  h_c82b19fdcb9818 3,16
+src/components/app/render.tsx
+  h_c82b19fdcb9818 3,12,20,29,82-97
+src/components/app/routes/products/routes/:id/routes/index/helpers/detail.ts
+  h_c82b19fdcb9818 12,14-15
+src/components/app/routes/report/components/rates/async.ts
+  h_c82b19fdcb9818 2,13
+src/components/app/routes/report/components/rates/helpers/table.ts
+  h_c82b19fdcb9818 1-7
+src/components/app/routes/report/components/rates/render.tsx
+  h_c82b19fdcb9818 12
+vite.config.ts
+  h_c82b19fdcb9818 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1d36d464f5bbf83c25073654a0dba96ae64d096b",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
