@@ -44,7 +44,7 @@ export default ({
     )}
     <hgroup>
       <h3 itemProp="name">
-        <Link to={{ pathname: href, search: query }} viewTransition>
+        <Link to={{ pathname: href, search: query }} preventScrollReset>
           {title}
         </Link>
       </h3>
@@ -95,7 +95,10 @@ export default ({
     </div>
     <div>
       {allowed && (
-        <Link to={{ pathname: `${href}/edit`, search: query }} viewTransition>
+        <Link
+          to={{ pathname: `${href}/edit`, search: query }}
+          preventScrollReset
+        >
           {edit}
         </Link>
       )}

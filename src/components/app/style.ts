@@ -93,13 +93,13 @@ export default () => css`
     pointer-events: none;
   }
   ::view-transition-group(root) {
-    animation-duration: 480ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation: none;
   }
-  ::view-transition-old(root),
+  ::view-transition-old(root) {
+    display: none;
+  }
   ::view-transition-new(root) {
-    animation-duration: 480ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation: none;
   }
   ::view-transition-group(page) {
     animation: none;
@@ -184,19 +184,10 @@ export default () => css`
   ::view-transition-new(specimen-picture) {
     animation: gallery-fade-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  :active-view-transition-type(gallery-next),
-  :active-view-transition-type(gallery-prev) {
-    &::view-transition-group(root),
-    &::view-transition-old(root),
-    &::view-transition-new(root),
-    &::view-transition-old(title-block),
-    &::view-transition-new(title-block),
-    &::view-transition-old(foot),
-    &::view-transition-new(foot),
-    &::view-transition-old(tabs),
-    &::view-transition-new(tabs) {
-      animation-duration: 0s;
-    }
+  /* Keep the document live during gallery swaps so only the specimen picture transitions. */
+  :root:active-view-transition-type(gallery-next),
+  :root:active-view-transition-type(gallery-prev) {
+    view-transition-name: none;
   }
   :active-view-transition-type(gallery-next) {
     &::view-transition-old(specimen-picture) {

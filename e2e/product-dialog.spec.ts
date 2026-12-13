@@ -219,6 +219,25 @@ export const serveGalleryProduct = (route: Route) => {
   });
 };
 
+export const readOutsideGalleryTransitions = (): string[] => {
+  const outside: string[] = [];
+
+  for (const animation of document.getAnimations()) {
+    const effect: (AnimationEffect & { pseudoElement?: null | string }) | null =
+      animation.effect;
+
+    const pseudo = effect?.pseudoElement ?? "";
+
+    if (
+      pseudo.startsWith("::view-transition") &&
+      !pseudo.includes("(specimen-picture)")
+    )
+      outside.push(pseudo);
+  }
+
+  return outside;
+};
+
 export const checkGallery = async ({ page }: { page: Page }) => {
   await page.route(/\/api\/products\/1(?:\?|$)/, serveGalleryProduct);
   await page.goto("/products/1");
@@ -229,6 +248,7 @@ export const checkGallery = async ({ page }: { page: Page }) => {
   ).toBeVisible();
   await expect(dialog.locator("figcaption output")).toHaveText("1 / 3");
   await dialog.getByRole("button", { name: "Next picture" }).click();
+  expect(await page.evaluate(readOutsideGalleryTransitions)).toEqual([]);
   await expect(
     dialog.getByRole("img", { name: "Lamp A, picture 2" }),
   ).toBeVisible();

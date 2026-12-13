@@ -52,6 +52,12 @@ export default () => css`
   :root:active-view-transition & > .react-aria-Modal {
     transition: none;
   }
+  :root:active-view-transition-type(gallery-next) &,
+  :root:active-view-transition-type(gallery-prev) &,
+  :root:active-view-transition-type(gallery-next) & > .react-aria-Modal,
+  :root:active-view-transition-type(gallery-prev) & > .react-aria-Modal {
+    view-transition-name: none;
+  }
   .react-aria-Dialog {
     position: relative;
     min-inline-size: 0;

@@ -135,6 +135,16 @@ export default () => css`
   &:has(~ [class~="components/app/components/modal"]) > main {
     view-transition-name: none;
   }
+  :root:active-view-transition-type(gallery-next) &,
+  :root:active-view-transition-type(gallery-prev) & {
+    > header,
+    > header > nav,
+    > header > nav > a[aria-current="page"]::after,
+    > main,
+    > footer[popover] {
+      view-transition-name: none;
+    }
+  }
 
   /* The foot. */
   > footer[popover] {

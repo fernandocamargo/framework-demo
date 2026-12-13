@@ -26,7 +26,7 @@ export default ({
       <figure>
         <img alt="" itemProp="image" loading="lazy" src={thumbnail} />
       </figure>
-      <Link to={`/products/${id}`} viewTransition>
+      <Link to={`/products/${id}`}>
         <span itemProp="name">{title}</span>
       </Link>
     </span>
