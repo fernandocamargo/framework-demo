@@ -1,0 +1,26 @@
+src/components/app/components/modal/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 9-13,18-19,21-22,24-28,31,33-72
+src/components/app/components/modal/style/skins/default/index.ts
+  h_c82b19fdcb9818 3-4,12,14-15,19-20,22,29-30,37-38,40-41,44-49,69,72-73,98-100,110,125-126,144-145
+src/components/app/style.ts
+  h_c82b19fdcb9818 7-9,21-26,28-33,35-36,38-39,41-47,55-89,94-95,99-100,106,109,114-120,132-133,136-137,147-148,157-158,161,163-193,196-212,214-216,218
+src/components/app/style/skins/default/index.ts
+  h_c82b19fdcb9818 72-74,120-121,270-271,273-276,279,282-285,287-288
+src/components/root/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 64
+src/components/root/style/skins/dark/index.ts
+  h_c82b19fdcb9818 12
+src/components/root/style/skins/default/index.ts
+  h_c82b19fdcb9818 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cc3508f9e7dbfe7cf3b1c2fdc667298bae5e8ec8",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
