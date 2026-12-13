@@ -1,0 +1,71 @@
+eslint.config.mjs
+  s_a5dc7dec12f729::t_fa559f71851c86 256-257
+framework/plugin/providers.test.ts
+  s_a5dc7dec12f729::t_2f0dd4fd31b7dc 566-595
+framework/plugin/providers.ts
+  s_a5dc7dec12f729::t_c514d8091ea783 9,135-152,156,161-166,191-192,203
+framework/plugin/types.ts
+  s_a5dc7dec12f729::t_81b96a5c0bcb6c 76,102
+framework/runtime/__tests__/pipeline.test.tsx
+  s_a5dc7dec12f729::t_6c72ca51153cb6 14,17,21-22,950-1112
+framework/runtime/errors.ts
+  s_a5dc7dec12f729::t_64c48d15e2081a 9-11,21-24,155-256,279,299-327
+framework/typescript/layer-types.test.cjs
+  s_a5dc7dec12f729::t_8ddd7303c52769 977-1050
+framework/typescript/transform.cjs
+  s_a5dc7dec12f729::t_76b8fd83625469 45,253-255,392
+oxlint.config.ts
+  s_a5dc7dec12f729::t_c568f3f0ff00dc 49-50
+package-lock.json
+  s_2e1e73c861ea94::t_a6722088d5732d 19,32,4426-4459,4897-4987,5692-5698,7138-7151,7351-7359,11403-11438,11445-11462,11580-11585,13043-13049
+package.json
+  s_a5dc7dec12f729::t_a1777b6be3a31b 21,53,66
+src/clients/beacon/index.ts
+  s_a5dc7dec12f729::t_7935af4a96ee43 2,4-6,17-19,22,38-40
+src/clients/posthog/constants.ts
+  s_a5dc7dec12f729::t_1c23e5c5f13306 1
+src/clients/posthog/index.ts
+  s_a5dc7dec12f729::t_e8ac54aec64de0 1-98
+src/clients/posthog/types.ts
+  s_a5dc7dec12f729::t_11ad81228cacfd 1-9
+src/clients/sentry/index.ts
+  s_a5dc7dec12f729::t_77ed8b3ea6c23f 1-84
+src/clients/sentry/types.ts
+  s_a5dc7dec12f729::t_0c2635c8e68ea7 1-12
+src/components/root/failure.ts
+  s_a5dc7dec12f729::t_8e37149619a7b7 1-8
+src/env.d.ts
+  s_a5dc7dec12f729::t_189b2738c612ec 10-12,22-24
+src/environment.ts
+  s_a5dc7dec12f729::t_140d4344da88f9 9-11
+src/services/monitoring/helpers/format.ts
+  s_a5dc7dec12f729::t_fbe5627237c096 6-7
+src/services/monitoring/index.ts
+  s_a5dc7dec12f729::t_b6623ccea49265 2,4,6-18,20-25
+tools/oxlint/strictness.test.mjs
+  s_a5dc7dec12f729::t_04d3b2b28de612 122-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ac64fb143d442adf73ebedb6b3fe3d010c011c09",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_a5dc7dec12f729": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26cd7-4844-7700-a0ad-757eaa12559c",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
