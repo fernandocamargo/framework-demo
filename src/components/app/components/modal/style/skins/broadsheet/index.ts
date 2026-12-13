@@ -23,6 +23,7 @@ export default () => css`
   }
   > .react-aria-Modal {
     inline-size: min(48rem, 100%);
+    min-block-size: 10rem;
     max-block-size: calc(100dvh - clamp(64px, 14vh, 144px));
     overflow-y: auto;
     overscroll-behavior: contain;

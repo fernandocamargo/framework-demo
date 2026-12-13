@@ -1,11 +1,3 @@
-import { lazy, Suspense } from "react";
+import Detail from "@/components/app/routes/products/routes/:id/components/detail";
 
-import load from "./helpers/detail";
-
-export const Detail = lazy(load);
-
-export default () => (
-  <Suspense>
-    <Detail />
-  </Suspense>
-);
+export default () => <Detail />;

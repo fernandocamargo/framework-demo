@@ -118,8 +118,8 @@ export default () => css`
     clip-path: inset(0);
     animation: hatch-drift 1300ms linear infinite;
     transition:
-      opacity var(--touch) linear 220ms,
-      clip-path var(--sheet-in) var(--ease-arrive) 220ms;
+      opacity var(--touch) linear 120ms,
+      clip-path var(--sheet-in) var(--ease-arrive) 120ms;
   }
 
   /* The sheet. */
