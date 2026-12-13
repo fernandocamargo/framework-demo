@@ -1,6 +1,7 @@
 {
   "components/app/components/session/guest": "Conta",
   "components/app/components/session/failed": "Conta indisponível",
+  "components/app/components/session/loading": "Carregando conta…",
   "components/app/components/session/retry": "Tentar novamente",
   "components/app/components/session/signIn": "Entrar",
   "components/app/components/session/close": "Fechar conta",

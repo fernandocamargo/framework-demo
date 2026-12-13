@@ -15,6 +15,14 @@ export default () => css`
     background: var(--overlay);
     backdrop-filter: var(--scrim-filter, none);
     -webkit-backdrop-filter: var(--scrim-filter, none);
+    transition:
+      background-color 130ms var(--ease-arrive, ease-out),
+      backdrop-filter 130ms var(--ease-arrive, ease-out);
+  }
+  &[data-entering] {
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
   }
   > .react-aria-Modal {
     inline-size: min(36rem, 100%);
@@ -26,6 +34,21 @@ export default () => css`
     color: var(--text);
     box-shadow: var(--lift, none);
     padding: 0;
+    transform-origin: top center;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 150ms var(--ease-arrive, ease-out) 20ms,
+      translate 190ms var(--ease-arrive, ease-out) 20ms,
+      scale 190ms var(--ease-arrive, ease-out) 20ms,
+      box-shadow 190ms var(--ease-arrive, ease-out) 20ms;
+  }
+  &[data-entering] > .react-aria-Modal {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.975;
+    box-shadow: 0 0 0 var(--shadow-ink, transparent);
   }
   h2 {
     margin: 0;

@@ -8,7 +8,7 @@ export const Panel = lazy(load);
 
 export default ({
   className,
-  i18n: { close: closeLabel, guest, signIn: signInLabel },
+  i18n: { close: closeLabel, guest, loading, signIn: signInLabel },
   image,
   name,
   popoverId,
@@ -42,7 +42,19 @@ export default ({
           </button>
         </header>
       )}
-      <PopoverBody popoverId={popoverId}>
+      <PopoverBody
+        fallback={
+          <div aria-busy="true">
+            <output>{loading}</output>
+            <ul aria-hidden="true">
+              <li />
+              <li />
+              <li />
+            </ul>
+          </div>
+        }
+        popoverId={popoverId}
+      >
         <Panel
           image={image}
           name={name}

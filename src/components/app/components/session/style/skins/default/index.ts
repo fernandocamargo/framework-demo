@@ -115,6 +115,12 @@ export default () => css`
       color: var(--sheet);
     }
   }
+  [popover] > div[aria-busy="true"] > output {
+    display: block;
+    padding: 12px 16px;
+    color: var(--dim);
+    font-size: var(--type-caption);
+  }
   @media (width < 48rem) {
     > button {
       max-inline-size: 11rem;

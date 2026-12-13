@@ -20,7 +20,7 @@ export default ({
     <Disclosure className={className}>
       {render.bind(
         undefined,
-        { faults, label: toggle({ faults }), loading, title },
+        { className, faults, label: toggle({ faults }), loading, title },
         Panel,
       )}
     </Disclosure>

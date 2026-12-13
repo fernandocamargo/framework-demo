@@ -9,7 +9,7 @@ import type { Launcher } from "@/components/app/components/lab/types";
 import { find } from "@/helpers/portal";
 
 export const render = (
-  { faults, label, loading, title }: Launcher,
+  { className, faults, label, loading, title }: Launcher,
   Panel: ComponentType<Props>,
   { isExpanded, state }: DisclosureRenderProps,
 ) =>
@@ -29,7 +29,33 @@ export const render = (
         createPortal(
           createElement(
             Suspense,
-            { fallback: createElement("output", null, loading) },
+            {
+              fallback: createElement(
+                "div",
+                {
+                  "aria-busy": "true",
+                  className,
+                  "data-loading": "",
+                },
+                createElement(
+                  "header",
+                  { "data-slot": "loading-head" },
+                  createElement("h2", { "data-slot": "loading-title" }, title),
+                  createElement(
+                    "output",
+                    { "data-slot": "loading-status" },
+                    loading,
+                  ),
+                ),
+                createElement(
+                  "ul",
+                  { "aria-hidden": "true" },
+                  createElement("li"),
+                  createElement("li"),
+                  createElement("li"),
+                ),
+              ),
+            },
             createElement(Panel, { disclosure: state }),
           ),
           find() ?? document.body,

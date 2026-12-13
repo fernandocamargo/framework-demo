@@ -1275,6 +1275,14 @@ export type ActivityHolder = {
   timer?: ReturnType<typeof setTimeout>;
 };
 
+export type PopoverCloseToken = {
+  cancelled: boolean;
+};
+
+export type PopoverLifecycleState = {
+  cancel?: () => void;
+};
+
 export type Failure = CustomEvent<FailureDetail>;
 
 export interface Failures {

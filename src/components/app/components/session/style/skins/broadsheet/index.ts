@@ -73,4 +73,20 @@ export default () => css`
       color: var(--text);
     }
   }
+  [popover] > div[aria-busy="true"] > output {
+    display: block;
+    color: var(--muted);
+    font-size: var(--type-small);
+    font-style: italic;
+  }
+  [popover] > div[aria-busy="true"] > ul[aria-hidden="true"] {
+    display: grid;
+    gap: 10px;
+    margin-block-start: 12px;
+    > li {
+      block-size: 32px;
+      border: 1px solid var(--interim-border);
+      background: var(--interim-fill);
+    }
+  }
 `;

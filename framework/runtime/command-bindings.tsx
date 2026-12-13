@@ -14,7 +14,7 @@ import {
 } from "@tanstack/react-hotkeys";
 import type { CSSProperties, Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 
 import { markResource, report } from "./errors";
 import { Isolate } from "./isolate";
@@ -135,19 +135,25 @@ export const Hint = ({ hotkey }: Required<Pick<Props, "hotkey">>) => {
   });
 };
 
-export const WAIT_STYLE: CSSProperties = Object.freeze({
-  blockSize: "1px",
-  clipPath: "inset(50%)",
-  inlineSize: "1px",
-  overflow: "hidden",
-  position: "fixed",
-  whiteSpace: "nowrap",
+export const WAIT_HEADER_STYLE: CSSProperties = Object.freeze({
+  borderBlockEnd: "1px solid var(--line, var(--border-strong, currentColor))",
+  padding: "14px 16px",
+});
+
+export const WAIT_LABEL_STYLE: CSSProperties = Object.freeze({
+  color: "var(--dim, var(--muted, inherit))",
+  display: "block",
+  fontSize: "var(--type-caption, 12px)",
+  fontWeight: 600,
 });
 
 export const Wait = ({
+  className,
+  getContainer,
   label,
   onClose,
-}: Pick<CommandViewProps, "onClose"> & Pick<Props, "label">) => {
+}: Pick<CommandViewProps, "onClose"> &
+  Pick<Props, "className" | "getContainer" | "label">) => {
   // Cancel loading before an underlying React Aria overlay handles Escape.
   useHotkey("Escape", onClose, {
     ...OPTIONS,
@@ -155,7 +161,25 @@ export const Wait = ({
     stopPropagation: true,
   });
 
-  return <output style={WAIT_STYLE}>{label}…</output>;
+  const overlay = (
+    <div className={`${className} react-aria-ModalOverlay`} data-loading="">
+      <div aria-busy="true" className="react-aria-Modal">
+        <header style={WAIT_HEADER_STYLE}>
+          <output style={WAIT_LABEL_STYLE}>{label}…</output>
+        </header>
+        <ul aria-hidden="true">
+          <li />
+          <li />
+          <li />
+        </ul>
+      </div>
+    </div>
+  );
+
+  const container =
+    typeof document === "undefined" ? null : (getContainer() ?? document.body);
+
+  return container ? createPortal(overlay, container) : overlay;
 };
 
 export const reportPanelError = (
@@ -215,7 +239,16 @@ export const Show = ({
         >
           <HotkeysProvider scope={scope} exclusive={EXCLUSIVE}>
             <Context value={scope}>
-              <Suspense fallback={<Wait label={label} onClose={onClose} />}>
+              <Suspense
+                fallback={
+                  <Wait
+                    className={className}
+                    getContainer={getContainer}
+                    label={label}
+                    onClose={onClose}
+                  />
+                }
+              >
                 <Panel
                   className={className}
                   getContainer={getContainer}

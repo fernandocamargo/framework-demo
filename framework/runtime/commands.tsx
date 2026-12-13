@@ -18,10 +18,12 @@ export const importBindings = () =>
     markResource.bind(undefined, "framework/commands", "bindings"),
   );
 
+export const BINDINGS_KEY = ["framework", "load", "command-bindings"] as const;
+
 export const load = () =>
   queries.fetchQuery({
     queryFn: importBindings,
-    queryKey: ["framework", "load", "command-bindings"],
+    queryKey: BINDINGS_KEY,
     retry: false,
     staleTime: Infinity,
   });
@@ -36,11 +38,19 @@ export const Bindings = lazy(load);
 export const Hint = lazy(loadHint);
 
 export const show = (
+  setOpening: Dispatch<SetStateAction<boolean>>,
   setOrigin: Dispatch<SetStateAction<null | Origin>>,
   { open }: Awaited<ReturnType<typeof load>>,
-) => open(setOrigin);
+) => {
+  setOpening(false);
+  open(setOrigin);
+};
 
-export const reportOpenError = (cause: unknown) => {
+export const reportOpenError = (
+  setOpening: Dispatch<SetStateAction<boolean>>,
+  cause: unknown,
+) => {
+  setOpening(false);
   report(cause, {
     folder: "framework/commands",
     handled: true,
@@ -64,21 +74,40 @@ export const reportResourceError = (
   });
 };
 
-export const open = (setOrigin: Dispatch<SetStateAction<null | Origin>>) => {
-  void load().then(show.bind(undefined, setOrigin), reportOpenError);
+export const open = (
+  setOpening: Dispatch<SetStateAction<boolean>>,
+  setOrigin: Dispatch<SetStateAction<null | Origin>>,
+) => {
+  const cached =
+    queries.getQueryData<Awaited<ReturnType<typeof load>>>(BINDINGS_KEY);
+
+  if (cached) {
+    cached.open(setOrigin);
+
+    return;
+  }
+
+  setOpening(true);
+  void load().then(
+    show.bind(undefined, setOpening, setOrigin),
+    reportOpenError.bind(undefined, setOpening),
+  );
 };
 
 export const Show = (props: Props) => {
   const { className, hotkey, label } = props;
+  const [opening, setOpening] = useState(false);
   const [origin, setOrigin] = useState<null | Origin>(null);
   const scope = useId();
   const description = useId();
-  const onOpen = open.bind(undefined, setOrigin);
+  const onOpen = open.bind(undefined, setOpening, setOrigin);
 
   return (
     <>
       <button
+        aria-busy={opening || undefined}
         className={`${className} react-aria-Button`}
+        data-pending={opening || undefined}
         aria-describedby={hotkey ? description : undefined}
         onClick={onOpen}
         type="button"

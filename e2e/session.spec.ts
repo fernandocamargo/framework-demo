@@ -212,6 +212,16 @@ export const verifyEmptyForm = async ({ page }: { page: Page }) => {
   ).toHaveAccessibleDescription("Enter your username.");
   await choose(page, "pt-BR", "default");
   await open(page);
+  // Closing the popover unmounts the form so stale validation errors do not persist.
+  await expect(
+    page
+      .getByRole("form", { name: "Entre na sua conta" })
+      .locator("label + span[id]"),
+  ).toHaveCount(0);
+  await page
+    .getByRole("form", { name: "Entre na sua conta" })
+    .getByRole("button", { exact: true, name: "Entrar" })
+    .click();
   await expect(
     page.getByText(/^(Informe seu nome de usuário\.|Informe sua senha\.)$/),
   ).toHaveCount(2);
