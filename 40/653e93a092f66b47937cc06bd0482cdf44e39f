@@ -1,0 +1,37 @@
+e2e/session.spec.ts
+  s_2e1e73c861ea94::t_a2059177ca5871 215-224
+framework/runtime/__tests__/popover.test.tsx
+  s_5f726ccc278b8d::t_5f9cbe04041f61 1-9,16-54,74-200
+framework/runtime/command-bindings.tsx
+  s_5f726ccc278b8d::t_b95c590c15d7cd 17,138-147,151-152,155-156,164-182,242-251
+framework/runtime/popover.tsx
+  s_5f726ccc278b8d::t_5f58256214e887 6,14-15,19-85,88,96-118,122-123,127-134,138,141,144,146-147,152,160,164,166-172,174-185,190-194,206-208,211-213
+src/components/app/components/lab/helpers/content.ts
+  s_5f726ccc278b8d::t_227bd6345cd865 12,32-58
+src/components/app/components/lab/style.ts
+  s_5f726ccc278b8d::t_a0968eea3e586a 12-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "40653e93a092f66b47937cc06bd0482cdf44e39f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_5f726ccc278b8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26fdd-0535-7b72-83b8-7c591fc5ea45",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
