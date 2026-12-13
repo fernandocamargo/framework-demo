@@ -29,16 +29,33 @@ export default () => css`
   &:is(:hover, :focus-within)::after {
     background: var(--paper-2);
   }
-  > img,
-  &:not(:has(> img))::before {
+  > figure,
+  &:not(:has(> figure))::before {
     grid-area: picture;
-    inline-size: 40px;
-    block-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    inline-size: 48px;
+    block-size: 48px;
+    margin: 0;
+    padding: 2px;
     border: 1px solid var(--pencil);
-    background: var(--sheet);
-    object-fit: contain;
+    background: var(--plate);
+    transition: border-color var(--touch) linear;
   }
-  &:not(:has(> img))::before {
+  &:is(:hover, :focus-within) > figure {
+    border-color: var(--line);
+  }
+  > figure > img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  &:not(:has(> figure))::before {
     content: "";
   }
   hgroup {

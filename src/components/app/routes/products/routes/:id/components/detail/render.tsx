@@ -10,17 +10,32 @@ export default ({
   className,
   currency,
   description,
+  handlers: { next, previous, select },
   i18n: {
     close,
-    pictures: { label, picture },
+    pictures: {
+      counter,
+      label,
+      next: nextLabel,
+      picture,
+      previous: previousLabel,
+    },
     stock: describe,
   },
   images,
   price: { text, value },
+  state: {
+    context: { index },
+  },
   stock: { availability, count, level },
+  thumbnails,
   title,
-}) => (
-  <>
+}) => {
+  const total = images.length;
+  const active = total > 0 ? Math.min(index, total - 1) : 0;
+  const current = images[active];
+
+  return (
     <article
       className={className}
       itemType="https://schema.org/Product"
@@ -50,9 +65,42 @@ export default ({
           {close}
         </Button>
       </header>
-      {images.length > 0 && (
-        <Group aria-label={label} tabIndex={0}>
-          <ul>{images.map(render.bind(undefined, picture, title))}</ul>
+      {current && (
+        <Group aria-label={label}>
+          <figure>
+            <div>
+              <img
+                alt={picture({ index: active + 1, title })}
+                decoding="sync"
+                itemProp="image"
+                src={current}
+              />
+            </div>
+            {total > 1 && (
+              <figcaption>
+                <Button
+                  aria-label={previousLabel}
+                  onPress={previous}
+                  type="button"
+                >
+                  <span aria-hidden="true">←</span>
+                </Button>
+                <output aria-live="polite">
+                  {counter({ current: active + 1, total })}
+                </output>
+                <Button aria-label={nextLabel} onPress={next} type="button">
+                  <span aria-hidden="true">→</span>
+                </Button>
+              </figcaption>
+            )}
+          </figure>
+          {thumbnails.length > 0 && (
+            <ul>
+              {thumbnails.map(
+                render.bind(undefined, picture, title, active, select),
+              )}
+            </ul>
+          )}
         </Group>
       )}
       <p itemProp="offers" itemType="https://schema.org/Offer" itemScope>
@@ -68,5 +116,5 @@ export default ({
       <p itemProp="description">{description}</p>
       <Reviews />
     </article>
-  </>
-);
+  );
+};

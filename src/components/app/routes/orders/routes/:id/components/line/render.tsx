@@ -23,8 +23,10 @@ export default ({
       itemType="https://schema.org/Product"
       itemScope
     >
-      <img alt="" itemProp="image" loading="lazy" src={thumbnail} />
-      <Link to={`/products/${id}`}>
+      <figure>
+        <img alt="" itemProp="image" loading="lazy" src={thumbnail} />
+      </figure>
+      <Link to={`/products/${id}`} viewTransition>
         <span itemProp="name">{title}</span>
       </Link>
     </span>

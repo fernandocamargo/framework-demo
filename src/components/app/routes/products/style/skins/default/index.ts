@@ -10,7 +10,7 @@ export default () => css`
   > ul[aria-label] {
     display: grid;
     grid-template-columns:
-      40px minmax(0, 1fr) max-content max-content max-content
+      48px minmax(0, 1fr) max-content max-content max-content
       max-content;
     column-gap: 20px;
     margin: 0 calc(var(--gutter) * -1);
@@ -75,7 +75,7 @@ export default () => css`
   }
   @media (width < 48rem) {
     > ul[aria-label] {
-      grid-template-columns: 40px minmax(0, 1fr) max-content max-content;
+      grid-template-columns: 48px minmax(0, 1fr) max-content max-content;
       column-gap: 12px;
     }
     > nav[aria-label] > span:not([aria-disabled]) {

@@ -98,7 +98,4 @@ export default () => css`
       padding-inline: 16px;
     }
   }
-  &[aria-label] {
-    padding-inline: 24px;
-  }
 `;

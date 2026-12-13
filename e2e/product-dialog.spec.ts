@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page, Route } from "@playwright/test";
 
-import { reviews } from "../src/clients/dummyjson/fixtures.ts";
+import { catalogue, reviews } from "../src/clients/dummyjson/fixtures.ts";
 import { mockProducts, serveProduct } from "./fixtures/products.ts";
 import { saveSettings } from "./fixtures/stock.ts";
 
@@ -199,7 +199,60 @@ test(
 
 test("the dialog uses Brazilian Portuguese and the dark skin", checkSettings);
 
+export const serveGalleryProduct = (route: Route) => {
+  const { searchParams } = new URL(route.request().url());
+
+  if (searchParams.get("select") === "reviews") return serveProduct(route);
+
+  const first = catalogue[0];
+
+  return route.fulfill({
+    headers: { "access-control-allow-origin": "*" },
+    json: {
+      ...first,
+      images: [
+        "https://placehold.co/400x400?text=1",
+        "https://placehold.co/400x400?text=2",
+        "https://placehold.co/400x400?text=3",
+      ],
+    },
+  });
+};
+
+export const checkGallery = async ({ page }: { page: Page }) => {
+  await page.route(/\/api\/products\/1(?:\?|$)/, serveGalleryProduct);
+  await page.goto("/products/1");
+  const dialog = page.getByRole("dialog", { name: "Lamp A" });
+
+  await expect(
+    dialog.getByRole("img", { name: "Lamp A, picture 1" }),
+  ).toBeVisible();
+  await expect(dialog.locator("figcaption output")).toHaveText("1 / 3");
+  await dialog.getByRole("button", { name: "Next picture" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Lamp A, picture 2" }),
+  ).toBeVisible();
+  await expect(dialog.locator("figcaption output")).toHaveText("2 / 3");
+  await dialog.getByRole("button", { name: "Previous picture" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Lamp A, picture 1" }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Lamp A, picture 3" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Lamp A, picture 3" }),
+  ).toBeVisible();
+  await expect(dialog.locator("figcaption output")).toHaveText("3 / 3");
+  await expect(
+    dialog.getByRole("button", { name: "Lamp A, picture 3" }),
+  ).toHaveAttribute("aria-pressed", "true");
+};
+
 test(
   "Escape gives the focus back to the row after the page goes inert",
   checkFocusReturn,
+);
+
+test(
+  "a multi-picture product supports next, previous, and contact-strip selection",
+  checkGallery,
 );

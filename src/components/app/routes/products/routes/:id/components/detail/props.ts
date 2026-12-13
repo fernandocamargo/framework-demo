@@ -19,17 +19,22 @@ export default ({
     title,
   },
   intl: { formatNumber },
-}) => ({
-  brand,
-  category: format(category),
-  currency: CURRENCY,
-  description,
-  images: select(images, thumbnail),
-  price: { text: formatMoney(formatNumber, price), value: price },
-  stock: {
-    availability: AVAILABILITY[classify(stock)],
-    count: stock,
-    level: classify(stock),
-  },
-  title,
-});
+}) => {
+  const gallery = select(images, thumbnail);
+
+  return {
+    brand,
+    category: format(category),
+    currency: CURRENCY,
+    description,
+    images: gallery,
+    price: { text: formatMoney(formatNumber, price), value: price },
+    stock: {
+      availability: AVAILABILITY[classify(stock)],
+      count: stock,
+      level: classify(stock),
+    },
+    thumbnails: gallery.length > 1 ? gallery : [],
+    title,
+  };
+};

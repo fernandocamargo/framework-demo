@@ -31,18 +31,22 @@ export default ({
     itemScope
   >
     {thumbnail && (
-      <img
-        alt=""
-        height="56"
-        itemProp="image"
-        loading="lazy"
-        src={thumbnail}
-        width="56"
-      />
+      <figure>
+        <img
+          alt=""
+          height="56"
+          itemProp="image"
+          loading="lazy"
+          src={thumbnail}
+          width="56"
+        />
+      </figure>
     )}
     <hgroup>
       <h3 itemProp="name">
-        <Link to={{ pathname: href, search: query }}>{title}</Link>
+        <Link to={{ pathname: href, search: query }} viewTransition>
+          {title}
+        </Link>
       </h3>
       <p>
         {brand && (
@@ -91,7 +95,9 @@ export default ({
     </div>
     <div>
       {allowed && (
-        <Link to={{ pathname: `${href}/edit`, search: query }}>{edit}</Link>
+        <Link to={{ pathname: `${href}/edit`, search: query }} viewTransition>
+          {edit}
+        </Link>
       )}
       <DeleteLink id={id} query={query} title={title} />
     </div>

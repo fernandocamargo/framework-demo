@@ -14,7 +14,11 @@ export default ({
   region,
 }) => (
   <li className={className} itemType="https://schema.org/Order" itemScope>
-    <Link to={{ pathname: `/orders/${id}`, search: query }} preventScrollReset>
+    <Link
+      to={{ pathname: `/orders/${id}`, search: query }}
+      preventScrollReset
+      viewTransition
+    >
       <span itemProp="orderNumber">{number}</span>
     </Link>
     <span itemProp="customer" itemType="https://schema.org/Person" itemScope>

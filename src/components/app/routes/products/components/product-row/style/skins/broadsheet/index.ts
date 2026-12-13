@@ -4,12 +4,12 @@ export default () => css`
   & {
     display: grid;
   }
-  & > img,
-  &:not(:has(> img))::before {
+  & > figure,
+  &:not(:has(> figure))::before {
     grid-area: picture;
-    object-fit: cover;
+    margin: 0;
   }
-  &:not(:has(> img))::before {
+  &:not(:has(> figure))::before {
     content: "";
   }
   hgroup {
@@ -92,16 +92,30 @@ export default () => css`
       background 120ms var(--ease),
       color 120ms var(--ease);
   }
-  & > img,
-  &:not(:has(> img))::before {
+  & > figure,
+  &:not(:has(> figure))::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 4 / 3;
+    padding: 8px;
     border: 1px solid var(--text);
-    filter: grayscale(1) contrast(1.2);
+    background: var(--plate);
+    overflow: hidden;
+  }
+  & > figure > img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.18);
     mix-blend-mode: multiply;
   }
-  &:not(:has(> img))::before {
+  &:not(:has(> figure))::before {
     background: var(--placeholder);
   }
   hgroup {
