@@ -96,9 +96,9 @@ jobs:
         env:
           NODE_OPTIONS: --test-shard=${{ matrix.shard }}/4
 
-  # The stories as tests: one job for each engine and a third of the stories, so that one browser
-  # session holds a third of the story frames. With halves, a Chromium session still lost its
-  # browser.
+  # The stories as tests: one job for each engine and a quarter of the stories, so that one browser
+  # session holds a quarter of the story frames. With thirds, a Chromium session still lost its
+  # browser on the last story file as the catalogue grew.
   stories:
     needs: classify
     if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
@@ -106,7 +106,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit, firefox]
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
@@ -119,7 +119,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run stories
-      - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/3
+      - run: npx vitest run --project "storybook (${{ matrix.engine }})" --shard=${{ matrix.shard }}/4
         env:
           HOME: /root
 
