@@ -1,9 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import { Predicate } from "effect";
 import { useTransition } from "react";
 import type { TransitionStartFunction } from "react";
 
-import { toError } from "./errors";
+import { isThenable, toError } from "./errors";
 import { finish, guard, run } from "./handler-guard";
 import { queries } from "./queries";
 
@@ -24,7 +23,7 @@ export const start = <Parameters extends unknown[], Answer>(
 ) => {
   const answer = handler(...parameters);
 
-  if (Predicate.isPromiseLike(answer))
+  if (isThenable(answer))
     return transition(run.bind(undefined, undefined, false, undefined, answer));
 
   return answer;
@@ -93,9 +92,7 @@ export const execute = <Parameters extends unknown[], Answer>(
   try {
     const answer = handler(...parameters);
 
-    return Predicate.isPromiseLike(answer)
-      ? track(answer).catch(finish)
-      : answer;
+    return isThenable(answer) ? track(answer).catch(finish) : answer;
   } catch (cause) {
     return track(Promise.reject(cause)).catch(finish);
   }

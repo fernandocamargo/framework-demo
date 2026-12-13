@@ -1381,6 +1381,32 @@ export type RenderFolderOptions = {
   route?: string;
 };
 
+export type DeferredLoader<Props extends object = Record<never, never>> =
+  () => Promise<{ default: ComponentType<Props> }>;
+
+export type DeferredComponent<Props extends object = Record<never, never>> =
+  ComponentType<Props> & {
+    preload: () => Promise<ComponentType<Props>>;
+  };
+
+export type DeferredEntry<Props extends object = Record<never, never>> = {
+  has: () => boolean;
+  preload: () => Promise<ComponentType<Props>>;
+  read: () => ComponentType<Props> | null;
+  subscribe: (listener: () => void) => () => void;
+};
+
+export type DeferredPendingState = {
+  cancelFrame: () => void;
+  detach: () => void;
+  stopReads: () => void;
+};
+
+export type DeferredProps = {
+  fallback?: ReactNode;
+  load: DeferredLoader;
+};
+
 declare module "react" {
   interface InputHTMLAttributes<T> {
     field?: NativeField;

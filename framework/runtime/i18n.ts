@@ -251,11 +251,13 @@ export const hasLocaleReady = (
   previous: FlatSession,
 ) => action.type === REHYDRATE || readLocale(state) !== readLocale(previous);
 
+export const ignore = () => undefined;
+
 export const preloadMessages = (spec: MessagesSpec) => {
   const locale = readLocale(store.getState());
 
   if (locale && fileOf(spec, locale))
-    void queries.ensureQueryData(query(spec, locale));
+    void queries.ensureQueryData(query(spec, locale)).catch(ignore);
 };
 
 export const localeEvents = new globalThis.EventTarget();

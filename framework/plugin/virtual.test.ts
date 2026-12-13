@@ -190,7 +190,18 @@ export const verifyPages = () => {
   assert.ok(stock.includes(`href="/repository/${stockLoader.fileName}"`));
   assert.ok(!stock.includes(`href="/repository/${report.fileName}"`));
   assert.ok(!stock.includes('rel="preconnect"'));
-  assert.ok(!readHtml("index.html").includes('rel="preconnect"'));
+  const indexHtml = readHtml("index.html");
+  assert.ok(indexHtml.includes(`href="/repository/${report.fileName}"`));
+  assert.ok(
+    indexHtml.includes(
+      'rel="preconnect" crossorigin href="https://api.frankfurter.dev"',
+    ),
+  );
+  assert.ok(
+    indexHtml.includes(
+      'rel="preconnect" crossorigin href="https://countries.trevorblades.com"',
+    ),
+  );
   assert.ok(!html.includes("https://www.seismicportal.eu"));
 };
 

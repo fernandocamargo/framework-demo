@@ -8,6 +8,7 @@ import type { ScannedRoute } from "#framework/shared/types.ts";
 
 import { uses } from "./flag-routes.ts";
 import { writeDeclaration } from "./index.ts";
+import { readRedirect } from "./pages.ts";
 import { usesSearch } from "./search-routes.ts";
 import {
   demandsIn,
@@ -414,7 +415,7 @@ export const declare = (
       : []),
     ...plans.map(include.bind(undefined, types, runtime)),
     ...describe(plans),
-    ...declarePreload(preloadable),
+    ...declarePreload(plans, preloadable),
     "function createFrameworkRoutes(props) {",
     `  const routes = [{ element: createFrameworkElement(FrameworkView, props), children: [${plans
       .filter(isTop.bind(undefined, plans))
@@ -484,14 +485,38 @@ export const isPreloadable = (plans: Planned[], plan: Planned) =>
 export const printPreloadEntry = ({ index, route }: Planned) =>
   `[${JSON.stringify(route.name)}, ${JSON.stringify(route.folder)}, frameworkRoute${index}]`;
 
-export const declarePreload = (preloadable: Planned[]) =>
+export const matchesPreloadName = (name: string, { route }: Planned) =>
+  route.name === name;
+
+export const readRedirectPreload = (
+  preloadable: Planned[],
+  { render, route }: Planned,
+) => {
+  if (route.owner !== "components/app" || route.name !== "index") return [];
+
+  const targetName = readRedirect(render);
+
+  if (!targetName) return [];
+
+  const target = preloadable.find(
+    matchesPreloadName.bind(undefined, targetName),
+  );
+
+  return target
+    ? [
+        `["", ${JSON.stringify(target.route.folder)}, frameworkRoute${target.index}]`,
+      ]
+    : [];
+};
+
+export const declarePreload = (plans: Planned[], preloadable: Planned[]) =>
   preloadable.length
     ? [
         "const frameworkLoadedRoutes = new Map();",
         "function storeFrameworkRoute(folder, module) { frameworkLoadedRoutes.set(folder, module.default); }",
         "function ignoreFrameworkPreload() { return undefined; }",
         "function matchesFrameworkPreload(pathname, entry) { return matchFrameworkRoute(import.meta.env.BASE_URL, pathname, entry[0]); }",
-        `const frameworkPreloadRoutes = [${preloadable.map(printPreloadEntry).join(", ")}];`,
+        `const frameworkPreloadRoutes = [${[...preloadable.map(printPreloadEntry), ...plans.flatMap(readRedirectPreload.bind(undefined, preloadable))].join(", ")}];`,
         "function preloadFrameworkRoute() {",
         '  if (typeof window === "undefined") return Promise.resolve();',
         "  const matched = frameworkPreloadRoutes.find(matchesFrameworkPreload.bind(undefined, window.location.pathname));",

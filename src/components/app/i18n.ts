@@ -8,6 +8,7 @@ export default {
     title: "The page could not start.",
   },
 
+  lab: "Network lab",
   loading: "Loading Stockroom",
   more: "More",
   observatory: "Maps",
@@ -17,4 +18,5 @@ export default {
   skip: "Skip to main content",
   stock: "Stock",
   tools: "Tools",
+  tour: "Take the tour",
 };

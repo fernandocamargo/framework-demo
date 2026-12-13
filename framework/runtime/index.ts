@@ -43,7 +43,7 @@ export type { I18n, Intl, Message } from "./i18n-types";
 
 export { identify, queries } from "./queries";
 
-export { prepareRoute } from "./route";
+export { prepareRoute, readyRoute } from "./route";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";
 

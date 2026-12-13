@@ -1,8 +1,8 @@
-import { Predicate } from "effect";
 import type { ReactNode } from "react";
 import { createElement, isValidElement, useSyncExternalStore } from "react";
 import type { FieldPath, FieldValues } from "react-hook-form";
 
+import { isObject } from "./errors";
 import type { Field, FieldErrorChildren, FieldMessages } from "./types.ts";
 
 export const clear = () => undefined;
@@ -11,7 +11,7 @@ export const clear = () => undefined;
 export const isMessages = (
   messages: FieldMessages | ReactNode,
 ): messages is FieldMessages =>
-  Predicate.hasProperty(messages, "default") && !isValidElement(messages);
+  isObject(messages) && "default" in messages && !isValidElement(messages);
 
 export const select = (
   messages: FieldMessages | ReactNode,

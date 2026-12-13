@@ -27,6 +27,101 @@ export const isChunk = (
 export const isTop = ({ name, owner }: ScannedRoute) =>
   owner === "components/app" && !name.startsWith(":");
 
+export const readNavigateTarget = (node: typescript.Node): null | string => {
+  if (
+    (typescript.isJsxSelfClosingElement(node) ||
+      typescript.isJsxOpeningElement(node)) &&
+    node.tagName.getText() === "Navigate"
+  ) {
+    for (const property of node.attributes.properties) {
+      if (
+        typescript.isJsxAttribute(property) &&
+        property.name.getText() === "to" &&
+        property.initializer
+      ) {
+        if (typescript.isStringLiteral(property.initializer))
+          return property.initializer.text;
+
+        if (
+          typescript.isJsxExpression(property.initializer) &&
+          property.initializer.expression &&
+          (typescript.isStringLiteral(property.initializer.expression) ||
+            typescript.isNoSubstitutionTemplateLiteral(
+              property.initializer.expression,
+            ))
+        )
+          return property.initializer.expression.text;
+      }
+    }
+  }
+
+  for (const child of node.getChildren()) {
+    const found = readNavigateTarget(child);
+
+    if (found) return found;
+  }
+
+  return null;
+};
+
+export const readRedirect = (render: null | string): null | string => {
+  if (!render) return null;
+
+  const source = typescript.createSourceFile(
+    render,
+    readFileSync(render, "utf8"),
+    typescript.ScriptTarget.Latest,
+    true,
+    typescript.ScriptKind.TSX,
+  );
+
+  const target = readNavigateTarget(source);
+
+  if (!target) return null;
+
+  const trimmed = target.replace(/^\/+/u, "").replace(/\/+$/u, "");
+
+  return trimmed && !trimmed.includes("/") ? trimmed : null;
+};
+
+export const matchesRouteName = (
+  name: string,
+  plan: ReturnType<typeof describe>,
+) => plan.route.name === name;
+
+export const resolveTarget = (
+  plans: ReturnType<typeof describe>[],
+  plan: ReturnType<typeof describe>,
+) => {
+  const seen = new Set<string>([plan.route.name]);
+  const chain: ReturnType<typeof describe>[] = [plan];
+
+  while (true) {
+    const current = chain.at(-1);
+    const nextName = current ? readRedirect(current.render) : null;
+
+    if (!nextName || seen.has(nextName)) return chain;
+
+    const next = plans.find(matchesRouteName.bind(undefined, nextName));
+
+    if (!next) return chain;
+
+    seen.add(nextName);
+    chain.push(next);
+  }
+};
+
+export const readOwnReads = (
+  root: string,
+  chunks: Rolldown.OutputChunk[],
+  visited: Set<string>,
+  target: ReturnType<typeof describe>,
+) =>
+  chunks
+    .filter(isVisited.bind(undefined, visited))
+    .flatMap(readModules)
+    .filter(isOwnRead.bind(undefined, path.join(root, target.route.folder)));
+
 export const describe = (root: string, route: ScannedRoute) => ({
   render: folders.findLayer(path.join(root, route.folder), "render"),
   route,
@@ -351,11 +446,14 @@ export function emit(
   const own = URL.parse(base)?.origin ?? URL.parse(server.origin ?? "")?.origin;
 
   for (const plan of plans) {
+    const chain = resolveTarget(plans, plan);
     const visited = new Set<string>();
-    chunks
-      .filter(matches.bind(undefined, plan))
-      .map(readFileName)
-      .forEach(visit.bind(undefined, bundle, visited));
+
+    for (const target of chain)
+      chunks
+        .filter(matches.bind(undefined, target))
+        .map(readFileName)
+        .forEach(visit.bind(undefined, bundle, visited));
 
     const active = new Set([...entryVisited, ...visited]);
 
@@ -373,10 +471,9 @@ export function emit(
       )
       .forEach(visit.bind(undefined, bundle, visited));
 
-    const reads = chunks
-      .filter(isVisited.bind(undefined, visited))
-      .flatMap(readModules)
-      .filter(isOwnRead.bind(undefined, path.join(root, plan.route.folder)));
+    const reads = chain.flatMap(
+      readOwnReads.bind(undefined, root, chunks, visited),
+    );
 
     const clients = [
       ...new Set(reads.flatMap(collectRead.bind(undefined, root, services))),

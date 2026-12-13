@@ -1,5 +1,6 @@
 {
   "components/app/brand": "Stockroom",
+  "components/app/lab": "Laboratório de rede",
   "components/app/loading": "Carregando o Stockroom",
   "components/app/failed/message": "Verifique sua conexão e tente novamente.",
   "components/app/failed/retry": "Tentar de novo",
@@ -12,5 +13,6 @@
   "components/app/close": "Fechar ferramentas",
   "components/app/more": "Mais",
   "components/app/tools": "Ferramentas",
+  "components/app/tour": "Fazer o tour",
   "components/app/failed/title": "Não foi possível iniciar a página."
 }

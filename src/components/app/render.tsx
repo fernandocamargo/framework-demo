@@ -1,16 +1,15 @@
 import { NavLink } from "react-router";
 
-import { Activity } from "framework/ui";
+import { Activity, Deferred } from "framework/ui";
 
 import Flags from "./components/flags";
 import Keyboard from "./components/keyboard";
-import Lab from "./components/lab";
 import Palette from "./components/palette";
 import Session from "./components/session";
 import Settings from "./components/settings";
-import Tour from "./components/tour";
 import { GLOBAL_ACTIVITY, renderActivity } from "./helpers/indicator";
 import { dismiss } from "./helpers/popover";
+import { loadLab, loadTour } from "./helpers/tools";
 
 // The app-wide frame owns the navigation; route folders provide the main content.
 export default ({
@@ -18,6 +17,7 @@ export default ({
   i18n: {
     brand,
     close,
+    lab,
     more,
     observatory,
     orders,
@@ -26,6 +26,7 @@ export default ({
     skip,
     stock,
     tools,
+    tour,
   },
   routes: {
     navigation: { state },
@@ -78,8 +79,22 @@ export default ({
     >
       <Settings />
       <Flags />
-      <Lab />
-      <Tour />
+      <Deferred
+        fallback={
+          <button type="button" disabled>
+            {lab}
+          </button>
+        }
+        load={loadLab}
+      />
+      <Deferred
+        fallback={
+          <button type="button" disabled>
+            {tour}
+          </button>
+        }
+        load={loadTour}
+      />
       <Keyboard />
       <button popoverTarget="tools" popoverTargetAction="hide" type="button">
         {close}

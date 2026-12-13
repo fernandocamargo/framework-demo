@@ -11,14 +11,18 @@ export { default as Commands } from "./commands";
 
 export type { Command, CommandViewProps } from "./commands";
 
+export { default as Deferred, deferred } from "./deferred";
+
+export { default as PopoverBody } from "./popover";
+
 export const load = () => import("./dialog");
 
 export const DialogScope = lazy(load);
-
-export { default as PopoverBody } from "./popover";
 
 export { default as ShortcutScope } from "./shortcut-scope";
 
 export { default as ToastOutlet } from "./toasts";
 
 export { ViewTransition } from "./transition";
+
+export type { DeferredComponent, DeferredLoader, DeferredProps } from "./types";

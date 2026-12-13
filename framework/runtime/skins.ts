@@ -103,6 +103,8 @@ export const applySingleSkin = (
     installSkin(entry.path, entry.scope, target, loaded.module);
 };
 
+export const ignore = () => undefined;
+
 export const switchRegisteredSkin = (entry: RegisteredSkin) => {
   const { loaders, path, scope } = entry;
   const state = store.getState();
@@ -124,7 +126,7 @@ export const switchRegisteredSkin = (entry: RegisteredSkin) => {
 
   void queries
     .ensureQueryData(skinQuery(path, loaders, target))
-    .then(applySingleSkin.bind(undefined, entry, target));
+    .then(applySingleSkin.bind(undefined, entry, target), ignore);
 };
 
 export const resolveUpdatedSkin = (module: SkinModule) =>
@@ -210,6 +212,7 @@ export const dispatchSkinChange = () => {
 
   void Promise.all(pending).then(
     commitSkinBatch.bind(undefined, expected, snapshot),
+    ignore,
   );
 };
 

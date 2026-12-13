@@ -1,5 +1,6 @@
 import type {
   MutationCacheConfig,
+  Query,
   QueryFunctionContext,
   QueryKey,
   QueryMeta,
@@ -26,6 +27,9 @@ import type { Stream } from "./types.ts";
 export type { Stream } from "./types.ts";
 
 export { unsubscribe } from "./unsubscribe";
+
+export const blocksIdle = ({ meta, state: { data } }: Query) =>
+  meta?.frameworkLive !== true || data === undefined;
 
 /** Folder queries report their operation failures. The cache reports other background failures. */
 export const report = (

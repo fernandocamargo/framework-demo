@@ -1,4 +1,3 @@
-import type { Query } from "@tanstack/query-core";
 import {
   distinctUntilChanged,
   EMPTY,
@@ -10,19 +9,18 @@ import {
   switchMap,
 } from "rxjs";
 
-import { queries } from "./queries";
+import { isDeferredPending, subscribeDeferred } from "./deferred";
+import { blocksIdle, queries } from "./queries";
 import type { SnapshotRouter as Router } from "./types.ts";
 import { unsubscribe } from "./unsubscribe";
 
 export const isPending = ({ state }: { state: string }) => state !== "idle";
 
-export const blocksIdle = ({ meta, state: { data } }: Query) =>
-  meta?.frameworkLive !== true || data === undefined;
-
 /** Whether tracked asynchronous work is pending. */
 export const isBusy = (router?: Router): boolean =>
   queries.isFetching({ predicate: blocksIdle }) > 0 ||
   queries.isMutating() > 0 ||
+  isDeferredPending() ||
   Boolean(
     router &&
     (!router.state.initialized ||
@@ -54,6 +52,7 @@ export const whenIdle = (router?: Router): Promise<void> => {
     merge(
       fromEventPattern(reads.subscribe.bind(reads), unsubscribe),
       fromEventPattern(writes.subscribe.bind(writes), unsubscribe),
+      fromEventPattern(subscribeDeferred, unsubscribe),
       router
         ? fromEventPattern(router.subscribe.bind(router), unsubscribe)
         : EMPTY,
