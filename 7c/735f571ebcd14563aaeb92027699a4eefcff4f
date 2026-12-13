@@ -1,0 +1,21 @@
+src/components/app/routes/products/routes/:id/routes/index/i18n.ts
+  s_2e1e73c861ea94::t_4fc61a5f8e2074 1-4
+src/components/app/routes/products/routes/:id/routes/index/i18n/pt-br.json
+  s_2e1e73c861ea94::t_b00c531bdcc72b 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7c735f571ebcd14563aaeb92027699a4eefcff4f",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
