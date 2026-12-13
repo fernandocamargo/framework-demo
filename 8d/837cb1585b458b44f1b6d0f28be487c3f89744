@@ -1,0 +1,16 @@
+framework/runtime/deferred.ts
+  h_c82b19fdcb9818 116-117,119-125,128,131-132,137-145,149
+vite.config.ts
+  h_c82b19fdcb9818 194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8d837cb1585b458b44f1b6d0f28be487c3f89744",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
