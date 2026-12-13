@@ -1,0 +1,28 @@
+e2e/product-dialog.spec.ts
+  h_c82b19fdcb9818 222-240,251
+src/components/app/components/modal/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 55-60
+src/components/app/components/modal/style/skins/default/index.ts
+  h_c82b19fdcb9818 58-63
+src/components/app/routes/orders/components/ledger/components/order/render.tsx
+  h_c82b19fdcb9818 17
+src/components/app/routes/orders/routes/:id/components/line/render.tsx
+  h_c82b19fdcb9818 29
+src/components/app/routes/products/components/product-row/render.tsx
+  h_c82b19fdcb9818 47,98-101
+src/components/app/style.ts
+  h_c82b19fdcb9818 96-99,102,187-190
+src/components/app/style/skins/default/index.ts
+  h_c82b19fdcb9818 138-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "48e084bea6962863fbca6a53ebeed276ef32bfb8",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
