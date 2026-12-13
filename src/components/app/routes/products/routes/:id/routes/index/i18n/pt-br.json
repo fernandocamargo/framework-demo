@@ -1,0 +1,4 @@
+{
+  "components/app/routes/products/routes/:id/routes/index/close": "Fechar",
+  "components/app/routes/products/routes/:id/routes/index/loading": "Lendo o produto"
+}
