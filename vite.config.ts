@@ -191,6 +191,7 @@ export default defineConfig({
         extends: true,
         optimizeDeps: {
           entries: [".cache/framework/stories/**/*.stories.tsx"],
+          include: ["papaparse"],
         },
         plugins: [storybookTest({ configDir: "framework/storybook/config" })],
         test: {

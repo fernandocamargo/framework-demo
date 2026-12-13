@@ -113,28 +113,40 @@ export const subscribeReady = (
     state.detach = subscribe(onReady);
   };
 
+  const checkSecondFrame = () => {
+    state.cancelFrame = ignore;
+
+    if (hasActiveReads()) {
+      state.stopReads = queries.getQueryCache().subscribe(onCacheChange);
+
+      return;
+    }
+
+    start();
+  };
+
+  const checkFirstFrame = () => {
+    state.cancelFrame = ignore;
+
+    if (hasActiveReads()) {
+      state.stopReads = queries.getQueryCache().subscribe(onCacheChange);
+
+      return;
+    }
+
+    state.cancelFrame = scheduleAfterFrame(checkSecondFrame);
+  };
+
   const onCacheChange = () => {
     if (hasActiveReads()) return;
 
     state.stopReads();
     state.stopReads = ignore;
-    state.cancelFrame = scheduleAfterFrame(start);
-  };
-
-  const checkReads = () => {
-    state.cancelFrame = ignore;
-
-    if (!hasActiveReads()) {
-      start();
-
-      return;
-    }
-
-    state.stopReads = queries.getQueryCache().subscribe(onCacheChange);
+    state.cancelFrame = scheduleAfterFrame(checkFirstFrame);
   };
 
   beginPending(state);
-  state.cancelFrame = scheduleAfterFrame(checkReads);
+  state.cancelFrame = scheduleAfterFrame(checkFirstFrame);
 
   return cancelScheduled.bind(undefined, state);
 };
