@@ -36,8 +36,9 @@
             Roboto,
             sans-serif;
           -webkit-text-size-adjust: 100%;
-          /* A classic scrollbar keeps its room, so the page does not move when it grows. */
+          /* A classic scrollbar keeps its room, and clipping horizontal overflow prevents View Transitions from shifting sticky headers. */
           scrollbar-gutter: stable;
+          overflow-x: clip;
         }
 
         *,

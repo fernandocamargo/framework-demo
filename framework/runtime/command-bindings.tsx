@@ -12,7 +12,7 @@ import {
   useHotkeys,
   useHotkeysContext,
 } from "@tanstack/react-hotkeys";
-import type { Dispatch, ErrorInfo, SetStateAction } from "react";
+import type { CSSProperties, Dispatch, ErrorInfo, SetStateAction } from "react";
 import { lazy, Suspense } from "react";
 import { flushSync } from "react-dom";
 
@@ -135,6 +135,15 @@ export const Hint = ({ hotkey }: Required<Pick<Props, "hotkey">>) => {
   });
 };
 
+export const WAIT_STYLE: CSSProperties = Object.freeze({
+  blockSize: "1px",
+  clipPath: "inset(50%)",
+  inlineSize: "1px",
+  overflow: "hidden",
+  position: "fixed",
+  whiteSpace: "nowrap",
+});
+
 export const Wait = ({
   label,
   onClose,
@@ -146,7 +155,7 @@ export const Wait = ({
     stopPropagation: true,
   });
 
-  return <output>{label}…</output>;
+  return <output style={WAIT_STYLE}>{label}…</output>;
 };
 
 export const reportPanelError = (

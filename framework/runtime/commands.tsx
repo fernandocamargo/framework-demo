@@ -88,6 +88,7 @@ export const Show = (props: Props) => {
           <span aria-hidden="true" id={description}>
             <kbd
               style={{
+                boxSizing: "content-box",
                 display: "inline-block",
                 inlineSize: hotkey === "Mod+K" ? "6ch" : "1ch",
               }}

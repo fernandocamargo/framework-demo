@@ -705,6 +705,10 @@ export type CommandViewProps = {
   title: string;
 };
 
+export type CommandCache = {
+  commands: Command[];
+};
+
 export type CommandProps = {
   className: string;
   getContainer: () => HTMLElement | null;
