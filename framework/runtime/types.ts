@@ -1261,6 +1261,7 @@ export type ActivityViewProps = {
 
 export type ActivityBusState = {
   detachCache?: () => void;
+  queued: boolean;
   sequence: number;
 };
 

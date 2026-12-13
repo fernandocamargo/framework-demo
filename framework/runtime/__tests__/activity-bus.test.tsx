@@ -121,7 +121,7 @@ test("registerActivityListener scopes events to its folder and optional filter",
   }
 });
 
-test("Activity re-renders only on busy transitions when only='busy' and ignores non-matching activity", () => {
+test("Activity re-renders only on busy transitions when only='busy' and ignores non-matching activity", async () => {
   let renders = 0;
 
   const renderBadge = ({ busy, count }: ActivitySnapshot) => {
@@ -139,7 +139,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
   expect(view.getByRole("status").textContent).toBe("idle");
   expect(renders).toBe(1);
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "live-1",
       kind: "read",
@@ -152,7 +152,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
   expect(view.getByRole("status").textContent).toBe("idle");
   expect(renders).toBe(1);
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "req-1",
       kind: "request",
@@ -164,7 +164,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
   expect(view.getByRole("status").textContent).toBe("busy:1");
   expect(renders).toBe(2);
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "req-2",
       kind: "request",
@@ -175,7 +175,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
 
   expect(renders).toBe(2);
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "req-1",
       kind: "request",
@@ -187,7 +187,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
   expect(view.getByRole("status").textContent).toBe("busy:1");
   expect(renders).toBe(2);
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "req-2",
       kind: "request",
@@ -200,7 +200,7 @@ test("Activity re-renders only on busy transitions when only='busy' and ignores 
   expect(renders).toBe(3);
 });
 
-test("Activity tracks exact count with custom predicate filters when only='count'", () => {
+test("Activity tracks exact count with custom predicate filters when only='count'", async () => {
   const predicate = (event: ActivityEvent) => event.kind === "write";
 
   const view = render(
@@ -211,7 +211,7 @@ test("Activity tracks exact count with custom predicate filters when only='count
 
   expect(view.getByRole("status").textContent).toBe("0");
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "w-1",
       kind: "write",
@@ -228,7 +228,7 @@ test("Activity tracks exact count with custom predicate filters when only='count
 
   expect(view.getByRole("status").textContent).toBe("2");
 
-  act(() => {
+  await act(async () => {
     emitActivity({
       id: "w-1",
       kind: "write",

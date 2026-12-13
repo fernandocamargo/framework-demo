@@ -24,6 +24,7 @@ export const DEFAULT_UI_FILTER: ActivityFilter = { live: false };
 export const ROOT_FOLDER = "components/root";
 
 export const bus: ActivityBusState = {
+  queued: false,
   sequence: 0,
 };
 
@@ -250,6 +251,18 @@ export const notifyWatcher = (watcher: () => void) => {
   watcher();
 };
 
+export const flushWatchers = () => {
+  bus.queued = false;
+  watchers.forEach(notifyWatcher);
+};
+
+export const scheduleWatchers = () => {
+  if (bus.queued || watchers.size === 0) return;
+
+  bus.queued = true;
+  queueMicrotask(flushWatchers);
+};
+
 /** Emits a structured activity event through the framework pipeline and updates live in-flight state. */
 export const emitActivity = (input: ActivityInput): ActivityEvent => {
   const event: ActivityEvent = {
@@ -276,7 +289,7 @@ export const emitActivity = (input: ActivityInput): ActivityEvent => {
     if (matchesActivity(registration.filter, event, registration.folder))
       registration.handler(event);
 
-  watchers.forEach(notifyWatcher);
+  scheduleWatchers();
 
   return event;
 };
