@@ -7,6 +7,8 @@
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
+export { emitActivity, matchesActivity } from "./activity-bus";
+
 export { wait as whenIdle } from "./activity-hook";
 
 export { SOURCE_LOCALE } from "./constants";
@@ -50,6 +52,16 @@ export { transition } from "./transition";
 export type {
   Access,
   AclInjection,
+  ActivityEvent,
+  ActivityFilter,
+  ActivityHandler,
+  ActivityInjection,
+  ActivityInput,
+  ActivityKind,
+  ActivityMatcher,
+  ActivityPredicate,
+  ActivitySnapshot,
+  ActivityStatus,
   AsyncInjection,
   BoundEvents,
   ChartedProps,

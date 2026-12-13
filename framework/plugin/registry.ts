@@ -329,7 +329,7 @@ export function isValue(checker: ts.TypeChecker, symbol: ts.Symbol) {
 }
 
 export function readLayers(directory: string) {
-  return ["async", "failure", "handlers", "state"].flatMap(
+  return ["activity", "async", "failure", "handlers", "state"].flatMap(
     readLayer.bind(undefined, directory),
   );
 }

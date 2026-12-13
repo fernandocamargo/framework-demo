@@ -59,6 +59,7 @@ import folders from "#framework/shared/folders.cjs";
 import { storeOf } from "#framework/shared/session.cjs";
 
 import { enhance as enhanceAcl } from "./acl.ts";
+import { enhance as enhanceActivity } from "./activity.ts";
 import { createAssetGroups } from "./assets.ts";
 import {
   BURST_WINDOW,
@@ -1294,6 +1295,7 @@ export const findModules = (
 
 export const isSimpleMessageFolder = ({
   aclFile,
+  activityFile,
   children,
   compile,
   failureFile,
@@ -1303,6 +1305,7 @@ export const isSimpleMessageFolder = ({
 }: Pick<
   ComponentInputs,
   | "aclFile"
+  | "activityFile"
   | "children"
   | "compile"
   | "failureFile"
@@ -1315,6 +1318,7 @@ export const isSimpleMessageFolder = ({
     i18n &&
     !read &&
     !aclFile &&
+    !activityFile &&
     !failureFile &&
     !fallbacks &&
     !children.length,
@@ -1346,6 +1350,7 @@ function componentModuleAst(input: ComponentInputs) {
 
   const outer = Boolean(
     input.aclFile ||
+    input.activityFile ||
     input.failureFile ||
     fallbacks ||
     input.i18n ||
@@ -1371,6 +1376,7 @@ function componentModuleAst(input: ComponentInputs) {
               "Suspense",
               ...(input.i18n ? ["useDeferredValue"] : []),
               ...(children.length ||
+              input.activityFile ||
               input.failureFile ||
               (lazy && input.read && input.asyncFile)
                 ? ["Fragment"]
@@ -1379,6 +1385,13 @@ function componentModuleAst(input: ComponentInputs) {
           }),
         ]
       : [];
+
+  if (input.activityFile)
+    imports.push(
+      importStatement(input.activityFile, {
+        named: [["framework:activity", "FrameworkActivityListener"]],
+      }),
+    );
 
   if (input.failureFile)
     imports.push(
@@ -1875,6 +1888,7 @@ function boundaryAst(
   ast: ts.SourceFile,
   {
     aclFile,
+    activityFile,
     canInterim = true,
     children,
     className,
@@ -1898,6 +1912,7 @@ function boundaryAst(
   if (
     isSimpleMessageFolder({
       aclFile,
+      activityFile,
       children,
       compile,
       failureFile,
@@ -2025,7 +2040,13 @@ function boundaryAst(
   }
 
   const outer = Boolean(
-    aclFile || failureFile || fallbacks || reads || lazy || children.length,
+    aclFile ||
+    activityFile ||
+    failureFile ||
+    fallbacks ||
+    reads ||
+    lazy ||
+    children.length,
   );
 
   if (outer && canInterim) {
@@ -2176,6 +2197,7 @@ function boundaryAst(
 
   if (
     !aclFile &&
+    !activityFile &&
     !failureFile &&
     !fallbacks &&
     !reads &&
@@ -2329,15 +2351,45 @@ function boundaryAst(
   if (placeholderMessages)
     statements.push(pendingAst("Pending", "query", "Placeholder"));
 
-  const failureListener =
-    failureFile && !aclFile
+  const folderListeners = !aclFile
+    ? [
+        ...(failureFile
+          ? [
+              call(
+                identifier("createElement"),
+                identifier("FrameworkFailureListener"),
+              ),
+            ]
+          : []),
+        ...(activityFile
+          ? [
+              call(
+                identifier("createElement"),
+                identifier("FrameworkActivityListener"),
+              ),
+            ]
+          : []),
+      ]
+    : [];
+
+  const aclListeners = [
+    ...(failureFile
       ? [
           call(
             identifier("createElement"),
             identifier("FrameworkFailureListener"),
           ),
         ]
-      : [];
+      : []),
+    ...(activityFile
+      ? [
+          call(
+            identifier("createElement"),
+            identifier("FrameworkActivityListener"),
+          ),
+        ]
+      : []),
+  ];
 
   statements.push(
     functionOf(
@@ -2359,12 +2411,12 @@ function boundaryAst(
         ...holdChildren(children),
         ...shownMessages,
         factory.createReturnStatement(
-          hold.length || failureListener.length
+          hold.length || folderListeners.length
             ? call(
                 identifier("createElement"),
                 identifier("Fragment"),
                 factory.createNull(),
-                ...failureListener,
+                ...folderListeners,
                 ...holders(hold),
                 inner,
               )
@@ -2392,15 +2444,12 @@ function boundaryAst(
                   ]
                 : []),
               factory.createReturnStatement(
-                failureFile
+                aclListeners.length
                   ? call(
                       identifier("createElement"),
                       identifier("Fragment"),
                       factory.createNull(),
-                      call(
-                        identifier("createElement"),
-                        identifier("FrameworkFailureListener"),
-                      ),
+                      ...aclListeners,
                       withError(
                         call(
                           identifier("createElement"),
@@ -3258,7 +3307,8 @@ export const namesClients = (options: Options, file: string) => {
   return (
     Boolean(findServiceRoot(options.root, file)) ||
     (isComponentFolder(options, owner) &&
-      (findLayer(owner, "async") === file ||
+      (findLayer(owner, "activity") === file ||
+        findLayer(owner, "async") === file ||
         findLayer(owner, "failure") === file ||
         findLayer(owner, "handlers") === file ||
         findLayer(owner, "state") === file))
@@ -3950,6 +4000,15 @@ export default function framework(userOptions: UserOptions) {
             options.root,
           );
 
+        if (!query && features.activity.file === file)
+          return enhanceActivity(
+            code,
+            file,
+            componentPath(options.root, layerOwner),
+            options.runtime,
+            listServices(options.root),
+          );
+
         if (!query && features.failure.file === file)
           return enhanceFailure(
             code,
@@ -4547,6 +4606,13 @@ export function inspectComponentModule(
   const isError = layer === "error";
   const error = !isError && features.error.callable ? errorFile : null;
 
+  const activityFile =
+    !isError &&
+    bindings.className !== "components/root" &&
+    features.activity.callable
+      ? features.activity.file
+      : null;
+
   const failureFile =
     !isError &&
     bindings.className !== "components/root" &&
@@ -4595,6 +4661,7 @@ export function inspectComponentModule(
   const input = {
     ...bindings,
     aclFile: isError && !errorNeedsAcl ? null : bindings.aclFile,
+    activityFile,
     canInterim,
     children: isError ? [] : childrenOf(options, render),
     compile,
@@ -4632,6 +4699,7 @@ export function inspectComponentModule(
     handlersFile,
     bindings.state,
     bindings.aclFile,
+    features.activity.file,
     features.failure.file,
     features.i18n.file,
     placeholderFile,

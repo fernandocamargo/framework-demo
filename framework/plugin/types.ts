@@ -70,6 +70,7 @@ export type Child = {
 
 export type ComponentInputs = {
   aclFile?: null | string;
+  activityFile?: null | string;
   /** The folder's async file, whose read `Folder` waits for before the render runs. */
   asyncFile?: null | string;
   canInterim?: boolean;
@@ -101,6 +102,7 @@ export type ComponentInputs = {
 export type BoundaryInputs = Pick<
   ComponentInputs,
   | "aclFile"
+  | "activityFile"
   | "canInterim"
   | "children"
   | "className"

@@ -1169,6 +1169,105 @@ export type FailureRegistration = {
   raw?: (event: Failure) => void;
 };
 
+export type ActivityKind =
+  | "fault"
+  | "navigation"
+  | "read"
+  | "refresh"
+  | "request"
+  | "retry"
+  | "stale"
+  | "write";
+
+export type ActivityStatus =
+  | "aborted"
+  | "failed"
+  | "pending"
+  | "retrying"
+  | "settled"
+  | "stale";
+
+export type ActivityEvent = {
+  readonly at: number;
+  readonly attempt?: number;
+  readonly durationMs?: number;
+  readonly error?: unknown;
+  readonly folder?: string;
+  readonly id: string;
+  readonly kind: ActivityKind;
+  readonly live: boolean;
+  readonly method?: string;
+  readonly path?: string;
+  readonly service?: string;
+  readonly status: ActivityStatus;
+  readonly statusCode?: number;
+  readonly text: string;
+};
+
+export type ActivityInput = {
+  readonly at?: number;
+  readonly attempt?: number;
+  readonly durationMs?: number;
+  readonly error?: unknown;
+  readonly folder?: string;
+  readonly id?: string;
+  readonly kind: ActivityKind;
+  readonly live?: boolean;
+  readonly method?: string;
+  readonly path?: string;
+  readonly service?: string;
+  readonly status: ActivityStatus;
+  readonly statusCode?: number;
+  readonly text: string;
+};
+
+export type OneOrMany<Value> = readonly Value[] | Value;
+
+export type ActivityMatcher = {
+  readonly folder?: OneOrMany<string>;
+  readonly kind?: OneOrMany<ActivityKind>;
+  readonly live?: boolean;
+  readonly path?: OneOrMany<string>;
+  readonly service?: OneOrMany<string>;
+  readonly status?: OneOrMany<ActivityStatus>;
+};
+
+export type ActivityPredicate = (event: ActivityEvent) => boolean;
+
+export type ActivityFilter = ActivityMatcher | ActivityPredicate;
+
+export type ActivityHandler = (event: ActivityEvent) => void;
+
+export type ActivityInjection<Services = object> = {
+  services: Services;
+};
+
+export type ActivityRegistration = {
+  filter?: ActivityFilter;
+  folder: string;
+  handler: ActivityHandler;
+};
+
+export type ActivitySnapshot = {
+  readonly busy: boolean;
+  readonly count: number;
+};
+
+export type ActivityViewProps = {
+  readonly children: (state: ActivitySnapshot) => ReactNode;
+  readonly only?: "busy" | "count";
+  readonly where?: ActivityFilter;
+};
+
+export type ActivityBusState = {
+  detachCache?: () => void;
+  sequence: number;
+};
+
+export type ActivityHolder = {
+  current: ActivitySnapshot;
+};
+
 export type Failure = CustomEvent<FailureDetail>;
 
 export interface Failures {

@@ -119,8 +119,8 @@ const pinned = {
     {
       files: [
         "src/clients/**/index.ts",
-        "src/components/**/{acl,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state}.{ts,tsx}",
-        "src/components/**/{acl,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state}/index.{ts,tsx}",
+        "src/components/**/{acl,activity,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state}.{ts,tsx}",
+        "src/components/**/{acl,activity,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state}/index.{ts,tsx}",
         "src/services/**/index.ts",
         "src/store/slices/**/{index,reducers}.ts",
         "src/store/slices/**/reducers/index.ts",

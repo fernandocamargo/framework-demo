@@ -1,5 +1,6 @@
-import { Predicate } from "effect";
 import { addTransitionType, startTransition, ViewTransition } from "react";
+
+import { isText } from "./errors.ts";
 
 export { ViewTransition };
 
@@ -13,7 +14,7 @@ export const normalizeTypes = (
 ): string[] => {
   if (!types) return [];
 
-  if (Predicate.isString(types)) return [types];
+  if (isText(types)) return [types];
 
   return types.filter(Boolean);
 };

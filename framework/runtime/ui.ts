@@ -5,6 +5,8 @@
 
 import { lazy } from "react";
 
+export { Activity } from "./activity-view";
+
 export { default as Commands } from "./commands";
 
 export type { Command, CommandViewProps } from "./commands";

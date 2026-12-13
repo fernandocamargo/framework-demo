@@ -307,11 +307,15 @@ const prepareServices = (source, root, issues) => {
     folders.isComponentFolder(root, directory) &&
     folders.findLayer(directory, "async") === source.fileName;
 
+  const activity =
+    folders.isComponentFolder(root, directory) &&
+    folders.findLayer(directory, "activity") === source.fileName;
+
   const failure =
     folders.isComponentFolder(root, directory) &&
     folders.findLayer(directory, "failure") === source.fileName;
 
-  if (!service && !asynchronous && !failure) return;
+  if (!service && !asynchronous && !activity && !failure) return;
 
   const discovered = folders.listServices(root);
   const services = folders.visibleServices(discovered, source.fileName);

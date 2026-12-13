@@ -608,6 +608,7 @@ function checkNames(root) {
 
 const LAYER_NAMES = [
   "acl",
+  "activity",
   "render",
   "stage",
   "props",
@@ -890,6 +891,7 @@ function featuresOf(root, directory) {
 
   return {
     acl: layerOf(root, directory, "acl"),
+    activity: layerOf(root, directory, "activity"),
     async: read,
     error: layerOf(root, directory, "error"),
     failure: layerOf(root, directory, "failure"),
@@ -1549,6 +1551,7 @@ function clientProblems(root, dir) {
 /** The component layers whose functions the framework calls. */
 const FUNCTION_LAYERS = [
   "acl",
+  "activity",
   "props",
   "async",
   "failure",
@@ -1973,6 +1976,7 @@ const injectionProblems = (root, file, program) => {
   );
 
   const asynchronous = findLayer(directory, "async") === file;
+  const activity = findLayer(directory, "activity") === file;
   const failure = findLayer(directory, "failure") === file;
   const read = exportsOf.readDefault(typescript, source);
   const found = [];
@@ -1986,6 +1990,7 @@ const injectionProblems = (root, file, program) => {
 
   if (
     !asynchronous &&
+    !activity &&
     !failure &&
     readsServicesIn(typescript, root, file, source, program)
   )

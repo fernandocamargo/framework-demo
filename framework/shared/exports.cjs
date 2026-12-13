@@ -86,7 +86,7 @@ const locate = (root, file) => {
     return undefined;
 
   return relative.match(
-    /(?:^|\/)(render|async|state|acl|failure|props|handlers|placeholder|error)(?:\/index)?\.[cm]?[jt]sx?$/,
+    /(?:^|\/)(render|async|state|acl|activity|failure|props|handlers|placeholder|error)(?:\/index)?\.[cm]?[jt]sx?$/,
   )?.[1];
 };
 

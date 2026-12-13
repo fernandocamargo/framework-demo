@@ -137,13 +137,26 @@ export const provided = (
     ? folders.findLayer(path.join(root, "components/root"), "failure")
     : null;
 
+  const rootActivity = root
+    ? folders.findLayer(path.join(root, "components/root"), "activity")
+    : null;
+
   const hasRootFlags = Boolean(
     root && uses(root, path.join(root, "components/root")),
   );
 
-  const routedChildren = rootFailure
-    ? 'createFrameworkElement(FrameworkFragment, null, createFrameworkElement(FrameworkRootFailure), createFrameworkElement(FrameworkBoundary, { FallbackComponent: FrameworkFailure, folder: "components/root", onReset: reset }, children))'
+  const rootListeners = [
+    ...(rootFailure ? ["createFrameworkElement(FrameworkRootFailure)"] : []),
+    ...(rootActivity ? ["createFrameworkElement(FrameworkRootActivity)"] : []),
+  ];
+
+  const routedInner = rootFailure
+    ? 'createFrameworkElement(FrameworkBoundary, { FallbackComponent: FrameworkFailure, folder: "components/root", onReset: reset }, children)'
     : "children";
+
+  const routedChildren = rootListeners.length
+    ? `createFrameworkElement(FrameworkFragment, null, ${rootListeners.join(", ")}, ${routedInner})`
+    : routedInner;
 
   const withFlags = hasRootFlags
     ? `createFrameworkElement(OpenFeatureProvider, null, ${routedChildren})`
@@ -158,10 +171,19 @@ export const provided = (
       : []),
     'import { QueryClientProvider, useQueryErrorResetBoundary } from "@tanstack/react-query";',
     `import { queries } from ${JSON.stringify(path.join(directory, "queries.ts"))};`,
-    ...(rootFailure
+    ...(rootListeners.length
       ? [
           'import { createElement as createFrameworkElement, Fragment as FrameworkFragment } from "react";',
-          `import { "framework:failure" as FrameworkRootFailure } from ${JSON.stringify(rootFailure)};`,
+          ...(rootFailure
+            ? [
+                `import { "framework:failure" as FrameworkRootFailure } from ${JSON.stringify(rootFailure)};`,
+              ]
+            : []),
+          ...(rootActivity
+            ? [
+                `import { "framework:activity" as FrameworkRootActivity } from ${JSON.stringify(rootActivity)};`,
+              ]
+            : []),
         ]
       : ['import { createElement as createFrameworkElement } from "react";']),
     `import { Catch as FrameworkBoundary } from ${JSON.stringify(path.join(directory, "boundary.tsx"))};`,

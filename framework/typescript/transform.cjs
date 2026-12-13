@@ -39,6 +39,7 @@ const quote = (value) => JSON.stringify(value);
 
 const LAYERS = new Set([
   "acl",
+  "activity",
   "render",
   "props",
   "async",
@@ -250,6 +251,9 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     if (found.name === "acl") return `${types}.AclInjection<${services}>`;
 
+    if (found.name === "activity")
+      return `${types}.ActivityInjection<${services}>`;
+
     if (found.name === "failure")
       return `${types}.FailureInjection<${services}>`;
 
@@ -389,6 +393,7 @@ function createTransformer(ts, { root, runtime = "framework" }) {
   /** The return type of the arrow functions of a layer, where the framework fixes it. */
   const returnTypes = {
     acl: "boolean",
+    activity: `${types}.ActivityHandler `,
     failure: `${types}.FailureHandler `,
     shortcuts: `${types}.Shortcuts `,
   };
@@ -477,20 +482,57 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     const functions = exportsOf.read(ts, source, named);
 
-    return functions.flatMap(
-      readReturn.bind(
-        undefined,
-        returnTypes,
-        found,
-        ts,
-        source,
-        bareParameter,
-        types,
-        trees,
-        fileName,
-        root,
+    const extra =
+      found.name === "activity" ? activityMatchPoints(source, types) : [];
+
+    return [
+      ...extra,
+      ...functions.flatMap(
+        readReturn.bind(
+          undefined,
+          returnTypes,
+          found,
+          ts,
+          source,
+          bareParameter,
+          types,
+          trees,
+          fileName,
+          root,
+        ),
       ),
-    );
+    ];
+  }
+
+  /** Types `export const match = ...` in an activity layer as `ActivityFilter` when unannotated. */
+  function isExportKeyword(modifier) {
+    return modifier.kind === ts.SyntaxKind.ExportKeyword;
+  }
+
+  function activityMatchPoints(source, typesNamespace) {
+    const result = [];
+
+    for (const statement of source.statements) {
+      if (
+        !ts.isVariableStatement(statement) ||
+        !statement.modifiers?.some(isExportKeyword)
+      )
+        continue;
+
+      for (const declaration of statement.declarationList.declarations)
+        if (
+          ts.isIdentifier(declaration.name) &&
+          declaration.name.text === "match" &&
+          !declaration.type &&
+          declaration.initializer
+        )
+          result.push({
+            at: declaration.name.end,
+            type: `${typesNamespace}.ActivityFilter`,
+          });
+    }
+
+    return result;
   }
 
   /**

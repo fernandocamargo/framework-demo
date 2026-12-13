@@ -593,3 +593,33 @@ await test(
   "Root mounts components/root/failure.ts inside clients and beside an inner root error boundary",
   verifyRootFailureLayer,
 );
+
+export const verifyRootActivityLayer = (context: TestContext) => {
+  const root = rootOf(context, {
+    "components/root/activity.ts":
+      "export const match = { live: false };\nexport default ({ services: { lab } }) => (event) => { lab.observe(event); };",
+    "components/root/failure.ts":
+      "export default ({ services: { monitoring } }) => (failure) => { monitoring.report(failure); };",
+    "components/root/render.tsx": "export default () => null;",
+  });
+
+  const code = provide(
+    "/framework/runtime/index.ts",
+    "export default View;\n",
+    [{ file: "/src/clients/beacon/index.ts", hook: false, name: "beacon" }],
+    "/src/environment.ts",
+    root,
+  );
+
+  assert.match(
+    code,
+    /import \{ "framework:activity" as FrameworkRootActivity \} from ".*\/components\/root\/activity\.ts";/,
+  );
+  assert.match(code, /createFrameworkElement\(FrameworkRootActivity\)/);
+  assert.match(code, /createFrameworkElement\(FrameworkRootFailure\)/);
+};
+
+await test(
+  "Root mounts components/root/activity.ts alongside components/root/failure.ts inside clients",
+  verifyRootActivityLayer,
+);
