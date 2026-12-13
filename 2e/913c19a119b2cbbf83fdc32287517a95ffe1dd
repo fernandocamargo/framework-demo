@@ -1,0 +1,22 @@
+framework/runtime/command-bindings.tsx
+  h_c82b19fdcb9818 15,138-146,158
+framework/runtime/command-panel.tsx
+  h_c82b19fdcb9818 6,12-13,19-57,73,78-83
+framework/runtime/commands.tsx
+  h_c82b19fdcb9818 91
+framework/runtime/types.ts
+  h_c82b19fdcb9818 708-711
+index.html
+  h_c82b19fdcb9818 39,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2e913c19a119b2cbbf83fdc32287517a95ffe1dd",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
