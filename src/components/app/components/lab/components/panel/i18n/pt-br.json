@@ -32,5 +32,7 @@
   "components/app/components/lab/components/panel/kinds/write": "escrita",
   "components/app/components/lab/components/panel/kinds/stale": "desatualizada",
   "components/app/components/lab/components/panel/tabs/flagsTitle": "Feature flags",
+  "components/app/components/lab/components/panel/tabs/sentry": "Sentry",
+  "components/app/components/lab/components/panel/kinds/sentry": "sentry",
   "components/app/components/lab/components/panel/actions/sellOut": "Esgotar o produto em edição"
 }

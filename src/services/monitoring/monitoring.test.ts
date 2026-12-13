@@ -5,8 +5,10 @@ import createPostHog, {
   captureFailure as capturePostHogFailure,
 } from "@/clients/posthog";
 import type { PostHogClient, PostHogState } from "@/clients/posthog/types";
-import createSentry, {
+import {
   captureFailure as captureSentryFailure,
+  createClient as createSentry,
+  parseDsn,
 } from "@/clients/sentry";
 import type { SentrySdk, SentryState } from "@/clients/sentry/types";
 import { HttpError } from "@/helpers/http";
@@ -43,9 +45,7 @@ export function verifyMonitoringAndBeacon() {
     env: { apiUrl: "https://example.test" },
   });
 
-  const silentSentry = createSentry({
-    env: { apiUrl: "https://example.test" },
-  });
+  const silentSentry = createSentry({ environment: "test" });
 
   const silentPostHog = createPostHog({
     env: { apiUrl: "https://example.test" },
@@ -148,7 +148,10 @@ test(
 
 export async function verifyLazySentryAndPostHog() {
   const sentryInit = vi.fn<SentrySdk["init"]>();
-  const sentryCaptureException = vi.fn<SentrySdk["captureException"]>();
+
+  const sentryCaptureException = vi
+    .fn<SentrySdk["captureException"]>()
+    .mockReturnValue("a1b2c3d4e5f60718293a4b5c6d7e8f90");
 
   const loadSentrySdk = vi.fn<() => Promise<SentrySdk>>().mockResolvedValue({
     captureException: sentryCaptureException,
@@ -185,8 +188,22 @@ export async function verifyLazySentryAndPostHog() {
     surface: "write",
   });
 
+  expect(parseDsn(undefined)).toBeUndefined();
+  expect(parseDsn("not-a-url")).toBeUndefined();
+  expect(parseDsn("https://public@o123.ingest.de.sentry.io/456")).toEqual({
+    host: "o123.ingest.de.sentry.io",
+    projectId: "456",
+  });
+
   // Unconfigured DSN/key never loads the SDK at all.
-  await captureSentryFailure(undefined, sentryState, loadSentrySdk, first);
+  const skipped = await captureSentryFailure(
+    {},
+    sentryState,
+    loadSentrySdk,
+    first,
+  );
+
+  expect(skipped).toBeUndefined();
   await capturePostHogFailure(
     undefined,
     undefined,
@@ -197,20 +214,19 @@ export async function verifyLazySentryAndPostHog() {
   expect(loadSentrySdk).not.toHaveBeenCalled();
   expect(loadPostHogSdk).not.toHaveBeenCalled();
 
-  await Promise.all([
-    captureSentryFailure(
-      "https://public@example.ingest.sentry.io/1",
-      sentryState,
-      loadSentrySdk,
-      first,
-    ),
-    captureSentryFailure(
-      "https://public@example.ingest.sentry.io/1",
-      sentryState,
-      loadSentrySdk,
-      second,
-    ),
+  const sentryConfig = {
+    dsn: "https://public@example.ingest.sentry.io/1",
+    environment: "production",
+    release: "stockroom@1.0.0",
+  };
+
+  const [firstEventId, secondEventId] = await Promise.all([
+    captureSentryFailure(sentryConfig, sentryState, loadSentrySdk, first),
+    captureSentryFailure(sentryConfig, sentryState, loadSentrySdk, second),
   ]);
+
+  expect(firstEventId).toBe("a1b2c3d4e5f60718293a4b5c6d7e8f90");
+  expect(secondEventId).toBe("a1b2c3d4e5f60718293a4b5c6d7e8f90");
 
   await Promise.all([
     capturePostHogFailure(
@@ -234,6 +250,8 @@ export async function verifyLazySentryAndPostHog() {
   expect(sentryInit).toHaveBeenCalledWith({
     defaultIntegrations: false,
     dsn: "https://public@example.ingest.sentry.io/1",
+    environment: "production",
+    release: "stockroom@1.0.0",
   });
   expect(sentryCaptureException).toHaveBeenCalledTimes(2);
 

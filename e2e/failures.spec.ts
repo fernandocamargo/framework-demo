@@ -71,11 +71,31 @@ export async function verifyPromise({ page }: { page: Page }) {
   ).toContainText("[promise] app: Pipeline promise proof");
 }
 
+export const acceptSentry = (route: Route) =>
+  route.fulfill({ json: { id: "e2e-test-event" }, status: 200 });
+
+export async function verifySentryTab({ page }: { page: Page }) {
+  await page.route("**/ingest*.sentry.io/**", acceptSentry);
+  const panel = await open(page);
+  await panel.getByRole("tab", { exact: true, name: "Sentry" }).click();
+  const sentry = panel.getByRole("region", { name: "Sentry error pipeline" });
+  await expect(sentry).toBeVisible();
+  await sentry
+    .getByRole("button", { name: "Send test error to Sentry" })
+    .click();
+  await panel.getByRole("tab", { exact: true, name: "API client" }).click();
+  await expect(
+    panel.getByRole("list", { name: "The API client's latest requests" }),
+  ).toContainText("Sentry pipeline check from Network lab");
+}
+
 test("a failing read reaches the lab log", verifyRead);
 
 test("a throwing handler reaches the lab log", verifyHandler);
 
 test("an unhandled rejection reaches the lab log", verifyPromise);
+
+test("the Sentry tab triggers the failure pipeline", verifySentryTab);
 
 export const refuse = (route: Route) =>
   route.fulfill({ json: {}, status: 500 });

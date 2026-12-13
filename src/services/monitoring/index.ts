@@ -2,6 +2,7 @@ import { record } from "@/store/slices/lab/helpers/session";
 import type { FailureDetail } from "framework";
 
 import { formatLocation, formatSite } from "./helpers/format";
+import { recordSentry } from "./helpers/sentry";
 
 export const report =
   ({
@@ -16,10 +17,11 @@ export const report =
     const { error: write } = console;
     const site = formatSite(folder, source);
     const suffix = formatLocation(location);
+    const summary = `[${surface}] ${site}: ${error.message}${suffix}`;
 
     write(`[${surface}] ${site}${suffix}`, error);
-    record("failed", `[${surface}] ${site}: ${error.message}${suffix}`);
+    record("failed", summary);
     send(failure);
-    void captureSentry(failure);
+    void captureSentry(failure).then(recordSentry.bind(undefined, summary));
     void capturePostHog(failure);
   };
