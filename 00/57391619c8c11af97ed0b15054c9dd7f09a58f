@@ -1,0 +1,27 @@
+readme.md
+  s_2e1e73c861ea94::t_eccb35f18f1447 10-11,13,378,381-383,386,394,399,421,476
+  h_c82b19fdcb9818 80,175-189,392-393,395-398,401,423,443
+perf/scorecard.md
+  h_c82b19fdcb9818 6,16,19,23-28,34-45,49-60,66,72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0057391619c8c11af97ed0b15054c9dd7f09a58f",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
