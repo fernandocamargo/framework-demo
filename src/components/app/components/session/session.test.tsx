@@ -49,7 +49,7 @@ export const inspect = () => {
 };
 
 export const expectPanel = (panel: HTMLElement) =>
-  expect(panel.querySelector("[aria-busy]")).not.toBeNull();
+  expect(panel.querySelector('[aria-busy="false"]')).not.toBeNull();
 
 export const expectInterimForm = (container: HTMLElement) =>
   expect(container.querySelector("section[inert] form")).not.toBeNull();

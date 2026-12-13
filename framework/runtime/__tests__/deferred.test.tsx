@@ -1,6 +1,9 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import type { ComponentType } from "react";
+import { useSyncExternalStore } from "react";
 
+import { whenIdle } from "#framework/runtime/activity";
+import { isDeferredPending } from "#framework/runtime/deferred";
 import { Deferred, deferred } from "framework/ui";
 
 afterEach(cleanup);
@@ -10,6 +13,24 @@ export const ReadyPanel = () => <button type="button">Loaded panel</button>;
 export const LabelledBox = ({ label }: { label: string }) => (
   <section>{label}</section>
 );
+
+export const mountedEffects = new Set<string>();
+
+export const noop = () => undefined;
+
+export const readTrue = () => true;
+
+export const subscribeMount = () => {
+  mountedEffects.add("mounted");
+
+  return noop;
+};
+
+export const EffectPanel = () => {
+  useSyncExternalStore(subscribeMount, readTrue, readTrue);
+
+  return <button type="button">Mounted</button>;
+};
 
 test("Deferred renders its fallback while loading and mounts once resolved", async () => {
   const pending = Promise.withResolvers<{ default: ComponentType }>();
@@ -95,4 +116,27 @@ test("deferred() preloads typed components and mounts them synchronously on firs
   render(<Box label="Preloaded table" />);
 
   expect(screen.getByText("Preloaded table")).toBeDefined();
+});
+
+test("whenIdle waits until a Deferred component has committed and subscribed its store", async () => {
+  mountedEffects.clear();
+  const pending = Promise.withResolvers<{ default: ComponentType }>();
+  const load = () => pending.promise;
+
+  render(<Deferred fallback={<span>Wait</span>} load={load} />);
+  expect(isDeferredPending()).toBe(true);
+
+  const settled = whenIdle().then(() => mountedEffects.has("mounted"));
+
+  await act(async () => {
+    pending.resolve({ default: EffectPanel });
+    await pending.promise;
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 60);
+    });
+  });
+
+  expect(await settled).toBe(true);
+  expect(isDeferredPending()).toBe(false);
+  expect(screen.getByRole("button", { name: "Mounted" })).toBeDefined();
 });

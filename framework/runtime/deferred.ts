@@ -103,7 +103,14 @@ export const subscribeReady = (
   };
 
   const onReady = () => {
-    endPending(state);
+    if (!has()) {
+      endPending(state);
+
+      return;
+    }
+
+    // Keep pendingLoads busy until React commits the loaded component and detaches this store,
+    // so whenIdle() resolves only after the mounted subtree and its passive effects are live.
     markReady(setReady);
   };
 
