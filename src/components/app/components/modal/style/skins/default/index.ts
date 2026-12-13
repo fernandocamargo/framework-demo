@@ -1,7 +1,7 @@
 import { css } from "framework";
 
-/* A dialog is a sheet laid on tracing paper. It is drawn out from its upper edge, and when it leaves it is
-   covered from the lower edge: the route change that closes it is a View Transition (see the app's style). */
+/* A dialog is a solid sheet laid on tracing paper. It arrives whole and commits cleanly without
+   slicing content or shadow; route transitions coordinate scrim and sheet via View Transitions. */
 export default () => css`
   & {
     position: fixed;
@@ -9,39 +9,44 @@ export default () => css`
     z-index: 100;
     display: grid;
     place-items: start center;
-    padding: 72px 24px;
+    padding: clamp(32px, 7vh, 72px) 24px;
     background: var(--scrim);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: var(--scrim-filter);
+    backdrop-filter: var(--scrim-filter);
     color: var(--ink);
     view-transition-name: scrim;
     transition:
-      background-color var(--sheet-in) linear,
-      backdrop-filter var(--sheet-in) linear;
+      background-color 200ms linear,
+      backdrop-filter 200ms linear;
   }
-  /* React Aria marks the first frame of an overlay. These are the values that it starts from. */
+  /* React Aria marks the first frame of a direct mount; suppress when a View Transition owns arrival. */
   &[data-entering] {
     background-color: transparent;
     -webkit-backdrop-filter: blur(0);
     backdrop-filter: blur(0);
   }
   > .react-aria-Modal {
-    inline-size: min(46rem, 100%);
-    max-block-size: calc(100dvh - 144px);
+    inline-size: min(48rem, 100%);
+    max-block-size: calc(100dvh - clamp(64px, 14vh, 144px));
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--line);
     background: var(--sheet);
     box-shadow: var(--lift);
     view-transition-name: sheet;
-    clip-path: inset(0 -8px -8px -8px);
+    opacity: 1;
+    translate: 0 0;
     transition:
-      clip-path var(--sheet-in) var(--ease-arrive),
-      translate var(--sheet-in) var(--ease-arrive);
+      opacity 220ms var(--ease-arrive),
+      translate 220ms var(--ease-arrive);
   }
   &[data-entering] > .react-aria-Modal {
-    clip-path: inset(0 -8px 100% -8px);
-    translate: 0 -8px;
+    opacity: 0;
+    translate: 0 10px;
+  }
+  :root:active-view-transition &,
+  :root:active-view-transition & > .react-aria-Modal {
+    transition: none;
   }
   .react-aria-Dialog {
     position: relative;
@@ -61,11 +66,11 @@ export default () => css`
   }
   .react-aria-Dialog header > :is(h2, hgroup) {
     min-inline-size: 0;
-    padding: 20px 24px;
+    padding: 18px 24px;
   }
   .react-aria-Dialog header h2 {
-    font: 700 24px / 1.15 var(--heading);
-    letter-spacing: -0.035em;
+    font: 700 22px / 1.15 var(--heading);
+    letter-spacing: -0.03em;
   }
   .react-aria-Dialog header hgroup > p {
     margin-block-start: 4px;
@@ -90,6 +95,9 @@ export default () => css`
       background: var(--ink);
       color: var(--sheet);
     }
+    &:is([data-focus-visible], :focus-visible) {
+      outline-offset: -4px;
+    }
   }
   /* The foot of a sheet stays in view: what the person decides is always at hand. */
   .react-aria-Dialog footer {
@@ -99,7 +107,7 @@ export default () => css`
     display: flex;
     justify-content: end;
     align-items: center;
-    padding: 16px 24px;
+    padding: 14px 24px;
     border-block-start: 1px solid var(--line);
     background: var(--sheet);
   }
@@ -114,8 +122,8 @@ export default () => css`
     padding: 20px 24px 24px;
   }
   .react-aria-Dialog > section:not([class]) > h2 {
-    font: 700 24px / 1.15 var(--heading);
-    letter-spacing: -0.035em;
+    font: 700 22px / 1.15 var(--heading);
+    letter-spacing: -0.03em;
   }
   .react-aria-Dialog > [role="alert"] {
     margin: 20px 24px 24px;
@@ -133,8 +141,8 @@ export default () => css`
       box-shadow: none;
     }
     &[data-entering] > .react-aria-Modal {
-      clip-path: inset(0 -8px -8px -8px);
-      translate: 0 100%;
+      opacity: 0;
+      translate: 0 36px;
     }
     .react-aria-Dialog header > :is(h2, hgroup) {
       padding: 16px;

@@ -9,6 +9,7 @@ export default () => css`
     --paper-2: oklch(0.936 0.032 var(--hue));
     --paper-3: oklch(0.905 0.038 var(--hue));
     --sheet: oklch(0.993 0.006 var(--hue));
+    --plate: oklch(0.958 0.015 var(--hue));
     --ink: oklch(0.18 0.012 var(--hue));
     --dim: oklch(0.44 0.022 var(--hue));
     --line: var(--ink);
@@ -126,7 +127,6 @@ export default () => css`
     font: 400 var(--type-text) / var(--lh) var(--sans);
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
-    transition: background-color var(--ambient) var(--ease-move);
   }
   /* Each route is printed on its own stock. The stocks share one lightness and one chroma. */
   &:has(nav > a[aria-current="page"][href$="/report"]) {

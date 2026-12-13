@@ -4,8 +4,9 @@ import { css } from "framework";
 
 export const scope = "global";
 
-/* Motion that belongs to the document: the View Transitions that React Router starts.
-   The paper changes on the slow clock. What is on the paper changes on the fast one. */
+/* Motion that belongs to the document: View Transitions started by React Router or React's
+   <ViewTransition>. The paper stock shifts calmly; ink, chrome, sheets, and pictures commit
+   decisively without bounce and leave slightly slower than they arrive. */
 export default () => css`
   @keyframes page-leave {
     to {
@@ -17,14 +18,33 @@ export default () => css`
       opacity: 0;
     }
   }
-  @keyframes sheet-leave {
+  @keyframes sheet-arrive {
     from {
-      clip-path: inset(0 -8px -8px -8px);
-      translate: 0 0;
+      opacity: 0;
+      translate: 0 12px;
     }
+  }
+  @keyframes sheet-leave {
     to {
-      clip-path: inset(0 -8px 100% -8px);
-      translate: 0 -8px;
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes sheet-rise {
+    from {
+      opacity: 0;
+      translate: 0 36px;
+    }
+  }
+  @keyframes sheet-lower {
+    to {
+      opacity: 0;
+      translate: 0 44px;
+    }
+  }
+  @keyframes scrim-arrive {
+    from {
+      opacity: 0;
     }
   }
   @keyframes scrim-leave {
@@ -32,32 +52,72 @@ export default () => css`
       opacity: 0;
     }
   }
+  @keyframes gallery-out-left {
+    to {
+      opacity: 0;
+      translate: -18px 0;
+    }
+  }
+  @keyframes gallery-in-right {
+    from {
+      opacity: 0;
+      translate: 18px 0;
+    }
+  }
+  @keyframes gallery-out-right {
+    to {
+      opacity: 0;
+      translate: 18px 0;
+    }
+  }
+  @keyframes gallery-in-left {
+    from {
+      opacity: 0;
+      translate: -18px 0;
+    }
+  }
+  @keyframes gallery-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes gallery-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   ::view-transition {
     pointer-events: none;
   }
   ::view-transition-group(root) {
-    animation-duration: 650ms;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 650ms;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   ::view-transition-group(page) {
     animation: none;
   }
   ::view-transition-old(page) {
-    animation: page-leave 100ms linear both;
+    animation: page-leave 90ms linear both;
   }
   ::view-transition-new(page) {
-    animation: page-arrive 180ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+    animation: page-arrive 180ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
   }
   ::view-transition-new(page):only-child {
     animation: none;
   }
-  /* The title block, the foot and the phone's bar stay over the page while it changes.
-     Their ground changes with the paper, on the slow clock. */
+  ::view-transition-old(page):only-child {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* The title block, foot, and phone tabs commit in unison with the active-sheet stroke,
+     never ghosting two active navigation links over each other. */
   ::view-transition-group(title-block),
   ::view-transition-group(foot),
   ::view-transition-group(tabs) {
@@ -69,16 +129,12 @@ export default () => css`
   ::view-transition-new(foot),
   ::view-transition-old(tabs),
   ::view-transition-new(tabs) {
-    animation-duration: 650ms;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  ::view-transition-old(page):only-child {
-    animation: none;
-    opacity: 0;
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   ::view-transition-group(current-sheet) {
-    animation-duration: 260ms;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   ::view-transition-old(current-sheet),
   ::view-transition-new(current-sheet) {
@@ -88,7 +144,8 @@ export default () => css`
   ::view-transition-old(current-sheet) {
     opacity: 0;
   }
-  /* What leaves lies over what stays, until it is gone. */
+
+  /* Sheets arrive as solid cards and release gently without clipping content or shadow. */
   ::view-transition-group(scrim) {
     z-index: 1;
     animation: none;
@@ -97,21 +154,68 @@ export default () => css`
     z-index: 2;
     animation: none;
   }
-  ::view-transition-old(sheet):only-child {
-    animation: sheet-leave 520ms cubic-bezier(0.32, 0, 0.67, 0) both;
+  ::view-transition-new(scrim):only-child {
+    animation: scrim-arrive 200ms linear both;
   }
   ::view-transition-old(scrim):only-child {
-    animation: scrim-leave 520ms cubic-bezier(0.32, 0, 0.67, 0) both;
+    animation: scrim-leave 340ms cubic-bezier(0.32, 0, 0.67, 0) both;
   }
-  /* On a phone a sheet rose from the lower edge, so it is lowered back to it. */
-  @keyframes sheet-lower {
-    to {
-      translate: 0 100%;
+  ::view-transition-new(sheet):only-child {
+    animation: sheet-arrive 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  ::view-transition-old(sheet):only-child {
+    animation: sheet-leave 360ms cubic-bezier(0.32, 0, 0.67, 0) both;
+  }
+
+  /* Directional specimen gallery transitions driven by transition() + View Transitions. */
+  ::view-transition-group(specimen-picture) {
+    z-index: 3;
+    overflow: clip;
+    animation: none;
+  }
+  ::view-transition-old(specimen-picture) {
+    animation: gallery-fade-out 150ms linear both;
+  }
+  ::view-transition-new(specimen-picture) {
+    animation: gallery-fade-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  :active-view-transition-type(gallery-next),
+  :active-view-transition-type(gallery-prev) {
+    &::view-transition-group(root),
+    &::view-transition-old(root),
+    &::view-transition-new(root),
+    &::view-transition-old(title-block),
+    &::view-transition-new(title-block),
+    &::view-transition-old(foot),
+    &::view-transition-new(foot),
+    &::view-transition-old(tabs),
+    &::view-transition-new(tabs) {
+      animation-duration: 0s;
     }
   }
+  :active-view-transition-type(gallery-next) {
+    &::view-transition-old(specimen-picture) {
+      animation: gallery-out-left 170ms cubic-bezier(0.32, 0, 0.67, 0) both;
+    }
+    &::view-transition-new(specimen-picture) {
+      animation: gallery-in-right 230ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  :active-view-transition-type(gallery-prev) {
+    &::view-transition-old(specimen-picture) {
+      animation: gallery-out-right 170ms cubic-bezier(0.32, 0, 0.67, 0) both;
+    }
+    &::view-transition-new(specimen-picture) {
+      animation: gallery-in-left 230ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+
   @media (width < 48rem) {
+    ::view-transition-new(sheet):only-child {
+      animation: sheet-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
     ::view-transition-old(sheet):only-child {
-      animation-name: sheet-lower;
+      animation: sheet-lower 360ms cubic-bezier(0.32, 0, 0.67, 0) both;
     }
   }
   @media (prefers-reduced-motion: reduce) {

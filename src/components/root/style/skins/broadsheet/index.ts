@@ -61,6 +61,7 @@ export default () => css`
     --surface-2: #e6decd;
     --surface-3: #e6decd;
     --surface-4: #e6decd;
+    --plate: #ece4d4;
     --border: #1c1a17;
     --border-strong: #1c1a17;
     --border-tertiary: #1c1a17;

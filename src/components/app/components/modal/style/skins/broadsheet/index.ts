@@ -2,47 +2,73 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    min-block-size: 100dvh;
-    color: var(--text);
     position: fixed;
     inset: 0;
     z-index: 100;
     display: grid;
-    place-items: center;
-    padding: var(--space-4);
-    background: var(--overlay);
-  }
-  > .react-aria-Modal {
-    inline-size: min(42rem, 100%);
-    max-block-size: calc(100dvh - 2rem);
-    overflow-y: auto;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--surface-3);
-    box-shadow: var(--shadow);
-  }
-  .react-aria-Dialog {
-    position: relative;
-    border: 0;
-    border-radius: inherit;
-    background: inherit;
-    padding: clamp(var(--space-4), 3vw, var(--space-5));
-  }
-  & {
+    place-items: start center;
+    padding: clamp(32px, 7vh, 72px) var(--space-4);
+    background: rgb(28 26 23 / 52%);
+    backdrop-filter: grayscale(1);
+    color: var(--text);
     color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
-    background-color: var(--bg);
-    color: var(--text);
+    view-transition-name: scrim;
+    transition: background-color 200ms linear;
   }
-  & {
-    background: rgb(28 26 23 / 50%);
-    backdrop-filter: grayscale(1);
+  &[data-entering] {
+    background-color: transparent;
   }
-  .react-aria-Modal {
+  > .react-aria-Modal {
+    inline-size: min(48rem, 100%);
+    max-block-size: calc(100dvh - clamp(64px, 14vh, 144px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 2px solid var(--text);
     border-radius: 0;
+    background: var(--surface);
     box-shadow: 10px 10px 0 var(--text);
+    view-transition-name: sheet;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  &[data-entering] > .react-aria-Modal {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  :root:active-view-transition &,
+  :root:active-view-transition & > .react-aria-Modal {
+    transition: none;
+  }
+  .react-aria-Dialog {
+    position: relative;
+    min-inline-size: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: clamp(var(--space-4), 3vw, var(--space-5));
+    outline: none;
+  }
+  @media (width < 48rem) {
+    & {
+      place-items: end center;
+      padding: 24px 0 0;
+    }
+    > .react-aria-Modal {
+      inline-size: 100%;
+      max-block-size: calc(100dvh - 24px);
+      border-inline: 0;
+      border-block-end: 0;
+      box-shadow: none;
+    }
+    &[data-entering] > .react-aria-Modal {
+      opacity: 0;
+      translate: 0 36px;
+    }
   }
 `;

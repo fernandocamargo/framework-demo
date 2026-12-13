@@ -9,6 +9,7 @@ export default () => css`
     --paper-2: oklch(0.235 0.022 var(--hue));
     --paper-3: oklch(0.285 0.026 var(--hue));
     --sheet: oklch(0.205 0.02 var(--hue));
+    --plate: oklch(0.84 0.014 var(--hue));
     --ink: oklch(0.93 0.018 var(--hue));
     --dim: oklch(0.74 0.022 var(--hue));
     --line: oklch(0.62 0.02 var(--hue));

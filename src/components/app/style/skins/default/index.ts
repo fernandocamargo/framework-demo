@@ -22,7 +22,6 @@ export default () => css`
     padding-inline: var(--edge);
     border-block-end: 1px solid var(--line);
     background: var(--paper);
-    transition: background-color var(--ambient) var(--ease-move);
     view-transition-name: title-block;
   }
   > header > a[href="#main"] {
@@ -70,6 +69,9 @@ export default () => css`
       background: transparent;
       color: var(--ink);
     }
+    &:is([data-focus-visible], :focus-visible) {
+      outline-offset: -4px;
+    }
     /* The current sheet is marked the way a drawing marks the part that changed: with a heavier stroke. */
     &[aria-current="page"] {
       color: var(--ink);
@@ -115,8 +117,8 @@ export default () => css`
     clip-path: inset(0);
     animation: hatch-drift 1300ms linear infinite;
     transition:
-      opacity var(--touch) linear 120ms,
-      clip-path var(--sheet-in) var(--ease-arrive) 120ms;
+      opacity var(--touch) linear 220ms,
+      clip-path var(--sheet-in) var(--ease-arrive) 220ms;
   }
 
   /* The sheet. */
@@ -153,7 +155,6 @@ export default () => css`
     box-shadow: none;
     color: var(--ink);
     overflow: visible;
-    transition: background-color var(--ambient) var(--ease-move);
     view-transition-name: foot;
     > * {
       display: flex;
@@ -225,7 +226,6 @@ export default () => css`
       border: 0;
       border-block-start: 1px solid var(--line);
       background: var(--paper);
-      transition: background-color var(--ambient) var(--ease-move);
       view-transition-name: tabs;
       > a,
       > button {
@@ -267,20 +267,25 @@ export default () => css`
       border-block-start: 1px solid var(--line);
       background: var(--sheet);
       overflow: auto;
-      translate: 0 100%;
+      opacity: 0;
+      translate: 0 16px;
       transition:
-        translate var(--sheet-out) var(--ease-leave),
-        display var(--sheet-out) allow-discrete,
-        overlay var(--sheet-out) allow-discrete;
+        opacity var(--door-out) var(--ease-leave),
+        translate var(--door-out) var(--ease-leave),
+        display var(--door-out) allow-discrete,
+        overlay var(--door-out) allow-discrete;
       &:popover-open {
         display: grid;
+        opacity: 1;
         translate: 0 0;
         transition:
-          translate var(--sheet-in) var(--ease-arrive),
-          display var(--sheet-in) allow-discrete,
-          overlay var(--sheet-in) allow-discrete;
+          opacity var(--door-in) var(--ease-arrive),
+          translate var(--door-in) var(--ease-arrive),
+          display var(--door-in) allow-discrete,
+          overlay var(--door-in) allow-discrete;
         @starting-style {
-          translate: 0 100%;
+          opacity: 0;
+          translate: 0 16px;
         }
       }
       &::backdrop {
