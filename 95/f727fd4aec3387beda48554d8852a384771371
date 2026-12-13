@@ -1,0 +1,14 @@
+perf/scorecard.md
+  h_c82b19fdcb9818 6,16,19,23-28,34-45,49-60,66,72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "95f727fd4aec3387beda48554d8852a384771371",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
