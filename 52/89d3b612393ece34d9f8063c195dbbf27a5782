@@ -1,0 +1,69 @@
+e2e/failures.spec.ts
+  s_cef0f155ba84cf::t_13b6148c605051 74-91,98-99
+src/clients/sentry/index.ts
+  s_2e1e73c861ea94::t_b9c402c5e5131c 1-2,6-13,21-33,37,41-51,57,61,67,71-72,77-85,90,96,115-116,120,124,127-135
+src/clients/sentry/types.ts
+  s_2e1e73c861ea94::t_ef1dcba932ee61 3-14,25-29
+src/components/app/components/lab/components/panel/components/sentry/handlers.ts
+  s_2e1e73c861ea94::t_92d988cecbfc1d 1-3
+src/components/app/components/lab/components/panel/components/sentry/helpers/events.ts
+  s_9b318f06d26bd1::t_18dc6d864343a7 1-58
+src/components/app/components/lab/components/panel/components/sentry/i18n.ts
+  s_2e1e73c861ea94::t_2eeb79e5fec02a 1-24
+src/components/app/components/lab/components/panel/components/sentry/i18n/pt-br.json
+  s_2e1e73c861ea94::t_aa2dbc6839cf65 1-17
+src/components/app/components/lab/components/panel/components/sentry/props.ts
+  s_2e1e73c861ea94::t_0301c3de7b1936 1-23
+src/components/app/components/lab/components/panel/components/sentry/render.tsx
+  s_2e1e73c861ea94::t_f19f77db34d8b5 1-71
+src/components/app/components/lab/components/panel/components/sentry/style.ts
+  s_2e1e73c861ea94::t_601c21d72d5bca 1-125
+src/components/app/components/lab/components/panel/i18n.ts
+  s_9b318f06d26bd1::t_e3da596d5db13b 20,41
+src/components/app/components/lab/components/panel/i18n/pt-br.json
+  s_9b318f06d26bd1::t_2980ee4d8c7cb6 35-36
+src/components/app/components/lab/components/panel/render.tsx
+  s_9b318f06d26bd1::t_0510e589e5d218 6,45-51,232,247-249
+src/components/app/components/lab/components/panel/style.ts
+  s_9b318f06d26bd1::t_1b1f44f5d99df0 205,237,245-314,317-319,321-338
+src/services/monitoring/helpers/sentry.ts
+  s_2e1e73c861ea94::t_13a8cb94e3cf9e 1-5
+src/services/monitoring/index.ts
+  s_cef0f155ba84cf::t_0c69b9c2059cb1 5,20,23,25
+src/services/monitoring/monitoring.test.ts
+  s_cef0f155ba84cf::t_6f34c2c09c90bc 8,10-11,48,151-154,191-197,199-206,217-225,228-230,253-254
+src/store/slices/lab/types.ts
+  s_2e1e73c861ea94::t_8b3d7b8b122d20 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5289d3b612393ece34d9f8063c195dbbf27a5782",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_9b318f06d26bd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2715d-7653-7d72-a9bb-da57f54e0cee",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_cef0f155ba84cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27160-3ccd-7df2-b19e-55c078a5dccd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
