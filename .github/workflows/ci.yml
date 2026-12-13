@@ -141,6 +141,10 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN || 'https://f4eee4f7b2f66affdcc3883f2ee4ed21@o4512596270645248.ingest.de.sentry.io/4512596369801296' }}
+          SENTRY_ENVIRONMENT: production
+          SENTRY_RELEASE: stockroom@${{ github.sha }}
       # Storybook at storybook/: its build links its files relatively, so it needs no base.
       - run: npx storybook build --config-dir framework/storybook/config --output-dir dist/storybook --quiet
         env:

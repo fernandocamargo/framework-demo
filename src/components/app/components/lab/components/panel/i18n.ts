@@ -17,6 +17,7 @@ export default {
     refresh: "refresh",
     request: "request",
     retry: "retry",
+    sentry: "sentry",
     stale: "stale",
     write: "write",
   },
@@ -37,6 +38,7 @@ export default {
     flagsTitle: "Feature flags",
     label: "Activity",
     network: "API client",
+    sentry: "Sentry",
   },
   title: "Network lab",
   token: {

@@ -1,4 +1,6 @@
 import babel from "@rolldown/plugin-babel";
+import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
+import type { SentryVitePluginOptions } from "@sentry/bundler-plugins/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
@@ -78,6 +80,23 @@ export function copy(
   this.emitFile({ fileName: "404.html", source: index.source, type: "asset" });
 }
 
+export const createSentryPlugin = () => {
+  const authToken = process.env.SENTRY_AUTH_TOKEN;
+  const release = process.env.SENTRY_RELEASE;
+
+  const options: SentryVitePluginOptions = {
+    authToken,
+    disable: !authToken,
+    org: "everything-dies",
+    project: "stockroom",
+    telemetry: false,
+  };
+
+  if (release) options.release = { name: release };
+
+  return sentryVitePlugin(options);
+};
+
 export default defineConfig({
   // GitHub Pages serves the app under the repository's name; the workflow sets it.
   base: process.env.BASE_PATH ?? "/",
@@ -134,6 +153,8 @@ export default defineConfig({
       // Stockroom's production messages come from compiled folders.
       name: "stockroom:compiled-icu",
     },
+    // After all other plugins so hidden source maps reflect the final bundle and stay out of dist/.
+    createSentryPlugin(),
   ],
   preview: { port: 5181, strictPort: true },
   resolve: {

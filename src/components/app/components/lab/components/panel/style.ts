@@ -202,7 +202,7 @@ export default () => css`
 
   [role="tablist"] {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block-end: 1px solid var(--border-strong);
     background: var(--paper-2, var(--surface-2));
   }
@@ -234,7 +234,7 @@ export default () => css`
   }
 
   /* Hairline tree-spine activity ledger: branch color carries semantic state. */
-  ol {
+  [role="tabpanel"] > ol {
     position: relative;
     display: grid;
     gap: 2px;
@@ -242,101 +242,100 @@ export default () => css`
     padding: 0 0 0 18px;
     list-style: none;
     border-inline-start: 1px solid var(--pencil, var(--border));
-  }
-  ol > li {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 2px 10px;
-    padding: 7px 10px;
-    border-block-end: 1px solid var(--pencil, var(--border));
-    font-size: var(--type-caption, 12px);
-    opacity: 1;
-    translate: 0 0;
-    transition:
-      opacity 180ms var(--ease-arrive, ease-out),
-      translate 180ms var(--ease-arrive, ease-out);
-    @starting-style {
-      opacity: 0;
-      translate: 0 -4px;
+
+    > li {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 2px 10px;
+      padding: 7px 10px;
+      border-block-end: 1px solid var(--pencil, var(--border));
+      font-size: var(--type-caption, 12px);
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        opacity 180ms var(--ease-arrive, ease-out),
+        translate 180ms var(--ease-arrive, ease-out);
+      @starting-style {
+        opacity: 0;
+        translate: 0 -4px;
+      }
     }
-  }
-  ol > li:last-child {
-    border-block-end: 0;
-  }
-  ol > li:not([itemtype]) {
-    color: var(--dim, var(--muted));
-    padding-inline-start: 0;
-  }
-  /* Horizontal L-connector from the vertical spine + semantic state dot. */
-  ol > li[itemtype]::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: -19px;
-    inset-block-start: 14px;
-    inline-size: 14px;
-    block-size: 1px;
-    background: var(--ok);
-  }
-  ol > li[itemtype]::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: -22px;
-    inset-block-start: 11px;
-    inline-size: 7px;
-    block-size: 7px;
-    background: var(--ok);
-  }
-  ol > li:has([href="https://schema.org/FailedActionStatus"])::before,
-  ol > li:has([href="https://schema.org/FailedActionStatus"])::after {
-    background: var(--danger);
-  }
-  ol > li:has([href="https://schema.org/ActiveActionStatus"])::before,
-  ol > li:has([href="https://schema.org/ActiveActionStatus"])::after {
-    background: var(--warn);
-  }
-  ol > li:has([href="https://schema.org/PotentialActionStatus"])::before {
-    background: var(--pencil, var(--border));
-  }
-  ol > li:has([href="https://schema.org/PotentialActionStatus"])::after {
-    background: var(--sheet, var(--surface));
-    border: 1.5px solid var(--dim, var(--muted));
-  }
-  ol > li > [itemprop="name"] {
-    grid-column: 1;
-    grid-row: 1;
-    color: var(--dim, var(--muted));
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  ol
+    > li:last-child {
+      border-block-end: 0;
+    }
+    > li:not([itemtype]) {
+      color: var(--dim, var(--muted));
+      padding-inline-start: 0;
+    }
+    /* Horizontal L-connector from the vertical spine + semantic state dot. */
+    > li[itemtype]::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -19px;
+      inset-block-start: 14px;
+      inline-size: 14px;
+      block-size: 1px;
+      background: var(--ok);
+    }
+    > li[itemtype]::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -22px;
+      inset-block-start: 11px;
+      inline-size: 7px;
+      block-size: 7px;
+      background: var(--ok);
+    }
+    > li:has([href="https://schema.org/FailedActionStatus"])::before,
+    > li:has([href="https://schema.org/FailedActionStatus"])::after {
+      background: var(--danger);
+    }
+    > li:has([href="https://schema.org/ActiveActionStatus"])::before,
+    > li:has([href="https://schema.org/ActiveActionStatus"])::after {
+      background: var(--warn);
+    }
+    > li:has([href="https://schema.org/PotentialActionStatus"])::before {
+      background: var(--pencil, var(--border));
+    }
+    > li:has([href="https://schema.org/PotentialActionStatus"])::after {
+      background: var(--sheet, var(--surface));
+      border: 1.5px solid var(--dim, var(--muted));
+    }
+    > li > [itemprop="name"] {
+      grid-column: 1;
+      grid-row: 1;
+      color: var(--dim, var(--muted));
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
     > li:has([href="https://schema.org/FailedActionStatus"])
-    > [itemprop="name"] {
-    color: var(--danger);
-  }
-  ol
+      > [itemprop="name"] {
+      color: var(--danger);
+    }
     > li:has([href="https://schema.org/ActiveActionStatus"])
-    > [itemprop="name"] {
-    color: var(--warn);
-  }
-  ol > li > time {
-    grid-column: 2;
-    grid-row: 1;
-    color: var(--dim, var(--muted));
-    font-size: 11px;
-  }
-  ol > li > [itemprop="description"] {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
+      > [itemprop="name"] {
+      color: var(--warn);
+    }
+    > li > time {
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--dim, var(--muted));
+      font-size: 11px;
+    }
+    > li > [itemprop="description"] {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
   }
 
   /* Pinned tabular telemetry strip. */

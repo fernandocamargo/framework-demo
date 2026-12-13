@@ -17,6 +17,7 @@ export type Entry = {
     | "refresh"
     | "request"
     | "retry"
+    | "sentry"
     | "stale"
     | "write";
   text: string;

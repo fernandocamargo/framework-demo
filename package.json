@@ -86,6 +86,7 @@
     "@oxlint/plugins": "1.96.0",
     "@playwright/test": "1.65.2",
     "@rolldown/plugin-babel": "0.3.2",
+    "@sentry/bundler-plugins": "11.27.0",
     "@storybook/addon-a11y": "11.0.2",
     "@storybook/addon-docs": "11.0.2",
     "@storybook/addon-vitest": "11.0.2",

@@ -3,6 +3,7 @@ import { Button, Tab, TabList, TabPanel, Tabs } from "react-aria-components";
 
 import Flags from "@/components/app/components/flags/components/list";
 
+import Sentry from "./components/sentry";
 import { isEmpty, render } from "./helpers/entries";
 
 export default ({
@@ -41,7 +42,13 @@ export default ({
     requests: { label: networkLabel, none },
     status,
     summary: { events: eventsLabel, failed: failedLabel, faults: faultsLabel },
-    tabs: { flags, flagsTitle, label: tabsLabel, network: networkTab },
+    tabs: {
+      flags,
+      flagsTitle,
+      label: tabsLabel,
+      network: networkTab,
+      sentry: sentryTab,
+    },
     title,
     token: { label: tokenLabel, minutes },
   },
@@ -222,6 +229,7 @@ export default ({
         <TabList aria-label={tabsLabel}>
           <Tab id="network">{networkTab}</Tab>
           <Tab id="flags">{flags}</Tab>
+          <Tab id="sentry">{sentryTab}</Tab>
         </TabList>
         <TabPanel id="network">
           <ol aria-label={networkLabel}>
@@ -235,6 +243,9 @@ export default ({
               <Flags />
             </OpenFeatureProvider>
           </section>
+        </TabPanel>
+        <TabPanel id="sentry">
+          <Sentry />
         </TabPanel>
       </Tabs>
     </div>

@@ -43,6 +43,7 @@ export default {
   entry: [
     "src/main.tsx",
     "src/environment.ts",
+    ...discoverLayer(path.resolve("src/environment"), "types"),
     ...folders.listComponentFolders(path.resolve("src")).flatMap(discover),
     ...discoverLayer(path.resolve("src/components/root"), "config"),
     ...folders

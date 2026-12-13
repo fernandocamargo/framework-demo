@@ -1,7 +1,16 @@
+import type { BrowserOptions } from "@sentry/browser";
+
 import { describeError } from "framework";
 import type { FailureDetail } from "framework";
 
-import type { SentryLoader, SentrySdk, SentryState } from "./types";
+import type {
+  SentryConfig,
+  SentryInitConfig,
+  SentryLoader,
+  SentrySdk,
+  SentryState,
+  SentryTarget,
+} from "./types";
 
 export const logSentryError = (cause: unknown) => {
   const { error: write } = console;
@@ -9,51 +18,82 @@ export const logSentryError = (cause: unknown) => {
   write("[monitoring:sentry]", cause);
 };
 
+export const parseDsn = (dsn: string | undefined): SentryTarget | undefined => {
+  if (!dsn) return undefined;
+
+  try {
+    const { host, pathname } = new URL(dsn);
+    const projectId = pathname.replace(/^\//u, "");
+
+    return host && projectId ? { host, projectId } : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const importSentry: SentryLoader = () => import("@sentry/browser");
 
 export const initSentry = async (
-  dsn: string,
+  config: SentryInitConfig,
   loadSdk: SentryLoader,
 ): Promise<SentrySdk> => {
   const sdk = await loadSdk();
-  sdk.init({ defaultIntegrations: false, dsn });
+
+  const options: BrowserOptions = {
+    defaultIntegrations: false,
+    dsn: config.dsn,
+  };
+
+  if (config.environment) options.environment = config.environment;
+
+  if (config.release) options.release = config.release;
+
+  sdk.init(options);
 
   return sdk;
 };
 
 export const loadSentry = (
-  dsn: string,
+  config: SentryInitConfig,
   state: SentryState,
   loadSdk: SentryLoader,
 ) => {
-  if (!state.ready) state.ready = initSentry(dsn, loadSdk);
+  if (!state.ready) state.ready = initSentry(config, loadSdk);
 
   return state.ready;
 };
 
 export const captureFailure = async (
-  dsn: string | undefined,
+  config: SentryConfig,
   state: SentryState,
   loadSdk: SentryLoader,
   failure: FailureDetail,
-) => {
-  if (!dsn) return;
+): Promise<string | undefined> => {
+  if (!config.dsn) return undefined;
 
   let sdk: SentrySdk;
 
   try {
-    sdk = await loadSentry(dsn, state, loadSdk);
+    sdk = await loadSentry(
+      {
+        dsn: config.dsn,
+        environment: config.environment,
+        release: config.release,
+      },
+      state,
+      loadSdk,
+    );
   } catch (cause) {
     state.ready = undefined;
     logSentryError(cause);
 
-    return;
+    return undefined;
   }
 
   try {
     const snapshot = await failure.snapshot();
 
-    sdk.captureException(failure.error, {
+    return sdk.captureException(failure.error, {
       extra: {
         componentStack: failure.componentStack,
         error: describeError(failure.error),
@@ -72,13 +112,24 @@ export const captureFailure = async (
     });
   } catch (cause) {
     logSentryError(cause);
+
+    return undefined;
   }
 };
 
-export default ({ env: { sentryDsn } }) => {
+export const createClient = (config: SentryConfig) => {
   const state: SentryState = { ready: undefined };
 
   return {
-    capture: captureFailure.bind(undefined, sentryDsn, state, importSentry),
+    capture: captureFailure.bind(undefined, config, state, importSentry),
   };
 };
+
+export default ({
+  environment: { mode, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE },
+}) =>
+  createClient({
+    dsn: SENTRY_DSN,
+    environment: SENTRY_ENVIRONMENT ?? mode,
+    release: SENTRY_RELEASE,
+  });
