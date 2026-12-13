@@ -11,9 +11,16 @@ import {
   QueryCache,
   QueryClient,
 } from "@tanstack/query-core";
-import { Predicate } from "effect";
 
-import { mark, markFailure, report as notify, partOf } from "./errors";
+import {
+  isFunction,
+  isObject,
+  isText as isString,
+  mark,
+  markFailure,
+  report as notify,
+  partOf,
+} from "./errors";
 import type { Stream } from "./types.ts";
 
 export type { Stream } from "./types.ts";
@@ -40,10 +47,10 @@ export const report = (
 };
 
 export const folderOf = (meta: QueryMeta | undefined) =>
-  Predicate.isString(meta?.frameworkFolder) ? meta.frameworkFolder : undefined;
+  isString(meta?.frameworkFolder) ? meta.frameworkFolder : undefined;
 
 export const sourceOfMeta = (meta: QueryMeta | undefined) =>
-  Predicate.isString(meta?.frameworkSource) ? meta.frameworkSource : undefined;
+  isString(meta?.frameworkSource) ? meta.frameworkSource : undefined;
 
 export const reject: NonNullable<MutationCacheConfig["onError"]> = (
   cause,
@@ -88,8 +95,9 @@ export const open = <Value>(
 export const isStreaming = <Value>(
   value: AsyncIterable<Value> | Value,
 ): value is AsyncIterable<Value> =>
-  Predicate.hasProperty(value, Symbol.asyncIterator) &&
-  Predicate.isFunction(value[Symbol.asyncIterator]);
+  isObject(value) &&
+  Symbol.asyncIterator in value &&
+  isFunction(value[Symbol.asyncIterator]);
 
 export const resolve = <Value>(
   context: QueryFunctionContext,
@@ -146,21 +154,16 @@ export const stripIndex = (file: string) =>
 export const locate = (key: QueryKey | undefined) => {
   if (key?.[0] !== "framework" || key[1] !== "read") return undefined;
 
-  if (key[2] === "operation" && Predicate.isString(key[3]))
-    return stripIndex(key[3]);
+  if (key[2] === "operation" && isString(key[3])) return stripIndex(key[3]);
 
-  return Predicate.isString(key[2]) ? key[2] : undefined;
+  return isString(key[2]) ? key[2] : undefined;
 };
 
 export const sourceOf = (key: QueryKey | undefined) => {
   if (key?.[0] !== "framework" || key[1] !== "read") return undefined;
 
-  if (
-    key[2] === "operation" &&
-    Predicate.isString(key[3]) &&
-    Predicate.isString(key[4])
-  )
+  if (key[2] === "operation" && isString(key[3]) && isString(key[4]))
     return `${stripIndex(key[3])}.${key[4]}`;
 
-  return Predicate.isString(key[2]) ? "async" : undefined;
+  return isString(key[2]) ? "async" : undefined;
 };

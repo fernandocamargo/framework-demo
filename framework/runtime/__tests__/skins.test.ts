@@ -2,7 +2,6 @@ import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
 import type { ConfigureStoreOptions } from "@reduxjs/toolkit";
 import { QueryClient, queryOptions } from "@tanstack/react-query";
 import { act, cleanup, render } from "@testing-library/react";
-import { Predicate } from "effect";
 import {
   mkdirSync,
   mkdtempSync,
@@ -21,6 +20,7 @@ import ts from "typescript";
 
 import { compileRender } from "#framework/plugin/fixture.ts";
 import framework from "#framework/plugin/index.ts";
+import { isObject, isText } from "#framework/runtime/errors";
 import { Interim, useInterim } from "#framework/runtime/interim";
 import { install } from "#framework/runtime/style";
 import type { SkinLoaders, SkinModule } from "#framework/runtime/types";
@@ -261,7 +261,7 @@ export const read = (context: Context, file: string) => {
 
   if (file === "@tanstack/react-query") return { queryOptions };
 
-  if (file === "effect") return { Predicate };
+  if (file === "./errors.ts") return { isObject, isText, report: ignore };
 
   if (file === "redux-persist") return { REHYDRATE };
 

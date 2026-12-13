@@ -13,6 +13,7 @@ import type {
   Failures,
   Info,
   Part,
+  SnapshotEnricher,
 } from "./types.ts";
 
 export type {
@@ -114,12 +115,71 @@ export function partOf(error: FallbackProps["error"]) {
     : undefined;
 }
 
-export class Dispatch extends EventTarget {
-  declare addEventListener: Failures["addEventListener"];
-  declare removeEventListener: Failures["removeEventListener"];
-}
+export const GLOBAL_OBSERVER = "*";
 
-export const failures = new Dispatch();
+export const snapshotEnrichers: SnapshotEnricher[] = [];
+
+export const unregisterSnapshotEnricher = (enricher: SnapshotEnricher) => {
+  const index = snapshotEnrichers.indexOf(enricher);
+
+  if (index >= 0) snapshotEnrichers.splice(index, 1);
+};
+
+export const registerSnapshotEnricher = (enricher: SnapshotEnricher) => {
+  if (!snapshotEnrichers.includes(enricher)) snapshotEnrichers.push(enricher);
+
+  return unregisterSnapshotEnricher.bind(undefined, enricher);
+};
+
+export const invokeLegacyListener = (
+  listener: (event: Failure) => void,
+  detail: FailureDetail,
+) => {
+  listener(new CustomEvent("failure", { detail }));
+};
+
+export const matchesRawListener = (
+  listener: (event: Failure) => void,
+  registration: FailureRegistration,
+) => registration.raw === listener;
+
+export const addLegacyFailureListener: Failures["addEventListener"] = (
+  type,
+  listener,
+) => {
+  if (
+    type !== "failure" ||
+    failureListeners.some(matchesRawListener.bind(undefined, listener))
+  )
+    return;
+
+  const registration: FailureRegistration = {
+    folder: GLOBAL_OBSERVER,
+    handler: invokeLegacyListener.bind(undefined, listener),
+    raw: listener,
+  };
+
+  failureListeners.push(registration);
+  failureListeners.sort(compareRegistration);
+};
+
+export const removeLegacyFailureListener: Failures["removeEventListener"] = (
+  type,
+  listener,
+) => {
+  if (type !== "failure") return;
+
+  const registration = failureListeners.find(
+    matchesRawListener.bind(undefined, listener),
+  );
+
+  if (registration) unregisterFailureListener(registration);
+};
+
+export const failures: Failures = {
+  addEventListener: addLegacyFailureListener,
+  removeEventListener: removeLegacyFailureListener,
+};
 
 export const toasts = new UNSTABLE_ToastQueue<Error>({ maxVisibleToasts: 3 });
 
@@ -185,6 +245,7 @@ export const matchesFailureScope = (
   scope: string,
   folder: string | undefined,
 ) =>
+  scope === GLOBAL_OBSERVER ||
   scope === ROOT_FOLDER ||
   (folder !== undefined &&
     (folder === scope || folder.startsWith(`${scope}/`)));
@@ -193,6 +254,11 @@ export const compareRegistration = (
   first: FailureRegistration,
   second: FailureRegistration,
 ) => {
+  if (first.folder === GLOBAL_OBSERVER)
+    return second.folder === GLOBAL_OBSERVER ? 0 : -1;
+
+  if (second.folder === GLOBAL_OBSERVER) return 1;
+
   if (first.folder === ROOT_FOLDER)
     return second.folder === ROOT_FOLDER ? 0 : 1;
 
@@ -266,9 +332,7 @@ export const markToastPrevented = (state: { prevented: boolean }) => {
   state.prevented = true;
 };
 
-export const notify = ({
-  detail: { error, handled, inline, surface },
-}: Failure) => {
+export const notify = ({ error, handled, inline, surface }: FailureDetail) => {
   if (
     !inline &&
     (["chart", "read", "render", "write"].includes(surface) ||
@@ -323,11 +387,7 @@ export const report = (
       surface: origin.surface ?? detail.surface ?? partOf(error) ?? "render",
     };
 
-    const event: Failure = new CustomEvent("failure", {
-      detail: failureDetail,
-    });
-
-    failures.dispatchEvent(event);
+    for (const enrich of snapshotEnrichers.slice()) enrich(failureDetail);
 
     for (const registration of failureListeners.slice())
       invokeFailureListener(failureDetail, registration);
@@ -337,7 +397,7 @@ export const report = (
       pendingFailures.push(failureDetail);
     }
 
-    if (!toastState.prevented) notify(event);
+    if (!toastState.prevented) notify(failureDetail);
   } finally {
     dispatching.active = false;
   }

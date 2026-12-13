@@ -3,7 +3,6 @@ import {
   useQueryErrorResetBoundary,
   useSuspenseQuery,
 } from "@tanstack/react-query";
-import { Predicate } from "effect";
 import { createContext, createElement, Suspense, useContext } from "react";
 import {
   UNSAFE_DataRouterContext,
@@ -15,7 +14,7 @@ import {
 import type { LoaderFunctionArgs, Location } from "react-router";
 
 import { RAW_ROUTER } from "./constants";
-import { report } from "./errors";
+import { isObject, report } from "./errors";
 import { queries } from "./queries";
 import type {
   GatedRouter,
@@ -280,7 +279,8 @@ export const readyRoute = async <Module>(module: Module) => {
 };
 
 export const decideErrorStaleTime = (entry: { state: { data: unknown } }) =>
-  Predicate.hasProperty(entry.state.data, "fallback") &&
+  isObject(entry.state.data) &&
+  "fallback" in entry.state.data &&
   entry.state.data.fallback
     ? 0
     : Infinity;

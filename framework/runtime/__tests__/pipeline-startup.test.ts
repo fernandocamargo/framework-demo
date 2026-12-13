@@ -38,12 +38,8 @@ export async function verifyStartup() {
 
   const sources = [...new Set(startup.flatMap(readSources))].sort();
 
-  // These are the Effect sources in Report's startup at 675b4ac^.
-  expect(sources).toEqual([
-    "effect/dist/Function.js",
-    "effect/dist/Predicate.js",
-    "effect/dist/internal/predicate.js",
-  ]);
+  // Startup failure pipeline pulls zero Effect sources; Schema/Formatter stay deferred.
+  expect(sources).toEqual([]);
   expect(chunks.flatMap(readSources)).toContain("effect/dist/Schema.js");
   expect(chunks.flatMap(readSources)).toContain("effect/dist/Formatter.js");
 

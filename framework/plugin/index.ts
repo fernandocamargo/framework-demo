@@ -391,7 +391,12 @@ export const provideAst = (loaded: ts.Expression, child: ts.Expression) =>
  * `function Name(input) { … useSuspenseQueries({ queries: [query(locale)] }) … }`. A translation
  * that fails to load resolves to the source's messages, so this read only waits, never fails.
  */
-export const failureAst = (name: string, query: string, fallback: string) =>
+export const failureAst = (
+  name: string,
+  reader: string,
+  fallback: string,
+  compile = false,
+) =>
   functionOf(
     name,
     ["input"],
@@ -403,25 +408,27 @@ export const failureAst = (name: string, query: string, fallback: string) =>
           property(call(identifier("useLocale")), "locale"),
         ),
       ),
-      constant(
-        factory.createArrayBindingPattern([
-          factory.createBindingElement(undefined, undefined, "messages"),
-        ]),
-        call(
-          identifier("useSuspenseQueries"),
-          object([
-            assignment(
-              "queries",
-              factory.createArrayLiteralExpression([
-                call(identifier(query), identifier("locale")),
+      compile
+        ? constant("messages", call(identifier(reader), identifier("locale")))
+        : constant(
+            factory.createArrayBindingPattern([
+              factory.createBindingElement(undefined, undefined, "messages"),
+            ]),
+            call(
+              identifier("useSuspenseQueries"),
+              object([
+                assignment(
+                  "queries",
+                  factory.createArrayLiteralExpression([
+                    call(identifier(reader), identifier("locale")),
+                  ]),
+                ),
               ]),
             ),
-          ]),
-        ),
-      ),
+          ),
       factory.createReturnStatement(
         provideAst(
-          member("messages", "data"),
+          compile ? identifier("messages") : member("messages", "data"),
           call(
             identifier("createElement"),
             identifier(fallback),
@@ -514,15 +521,20 @@ export function i18nAst(
     assignment("translations", object(translations.map(reference))),
   ]);
 
+  const runtimeImports: ([string, string] | string)[] = [
+    ...(hasTranslations ? ["followMessages"] : []),
+    ["query", "prepare"],
+    ...(compile
+      ? [["useMessages", "usePreparedMessages"] satisfies [string, string]]
+      : []),
+    ["show", "prepareShown"],
+    ["translate", "prepareTranslation"],
+    ...(compile ? [] : ["remove", "refresh"]),
+  ];
+
   return moduleAst([
     importStatement(path.join(path.dirname(runtime), "i18n.ts"), {
-      named: [
-        ...(hasTranslations ? ["followMessages"] : []),
-        ["query", "prepare"],
-        ["show", "prepareShown"],
-        ["translate", "prepareTranslation"],
-        ...(compile ? [] : ["remove", "refresh"]),
-      ],
+      named: runtimeImports,
     }),
     ...loaders,
     constant(
@@ -539,6 +551,7 @@ export function i18nAst(
             fields,
           ),
     ),
+    ...(compile ? [expose("spec", "spec")] : []),
     ...(hasTranslations
       ? compile
         ? [statementOf(call(identifier("followMessages"), identifier("spec")))]
@@ -559,6 +572,24 @@ export function i18nAst(
       ],
       true,
     ),
+    ...(compile
+      ? [
+          functionOf(
+            "useMessages",
+            ["locale"],
+            [
+              factory.createReturnStatement(
+                call(
+                  identifier("usePreparedMessages"),
+                  identifier("spec"),
+                  identifier("locale"),
+                ),
+              ),
+            ],
+            true,
+          ),
+        ]
+      : []),
     functionOf(
       "show",
       ["locale"],
@@ -600,6 +631,7 @@ export const i18nNames = (translations: Translations) => [
   "followMessages",
   "stopFollowingMessages",
   "prepare",
+  "usePreparedMessages",
   "prepareShown",
   "prepareTranslation",
   "remove",
@@ -607,6 +639,7 @@ export const i18nNames = (translations: Translations) => [
   "spec",
   "updated",
   "query",
+  "useMessages",
   "show",
   "translate",
   ...translations.flatMap(listTranslationNames),
@@ -1506,14 +1539,28 @@ function componentModuleAst(input: ComponentInputs) {
             importStatement("react-intl", { named: ["IntlProvider"] }),
           ]),
       importStatement(input.i18n, {
-        named: ["query", ...(input.placeholderMessages ? ["show"] : [])],
+        named: [
+          ...(simpleMessageFolder
+            ? [["spec", "messagesSpec"] satisfies [string, string]]
+            : input.compile
+              ? ["useMessages"]
+              : []),
+          ...(!input.compile || input.placeholderMessages ? ["query"] : []),
+          ...(input.placeholderMessages ? ["show"] : []),
+        ],
       }),
     );
 
   const tanstack = simpleMessageFolder
     ? []
     : [
-        ...(input.i18n || lazy ? ["useSuspenseQueries"] : []),
+        ...(input.compile
+          ? lazy && input.read
+            ? ["useSuspenseQueries"]
+            : []
+          : input.i18n || lazy
+            ? ["useSuspenseQueries"]
+            : []),
         ...(children.length ? ["usePrefetchQuery"] : []),
         ...(input.placeholderMessages ? ["useQuery"] : []),
         ...(error ? ["useQueryErrorResetBoundary"] : []),
@@ -1868,7 +1915,7 @@ function boundaryAst(
         ),
         identifier("undefined"),
         identifier(RENDER),
-        identifier("query"),
+        identifier("messagesSpec"),
       ),
     );
 
@@ -1892,22 +1939,28 @@ function boundaryAst(
   const early = lazy && read;
 
   if (reads || lazy) {
-    const queries = call(
-      identifier("useSuspenseQueries"),
-      object([
-        assignment(
-          "queries",
-          factory.createArrayLiteralExpression([
-            ...(early ? [identifier("read")] : []),
-            ...(i18n ? [call(identifier("query"), identifier("locale"))] : []),
+    const queryList = [
+      ...(early ? [identifier("read")] : []),
+      ...(!compile && i18n
+        ? [call(identifier("query"), identifier("locale"))]
+        : []),
+    ];
+
+    const queries = queryList.length
+      ? call(
+          identifier("useSuspenseQueries"),
+          object([
+            assignment(
+              "queries",
+              factory.createArrayLiteralExpression(queryList),
+            ),
           ]),
-        ),
-      ]),
-    );
+        )
+      : null;
 
     const names = [
       ...(early ? [bindingOf("answer")] : []),
-      ...(i18n ? [bindingOf("messages")] : []),
+      ...(!compile && i18n ? [bindingOf("messages")] : []),
     ];
 
     const rendered = call(
@@ -1942,11 +1995,28 @@ function boundaryAst(
               ]
             : []),
           ...(early ? [constant("read", call(identifier("useRead")))] : []),
-          names.some(ts.isBindingElement)
-            ? constant(factory.createArrayBindingPattern(names), queries)
-            : statementOf(queries),
+          ...(queries
+            ? [
+                names.some(ts.isBindingElement)
+                  ? constant(factory.createArrayBindingPattern(names), queries)
+                  : statementOf(queries),
+              ]
+            : []),
+          ...(compile && i18n
+            ? [
+                constant(
+                  "messages",
+                  call(identifier("useMessages"), identifier("locale")),
+                ),
+              ]
+            : []),
           factory.createReturnStatement(
-            i18n ? provideAst(member("messages", "data"), provided) : provided,
+            i18n
+              ? provideAst(
+                  compile ? identifier("messages") : member("messages", "data"),
+                  provided,
+                )
+              : provided,
           ),
         ],
         true,
@@ -1989,23 +2059,28 @@ function boundaryAst(
                     property(call(identifier("useLocale")), "locale"),
                   ),
                 ),
-                constant(
-                  "messages",
-                  factory.createElementAccessExpression(
-                    call(
-                      identifier("useSuspenseQueries"),
-                      object([
-                        assignment(
-                          "queries",
-                          factory.createArrayLiteralExpression([
-                            call(identifier("query"), identifier("locale")),
+                compile
+                  ? constant(
+                      "messages",
+                      call(identifier("useMessages"), identifier("locale")),
+                    )
+                  : constant(
+                      "messages",
+                      factory.createElementAccessExpression(
+                        call(
+                          identifier("useSuspenseQueries"),
+                          object([
+                            assignment(
+                              "queries",
+                              factory.createArrayLiteralExpression([
+                                call(identifier("query"), identifier("locale")),
+                              ]),
+                            ),
                           ]),
                         ),
-                      ]),
+                        0,
+                      ),
                     ),
-                    0,
-                  ),
-                ),
               ]
             : []),
           ...(read && !interim
@@ -2027,11 +2102,21 @@ function boundaryAst(
                   identifier("ProvideInterimAccess"),
                   factory.createNull(),
                   i18n
-                    ? provideAst(member("messages", "data"), provided)
+                    ? provideAst(
+                        compile
+                          ? identifier("messages")
+                          : member("messages", "data"),
+                        provided,
+                      )
                     : provided,
                 )
               : i18n
-                ? provideAst(member("messages", "data"), provided)
+                ? provideAst(
+                    compile
+                      ? identifier("messages")
+                      : member("messages", "data"),
+                    provided,
+                  )
                 : provided,
           ),
         ],
@@ -2152,7 +2237,14 @@ function boundaryAst(
 
   // An error layer that shows its folder's messages is rendered inside their provider.
   if (errorMessages)
-    statements.push(failureAst("Failure", "query", "ErrorFallback"));
+    statements.push(
+      failureAst(
+        "Failure",
+        compile ? "useMessages" : "query",
+        "ErrorFallback",
+        compile,
+      ),
+    );
 
   const errorFallback = call(
     identifier("createElement"),

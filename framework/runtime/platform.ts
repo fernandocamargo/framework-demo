@@ -1,36 +1,40 @@
-import { hasProperty, isString } from "effect/Predicate";
-
-import { failures, report } from "./errors";
+import {
+  isObject,
+  isText as isString,
+  registerSnapshotEnricher,
+  report,
+} from "./errors";
 import { capture, ignore } from "./snapshot";
 
 export const reject = ({ reason }: PromiseRejectionEvent) =>
   report(reason, { handled: false, surface: "promise" });
 
 export const isError = (event: Event): event is ErrorEvent =>
-  hasProperty(event, "error") &&
-  hasProperty(event, "message") &&
-  isString(event.message);
+  "error" in event && "message" in event && isString(event.message);
 
 export const isImage = (
   target: EventTarget | null,
 ): target is HTMLImageElement =>
-  hasProperty(target, "tagName") &&
+  isObject(target) &&
+  "tagName" in target &&
   target.tagName === "IMG" &&
-  hasProperty(target, "src") &&
+  "src" in target &&
   isString(target.src);
 
 export const isScript = (
   target: EventTarget | null,
 ): target is HTMLScriptElement =>
-  hasProperty(target, "tagName") &&
+  isObject(target) &&
+  "tagName" in target &&
   target.tagName === "SCRIPT" &&
-  hasProperty(target, "src") &&
+  "src" in target &&
   isString(target.src);
 
 export const isLink = (target: EventTarget | null): target is HTMLLinkElement =>
-  hasProperty(target, "tagName") &&
+  isObject(target) &&
+  "tagName" in target &&
   target.tagName === "LINK" &&
-  hasProperty(target, "href") &&
+  "href" in target &&
   isString(target.href);
 
 export const MEDIA_TAGS = new Set(["AUDIO", "IFRAME", "SOURCE", "VIDEO"]);
@@ -42,10 +46,11 @@ export const isMedia = (
   | HTMLIFrameElement
   | HTMLSourceElement
   | HTMLVideoElement =>
-  hasProperty(target, "tagName") &&
+  isObject(target) &&
+  "tagName" in target &&
   isString(target.tagName) &&
   MEDIA_TAGS.has(target.tagName) &&
-  hasProperty(target, "src") &&
+  "src" in target &&
   isString(target.src);
 
 export const formatLocation = (event: ErrorEvent) =>
@@ -73,7 +78,12 @@ export const fail = (event: Event) => {
         ? target.href
         : undefined;
 
-  if (address && hasProperty(target, "tagName") && isString(target.tagName)) {
+  if (
+    address &&
+    isObject(target) &&
+    "tagName" in target &&
+    isString(target.tagName)
+  ) {
     const tag = target.tagName.toLowerCase();
 
     report(new Error(`Resource failed: ${address}`), {
@@ -85,6 +95,14 @@ export const fail = (event: Event) => {
   }
 };
 
+export const disconnect = (
+  controller: AbortController,
+  stopSnapshot: () => void,
+) => {
+  stopSnapshot();
+  controller.abort();
+};
+
 export const connect = () => {
   if (
     typeof window === "undefined" ||
@@ -92,10 +110,7 @@ export const connect = () => {
   )
     return ignore;
   const controller = new AbortController();
-  failures.addEventListener("failure", capture, {
-    capture: true,
-    signal: controller.signal,
-  });
+  const stopSnapshot = registerSnapshotEnricher(capture);
   window.addEventListener("error", fail, {
     capture: true,
     signal: controller.signal,
@@ -104,5 +119,5 @@ export const connect = () => {
     signal: controller.signal,
   });
 
-  return controller.abort.bind(controller);
+  return disconnect.bind(undefined, controller, stopSnapshot);
 };

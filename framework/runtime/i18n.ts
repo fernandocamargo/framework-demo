@@ -8,17 +8,18 @@ import { parse } from "@formatjs/icu-messageformat-parser";
 import type { Action } from "@reduxjs/toolkit";
 import { keepPreviousData } from "@tanstack/query-core";
 import { queryOptions } from "@tanstack/react-query";
-import { Predicate } from "effect";
+import { use } from "react";
 import type { MessageDescriptor } from "react-intl";
 import { REHYDRATE } from "redux-persist";
 
 import { SOURCE_LOCALE } from "./constants.ts";
-import { report } from "./errors.ts";
+import { isObject, isText as isString, report } from "./errors.ts";
 import { queries } from "./queries";
 import { isBootstrapped, listener, store } from "./session.ts";
 import type {
   FlatSession,
   Intl,
+  LoadedMessages,
   Message,
   MessageFormatter,
   Messages,
@@ -81,8 +82,7 @@ export const readPlain = (
 ): string | undefined => {
   if (loaded === undefined) return fallback;
 
-  if (Predicate.isString(loaded))
-    return isPlainMessage(loaded) ? loaded : undefined;
+  if (isString(loaded)) return isPlainMessage(loaded) ? loaded : undefined;
 
   if (loaded.length === 1 && loaded[0]?.type === 0) return loaded[0].value;
 
@@ -102,7 +102,7 @@ export const describe = (
   if (!Array.isArray(value) && value instanceof Object)
     return [key, walk(intl, id, value)];
 
-  if (Predicate.isString(value) && value.length > 0 && isPlainMessage(value)) {
+  if (isString(value) && value.length > 0 && isPlainMessage(value)) {
     const plain = readPlain(intl.messages[id], value);
 
     if (plain !== undefined) return [key, plain];
@@ -239,8 +239,9 @@ export const show = (spec: MessagesSpec, locale: string) =>
   });
 
 export const readLocale = (state: FlatSession) =>
-  Predicate.hasProperty(state, "settings/i18n/locale") &&
-  Predicate.isString(state["settings/i18n/locale"])
+  isObject(state) &&
+  "settings/i18n/locale" in state &&
+  isString(state["settings/i18n/locale"])
     ? state["settings/i18n/locale"]
     : undefined;
 
@@ -282,9 +283,43 @@ export const followMessages = (spec: MessagesSpec) => {
   return unfollowMessages.bind(undefined, preloader);
 };
 
+/**
+ * Reads a folder's messages for a locale without mounting a TanStack Query observer:
+ * synchronous and cached on `spec` for the source locale, synchronous cache hit for loaded
+ * translations, and React `use()` on the in-flight query promise only while a chunk loads.
+ */
+export const useMessages = (
+  spec: MessagesSpec,
+  locale: string,
+): LoadedMessages => {
+  if (!fileOf(spec, locale)) {
+    if (spec.source?.locale === locale) return spec.source.loaded;
+
+    const loaded = flatten(spec, locale);
+
+    if (Object.isExtensible(spec)) spec.source = { loaded, locale };
+
+    return loaded;
+  }
+
+  const options = query(spec, locale);
+
+  const existing = queries.getQueryCache().find<LoadedMessages>({
+    exact: true,
+    queryKey: options.queryKey,
+  });
+
+  if (existing?.state.data !== undefined) return existing.state.data;
+
+  return use(existing?.promise ?? queries.fetchQuery(options));
+};
+
 /** A hot update of a folder's messages: every locale it holds loads again from the updated spec. */
 export const refresh = (spec: MessagesSpec) => {
-  if (Object.isExtensible(spec)) spec.cache = undefined;
+  if (Object.isExtensible(spec)) {
+    spec.cache = undefined;
+    spec.source = undefined;
+  }
 
   return queries.refetchQueries({
     queryKey: ["framework", "messages", spec.path],

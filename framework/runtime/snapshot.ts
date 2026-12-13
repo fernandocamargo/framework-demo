@@ -1,7 +1,16 @@
 import type { Mutation, Query } from "@tanstack/query-core";
 
-import { describeError, failures, partOf, report } from "./errors";
-import type { Failure, SnapshotRouter as Router } from "./types.ts";
+import {
+  describeError,
+  partOf,
+  registerSnapshotEnricher,
+  report,
+} from "./errors";
+import type {
+  Failure,
+  FailureDetail,
+  SnapshotRouter as Router,
+} from "./types.ts";
 
 export type { SnapshotRouter as Router } from "./types.ts";
 
@@ -47,7 +56,7 @@ export const read = async () => {
 export const complete = async (previous: Failure["detail"]["snapshot"]) =>
   sanitize(Object.assign({}, await read(), await previous()));
 
-export const capture = ({ detail }: Failure) => {
+export const capture = (detail: FailureDetail) => {
   detail.snapshot = complete.bind(undefined, detail.snapshot);
 };
 
@@ -96,19 +105,18 @@ export const include = async (
   previous: Failure["detail"]["snapshot"],
 ) => Object.assign({}, await previous(), navigate(router));
 
-export const extend = (router: Router, { detail }: Failure) => {
+export const extend = (router: Router, detail: FailureDetail) => {
   detail.snapshot = include.bind(undefined, router, detail.snapshot);
 };
 
 /** The platform owns the listener and React owns its subscription lifetime. */
 export const subscribe = (router: Router, _receive: () => void) => {
-  const listener = extend.bind(undefined, router);
-  failures.addEventListener("failure", listener, true);
+  const stopSnapshot = registerSnapshotEnricher(extend.bind(undefined, router));
 
   const unsubscribe = router.subscribe(recover.bind(undefined, router));
   recover(router, router.state);
 
-  return close.bind(undefined, listener, unsubscribe);
+  return close.bind(undefined, stopSnapshot, unsubscribe);
 };
 
 export const ignore = () => undefined;
@@ -131,10 +139,7 @@ export const recover = (
   }
 };
 
-export const close = (
-  listener: (event: Failure) => void,
-  unsubscribe: () => void,
-) => {
-  failures.removeEventListener("failure", listener, true);
+export const close = (stopSnapshot: () => void, unsubscribe: () => void) => {
+  stopSnapshot();
   unsubscribe();
 };

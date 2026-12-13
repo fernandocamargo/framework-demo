@@ -1,8 +1,7 @@
-import { Predicate } from "effect";
 import { useTransition } from "react";
 import type { TransitionStartFunction } from "react";
 
-import { partOf, report } from "./errors";
+import { isThenable as isPromiseLike, partOf, report } from "./errors";
 
 export const recover = (
   folder: string | undefined,
@@ -46,7 +45,7 @@ export const guard = <Parameters extends unknown[], Answer>(
   try {
     const answer = handler(...parameters);
 
-    return Predicate.isPromiseLike(answer)
+    return isPromiseLike(answer)
       ? Promise.resolve(answer).then(
           keep,
           recover.bind(undefined, folder, inline, source),
@@ -69,7 +68,7 @@ export const startPending = <Parameters extends unknown[], Answer>(
   try {
     const answer = handler(...parameters);
 
-    if (Predicate.isPromiseLike(answer))
+    if (isPromiseLike(answer))
       return transition(run.bind(undefined, folder, false, source, answer));
 
     return answer;

@@ -4,7 +4,6 @@ import {
   configureStore,
   createListenerMiddleware,
 } from "@reduxjs/toolkit";
-import { Predicate } from "effect";
 import type { ReactNode } from "react";
 import { createElement } from "react";
 import { Provider } from "react-redux";
@@ -25,7 +24,7 @@ import type { ModuleNamespace } from "vite/types/hot.d.ts";
 
 import type {} from "#framework/storybook/vite.d.ts";
 
-import { report } from "./errors.ts";
+import { isObject, report } from "./errors.ts";
 import { reducer } from "./reducers.ts";
 import type {
   Defaults,
@@ -72,11 +71,12 @@ export const reportStorageError = (cause: unknown) => {
 
 export const hasRehydrateError = (action: Action) =>
   action.type === REHYDRATE &&
-  Predicate.hasProperty(action, "err") &&
+  isObject(action) &&
+  "err" in action &&
   Boolean(action.err);
 
 export const reportRehydrateError = (action: Action) => {
-  if (Predicate.hasProperty(action, "err") && action.err)
+  if (isObject(action) && "err" in action && action.err)
     report(action.err, {
       folder: "framework/session",
       handled: true,

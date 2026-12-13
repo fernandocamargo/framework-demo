@@ -584,11 +584,19 @@ export interface ServiceBranch {
 export type Message = MessageFormatElement[] | string;
 
 /** What a component folder's generated module carries about its messages. */
+export type LoadedMessages = {
+  defaultLocale: string;
+  fallback?: boolean;
+  locale: string;
+  messages: Record<string, MessageFormatElement[]>;
+};
+
 export type MessagesSpec = {
   cache?: { intl: Intl; value: Messages };
   i18n?: { default?: MessageSource };
   path: string;
   scope?: string;
+  source?: { loaded: LoadedMessages; locale: string };
   translations?: Record<
     string,
     () => Promise<{ default: Record<string, Message> }>
@@ -658,7 +666,7 @@ export type MessageQuery = (locale: string) => ReturnType<typeof queryMessages>;
 export type MessageFolderProps = {
   Component: ComponentType<Passed>;
   props: Passed;
-  query: MessageQuery;
+  spec: MessagesSpec;
 };
 
 export type Shortcut = (
@@ -1147,32 +1155,25 @@ export type FailureInjection<Services = object> = {
   services: Services;
 };
 
+export type SnapshotEnricher = (detail: FailureDetail) => void;
+
 export type FailureRegistration = {
   folder: string;
   handler: FailureHandler;
+  raw?: (event: Failure) => void;
 };
 
 export type Failure = CustomEvent<FailureDetail>;
 
-export interface Failures extends EventTarget {
+export interface Failures {
   addEventListener(
     type: "failure",
     listener: (event: Failure) => void,
     options?: AddEventListenerOptions | boolean,
   ): void;
-  addEventListener(
-    type: string,
-    listener: EventListenerOrEventListenerObject | null,
-    options?: AddEventListenerOptions | boolean,
-  ): void;
   removeEventListener(
     type: "failure",
     listener: (event: Failure) => void,
-    options?: boolean | EventListenerOptions,
-  ): void;
-  removeEventListener(
-    type: string,
-    listener: EventListenerOrEventListenerObject | null,
     options?: boolean | EventListenerOptions,
   ): void;
 }

@@ -1,9 +1,8 @@
 import type { Action } from "@reduxjs/toolkit";
 import { queryOptions } from "@tanstack/react-query";
-import { Predicate } from "effect";
 import { REHYDRATE } from "redux-persist";
 
-import { report } from "./errors.ts";
+import { isObject, isText as isString, report } from "./errors.ts";
 import { queries } from "./queries.ts";
 import { isBootstrapped, listener, store } from "./session.ts";
 import { install } from "./style.ts";
@@ -15,8 +14,9 @@ import type {
 } from "./types.ts";
 
 export const readSkin = (state: FlatSession) =>
-  Predicate.hasProperty(state, "settings/style/skin") &&
-  Predicate.isString(state["settings/style/skin"])
+  isObject(state) &&
+  "settings/style/skin" in state &&
+  isString(state["settings/style/skin"])
     ? state["settings/style/skin"]
     : undefined;
 
@@ -38,7 +38,7 @@ export const skinKey = (path: string, name: string) =>
   ["framework", "skin", path, name] as const;
 
 export const decideSkinStaleTime = (entry: { state: { data: unknown } }) =>
-  Predicate.hasProperty(entry.state.data, "fallback") ? 0 : Infinity;
+  isObject(entry.state.data) && "fallback" in entry.state.data ? 0 : Infinity;
 
 export const installSkin = (
   path: string,

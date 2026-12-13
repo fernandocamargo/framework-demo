@@ -1,25 +1,25 @@
-import { useSuspenseQueries } from "@tanstack/react-query";
 import { Suspense, useDeferredValue } from "react";
 import { useLocale } from "react-aria-components";
 import { IntlProvider } from "react-intl";
 
+import { useMessages } from "./i18n.ts";
 import { useInterim } from "./interim.ts";
-import type { MessageFolderProps, MessageQuery, Passed } from "./types.ts";
+import type { MessageFolderProps, MessagesSpec, Passed } from "./types.ts";
 
 export const MessageContent = ({
   Component,
   props,
-  query,
+  spec,
 }: MessageFolderProps) => {
   const { locale } = useLocale();
   const deferred = useDeferredValue(locale);
-  const [messages] = useSuspenseQueries({ queries: [query(deferred)] });
+  const messages = useMessages(spec, deferred);
 
   return (
     <IntlProvider
-      defaultLocale={messages.data.defaultLocale}
-      locale={messages.data.locale}
-      messages={messages.data.messages}
+      defaultLocale={messages.defaultLocale}
+      locale={messages.locale}
+      messages={messages.messages}
     >
       <Component {...props} />
     </IntlProvider>
@@ -28,23 +28,33 @@ export const MessageContent = ({
 
 export const StaticMessageFolder = (
   Component: MessageFolderProps["Component"],
-  query: MessageQuery,
+  spec: MessagesSpec,
   props: Passed,
-) => (
-  <Suspense fallback={null}>
-    <MessageContent Component={Component} props={props} query={query} />
-  </Suspense>
-);
+) => {
+  const { locale } = useLocale();
+  const deferred = useDeferredValue(locale);
+  const messages = useMessages(spec, deferred);
+
+  return (
+    <IntlProvider
+      defaultLocale={messages.defaultLocale}
+      locale={messages.locale}
+      messages={messages.messages}
+    >
+      <Component {...props} />
+    </IntlProvider>
+  );
+};
 
 export const MessageFolder = (
   Component: MessageFolderProps["Component"],
-  query: MessageQuery,
+  spec: MessagesSpec,
   props: Passed,
 ) => {
   const interim = useInterim();
 
   const content = (
-    <MessageContent Component={Component} props={props} query={query} />
+    <MessageContent Component={Component} props={props} spec={spec} />
   );
 
   return interim ? content : <Suspense fallback={null}>{content}</Suspense>;

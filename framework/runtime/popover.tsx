@@ -1,7 +1,7 @@
-import { Predicate } from "effect";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Suspense, useState, useSyncExternalStore } from "react";
 
+import { isFunction, isObject } from "./errors";
 import { useInterim } from "./interim.ts";
 
 export const ignore = () => undefined;
@@ -11,8 +11,7 @@ export const readFalse = () => false;
 export const readValue = (opened: boolean) => opened;
 
 export const isElement = (target: EventTarget | null): target is Element =>
-  Predicate.hasProperty(target, "closest") &&
-  Predicate.isFunction(target.closest);
+  isObject(target) && "closest" in target && isFunction(target.closest);
 
 export const handleClick = (
   popoverId: string,
