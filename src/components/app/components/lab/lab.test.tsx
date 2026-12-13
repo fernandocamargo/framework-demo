@@ -6,6 +6,10 @@ import {
   render,
   screen,
 } from "@testing-library/react";
+import {
+  clearActivity,
+  registerActivityListener,
+} from "framework-typescript-plugin/runtime/activity-bus.ts";
 import { Failure } from "framework-typescript-plugin/runtime/failure.ts";
 import { read as readLoader } from "framework-typescript-plugin/runtime/loader.ts";
 import { useFailure } from "framework-typescript-plugin/runtime/route.ts";
@@ -29,7 +33,7 @@ import "@/components/app/components/lab/components/panel";
 import load from "@/components/app/components/lab/helpers/panel";
 import { createHttp } from "@/helpers/http";
 import { isProfile } from "@/services/auth/helpers/profile";
-import "@/services/lab/helpers/activity";
+import { observe } from "@/services/lab";
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
 import {
@@ -39,7 +43,12 @@ import {
   Session,
 } from "framework/testing";
 
+export const stops = new Set<() => void>();
+
 export const reset = () => {
+  for (const stop of stops) stop();
+  stops.clear();
+  clearActivity();
   cleanup();
   queries.clear();
   store.dispatch({
@@ -51,7 +60,14 @@ export const reset = () => {
 
 export const reply = async () => Response.json(people[0]);
 
-beforeEach(reset);
+beforeEach(() => {
+  reset();
+  stops.add(
+    registerActivityListener("components/root", observe(), {
+      live: false,
+    }),
+  );
+});
 
 afterEach(reset);
 

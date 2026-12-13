@@ -94,7 +94,8 @@ export default () => css`
   > header > nav > button {
     display: none;
   }
-  &[aria-busy="true"] > header::after {
+  &:is([aria-busy="true"], :has(> header > span[aria-busy="true"]))
+    > header::after {
     content: "";
     position: absolute;
     inset: auto 0 -2px;

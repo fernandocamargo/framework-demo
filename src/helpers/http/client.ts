@@ -1,15 +1,12 @@
 import ky, { isHTTPError } from "ky";
 import type { AfterResponseHook, Hooks, KyInstance } from "ky";
 
-import {
-  read as readLab,
-  record,
-  restore,
-} from "@/store/slices/lab/helpers/session";
+import { read as readLab, restore } from "@/store/slices/lab/helpers/session";
+import { emitActivity } from "framework";
 
 import { RETRIES } from "./constants.ts";
 import { HttpError } from "./error";
-import { prepare, receive, reject, retry } from "./lab";
+import { prepare, receive, reject, retry, start } from "./lab";
 import type {
   ClientOptions,
   HttpClient,
@@ -81,7 +78,15 @@ export const refresh = async (
   )
     return;
 
-  if (lab) record("refresh", "refreshing the access token");
+  const refreshId = `refresh:${Date.now()}`;
+
+  emitActivity({
+    id: refreshId,
+    kind: "refresh",
+    path: "/auth/refresh",
+    status: "retrying",
+    text: "refreshing the access token",
+  });
 
   const refreshed = await ky.post(`${baseUrl}/auth/refresh`, {
     credentials: "include",
@@ -91,6 +96,15 @@ export const refresh = async (
     retry: 0,
     signal: request.signal,
     throwHttpErrors: false,
+  });
+
+  emitActivity({
+    id: refreshId,
+    kind: "refresh",
+    path: "/auth/refresh",
+    status: refreshed.ok ? "settled" : "failed",
+    statusCode: refreshed.status,
+    text: "refreshing the access token",
   });
 
   if (!refreshed.ok) return response;
@@ -113,14 +127,14 @@ export const configure = (
   random: () => number,
 ): Hooks => ({
   afterResponse: [
-    ...(lab ? [receive] : []),
+    receive,
     ...(authenticate
       ? [refresh.bind(undefined, baseUrl, wire, lab, random)]
       : []),
   ],
-  beforeError: lab ? [reject] : [],
-  beforeRequest: lab ? [prepare.bind(undefined, baseUrl, random)] : [],
-  beforeRetry: lab ? [retry.bind(undefined, baseUrl, random)] : [],
+  beforeError: [reject],
+  beforeRequest: [lab ? prepare.bind(undefined, baseUrl, random) : start],
+  beforeRetry: [lab ? retry.bind(undefined, baseUrl, random) : start],
 });
 
 export const locate = (

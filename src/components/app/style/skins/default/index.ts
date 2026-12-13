@@ -112,7 +112,8 @@ export default () => css`
       opacity var(--door-out) var(--ease-leave),
       clip-path 0s linear var(--door-out);
   }
-  &[aria-busy="true"] > header::after {
+  &:is([aria-busy="true"], :has(> header > span[aria-busy="true"]))
+    > header::after {
     opacity: 1;
     clip-path: inset(0);
     animation: hatch-drift 1300ms linear infinite;

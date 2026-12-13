@@ -1,4 +1,8 @@
 import { QueryObserver } from "@tanstack/react-query";
+import {
+  clearActivity,
+  registerActivityListener,
+} from "framework-typescript-plugin/runtime/activity-bus.ts";
 
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
@@ -6,16 +10,25 @@ import { queries } from "framework";
 import { session } from "framework/session";
 import { make } from "framework/testing";
 
-import "./helpers/activity";
-import { forget } from "./index";
+import { forget, observe } from "./index";
+
+export const stops = new Set<() => void>();
 
 export const reset = () => {
+  for (const stop of stops) stop();
+  stops.clear();
+  clearActivity();
   queries.clear();
   session.write("lab/settings", "set", initialize());
   session.write("lab/entries", "set", []);
 };
 
-beforeEach(reset);
+beforeEach(() => {
+  reset();
+  stops.add(
+    registerActivityListener("components/root", observe(), { live: false }),
+  );
+});
 
 afterEach(reset);
 

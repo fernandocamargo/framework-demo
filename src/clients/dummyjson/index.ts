@@ -1,5 +1,4 @@
 import { createHttp } from "@/helpers/http";
-import "@/services/lab/helpers/activity";
 
 export default ({ env: { apiUrl } }) =>
   createHttp({

@@ -1,5 +1,7 @@
 import { NavLink } from "react-router";
 
+import { Activity } from "framework/ui";
+
 import Flags from "./components/flags";
 import Keyboard from "./components/keyboard";
 import Lab from "./components/lab";
@@ -7,6 +9,7 @@ import Palette from "./components/palette";
 import Session from "./components/session";
 import Settings from "./components/settings";
 import Tour from "./components/tour";
+import { GLOBAL_ACTIVITY, renderActivity } from "./helpers/indicator";
 import { dismiss } from "./helpers/popover";
 
 // The app-wide frame owns the navigation; route folders provide the main content.
@@ -60,6 +63,9 @@ export default ({
       </nav>
       <Palette />
       <Session popoverId="account" />
+      <Activity only="busy" where={GLOBAL_ACTIVITY}>
+        {renderActivity}
+      </Activity>
     </header>
     <main id="main" tabIndex={-1}>
       {outlet}

@@ -1,3 +1,9 @@
+import {
+  clearActivity,
+  registerActivityListener,
+} from "framework-typescript-plugin/runtime/activity-bus.ts";
+
+import { observe } from "@/services/lab";
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
 import type { Settings } from "@/store/slices/lab/types";
@@ -6,7 +12,12 @@ import { session } from "framework/session";
 import { createHttp } from "./index";
 import type { Wire } from "./types";
 
+export const stops = new Set<() => void>();
+
 export const reset = () => {
+  for (const stop of stops) stop();
+  stops.clear();
+  clearActivity();
   session.write("lab/settings", "set", initialize());
   session.write("lab/entries", "set", []);
 };
@@ -19,7 +30,12 @@ export const isText = (body: unknown): body is string =>
 
 export const respond: Wire = async () => Response.json("ready");
 
-beforeEach(reset);
+beforeEach(() => {
+  reset();
+  stops.add(
+    registerActivityListener("components/root", observe(), { live: false }),
+  );
+});
 
 afterEach(reset);
 
