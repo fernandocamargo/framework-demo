@@ -563,3 +563,33 @@ await test(
   "access preparation visits component folders and excludes indexed-layer helpers",
   verifyAccessFolders,
 );
+
+export const verifyRootFailureLayer = (context: TestContext) => {
+  const root = rootOf(context, {
+    "components/root/failure.ts":
+      "export default ({ services: { monitoring } }) => (failure) => { monitoring.report(failure); };",
+    "components/root/render.tsx": "export default () => null;",
+  });
+
+  const code = provide(
+    "/framework/runtime/index.ts",
+    "export default View;\n",
+    [{ file: "/src/clients/beacon/index.ts", hook: false, name: "beacon" }],
+    "/src/environment.ts",
+    root,
+  );
+
+  assert.match(
+    code,
+    /import \{ "framework:failure" as FrameworkRootFailure \} from ".*\/components\/root\/failure\.ts";/,
+  );
+  assert.match(
+    code,
+    /createFrameworkElement\(FrameworkClients, null, createFrameworkElement\(FrameworkFragment, null, createFrameworkElement\(FrameworkRootFailure\), createFrameworkElement\(FrameworkBoundary, \{ FallbackComponent: FrameworkFailure, folder: "components\/root", onReset: reset \}, children\)\)\)/,
+  );
+};
+
+await test(
+  "Root mounts components/root/failure.ts inside clients and beside an inner root error boundary",
+  verifyRootFailureLayer,
+);

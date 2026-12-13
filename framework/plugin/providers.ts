@@ -6,6 +6,7 @@
 import path from "node:path";
 
 import type { assess } from "#framework/shared/environment/environment.ts";
+import folders from "#framework/shared/folders.cjs";
 
 import { uses } from "./flag-routes.ts";
 import {
@@ -131,17 +132,38 @@ export const provided = (
   classification: Classification,
   _match: string,
   value: string,
-) =>
-  [
+) => {
+  const rootFailure = root
+    ? folders.findLayer(path.join(root, "components/root"), "failure")
+    : null;
+
+  const hasRootFlags = Boolean(
+    root && uses(root, path.join(root, "components/root")),
+  );
+
+  const routedChildren = rootFailure
+    ? 'createFrameworkElement(FrameworkFragment, null, createFrameworkElement(FrameworkRootFailure), createFrameworkElement(FrameworkBoundary, { FallbackComponent: FrameworkFailure, folder: "components/root", onReset: reset }, children))'
+    : "children";
+
+  const withFlags = hasRootFlags
+    ? `createFrameworkElement(OpenFeatureProvider, null, ${routedChildren})`
+    : routedChildren;
+
+  return [
     CLIENTS_MARKER + signatureOf(clients),
     ...startFailures(root, directory),
     ...provideObservers(root, directory),
-    ...(root && uses(root, path.join(root, "components/root"))
+    ...(hasRootFlags
       ? ['import { OpenFeatureProvider } from "@openfeature/react-sdk";']
       : []),
     'import { QueryClientProvider, useQueryErrorResetBoundary } from "@tanstack/react-query";',
     `import { queries } from ${JSON.stringify(path.join(directory, "queries.ts"))};`,
-    'import { createElement as createFrameworkElement } from "react";',
+    ...(rootFailure
+      ? [
+          'import { createElement as createFrameworkElement, Fragment as FrameworkFragment } from "react";',
+          `import { "framework:failure" as FrameworkRootFailure } from ${JSON.stringify(rootFailure)};`,
+        ]
+      : ['import { createElement as createFrameworkElement } from "react";']),
     `import { Catch as FrameworkBoundary } from ${JSON.stringify(path.join(directory, "boundary.tsx"))};`,
     `import { Failure as FrameworkFailure } from ${JSON.stringify(path.join(directory, "failure.ts"))};`,
     `import { Environment } from ${JSON.stringify(path.join(directory, "environment.ts"))};`,
@@ -166,8 +188,8 @@ export const provided = (
     "          QueryClientProvider,",
     "          { client: queries },",
     clients.length === 0
-      ? `          ${root && uses(root, path.join(root, "components/root")) ? "createFrameworkElement(OpenFeatureProvider, null, children)" : "children"},`
-      : `          createFrameworkElement(FrameworkClients, null, ${root && uses(root, path.join(root, "components/root")) ? "createFrameworkElement(OpenFeatureProvider, null, children)" : "children"}),`,
+      ? `          ${withFlags},`
+      : `          createFrameworkElement(FrameworkClients, null, ${withFlags}),`,
     "        ),",
     "      ),",
     "    ),",
@@ -178,3 +200,4 @@ export const provided = (
     "}",
     ...declare(root, directory, types, classification),
   ].join("\n");
+};

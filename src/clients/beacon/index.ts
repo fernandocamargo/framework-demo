@@ -1,9 +1,9 @@
-import { env } from "@/environment";
 import { describeError } from "framework";
-import type { Failure, Observers } from "framework";
+import type { FailureDetail } from "framework";
 
-export const send = ({
-  detail: {
+export const sendFailure = (
+  failuresUrl: string | undefined,
+  {
     componentStack,
     error,
     folder,
@@ -14,12 +14,12 @@ export const send = ({
     status,
     statusText,
     surface,
-  },
-}: Failure) => {
-  if (!env.failuresUrl) return;
+  }: FailureDetail,
+) => {
+  if (!failuresUrl) return;
 
   navigator.sendBeacon(
-    env.failuresUrl,
+    failuresUrl,
     JSON.stringify({
       componentStack,
       error: describeError(error),
@@ -35,6 +35,6 @@ export const send = ({
   );
 };
 
-export default ({ failures }: Observers) => {
-  failures.addEventListener("failure", send);
-};
+export default ({ env: { failuresUrl } }) => ({
+  send: sendFailure.bind(undefined, failuresUrl),
+});

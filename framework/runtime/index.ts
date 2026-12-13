@@ -15,7 +15,14 @@ export const css = String.raw;
 
 export { callbacks, describeError, failures, report, toasts } from "./errors";
 
-export type { ErrorSummary, Failure, Observers } from "./errors";
+export type {
+  ErrorSummary,
+  Failure,
+  FailureDetail,
+  FailureHandler,
+  FailureInjection,
+  Observers,
+} from "./errors";
 
 export { FieldError } from "./field-error";
 

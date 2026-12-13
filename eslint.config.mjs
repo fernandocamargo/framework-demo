@@ -253,8 +253,8 @@ export default defineConfig([
   },
   {
     files: [
-      "src/components/**/{render,stage,props,handlers,shortcuts,state,placeholder,error,async,acl}.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
-      "src/components/**/{render,stage,props,handlers,shortcuts,state,placeholder,error,async,acl}/index.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
+      "src/components/**/{render,stage,props,handlers,shortcuts,state,placeholder,error,async,acl,failure}.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
+      "src/components/**/{render,stage,props,handlers,shortcuts,state,placeholder,error,async,acl,failure}/index.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
       "src/{services,clients}/**/index.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
     ],
     rules: { "framework/destructure-layer-inputs": "error" },

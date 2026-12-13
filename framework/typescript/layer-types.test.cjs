@@ -974,3 +974,77 @@ test(
   "own async reads expose top-level data without shadowing children, and state.events exposes only zero-payload events",
   verifyOwnDataAndBoundEvents,
 );
+
+const verifyFailureLayerTypes = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-failure-types-"));
+  const component = path.join(cwd, "src/components/root");
+  const service = path.join(cwd, "src/services/monitoring");
+  const types = path.join(__dirname, "../runtime/types.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(component, { recursive: true });
+  mkdirSync(service, { recursive: true });
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(types)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "preserve",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(service, "index.ts"),
+    'import type { FailureDetail } from "framework";\nexport const report = () => (failure: FailureDetail) => failure.surface;\n',
+  );
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default () => null;\n",
+  );
+  writeFileSync(
+    path.join(component, "failure.ts"),
+    "export default ({ services: { monitoring } }) => (failure) => { failure.preventToast(); monitoring.report(failure); };\n",
+  );
+
+  const check = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(__dirname, "check.cjs"), "-p", cwd],
+      { encoding: "utf8" },
+    );
+
+  const valid = check();
+
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+
+  writeFileSync(
+    path.join(component, "failure.ts"),
+    "export default ({ services: { monitoring } }) => (failure) => { monitoring.report(failure); return failure.nonExistent; };\n",
+  );
+
+  const invalid = check();
+
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stdout + invalid.stderr, /nonExistent/);
+};
+
+module.exports.verifyFailureLayerTypes = verifyFailureLayerTypes;
+
+test(
+  "failure.ts injects typed services and contextually types the failure detail without annotations",
+  verifyFailureLayerTypes,
+);

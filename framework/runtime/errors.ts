@@ -6,6 +6,9 @@ import type {
   Details,
   ErrorSummary,
   Failure,
+  FailureDetail,
+  FailureHandler,
+  FailureRegistration,
   Failures,
   Info,
   Part,
@@ -15,6 +18,10 @@ export type {
   Details,
   ErrorSummary,
   Failure,
+  FailureDetail,
+  FailureHandler,
+  FailureInjection,
+  FailureRegistration,
   Failures,
   Info,
   Observers,
@@ -145,6 +152,108 @@ export const collapse = () => {
 
 toasts.subscribe(collapse);
 
+export const ROOT_FOLDER = "components/root";
+
+export const PENDING_LIMIT = 20;
+
+export const failureListeners: FailureRegistration[] = [];
+
+export const pendingFailures: FailureDetail[] = [];
+
+export const rootFailureState = { attached: false };
+
+export const isFunction = (
+  value: unknown,
+): value is (...args: never[]) => void => typeof value === "function";
+
+export const isThenable = (value: unknown): value is PromiseLike<unknown> =>
+  isObject(value) && "then" in value && isFunction(value.then);
+
+export const matchesFailureScope = (
+  scope: string,
+  folder: string | undefined,
+) =>
+  scope === ROOT_FOLDER ||
+  (folder !== undefined &&
+    (folder === scope || folder.startsWith(`${scope}/`)));
+
+export const compareRegistration = (
+  first: FailureRegistration,
+  second: FailureRegistration,
+) => {
+  if (first.folder === ROOT_FOLDER)
+    return second.folder === ROOT_FOLDER ? 0 : 1;
+
+  if (second.folder === ROOT_FOLDER) return -1;
+
+  return second.folder.length - first.folder.length;
+};
+
+export const isRootRegistration = ({ folder }: FailureRegistration) =>
+  folder === ROOT_FOLDER;
+
+export const logListenerError = (folder: string, cause: unknown) => {
+  const { error: write } = console;
+
+  write(`[framework:failure] ${folder}`, cause);
+};
+
+export const invokeFailureListener = (
+  detail: FailureDetail,
+  { folder, handler }: FailureRegistration,
+) => {
+  if (!matchesFailureScope(folder, detail.folder)) return;
+
+  try {
+    const result = handler(detail);
+
+    if (isThenable(result))
+      void Promise.resolve(result).catch(
+        logListenerError.bind(undefined, folder),
+      );
+  } catch (cause) {
+    logListenerError(folder, cause);
+  }
+};
+
+export const unregisterFailureListener = (
+  registration: FailureRegistration,
+) => {
+  const index = failureListeners.indexOf(registration);
+
+  if (index >= 0) failureListeners.splice(index, 1);
+
+  if (registration.folder === ROOT_FOLDER)
+    rootFailureState.attached = failureListeners.some(isRootRegistration);
+};
+
+export const registerFailureListener = (
+  folder: string,
+  handler: FailureHandler,
+) => {
+  const registration: FailureRegistration = { folder, handler };
+  failureListeners.push(registration);
+  failureListeners.sort(compareRegistration);
+
+  if (folder === ROOT_FOLDER && !rootFailureState.attached) {
+    rootFailureState.attached = true;
+
+    const queued = pendingFailures.splice(0, pendingFailures.length);
+
+    for (const detail of queued) invokeFailureListener(detail, registration);
+  }
+
+  return unregisterFailureListener.bind(undefined, registration);
+};
+
+export const clearPendingFailures = () => {
+  pendingFailures.length = 0;
+};
+
+export const markToastPrevented = (state: { prevented: boolean }) => {
+  state.prevented = true;
+};
+
 export const notify = ({
   detail: { error, handled, inline, surface },
 }: Failure) => {
@@ -157,8 +266,6 @@ export const notify = ({
     toasts.add(error, { timeout: 8000 });
 };
 
-failures.addEventListener("failure", notify);
-
 export const respond = (cause: unknown) => {
   if (!isRouteErrorResponse(cause)) return undefined;
 
@@ -169,7 +276,7 @@ export const respond = (cause: unknown) => {
 
 export const report = (
   cause: unknown,
-  detail: Partial<Omit<Failure["detail"], "error">> = {},
+  detail: Partial<Omit<FailureDetail, "error" | "preventToast">> = {},
 ) => {
   if (dispatching.active) return;
 
@@ -189,21 +296,35 @@ export const report = (
   dispatching.active = true;
 
   try {
-    failures.dispatchEvent(
-      new CustomEvent("failure", {
-        detail: {
-          error,
-          handled: true,
-          ...(respond(cause) ?? respond(error.cause)),
-          ...detail,
-          folder: origin.folder ?? read(error) ?? detail.folder,
-          snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,
-          source: origin.source ?? readSource(error) ?? detail.source,
-          surface:
-            origin.surface ?? detail.surface ?? partOf(error) ?? "render",
-        },
-      }),
-    );
+    const toastState = { prevented: false };
+
+    const failureDetail: FailureDetail = {
+      error,
+      handled: true,
+      ...(respond(cause) ?? respond(error.cause)),
+      ...detail,
+      folder: origin.folder ?? read(error) ?? detail.folder,
+      preventToast: markToastPrevented.bind(undefined, toastState),
+      snapshot: origin.snapshot ?? detail.snapshot ?? snapshot,
+      source: origin.source ?? readSource(error) ?? detail.source,
+      surface: origin.surface ?? detail.surface ?? partOf(error) ?? "render",
+    };
+
+    const event: Failure = new CustomEvent("failure", {
+      detail: failureDetail,
+    });
+
+    failures.dispatchEvent(event);
+
+    for (const registration of failureListeners.slice())
+      invokeFailureListener(failureDetail, registration);
+
+    if (!rootFailureState.attached) {
+      if (pendingFailures.length >= PENDING_LIMIT) pendingFailures.shift();
+      pendingFailures.push(failureDetail);
+    }
+
+    if (!toastState.prevented) notify(event);
   } finally {
     dispatching.active = false;
   }

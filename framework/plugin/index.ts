@@ -72,6 +72,7 @@ import {
 import { minifyCssTemplates } from "./css.ts";
 import { read as readEnvironment } from "./environment.ts";
 import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
+import { enhance as enhanceFailure } from "./failure.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
 import {
   sourceOf as interimSourceOf,
@@ -1253,15 +1254,28 @@ export const isSimpleMessageFolder = ({
   aclFile,
   children,
   compile,
+  failureFile,
   fallbacks,
   i18n,
   read,
 }: Pick<
   ComponentInputs,
-  "aclFile" | "children" | "compile" | "fallbacks" | "i18n" | "read"
+  | "aclFile"
+  | "children"
+  | "compile"
+  | "failureFile"
+  | "fallbacks"
+  | "i18n"
+  | "read"
 >) =>
   Boolean(
-    compile && i18n && !read && !aclFile && !fallbacks && !children.length,
+    compile &&
+    i18n &&
+    !read &&
+    !aclFile &&
+    !failureFile &&
+    !fallbacks &&
+    !children.length,
   );
 
 function componentModuleAst(input: ComponentInputs) {
@@ -1288,7 +1302,12 @@ function componentModuleAst(input: ComponentInputs) {
     );
 
   const outer = Boolean(
-    input.aclFile || fallbacks || input.i18n || lazy || children.length,
+    input.aclFile ||
+    input.failureFile ||
+    fallbacks ||
+    input.i18n ||
+    lazy ||
+    children.length,
   );
 
   const imports: ts.Statement[] = simpleMessageFolder
@@ -1308,13 +1327,22 @@ function componentModuleAst(input: ComponentInputs) {
               "createElement",
               "Suspense",
               ...(input.i18n ? ["useDeferredValue"] : []),
-              ...(children.length || (lazy && input.read && input.asyncFile)
+              ...(children.length ||
+              input.failureFile ||
+              (lazy && input.read && input.asyncFile)
                 ? ["Fragment"]
                 : []),
             ],
           }),
         ]
       : [];
+
+  if (input.failureFile)
+    imports.push(
+      importStatement(input.failureFile, {
+        named: [["framework:failure", "FrameworkFailureListener"]],
+      }),
+    );
 
   if (children.length || (lazy && input.read && input.asyncFile))
     imports.push(
@@ -1790,6 +1818,7 @@ function boundaryAst(
     error,
     errorAccess,
     errorMessages,
+    failureFile,
     fallbacks,
     i18n,
     interim,
@@ -1807,6 +1836,7 @@ function boundaryAst(
       aclFile,
       children,
       compile,
+      failureFile,
       fallbacks,
       i18n,
       read,
@@ -1905,7 +1935,7 @@ function boundaryAst(
   }
 
   const outer = Boolean(
-    aclFile || fallbacks || reads || lazy || children.length,
+    aclFile || failureFile || fallbacks || reads || lazy || children.length,
   );
 
   if (outer) {
@@ -2039,7 +2069,14 @@ function boundaryAst(
       );
   }
 
-  if (!aclFile && !fallbacks && !reads && !lazy && !children.length) {
+  if (
+    !aclFile &&
+    !failureFile &&
+    !fallbacks &&
+    !reads &&
+    !lazy &&
+    !children.length
+  ) {
     const published =
       reads || lazy
         ? call(identifier("memo"), identifier(component))
@@ -2180,6 +2217,16 @@ function boundaryAst(
   if (placeholderMessages)
     statements.push(pendingAst("Pending", "query", "Placeholder"));
 
+  const failureListener =
+    failureFile && !aclFile
+      ? [
+          call(
+            identifier("createElement"),
+            identifier("FrameworkFailureListener"),
+          ),
+        ]
+      : [];
+
   statements.push(
     functionOf(
       "WithBoundaries",
@@ -2200,11 +2247,12 @@ function boundaryAst(
         ...holdChildren(children),
         ...shownMessages,
         factory.createReturnStatement(
-          hold.length
+          hold.length || failureListener.length
             ? call(
                 identifier("createElement"),
                 identifier("Fragment"),
                 factory.createNull(),
+                ...failureListener,
                 ...holders(hold),
                 inner,
               )
@@ -2232,29 +2280,64 @@ function boundaryAst(
                   ]
                 : []),
               factory.createReturnStatement(
-                withError(
-                  call(
-                    identifier("createElement"),
-                    identifier("Suspense"),
-                    object([assignment("fallback", factory.createNull())]),
-                    call(
+                failureFile
+                  ? call(
                       identifier("createElement"),
-                      identifier("ProvideAccess"),
+                      identifier("Fragment"),
                       factory.createNull(),
                       call(
                         identifier("createElement"),
-                        identifier("WithBoundaries"),
-                        identifier("props"),
+                        identifier("FrameworkFailureListener"),
+                      ),
+                      withError(
+                        call(
+                          identifier("createElement"),
+                          identifier("Suspense"),
+                          object([
+                            assignment("fallback", factory.createNull()),
+                          ]),
+                          call(
+                            identifier("createElement"),
+                            identifier("ProvideAccess"),
+                            factory.createNull(),
+                            call(
+                              identifier("createElement"),
+                              identifier("WithBoundaries"),
+                              identifier("props"),
+                            ),
+                          ),
+                        ),
+                        call(
+                          identifier("createElement"),
+                          identifier("Acl"),
+                          object([assignment("value", identifier("REFUSED"))]),
+                          errorFallback,
+                        ),
+                      ),
+                    )
+                  : withError(
+                      call(
+                        identifier("createElement"),
+                        identifier("Suspense"),
+                        object([assignment("fallback", factory.createNull())]),
+                        call(
+                          identifier("createElement"),
+                          identifier("ProvideAccess"),
+                          factory.createNull(),
+                          call(
+                            identifier("createElement"),
+                            identifier("WithBoundaries"),
+                            identifier("props"),
+                          ),
+                        ),
+                      ),
+                      call(
+                        identifier("createElement"),
+                        identifier("Acl"),
+                        object([assignment("value", identifier("REFUSED"))]),
+                        errorFallback,
                       ),
                     ),
-                  ),
-                  call(
-                    identifier("createElement"),
-                    identifier("Acl"),
-                    object([assignment("value", identifier("REFUSED"))]),
-                    errorFallback,
-                  ),
-                ),
               ),
             ],
             true,
@@ -2891,6 +2974,7 @@ export const namesClients = (options: Options, file: string) => {
     Boolean(findServiceRoot(options.root, file)) ||
     (isComponentFolder(options, owner) &&
       (findLayer(owner, "async") === file ||
+        findLayer(owner, "failure") === file ||
         findLayer(owner, "handlers") === file ||
         findLayer(owner, "state") === file))
   );
@@ -3570,6 +3654,15 @@ export default function framework(userOptions: UserOptions) {
             options.root,
           );
 
+        if (!query && features.failure.file === file)
+          return enhanceFailure(
+            code,
+            file,
+            componentPath(options.root, layerOwner),
+            options.runtime,
+            listServices(options.root),
+          );
+
         if (features.handlers.file === file) {
           if (features.async.file) this.addWatchFile(features.async.file);
 
@@ -4123,6 +4216,13 @@ export function inspectComponentModule(
   const isError = layer === "error";
   const error = !isError && features.error.callable ? errorFile : null;
 
+  const failureFile =
+    !isError &&
+    bindings.className !== "components/root" &&
+    features.failure.callable
+      ? features.failure.file
+      : null;
+
   const placeholder =
     !isError && features.placeholder.callable ? placeholderFile : null;
 
@@ -4164,6 +4264,7 @@ export function inspectComponentModule(
     errorMessages: Boolean(
       i18n && error && reads.byLayer.error?.includes("i18n"),
     ),
+    failureFile,
     fallbacks: Boolean(placeholder || error || interim),
     i18n,
     interim,
@@ -4192,6 +4293,7 @@ export function inspectComponentModule(
     handlersFile,
     bindings.state,
     bindings.aclFile,
+    features.failure.file,
     features.i18n.file,
     placeholderFile,
     errorFile,

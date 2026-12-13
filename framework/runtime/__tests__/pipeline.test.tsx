@@ -11,12 +11,15 @@ import { createActor, waitFor as waitForActor } from "xstate";
 import { Catch } from "#framework/runtime/boundary.tsx";
 import {
   callbacks,
+  clearPendingFailures,
   describeError,
   failures,
+  registerFailureListener,
   report,
   toasts,
 } from "#framework/runtime/errors";
-import type { Failure, Info } from "#framework/runtime/errors";
+import type { Failure, FailureDetail, Info } from "#framework/runtime/errors";
+import { useFailureListener } from "#framework/runtime/failure-listener";
 import { load as loadMessages } from "#framework/runtime/i18n";
 import { connect } from "#framework/runtime/platform";
 import {
@@ -943,4 +946,167 @@ export function verifyStatechartPersistenceDiagnostics() {
 test(
   "persisted statechart parse and storage failures report exact persistence sources",
   verifyStatechartPersistenceDiagnostics,
+);
+
+export const ScopedListener = ({
+  folder,
+  onFailure,
+}: {
+  folder: string;
+  onFailure: (failure: FailureDetail) => Promise<void> | void;
+}) => {
+  useFailureListener(folder, onFailure);
+
+  return null;
+};
+
+export function verifyFailureLayerScopingAndToastSuppression() {
+  const calls: string[] = [];
+
+  const handleRow = (failure: FailureDetail) => {
+    calls.push(`row:${failure.folder ?? "app"}`);
+    failure.preventToast();
+  };
+
+  const handleOrders = (failure: FailureDetail) => {
+    calls.push(`orders:${failure.folder ?? "app"}`);
+  };
+
+  const handleProducts = (failure: FailureDetail) => {
+    calls.push(`products:${failure.folder ?? "app"}`);
+  };
+
+  const handleRoot = (failure: FailureDetail) => {
+    calls.push(`root:${failure.folder ?? "app"}`);
+  };
+
+  const shown = render(
+    <div>
+      <ScopedListener folder="components/root" onFailure={handleRoot} />
+      <ScopedListener
+        folder="components/app/routes/products"
+        onFailure={handleProducts}
+      />
+      <ScopedListener
+        folder="components/app/routes/orders"
+        onFailure={handleOrders}
+      />
+      <ScopedListener
+        folder="components/app/routes/orders/components/row"
+        onFailure={handleRow}
+      />
+    </div>,
+  );
+
+  try {
+    report(new Error("Row failure"), {
+      folder: "components/app/routes/orders/components/row",
+      inline: false,
+      surface: "write",
+    });
+
+    expect(calls).toEqual([
+      "row:components/app/routes/orders/components/row",
+      "orders:components/app/routes/orders/components/row",
+      "root:components/app/routes/orders/components/row",
+    ]);
+    expect(toasts.visibleToasts).toHaveLength(0);
+
+    calls.length = 0;
+    report(new Error("Global startup failure"), {
+      folder: "framework/session",
+      inline: false,
+      surface: "write",
+    });
+    expect(calls).toEqual(["root:framework/session"]);
+    expect(toasts.visibleToasts).toHaveLength(1);
+  } finally {
+    shown.unmount();
+    toasts.clear();
+  }
+}
+
+test(
+  "failure.ts listeners bubble innermost to root, isolate siblings, and let scoped handlers suppress toasts",
+  verifyFailureLayerScopingAndToastSuppression,
+);
+
+export function verifyStartupFailureReplay() {
+  clearPendingFailures();
+  const replayed: string[] = [];
+
+  report(new Error("Early failure 1"), {
+    folder: "app",
+    inline: true,
+    source: "startup",
+    surface: "handler",
+  });
+  report(new Error("Early failure 2"), {
+    folder: "framework/session",
+    inline: true,
+    source: "persist:rehydrate",
+    surface: "resource",
+  });
+
+  const detach = registerFailureListener("components/root", (failure) => {
+    replayed.push(`${failure.folder ?? "app"}:${failure.error.message}`);
+  });
+
+  try {
+    expect(replayed).toEqual([
+      "app:Early failure 1",
+      "framework/session:Early failure 2",
+    ]);
+  } finally {
+    detach();
+    toasts.clear();
+  }
+}
+
+test(
+  "failures emitted before components/root/failure.ts mounts replay once root attaches",
+  verifyStartupFailureReplay,
+);
+
+export async function verifyFailureListenerIsolation() {
+  const consoleError = vi.spyOn(console, "error").mockImplementation(ignore);
+  const rootReceived: string[] = [];
+
+  const detachSync = registerFailureListener("components/failing", () => {
+    throw new Error("Sync listener crash");
+  });
+
+  const detachAsync = registerFailureListener("components/failing", () =>
+    Promise.reject(new Error("Async listener crash")),
+  );
+
+  const detachRoot = registerFailureListener("components/root", (failure) => {
+    rootReceived.push(failure.error.message);
+  });
+
+  try {
+    report(new Error("Original failure"), {
+      folder: "components/failing",
+      inline: true,
+      surface: "read",
+    });
+
+    await waitFor(() => expect(consoleError).toHaveBeenCalledTimes(2));
+    expect(rootReceived).toEqual(["Original failure"]);
+    expect(consoleError).toHaveBeenCalledWith(
+      "[framework:failure] components/failing",
+      expect.any(Error),
+    );
+  } finally {
+    detachSync();
+    detachAsync();
+    detachRoot();
+    consoleError.mockRestore();
+    toasts.clear();
+  }
+}
+
+test(
+  "sync throws and async rejections inside failure.ts listeners are isolated and never recurse",
+  verifyFailureListenerIsolation,
 );

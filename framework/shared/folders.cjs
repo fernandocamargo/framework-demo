@@ -612,6 +612,7 @@ const LAYER_NAMES = [
   "stage",
   "props",
   "async",
+  "failure",
   "handlers",
   "shortcuts",
   "state",
@@ -891,6 +892,7 @@ function featuresOf(root, directory) {
     acl: layerOf(root, directory, "acl"),
     async: read,
     error: layerOf(root, directory, "error"),
+    failure: layerOf(root, directory, "failure"),
     forms: listForms(directory),
     handlers: layerOf(root, directory, "handlers"),
     i18n: layerOf(root, directory, "i18n"),
@@ -1549,6 +1551,7 @@ const FUNCTION_LAYERS = [
   "acl",
   "props",
   "async",
+  "failure",
   "handlers",
   "shortcuts",
   "render",
@@ -1970,6 +1973,7 @@ const injectionProblems = (root, file, program) => {
   );
 
   const asynchronous = findLayer(directory, "async") === file;
+  const failure = findLayer(directory, "failure") === file;
   const read = exportsOf.readDefault(typescript, source);
   const found = [];
 
@@ -1980,7 +1984,11 @@ const injectionProblems = (root, file, program) => {
         "a read must return a promise: give the read a Promise return type, for example `export default async (...) => …`",
     });
 
-  if (!asynchronous && readsServicesIn(typescript, root, file, source, program))
+  if (
+    !asynchronous &&
+    !failure &&
+    readsServicesIn(typescript, root, file, source, program)
+  )
     found.push({
       file: relativeTo(root, file),
       message:

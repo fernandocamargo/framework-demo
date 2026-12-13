@@ -37,7 +37,7 @@ const check = (source, layer, create, issues) => {
     return;
 
   if (
-    ["acl", "async", "render", "state"].includes(layer) &&
+    ["acl", "async", "failure", "render", "state"].includes(layer) &&
     !exportsOf.readDefault(typescript, source)
   )
     issues.push(describe(source, layer, create));

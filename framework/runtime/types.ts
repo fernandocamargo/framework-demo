@@ -1116,7 +1116,7 @@ export type ErrorSummary = {
   status?: number;
 };
 
-export type Failure = CustomEvent<{
+export type FailureDetail = {
   componentStack?: null | string;
   data?: unknown;
   error: Error;
@@ -1124,12 +1124,26 @@ export type Failure = CustomEvent<{
   handled: boolean;
   inline?: boolean;
   location?: string;
+  preventToast: () => void;
   snapshot: () => Promise<Schema.JsonObject> | Schema.JsonObject;
   source?: string;
   status?: number;
   statusText?: string;
   surface: Surface;
-}>;
+};
+
+export type FailureHandler = (failure: FailureDetail) => Promise<void> | void;
+
+export type FailureInjection<Services = object> = {
+  services: Services;
+};
+
+export type FailureRegistration = {
+  folder: string;
+  handler: FailureHandler;
+};
+
+export type Failure = CustomEvent<FailureDetail>;
 
 export interface Failures extends EventTarget {
   addEventListener(

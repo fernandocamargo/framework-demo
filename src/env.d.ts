@@ -7,6 +7,9 @@ declare global {
     readonly VITE_API_URL?: string;
     readonly VITE_FAILURES_URL?: string;
     readonly VITE_MAPBOX_TOKEN?: string;
+    readonly VITE_POSTHOG_HOST?: string;
+    readonly VITE_POSTHOG_KEY?: string;
+    readonly VITE_SENTRY_DSN?: string;
   }
 }
 
@@ -16,6 +19,9 @@ declare module "framework" {
     apiUrl: string;
     failuresUrl?: string;
     mapboxToken?: string;
+    posthogHost?: string;
+    posthogKey?: string;
+    sentryDsn?: string;
   }
 
   /** The app's fixed data source. */

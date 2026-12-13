@@ -1,0 +1,295 @@
+import { expect, test, vi } from "vitest";
+
+import createBeacon from "@/clients/beacon";
+import createPostHog, {
+  captureFailure as capturePostHogFailure,
+} from "@/clients/posthog";
+import type { PostHogClient, PostHogState } from "@/clients/posthog/types";
+import createSentry, {
+  captureFailure as captureSentryFailure,
+} from "@/clients/sentry";
+import type { SentrySdk, SentryState } from "@/clients/sentry/types";
+import { HttpError } from "@/helpers/http";
+import { report as createReport } from "@/services/monitoring";
+import { read } from "@/store/slices/lab/helpers/session";
+import type { FailureDetail } from "framework";
+import { make } from "framework/testing";
+
+export const ignore = () => undefined;
+
+export const createDetail = (
+  overrides: Partial<FailureDetail> = {},
+): FailureDetail => ({
+  error: new Error("Monitoring proof"),
+  folder: "components/example",
+  handled: true,
+  inline: false,
+  preventToast: ignore,
+  snapshot: () => ({ router: { location: { pathname: "/products" } } }),
+  surface: "read",
+  ...overrides,
+});
+
+export function verifyMonitoringAndBeacon() {
+  const consoleError = vi.spyOn(console, "error").mockImplementation(ignore);
+
+  const sendBeacon = vi
+    .fn<(address: string, body: string) => boolean>()
+    .mockReturnValue(true);
+
+  vi.stubGlobal("navigator", { sendBeacon });
+
+  const silentBeacon = createBeacon({
+    env: { apiUrl: "https://example.test" },
+  });
+
+  const silentSentry = createSentry({
+    env: { apiUrl: "https://example.test" },
+  });
+
+  const silentPostHog = createPostHog({
+    env: { apiUrl: "https://example.test" },
+  });
+
+  const reportSilent = make(createReport, {
+    clients: {
+      beacon: silentBeacon,
+      posthog: silentPostHog,
+      sentry: silentSentry,
+    },
+  });
+
+  try {
+    const first = createDetail({ error: new Error("Silent telemetry proof") });
+    reportSilent(first);
+
+    expect(consoleError).toHaveBeenCalledExactlyOnceWith(
+      "[read] components/example",
+      first.error,
+    );
+    expect(read().entries[0]?.text).toBe(
+      "[read] components/example: Silent telemetry proof",
+    );
+    expect(sendBeacon).not.toHaveBeenCalled();
+
+    const liveBeacon = createBeacon({
+      env: {
+        apiUrl: "https://example.test",
+        failuresUrl: "https://example.test/failures",
+      },
+    });
+
+    const reportLive = make(createReport, {
+      clients: {
+        beacon: liveBeacon,
+        posthog: silentPostHog,
+        sentry: silentSentry,
+      },
+    });
+
+    const cause = new HttpError(500, "Server failed", {
+      method: "PATCH",
+      path: "/api/products/1",
+    });
+
+    const wrapped = new Error("Beacon proof", { cause });
+
+    reportLive(
+      createDetail({
+        error: wrapped,
+        folder: "components/stock",
+        location: "app.js:12:4",
+        source: "services/products.setStock",
+        status: 500,
+        statusText: "Internal Server Error",
+        surface: "write",
+      }),
+    );
+
+    expect(consoleError).toHaveBeenLastCalledWith(
+      "[write] components/stock#services/products.setStock (app.js:12:4)",
+      wrapped,
+    );
+    expect(read().entries[0]?.text).toBe(
+      "[write] components/stock#services/products.setStock: Beacon proof (app.js:12:4)",
+    );
+    expect(sendBeacon).toHaveBeenCalledTimes(1);
+    const [url, body] = sendBeacon.mock.calls[0] ?? [];
+    expect(url).toBe("https://example.test/failures");
+    expect(JSON.parse(body ?? "{}")).toMatchObject({
+      error: {
+        cause: {
+          message: "Server failed",
+          method: "PATCH",
+          name: "HttpError",
+          path: "/api/products/1",
+          status: 500,
+        },
+        message: "Beacon proof",
+      },
+      folder: "components/stock",
+      inline: false,
+      location: "app.js:12:4",
+      source: "services/products.setStock",
+      status: 500,
+      statusText: "Internal Server Error",
+      surface: "write",
+    });
+  } finally {
+    consoleError.mockRestore();
+    vi.unstubAllGlobals();
+  }
+}
+
+test(
+  "monitoring service logs to console and lab and sends structured payloads to configured beacon",
+  verifyMonitoringAndBeacon,
+);
+
+export async function verifyLazySentryAndPostHog() {
+  const sentryInit = vi.fn<SentrySdk["init"]>();
+  const sentryCaptureException = vi.fn<SentrySdk["captureException"]>();
+
+  const loadSentrySdk = vi.fn<() => Promise<SentrySdk>>().mockResolvedValue({
+    captureException: sentryCaptureException,
+    init: sentryInit,
+  });
+
+  const posthogInit = vi.fn<PostHogClient["init"]>();
+  const posthogCaptureException = vi.fn<PostHogClient["captureException"]>();
+
+  const loadPostHogSdk = vi
+    .fn<() => Promise<PostHogClient>>()
+    .mockResolvedValue({
+      captureException: posthogCaptureException,
+      init: posthogInit,
+    });
+
+  const sentryState: SentryState = { ready: undefined };
+  const posthogState: PostHogState = { ready: undefined };
+
+  const first = createDetail({
+    error: new Error("First telemetry failure"),
+    folder: "components/app/routes/orders",
+    location: "orders.js:44:2",
+    source: "async",
+    status: 503,
+    statusText: "Service Unavailable",
+    surface: "read",
+  });
+
+  const second = createDetail({
+    error: new Error("Second telemetry failure"),
+    folder: "components/app/routes/stock",
+    source: "services/products.setStock",
+    surface: "write",
+  });
+
+  // Unconfigured DSN/key never loads the SDK at all.
+  await captureSentryFailure(undefined, sentryState, loadSentrySdk, first);
+  await capturePostHogFailure(
+    undefined,
+    undefined,
+    posthogState,
+    loadPostHogSdk,
+    first,
+  );
+  expect(loadSentrySdk).not.toHaveBeenCalled();
+  expect(loadPostHogSdk).not.toHaveBeenCalled();
+
+  await Promise.all([
+    captureSentryFailure(
+      "https://public@example.ingest.sentry.io/1",
+      sentryState,
+      loadSentrySdk,
+      first,
+    ),
+    captureSentryFailure(
+      "https://public@example.ingest.sentry.io/1",
+      sentryState,
+      loadSentrySdk,
+      second,
+    ),
+  ]);
+
+  await Promise.all([
+    capturePostHogFailure(
+      "phc_test_key",
+      "https://eu.i.posthog.com",
+      posthogState,
+      loadPostHogSdk,
+      first,
+    ),
+    capturePostHogFailure(
+      "phc_test_key",
+      "https://eu.i.posthog.com",
+      posthogState,
+      loadPostHogSdk,
+      second,
+    ),
+  ]);
+
+  expect(loadSentrySdk).toHaveBeenCalledTimes(1);
+  expect(sentryInit).toHaveBeenCalledTimes(1);
+  expect(sentryInit).toHaveBeenCalledWith({
+    defaultIntegrations: false,
+    dsn: "https://public@example.ingest.sentry.io/1",
+  });
+  expect(sentryCaptureException).toHaveBeenCalledTimes(2);
+
+  const [sentryError, sentryContext] =
+    sentryCaptureException.mock.calls[0] ?? [];
+
+  expect(sentryError).toBe(first.error);
+  expect(sentryContext).toMatchObject({
+    extra: {
+      componentStack: undefined,
+      error: { message: "First telemetry failure", name: "Error" },
+      location: "orders.js:44:2",
+      snapshot: { router: { location: { pathname: "/products" } } },
+      status: 503,
+      statusText: "Service Unavailable",
+    },
+    tags: {
+      folder: "components/app/routes/orders",
+      handled: "true",
+      inline: "false",
+      source: "async",
+      surface: "read",
+    },
+  });
+
+  expect(loadPostHogSdk).toHaveBeenCalledTimes(1);
+  expect(posthogInit).toHaveBeenCalledTimes(1);
+  expect(posthogInit).toHaveBeenCalledWith("phc_test_key", {
+    api_host: "https://eu.i.posthog.com",
+    autocapture: false,
+    capture_exceptions: false,
+    capture_pageview: false,
+    persistence: "memory",
+  });
+  expect(posthogCaptureException).toHaveBeenCalledTimes(2);
+
+  const [posthogError, posthogContext] =
+    posthogCaptureException.mock.calls[0] ?? [];
+
+  expect(posthogError).toBe(first.error);
+  expect(posthogContext).toMatchObject({
+    componentStack: undefined,
+    error: { message: "First telemetry failure", name: "Error" },
+    folder: "components/app/routes/orders",
+    handled: true,
+    inline: false,
+    location: "orders.js:44:2",
+    snapshot: { router: { location: { pathname: "/products" } } },
+    source: "async",
+    status: 503,
+    statusText: "Service Unavailable",
+    surface: "read",
+  });
+}
+
+test(
+  "Sentry and PostHog clients initialize lazily once on first failure and attach framework metadata",
+  verifyLazySentryAndPostHog,
+);

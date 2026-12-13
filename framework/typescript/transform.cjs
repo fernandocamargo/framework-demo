@@ -42,6 +42,7 @@ const LAYERS = new Set([
   "render",
   "props",
   "async",
+  "failure",
   "placeholder",
   "error",
   "handlers",
@@ -249,6 +250,9 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     if (found.name === "acl") return `${types}.AclInjection<${services}>`;
 
+    if (found.name === "failure")
+      return `${types}.FailureInjection<${services}>`;
+
     if (found.name === "async")
       return `${types}.AsyncInjection<${clients}, ${services}>`;
 
@@ -385,6 +389,7 @@ function createTransformer(ts, { root, runtime = "framework" }) {
   /** The return type of the arrow functions of a layer, where the framework fixes it. */
   const returnTypes = {
     acl: "boolean",
+    failure: `${types}.FailureHandler `,
     shortcuts: `${types}.Shortcuts `,
   };
 

@@ -1,3 +1,4 @@
+import { clearPendingFailures } from "#framework/runtime/errors";
 import type { Slice } from "#framework/runtime/session";
 
 export const slices = import.meta.glob<Slice>("/src/store/slices/**/index.ts", {
@@ -19,3 +20,5 @@ export const prepare = async () => {
 };
 
 beforeAll(prepare);
+
+afterEach(clearPendingFailures);
