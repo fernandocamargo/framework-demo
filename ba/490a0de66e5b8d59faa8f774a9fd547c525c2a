@@ -1,0 +1,18 @@
+framework/runtime/__tests__/activity-bus.test.tsx
+  h_c82b19fdcb9818 124,142,155,167,178,190,203,214,231
+framework/runtime/activity-bus.ts
+  h_c82b19fdcb9818 27,254-265,292
+framework/runtime/types.ts
+  h_c82b19fdcb9818 1264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ba490a0de66e5b8d59faa8f774a9fd547c525c2a",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
