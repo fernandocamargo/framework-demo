@@ -203,7 +203,11 @@ export default defineConfig({
               { browser: "firefox" },
               { browser: "webkit" },
             ],
-            provider: playwright(),
+            // Reduced motion lets View Transitions settle before Vitest removes a story iframe,
+            // preventing Chromium's headless shell from crashing on mid-transition iframe teardown.
+            provider: playwright({
+              contextOptions: { reducedMotion: "reduce" },
+            }),
           },
           name: "storybook",
           setupFiles: ["framework/storybook/setup.ts"],
