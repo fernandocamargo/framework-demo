@@ -1,6 +1,5 @@
-export default ({ className, i18n: { loading } }) => (
-  <figure className={className} aria-busy="true">
-    <figcaption>{loading}</figcaption>
-    <ol aria-hidden="true" />
-  </figure>
+export default ({ i18n: { loading }, Render }) => (
+  <section aria-busy="true" aria-label={loading}>
+    <Render />
+  </section>
 );

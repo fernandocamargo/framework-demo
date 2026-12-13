@@ -13,7 +13,7 @@ export default () => css`
     font-size: var(--type-caption);
     line-height: 16px;
   }
-  &[aria-busy="true"] > header p {
+  &[aria-busy="true"]:not([inert]) > header p {
     font-family: var(--mono);
   }
   ul[aria-label] {
@@ -27,7 +27,7 @@ export default () => css`
       opacity: 0;
     }
   }
-  &[aria-busy="true"] > ul[aria-hidden="true"] {
+  &[aria-busy="true"]:not([inert]) > ul[aria-hidden="true"] {
     margin-inline: calc(var(--gutter) * -1);
   }
   > section[aria-label] {

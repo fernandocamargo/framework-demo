@@ -89,6 +89,44 @@ export default () => css`
   > section {
     grid-area: reviews;
   }
+  &[aria-busy="true"] > .react-aria-Group > div {
+    aspect-ratio: 1;
+    margin: 16px;
+  }
+  &[aria-busy="true"] > [data-slot="offer"] {
+    grid-area: offer;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px 0;
+    > span:first-child {
+      font-size: 32px;
+      line-height: 1;
+    }
+    > span:last-child {
+      padding: 2px 8px;
+      font-size: var(--type-caption);
+      line-height: 16px;
+    }
+  }
+  &[aria-busy="true"] > [data-slot="description"] {
+    grid-area: description;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 16px 24px 24px;
+    > span:last-child {
+      inline-size: 72%;
+    }
+  }
+  &[aria-busy="true"] > section {
+    padding: 20px 24px 24px;
+    border-block-start: 1px solid var(--line);
+    > div {
+      block-size: 88px;
+    }
+  }
   &:not(:has(> .react-aria-Group)) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "head" "offer" "description" "reviews";

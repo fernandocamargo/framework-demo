@@ -21,7 +21,7 @@ export default () => css`
     padding: 0;
     list-style: none;
   }
-  &[aria-busy="true"] ol {
+  &[aria-busy="true"]:not([inert]) ol {
     min-block-size: 26rem;
     background:
       repeating-linear-gradient(

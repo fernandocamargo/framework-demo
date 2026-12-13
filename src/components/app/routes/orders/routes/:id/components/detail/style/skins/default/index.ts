@@ -37,6 +37,34 @@ export default () => css`
     line-height: 1;
     letter-spacing: -0.04em;
   }
+  &[aria-busy="true"] > [data-slot="delivery"] {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 14px 24px;
+    border-block-end: 1px solid var(--line);
+    > span:last-child {
+      font-size: var(--type-caption);
+      line-height: 16px;
+    }
+  }
+  &[aria-busy="true"] > ol > li {
+    block-size: 64px;
+    margin: 0;
+    border-block-end: 1px solid var(--pencil);
+  }
+  &[aria-busy="true"] > [data-slot="total"] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px 22px;
+    border-block-start: 1px solid var(--line);
+    > span:last-child {
+      font-size: 32px;
+      line-height: 1;
+    }
+  }
   @media (width < 48rem) {
     [itemprop="orderDelivery"],
     > [itemprop="acceptedOffer"] {

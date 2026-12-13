@@ -28,7 +28,7 @@ export default () => css`
   & {
     gap: 1.25rem;
   }
-  &[aria-busy="true"] > header {
+  &[aria-busy="true"]:not([inert]) > header {
     display: flex;
     flex-wrap: wrap;
     align-items: end;

@@ -53,6 +53,9 @@ export default () => css`
         transparent 5px 10px
       )
       0 0 / 200% 100%;
+    --interim-fill: var(--placeholder);
+    --interim-border: color-mix(in srgb, var(--border) 22%, transparent);
+    --interim-radius: 0;
     --bg: #f1ebdf;
     --surface: #f8f4ea;
     --surface-2: #e6decd;

@@ -26,7 +26,7 @@ export default () => css`
     padding: 0;
     list-style: none;
   }
-  &[aria-busy="true"] ol {
+  &[aria-busy="true"]:not([inert]) ol {
     min-block-size: 26rem;
   }
   & {
@@ -51,7 +51,7 @@ export default () => css`
     border-block-start: 1px solid var(--text);
     border-inline-start: 1px solid var(--text);
   }
-  &[aria-busy="true"] ol {
+  &[aria-busy="true"]:not([inert]) ol {
     background: var(--placeholder);
   }
 `;

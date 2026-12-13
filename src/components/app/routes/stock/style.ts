@@ -15,7 +15,4 @@ export default () => css`
     padding: 0;
     list-style: none;
   }
-  &[aria-busy="true"] > ul > li {
-    border-block-end: 1px solid var(--border);
-  }
 `;

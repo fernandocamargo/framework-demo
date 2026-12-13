@@ -59,9 +59,4 @@ export default () => css`
     column-gap: 1.25rem;
     column-rule: 1px solid var(--text);
   }
-  &[aria-busy="true"] > ul > li {
-    break-inside: avoid;
-    padding-block-end: 0.7rem;
-    margin-block-end: 0.7rem;
-  }
 `;

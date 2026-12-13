@@ -94,6 +94,9 @@ export default () => css`
     --overlay: var(--scrim);
     --shadow: var(--lift);
     --placeholder: var(--paper-2);
+    --interim-fill: var(--paper-2);
+    --interim-border: var(--pencil);
+    --interim-radius: 0;
     --ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
     --ease: var(--ease-arrive);
     --type-title: var(--type-display);
@@ -573,6 +576,15 @@ export default () => css`
     }
   }
   /* Waiting: the sheet is already ruled, and nothing is entered yet. */
+  @keyframes ruled-breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
   :where(
     :is(section, article, div)[aria-busy="true"] > ul[aria-hidden="true"]
   ) {
@@ -586,6 +598,31 @@ export default () => css`
       display: block;
       block-size: 56px;
       border-block-end: 1px solid var(--pencil);
+      background: linear-gradient(
+          90deg,
+          transparent var(--gutter),
+          var(--paper-2) var(--gutter) 38%,
+          transparent 38% 82%,
+          var(--paper-2) 82% calc(100% - var(--gutter)),
+          transparent calc(100% - var(--gutter))
+        )
+        0 center / 100% 14px no-repeat;
+    }
+    > li:nth-child(even) {
+      background: linear-gradient(
+          90deg,
+          transparent var(--gutter),
+          var(--paper-2) var(--gutter) 28%,
+          transparent 28% 85%,
+          var(--paper-2) 85% calc(100% - var(--gutter)),
+          transparent calc(100% - var(--gutter))
+        )
+        0 center / 100% 14px no-repeat;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      > li {
+        animation: ruled-breathe 1.8s var(--ease-move) infinite;
+      }
     }
   }
   [class~="components/app/components/palette"]:is(button) kbd {

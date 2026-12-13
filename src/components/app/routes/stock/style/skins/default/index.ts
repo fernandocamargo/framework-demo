@@ -44,15 +44,15 @@ export default () => css`
     border-block: 1px solid var(--line);
   }
   /* Reading, or failed: the head of the sheet and what follows it. */
-  &:is([aria-busy="true"], :not([itemscope])) > header {
+  &:is([aria-busy="true"]:not([inert]), :not([itemscope])) > header {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  &[aria-busy="true"] > header p {
+  &[aria-busy="true"]:not([inert]) > header p {
     font: 400 var(--type-caption) / 16px var(--mono);
   }
-  &[aria-busy="true"] > ul[aria-hidden="true"] {
+  &[aria-busy="true"]:not([inert]) > ul[aria-hidden="true"] {
     margin-inline: calc(var(--gutter) * -1);
   }
   @media (width < 64rem) {

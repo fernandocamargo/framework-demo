@@ -28,20 +28,20 @@ export default () => css`
   > section[aria-label] > a {
     font-weight: 600;
   }
-  &[aria-busy="true"] > header {
+  &[aria-busy="true"]:not([inert]) > header {
     display: grid;
     gap: 8px;
     margin-block-end: 132px;
   }
-  &[aria-busy="true"] > header > h2 {
+  &[aria-busy="true"]:not([inert]) > header > h2 {
     font-size: var(--page-title, 40px);
     letter-spacing: -0.045em;
   }
-  &[aria-busy="true"] > header > p {
+  &[aria-busy="true"]:not([inert]) > header > p {
     color: var(--dim);
     font: 400 var(--type-caption) / 16px var(--mono);
   }
-  &[aria-busy="true"] > ul[aria-hidden="true"] {
+  &[aria-busy="true"]:not([inert]) > ul[aria-hidden="true"] {
     margin-inline: calc(var(--gutter) * -1);
   }
   /* Pages: three cells that share their edges. */
