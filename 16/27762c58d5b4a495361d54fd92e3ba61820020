@@ -1,0 +1,30 @@
+framework/runtime/__tests__/skins.test.ts
+  h_c82b19fdcb9818 712-778
+framework/runtime/__tests__/transition.test.tsx
+  h_c82b19fdcb9818 1-150
+framework/runtime/index.ts
+  h_c82b19fdcb9818 48-49
+framework/runtime/skins.ts
+  h_c82b19fdcb9818 11,83,85,91-94,96-107,125-127,147-197,200-213,221-224,232,234,236,238
+framework/runtime/style.ts
+  h_c82b19fdcb9818 66-73
+framework/runtime/transition.ts
+  h_c82b19fdcb9818 1-81
+framework/runtime/types.ts
+  h_c82b19fdcb9818 648-653
+framework/runtime/ui.ts
+  h_c82b19fdcb9818 21-22
+vite.config.ts
+  h_c82b19fdcb9818 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1627762c58d5b4a495361d54fd92e3ba61820020",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
