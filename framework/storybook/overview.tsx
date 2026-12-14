@@ -568,7 +568,15 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
         )}
 
         <footer style={CREDIT_BAR_STYLE}>
-          Taxonomy and design-system workshop organization adopted from{" "}
+          <a
+            href="https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr"
+            rel="noreferrer"
+            style={CREDIT_LINK_STYLE}
+            target="_blank"
+          >
+            Stockroom Figma Design System
+          </a>{" "}
+          mirrors the Primitives → Compositions → Pages taxonomy, adapted from{" "}
           <a
             href="https://github.com/figma/sds"
             rel="noreferrer"
@@ -576,10 +584,8 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
             target="_blank"
           >
             Figma Simple Design System (figma/sds)
-          </a>{" "}
-          (Primitives → Compositions, welcome-first catalogue, and shared
-          design-engineering vocabulary), adapted to Stockroom&apos;s
-          auto-generated folder architecture.
+          </a>
+          .
         </footer>
       </div>
     </Unstyled>

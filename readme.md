@@ -14,7 +14,7 @@
 
 A React framework where product code calls **zero hooks**. Each screen is a folder of small files; you destructure what a file needs (`data`, `state`, `forms`, `acl`, `flags`, `i18n`, `handlers`, `pending`), and a Vite + TypeScript plugin generates the React Router, TanStack Query, XState, React Hook Form, and Redux wiring at build time.
 
-**[Live demo](https://fernandocamargo.github.io/framework-demo/)** · **[Workshop (Storybook)](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Explainer](https://fernandocamargo.github.io/framework-demo/explainer/)** · **[Manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/)** · **[Framework guide](framework/readme.md)** · **[Scorecard](perf/scorecard.md)**
+**[Live demo](https://fernandocamargo.github.io/framework-demo/)** · **[Workshop (Storybook)](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr)** · **[Explainer](https://fernandocamargo.github.io/framework-demo/explainer/)** · **[Manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/)** · **[Framework guide](framework/readme.md)** · **[Scorecard](perf/scorecard.md)**
 
 ---
 
@@ -449,7 +449,7 @@ npm run e2e        # 163 Playwright E2E specs against the production build (fixe
 
 **Repository conventions:** lowercase file/folder names (`npm run lint:paths`, except `AGENTS.md`, `CLAUDE.md`, `SKILL.md`); relative imports stay in-folder or below (`@/` across folders); module-scope declarations exported.
 
-**Workshop taxonomy & design-system credit:** Stockroom's Storybook (`npm run storybook`) organizes auto-generated component folders into **Primitives → Compositions → Pages**, adopting the taxonomy and design-engineering workshop conventions of [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds) and adapting them to Stockroom's folder contracts.
+The [Stockroom Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr) mirrors Storybook’s **Primitives → Compositions → Pages** taxonomy, adapted from [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds). The file also mirrors Stockroom’s semantic Light/Dark variables, OKLCH route paper stocks, typography and lift styles, and desktop screens.
 
 **Data credits:** [NASA Blue Marble](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg) (CC BY-SA 3.0) · [EMSC SeismicPortal](https://www.seismicportal.eu/realtime.html) (CC BY 4.0) · [City of Helsinki](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/make-better-use-of-geospatial-data/open-geographic-data) (CC BY 4.0) · [HSL vehicle positions](https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) · [Countries GraphQL](https://github.com/trevorblades/countries).
 
