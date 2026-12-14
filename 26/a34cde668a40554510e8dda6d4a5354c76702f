@@ -1,0 +1,48 @@
+src/clients/hsl/index.ts
+  s_62aff6c48b978e::t_ab365685e89e71 3
+  s_62aff6c48b978e::t_86dc6c8df7d017 92
+  s_62aff6c48b978e::t_1920687c92aa68 55-56
+  s_62aff6c48b978e::t_49ce9ecbe3aafe 37,39,42-54,61-63,69-70,73-75,78-81
+  s_62aff6c48b978e::t_84ad1f009cc1c4 60
+  s_62aff6c48b978e::t_38d67bea0bda96 67-68
+  s_62aff6c48b978e::t_c9f067811a7bcf 71-72
+  s_62aff6c48b978e::t_f36664129dd162 76-77
+vite.config.ts
+  s_62aff6c48b978e::t_876ee745351c2a 123-125
+  s_62aff6c48b978e::t_50ef6ea51f818b 223
+  s_847a271d2b7119::t_e1dc1aa5f80052 222
+src/clients/hsl/index.test.ts
+  s_62aff6c48b978e::t_b938f4a9e0510a 1
+  s_62aff6c48b978e::t_98e4b1827af792 45,62-71
+  s_62aff6c48b978e::t_803dcbedfe46e1 72-75,104,112
+package-lock.json
+  s_62aff6c48b978e::t_a983fcc0d48ca8 46-47,75,7184-7199
+package.json
+  s_62aff6c48b978e::t_15059df5ce5307 80-81,109
+src/clients/hsl/timers.ts
+  s_62aff6c48b978e::t_163d0e545baed4 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "26a34cde668a40554510e8dda6d4a5354c76702f",
+  "prompts": {},
+  "sessions": {
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_847a271d2b7119": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a275a2-992b-7772-820b-984e1ed14654",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
