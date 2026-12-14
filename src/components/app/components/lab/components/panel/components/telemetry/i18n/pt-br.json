@@ -1,0 +1,10 @@
+{
+  "components/app/components/lab/components/panel/components/telemetry/title": "História da sessão",
+  "components/app/components/lab/components/panel/components/telemetry/intro": "Uma narrativa ao vivo desta sessão.",
+  "components/app/components/lab/components/panel/components/telemetry/empty": "Ainda não há eventos.",
+  "components/app/components/lab/components/panel/components/telemetry/reset": "Limpar história",
+  "components/app/components/lab/components/panel/components/telemetry/sessionLabel": "Sessão",
+  "components/app/components/lab/components/panel/components/telemetry/beatsLabel": "Eventos",
+  "components/app/components/lab/components/panel/components/telemetry/frictionLabel": "Atritos",
+  "components/app/components/lab/components/panel/components/telemetry/listLabel": "Eventos da sessão"
+}

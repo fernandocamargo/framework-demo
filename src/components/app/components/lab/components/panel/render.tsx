@@ -5,6 +5,7 @@ import Flags from "@/components/app/components/flags/components/list";
 
 import Renders from "./components/renders";
 import Sentry from "./components/sentry";
+import Telemetry from "./components/telemetry";
 import { isEmpty, render } from "./helpers/entries";
 
 export default ({
@@ -50,6 +51,7 @@ export default ({
       network: networkTab,
       renders: rendersTab,
       sentry: sentryTab,
+      telemetry: telemetryTab,
     },
     title,
     token: { label: tokenLabel, minutes },
@@ -233,6 +235,7 @@ export default ({
           <Tab id="flags">{flags}</Tab>
           <Tab id="renders">{rendersTab}</Tab>
           <Tab id="sentry">{sentryTab}</Tab>
+          <Tab id="telemetry">{telemetryTab}</Tab>
         </TabList>
         <TabPanel id="network">
           <ol aria-label={networkLabel}>
@@ -252,6 +255,9 @@ export default ({
         </TabPanel>
         <TabPanel id="sentry">
           <Sentry />
+        </TabPanel>
+        <TabPanel id="telemetry">
+          <Telemetry />
         </TabPanel>
       </Tabs>
     </div>

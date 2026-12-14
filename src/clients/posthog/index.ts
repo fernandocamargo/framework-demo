@@ -1,5 +1,5 @@
 import { describeError } from "framework";
-import type { FailureDetail } from "framework";
+import type { FailureDetail, TelemetryEvent } from "framework";
 
 import { DEFAULT_HOST } from "./constants";
 import type { PostHogClient, PostHogLoader, PostHogState } from "./types";
@@ -83,11 +83,55 @@ export const captureFailure = async (
   }
 };
 
+export const trackTelemetry = async (
+  key: string | undefined,
+  host: string | undefined,
+  state: PostHogState,
+  loadSdk: PostHogLoader,
+  event: TelemetryEvent,
+) => {
+  if (!key) return;
+
+  try {
+    const posthog = await loadPostHog(key, host, state, loadSdk);
+    posthog.capture(
+      event.kind === "pageview" ? "$pageview" : `stockroom:${event.kind}`,
+      {
+        delta_ms: event.session.deltaMs,
+        elapsed_ms: event.session.elapsedMs,
+        intent: event.intent,
+        metrics: event.metrics,
+        narrative: event.narrative,
+        route: event.route,
+        seq: event.session.seq,
+        session_id: event.session.id,
+        target: event.target,
+        trail: event.trail.map(telemetryNode),
+        visit_id: event.session.visitId,
+      },
+    );
+  } catch (cause) {
+    state.ready = undefined;
+    logPostHogError(cause);
+  }
+};
+
+export const telemetryNode = (node: TelemetryEvent["trail"][number]) => ({
+  ...node,
+});
+
 export default ({ env: { posthogHost, posthogKey } }) => {
   const state: PostHogState = { ready: undefined };
 
   return {
     capture: captureFailure.bind(
+      undefined,
+      posthogKey,
+      posthogHost,
+      state,
+      importPostHog,
+    ),
+    track: trackTelemetry.bind(
       undefined,
       posthogKey,
       posthogHost,

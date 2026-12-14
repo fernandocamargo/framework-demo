@@ -154,6 +154,7 @@ export async function verifyLazySentryAndPostHog() {
     .mockReturnValue("a1b2c3d4e5f60718293a4b5c6d7e8f90");
 
   const loadSentrySdk = vi.fn<() => Promise<SentrySdk>>().mockResolvedValue({
+    addBreadcrumb: vi.fn<SentrySdk["addBreadcrumb"]>(),
     captureException: sentryCaptureException,
     init: sentryInit,
   });
@@ -164,6 +165,7 @@ export async function verifyLazySentryAndPostHog() {
   const loadPostHogSdk = vi
     .fn<() => Promise<PostHogClient>>()
     .mockResolvedValue({
+      capture: vi.fn<PostHogClient["capture"]>(),
       captureException: posthogCaptureException,
       init: posthogInit,
     });

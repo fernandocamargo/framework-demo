@@ -60,6 +60,7 @@ export {
   getTelemetryHistory,
   matchesTelemetry,
   rootTelemetryTarget,
+  subscribeTelemetryHistory,
 } from "./telemetry-bus";
 
 export {

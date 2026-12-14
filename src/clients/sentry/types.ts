@@ -1,4 +1,4 @@
-import type { captureException, init } from "@sentry/browser";
+import type { addBreadcrumb, captureException, init } from "@sentry/browser";
 
 export type SentryConfig = {
   dsn?: string;
@@ -13,6 +13,7 @@ export type SentryInitConfig = {
 };
 
 export type SentrySdk = {
+  addBreadcrumb: typeof addBreadcrumb;
   captureException: typeof captureException;
   init: typeof init;
 };
@@ -20,6 +21,7 @@ export type SentrySdk = {
 export type SentryLoader = () => Promise<SentrySdk>;
 
 export type SentryState = {
+  loaded?: SentrySdk;
   ready: Promise<SentrySdk> | undefined;
 };
 

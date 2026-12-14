@@ -1,6 +1,9 @@
 import type { PostHog } from "posthog-js";
 
-export type PostHogClient = Pick<PostHog, "captureException" | "init">;
+export type PostHogClient = Pick<
+  PostHog,
+  "capture" | "captureException" | "init"
+>;
 
 export type PostHogLoader = () => Promise<PostHogClient>;
 

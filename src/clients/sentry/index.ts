@@ -1,7 +1,7 @@
 import type { BrowserOptions } from "@sentry/browser";
 
-import { describeError } from "framework";
-import type { FailureDetail } from "framework";
+import { describeError, getTelemetryHistory } from "framework";
+import type { FailureDetail, TelemetryEvent } from "framework";
 
 import type {
   SentryConfig,
@@ -90,14 +90,20 @@ export const captureFailure = async (
     return undefined;
   }
 
+  state.loaded = sdk;
+
   try {
     const snapshot = await failure.snapshot();
+    const history = getTelemetryHistory().slice(-20);
+
+    const sessionId = history.at(-1)?.session.id;
 
     return sdk.captureException(failure.error, {
       extra: {
         componentStack: failure.componentStack,
         error: describeError(failure.error),
         location: failure.location,
+        sessionNarrative: history.map(narrativeEntry),
         snapshot,
         status: failure.status,
         statusText: failure.statusText,
@@ -106,6 +112,7 @@ export const captureFailure = async (
         folder: failure.folder ?? "app",
         handled: String(failure.handled),
         inline: String(Boolean(failure.inline)),
+        sessionId,
         source: failure.source ?? "unknown",
         surface: failure.surface,
       },
@@ -117,10 +124,42 @@ export const captureFailure = async (
   }
 };
 
+export const telemetryNode = (node: TelemetryEvent["trail"][number]) => ({
+  ...node,
+});
+
+export const narrativeEntry = (event: TelemetryEvent) => ({
+  at: event.at,
+  kind: event.kind,
+  narrative: event.narrative,
+  route: event.route,
+  seq: event.session.seq,
+  trail: event.trail.map(telemetryNode),
+});
+
+export const addTelemetryBreadcrumb = (
+  state: SentryState,
+  event: TelemetryEvent,
+) => {
+  state.loaded?.addBreadcrumb({
+    category: "telemetry",
+    data: {
+      kind: event.kind,
+      route: event.route,
+      seq: event.session.seq,
+      sessionId: event.session.id,
+      trail: event.trail.map(telemetryNode),
+    },
+    message: event.narrative,
+    type: "user",
+  });
+};
+
 export const createClient = (config: SentryConfig) => {
   const state: SentryState = { ready: undefined };
 
   return {
+    breadcrumb: addTelemetryBreadcrumb.bind(undefined, state),
     capture: captureFailure.bind(undefined, config, state, importSentry),
   };
 };

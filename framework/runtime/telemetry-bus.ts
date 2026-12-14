@@ -512,7 +512,15 @@ export const emitRoutePageview = (path: string) => {
   dispatchTelemetry(undefined, { kind: "pageview", route: path });
 };
 
-export const clearTelemetry = () => {
+export const clearTelemetry = (preserveListeners = false) => {
+  if (preserveListeners) {
+    telemetryState.history = Object.freeze([]);
+
+    for (const watcher of telemetryWatchers) watcher();
+
+    return;
+  }
+
   telemetryState.cleanup?.();
   telemetryState.cleanup = undefined;
   telemetryElements.clear();
