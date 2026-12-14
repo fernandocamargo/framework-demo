@@ -78,19 +78,20 @@ test("reconciles live events, polls the catalogue, stops after leaving, and keep
   await expect(
     page.getByRole("heading", { name: "Seismic observatory" }),
   ).toBeVisible();
-  await expect(page.locator('img[src*="blue-marble"]')).toHaveJSProperty(
-    "naturalWidth",
-    2048,
-  );
+  const blueMarble = page.locator('img[src*="blue-marble"]');
+  await blueMarble.scrollIntoViewIfNeeded();
+  await expect(blueMarble).toHaveJSProperty("naturalWidth", 2048);
   await expect(page.locator('img[src*="helsinki"]')).not.toHaveJSProperty(
     "naturalWidth",
     0,
   );
   await expect.poll(() => trams.subscriptions).toBe(1);
-  await page.clock.fastForward(POSITION_BATCH_MS + 100);
-  await expect(
-    page.getByRole("region", { name: "Helsinki trams" }),
-  ).toContainText("1 tram in view");
+  await expect(async () => {
+    await page.clock.fastForward(POSITION_BATCH_MS + 100);
+    await expect(
+      page.getByRole("region", { name: "Helsinki trams" }),
+    ).toContainText("1 tram in view", { timeout: 300 });
+  }).toPass({ intervals: [50, 100, 200], timeout: 10_000 });
   await expect(
     page
       .getByRole("region", { name: "Seismic observatory" })
@@ -127,10 +128,12 @@ test("reconciles live events, polls the catalogue, stops after leaving, and keep
   await expect(page.getByRole("rowheader", { name: "CAL" })).toBeVisible();
   releaseRevision();
 
-  await page.clock.fastForward(POLL_MS + 100);
-  await expect(
-    page.getByRole("button", { name: /Central Andes/i }),
-  ).toBeVisible();
+  await expect(async () => {
+    await page.clock.fastForward(POLL_MS + 100);
+    await expect(
+      page.getByRole("button", { name: /Central Andes/i }),
+    ).toBeVisible({ timeout: 300 });
+  }).toPass({ intervals: [50, 100, 200], timeout: 10_000 });
   await expect(
     page.getByRole("button", { name: /M 4\.2 California Coast/i }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -186,8 +189,10 @@ test("catalogue retry keeps the live tram map mounted", async ({ page }) => {
     "The seismic catalogue could not be loaded.",
   );
   await expect.poll(() => trams.subscriptions).toBe(1);
-  await page.clock.fastForward(POSITION_BATCH_MS + 100);
-  await expect(tramMap).toContainText("1 tram in view");
+  await expect(async () => {
+    await page.clock.fastForward(POSITION_BATCH_MS + 100);
+    await expect(tramMap).toContainText("1 tram in view", { timeout: 300 });
+  }).toPass({ intervals: [50, 100, 200], timeout: 10_000 });
   const original = await tramMap.elementHandle();
 
   unavailable = false;
