@@ -51,7 +51,12 @@ export default defineConfig({
     : {
         command: "npm run build && npm run preview",
         // The fixture build: the app's API is the fixture backend the tests answer at /api.
-        env: { VITE_API_URL: "/api", VITE_MAPBOX_TOKEN: "pk.fixture" },
+        // Clear SENTRY_DSN so local .env.local files do not send test faults to Sentry.
+        env: {
+          SENTRY_DSN: "",
+          VITE_API_URL: "/api",
+          VITE_MAPBOX_TOKEN: "pk.fixture",
+        },
         reuseExistingServer: false,
         timeout: 120_000,
         url,
