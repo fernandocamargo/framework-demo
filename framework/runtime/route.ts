@@ -16,6 +16,7 @@ import type { LoaderFunctionArgs, Location } from "react-router";
 import { RAW_ROUTER } from "./constants";
 import { isObject, report } from "./errors";
 import { queries } from "./queries";
+import { awaitSkins } from "./skin-installation";
 import type {
   GatedRouter,
   GatedState,
@@ -251,25 +252,18 @@ export const readPending = (entry: { promise?: Promise<unknown> }) =>
   entry.promise;
 
 export const awaitResources = async () => {
-  const cache = queries.getQueryCache();
+  const messages = queries
+    .getQueryCache()
+    .findAll({ fetchStatus: "fetching", queryKey: ["framework", "messages"] })
+    .map(readPending);
 
-  const pending = [
-    ...cache.findAll({
-      fetchStatus: "fetching",
-      queryKey: ["framework", "skin"],
-    }),
-    ...cache.findAll({
-      fetchStatus: "fetching",
-      queryKey: ["framework", "messages"],
-    }),
-  ].map(readPending);
-
-  if (pending.length) await Promise.allSettled(pending);
+  await Promise.all([awaitSkins(), Promise.allSettled(messages)]);
 };
 
 export const prepareRoute = async () => {
   await (preloader.restore?.() ?? Promise.resolve());
   await Promise.all([awaitResources(), preloader.run?.() ?? Promise.resolve()]);
+  await awaitResources();
 };
 
 export const readyRoute = async <Module>(module: Module) => {

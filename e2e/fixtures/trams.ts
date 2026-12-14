@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Page, WebSocketRoute } from "@playwright/test";
 import { Buffer } from "node:buffer";
 
 import { HSL_SOCKET } from "../../src/clients/hsl/constants.ts";
@@ -10,11 +10,14 @@ import {
 } from "../../src/clients/hsl/fixtures.ts";
 import { mockSession } from "./session.ts";
 
-export const mockTrams = async (page: Page) => {
+export const mockTrams = async (page: Page, publishOnSubscribe = true) => {
   await mockSession(page);
-  const feed = { closed: false, subscriptions: 0 };
+  let socket: undefined | WebSocketRoute;
+  const send = () => socket?.send(Buffer.from(publish));
+  const feed = { closed: false, send, subscriptions: 0 };
 
   await page.routeWebSocket(HSL_SOCKET, (route) => {
+    socket = route;
     route.onClose(() => {
       feed.closed = true;
     });
@@ -29,7 +32,7 @@ export const mockTrams = async (page: Page) => {
 
       route.send(Buffer.from(acknowledge(packet)));
 
-      route.send(Buffer.from(publish));
+      if (publishOnSubscribe) send();
       feed.subscriptions++;
     });
   });

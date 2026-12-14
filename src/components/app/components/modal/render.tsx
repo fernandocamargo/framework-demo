@@ -7,6 +7,7 @@ import { ShortcutScope } from "framework/ui";
 export default ({
   children,
   className,
+  fillOnMobile,
   handlers: { close },
   label,
   labelledBy,
@@ -23,7 +24,7 @@ export default ({
         isDismissable
         isOpen
       >
-        <Modal>
+        <Modal data-fill-on-mobile={fillOnMobile ? "" : undefined}>
           <Dialog role={role} aria-label={label} aria-labelledby={labelledBy}>
             {typeof children === "function" ? children(intent) : children}
           </Dialog>

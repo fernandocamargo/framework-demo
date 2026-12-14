@@ -51,17 +51,17 @@ export default () => css`
   table thead th:last-child {
     padding-inline-end: var(--gutter);
   }
-  > section[aria-busy="true"] {
+  > [data-trades-body][aria-busy="true"] {
     border-block: 1px solid var(--line);
   }
-  > section[aria-busy="true"] > output {
+  > [data-trades-body][aria-busy="true"] > output {
     display: block;
     padding: 10px var(--gutter);
     border-block-end: 1px solid var(--pencil);
     color: var(--dim);
     font-size: var(--type-caption);
   }
-  > section[aria-busy="true"] > svg {
+  > [data-trades-body][aria-busy="true"] > svg {
     display: block;
     fill: none;
     background: repeating-linear-gradient(

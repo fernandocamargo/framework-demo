@@ -6,7 +6,12 @@ import { render } from "./helpers/outlet";
 
 export default ({ className }) => (
   <DialogScope>
-    <Modal className={className} labelledBy={TITLE} pathname="/products">
+    <Modal
+      className={className}
+      labelledBy={TITLE}
+      pathname="/products"
+      fillOnMobile
+    >
       {render}
     </Modal>
   </DialogScope>

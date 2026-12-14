@@ -1,7 +1,7 @@
 import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
 import type { ConfigureStoreOptions } from "@reduxjs/toolkit";
 import { QueryClient, queryOptions } from "@tanstack/react-query";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import {
   mkdirSync,
   mkdtempSync,
@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { runInNewContext } from "node:vm";
-import { createElement, lazy, memo, Suspense, useReducer } from "react";
+import { createElement, lazy, memo, Suspense, use, useReducer } from "react";
 import type { ComponentType } from "react";
 import { Provider } from "react-redux";
 import { REHYDRATE } from "redux-persist";
@@ -22,6 +22,7 @@ import { compileRender } from "#framework/plugin/fixture.ts";
 import framework from "#framework/plugin/index.ts";
 import { isObject, isText } from "#framework/runtime/errors";
 import { Interim, useInterim } from "#framework/runtime/interim";
+import { awaitSkins, trackSkin } from "#framework/runtime/skin-installation";
 import { install } from "#framework/runtime/style";
 import type { SkinLoaders, SkinModule } from "#framework/runtime/types";
 
@@ -47,6 +48,7 @@ export type SkinsRuntime = {
     module: SkinModule,
   ) => void;
   resolveSkin: (loaders: SkinLoaders, state: State) => string | undefined;
+  useSkinReady: (path: string, scope: string, loaders: SkinLoaders) => void;
 };
 
 export const roots: string[] = [];
@@ -112,9 +114,11 @@ export const isSkinsRuntime = (value: unknown): value is SkinsRuntime =>
   "followSkins" in value &&
   "refreshSkin" in value &&
   "resolveSkin" in value &&
+  "useSkinReady" in value &&
   typeof value.followSkins === "function" &&
   typeof value.refreshSkin === "function" &&
-  typeof value.resolveSkin === "function";
+  typeof value.resolveSkin === "function" &&
+  typeof value.useSkinReady === "function";
 
 export const prepend = (
   listener: ReturnType<typeof createListenerMiddleware<State>>,
@@ -257,7 +261,7 @@ export const read = (context: Context, file: string) => {
   const { directory, listener, plugin, queries, store } = context;
 
   if (file === "react")
-    return { createElement, lazy, memo, Suspense, useReducer };
+    return { createElement, lazy, memo, Suspense, use, useReducer };
 
   if (file === "@tanstack/react-query") return { queryOptions };
 
@@ -269,6 +273,8 @@ export const read = (context: Context, file: string) => {
     return { install };
 
   if (file === "./queries.ts") return { queries };
+
+  if (file === "./skin-installation.ts") return { trackSkin };
 
   if (file.endsWith("runtime/skins.ts")) return loadSkinsRuntime(context);
 
@@ -326,6 +332,7 @@ export const evaluate = (context: Context, source: string) => {
 
   const exports = {};
   runInNewContext(outputText.replaceAll("import.meta.hot", "hot"), {
+    CSS,
     CustomEvent,
     document,
     exports,
@@ -776,3 +783,50 @@ test(
   "switching skins waits until all mounted folders finish loading before committing atomically",
   verifyAtomicBatchSwitch,
 );
+
+test("a late folder suspends until its skin is installed and route resources include the installation", async () => {
+  const { skinsRuntime } = compile(false);
+  let finish: (module: SkinModule) => void = ignore;
+
+  const module = new Promise<SkinModule>((resolve) => {
+    finish = resolve;
+  });
+
+  const loaders = { default: () => module };
+  const path = "components/late";
+  const scope = ".late";
+  const stop = skinsRuntime.followSkins(path, scope, loaders);
+  disposals.push(stop);
+
+  const stylesheet = () =>
+    document.head.querySelector(
+      'style[data-component="components/late"][media="all"]',
+    );
+
+  const Late = () => {
+    skinsRuntime.useSkinReady(path, scope, loaders);
+    expect(stylesheet()).not.toBeNull();
+
+    return createElement("p", null, "Styled content");
+  };
+
+  await act(async () => {
+    render(
+      createElement(
+        Suspense,
+        { fallback: "Waiting for skin" },
+        createElement(Late),
+      ),
+    );
+  });
+
+  expect(screen.queryByText("Styled content")).toBeNull();
+  expect(stylesheet()).toBeNull();
+  await act(async () => {
+    const ready = awaitSkins();
+    finish(sheets.default);
+    await ready;
+    expect(stylesheet()).not.toBeNull();
+  });
+  expect(screen.getByText("Styled content")).toBeTruthy();
+});

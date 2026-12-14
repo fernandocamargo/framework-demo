@@ -14,7 +14,7 @@ export default () => css`
       "title status"
       "map map"
       "credit credit";
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) min(48%, 20rem);
     column-gap: var(--space-4);
     row-gap: var(--space-3);
     justify-self: center;

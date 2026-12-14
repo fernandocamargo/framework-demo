@@ -20,7 +20,8 @@ export const render = (
       Button,
       { "aria-controls": "network-lab", "aria-label": label, slot: "trigger" },
       title,
-      faults > 0 && createElement("data", { value: faults }, faults),
+      faults > 0 &&
+        createElement("data", { "aria-hidden": "true", value: faults }, faults),
     ),
     createElement(
       DisclosurePanel,

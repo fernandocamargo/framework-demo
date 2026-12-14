@@ -13,6 +13,7 @@ export default ({
       aria-label={label({ title })}
       className={className}
       to={{ pathname: `/products/${id}/delete`, search: query }}
+      preventScrollReset
     >
       {remove}
     </Link>

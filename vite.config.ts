@@ -122,6 +122,17 @@ export default defineConfig({
   devtools: { apply: "serve" },
   plugins: [
     {
+      enforce: "pre",
+      name: "stockroom:stable-fonts",
+      transform(source, id) {
+        if (id.endsWith("/@fontsource-variable/inter/index.css"))
+          return source.replaceAll(
+            "font-display: swap",
+            "font-display: optional",
+          );
+      },
+    },
+    {
       apply: "build",
       enforce: "post",
       generateBundle: inlineStylesheets,

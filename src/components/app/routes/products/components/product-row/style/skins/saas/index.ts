@@ -121,6 +121,7 @@ export default () => css`
     & {
       grid-template-columns: 44px minmax(0, 1fr) auto;
       grid-template-areas: "image title price" ". rating actions" "stock stock stock";
+      grid-template-rows: auto minmax(var(--control), auto) auto;
       row-gap: var(--space-2);
     }
   }

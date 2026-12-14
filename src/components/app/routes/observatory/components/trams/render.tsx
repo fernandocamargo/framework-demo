@@ -13,12 +13,13 @@ export default ({ className, i18n: { title } }) => (
         <a href="https://www.hel.fi/en/decision-making/city-maps-and-gis">
           © City of Helsinki, City Survey Services
         </a>
-        {" · "}
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        {" · "}
-        <a href="https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/">
-          HSL / Digitransit
-        </a>
+        <span>
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          {" · "}
+          <a href="https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/">
+            HSL / Digitransit
+          </a>
+        </span>
       </figcaption>
     </figure>
   </section>

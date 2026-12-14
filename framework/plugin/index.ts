@@ -823,12 +823,13 @@ export const skinsAst = ({
 
   if (compile) {
     statements.push(
+      constant("skins", object(loaders)),
       statementOf(
         call(
           identifier("followSkins"),
           string(className),
           string(selector(className)),
-          object(loaders),
+          identifier("skins"),
         ),
       ),
     );
@@ -1214,6 +1215,7 @@ function componentModuleAst(input: ComponentInputs) {
 
   const canInterim = input.canInterim ?? true;
   const lazy = input.lazy;
+  const skinReady = input.compile && skins.length > 0;
   const simpleMessageFolder = isSimpleMessageFolder(input);
 
   const lazyError =
@@ -1234,7 +1236,9 @@ function componentModuleAst(input: ComponentInputs) {
 
   const imports: ts.Statement[] = simpleMessageFolder
     ? [
-        importStatement("react", { named: ["memo"] }),
+        importStatement("react", {
+          named: ["memo", ...(skinReady ? ["createElement"] : [])],
+        }),
         importStatement(
           path.join(path.dirname(options.runtime), "message-folder.tsx"),
           { named: [canInterim ? "MessageFolder" : "StaticMessageFolder"] },
@@ -1258,7 +1262,9 @@ function componentModuleAst(input: ComponentInputs) {
             ],
           }),
         ]
-      : [];
+      : skinReady
+        ? [importStatement("react", { named: ["createElement"] })]
+        : [];
 
   if (input.activityFile)
     imports.push(
@@ -1326,7 +1332,10 @@ function componentModuleAst(input: ComponentInputs) {
   if (skins.length)
     imports.push(
       importStatement(path.join(path.dirname(options.runtime), "skins.ts"), {
-        named: ["followSkins", ...(input.compile ? [] : ["refreshSkin"])],
+        named: [
+          "followSkins",
+          ...(input.compile ? ["useSkinReady"] : ["refreshSkin"]),
+        ],
       }),
       ...skinsAst(input),
     );
@@ -1779,9 +1788,47 @@ function boundaryAst(
     placeholder,
     placeholderMessages,
     read,
+    skins,
   }: BoundaryInputs,
 ) {
   const statements = [...ast.statements];
+
+  const skinReady = compile && Boolean(skins?.length);
+
+  const waitForSkin = () =>
+    statementOf(
+      call(
+        identifier("useSkinReady"),
+        string(className),
+        string(selector(className)),
+        identifier("skins"),
+      ),
+    );
+
+  const withSkin = (component: ts.Expression) => {
+    if (!skinReady) return component;
+
+    statements.push(
+      constant("SkinContent", component),
+      functionOf(
+        "SkinFolder",
+        ["props"],
+        [
+          waitForSkin(),
+          factory.createReturnStatement(
+            call(
+              identifier("createElement"),
+              identifier("SkinContent"),
+              identifier("props"),
+            ),
+          ),
+        ],
+        true,
+      ),
+    );
+
+    return identifier("SkinFolder");
+  };
 
   if (
     isSimpleMessageFolder({
@@ -1795,16 +1842,18 @@ function boundaryAst(
       read,
     })
   ) {
-    const wrapped = call(
-      identifier("memo"),
+    const wrapped = withSkin(
       call(
-        property(
-          identifier(canInterim ? "MessageFolder" : "StaticMessageFolder"),
-          "bind",
+        identifier("memo"),
+        call(
+          property(
+            identifier(canInterim ? "MessageFolder" : "StaticMessageFolder"),
+            "bind",
+          ),
+          identifier("undefined"),
+          identifier(RENDER),
+          identifier("messagesSpec"),
         ),
-        identifier("undefined"),
-        identifier(RENDER),
-        identifier("messagesSpec"),
       ),
     );
 
@@ -2078,10 +2127,7 @@ function boundaryAst(
     !lazy &&
     !children.length
   ) {
-    const published =
-      reads || lazy
-        ? call(identifier("memo"), identifier(component))
-        : identifier(component);
+    const published = withSkin(identifier(component));
 
     statements.push(
       ...(errorAccess
@@ -2270,6 +2316,7 @@ function boundaryAst(
       "WithBoundaries",
       ["props"],
       [
+        ...(skinReady ? [waitForSkin()] : []),
         ...(error
           ? [
               constant(

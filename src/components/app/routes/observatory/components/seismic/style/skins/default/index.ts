@@ -99,8 +99,10 @@ export default () => css`
   a:hover {
     color: var(--sheet);
   }
+  section[aria-labelledby="observatory-feed"] {
+    --seismic-feed-size: 19rem;
+  }
   section[aria-labelledby="observatory-feed"] ol {
-    max-block-size: 19rem;
     border-block-start: 1px solid var(--line);
   }
   section[aria-labelledby="observatory-feed"] li + li {

@@ -182,6 +182,16 @@ export default () => css`
   }
 
   @media (width < 64rem) {
+    > header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px 7.5rem;
+    }
+    > header > [class~="components/app/components/palette"] {
+      grid-column: 2;
+    }
+    > header > [class~="components/app/components/session"] {
+      grid-column: 3;
+    }
     > header > nav {
       position: fixed;
       inset: auto 10px var(--tabs-bottom);

@@ -5,6 +5,7 @@ export default ({ acl: { allowed }, className, i18n: { create }, query }) =>
     <Link
       className={className}
       to={{ pathname: "/products/new", search: query }}
+      preventScrollReset
     >
       {create}
     </Link>
