@@ -1,0 +1,208 @@
+src/components/app/routes/products/routes/:id/routes/edit/state.ts
+  s_3395768cac6e10::t_b938e7fe3ae37c 4
+  s_3395768cac6e10::t_74c155ff436f2c 3
+framework/plugin/index.ts
+  s_3395768cac6e10::t_25c651c42173bf 60
+  s_3395768cac6e10::t_b938e7fe3ae37c 117
+  s_3395768cac6e10::t_289e3c1b27275c 19,72,74-79,92,98,110-116,118-131,1012
+eslint.config.mjs
+  s_62aff6c48b978e::t_33449fafe6c686 13,170-218
+framework/plugin/address.ts
+  s_62aff6c48b978e::t_48831fa3354af7 1-44
+framework/plugin/dead.ts
+  s_62aff6c48b978e::t_5a02a7679ecec4 23
+framework/plugin/declarations.ts
+  s_62aff6c48b978e::t_4fcf3d7faa1e0b 1-19
+framework/plugin/explain.ts
+  s_62aff6c48b978e::t_8c66006dacc97d 10,18,21
+framework/plugin/flag-routes.ts
+  s_62aff6c48b978e::t_4d092a31ff83cf 10
+framework/plugin/flags.ts
+  s_62aff6c48b978e::t_766ae8be809db9 23
+framework/plugin/forms.ts
+  s_3395768cac6e10::t_2c02a9342f5d09 11,24,403
+framework/plugin/hot.test.ts
+  s_62aff6c48b978e::t_25041b967abe87 31
+framework/plugin/interim.ts
+  s_62aff6c48b978e::t_6776108ea01c22 23,26
+framework/plugin/markers.test.ts
+  s_62aff6c48b978e::t_2ed25bae617bef 1032-1033,1168
+framework/plugin/pages.ts
+  s_3395768cac6e10::t_c8e22cfe57fea4 13
+framework/plugin/paths.ts
+  s_62aff6c48b978e::t_bcbf7433588ba0 1-36
+framework/plugin/providers.ts
+  s_62aff6c48b978e::t_1b716a0e36ecaf 17
+framework/plugin/read-options.ts
+  s_62aff6c48b978e::t_31c51a2ffcc5e5 9,13
+framework/plugin/reads.ts
+  s_3395768cac6e10::t_95b260b0d106f2 1-213
+framework/plugin/route-data.ts
+  s_62aff6c48b978e::t_963bd00b51dbe6 9-13,33
+framework/plugin/routes.ts
+  s_3395768cac6e10::t_a5acdf26599d8b 9
+framework/plugin/search-routes.ts
+  s_3395768cac6e10::t_3d7bf5eee7a49c 10
+framework/plugin/services.test.ts
+  s_62aff6c48b978e::t_5162b34c03a6a6 17
+framework/plugin/services.ts
+  s_3395768cac6e10::t_0b043c9b976f41 18,31
+framework/plugin/session.ts
+  s_62aff6c48b978e::t_a1056748bd1609 12
+framework/plugin/syntax.ts
+  s_62aff6c48b978e::t_a9616b596d5963 1-154
+framework/plugin/trees.ts
+  s_62aff6c48b978e::t_785a43c50be212 1-24
+oxlint.config.ts
+  s_62aff6c48b978e::t_3516decd191016 22-26
+package-lock.json
+  s_3395768cac6e10::t_868837d838a2cf 76-77,411-478,6440-6763,8464-8598,8856,9378-9399,9699-9737,11736-11752,11788-11794,12299-12305,12968-12989,13346-13355,13425-13434,13536-13548,13831-13844,13912-13947,14330-14336
+package.json
+  s_3395768cac6e10::t_a7776218b33f4b 21,110-111
+src/components/app/components/modal/handlers.test.ts
+  s_62aff6c48b978e::t_d3cea697a060e3 4-6
+src/components/app/components/modal/helpers/navigation.ts
+  s_62aff6c48b978e::t_92475d551028fb 3
+src/components/app/components/modal/state.ts
+  s_62aff6c48b978e::t_5c2cdf9bf336a5 1
+src/components/app/components/session/components/panel/handlers.ts
+  s_3395768cac6e10::t_9010891be4a7d5 1-2
+src/components/app/components/tour/components/panel/async.ts
+  s_62aff6c48b978e::t_bb7bfea9498ec9 1
+src/components/app/constants.ts
+  s_62aff6c48b978e::t_a32849548029ac 1-14
+src/components/app/helpers/format.ts
+  s_62aff6c48b978e::t_18c0bb6e63c623 1-10
+src/components/app/helpers/listener.ts
+  s_62aff6c48b978e::t_c65d389b1d880e 4
+src/components/app/routes/orders/components/ledger/components/order/render.tsx
+  s_62aff6c48b978e::t_a18ac88ed5bb67 3
+src/components/app/routes/orders/components/ledger/helpers/rows.ts
+  s_62aff6c48b978e::t_0d111d8deb9ff8 4
+src/components/app/routes/orders/components/regions/components/tile/style.ts
+  s_62aff6c48b978e::t_a868d9a2487bcc 1
+src/components/app/routes/orders/orders.test.ts
+  s_62aff6c48b978e::t_e3f450db468635 9
+src/components/app/routes/orders/routes/:id/components/detail/props.ts
+  s_62aff6c48b978e::t_96be7cc6a3958a 1
+src/components/app/routes/orders/routes/:id/components/detail/render.tsx
+  s_62aff6c48b978e::t_796518a229d2b2 3
+src/components/app/routes/orders/routes/:id/helpers/lines.ts
+  s_62aff6c48b978e::t_b8eed5517d2bf9 3
+src/components/app/routes/products/components/results/mocks.ts
+  s_62aff6c48b978e::t_d593fbd7af799b 1
+src/components/app/routes/products/constants.ts
+  s_62aff6c48b978e::t_1986c28950ea09 1
+src/components/app/routes/products/helpers/category.test.ts
+  s_62aff6c48b978e::t_b7c3e1c112f210 1
+src/components/app/routes/products/helpers/values.ts
+  s_62aff6c48b978e::t_facc20f319e9f3 1-2
+src/components/app/routes/products/routes/:id/components/detail/placeholder.tsx
+  s_62aff6c48b978e::t_265041947bfd32 3
+src/components/app/routes/products/routes/:id/components/detail/props.ts
+  s_3395768cac6e10::t_70047bc1793d71 1-3
+src/components/app/routes/products/routes/:id/components/detail/render.tsx
+  s_62aff6c48b978e::t_c4d91525704504 3
+src/components/app/routes/products/routes/:id/components/detail/stage.tsx
+  s_62aff6c48b978e::t_8afcc2247df173 4
+src/components/app/routes/products/routes/:id/helpers/outlet.test.tsx
+  s_62aff6c48b978e::t_5498b8660e8083 9
+src/components/app/routes/products/routes/:id/render.tsx
+  s_3395768cac6e10::t_a344a619ec6767 2
+src/components/app/routes/products/routes/:id/routes/delete/props.ts
+  s_62aff6c48b978e::t_c513b90053e1ea 1
+src/components/app/routes/products/routes/:id/routes/delete/render.tsx
+  s_62aff6c48b978e::t_e7800feb963abe 4
+src/components/app/routes/products/routes/:id/routes/delete/stage.tsx
+  s_62aff6c48b978e::t_ffa83ce718a254 5
+src/components/app/routes/products/routes/:id/routes/delete/state.test.ts
+  s_62aff6c48b978e::t_e2b785825e22b0 5
+src/components/app/routes/products/routes/:id/routes/delete/state.ts
+  s_62aff6c48b978e::t_f51bd70db4c26e 1-2
+src/components/app/routes/products/routes/:id/routes/edit/components/category/helpers/examples.ts
+  s_3395768cac6e10::t_5278d548d43bf2 4
+src/components/app/routes/products/routes/:id/routes/edit/error.tsx
+  s_62aff6c48b978e::t_e29b99546ef825 3
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/index.ts
+  s_3395768cac6e10::t_e1aa0b0ff83fcb 1,4
+src/components/app/routes/products/routes/:id/routes/edit/helpers/defaults.ts
+  s_3395768cac6e10::t_85d77986db449f 1-10
+src/components/app/routes/products/routes/:id/routes/edit/helpers/product.ts
+  s_3395768cac6e10::t_181810e461d3ed 1
+src/components/app/routes/products/routes/:id/routes/edit/placeholder.tsx
+  s_62aff6c48b978e::t_215a2533bba18d 3
+src/components/app/routes/products/routes/:id/routes/edit/props.ts
+  s_62aff6c48b978e::t_fec167391c9b57 1
+src/components/app/routes/products/routes/:id/routes/edit/render.tsx
+  s_62aff6c48b978e::t_6c5abe7936f7c6 5
+src/components/app/routes/products/routes/:id/routes/edit/stage.tsx
+  s_62aff6c48b978e::t_d73a3ffe13bc66 5
+src/components/app/routes/products/routes/:id/routes/edit/state.test.ts
+  s_62aff6c48b978e::t_b61cd2f996ab9f 4
+src/components/app/routes/products/routes/:id/routes/index/helpers/detail.ts
+  s_3395768cac6e10::t_ff226987e3d867 3
+src/components/app/routes/products/routes/bulk-price/helpers/view.ts
+  s_3395768cac6e10::t_346bff6e9b5edd 4
+src/components/app/routes/products/routes/bulk-price/render.tsx
+  s_3395768cac6e10::t_9854da950afdd9 5
+src/components/app/routes/products/routes/bulk-price/state.ts
+  s_3395768cac6e10::t_bfd9f9607d6609 1
+src/components/app/routes/products/routes/new/render.tsx
+  s_62aff6c48b978e::t_5bd06d0f05aa5b 2
+src/components/app/routes/report/components/export/helpers.test.ts
+  s_62aff6c48b978e::t_8d69d70d3e6f90 3-6
+src/components/app/routes/report/components/export/helpers/index.ts
+  s_62aff6c48b978e::t_6638c9701403c0 3
+src/components/app/routes/report/components/export/types.ts
+  s_62aff6c48b978e::t_903b38ef0cde0c 1
+src/components/app/routes/report/components/quote/types.ts
+  s_62aff6c48b978e::t_4efb84307821b4 1,3
+src/components/app/routes/report/components/rates/render.tsx
+  s_62aff6c48b978e::t_a967b53e24f665 3
+src/components/app/routes/report/helpers/rows.ts
+  s_62aff6c48b978e::t_b8e4333a199bef 1-17
+src/components/app/routes/report/types.ts
+  s_62aff6c48b978e::t_136f18203c6b6f 1-12
+src/components/app/routes/stock/components/figure/types.ts
+  s_62aff6c48b978e::t_a58902c401eabe 3,5
+src/components/app/routes/stock/components/product/types.ts
+  s_62aff6c48b978e::t_f64c1701f9fc03 3,5
+src/components/app/routes/stock/components/row/types.ts
+  s_62aff6c48b978e::t_ea3307e85c05bb 1,3
+src/components/app/routes/stock/helpers/format.ts
+  s_62aff6c48b978e::t_ca1a1214fbfe15 1-2
+src/components/app/routes/stock/props.ts
+  s_62aff6c48b978e::t_b0c46ab00b0590 1-4
+src/components/app/routes/stock/summary.ts
+  s_62aff6c48b978e::t_603df788199aec 1
+src/components/app/types.ts
+  s_62aff6c48b978e::t_bca2fad5f117da 1-3
+src/services/products/sharing.test.ts
+  s_3395768cac6e10::t_2d24d3e9739634 3
+tools/eslint/folder-reach.test.mjs
+  s_62aff6c48b978e::t_074da5693675d6 1-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b183885bbdd8b00696e44e1050bc95649e98b26d",
+  "prompts": {},
+  "sessions": {
+    "s_3395768cac6e10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2732b-1dc9-72a1-8e03-95d10eeaed29",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
