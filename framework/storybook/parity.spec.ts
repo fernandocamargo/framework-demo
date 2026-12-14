@@ -65,7 +65,7 @@ export const check = async ({ page }: { page: Page }, context: TestInfo) => {
     );
 
   for (const folder of folders) {
-    const entry = entries.find(matches.bind(undefined, folder));
+    const entry = entries.find(matches.bind(undefined, folder, folders));
 
     const story = entry
       ? await read(

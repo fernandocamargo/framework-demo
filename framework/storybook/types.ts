@@ -6,6 +6,7 @@ import type { storiesOptionsSchema } from "./stories.ts";
 
 export type Folder = {
   files: { layer: string; name: string }[];
+  group?: FolderGroup;
   path: string;
   reads: {
     all: string[];
@@ -13,9 +14,10 @@ export type Folder = {
     names: Record<string, string[]>;
   };
   sources: (() => Promise<{ default: string }>)[];
+  title?: string;
 };
 
-export type FolderGroup = "Components" | "Pages" | "Shell";
+export type FolderGroup = "Compositions" | "Pages" | "Primitives";
 
 export type OverviewFolder = {
   docsId: string;
@@ -33,9 +35,9 @@ export type OverviewFolder = {
 export type OverviewFilter =
   | "all"
   | "async"
-  | "Components"
+  | "Compositions"
   | "Pages"
-  | "Shell"
+  | "Primitives"
   | "state";
 
 export type StoryChannel = {

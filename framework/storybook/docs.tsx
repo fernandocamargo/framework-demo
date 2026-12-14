@@ -200,12 +200,35 @@ export const renderSourceTab = (
   </button>
 );
 
+export const TAXONOMY_BADGE_STYLE: CSSProperties = {
+  backgroundColor: "#1b1a16",
+  borderRadius: "2px",
+  color: "#fbf9f4",
+  display: "inline-block",
+  fontFamily: '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  fontSize: "10px",
+  fontWeight: 600,
+  letterSpacing: "0.08em",
+  marginRight: "8px",
+  padding: "2px 6px",
+  textTransform: "uppercase",
+  verticalAlign: "middle",
+};
+
+export const TAXONOMY_LABEL = new Map([
+  ["Compositions", "Composition"],
+  ["Pages", "Page"],
+  ["Primitives", "Primitive"],
+]);
+
 export function FolderDocs({ folder }: { folder: Folder }) {
   const sources = read(folder);
   const [selected, setSelected] = useState(0);
 
-  const title = titleOf(folder.path);
+  const title = folder.title ?? titleOf(folder.path);
   const heading = humanizeSegment(title.split("/").at(-1)) ?? folder.path;
+  const group = folder.group ?? title.split("/")[0];
+  const badge = group ? TAXONOMY_LABEL.get(group) : undefined;
   const tabs = folder.files.length > 1 ? folder.files : [];
 
   return (
@@ -215,6 +238,7 @@ export function FolderDocs({ folder }: { folder: Folder }) {
           <p style={DOC_EYEBROW_STYLE}>{displayTitle(title)}</p>
           <h1 style={DOC_TITLE_STYLE}>{heading}</h1>
           <p style={DOC_PATH_STYLE}>
+            {badge && <span style={TAXONOMY_BADGE_STYLE}>{badge}</span>}
             <code>src/{folder.path}</code> · {folder.files.length}{" "}
             {folder.files.length === 1 ? "file" : "files"}
           </p>

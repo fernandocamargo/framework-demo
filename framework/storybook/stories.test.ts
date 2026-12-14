@@ -41,7 +41,7 @@ import {
   titleOf,
   writeStories,
 } from "./stories.ts";
-import { migrateLegacyPath } from "./titles.ts";
+import { hasChildComponents, migrateLegacyPath } from "./titles.ts";
 
 await test("each example's props are written as they are, so the type check compares them with the component's", (t) => {
   const cwd = mkdtempSync(path.join(tmpdir(), "framework-stories-"));
@@ -947,8 +947,12 @@ export const verifyTree = async () => {
   assert.ok(index.entries["workshop-overview--docs"]);
   assert.equal(docs.length, listComponentFolders(options.root).length + 1);
 
-  for (const directory of listComponentFolders(options.root)) {
-    const title = titleOf(componentPath(options.root, directory));
+  const allFolders = listComponentFolders(options.root).map(
+    componentPath.bind(undefined, options.root),
+  );
+
+  for (const folder of allFolders) {
+    const title = titleOf(folder, hasChildComponents(folder, allFolders));
     assert.equal(
       canonical.filter(matchesTitle.bind(undefined, title)).length,
       1,
@@ -975,10 +979,10 @@ export const verifyTree = async () => {
 
   for (const identifier of [
     "workshop-overview--docs",
-    "shell-app--index",
-    "shell-app--docs",
+    "compositions-app--index",
+    "compositions-app--docs",
     "pages-splat--live",
-    "shell-root--index",
+    "compositions-root--index",
     "pages-products--typical",
     "pages-products-id-edit--typical",
   ])
@@ -1528,14 +1532,14 @@ await test(
   verifySplatTitle,
 );
 
-await test("legacy components-* Storybook paths migrate to their Pages and Shell IDs", () => {
+await test("legacy components-* and shell-* Storybook paths migrate to Primitives, Compositions, and Pages IDs", () => {
   assert.equal(
     migrateLegacyPath("/story/components-app--index"),
-    "/story/shell-app--index",
+    "/story/compositions-app--index",
   );
   assert.equal(
     migrateLegacyPath("/docs/components-app--docs"),
-    "/docs/shell-app--docs",
+    "/docs/compositions-app--docs",
   );
   assert.equal(
     migrateLegacyPath("/story/components-app-routes-report--index"),
@@ -1545,18 +1549,72 @@ await test("legacy components-* Storybook paths migrate to their Pages and Shell
     migrateLegacyPath(
       "/story/components-app-routes-products-routes-id-components-detail--index",
     ),
-    "/story/pages-products-id-detail--index",
+    "/story/primitives-products-id-detail--index",
   );
   assert.equal(
     migrateLegacyPath(
       "/story/components-app-components-lab-components-panel--index",
     ),
-    "/story/shell-lab-panel--index",
+    "/story/compositions-lab-panel--index",
   );
   assert.equal(
     migrateLegacyPath("/story/components-root--index"),
-    "/story/shell-root--index",
+    "/story/compositions-root--index",
   );
-  assert.equal(migrateLegacyPath("/story/shell-app--index"), undefined);
+  assert.equal(
+    migrateLegacyPath("/story/shell-app--index"),
+    "/story/compositions-app--index",
+  );
+  assert.equal(migrateLegacyPath("/story/compositions-app--index"), undefined);
   assert.equal(migrateLegacyPath("/docs/workshop-overview--docs"), undefined);
 });
+
+export const verifyTaxonomyAndIsolation = (context: TestContext) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-story-taxonomy-"));
+  const parent = path.join(cwd, "src/components/app/components/panel");
+  const child = path.join(parent, "components/badge");
+  const overlay = path.join(cwd, "src/components/app/components/sheet");
+
+  context.after(rmSync.bind(undefined, cwd, { force: true, recursive: true }));
+  mkdirSync(child, { recursive: true });
+  mkdirSync(overlay, { recursive: true });
+  writeFileSync(path.join(parent, "render.tsx"), "export default () => null;");
+  writeFileSync(path.join(child, "render.tsx"), "export default () => null;");
+  writeFileSync(
+    path.join(overlay, "render.tsx"),
+    'import Modal from "@/components/app/components/modal";\nexport default () => <Modal />;\n',
+  );
+
+  const options = resolveStoriesOptions({ cwd, root: "src" });
+  writeStories(options);
+
+  const parentStory = readFileSync(
+    path.join(options.out, "components/app/components/panel.stories.tsx"),
+    "utf8",
+  );
+
+  const childStory = readFileSync(
+    path.join(
+      options.out,
+      "components/app/components/panel/components/badge.stories.tsx",
+    ),
+    "utf8",
+  );
+
+  const overlayStory = readFileSync(
+    path.join(options.out, "components/app/components/sheet.stories.tsx"),
+    "utf8",
+  );
+
+  assert.match(parentStory, /title: "Compositions\/panel"/);
+  assert.doesNotMatch(parentStory, /inline: false/);
+  assert.match(childStory, /title: "Primitives\/panel\/badge"/);
+  assert.doesNotMatch(childStory, /inline: false/);
+  assert.match(overlayStory, /title: "Primitives\/sheet"/);
+  assert.match(overlayStory, /story: \{ iframeHeight: 540, inline: false \}/);
+};
+
+await test(
+  "folders classify into Primitives and Compositions automatically and isolate overlay docs in iframes",
+  verifyTaxonomyAndIsolation,
+);

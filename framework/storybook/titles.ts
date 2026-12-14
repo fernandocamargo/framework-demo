@@ -28,43 +28,67 @@ export const isKeptSegment = (
   segments: string[],
 ) => !isGlue(segment, index, segments);
 
-export const folderGroup = (folder: string): FolderGroup => {
+export const isRouteFolder = (folder: string) => {
   const parts = folder.split("/");
 
-  if (parts[0] !== "components") return "Components";
+  return parts.length >= 4 && parts.at(-2) === "routes";
+};
 
-  if (parts[1] === "app" && parts[2] === "routes" && parts.length > 3)
-    return "Pages";
+export const isShellContainer = (folder: string) =>
+  folder === "components/root" || folder === "components/app";
 
-  if (parts[1] === "root" || parts[1] === "app") return "Shell";
+export const isChildComponentOf = (parent: string, candidate: string) =>
+  candidate.startsWith(`${parent}/components/`);
 
-  return "Components";
+export const hasChildComponents = (
+  folder: string,
+  allFolders: readonly string[],
+) => allFolders.some(isChildComponentOf.bind(undefined, folder));
+
+/**
+ * Classifies every discovered component folder into the Primitives / Compositions / Pages
+ * taxonomy (adopted from Figma Simple Design System's Primitives and Compositions model,
+ * extended with Pages for route folders):
+ * - Pages: route folders (direct children of a `routes/` directory).
+ * - Compositions: app/root shells and components that compose child `components/`.
+ * - Primitives: irreducible leaf components with no child `components/`.
+ */
+export const folderGroup = (
+  folder: string,
+  hasChildren = false,
+): FolderGroup => {
+  if (isRouteFolder(folder)) return "Pages";
+
+  if (isShellContainer(folder) || hasChildren) return "Compositions";
+
+  return "Primitives";
 };
 
 /**
  * Maps a component folder path (such as `components/app/routes/products/components/create-link`)
- * to a shallow, human-oriented Storybook title (`Pages/products/create-link`) without structural
- * `/components/` or `/routes/` directory noise while preserving collision safety.
+ * to a shallow, human-oriented Storybook title grouped by `Primitives`, `Compositions`, or `Pages`
+ * without structural `/components/` or `/routes/` directory noise while preserving collision safety.
  */
-export const titleOf = (folder: string) => {
+export const titleOf = (folder: string, hasChildren = false) => {
   const parts = folder.split("/").map(titleSegment);
 
   if (parts[0] !== "components") return parts.join("/");
 
+  const group = folderGroup(folder, hasChildren);
   const rest = parts.slice(1);
 
   if (rest[0] === "app" && rest[1] === "routes" && rest.length > 2)
-    return ["Pages", ...stripGlue(rest.slice(2))].join("/");
+    return [group, ...stripGlue(rest.slice(2))].join("/");
 
   if (rest[0] === "app" && rest[1] === "components" && rest.length > 2)
-    return ["Shell", ...stripGlue(rest.slice(2))].join("/");
+    return [group, ...stripGlue(rest.slice(2))].join("/");
 
-  if (rest[0] === "app") return "Shell/app";
+  if (rest[0] === "app") return `${group}/app`;
 
   if (rest[0] === "root")
-    return ["Shell", "root", ...stripGlue(rest.slice(2))].join("/");
+    return [group, "root", ...stripGlue(rest.slice(2))].join("/");
 
-  return ["Components", ...stripGlue(rest)].join("/");
+  return [group, ...stripGlue(rest)].join("/");
 };
 
 export const displaySegment = (label: string | undefined) =>
@@ -104,12 +128,13 @@ export const humanizeStoryName = (name: string | undefined) => {
 export const displayTitle = (title: string) =>
   title.split("/").map(humanizeSegment).join(" / ");
 
-export const LEGACY_STORY_PATH = /^\/(story|docs)\/(components-[^/?#]+)$/;
+export const LEGACY_STORY_PATH =
+  /^\/(story|docs)\/((?:components|shell)-[^/?#]+)$/;
 
 export const stripLegacyGlue = (id: string) =>
   id.replaceAll(/-(?:components|routes)(?=-)/g, "");
 
-/** Maps pre-redesign `components-*` Storybook `?path=` values to their current `Pages` / `Shell` / `Components` IDs. */
+/** Maps pre-redesign `components-*` and `shell-*` Storybook `?path=` values to current taxonomy IDs. */
 export const migrateLegacyPath = (value: string): string | undefined => {
   const match = LEGACY_STORY_PATH.exec(value);
 
@@ -125,15 +150,24 @@ export const migrateLegacyPath = (value: string): string | undefined => {
 
   let next: string;
 
-  if (titlePart.startsWith("components-app-routes-"))
-    next = `pages-${stripLegacyGlue(titlePart.slice("components-app-routes-".length))}`;
-  else if (titlePart.startsWith("components-app-components-"))
-    next = `shell-${stripLegacyGlue(titlePart.slice("components-app-components-".length))}`;
-  else if (titlePart === "components-app") next = "shell-app";
-  else if (titlePart === "components-root") next = "shell-root";
+  if (titlePart === "components-app" || titlePart === "shell-app")
+    next = "compositions-app";
+  else if (titlePart === "components-root" || titlePart === "shell-root")
+    next = "compositions-root";
+  else if (titlePart.startsWith("components-app-routes-")) {
+    const tail = titlePart.slice("components-app-routes-".length);
+
+    next = tail.includes("-components-")
+      ? `primitives-${stripLegacyGlue(tail)}`
+      : `pages-${stripLegacyGlue(tail)}`;
+  } else if (titlePart.startsWith("components-app-components-"))
+    next = `compositions-${stripLegacyGlue(titlePart.slice("components-app-components-".length))}`;
   else if (titlePart.startsWith("components-root-"))
-    next = `shell-root-${stripLegacyGlue(titlePart.slice("components-root-".length))}`;
-  else next = stripLegacyGlue(titlePart);
+    next = `compositions-root-${stripLegacyGlue(titlePart.slice("components-root-".length))}`;
+  else if (titlePart.startsWith("shell-"))
+    next = `compositions-${titlePart.slice("shell-".length)}`;
+  else
+    next = `primitives-${stripLegacyGlue(titlePart.slice("components-".length))}`;
 
   return next === titlePart ? undefined : `/${mode}/${next}${storyPart}`;
 };
