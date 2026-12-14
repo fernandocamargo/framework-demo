@@ -9,6 +9,7 @@ export default () => css`
     place-items: start center;
     padding: clamp(32px, 7vh, 72px) var(--space-4);
     background: rgb(28 26 23 / 52%);
+    -webkit-backdrop-filter: grayscale(1);
     backdrop-filter: grayscale(1);
     color: var(--text);
     color-scheme: light;
@@ -16,10 +17,14 @@ export default () => css`
       16px / 1.5 var(--serif),
       serif;
     view-transition-name: scrim;
-    transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      background-color 140ms var(--ease-arrive),
+      backdrop-filter 140ms var(--ease-arrive);
   }
   &[data-entering] {
     background-color: transparent;
+    -webkit-backdrop-filter: grayscale(0);
+    backdrop-filter: grayscale(0);
   }
   > .react-aria-Modal {
     inline-size: min(48rem, 100%);
@@ -37,10 +42,10 @@ export default () => css`
     translate: 0 0;
     scale: 1;
     transition:
-      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
-      translate 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
-      scale 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms,
-      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1) 25ms;
+      opacity 180ms var(--ease-arrive) 25ms,
+      translate 240ms var(--ease-arrive) 25ms,
+      scale 240ms var(--ease-arrive) 25ms,
+      box-shadow 240ms var(--ease-arrive) 25ms;
   }
   &[data-entering] > .react-aria-Modal {
     opacity: 0;
@@ -67,6 +72,29 @@ export default () => css`
     padding: clamp(var(--space-4), 3vw, var(--space-5));
     outline: none;
   }
+  .react-aria-Dialog > article[aria-busy="true"]:not([class]) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: min(34rem, calc(100dvh - 12rem));
+  }
+  .react-aria-Dialog
+    > article[aria-busy="true"]:not([class])
+    > ul[aria-hidden="true"] {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding-block-start: var(--space-4);
+    list-style: none;
+    > li {
+      block-size: 48px;
+      border: 1px solid var(--interim-border);
+      background: var(--interim-fill);
+    }
+    > li:first-child {
+      block-size: 160px;
+    }
+  }
   @media (width < 48rem) {
     & {
       place-items: end center;
@@ -83,6 +111,9 @@ export default () => css`
       opacity: 0;
       translate: 0 28px;
       scale: 1;
+    }
+    .react-aria-Dialog footer {
+      padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom));
     }
   }
 `;
