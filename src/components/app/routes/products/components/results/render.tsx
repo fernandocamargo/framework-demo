@@ -16,7 +16,7 @@ export default ({
   <>
     <header className={className}>
       <hgroup>
-        <h2 id="catalogue-title" itemProp="name">
+        <h2 data-interim-static="" id="catalogue-title" itemProp="name">
           {title}
         </h2>
         <p>

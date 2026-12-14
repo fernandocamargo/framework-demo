@@ -2,12 +2,17 @@ export default ({ className, i18n: { loading, title } }) => (
   <section className={className} aria-busy="true">
     <h2>{title}</h2>
     <p>{loading}</p>
-    <ul aria-hidden="true">
-      <li />
-      <li />
-      <li />
-      <li />
-      <li />
-    </ul>
+    <div aria-hidden="true" data-observatory-placeholder="">
+      <div data-map-placeholder="" />
+      <div data-atlas-placeholder="" />
+      <div data-feed-placeholder="">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
   </section>
 );

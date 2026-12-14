@@ -77,4 +77,32 @@ export default () => css`
     padding-block: var(--space-2);
     border-block-end: 1px solid var(--border);
   }
+  &[aria-busy="true"] [data-placeholder-bar],
+  &[aria-busy="true"] [data-placeholder-heading] {
+    display: inline-block;
+    inline-size: 70%;
+    block-size: 1lh;
+    background: linear-gradient(
+      90deg,
+      var(--placeholder),
+      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
+      var(--placeholder)
+    );
+    background-size: 200% 100%;
+    border-radius: var(--interim-radius);
+    animation: framework-interim-breathe 2.2s linear infinite;
+  }
+  &[aria-busy="true"] table {
+    inline-size: 100%;
+  }
+  &[aria-busy="true"] td {
+    height: 44px;
+  }
+  &[aria-busy="true"] [data-rates-table-placeholder],
+  &[aria-busy="true"] [data-stock-table-placeholder] {
+    overflow: auto;
+  }
+  &[aria-busy="true"] [data-trades-placeholder] {
+    block-size: 292px;
+  }
 `;

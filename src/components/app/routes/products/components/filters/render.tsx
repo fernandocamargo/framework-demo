@@ -35,7 +35,7 @@ export default ({
       method="get"
     >
       <label>
-        {searchLabel}
+        <span data-interim-static="">{searchLabel}</span>
         <input
           placeholder={placeholder}
           defaultValue={q}
@@ -44,7 +44,7 @@ export default ({
         />
       </label>
       <label>
-        {categoryLabel}
+        <span data-interim-static="">{categoryLabel}</span>
         <select defaultValue={category} name="category">
           <option value="">{all}</option>
           {!!categories.length && (
@@ -53,7 +53,7 @@ export default ({
         </select>
       </label>
       <label>
-        {sortLabel}
+        <span data-interim-static="">{sortLabel}</span>
         <select defaultValue={`${sort}:${order}`} name="sort">
           <option value="title:asc">{title}</option>
           <option value="title:desc">{titleDescending}</option>

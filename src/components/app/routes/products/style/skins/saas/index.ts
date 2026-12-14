@@ -4,6 +4,7 @@ export default () => css`
   & {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    overflow-anchor: none;
     gap: var(--space-4);
   }
   > ul[aria-label] {

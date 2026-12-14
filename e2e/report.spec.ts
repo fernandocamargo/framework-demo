@@ -103,16 +103,12 @@ export const checkHeader = async (page: Page, mode: "dark" | "light") => {
   const abstractBounds = await abstract.boundingBox();
   const placeholder = await result.boundingBox();
 
-  expect(placeholder?.height).toBeGreaterThanOrEqual(280);
+  expect(placeholder?.height).toBeGreaterThanOrEqual(450);
+  await expect(result.locator('dl[aria-hidden="true"] > div')).toHaveCount(5);
+  await expect(
+    result.locator("[data-rates-table-placeholder] tbody > tr"),
+  ).toHaveCount(7);
 
-  const skeletons = article.locator(
-    '[aria-busy="true"] > ul[aria-hidden="true"] > li',
-  );
-
-  await expect(skeletons).toHaveCount(5);
-
-  for (const skeleton of await skeletons.all())
-    await expect(skeleton).toHaveCSS("height", "56px");
   await Promise.all(held.map(release));
   await expect(
     page.getByRole("table", { name: "USD reference rates" }),

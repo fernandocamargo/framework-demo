@@ -28,13 +28,88 @@ export default ({
         {trades.length === 0 && (
           <>
             <output>{waiting}</output>
-            <svg aria-hidden="true" height="196" width="100%">
-              <rect height="36" rx="4" width="100%" y="0" />
-              <rect height="36" rx="4" width="100%" y="40" />
-              <rect height="36" rx="4" width="100%" y="80" />
-              <rect height="36" rx="4" width="100%" y="120" />
-              <rect height="36" rx="4" width="100%" y="160" />
-            </svg>
+            <table aria-hidden="true">
+              <thead>
+                <tr>
+                  <th scope="col">{time}</th>
+                  <th scope="col">{side}</th>
+                  <th scope="col">{price}</th>
+                  <th scope="col">{size}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                </tr>
+                <tr>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                </tr>
+                <tr>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                </tr>
+                <tr>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                </tr>
+                <tr>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                  <td aria-hidden="true">
+                    <span data-placeholder-bar="" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </>
         )}
       </section>

@@ -18,7 +18,7 @@ export default ({
   tiles,
 }) => (
   <figure className={className}>
-    <figcaption>{caption}</figcaption>
+    <figcaption data-interim-static="">{caption}</figcaption>
     {liveMap && (
       <ErrorBoundary fallback={null}>
         <Suspense fallback={null}>

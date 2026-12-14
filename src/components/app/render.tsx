@@ -81,17 +81,21 @@ export default ({
       <Flags />
       <Deferred
         fallback={
-          <button type="button" disabled>
-            {lab}
-          </button>
+          <div>
+            <button type="button" disabled>
+              {lab}
+            </button>
+          </div>
         }
         load={loadLab}
       />
       <Deferred
         fallback={
-          <button type="button" disabled>
-            {tour}
-          </button>
+          <div>
+            <button type="button" disabled>
+              {tour}
+            </button>
+          </div>
         }
         load={loadTour}
       />

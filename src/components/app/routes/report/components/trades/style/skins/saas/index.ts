@@ -29,6 +29,20 @@ export default () => css`
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
+  thead th {
+    text-align: end;
+  }
+  thead th:nth-child(1) {
+    inline-size: 26%;
+    text-align: start;
+  }
+  thead th:nth-child(2) {
+    inline-size: 14%;
+  }
+  thead th:nth-child(3),
+  thead th:nth-child(4) {
+    inline-size: 30%;
+  }
   > [data-trades-body][aria-busy="true"] > svg {
     display: block;
     margin-block-start: var(--space-2);

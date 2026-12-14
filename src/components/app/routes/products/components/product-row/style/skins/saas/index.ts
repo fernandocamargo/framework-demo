@@ -124,5 +124,13 @@ export default () => css`
       grid-template-rows: auto minmax(var(--control), auto) auto;
       row-gap: var(--space-2);
     }
+    [itemprop="offers"] > div {
+      display: grid;
+      grid-template-columns: var(--control) max-content var(--control);
+      min-block-size: var(--control);
+    }
+    [itemprop="inventoryLevel"] {
+      grid-area: 1 / 2;
+    }
   }
 `;

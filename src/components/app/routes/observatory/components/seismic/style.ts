@@ -137,9 +137,15 @@ export default () => css`
     &[aria-pressed="true"] {
       color: var(--on-accent);
       background: var(--accent);
+      time {
+        color: inherit;
+      }
       &:hover {
         color: var(--on-accent-hover);
         background: var(--accent-hover);
+        time {
+          color: inherit;
+        }
       }
     }
   }
@@ -192,5 +198,27 @@ export default () => css`
     > section[aria-labelledby="observatory-event"] {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+  [data-world-placeholder] {
+    aspect-ratio: 2 / 1;
+    background: var(--placeholder);
+  }
+  [data-placeholder-bar] {
+    display: inline-block;
+    inline-size: 70%;
+    block-size: 1lh;
+    background: linear-gradient(
+      90deg,
+      var(--placeholder),
+      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
+      var(--placeholder)
+    );
+    background-size: 200% 100%;
+    border-radius: var(--interim-radius);
+    animation: framework-interim-breathe 2.2s linear infinite;
+  }
+  ol > li:has([data-placeholder-bar]) {
+    min-block-size: 40px;
+    padding: 8px;
   }
 `;
