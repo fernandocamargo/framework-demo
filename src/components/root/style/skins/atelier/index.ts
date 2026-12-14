@@ -262,9 +262,13 @@ export default () => css`
     color: var(--muted);
     cursor: default;
   }
-  :where(button, .react-aria-Button):is([data-pending], [aria-busy="true"]) {
+  :where(button, .react-aria-Button):is([data-pending], [aria-busy="true"]):not(
+      [data-tour-open="true"]
+    ) {
     cursor: progress;
     background-color: var(--surface-2);
+    border-color: var(--line);
+    color: var(--ink);
     animation: stone-breathe var(--ambient) var(--ease-move) infinite;
   }
 
@@ -414,7 +418,20 @@ export default () => css`
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface-2);
-      animation: stone-breathe var(--ambient) var(--ease-move) infinite;
+      background: linear-gradient(
+        90deg,
+        var(--surface-2),
+        var(--surface-3),
+        var(--surface-2)
+      );
+      background-size: 200% 100%;
+      animation: stone-shimmer 2200ms linear infinite;
+    }
+  }
+
+  @keyframes stone-shimmer {
+    to {
+      background-position: -200% 0;
     }
   }
 

@@ -30,17 +30,25 @@ export default ({
   popoverId,
   signedIn,
 }) => {
-  const { busy, flag, onDemo, onSignOut, onSubmit, onSubmitClick, problem } =
-    panelState(
-      entering,
-      enteringDemo,
-      leaving,
-      submitProblem,
-      demoProblem,
-      signIn,
-      signOut,
-      submit,
-    );
+  const {
+    activeDemo,
+    busy,
+    flag,
+    onDemo,
+    onSignOut,
+    onSubmit,
+    onSubmitClick,
+    problem,
+  } = panelState(
+    entering,
+    enteringDemo,
+    leaving,
+    submitProblem,
+    demoProblem,
+    signIn,
+    signOut,
+    submit,
+  );
 
   return signedIn ? (
     <div className={className} aria-busy={busy}>
@@ -54,7 +62,7 @@ export default ({
         aria-busy={leaving}
         aria-disabled={flag}
         className=""
-        data-pending={flag}
+        data-pending={leaving ? "true" : undefined}
         onClick={onSignOut}
         type="button"
       >
@@ -84,7 +92,7 @@ export default ({
           aria-busy={entering}
           aria-disabled={flag}
           className=""
-          data-pending={flag}
+          data-pending={entering ? "true" : undefined}
           onClick={onSubmitClick}
           type="submit"
         >
@@ -93,11 +101,13 @@ export default ({
       </form>
       <small>{demos}</small>
       <button
-        aria-busy={enteringDemo}
+        aria-busy={enteringDemo && activeDemo === "emilys"}
         aria-disabled={flag}
         aria-label={admin}
         className=""
-        data-pending={flag}
+        data-pending={
+          enteringDemo && activeDemo === "emilys" ? "true" : undefined
+        }
         onClick={onDemo}
         type="button"
         value="emilys"
@@ -106,11 +116,13 @@ export default ({
         <small>{adminRole}</small>
       </button>
       <button
-        aria-busy={enteringDemo}
+        aria-busy={enteringDemo && activeDemo === "oliviaw"}
         aria-disabled={flag}
         aria-label={moderator}
         className=""
-        data-pending={flag}
+        data-pending={
+          enteringDemo && activeDemo === "oliviaw" ? "true" : undefined
+        }
         onClick={onDemo}
         type="button"
         value="oliviaw"
@@ -119,11 +131,13 @@ export default ({
         <small>{moderatorRole}</small>
       </button>
       <button
-        aria-busy={enteringDemo}
+        aria-busy={enteringDemo && activeDemo === "averyp"}
         aria-disabled={flag}
         aria-label={user}
         className=""
-        data-pending={flag}
+        data-pending={
+          enteringDemo && activeDemo === "averyp" ? "true" : undefined
+        }
         onClick={onDemo}
         type="button"
         value="averyp"

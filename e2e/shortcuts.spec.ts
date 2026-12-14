@@ -157,3 +157,22 @@ test(
   "the dialogs use Brazilian Portuguese messages and dark mode",
   checkMessages,
 );
+
+export async function checkMobileFlagsEscape({ page }: { page: Page }) {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await visit(page, "/products");
+  await page
+    .locator('button[popovertarget="tools"]:not([popovertargetaction])')
+    .click();
+  await page.getByRole("button", { name: "Feature flags" }).click();
+  const dialog = page.getByRole("dialog", { name: "Feature flags" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("[inert]")).toHaveCount(0);
+}
+
+test(
+  "mobile feature flags release inert content on Escape",
+  checkMobileFlagsEscape,
+);

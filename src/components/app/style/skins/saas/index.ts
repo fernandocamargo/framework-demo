@@ -22,6 +22,30 @@ export default () => css`
     border-block-end: 1px solid var(--border);
     background: var(--surface);
   }
+  &[aria-busy="true"] > header::after,
+  > header:has(> [aria-busy="true"][hidden])::after {
+    content: "";
+    position: absolute;
+    inset: auto auto -1px 0;
+    inline-size: 24%;
+    block-size: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    animation: saas-masthead-travel var(--ambient) ease-in-out infinite;
+  }
+  @keyframes saas-masthead-travel {
+    0% {
+      opacity: 0;
+    }
+    24%,
+    76% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      translate: 316.666% 0;
+    }
+  }
   > header > a[href="#main"] {
     position: absolute;
     inset: 8px auto auto 12px;

@@ -19,9 +19,9 @@ export const SCOPE =
 
 install({
   path: "framework/interim",
-  rules: `${SCOPE}, ${SCOPE} *,
-  ${SCOPE}::before, ${SCOPE}::after,
-  ${SCOPE} *::before, ${SCOPE} *::after {
+  rules: `${SCOPE}:not([data-interim-static]), ${SCOPE} :not([data-interim-static], [data-interim-static] *),
+  ${SCOPE}:not([data-interim-static])::before, ${SCOPE}:not([data-interim-static])::after,
+  ${SCOPE} :not([data-interim-static], [data-interim-static] *)::before, ${SCOPE} :not([data-interim-static], [data-interim-static] *)::after {
     color: transparent !important;
     -webkit-text-fill-color: transparent !important;
   }
@@ -30,11 +30,9 @@ install({
     -webkit-text-fill-color: transparent !important;
   }
   ${SCOPE}:is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas),
-  ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas) {
-    background: var(
-      --interim-fill,
-      var(--placeholder, color-mix(in srgb, CanvasText 11%, transparent))
-    ) !important;
+  ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas, [data-interim-static], [data-interim-static] *) {
+    background: linear-gradient(90deg, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 11%, transparent))), color-mix(in srgb, var(--interim-fill, var(--placeholder, Canvas)) 85%, CanvasText 15%), var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 11%, transparent)))) !important;
+    background-size: 200% 100% !important;
     border-color: var(--interim-border, transparent) !important;
     border-radius: var(--interim-radius, var(--radius-s, 0.2rem));
     box-shadow: none !important;
@@ -60,14 +58,13 @@ install({
     opacity: 0.16;
     filter: grayscale(1);
   }
+  ${SCOPE} :is([class~="components/app/routes/products/components/product-row"], [class~="components/app/routes/orders/components/ledger/components/order"], [class~="components/app/routes/stock/components/product"], [class~="components/app/routes/stock/components/row"], [class~="components/app/routes/stock/components/figure"]),
+  [aria-busy="true"] :is([class~="components/app/routes/products/components/product-row"], [class~="components/app/routes/orders/components/ledger/components/order"], [class~="components/app/routes/stock/components/product"], [class~="components/app/routes/stock/components/row"], [class~="components/app/routes/stock/components/figure"]) {
+    animation: none !important;
+    transition: none !important;
+  }
   @keyframes framework-interim-breathe {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.62;
-    }
+    to { background-position: -200% 0; }
   }
   @keyframes framework-interim-media {
     0%,
@@ -80,12 +77,12 @@ install({
   }
   @media (prefers-reduced-motion: no-preference) {
     ${SCOPE}:is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas),
-    ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas) {
-      animation: framework-interim-breathe 1.8s var(--ease-move, ease-in-out)
+    ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas, [data-interim-static], [data-interim-static] *) {
+      animation: framework-interim-breathe 2.2s linear
         infinite;
     }
     ${SCOPE} :is(img, svg, canvas) {
-      animation: framework-interim-media 1.8s var(--ease-move, ease-in-out)
+      animation: framework-interim-media 2.2s linear
         infinite;
     }
   }`,

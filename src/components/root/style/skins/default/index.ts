@@ -333,7 +333,9 @@ export default () => css`
     translate: none;
   }
   /* A control at work is hatched. Its words stay. */
-  :is(button, .react-aria-Button):is([aria-busy="true"], [data-pending]) {
+  :is(button, .react-aria-Button):is([aria-busy="true"], [data-pending]):not(
+      [data-tour-open="true"]
+    ) {
     background: var(--hatch) 0 0 / 200% 200% var(--sheet);
     color: var(--ink);
     cursor: progress;
@@ -631,7 +633,7 @@ export default () => css`
       opacity: 1;
     }
     50% {
-      opacity: 0.55;
+      opacity: 0.85;
     }
   }
   :where(
@@ -670,7 +672,7 @@ export default () => css`
     }
     @media (prefers-reduced-motion: no-preference) {
       > li {
-        animation: ruled-breathe 1.8s var(--ease-move) infinite;
+        animation: ruled-breathe 2.2s var(--ease-move) infinite;
       }
     }
   }
