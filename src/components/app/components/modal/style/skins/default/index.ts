@@ -127,6 +127,30 @@ export default () => css`
   .react-aria-Dialog footer > :is(button, a) + :is(button, a) {
     margin-inline-start: -1px;
   }
+  /* Keep lazy-loaded dialog fallbacks at sheet proportions so the modal does not jump in height. */
+  .react-aria-Dialog > article[aria-busy="true"]:not([class]) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: min(34rem, calc(100dvh - 12rem));
+  }
+  .react-aria-Dialog
+    > article[aria-busy="true"]:not([class])
+    > ul[aria-hidden="true"] {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    list-style: none;
+    > li {
+      block-size: 56px;
+      border: 1px solid var(--pencil);
+      background: var(--paper-2);
+    }
+    > li:first-child {
+      block-size: 160px;
+    }
+  }
   /* A sheet that could not be read. */
   .react-aria-Dialog > section:not([class]) {
     display: grid;

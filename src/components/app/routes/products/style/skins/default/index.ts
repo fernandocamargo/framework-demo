@@ -6,7 +6,7 @@ export default () => css`
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The entries are written onto a sheet that is already there: one wash, no assembly. */
+  /* The entries are written onto a sheet that is already there; each row cascades in place. */
   > ul[aria-label] {
     display: grid;
     grid-template-columns:
@@ -17,10 +17,6 @@ export default () => css`
     padding: 0 var(--gutter);
     list-style: none;
     border-block: 1px solid var(--line);
-    transition: opacity var(--sheet-in) var(--ease-arrive) 60ms;
-    @starting-style {
-      opacity: 0;
-    }
   }
   > section[aria-label] {
     margin-block: 40px;

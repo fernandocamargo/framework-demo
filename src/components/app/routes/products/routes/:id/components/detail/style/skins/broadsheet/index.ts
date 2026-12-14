@@ -67,19 +67,19 @@ export default () => css`
     &
     .react-aria-Group
     > figure
-    > div,
+    > div
+    > img,
   :root:active-view-transition-type(gallery-prev)
     &
     .react-aria-Group
     > figure
-    > div {
+    > div
+    > img {
     view-transition-name: specimen-picture;
   }
   .react-aria-Group > figure > div > img {
-    max-inline-size: 100%;
-    max-block-size: 100%;
-    inline-size: auto;
-    block-size: auto;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: contain;
     filter: grayscale(1) contrast(1.18);
     mix-blend-mode: multiply;

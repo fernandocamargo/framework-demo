@@ -35,7 +35,9 @@ export default () => css`
     background: var(--paper-3);
     object-fit: cover;
   }
-  &:has([popover]:popover-open) > button {
+  &&:has([popover]:popover-open) > button[popovertarget],
+  &&:has([popover]:popover-open)
+    > button[popovertarget]:is(:hover, [data-hovered]) {
     background: var(--ink);
     color: var(--sheet);
   }
@@ -48,17 +50,17 @@ export default () => css`
     box-shadow: 0 0 0 var(--shadow-ink);
     text-align: start;
     transform-origin: top right;
-    /* Gone: released gently back toward the title block rule. */
+    /* Gone: tucks cleanly back toward the title block rule without turning ghostly over the page. */
     opacity: 0;
     translate: 0 -4px;
-    scale: 0.97;
+    scale: 0.98;
     transition:
-      opacity var(--door-out) var(--ease-leave),
-      translate var(--door-out) var(--ease-leave),
-      scale var(--door-out) var(--ease-leave),
-      box-shadow var(--door-out) var(--ease-leave),
-      display var(--door-out) allow-discrete,
-      overlay var(--door-out) allow-discrete;
+      opacity 160ms var(--ease-leave),
+      translate 220ms var(--ease-leave),
+      scale 220ms var(--ease-leave),
+      box-shadow 220ms var(--ease-leave),
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
   }
   [popover]:popover-open {
     box-shadow: var(--lift-small);
@@ -66,7 +68,7 @@ export default () => css`
     translate: 0 0;
     scale: 1;
     transition:
-      opacity 140ms var(--ease-arrive),
+      opacity 120ms var(--ease-arrive),
       translate var(--door-in) var(--ease-arrive),
       scale var(--door-in) var(--ease-arrive),
       box-shadow var(--door-in) var(--ease-arrive),
@@ -76,7 +78,7 @@ export default () => css`
       box-shadow: 0 0 0 var(--shadow-ink);
       opacity: 0;
       translate: 0 -4px;
-      scale: 0.97;
+      scale: 0.98;
     }
   }
   @supports (position-area: block-end span-inline-start) {
@@ -115,9 +117,13 @@ export default () => css`
       color: var(--sheet);
     }
   }
+  [popover] > div[aria-busy="true"] {
+    min-block-size: 20rem;
+    padding: 16px;
+  }
   [popover] > div[aria-busy="true"] > output {
     display: block;
-    padding: 12px 16px;
+    margin-block-end: 12px;
     color: var(--dim);
     font-size: var(--type-caption);
   }

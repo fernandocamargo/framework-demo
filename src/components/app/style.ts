@@ -88,6 +88,17 @@ export default () => css`
       opacity: 0;
     }
   }
+  @keyframes row-arrive {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes table-row-arrive {
+    from {
+      opacity: 0;
+    }
+  }
 
   ::view-transition {
     pointer-events: none;
@@ -176,6 +187,7 @@ export default () => css`
   ::view-transition-group(specimen-picture) {
     z-index: 3;
     overflow: clip;
+    mix-blend-mode: multiply;
     animation: none;
   }
   ::view-transition-old(specimen-picture) {

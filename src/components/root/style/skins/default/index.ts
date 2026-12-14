@@ -58,6 +58,7 @@ export default () => css`
     --door-out: 360ms;
     --sheet-in: 260ms;
     --sheet-out: 520ms;
+    --stagger-step: 28ms;
     --ambient: 650ms;
 
     --control: 44px;
@@ -289,9 +290,12 @@ export default () => css`
     background: var(--sheet);
     color: var(--ink);
   }
-  /* What is chosen is printed solid too. */
-  :where(button[aria-pressed="true"]),
-  :where(button[aria-pressed="true"]):is(:hover, [data-hovered]) {
+  /* What is chosen is printed solid too (image thumbnails draw their own selection frame). */
+  :where(button[aria-pressed="true"]:not(:has(> img))),
+  :where(button[aria-pressed="true"]:not(:has(> img))):is(
+    :hover,
+    [data-hovered]
+  ) {
     background: var(--ink);
     color: var(--sheet);
   }
