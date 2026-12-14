@@ -1,0 +1,108 @@
+src/components/app/components/session/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-32
+src/components/app/components/settings/components/choice/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-28
+readme.md
+  s_173baeab599ede::t_18b49ebbdc5828 186
+e2e/settings.spec.ts
+  s_173baeab599ede::t_f8b6de04c28a24 73
+  s_173baeab599ede::t_9595290de0ef77 39-40
+  s_173baeab599ede::t_4bdff4e1d22916 504,526,557-573
+  s_173baeab599ede::t_d7b4e8dc0748d8 17,100,435-436,453,520-521,527-551
+  s_173baeab599ede::t_cf778c66679562 70-72
+  s_173baeab599ede::t_bae7b3f4e71ad7 74
+  s_173baeab599ede::t_84e5ba2673de9a 97-99
+  s_173baeab599ede::t_ce3bfc0bcd586b 101-102
+  s_173baeab599ede::t_d3016279b0fe4e 437-438
+  s_173baeab599ede::t_f03a5df83908e9 450-452
+  s_173baeab599ede::t_1ca5517080f0bd 454-456
+  s_173baeab599ede::t_f5f298b76555fb 501-503
+  s_173baeab599ede::t_c7aa8f42d1d100 505-507,517-519
+  s_173baeab599ede::t_5d706079eba947 522-525
+  s_173baeab599ede::t_bff7ebc5ea7e98 552-556
+src/components/app/components/flags/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-24
+src/components/app/components/table/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-46
+src/components/root/components/toasts/components/notification/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-30
+framework/runtime/__tests__/storybook.test.ts
+  s_173baeab599ede::t_9f98bea0b06f71 241
+framework/readme.md
+  s_173baeab599ede::t_5494122334791b 615
+src/components/app/components/palette/components/list/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-44
+src/components/root/components/toasts/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-23
+src/components/app/style/skins/saas/index.ts
+  s_173baeab599ede::t_18b49ebbdc5828 1-239
+src/components/app/components/lab/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-47
+src/components/app/components/palette/components/list/components/command/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-24
+src/components/app/components/session/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-83
+src/components/app/components/modal/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-85
+src/components/root/style/skins/saas/index.ts
+  s_173baeab599ede::t_f15e94026dade4 161-170
+  s_173baeab599ede::t_18b49ebbdc5828 1-160,171-390
+src/store/slices/settings/style/skin/options.ts
+  s_173baeab599ede::t_18b49ebbdc5828 1
+src/components/app/components/palette/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-38
+e2e/fixtures/settings.ts
+  s_173baeab599ede::t_1b1c8bdc2c3222 4,39
+framework/plugin/prepaint.test.ts
+  s_173baeab599ede::t_720924e3f10eff 64-68,75-78
+src/components/app/components/settings/style/skins/saas/index.ts
+  s_173baeab599ede::t_eaa5a92f5b88b7 1-63
+src/components/app/routes/observatory/components/seismic/style/skins/saas/index.ts
+  s_173baeab599ede::t_0fbbf3bb01f8a3 1-30
+src/components/app/routes/observatory/components/trams/style/skins/saas/index.ts
+  s_173baeab599ede::t_35a3da7b44e5d4 1-33
+src/components/app/routes/observatory/style/skins/saas/index.ts
+  s_173baeab599ede::t_4353e11a53afdd 1-17
+src/components/app/routes/orders/components/ledger/style/skins/saas/index.ts
+  s_173baeab599ede::t_15199946481c0f 1-36
+src/components/app/routes/orders/style/skins/saas/index.ts
+  s_173baeab599ede::t_b44ad828734015 1-23
+src/components/app/routes/products/components/bulk-price-link/style/skins/saas/index.ts
+  s_173baeab599ede::t_0676becf2fd640 1-20
+src/components/app/routes/products/components/create-link/style/skins/saas/index.ts
+  s_173baeab599ede::t_3fbf0205ebff73 1-20
+src/components/app/routes/products/components/filters/style/skins/saas/index.ts
+  s_173baeab599ede::t_14559f14f8216e 1-33
+src/components/app/routes/products/components/product-row/style/skins/saas/index.ts
+  s_173baeab599ede::t_9542dbd4f061e5 1-127
+src/components/app/routes/products/components/results/style/skins/saas/index.ts
+  s_173baeab599ede::t_558a0e4bbc4647 1-23
+src/components/app/routes/products/style/skins/saas/index.ts
+  s_173baeab599ede::t_ce78b33c6209d0 1-39
+src/components/app/routes/report/components/rates/style/skins/saas/index.ts
+  s_173baeab599ede::t_4f5da5790f5746 1-80
+src/components/app/routes/report/components/trades/style/skins/saas/index.ts
+  s_173baeab599ede::t_ab02c700aed541 1-37
+src/components/app/routes/report/style/skins/saas/index.ts
+  s_173baeab599ede::t_f2e0c52b44bbc7 1-24
+src/components/app/routes/stock/components/figure/style/skins/saas/index.ts
+  s_173baeab599ede::t_62233656ac8f00 1-24
+src/components/app/routes/stock/style/skins/saas/index.ts
+  s_173baeab599ede::t_49eace707afb83 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "004215324880100630b11845df69d59c481a3e7b",
+  "prompts": {},
+  "sessions": {
+    "s_173baeab599ede": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27408-efce-7140-8f71-a779a8c627bb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
