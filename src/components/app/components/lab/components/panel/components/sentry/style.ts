@@ -72,9 +72,20 @@ export default () => css`
     }
   }
 
-  > button {
+  > menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  > menu > li > button {
     inline-size: 100%;
+    padding-inline: 8px;
     font-size: var(--type-caption, 12px);
+    white-space: normal;
+    text-align: center;
   }
 
   > ol {
@@ -89,7 +100,7 @@ export default () => css`
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    gap: 2px 10px;
+    gap: 4px 10px;
     padding: 8px 0;
     border-block-end: 1px solid var(--pencil, var(--border));
     font-size: var(--type-caption, 12px);
@@ -102,7 +113,39 @@ export default () => css`
     color: var(--dim, var(--muted));
     line-height: 1.5;
   }
-  > ol > li > code {
+  > ol > li > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  > ol > li mark {
+    padding: 1px 5px;
+    border: 1px solid var(--border-strong, var(--line));
+    background: var(--paper-2, var(--surface-2));
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  > ol > li mark[data-surface="handler"] {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  > ol > li mark[data-surface="read"] {
+    border-color: var(--spot, var(--accent));
+    background: var(--paper-2, var(--surface-2));
+    color: var(--spot, var(--accent));
+  }
+  > ol > li mark[data-surface="render"] {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  > ol > li code {
     color: var(--ok);
     font-family: var(--mono);
     font-size: 11px;

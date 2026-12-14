@@ -1,0 +1,6 @@
+{
+  "components/app/components/lab/components/panel/components/sentry/components/read-probe/busy": "Executando sonda da superfície de leitura…",
+  "components/app/components/lab/components/panel/components/sentry/components/read-probe/message": "A superfície de leitura falhou no próprio boundary Suspense e foi enviada por root/failure.ts.",
+  "components/app/components/lab/components/panel/components/sentry/components/read-probe/reset": "Restaurar sonda",
+  "components/app/components/lab/components/panel/components/sentry/components/read-probe/title": "Boundary de leitura capturado"
+}

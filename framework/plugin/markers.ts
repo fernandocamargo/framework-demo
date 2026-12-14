@@ -386,6 +386,7 @@ export const followsData = (fn: Callable) =>
 
 export const followsHooks = (ownsData: boolean, fn: Callable) =>
   followsAddress(fn) ||
+  hasMarkers(fn) ||
   (ownsData && followsData(fn)) ||
   (patternOf(fn)?.properties.some(hasFlag) ?? false);
 

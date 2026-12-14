@@ -1,15 +1,16 @@
 import { Button } from "react-aria-components";
 
+import ReadProbe from "./components/read-probe";
+import RenderProbe from "./components/render-probe";
 import { isEmpty, render } from "./helpers/events";
 
 export default ({
   className,
   configured,
   events,
-  handlers: { probe },
+  handlers: { probeHandler, probeRead, probeRender, reset },
   host,
   i18n: {
-    action,
     events: { id: eventIdLabel, label: eventsLabel, none },
     fields: {
       environment: environmentLabel,
@@ -20,15 +21,21 @@ export default ({
       target: targetLabel,
     },
     intro,
+    probes: {
+      handler: handlerLabel,
+      label: probesLabel,
+      read: readLabel,
+      render: renderLabel,
+    },
     status: { dormant, loaded: loadedLabel, unconfigured },
     title,
   },
   intl: { formatTime },
   loaded,
-  pending: { probe: probing },
   projectId,
   release,
   stage,
+  state: { probingRead, probingRender },
 }) => {
   const state = !configured ? "unconfigured" : loaded ? "loaded" : "dormant";
 
@@ -59,9 +66,23 @@ export default ({
           <dd>{release ?? local}</dd>
         </div>
       </dl>
-      <Button isPending={probing} onPress={probe}>
-        {action}
-      </Button>
+      <menu aria-label={probesLabel}>
+        <li>
+          <Button onPress={probeHandler}>{handlerLabel}</Button>
+        </li>
+        <li>
+          <Button isDisabled={probingRead} onPress={probeRead}>
+            {readLabel}
+          </Button>
+        </li>
+        <li>
+          <Button isDisabled={probingRender} onPress={probeRender}>
+            {renderLabel}
+          </Button>
+        </li>
+      </menu>
+      {probingRead && <ReadProbe onReset={reset} />}
+      {probingRender && <RenderProbe onReset={reset} />}
       <ol aria-label={eventsLabel}>
         {isEmpty(events) && <li data-empty="">{none}</li>}
         {render(events, eventIdLabel, formatTime)}
