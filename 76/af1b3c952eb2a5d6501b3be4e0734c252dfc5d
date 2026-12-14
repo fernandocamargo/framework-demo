@@ -1,0 +1,31 @@
+e2e/fixtures/settings.ts
+  s_88cc561d18cc97::t_498decc05f19c0 48,52
+framework/plugin/prepaint.test.ts
+  s_88cc561d18cc97::t_8ff5757078d2a0 175
+framework/storybook/config/preview.tsx
+  s_173baeab599ede::t_e5a3b25f0e290a 36-38,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "76af1b3c952eb2a5d6501b3be4e0734c252dfc5d",
+  "prompts": {},
+  "sessions": {
+    "s_173baeab599ede": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27408-efce-7140-8f71-a779a8c627bb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_88cc561d18cc97": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2740a-598d-7bd3-913e-69eabc621c14",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
