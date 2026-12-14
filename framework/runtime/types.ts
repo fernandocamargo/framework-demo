@@ -1407,6 +1407,67 @@ export type DeferredProps = {
   load: DeferredLoader;
 };
 
+export type RenderCommitBatch = {
+  readonly folders: readonly string[];
+  readonly mounted: readonly string[];
+};
+
+export type RenderCycleListener = (batch: RenderCommitBatch) => void;
+
+export type FiberProps = {
+  readonly className?: string;
+};
+
+export type HostElement = Pick<
+  Element,
+  "getAttribute" | "getBoundingClientRect"
+>;
+
+export type FiberStateNode = HostElement | { readonly containerInfo?: Element };
+
+export type DevToolsRenderer = {
+  readonly version?: string;
+};
+
+export type FiberNode = {
+  alternate?: FiberNode | null;
+  child?: FiberNode | null;
+  flags?: number;
+  memoizedProps?: FiberProps | null;
+  sibling?: FiberNode | null;
+  stateNode?: FiberStateNode | null;
+  tag: number;
+};
+
+export type FiberRoot = {
+  current?: FiberNode | null;
+};
+
+export type DevToolsHook = {
+  checkDCE?: () => void;
+  inject?: (renderer: DevToolsRenderer) => number;
+  isDisabled?: boolean;
+  onCommitFiberRoot?: (
+    rendererId: number,
+    root: FiberRoot,
+    priorityLevel?: number,
+  ) => void;
+  onCommitFiberUnmount?: (rendererId: number, fiber: FiberNode) => void;
+  onPostCommitFiberRoot?: (rendererId: number, root: FiberRoot) => void;
+  onScheduleFiberRoot?: (
+    rendererId: number,
+    root: FiberRoot,
+    children: FiberNode | null | undefined,
+  ) => void;
+  renderers?: Map<number, DevToolsRenderer>;
+  setStrictMode?: (rendererId: number, isStrictMode: boolean) => void;
+  supportsFiber?: boolean;
+};
+
+declare global {
+  var __REACT_DEVTOOLS_GLOBAL_HOOK__: DevToolsHook | undefined;
+}
+
 declare module "react" {
   interface InputHTMLAttributes<T> {
     field?: NativeField;

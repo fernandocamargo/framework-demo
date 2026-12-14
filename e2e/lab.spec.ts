@@ -365,3 +365,47 @@ test("sell out during editing offers a reload that discards the draft without a 
 test("sell out during editing offers a forced save of the person's values", async ({
   page,
 }) => verifyConflict(page, true));
+
+test("render cycles stays dormant until toggled on, then counts only committing folders", async ({
+  page,
+}) => {
+  const panel = await open(page);
+  await panel.getByRole("tab", { exact: true, name: "Renders" }).click();
+
+  const region = panel.getByRole("region", { name: "Render cycles" });
+
+  const toggle = region.getByRole("switch", {
+    name: "Highlight render cycles",
+  });
+
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator("[data-framework-render-overlay]")).toHaveCount(0);
+
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+
+  const search = page.getByRole("searchbox");
+  await search.fill("Lamp");
+  await search.press("Enter");
+
+  const list = region.getByRole("list", {
+    name: "Component folders committed in this session",
+  });
+
+  await expect(list).toContainText("products");
+  await expect(
+    list.locator('code[title="components/app/components/session"]'),
+  ).toHaveCount(0);
+  await expect(
+    list.locator('code[title="components/app/components/palette"]'),
+  ).toHaveCount(0);
+  await expect(list.locator('code[title="components/root"]')).toHaveCount(0);
+  await expect(page.locator("[data-framework-render-overlay]")).toHaveCount(1);
+
+  await region.getByRole("button", { exact: true, name: "Reset" }).click();
+  await expect(region).toContainText("0 commits");
+
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator("[data-framework-render-overlay]")).toHaveCount(0);
+});

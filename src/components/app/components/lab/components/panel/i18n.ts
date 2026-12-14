@@ -38,6 +38,7 @@ export default {
     flagsTitle: "Feature flags",
     label: "Activity",
     network: "API client",
+    renders: "Renders",
     sentry: "Sentry",
   },
   title: "Network lab",
