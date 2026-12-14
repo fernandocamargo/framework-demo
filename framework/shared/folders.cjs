@@ -609,6 +609,7 @@ function checkNames(root) {
 const LAYER_NAMES = [
   "acl",
   "activity",
+  "telemetry",
   "render",
   "stage",
   "props",
@@ -910,6 +911,7 @@ function featuresOf(root, directory) {
     skins: listSkins(directory),
     state: layerOf(root, directory, "state"),
     style: layerOf(root, directory, "style"),
+    telemetry: layerOf(root, directory, "telemetry"),
     translations: listTranslations(directory),
   };
 }
@@ -935,18 +937,46 @@ const layerOf = (root, directory, layer) => {
       )
     : undefined;
 
-  const callable = Boolean(
-    source &&
-    (layer === "handlers"
-      ? source.statements.some(exportsOf.hasValues.bind(undefined, typescript))
-      : exportsOf.readDefault(typescript, source)),
-  );
+  const roles =
+    source && layer === "telemetry"
+      ? source.statements.flatMap(
+          telemetryDeclarations.bind(undefined, typescript),
+        )
+      : [];
+
+  let callable = false;
+
+  if (source && layer === "telemetry")
+    callable = roles.some(isTelemetryCallable.bind(undefined, typescript));
+  else if (source && layer === "handlers")
+    callable = source.statements.some(
+      exportsOf.hasValues.bind(undefined, typescript),
+    );
+  else if (source)
+    callable = Boolean(exportsOf.readDefault(typescript, source));
 
   const declared = Boolean(
     source?.statements.some(typescript.isExportAssignment),
   );
 
-  if (source && (layer !== "state" || callable))
+  if (source && layer === "telemetry")
+    for (const role of roles)
+      if (
+        role.name.text === "describe" &&
+        role.initializer &&
+        typescript.isArrowFunction(role.initializer) &&
+        role.initializer.parameters[0]
+      )
+        collect(
+          typescript,
+          read,
+          named,
+          true,
+          false,
+          role.initializer.parameters[0].name,
+        );
+
+  if (source && layer !== "telemetry" && (layer !== "state" || callable))
     for (const called of exportsOf.read(
       typescript,
       source,
@@ -971,10 +1001,40 @@ const layerOf = (root, directory, layer) => {
       source.statements.some(exportsOf.isRuntime.bind(undefined, typescript)),
     ),
     file,
+    hasDefault: Boolean(
+      source &&
+      source.statements.some(require("./callable-export.cjs").isDefault),
+    ),
+    hasDescribe: roles.some(isTelemetryRole.bind(undefined, "describe")),
+    hasListen: roles.some(isTelemetryRole.bind(undefined, "listen")),
+    hasMatch: roles.some(isTelemetryRole.bind(undefined, "match")),
     reads: [...named].sort(),
     sources: SOURCES.filter(read.has.bind(read)),
   };
 };
+
+/** @param {typeof import("typescript")} ts @param {import("typescript").Statement} statement */
+const telemetryDeclarations = (ts, statement) =>
+  exportsOf.hasValues(ts, statement)
+    ? [...statement.declarationList.declarations].filter(
+        telemetryIdentifier.bind(undefined, ts),
+      )
+    : [];
+
+/** @param {typeof import("typescript")} ts @param {import("typescript").VariableDeclaration} declaration */
+const telemetryIdentifier = (ts, declaration) =>
+  ts.isIdentifier(declaration.name);
+
+/** @param {string} name @param {import("typescript").VariableDeclaration} declaration */
+const isTelemetryRole = (name, declaration) =>
+  declaration.name.getText() === name;
+
+/** @param {typeof import("typescript")} ts @param {import("typescript").VariableDeclaration} declaration */
+const isTelemetryCallable = (ts, declaration) =>
+  ["describe", "listen"].includes(declaration.name.getText()) &&
+  Boolean(
+    declaration.initializer && ts.isArrowFunction(declaration.initializer),
+  );
 
 /** @param {string} root @param {string} directory */
 const isSplitRoute = (root, directory) =>
@@ -1010,6 +1070,7 @@ function readsOf(
     "shortcuts",
     "state",
     "render",
+    "telemetry",
     ...(fallbacks ? FALLBACK_LAYERS : []),
   ];
 
@@ -1552,6 +1613,7 @@ function clientProblems(root, dir) {
 const FUNCTION_LAYERS = [
   "acl",
   "activity",
+  "telemetry",
   "props",
   "async",
   "failure",
@@ -1978,6 +2040,7 @@ const injectionProblems = (root, file, program) => {
   const asynchronous = findLayer(directory, "async") === file;
   const activity = findLayer(directory, "activity") === file;
   const failure = findLayer(directory, "failure") === file;
+  const telemetry = findLayer(directory, "telemetry") === file;
   const read = exportsOf.readDefault(typescript, source);
   const found = [];
 
@@ -1992,6 +2055,7 @@ const injectionProblems = (root, file, program) => {
     !asynchronous &&
     !activity &&
     !failure &&
+    !telemetry &&
     readsServicesIn(typescript, root, file, source, program)
   )
     found.push({
@@ -2260,6 +2324,8 @@ module.exports = {
   isSliceHelper,
   isSplitRoute,
   isStyleFolder,
+  isTelemetryCallable,
+  isTelemetryRole,
   isTranslation,
   isVisible,
   isVisibleCode,
@@ -2323,6 +2389,8 @@ module.exports = {
   SOURCES,
   stripExtension,
   takesIdentifier,
+  telemetryDeclarations,
+  telemetryIdentifier,
   TEST,
   typescript,
   typescriptFor,

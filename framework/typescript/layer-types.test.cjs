@@ -1149,3 +1149,101 @@ test(
   "activity.ts injects typed services, contextually types event and predicate match, and rejects unknown matcher keys",
   verifyActivityLayerTypes,
 );
+
+const verifyTelemetryLayerTypes = (context) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "framework-telemetry-types-"));
+  const component = path.join(cwd, "src/components/root");
+  const service = path.join(cwd, "src/services/telemetry");
+  const types = path.join(__dirname, "../runtime/types.ts");
+
+  context.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(component, { recursive: true });
+  mkdirSync(service, { recursive: true });
+  writeFileSync(
+    path.join(cwd, "runtime.d.ts"),
+    `export * from ${JSON.stringify(types)};\n`,
+  );
+  writeFileSync(
+    path.join(cwd, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        allowImportingTsExtensions: true,
+        jsx: "preserve",
+        lib: ["ES2023", "DOM"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        noEmit: true,
+        paths: { framework: ["./runtime.d.ts"] },
+        plugins: [{ name: "framework-typescript-plugin", root: "src" }],
+        strict: true,
+        target: "ES2023",
+        types: [],
+      },
+      include: ["src"],
+    }),
+  );
+  writeFileSync(
+    path.join(service, "index.ts"),
+    'import type { TelemetryEvent } from "framework";\nexport const observe = () => (event: TelemetryEvent) => event.kind;\n',
+  );
+  writeFileSync(
+    path.join(component, "render.tsx"),
+    "export default () => null;\n",
+  );
+  writeFileSync(
+    path.join(component, "telemetry.ts"),
+    'export const describe = () => ({ kind: "app", name: "App" });\nexport const match = { kind: "click" };\nexport const listen = ({ services: { telemetry } }) => (event) => { telemetry.observe(event); };\n',
+  );
+
+  const check = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(__dirname, "check.cjs"), "-p", cwd],
+      { encoding: "utf8" },
+    );
+
+  const validMatcher = check();
+
+  assert.equal(
+    validMatcher.status,
+    0,
+    validMatcher.stdout + validMatcher.stderr,
+  );
+
+  writeFileSync(
+    path.join(component, "telemetry.ts"),
+    'export const match = (event) => event.kind === "click";\nexport const listen = ({ services: { telemetry } }) => (event) => { telemetry.observe(event); };\n',
+  );
+
+  const validPredicate = check();
+
+  assert.equal(
+    validPredicate.status,
+    0,
+    validPredicate.stdout + validPredicate.stderr,
+  );
+
+  writeFileSync(
+    path.join(component, "telemetry.ts"),
+    "export const match = { bogus: true };\nexport const listen = ({ services: { telemetry } }) => (event) => { telemetry.observe(event); };\n",
+  );
+
+  const invalidMatch = check();
+
+  assert.notEqual(invalidMatch.status, 0);
+  assert.match(invalidMatch.stdout + invalidMatch.stderr, /bogus/);
+
+  writeFileSync(
+    path.join(component, "telemetry.ts"),
+    "export const listen = ({ services: { telemetry } }) => (event) => { telemetry.observe(event); return event.nonExistent; };\n",
+  );
+
+  const invalidEvent = check();
+
+  assert.notEqual(invalidEvent.status, 0);
+  assert.match(invalidEvent.stdout + invalidEvent.stderr, /nonExistent/);
+};
+
+module.exports.verifyTelemetryLayerTypes = verifyTelemetryLayerTypes;
+
+test("telemetry roles receive contextual types", verifyTelemetryLayerTypes);

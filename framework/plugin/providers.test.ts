@@ -623,3 +623,23 @@ await test(
   "Root mounts components/root/activity.ts alongside components/root/failure.ts inside clients",
   verifyRootActivityLayer,
 );
+
+export const verifyRootTelemetryLayer = (context: TestContext) => {
+  const root = rootOf(context, {
+    "components/root/render.tsx": "export default () => null;",
+    "components/root/telemetry.ts": "export const listen = () => () => {};",
+  });
+
+  const code = provide(
+    "/framework/runtime/index.ts",
+    "export default View;\n",
+    [],
+    null,
+    root,
+  );
+
+  assert.match(code, /framework:telemetry-listener.*FrameworkRootTelemetry/);
+  assert.match(code, /createFrameworkElement\(FrameworkRootTelemetry\)/);
+};
+
+await test("Root mounts its telemetry listener", verifyRootTelemetryLayer);

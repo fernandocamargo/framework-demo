@@ -17,6 +17,7 @@ import { RAW_ROUTER } from "./constants";
 import { isObject, report } from "./errors";
 import { queries } from "./queries";
 import { awaitSkins } from "./skin-installation";
+import { emitRoutePageview } from "./telemetry-bus";
 import type {
   GatedRouter,
   GatedState,
@@ -144,6 +145,10 @@ export const deliver = (
     return;
 
   state.delivered = next;
+
+  if (next.initialized && next.navigation.state === "idle")
+    emitRoutePageview(next.location.pathname);
+
   listener(next, options);
 };
 

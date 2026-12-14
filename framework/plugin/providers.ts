@@ -119,6 +119,10 @@ export const provided = (
     ? folders.findLayer(path.join(root, "components/root"), "activity")
     : null;
 
+  const rootTelemetry = root
+    ? folders.featuresOf(root, path.join(root, "components/root")).telemetry
+    : null;
+
   const hasRootFlags = Boolean(
     root && uses(root, path.join(root, "components/root")),
   );
@@ -126,6 +130,9 @@ export const provided = (
   const rootListeners = [
     ...(rootFailure ? ["createFrameworkElement(FrameworkRootFailure)"] : []),
     ...(rootActivity ? ["createFrameworkElement(FrameworkRootActivity)"] : []),
+    ...(rootTelemetry?.hasListen
+      ? ["createFrameworkElement(FrameworkRootTelemetry)"]
+      : []),
   ];
 
   const routedInner = rootFailure
@@ -155,6 +162,11 @@ export const provided = (
           ...(rootFailure
             ? [
                 `import { "framework:failure" as FrameworkRootFailure } from ${JSON.stringify(rootFailure)};`,
+              ]
+            : []),
+          ...(rootTelemetry?.hasListen
+            ? [
+                `import { "framework:telemetry-listener" as FrameworkRootTelemetry } from ${JSON.stringify(rootTelemetry.file)};`,
               ]
             : []),
           ...(rootActivity

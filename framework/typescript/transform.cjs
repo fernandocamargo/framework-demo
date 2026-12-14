@@ -40,6 +40,7 @@ const quote = (value) => JSON.stringify(value);
 const LAYERS = new Set([
   "acl",
   "activity",
+  "telemetry",
   "render",
   "props",
   "async",
@@ -471,6 +472,9 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     if (found.name === "state") return statePoints(text, fileName, found);
 
+    if (found.name === "telemetry")
+      return telemetryPoints(text, fileName, found);
+
     const named = ["async", "handlers", "service"].includes(found.name);
 
     const source = ts.createSourceFile(
@@ -502,6 +506,66 @@ function createTransformer(ts, { root, runtime = "framework" }) {
         ),
       ),
     ];
+  }
+
+  function telemetryPoints(text, fileName, found) {
+    const source = ts.createSourceFile(
+      fileName,
+      text,
+      ts.ScriptTarget.Latest,
+      true,
+    );
+
+    const result = [];
+
+    for (const statement of source.statements) {
+      if (
+        !ts.isVariableStatement(statement) ||
+        !statement.modifiers?.some(isExportKeyword)
+      )
+        continue;
+
+      for (const declaration of statement.declarationList.declarations) {
+        if (!ts.isIdentifier(declaration.name)) continue;
+        const name = declaration.name.text;
+
+        if (name === "match" && !declaration.type && declaration.initializer)
+          result.push({
+            at: declaration.name.end,
+            type: `${types}.TelemetryFilter`,
+          });
+        const fn = declaration.initializer;
+
+        if (
+          !["describe", "listen"].includes(name) ||
+          !fn ||
+          !ts.isArrowFunction(fn)
+        )
+          continue;
+        const parameter = fn.parameters[0];
+
+        if (parameter && !parameter.type && !parameter.dotDotDotToken)
+          result.push({
+            at: (parameter.questionToken ?? parameter.name).end,
+            bare: bareParameter(fn, source),
+            type:
+              name === "listen"
+                ? `${types}.TelemetryInjection<${trees(fileName).services}>`
+                : annotateLayer({ ...found, name: "render" }, text, fileName),
+          });
+
+        if (!fn.type)
+          result.push({
+            at: fn.equalsGreaterThanToken.getStart(source),
+            type:
+              name === "listen"
+                ? `${types}.TelemetryHandler `
+                : `${types}.TelemetryDescriptor | null | undefined `,
+          });
+      }
+    }
+
+    return result;
   }
 
   /** Types `export const match = ...` in an activity layer as `ActivityFilter` when unannotated. */

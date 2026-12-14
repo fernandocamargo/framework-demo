@@ -858,3 +858,24 @@ test(
   "form discovery rejects both folders with the same identifier",
   verifyFormCollision,
 );
+
+const verifyTelemetryRecognition = () => {
+  const directory = "components/telemetry-recognition";
+  write(`${directory}/render.tsx`, "export default () => null;");
+  write(
+    `${directory}/telemetry.ts`,
+    "export const describe = ({ locale }) => ({ kind: 'widget', name: locale }); export const listen = () => () => {};",
+  );
+  const folder = path.join(root, directory);
+  const features = require("./folders.cjs").featuresOf(root, folder);
+  assert.equal(features.telemetry.hasDescribe, true);
+  assert.equal(features.telemetry.hasListen, true);
+  assert.deepEqual(readsOf(root, folder).names.telemetry, ["locale"]);
+};
+
+module.exports.verifyTelemetryRecognition = verifyTelemetryRecognition;
+
+test(
+  "recognizes telemetry roles and describe inputs",
+  verifyTelemetryRecognition,
+);
