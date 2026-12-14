@@ -1,0 +1,14 @@
+e2e/settings.spec.ts
+  h_c82b19fdcb9818 399-401,406-408,420-422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e19b5c5dc03fbf6e4326ec9b9bb6b5b6cc1e171b",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
