@@ -29,7 +29,21 @@ export default () => css`
     font-family: var(--mono);
     letter-spacing: 0.08em;
     padding-inline: var(--space-2);
+    text-align: end;
     text-transform: uppercase;
+  }
+  thead th:nth-child(1) {
+    inline-size: 26%;
+    text-align: start;
+  }
+  thead th:nth-child(2) {
+    inline-size: 14%;
+  }
+  thead th:nth-child(3) {
+    inline-size: 30%;
+  }
+  thead th:nth-child(4) {
+    inline-size: 30%;
   }
   > [data-trades-body][aria-busy="true"] > svg {
     display: block;
@@ -37,27 +51,20 @@ export default () => css`
     fill: var(--placeholder);
   }
   tbody > tr {
-    position: relative;
     clip-path: inset(0);
-    transition: clip-path var(--sheet-in) var(--ease-arrive)
-      calc(var(--row-step, 0) * var(--stagger-step));
+    transition:
+      clip-path var(--sheet-in) var(--ease-arrive)
+        calc(var(--row-step, 0) * var(--stagger-step)),
+      background-color var(--index-out) var(--ease-leave);
     @starting-style {
       clip-path: inset(0 0 12% 0);
     }
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      inline-size: 2px;
-      background: var(--accent);
-      scale: 1 0;
-      transform-origin: top;
-      pointer-events: none;
-      transition: scale var(--index-out) var(--ease-leave);
-    }
-    &:is(:hover, :focus-within)::before {
-      scale: 1 1;
-      transition: scale var(--index-in) var(--ease-arrive);
+    &:is(:hover, :focus-within) {
+      background: var(--accent-soft);
+      transition:
+        clip-path var(--sheet-in) var(--ease-arrive)
+          calc(var(--row-step, 0) * var(--stagger-step)),
+        background-color var(--index-in) var(--ease-arrive);
     }
   }
   tbody > tr:nth-child(2) {
