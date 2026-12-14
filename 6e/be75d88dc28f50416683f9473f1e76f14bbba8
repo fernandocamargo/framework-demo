@@ -1,0 +1,142 @@
+framework/runtime/__tests__/command-dialog.test.tsx
+  s_6d31548f81c38f::t_c6899cbd537279 195-197
+  s_6d31548f81c38f::t_3fe3b6c86a452d 263
+e2e/lab.spec.ts
+  s_6d31548f81c38f::t_ce57e7754d37d1 6,13-17,20,186-187,191-192,194-198,203-208,210-219,224-229,231-235,238
+  s_6d31548f81c38f::t_ddf352f2dad838 3,174-179,183-185,188,190,199-202,209,220-223,230,236-237
+  s_6d31548f81c38f::t_261cb741f1aa9e 189
+src/helpers/http/http.test.ts
+  s_6d31548f81c38f::t_43091aafcc8299 90,92,104-105,107
+src/components/app/components/flags/root.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 60
+framework/runtime/__tests__/failure.test.ts
+  s_6d31548f81c38f::t_3fe3b6c86a452d 167,275,335
+framework/plugin/bundle.test.ts
+  s_6d31548f81c38f::t_43091aafcc8299 927-934,967,1455-1458
+  s_6d31548f81c38f::t_4326ff7a4b232d 926
+src/components/app/render.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 73,76,88,96
+src/components/app/components/session/session.test.tsx
+  s_6d31548f81c38f::t_5bbaa47085f7ee 26-27,71-76,86-87,245-246
+framework/runtime/__tests__/boundary.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 53,60,168,176,183,228,232,254,286
+framework/runtime/__tests__/setup.ts
+  s_6d31548f81c38f::t_3e2a8a78112824 10
+  s_6d31548f81c38f::t_7c60391e1d0324 8-9,14
+  s_6d31548f81c38f::t_8e26a95b00e1cc 5-7
+  s_6d31548f81c38f::t_5333df43429c3a 15-17
+framework/runtime/__tests__/popover.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 71,96,103,159,169,181,191,208,218
+src/components/app/components/lab/lab.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 141,154,271,278
+framework/plugin/hot.test.ts
+  s_6d31548f81c38f::t_45b81a13d6dbb3 1379
+  s_6d31548f81c38f::t_261cb741f1aa9e 11-12,661,1235-1238,1241,1245,1383,1410
+  s_6d31548f81c38f::t_c6899cbd537279 627,1380-1382
+  s_6d31548f81c38f::t_fb406a9707a669 3,593,602,609,619,628-640,660,665,698,702,706,708,738,740,774,777,783,786,805,808,1239-1240,1244,1314,1316,1327,1329,1344,1346,1378,1387,1409,1412
+framework/runtime/__tests__/command-loading.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 127,140
+framework/storybook/docs.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 130-131,135,141
+src/components/app/routes/report/render.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 79
+  s_6d31548f81c38f::t_3e2a8a78112824 103-104,106
+  s_6d31548f81c38f::t_5bbaa47085f7ee 105
+src/components/app/routes/observatory/components/trams/trams.test.tsx
+  s_6d31548f81c38f::t_43091aafcc8299 38,74-75
+  s_6d31548f81c38f::t_5bbaa47085f7ee 6,97-101
+  s_6d31548f81c38f::t_3fe3b6c86a452d 93,108
+framework/runtime/__tests__/errors.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 121
+framework/runtime/__tests__/pipeline.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 814
+framework/storybook/controls.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 36,57,89
+src/services/orders/mocks.test.ts
+  s_6d31548f81c38f::t_3e2a8a78112824 9-10
+src/components/app/routes/products/components/product-row/flags.test.tsx
+  s_6d31548f81c38f::t_c6899cbd537279 133-135
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 113-114,826,852,899,1008,1015,1234,1280,1287,1315,1529,1671,1693,1729,2209,2277,2329,2334,2458,2545,2552,2615-2616,2621,2676,2682,2721,2774,2859,2894-2895,2921,2971,2974,3008-3009,3021,3077,3084,3124,3413-3414,3455,3488,3495,3552,3611,3658,3721,3792
+  s_6d31548f81c38f::t_3e2a8a78112824 1117
+  s_6d31548f81c38f::t_c6899cbd537279 3055-3057
+  s_6d31548f81c38f::t_5bbaa47085f7ee 134-136,448
+eslint.config.mjs
+  s_6d31548f81c38f::t_261cb741f1aa9e 295-297,299
+  s_6d31548f81c38f::t_c6899cbd537279 93-94,314
+  s_6d31548f81c38f::t_0d6876ebcd8d37 74-75,146,212,217
+  s_6d31548f81c38f::t_a1ae427f01d6a7 15,76-92,95-113,211,213-216,218-220,301-304,309-313,315-316,318-327
+src/components/app/routes/products/routes/:id/routes/edit/forms/product/schema.test.ts
+  s_6d31548f81c38f::t_3e2a8a78112824 87-89
+framework/runtime/__tests__/i18n.test.tsx
+  s_6d31548f81c38f::t_3e2a8a78112824 206
+  s_6d31548f81c38f::t_261cb741f1aa9e 202,205,207-208
+  s_6d31548f81c38f::t_3fe3b6c86a452d 161
+framework/runtime/__tests__/deferred.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 59,69,98,116,136
+  s_6d31548f81c38f::t_3e2a8a78112824 50
+  s_6d31548f81c38f::t_c6899cbd537279 84-86
+framework/runtime/__tests__/skins.test.ts
+  s_6d31548f81c38f::t_5bbaa47085f7ee 388
+  s_6d31548f81c38f::t_3fe3b6c86a452d 826
+framework/plugin/transformed.test.ts
+  s_6d31548f81c38f::t_ddf352f2dad838 2,85,99,104,117
+  s_6d31548f81c38f::t_a0421a06cad163 7,115
+  s_6d31548f81c38f::t_c6899cbd537279 102-103,105,107-113
+  s_6d31548f81c38f::t_261cb741f1aa9e 100
+  s_6d31548f81c38f::t_43091aafcc8299 83-84,86-87,90,98,101,106,116,118
+framework/runtime/__tests__/storybook.test.ts
+  s_6d31548f81c38f::t_3fe3b6c86a452d 90,312,321
+src/components/app/components/tour/opening.test.tsx
+  s_6d31548f81c38f::t_3fe3b6c86a452d 128
+  s_6d31548f81c38f::t_3e2a8a78112824 97
+oxlint.config.ts
+  s_6d31548f81c38f::t_6feaeaabf1d150 24
+  s_6d31548f81c38f::t_c6899cbd537279 29-34
+  s_6d31548f81c38f::t_a1ae427f01d6a7 23,25-28,35-38
+  s_2e1e73c861ea94::t_73d33bd03333c8 22
+e2e/fixtures/lab.ts
+  s_6d31548f81c38f::t_261cb741f1aa9e 20
+  s_6d31548f81c38f::t_ce57e7754d37d1 12-13,17-19,21-22,33,35
+e2e/observatory.spec.ts
+  s_6d31548f81c38f::t_c6899cbd537279 18-22
+  s_6d31548f81c38f::t_ce57e7754d37d1 2,15-17,23-24,98-100,137-142,197
+framework/runtime/__tests__/shortcut-startup.test.tsx
+  s_6d31548f81c38f::t_c6899cbd537279 102-104,107-109
+package-lock.json
+  s_62aff6c48b978e::t_5e4d1b4eb59b93 60,80,110-116,5765-5800,8037-8043,8682-8697,8922,9359-9371,9720-9729,11429-11438,13006-13019,13623-13635
+package.json
+  s_62aff6c48b978e::t_b662aa05cc6107 94,114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6ebe75d88dc28f50416683f9473f1e76f14bbba8",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_6d31548f81c38f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a274f7-a012-79a2-aaa6-1aacee17d1b8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
