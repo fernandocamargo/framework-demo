@@ -104,7 +104,7 @@ export async function verifyWalk() {
       { cookiesBlocked: messages.cookiesBlocked, refused: messages.refused },
       expect.any(AbortSignal),
     );
-    expect(setSkin).toHaveBeenCalledWith("broadsheet");
+    expect(setSkin).toHaveBeenCalledWith("atelier");
     expect(setLocale).toHaveBeenCalledWith("pt-BR");
     setLocale.mockClear();
     setSkin.mockClear();
@@ -267,7 +267,7 @@ export function verifyAppearance(before: Appearance) {
 
 test.each<Appearance>([
   { locale: "en-US", skin: "default" },
-  { locale: "pt-BR", skin: "broadsheet" },
+  { locale: "pt-BR", skin: "atelier" },
 ])(
   "the tour restores appearance supplied by its layer props: %j",
   verifyAppearance,

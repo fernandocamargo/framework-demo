@@ -6,8 +6,8 @@ the people who count, price and ship what is on the shelves. Both are printed wi
 the same press. A person who sees both feels that they belong together, and does
 not need to know why.
 
-This document describes the Default skin in light and dark modes. Broadsheet
-uses its own palette and typography in both modes.
+This document describes the Default skin in light and dark modes. Atelier
+uses limestone and basalt palettes, serif display headings, and a floating tools dock.
 
 ## 1. The relation to the explainer
 

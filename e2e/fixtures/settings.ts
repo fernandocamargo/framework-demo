@@ -11,23 +11,26 @@ export const open = async (page: Page) => {
     name: /^(Tools|Ferramentas)$/,
   });
 
-  await page
-    .getByRole("button", { name: /^(Preferences|Preferências):/ })
-    .or(page.getByRole("button", { name: /^(More|Mais)$/ }))
-    .first()
-    .waitFor();
+  const more = page.getByRole("button", { name: /^(More|Mais)$/ });
 
-  if (!(await footer.isVisible()))
-    await page.getByRole("button", { name: /^(More|Mais)$/ }).click();
+  const preferences = footer.getByRole("button", {
+    name: /^(Preferences|Preferências):/,
+  });
+
+  await preferences.or(more).first().waitFor();
+
+  if (
+    (await more.isVisible()) &&
+    !(await footer.locator(":scope:popover-open").count())
+  )
+    await more.click();
 
   const dialog = footer.getByRole("dialog", {
     name: /^(Preferences|Preferências):/,
   });
 
   if (!(await dialog.locator(":scope:popover-open").count()))
-    await footer
-      .getByRole("button", { name: /^(Preferences|Preferências):/ })
-      .click();
+    await preferences.click();
 
   await expect(dialog.locator(":scope:popover-open")).toBeVisible();
   await expect(page.getByRole("banner")).toHaveCount(1);
