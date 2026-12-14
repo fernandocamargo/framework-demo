@@ -24,6 +24,7 @@ import type { ModuleNamespace } from "vite/types/hot.d.ts";
 
 import type {} from "#framework/storybook/vite.d.ts";
 
+import { SESSION_STORAGE_KEY } from "./constants.ts";
 import { isObject, report } from "./errors.ts";
 import { reducer } from "./reducers.ts";
 import type {
@@ -35,7 +36,7 @@ import type {
 } from "./types.ts";
 
 /** Where Redux Persist keeps the whole session, as the owner's store did. */
-export const key = "stockroom-session";
+export const key = SESSION_STORAGE_KEY;
 
 export const ignoredActions = [
   FLUSH,

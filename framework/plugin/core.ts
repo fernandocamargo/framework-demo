@@ -12,6 +12,7 @@ import interim from "./interim.ts";
 import markers from "./markers.ts";
 import observers from "./observers.ts";
 import pages from "./pages.ts";
+import prepaint from "./prepaint.ts";
 import readOptions from "./read-options.ts";
 import routeData from "./route-data.ts";
 import session from "./session.ts";
@@ -24,6 +25,7 @@ export default (options: Options) => [
   diagnostics(options),
   observers(options),
   pages(options),
+  prepaint(options),
   examples(options),
   environment(options),
   session(options),
