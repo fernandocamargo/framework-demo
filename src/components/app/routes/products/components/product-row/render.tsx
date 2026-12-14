@@ -64,9 +64,9 @@ export default ({
         {Boolean(stockCount) && (
           <Button
             aria-label={remove}
-            isDisabled={count === 0}
-            isPending={adding || removing}
+            isDisabled={count === 0 || adding}
             render={render}
+            isPending={removing}
             onPress={removeOne}
             type="button"
           >
@@ -78,9 +78,10 @@ export default ({
         </data>
         {Boolean(stockCount) && (
           <Button
-            aria-label={add}
-            isPending={adding || removing}
             render={render}
+            aria-label={add}
+            isDisabled={removing}
+            isPending={adding}
             onPress={addOne}
             type="button"
           >

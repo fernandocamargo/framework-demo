@@ -1,5 +1,6 @@
 import {
   useFormatForDisplay,
+  useHotkey,
   useHotkeyRegistrations,
   useHotkeyScopesState,
 } from "@tanstack/react-hotkeys";
@@ -8,6 +9,7 @@ import { Modal, ModalOverlay } from "react-aria-components";
 import { UNSAFE_PortalProvider as PortalProvider } from "react-aria/PortalProvider";
 
 import { belongs, describe } from "./command-bindings";
+import { OPTIONS } from "./shortcuts";
 import type {
   Command,
   CommandCache,
@@ -70,6 +72,11 @@ export const Show = ({
     onOpenChange: (isOpen: boolean) => void;
     origin: Origin;
   }) => {
+  useHotkey("Escape", onClose, {
+    ...OPTIONS,
+    capture: true,
+    stopPropagation: true,
+  });
   const [cache] = useState(createCommandCache);
   const registrations = useHotkeyRegistrations();
   const scopes = useHotkeyScopesState();

@@ -1,6 +1,10 @@
 import { css } from "framework";
 
 export default () => css`
+  &[aria-busy="true"] select {
+    cursor: progress;
+    opacity: 0.75;
+  }
   > div {
     padding-block: var(--space-3);
     border-block-start: 1px solid var(--border);

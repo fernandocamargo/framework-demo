@@ -44,8 +44,25 @@ export const includes = (
   scope: string,
 ) => scopes.includes(scope) === expected;
 
-export const open = (setOrigin: Dispatch<SetStateAction<null | Origin>>) =>
+export const hidePopover = (element: HTMLElement) => {
+  if (!("hidePopover" in element) || typeof element.hidePopover !== "function")
+    return;
+
+  try {
+    element.hidePopover();
+  } catch {
+    // A popover can close between selection and dismissal.
+  }
+};
+
+export const open = (setOrigin: Dispatch<SetStateAction<null | Origin>>) => {
+  if (typeof document !== "undefined")
+    document
+      .querySelectorAll<HTMLElement>(":popover-open")
+      .forEach(hidePopover);
+
   setOrigin(read(HotkeyManager.getInstance().scopes.state));
+};
 
 export const close = (setOrigin: Dispatch<SetStateAction<null | Origin>>) =>
   setOrigin(null);

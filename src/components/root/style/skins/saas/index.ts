@@ -105,6 +105,7 @@ export default () => css`
     --ease: var(--ease-arrive);
     --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-leave: cubic-bezier(0.32, 0, 0.67, 0);
+    --ambient: 2200ms;
     --touch: 100ms;
     --door-in: 180ms;
     --door-out: 360ms;
@@ -256,8 +257,14 @@ export default () => css`
     color: var(--muted);
     cursor: default;
   }
-  :where(button, .react-aria-Button):is([data-pending], [aria-busy="true"]) {
+  :where(button, .react-aria-Button):is([data-pending], [aria-busy="true"]):not(
+      [data-tour-open="true"]
+    ) {
     cursor: progress;
+    background: var(--surface-2);
+    border-color: var(--line);
+    color: var(--ink);
+    animation: saas-breathe 2200ms ease-in-out infinite;
   }
 
   :where(
@@ -375,7 +382,25 @@ export default () => css`
       min-block-size: 52px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface-2);
+      background: linear-gradient(
+        90deg,
+        var(--surface-2),
+        var(--surface-3),
+        var(--surface-2)
+      );
+      background-size: 200% 100%;
+      animation: saas-shimmer 2200ms linear infinite;
+    }
+  }
+
+  @keyframes saas-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes saas-breathe {
+    50% {
+      background-color: var(--surface-3);
     }
   }
 
@@ -385,6 +410,13 @@ export default () => css`
       --door-in: 0ms;
       --door-out: 0ms;
       --stagger-step: 0ms;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 `;
