@@ -202,7 +202,7 @@ export default () => css`
 
   [role="tablist"] {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-block-end: 1px solid var(--border-strong);
     background: var(--paper-2, var(--surface-2));
   }

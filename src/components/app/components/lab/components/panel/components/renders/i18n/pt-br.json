@@ -1,0 +1,13 @@
+{
+  "components/app/components/lab/components/panel/components/renders/title": "Ciclos de renderização",
+  "components/app/components/lab/components/panel/components/renders/intro": "Destaca cada pasta de componente quando o React confirma um commit. Subárvores não relacionadas permanecem em zero renders.",
+  "components/app/components/lab/components/panel/components/renders/toggle": "Destacar ciclos de render",
+  "components/app/components/lab/components/panel/components/renders/reset": "Zerar",
+  "components/app/components/lab/components/panel/components/renders/status/off": "Inativo · 0 custo",
+  "components/app/components/lab/components/panel/components/renders/status/on": "Destacando commits",
+  "components/app/components/lab/components/panel/components/renders/commits": "{count, plural, =0 {0 commits} one {# commit} other {# commits}}",
+  "components/app/components/lab/components/panel/components/renders/folders": "{count, plural, =0 {0 pastas} one {# pasta} other {# pastas}}",
+  "components/app/components/lab/components/panel/components/renders/listLabel": "Pastas de componentes com commit nesta sessão",
+  "components/app/components/lab/components/panel/components/renders/empty/off": "Inativo com zero custo em execução. Ative, filtre, abra um popover ou um diálogo — apenas as pastas alteradas piscam enquanto o restante fica em 0.",
+  "components/app/components/lab/components/panel/components/renders/empty/on": "Observando commits do React. Interaja com a página para ver quais pastas de componentes fazem commit."
+}

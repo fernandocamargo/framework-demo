@@ -7,6 +7,10 @@
  * `declare module 'framework' { interface Env { API_URL: string } }`.
  */
 
+import { installRenderObserver } from "./render-cycles";
+
+installRenderObserver();
+
 export { emitActivity, matchesActivity } from "./activity-bus";
 
 export { wait as whenIdle } from "./activity-hook";
@@ -42,6 +46,8 @@ export type {
 export type { I18n, Intl, Message } from "./i18n-types";
 
 export { identify, queries } from "./queries";
+
+export { isObservingRenderCycles, observeRenderCycles } from "./render-cycles";
 
 export { prepareRoute, readyRoute } from "./route";
 
@@ -88,6 +94,7 @@ export type {
   PreparedProps,
   ReadInjection,
   Received,
+  RenderCommitBatch,
   RenderProps,
   RouteProps,
   SentEvent,

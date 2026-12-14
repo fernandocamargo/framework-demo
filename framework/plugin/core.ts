@@ -14,6 +14,7 @@ import observers from "./observers.ts";
 import pages from "./pages.ts";
 import prepaint from "./prepaint.ts";
 import readOptions from "./read-options.ts";
+import renderObserver from "./render-observer.ts";
 import routeData from "./route-data.ts";
 import session from "./session.ts";
 import throttle from "./throttle.ts";
@@ -35,5 +36,6 @@ export default (options: Options) => [
   routeData(options),
   flags(options),
   readOptions(options),
+  renderObserver(),
   throttle(),
 ];
