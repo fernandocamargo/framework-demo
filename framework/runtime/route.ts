@@ -263,6 +263,7 @@ export const awaitResources = async () => {
 export const prepareRoute = async () => {
   await (preloader.restore?.() ?? Promise.resolve());
   await Promise.all([awaitResources(), preloader.run?.() ?? Promise.resolve()]);
+  await awaitResources();
 };
 
 export const readyRoute = async <Module>(module: Module) => {
