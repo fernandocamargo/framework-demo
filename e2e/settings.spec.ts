@@ -396,10 +396,16 @@ export const checkSkinWidth = async (
   await page.setViewportSize({ height: 844, width });
   await page.goto("/report");
   await choose(page, "en-US", skin);
+  await page.waitForFunction(() =>
+    Array.from(document.images).every((image) => image.complete),
+  );
 
   for (const route of ROUTES) {
     await page.goto(route.path);
     await page.evaluate("window.__framework.idle()");
+    await page.waitForFunction(() =>
+      Array.from(document.images).every((image) => image.complete),
+    );
     await checkWidth(page);
 
     if (route.path === "/products" || route.path === "/orders") {
@@ -411,6 +417,9 @@ export const checkSkinWidth = async (
         .click();
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.evaluate("window.__framework.idle()");
+      await page.waitForFunction(() =>
+        Array.from(document.images).every((image) => image.complete),
+      );
       await checkWidth(page);
       await page.keyboard.press("Escape");
     }
