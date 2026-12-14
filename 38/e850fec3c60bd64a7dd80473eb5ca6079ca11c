@@ -1,0 +1,38 @@
+framework/storybook/config/main.ts
+  h_c82b19fdcb9818 11,29-30,65-68,70
+framework/storybook/config/preview.tsx
+  h_c82b19fdcb9818 51-59
+framework/storybook/docs.test.tsx
+  h_c82b19fdcb9818 87,89,95-96,99,101,107-108,146-149
+framework/storybook/docs.tsx
+  h_c82b19fdcb9818 203-223,228,230-231,241
+framework/storybook/head.ts
+  h_c82b19fdcb9818 1-22
+framework/storybook/overview.tsx
+  h_c82b19fdcb9818 279-280,282,409-423,431-436,439,445-452,454,457-459,463-465,484-487,492-493,496-497,500-505,508-511,517,519-521,525,527-528,532,534-537,569-583
+framework/storybook/parity.spec.ts
+  h_c82b19fdcb9818 68
+framework/storybook/parity.ts
+  h_c82b19fdcb9818 9,45-49
+framework/storybook/stories.test.ts
+  h_c82b19fdcb9818 44,950-955,982-983,985,1535,1538,1542,1552,1558,1562-1566,1568,1571-1620
+framework/storybook/stories.ts
+  h_c82b19fdcb9818 33,233,524-537,539-544,570-574,762,766,791,878,894-896,920,974-978,980,988-989
+framework/storybook/titles.ts
+  h_c82b19fdcb9818 31,34-41,43-60,62,64,69-70,72,77,81,84,86,89,91,131-132,137,153-164,166-170
+framework/storybook/types.ts
+  h_c82b19fdcb9818 9,17,20,38,40
+readme.md
+  h_c82b19fdcb9818 452-453
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "38e850fec3c60bd64a7dd80473eb5ca6079ca11c",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
