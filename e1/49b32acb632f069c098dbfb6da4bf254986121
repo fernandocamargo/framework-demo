@@ -1,0 +1,161 @@
+src/store/slices/settings/style/skin/options.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1
+src/components/app/components/lab/components/panel/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-7,20-21,23-56,58-59
+  s_ade2e01ea103d1::t_c86e1e445b8d97 8-19,22,57
+src/components/app/routes/products/components/create-link/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-20
+framework/plugin/prepaint.test.ts
+  s_ade2e01ea103d1::t_b0b8f3fae220ab 227
+  s_ade2e01ea103d1::t_b1378efe0b4c02 65,72-74,119,122,126-127,129,133,138-139,146,150
+framework/runtime/__tests__/storybook.test.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 241,250
+src/components/app/components/flags/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_c86e1e445b8d97 1-38
+readme.md
+  s_ade2e01ea103d1::t_b1378efe0b4c02 186
+src/components/app/components/flags/components/panel/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-8,10-24
+  s_ade2e01ea103d1::t_c86e1e445b8d97 9
+src/components/app/components/palette/components/list/components/command/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-24
+framework/readme.md
+  s_ade2e01ea103d1::t_b1378efe0b4c02 460,615
+src/components/app/components/tour/tour.test.tsx
+  s_ade2e01ea103d1::t_b1378efe0b4c02 113,129,146
+src/components/app/routes/observatory/components/trams/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-33
+src/components/app/components/tour/components/panel/state.test.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 107,270
+src/components/app/routes/products/components/results/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-29
+src/components/app/routes/report/components/rates/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-32,55-60,64-66,68-101,111-112
+  s_ade2e01ea103d1::t_c86e1e445b8d97 33-54,61-63,67,102,104-105,107-108,110
+  s_ade2e01ea103d1::t_5088f8e12441d6 103,106,109
+src/components/root/components/toasts/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-23
+src/components/app/components/modal/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-12,16-28,31,38-100,102-110
+  s_ade2e01ea103d1::t_1c19f5fda2f824 13-15,29-30,32-37,101
+src/components/app/components/session/components/panel/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-32
+src/components/app/routes/observatory/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-6,8-17
+  s_ade2e01ea103d1::t_c86e1e445b8d97 7
+src/components/app/routes/orders/components/ledger/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-36
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_ade2e01ea103d1::t_b1378efe0b4c02 753,795,826,916,1821,1874
+src/components/app/components/settings/components/choice/mocks.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 7-8
+src/components/app/routes/products/components/bulk-price-link/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-20
+public/explainer/index.html
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1132
+design.md
+  s_ade2e01ea103d1::t_b1378efe0b4c02 9
+  s_ade2e01ea103d1::t_b3c7563d62baf0 10
+framework/plugin/hot.test.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 183
+src/components/app/routes/observatory/components/seismic/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-12,14-30
+  s_ade2e01ea103d1::t_c86e1e445b8d97 13
+src/components/app/routes/products/components/product-row/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_883488c120eab4 71,148-158
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-18,42-46,48-56,58-70,72-98,100-121,123-147,159-161
+  s_ade2e01ea103d1::t_c86e1e445b8d97 19,21-22,24-41,47,57,99,122
+  s_ade2e01ea103d1::t_ab4db100a9dd6c 20,23
+src/components/app/routes/report/components/trades/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_c86e1e445b8d97 29-31,38-68,70
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-28,32-37,71-72
+  s_ade2e01ea103d1::t_bb3611df771880 69
+src/components/app/routes/report/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_c86e1e445b8d97 7
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-6,8-24
+src/components/root/components/toasts/components/notification/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-30
+framework/plugin/bundle.test.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1122,1127,1130,1133,1143,1160-1161
+src/components/app/components/tour/components/panel/state.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 77-78,175-176
+src/components/app/routes/orders/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-6,8-23
+  s_ade2e01ea103d1::t_c86e1e445b8d97 7
+src/components/app/routes/stock/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-6,8-43
+  s_ade2e01ea103d1::t_c86e1e445b8d97 7
+src/components/app/components/palette/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-6,9-18,20-22,24-47,51-62,72-82
+  s_ade2e01ea103d1::t_11601411278cb5 7-8,19,23,48-50,63-71
+e2e/tour.spec.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 103,192
+src/components/app/components/settings/components/choice/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-28
+src/components/app/routes/products/components/filters/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-33
+src/components/root/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-4,16-17,24,38,51-54,56-63,77,80,83,85-93,98,102,109-117,145-151,162,164-166,168-169,171,176-180,183,185-186,190-192,194-251,255,260-266,269-282,286-295,297,304-332,334-365,389-416,424-463,467,474-476,479,482-484
+  s_ade2e01ea103d1::t_4d88ae85217753 5-15,18-23,25-37,39-50,55,64-76,78-79,81-82,84,94-97,99-101,103-108,118-144,152-161,163,167,170,172-175,181-182,184,187-189,193,252-254,256-259,267-268,283-285,296,298-303,333,366-388,417-423,464-466,468-472,477-478,480-481
+  s_ade2e01ea103d1::t_7c6b62f5496f9d 473
+src/components/app/routes/report/components/trades/components/trade/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b0b8f3fae220ab 17-20
+  s_ade2e01ea103d1::t_c86e1e445b8d97 1-16,21-35
+src/components/app/components/session/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-69,72,75,77-79
+  s_ade2e01ea103d1::t_c86e1e445b8d97 70-71,73-74
+  s_ade2e01ea103d1::t_8d4b067e3e6785 76
+src/components/app/components/settings/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_c86e1e445b8d97 11-13
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-10,14-64
+src/components/app/routes/products/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-39
+framework/storybook/controls.stories.tsx
+  s_ade2e01ea103d1::t_b1378efe0b4c02 40
+framework/storybook/styles.test.mjs
+  s_ade2e01ea103d1::t_ead67132e44008 109-111
+  s_ade2e01ea103d1::t_087874ed5c4a95 100-108,112-115,118,120,123-125
+src/components/app/components/palette/components/list/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-44
+src/components/app/components/table/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-28,31-38,61-66,76-77
+  s_ade2e01ea103d1::t_c86e1e445b8d97 29-30,39-60,67-73,75
+  s_ade2e01ea103d1::t_e922316c988c8d 74
+src/components/app/components/tour/components/panel/i18n.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 49
+src/components/app/components/tour/components/panel/i18n/pt-br.json
+  s_ade2e01ea103d1::t_b1378efe0b4c02 27
+src/components/app/routes/report/components/quote/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_c86e1e445b8d97 1-18,23-44
+  s_ade2e01ea103d1::t_b0b8f3fae220ab 19-22
+src/components/app/routes/stock/components/figure/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-12,35-37,41-42,44-45,55-56
+  s_ade2e01ea103d1::t_c86e1e445b8d97 13-34,38-40,43,46-52,54
+  s_ade2e01ea103d1::t_f1ab8873bcecc1 53
+src/components/app/style/skins/atelier/index.ts
+  s_ade2e01ea103d1::t_b1378efe0b4c02 1-4,6,8-18,20-22,55-73,76-78,83-108,118-129,134-148,154-155,159,163-167,169-170,174-176,179,181,189-198,205-219,221-224,226-229,233-234,237-248,250-252,255-275
+  s_ade2e01ea103d1::t_926e5df93f1746 5,7,19,23-31,34-54,74-75,79-82,109-117,130-133,149-153,156-158,160-162,168,171-173,177-178,180,182-188,204,220,225,230-232,249,253-254
+  s_ade2e01ea103d1::t_eb5307a3c51534 32-33,199-203,235-236
+e2e/fixtures/settings.ts
+  s_ade2e01ea103d1::t_fc62a4acaf8301 14,16-26,33
+e2e/settings.spec.ts
+  s_ade2e01ea103d1::t_6946be1e87d7d8 385,387-396,418-419,449,463,468-471,510-518,520-521,523-526,528-529,531-533,535-538,540-565,568-569,571-574,576-580,582-586,588-589,591-592
+e2e/stability.spec.ts
+  s_ade2e01ea103d1::t_0b30f6ca4169ae 14,25,150-151,332-358
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e149b32acb632f069c098dbfb6da4bf254986121",
+  "prompts": {},
+  "sessions": {
+    "s_ade2e01ea103d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27462-9113-7551-9521-154ec10d4ce1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
