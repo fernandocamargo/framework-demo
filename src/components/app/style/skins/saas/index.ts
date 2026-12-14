@@ -26,7 +26,7 @@ export default () => css`
   > header:has(> [aria-busy="true"][hidden])::after {
     content: "";
     position: absolute;
-    inset: auto auto -1px 0;
+    inset: auto auto 0 0;
     inline-size: 24%;
     block-size: 2px;
     background: var(--accent);
@@ -148,6 +148,10 @@ export default () => css`
       overflow-y: auto;
       border-block-end: 0;
       border-inline-end: 1px solid var(--border);
+    }
+    &[aria-busy="true"] > header::after,
+    > header:has(> [aria-busy="true"][hidden])::after {
+      inset: 0 auto auto 0;
     }
     > header > h1 {
       margin-inline: var(--space-2);

@@ -58,8 +58,7 @@ install({
     opacity: 0.16;
     filter: grayscale(1);
   }
-  ${SCOPE} :is([class~="components/app/routes/products/components/product-row"], [class~="components/app/routes/orders/components/ledger/components/order"], [class~="components/app/routes/stock/components/product"], [class~="components/app/routes/stock/components/row"], [class~="components/app/routes/stock/components/figure"]),
-  [aria-busy="true"] :is([class~="components/app/routes/products/components/product-row"], [class~="components/app/routes/orders/components/ledger/components/order"], [class~="components/app/routes/stock/components/product"], [class~="components/app/routes/stock/components/row"], [class~="components/app/routes/stock/components/figure"]) {
+  ${SCOPE} :is([class~="components/app/routes/products/components/product-row"], [class~="components/app/routes/orders/components/ledger/components/order"], [class~="components/app/routes/stock/components/product"], [class~="components/app/routes/stock/components/row"], [class~="components/app/routes/stock/components/figure"]) {
     animation: none !important;
     transition: none !important;
   }
