@@ -14,7 +14,7 @@ import SKINS from "../src/store/slices/settings/style/skin/options.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { mockReport } from "./fixtures/report.ts";
-import { enter } from "./fixtures/session.ts";
+import { enter, open as openAccount } from "./fixtures/session.ts";
 import { choose } from "./fixtures/settings.ts";
 import { mockStock } from "./fixtures/stock.ts";
 import { mockTrams } from "./fixtures/trams.ts";
@@ -36,7 +36,8 @@ export const create = (skin: (typeof SKINS)[number]) =>
     [...LOCALES].reverse().map(describe.bind(undefined, skin, mode)),
   );
 
-export const CHOICES = [...SKINS.slice(1), SKINS[0]].flatMap(create);
+export const PARTS = [...SKINS.slice(1), SKINS[0]].map(create);
+export const CHOICES = PARTS.flat();
 
 export const ROUTES = [
   { name: "the report", path: "/report" },
@@ -47,46 +48,58 @@ export const ROUTES = [
 ] as const;
 
 export const isSkin = (file: string) =>
-  file.endsWith("/style/skins/broadsheet/index.ts");
+  /\/style\/skins\/[^/]+\/index\.ts$/u.test(file);
 
 export const locate = (file: string) =>
-  `components/${file.replace("/style/skins/broadsheet/index.ts", "")}`;
+  `components/${file.replace(/\/style\/skins\/[^/]+\/index\.ts$/u, "")}`;
 
-export const FOLDERS = readdirSync("src/components", {
-  encoding: "utf8",
-  recursive: true,
-})
-  .filter(isSkin)
-  .map(locate);
+export const FOLDERS = new Set(
+  readdirSync("src/components", { encoding: "utf8", recursive: true })
+    .filter(isSkin)
+    .map(locate),
+);
 
-export const countRules = (element: HTMLStyleElement) =>
-  element.sheet?.cssRules.length ?? 0;
+export const readSheets = (elements: HTMLStyleElement[]) =>
+  elements.map((element) => ({
+    content: element.textContent,
+    hasRules: Boolean(element.sheet?.cssRules.length),
+    skin: element.dataset.skin,
+  }));
 
 export const verifySheets = async (page: Page, skin: string) => {
-  for (const folder of FOLDERS) {
-    const element = page.locator(`[class~="${folder}"]`).first();
+  const mounted = await page
+    .locator("[class]")
+    .evaluateAll((elements) => [
+      ...new Set(elements.flatMap((element) => Array.from(element.classList))),
+    ]);
 
-    if (!(await element.count())) continue;
+  for (const folder of mounted) {
+    if (!FOLDERS.has(folder)) continue;
 
     const available = existsSync(`src/${folder}/style/skins/${skin}/index.ts`);
     const selected = available ? skin : "default";
+
+    if (!existsSync(`src/${folder}/style/skins/${selected}/index.ts`)) continue;
 
     const sheets = page.locator(
       `head style[data-component="${folder}"][data-skin][media="all"]`,
     );
 
-    await expect(sheets).toHaveCount(1);
-    await expect(sheets).toHaveAttribute("data-skin", selected);
+    const escaped = folder
+      .replaceAll("/", String.raw`\/`)
+      .replaceAll(":", String.raw`\:`);
 
-    if (available) {
-      const content = await sheets.textContent();
+    const expected = available
+      ? {
+          content: expect.stringContaining(escaped),
+          hasRules: true,
+          skin: selected,
+        }
+      : { skin: selected };
 
-      expect(content).not.toBe("");
-      expect(content).toContain(
-        folder.replaceAll("/", String.raw`\/`).replaceAll(":", String.raw`\:`),
-      );
-      expect(await sheets.evaluate(countRules)).toBeGreaterThan(0);
-    }
+    await expect
+      .poll(() => sheets.evaluateAll(readSheets), { message: folder })
+      .toEqual([expect.objectContaining(expected)]);
   }
 };
 
@@ -175,12 +188,6 @@ test(
 
 export const recordError = (errors: string[], error: Error) =>
   errors.push(error.message);
-
-export const PARTS = [
-  CHOICES.slice(0, 3),
-  CHOICES.slice(3, 6),
-  CHOICES.slice(6),
-];
 
 export const checkChoices = async (
   page: Page,
@@ -425,7 +432,10 @@ export const checkPrepaint = async (
       "oklch(0.165 0.018 232)",
     );
   } else {
-    await expect(document).toHaveCSS("background-color", "rgb(25, 23, 20)");
+    await expect(document).toHaveCSS(
+      "background-color",
+      skin === "saas" ? "rgb(11, 15, 23)" : "rgb(25, 23, 20)",
+    );
   }
 
   await page.unroute("**/*.js");
@@ -437,6 +447,14 @@ export const checkPrepaint = async (
   await expect(document).toHaveCSS("color-scheme", "light");
 
   if (skin === "default") await expect(document).toHaveCSS("--root-hue", "62");
+
+  if (skin === "saas") {
+    await page.route("**/*.js", (route) => route.abort());
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(root).toHaveCount(0);
+    await expect(document).toHaveCSS("color-scheme", "light");
+    await expect(document).toHaveCSS("background-color", "rgb(248, 250, 252)");
+  }
 };
 
 export const seedLegacySkin = () => {
@@ -478,3 +496,78 @@ for (const skin of SKINS)
   test(`the ${skin} skin contains every page and both dialogs at 390 pixels`, async ({
     page,
   }) => checkSkinWidth(page, skin));
+
+test("SaaS switches modes and adapts the shell without browser errors", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+
+  page.on("pageerror", recordError.bind(undefined, errors));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
+  await page.setViewportSize({ height: 900, width: 1280 });
+  await page.goto("/report");
+
+  const header = page.getByRole("banner");
+  const navigation = header.getByRole("navigation");
+  const main = page.getByRole("main");
+
+  for (const mode of MODES) {
+    await choose(page, "en-US", "saas", mode);
+    await page.keyboard.press("Escape");
+    await expect(main).toHaveCSS("color-scheme", mode);
+    await expect(header).toHaveCSS("width", "232px");
+    await expect(header).toHaveCSS("position", "sticky");
+    await expect(navigation).toHaveCSS("display", "grid");
+    await checkWidth(page);
+  }
+
+  await openAccount(page);
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await verifySheets(page, "saas");
+  await page.keyboard.press("Escape");
+
+  for (const name of ["Command palette", "Feature flags", "Network lab"]) {
+    await page.getByRole("button", { exact: true, name }).click();
+
+    const tool = page.getByRole(
+      name === "Network lab" ? "complementary" : "dialog",
+      { exact: true, name },
+    );
+
+    await expect(tool).toBeVisible();
+    await verifySheets(page, "saas");
+    await tool.getByRole("button", { name: /^Close/ }).click();
+    await expect(tool).toBeHidden();
+  }
+
+  for (const width of [1023, 390, 320]) {
+    await page.setViewportSize({ height: 844, width });
+    await expect(navigation).toHaveCSS("position", "fixed");
+    await checkWidth(page);
+  }
+
+  await choose(page, "pt-BR", "saas", "light");
+  await expect(main).toHaveCSS("color-scheme", "light");
+  await checkWidth(page);
+  expect(errors).toEqual([]);
+});
+
+test("SaaS styles a toast from a refused stock write", async ({ page }) => {
+  await mockProducts(page, Promise.resolve(), true);
+  await page.goto("/products?q=lamp");
+  await choose(page, "en-US", "saas", "dark");
+  await page.keyboard.press("Escape");
+
+  const row = page.getByRole("listitem").filter({ hasText: "Lamp A" });
+  await row.getByRole("button", { name: "Add one to stock" }).click();
+
+  const toast = page.getByRole("alert").filter({
+    hasText: "The stock count was not saved. Try again.",
+  });
+
+  await expect(toast).toBeVisible();
+  await expect(toast.locator("..")).toHaveCSS("border-radius", "12px");
+});

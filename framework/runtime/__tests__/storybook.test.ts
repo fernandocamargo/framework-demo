@@ -238,7 +238,7 @@ export async function verifySettings() {
   const dispatch = vi.spyOn(store, "dispatch");
 
   try {
-    for (const skin of ["default", "broadsheet"]) {
+    for (const skin of ["default", "saas", "broadsheet"]) {
       await synchronize({ globals: { locale: "pt-BR", mode: "dark", skin } });
       expect(store.getState()["settings/i18n/locale"]).toBe("pt-BR");
       expect(store.getState()["settings/style/mode"]).toBe("dark");

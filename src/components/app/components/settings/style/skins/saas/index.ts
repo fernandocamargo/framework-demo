@@ -1,0 +1,63 @@
+import { css } from "framework";
+
+export default () => css`
+  & {
+    min-inline-size: 0;
+  }
+  > button {
+    anchor-name: --preferences;
+  }
+  [popover] {
+    inset: auto auto calc(var(--footer) + var(--popover-gap))
+      calc(var(--rail) + var(--gutter));
+    inline-size: min(22rem, calc(100vw - 24px));
+    padding: var(--space-4);
+  }
+  [popover] > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-block-end: var(--space-4);
+  }
+  [popover] > header > h2 {
+    font-size: var(--type-panel);
+  }
+  [popover] > header > button {
+    inline-size: var(--control);
+    padding: 0;
+    font-size: 0;
+    > span[aria-hidden="true"] {
+      font-size: 20px;
+    }
+  }
+  fieldset {
+    padding: 0;
+    + fieldset {
+      margin-block-start: var(--space-3);
+    }
+  }
+  legend {
+    margin-block-end: var(--space-1);
+  }
+  menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    list-style: none;
+  }
+  @media (width < 64rem) {
+    [popover] {
+      inset: auto 0 var(--tools-bottom);
+      inline-size: min(30rem, calc(100% - 20px));
+      max-inline-size: none;
+      max-block-size: calc(100dvh - var(--tools-bottom) - 12px);
+      margin-inline: auto;
+    }
+  }
+`;
