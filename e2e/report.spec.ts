@@ -59,7 +59,7 @@ test(
   checkLocalRates,
 );
 
-export const checkHeader = async (page: Page, skin: string) => {
+export const checkHeader = async (page: Page, mode: "dark" | "light") => {
   const held: Route[] = [];
 
   await page.route(
@@ -69,7 +69,7 @@ export const checkHeader = async (page: Page, skin: string) => {
     hold.bind(undefined, held),
   );
   await page.goto("/report");
-  await choose(page, "en-US", skin);
+  await choose(page, "en-US", "default", mode);
   await page.keyboard.press("Escape");
   await expect(
     page.getByRole("dialog", { name: /^Preferences:/ }),
@@ -136,7 +136,7 @@ export const checkHeader = async (page: Page, skin: string) => {
 
 test("the static Report header paints while both data reads wait", async ({
   page,
-}) => checkHeader(page, "default"));
+}) => checkHeader(page, "light"));
 
 test("the dark Report header keeps its text and result in place when data arrives", async ({
   page,

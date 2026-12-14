@@ -49,7 +49,6 @@ export default () => css`
   &.react-aria-ModalOverlay {
     background: rgb(28 26 23 / 50%);
     backdrop-filter: grayscale(1);
-    color-scheme: light;
   }
   > .react-aria-Modal {
     background: var(--surface);

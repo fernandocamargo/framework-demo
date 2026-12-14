@@ -29,7 +29,6 @@ export default () => css`
     border-block-end: 0;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

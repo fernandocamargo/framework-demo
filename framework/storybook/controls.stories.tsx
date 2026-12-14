@@ -19,6 +19,10 @@ export const verify: NonNullable<StoryObj["play"]> = async ({
 }) => {
   await ready({ canvasElement });
   const page = within(canvasElement);
+  const stage = canvasElement.querySelector('[class~="components/root"]');
+
+  await expect(stage).toHaveAttribute("data-mode", "dark");
+  await expect(stage).toHaveStyle({ colorScheme: "dark" });
   await expect(await page.findByText("321")).toHaveAttribute("value", "321");
   await expect(page.queryByText("240")).not.toBeInTheDocument();
 };
@@ -33,6 +37,7 @@ export default {
 export const Edit = {
   ...figure.typical,
   args: { ...figure.typical.args, text: "321", value: 321 },
+  globals: { mode: "dark", skin: "broadsheet" },
   name: "Args change the figure text and data value",
   play: verify,
   tags: ["!dev", "variant"],

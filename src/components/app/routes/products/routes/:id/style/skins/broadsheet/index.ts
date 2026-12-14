@@ -19,7 +19,6 @@ export default () => css`
     background: var(--surface-2);
   }
   > .react-aria-Modal {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

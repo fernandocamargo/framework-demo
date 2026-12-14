@@ -2,7 +2,6 @@ import { css } from "framework";
 
 export default () => css`
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
@@ -12,6 +11,6 @@ export default () => css`
   img {
     border-radius: 0;
     filter: grayscale(1) contrast(1.2);
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--image-blend);
   }
 `;

@@ -9,8 +9,15 @@ export const select = ({
         locale: { options: locales, set: setLocale },
       },
       style: {
+        mode: { options: modes, set: setMode },
         skin: { options: skins, set: setSkin },
       },
     },
   },
-}) => choose.bind(undefined, kind, label, locales, setLocale, skins, setSkin);
+}) => {
+  if (kind === "locale") return choose(label, locales, setLocale);
+
+  if (kind === "mode") return choose(label, modes, setMode);
+
+  return choose(label, skins, setSkin);
+};

@@ -27,7 +27,7 @@ export const saveSettings = () => {
     JSON.stringify({
       _persist: JSON.stringify({ rehydrated: true, version: 1 }),
       "settings/i18n/locale": JSON.stringify("pt-BR"),
-      "settings/style/skin": JSON.stringify("dark"),
+      "settings/style/mode": JSON.stringify("dark"),
     }),
   );
 };

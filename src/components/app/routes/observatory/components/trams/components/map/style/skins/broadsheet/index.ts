@@ -14,7 +14,6 @@ export default () => css`
     block-size: auto;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
@@ -27,6 +26,6 @@ export default () => css`
   }
   img {
     filter: grayscale(1) contrast(1.15);
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--image-blend);
   }
 `;

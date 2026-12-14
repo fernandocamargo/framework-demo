@@ -110,7 +110,7 @@ export async function verifyClosed() {
   await waitFor(verifyRegistered);
   await openPreferences();
   onRender.mockClear();
-  fireEvent.click(screen.getByRole("button", { name: "dark" }));
+  fireEvent.click(screen.getByRole("button", { name: "broadsheet" }));
   expect(onRender).not.toHaveBeenCalled();
   expect(screen.queryByRole("complementary")).toBeNull();
 }
@@ -127,6 +127,7 @@ export async function verifyAppearance() {
   await openPreferences();
   fireEvent.click(await screen.findByRole("button", { name: "pt-BR" }));
   fireEvent.click(screen.getByRole("button", { name: "broadsheet" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Escuro" }));
   await act(
     open.bind(
       undefined,
@@ -135,7 +136,7 @@ export async function verifyAppearance() {
   );
   await screen.findByRole("complementary", { name: "Tour guiado" });
   fireEvent.click(screen.getByRole("button", { name: "en-US" }));
-  fireEvent.click(screen.getByRole("button", { name: "dark" }));
+  fireEvent.click(screen.getByRole("button", { name: "default" }));
   fireEvent.click(
     await screen.findByRole("button", { name: "Close the tour" }),
   );
@@ -144,6 +145,11 @@ export async function verifyAppearance() {
     screen
       .getByRole("button", { name: "broadsheet" })
       .getAttribute("aria-pressed"),
+  ).toBe("true");
+  expect(
+    (await screen.findByRole("button", { name: "Escuro" })).getAttribute(
+      "aria-pressed",
+    ),
   ).toBe("true");
   expect(screen.queryByRole("complementary")).toBeNull();
 }

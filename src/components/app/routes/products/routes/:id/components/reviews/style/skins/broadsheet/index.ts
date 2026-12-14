@@ -17,7 +17,6 @@ export default () => css`
     color: var(--muted);
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
@@ -54,12 +53,12 @@ export default () => css`
     inline-size: 5rem;
     block-size: 1rem;
     border: 0;
-    background: #c9c0ae;
+    background: var(--rating-track);
     mask: var(--glyph-star) 0 0 / 1rem 1rem repeat-x;
     -webkit-mask: var(--glyph-star) 0 0 / 1rem 1rem repeat-x;
     &::-webkit-meter-bar {
       border: 0;
-      background: #c9c0ae;
+      background: var(--rating-track);
     }
     &::-webkit-meter-optimum-value,
     &::-webkit-meter-suboptimum-value,

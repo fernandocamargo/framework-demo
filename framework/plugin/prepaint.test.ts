@@ -5,8 +5,11 @@ import vm from "node:vm";
 
 import {
   buildPrepaintScript,
+  completeModes,
   extractPrepaint,
   injectPrepaint,
+  parseSkinCanvas,
+  resolveSkinCanvas,
 } from "./prepaint.ts";
 
 export const runPrepaint = (
@@ -51,17 +54,20 @@ export const verifyExtraction = () => {
   assert.equal(config.b, "/framework-demo");
   assert.equal(config.d, "default");
   assert.equal(config.k, "persist:stockroom-session");
+  assert.equal(config.m, "light");
   assert.equal(config.s.default?.c, "light");
   assert.equal(config.s.default?.h, "92");
   assert.equal(config.s.default?.r?.["/observatory"], "232");
   assert.equal(config.s.default?.r?.["/orders"], "304");
   assert.equal(config.s.default?.r?.["/report"], "62");
   assert.equal(config.s.default?.r?.["/stock"], "158");
-  assert.equal(config.s.dark?.c, "dark");
-  assert.equal(config.s.dark?.h, "92");
-  assert.equal(config.s.dark?.r?.["/observatory"], "232");
+  assert.deepEqual(Object.keys(config.s).sort(), ["broadsheet", "default"]);
+  assert.equal(config.s.default?.m?.dark?.c, "dark");
+  assert.equal(config.s.default?.m?.dark?.h, "92");
+  assert.equal(config.s.default?.m?.dark?.r?.["/observatory"], "232");
   assert.equal(config.s.broadsheet?.bg, "#f1ebdf");
   assert.equal(config.s.broadsheet?.c, "light");
+  assert.equal(config.s.broadsheet?.m?.dark?.bg, "#191714");
 };
 
 export const verifyExecution = () => {
@@ -83,7 +89,7 @@ export const verifyExecution = () => {
   const observatoryDark = runPrepaint(script, {
     pathname: "/framework-demo/observatory/",
     stored: JSON.stringify({
-      "settings/style/skin": JSON.stringify("dark"),
+      "settings/style/mode": JSON.stringify("dark"),
     }),
   });
 
@@ -111,6 +117,84 @@ export const verifyExecution = () => {
 
   assert.match(broadsheet?.textContent ?? "", /background:#f1ebdf/);
   assert.doesNotMatch(broadsheet?.textContent ?? "", /--root-hue:/);
+
+  const broadsheetDark = runPrepaint(script, {
+    pathname: "/framework-demo/observatory",
+    stored: JSON.stringify({
+      "settings/style/mode": JSON.stringify("dark"),
+      "settings/style/skin": JSON.stringify("broadsheet"),
+    }),
+  });
+
+  assert.equal(
+    broadsheetDark?.textContent,
+    "@layer reset{:root{color-scheme:dark;background:#191714}}",
+  );
+
+  const unknownMode = runPrepaint(script, {
+    pathname: "/",
+    stored: JSON.stringify({
+      "settings/style/mode": JSON.stringify("constructor"),
+      "settings/style/skin": JSON.stringify("broadsheet"),
+    }),
+  });
+
+  assert.equal(unknownMode?.textContent, broadsheet?.textContent);
+
+  const malformedSkin = runPrepaint(script, {
+    pathname: "/framework-demo/observatory",
+    stored: JSON.stringify({
+      "settings/style/mode": JSON.stringify("dark"),
+      "settings/style/skin": "{not valid json",
+    }),
+  });
+
+  assert.equal(malformedSkin?.textContent, observatoryDark?.textContent);
+};
+
+export const verifyNamedModes = () => {
+  const skins = new Map([
+    [
+      "paper",
+      parseSkinCanvas(`
+      :root:has(&) { --root-hue: 12; color-scheme: light; }
+      :root:has(& a[href$="/report"]) { --root-hue: 62; }
+      :root:has(&[data-mode="evening"]) { color-scheme: dark; }
+      :root:has(&[data-mode="evening"] a[href$="/report/weekly"]) { --root-hue: 233; }
+    `),
+    ],
+    [
+      "linen",
+      parseSkinCanvas(`
+      import base from "@/components/root/style/skins/paper";
+      :root:has(&) { background: white; }
+      :root:has(&[data-mode="evening"]) { background: black; }
+    `),
+    ],
+  ]);
+
+  const canvas = resolveSkinCanvas("linen", skins);
+
+  assert.deepEqual(canvas, {
+    bg: "white",
+    c: "light",
+    h: "12",
+    m: { evening: { bg: "black", c: "dark", r: { "/report/weekly": "233" } } },
+    r: { "/report": "62" },
+  });
+
+  const script = buildPrepaintScript({
+    b: "",
+    d: "linen",
+    k: "persist:example",
+    m: "evening",
+    s: { linen: completeModes(canvas) },
+  });
+
+  assert.equal(
+    runPrepaint(script, { pathname: "/report/weekly/totals" })?.textContent,
+    "@layer reset{:root{--root-hue:233;color-scheme:dark;background:black}}",
+  );
 };
 
 export const verifyInjection = () => {
@@ -132,13 +216,18 @@ export const verifyInjection = () => {
 };
 
 await test(
-  "prepaint extracts route hues and inherited dark canvas rules from root skins",
+  "prepaint extracts route hues and mode canvas rules from both root skins",
   verifyExtraction,
 );
 
 await test(
-  "generated prepaint script writes a layered reset rule matching route and stored skin",
+  "prepaint writes a layered reset rule matching route, stored skin, and stored mode",
   verifyExecution,
+);
+
+await test(
+  "prepaint supports custom skin and mode names and mode-specific route hues",
+  verifyNamedModes,
 );
 
 await test(

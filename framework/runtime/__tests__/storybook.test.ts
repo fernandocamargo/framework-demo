@@ -238,20 +238,23 @@ export async function verifySettings() {
   const dispatch = vi.spyOn(store, "dispatch");
 
   try {
-    for (const skin of ["default", "dark", "broadsheet"]) {
-      await synchronize({ globals: { locale: "pt-BR", skin } });
+    for (const skin of ["default", "broadsheet"]) {
+      await synchronize({ globals: { locale: "pt-BR", mode: "dark", skin } });
       expect(store.getState()["settings/i18n/locale"]).toBe("pt-BR");
+      expect(store.getState()["settings/style/mode"]).toBe("dark");
       expect(store.getState()["settings/style/skin"]).toBe(skin);
     }
 
-    await synchronize({ globals: { locale: "en-US" } });
+    await synchronize({ globals: { locale: "en-US", mode: "light" } });
     expect(store.getState()["settings/i18n/locale"]).toBe("en-US");
     expect(store.getState()["settings/style/skin"]).toBe("broadsheet");
-    await synchronize({ globals: { skin: "dark" } });
+    expect(store.getState()["settings/style/mode"]).toBe("light");
+    await synchronize({ globals: { skin: "default" } });
     expect(store.getState()["settings/i18n/locale"]).toBe("en-US");
-    expect(store.getState()["settings/style/skin"]).toBe("dark");
+    expect(store.getState()["settings/style/skin"]).toBe("default");
+    expect(store.getState()["settings/style/mode"]).toBe("light");
     dispatch.mockClear();
-    await synchronize({ globals: { locale: "", skin: 12 } });
+    await synchronize({ globals: { locale: "", mode: null, skin: 12 } });
     expect(dispatch).not.toHaveBeenCalled();
   } finally {
     dispatch.mockRestore();

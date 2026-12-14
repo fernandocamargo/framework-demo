@@ -750,7 +750,7 @@ export const selectionLayers = {
       return <p>{i18n.title}:{locale}</p>;
     };
   `,
-  "style/skins/dark.ts": 'export default () => "color: white;";',
+  "style/skins/broadsheet.ts": 'export default () => "color: white;";',
   "style/skins/default.ts": 'export default () => "color: black;";',
 };
 
@@ -792,7 +792,7 @@ test("a new pair of cached messages and skin never invokes the folder placeholde
     await act(async () => shown.rerender(showSelection(Folder, "pt-BR")));
     await settle();
     await act(async () => shown.rerender(showSelection(Folder, "en-US")));
-    await act(async () => selectSkin("dark"));
+    await act(async () => selectSkin("broadsheet"));
     await settle();
     const paragraph = shown.getByText("English:en-US");
     wait.mockClear();
@@ -823,7 +823,7 @@ test("a skin-only switch leaves the compiled render uncalled", async () => {
   try {
     await settle();
     observe.mockClear();
-    await act(async () => selectSkin("dark"));
+    await act(async () => selectSkin("broadsheet"));
     await settle();
 
     expect(observe).not.toHaveBeenCalled();
@@ -913,7 +913,7 @@ export const retryLayers = {
     "export default ({ error, resetErrorBoundary }) => <button onClick={resetErrorBoundary}>{error.message}</button>;",
   "placeholder.tsx": "export default () => <span>Loading</span>;",
   "render.tsx": "export default ({ routes: { data } }) => <p>{data}</p>;",
-  "style/skins/dark.ts": 'export default () => "color: white;";',
+  "style/skins/broadsheet.ts": 'export default () => "color: white;";',
   "style/skins/default.ts": 'export default () => "color: black;";',
 };
 
@@ -1818,7 +1818,7 @@ export const hiddenLayers = {
     '{"components/compiled-hidden-messages/components/child/title":"Filho"}',
   "components/child/render.tsx":
     "export default () => <span>Hidden child</span>;",
-  "components/child/style/skins/dark.ts":
+  "components/child/style/skins/broadsheet.ts":
     'export default () => "color: white;";',
   "components/child/style/skins/default.ts":
     'export default () => "color: black;";',
@@ -1871,7 +1871,7 @@ export async function verifyHidden(selection: "messages" | "skin") {
     commit.mockClear();
     await act(
       selection === "skin"
-        ? selectSkin.bind(undefined, "dark")
+        ? selectSkin.bind(undefined, "broadsheet")
         : restore.bind(undefined, "pt-BR"),
     );
     await settle();

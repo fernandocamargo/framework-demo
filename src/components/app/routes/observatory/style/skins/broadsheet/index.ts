@@ -11,7 +11,6 @@ export default () => css`
     letter-spacing: -0.6px;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

@@ -154,6 +154,6 @@ test(
 );
 
 test(
-  "the dialogs use Brazilian Portuguese messages and the dark skin",
+  "the dialogs use Brazilian Portuguese messages and dark mode",
   checkMessages,
 );

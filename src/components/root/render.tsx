@@ -9,11 +9,12 @@ export default ({
   session: {
     settings: {
       i18n: { locale },
+      style: { mode },
     },
   },
 }) => (
   <I18nProvider locale={locale}>
-    <div className={className}>
+    <div className={className} data-mode={mode}>
       <App />
       <Toasts />
     </div>

@@ -1119,16 +1119,18 @@ export const verifyRootSession = async (context: TestContext) => {
       assert.equal(before, "en-US");
       assert.equal(after, "pt-BR");
       assert.equal(store.getState()["settings/i18n/locale"], "pt-BR");
-      assert.equal(store.getState()["settings/style/skin"], "dark");
-      await synchronize({ globals: { locale: "en-US", skin: "default" } });
+      assert.equal(store.getState()["settings/style/skin"], "broadsheet");
+      await synchronize({ globals: { locale: "en-US", mode: "dark", skin: "default" } });
+      assert.equal(store.getState()["settings/style/mode"], "dark");
       assert.equal(store.getState()["settings/i18n/locale"], "en-US");
       assert.equal(store.getState()["settings/style/skin"], "default");
-      await synchronize({ globals: { locale: "pt-BR", skin: "dark" } });
+      await synchronize({ globals: { locale: "pt-BR", skin: "broadsheet" } });
+      assert.equal(store.getState()["settings/style/mode"], "dark");
       assert.equal(store.getState()["settings/i18n/locale"], "pt-BR");
-      assert.equal(store.getState()["settings/style/skin"], "dark");
+      assert.equal(store.getState()["settings/style/skin"], "broadsheet");
       await synchronize({ globals: { locale: "", skin: null } });
       assert.equal(store.getState()["settings/i18n/locale"], "pt-BR");
-      assert.equal(store.getState()["settings/style/skin"], "dark");
+      assert.equal(store.getState()["settings/style/skin"], "broadsheet");
       const reducer = combineSlices(locale, skin);
       configure(reducer);
       store.dispatch(locale.actions.set("pt-BR"));
@@ -1138,7 +1140,7 @@ export const verifyRootSession = async (context: TestContext) => {
       assert.equal(store.getState()["settings/i18n/locale"], "pt-BR");
       store.dispatch(updated.actions.set("nl-NL"));
       assert.equal(store.getState()["settings/i18n/locale"], "UPDATED:nl-NL");
-      assert.equal(store.getState()["settings/style/skin"], "dark");
+      assert.equal(store.getState()["settings/style/skin"], "broadsheet");
       const added = createSlice({ initialState: 3, name: "new/value", reducers: {} });
       accept(undefined);
       accept({ reducer: 42 });
@@ -1155,8 +1157,8 @@ export const verifyRootSession = async (context: TestContext) => {
       import { frameworkSlice as settings } from "./store/slices/settings/reducers";
       export const before = store.getState()["settings/i18n/locale"];
       assert.equal(before, "en-US");
-      store.dispatch(settings.actions.set({ i18n: { locale: "de-DE" }, style: { skin: "dark" } }));
-      assert.equal(store.getState()["settings/style/skin"], "dark");
+      store.dispatch(settings.actions.set({ i18n: { locale: "de-DE" }, style: { mode: "light", skin: "broadsheet" } }));
+      assert.equal(store.getState()["settings/style/skin"], "broadsheet");
       store.dispatch(locale.actions.set("pt-BR"));
       export const after = store.getState()["settings/i18n/locale"];
       assert.equal(after, "pt-BR");
@@ -1169,6 +1171,10 @@ export const verifyRootSession = async (context: TestContext) => {
       'export const derive = () => "derived value";',
     "store/slices/settings/reducers.ts":
       "export const set = () => (current) => (next) => next;",
+    "store/slices/settings/style/mode/index.ts":
+      'export default () => "light";',
+    "store/slices/settings/style/mode/options.ts":
+      'export default ["light", "dark"] as const;',
   });
 
   renameSync(path.join(cwd, "src"), path.join(cwd, "application"));

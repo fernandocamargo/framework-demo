@@ -30,7 +30,6 @@ export default () => css`
     outline-offset: -2px;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

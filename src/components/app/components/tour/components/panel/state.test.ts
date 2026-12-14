@@ -15,7 +15,7 @@ export const apply = (payload: Partial<Settings>) => ({
 });
 
 export const create = (
-  before: Appearance = { locale: "en-US", skin: "dark" },
+  before: Appearance = { locale: "en-US", skin: "default" },
 ) => {
   const navigate =
     vi.fn<(target: number | To, options?: NavigateOptions) => void>();
@@ -119,7 +119,7 @@ export async function verifyWalk() {
     expect(navigate).toHaveBeenLastCalledWith("/products", {
       preventScrollReset: true,
     });
-    expect(setSkin).toHaveBeenCalledWith("dark");
+    expect(setSkin).toHaveBeenCalledWith("default");
     expect(setLocale).toHaveBeenLastCalledWith("en-US");
     expect(actor.getSnapshot().context).toHaveProperty("before", null);
   } finally {
@@ -173,7 +173,7 @@ export function verifyLeaving(step: (typeof STEPS)[number]) {
       preventScrollReset: true,
     });
     expect(setLocale).toHaveBeenLastCalledWith("en-US");
-    expect(setSkin).toHaveBeenCalledWith("dark");
+    expect(setSkin).toHaveBeenCalledWith("default");
   } finally {
     actor.stop();
   }
@@ -266,7 +266,7 @@ export function verifyAppearance(before: Appearance) {
 }
 
 test.each<Appearance>([
-  { locale: "en-US", skin: "dark" },
+  { locale: "en-US", skin: "default" },
   { locale: "pt-BR", skin: "broadsheet" },
 ])(
   "the tour restores appearance supplied by its layer props: %j",

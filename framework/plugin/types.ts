@@ -411,7 +411,11 @@ export type PrepaintCanvas = {
   r?: Record<string, string>;
 };
 
-export type RawSkinCanvas = PrepaintCanvas & {
+export type PrepaintSkin = PrepaintCanvas & {
+  m?: Record<string, PrepaintCanvas>;
+};
+
+export type RawSkinCanvas = PrepaintSkin & {
   base?: string;
 };
 
@@ -419,5 +423,6 @@ export type PrepaintConfig = {
   b: string;
   d: string;
   k: string;
-  s: Record<string, PrepaintCanvas>;
+  m?: string;
+  s: Record<string, PrepaintSkin>;
 };
