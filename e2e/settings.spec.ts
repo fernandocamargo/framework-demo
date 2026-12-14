@@ -379,6 +379,14 @@ export const checkMobile = async ({ page }: { page: Page }) => {
   await expect(footer).toBeHidden();
 };
 
+export const visibleImagesLoaded = () =>
+  Array.from(document.images).every(
+    (image) =>
+      image.loading === "lazy" ||
+      image.getClientRects().length === 0 ||
+      image.complete,
+  );
+
 export const checkSkinWidth = async (
   page: Page,
   skin: (typeof SKINS)[number],
@@ -396,16 +404,12 @@ export const checkSkinWidth = async (
   await page.setViewportSize({ height: 844, width });
   await page.goto("/report");
   await choose(page, "en-US", skin);
-  await page.waitForFunction(() =>
-    Array.from(document.images).every((image) => image.complete),
-  );
+  await page.waitForFunction(visibleImagesLoaded);
 
   for (const route of ROUTES) {
     await page.goto(route.path);
     await page.evaluate("window.__framework.idle()");
-    await page.waitForFunction(() =>
-      Array.from(document.images).every((image) => image.complete),
-    );
+    await page.waitForFunction(visibleImagesLoaded);
     await checkWidth(page);
 
     if (route.path === "/products" || route.path === "/orders") {
@@ -417,9 +421,7 @@ export const checkSkinWidth = async (
         .click();
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.evaluate("window.__framework.idle()");
-      await page.waitForFunction(() =>
-        Array.from(document.images).every((image) => image.complete),
-      );
+      await page.waitForFunction(visibleImagesLoaded);
       await checkWidth(page);
       await page.keyboard.press("Escape");
     }
