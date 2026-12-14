@@ -1,0 +1,245 @@
+src/components/app/components/settings/components/choice/render.tsx
+  s_8d35d908f9787a::t_9af74c9ea7707a 1-6,8,16
+  s_8d35d908f9787a::t_290f2a499c32eb 7
+src/components/app/components/settings/components/choice/types.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 2
+src/components/app/components/settings/i18n.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 4
+perf/visits.mjs
+  s_8d35d908f9787a::t_0142fdfc875f3d 1,12-13,15,17,21-22,24,30
+  s_8d35d908f9787a::t_e36fd5bd6e7680 16,20,23
+src/components/root/style/skins/default/index.ts
+  s_8d35d908f9787a::t_9f584607c1d54f 132-151,190-193
+src/store/slices/settings/style/mode/options.ts
+  s_8d35d908f9787a::t_9f584607c1d54f 1
+src/store/slices/settings/style/mode/index.ts
+  s_8d35d908f9787a::t_9f584607c1d54f 1-3
+framework/storybook/config/constants.ts
+  s_8d35d908f9787a::t_666af0b6126d58 8-14
+e2e/fixtures/stock.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 30
+src/components/app/components/settings/components/choice/i18n.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 1-4
+framework/readme.md
+  s_8d35d908f9787a::t_73bf3e15897306 63,72,470
+  s_173baeab599ede::t_5494122334791b 615
+src/components/app/components/settings/i18n/pt-br.json
+  s_8d35d908f9787a::t_9af74c9ea7707a 3
+src/components/app/components/settings/render.tsx
+  s_8d35d908f9787a::t_9af74c9ea7707a 5-10,12,20-21,61-64
+  s_8d35d908f9787a::t_feccdc676d0896 11,65-66
+perf/stock.mjs
+  s_8d35d908f9787a::t_0142fdfc875f3d 11,17,20,31-36,39,58,63
+  s_8d35d908f9787a::t_568a4c51e50e6c 42,47,68-71
+framework/runtime/__tests__/storybook.test.ts
+  s_8d35d908f9787a::t_666af0b6126d58 242,244,248,251-252,254-255,257
+  s_173baeab599ede::t_9f98bea0b06f71 241
+perf/readme.md
+  s_8d35d908f9787a::t_73bf3e15897306 17
+framework/plugin/prepaint.test.ts
+  s_8d35d908f9787a::t_9cec067a4a5772 11-12,57,69-71,74,100,128-171,174,176-179,182,184-198,200-205,227,236-237,239
+  s_8d35d908f9787a::t_bf9987fe594405 232
+  s_8d35d908f9787a::t_217f03b732a28d 8,172-173,175,180-181,199,238,240
+  s_173baeab599ede::t_720924e3f10eff 64-68,75-78
+e2e/fixtures/settings.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 36-38,40-41,50,52,54-60
+  s_8d35d908f9787a::t_d06d2bc32591fe 51
+  s_173baeab599ede::t_1b1c8bdc2c3222 4,39
+src/components/app/components/tour/tour.test.tsx
+  s_8d35d908f9787a::t_4367708068caf8 130,150-152
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 149,153
+  s_8d35d908f9787a::t_9af74c9ea7707a 113,139
+e2e/orders.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 123,307,354
+e2e/report.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 62,72,139
+perf/cycles.mjs
+  s_8d35d908f9787a::t_0142fdfc875f3d 47,61-62,69
+src/components/app/components/settings/components/choice/helpers.test.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 2,9,18,20,24
+  s_8d35d908f9787a::t_5e0e75935cf124 12-17
+index.html
+  s_8d35d908f9787a::t_9cec067a4a5772 16-32
+framework/storybook/config/preview.tsx
+  s_8d35d908f9787a::t_666af0b6126d58 7,77-85,96
+src/components/app/components/settings/components/choice/handlers.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 12,17,19,21,23
+  s_8d35d908f9787a::t_641161a8a47ba4 18,20,22
+e2e/product-dialog.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 200
+src/components/root/render.tsx
+  s_8d35d908f9787a::t_9f584607c1d54f 12,17
+framework/plugin/prepaint.ts
+  s_8d35d908f9787a::t_921e06e5906033 131-132,134,136-137,139
+  s_8d35d908f9787a::t_bf9987fe594405 20,23
+  s_8d35d908f9787a::t_6b0495e80e3618 8-12,14,19,41-66,69,74-75,77-78,80-81,83-84,87,89-90,92-97,99-103,105-106,113,120-121,123-124,126,128-129,142-143,170,175,180-181,183-184,189
+  s_8d35d908f9787a::t_376645ce8b4f8c 13,104,182,197
+e2e/stock.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 64
+src/components/app/components/settings/components/choice/mocks.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 6
+src/components/root/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 69,108
+  s_8d35d908f9787a::t_9f584607c1d54f 101-107,109-129,131-137
+  s_8d35d908f9787a::t_2c3dec797a4ffa 35,130
+src/components/app/components/tour/components/panel/state.test.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 18,122,176,269
+src/components/app/components/settings/components/choice/helpers.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 3,5-11
+  s_8d35d908f9787a::t_e203bd67a4a55a 12
+e2e/shortcuts.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 157
+src/components/app/routes/products/routes/:id/components/reviews/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_9af74c9ea7707a 56,61
+e2e/tour.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 178,200,202
+design.md
+  s_8d35d908f9787a::t_73bf3e15897306 9-10,73-74,193
+src/store/slices/settings/style/mode/initial.ts
+  s_8d35d908f9787a::t_9f584607c1d54f 1-3
+framework/plugin/types.ts
+  s_8d35d908f9787a::t_6b0495e80e3618 414-418,426-427
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_8d35d908f9787a::t_666af0b6126d58 753,795,826,916,1821,1874
+e2e/failures.spec.ts
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 210,284
+e2e/settings.spec.ts
+  s_8d35d908f9787a::t_0142fdfc875f3d 382-383,385,410-413,415,417-418,420-421,423,425-431,433-434,439,441-444,447-449,490-491,493
+  s_8d35d908f9787a::t_9d4ff0e3dd24a2 12,22,25,29,35,37,162,204,206,244-245,247,282
+  s_8d35d908f9787a::t_73bf3e15897306 460-480,483-487
+  s_8d35d908f9787a::t_ed45883018e46c 36,246,384,432,481-482,492
+  s_173baeab599ede::t_f8b6de04c28a24 73
+  s_173baeab599ede::t_9595290de0ef77 39-40
+  s_173baeab599ede::t_4bdff4e1d22916 504,526,557-573
+  s_173baeab599ede::t_d7b4e8dc0748d8 17,100,435-436,453,520-521,527-551
+  s_173baeab599ede::t_cf778c66679562 70-72
+  s_173baeab599ede::t_bae7b3f4e71ad7 74
+  s_173baeab599ede::t_84e5ba2673de9a 97-99
+  s_173baeab599ede::t_ce3bfc0bcd586b 101-102
+  s_173baeab599ede::t_d3016279b0fe4e 437-438
+  s_173baeab599ede::t_f03a5df83908e9 450-452
+  s_173baeab599ede::t_1ca5517080f0bd 454-456
+  s_173baeab599ede::t_f5f298b76555fb 501-503
+  s_173baeab599ede::t_c7aa8f42d1d100 505-507,517-519
+  s_173baeab599ede::t_5d706079eba947 522-525
+  s_173baeab599ede::t_bff7ebc5ea7e98 552-556
+src/components/app/components/settings/components/choice/i18n/pt-br.json
+  s_8d35d908f9787a::t_9af74c9ea7707a 1-4
+src/components/app/components/flags/components/panel/style/skins/default/index.ts
+  s_8d35d908f9787a::t_9f584607c1d54f 1-7
+perf/stock.test.jsx
+  s_8d35d908f9787a::t_921e06e5906033 76,91
+  s_8d35d908f9787a::t_0142fdfc875f3d 37,44,58,77
+framework/storybook/session.ts
+  s_8d35d908f9787a::t_666af0b6126d58 7,16,18,24
+  s_8d35d908f9787a::t_7e056d6608e74b 25
+e2e/products.spec.ts
+  s_8d35d908f9787a::t_05f74b580b8b3b 236
+framework/plugin/bundle.test.ts
+  s_8d35d908f9787a::t_3b7e44a52ed194 1122-1124,1127-1128,1130,1133,1143,1160-1161,1174-1177
+framework/storybook/controls.stories.tsx
+  s_8d35d908f9787a::t_329bf9c9aca62d 22-25,40
+perf/evidence.test.mjs
+  s_8d35d908f9787a::t_ea97a1d03833df 192,196,206,209-216,221,229,237,245,252
+src/components/app/routes/observatory/components/seismic/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_d40d4ec9215cfc 41
+src/components/app/routes/observatory/components/trams/components/map/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_768185e9ce5818 29
+src/components/app/routes/orders/routes/:id/components/line/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_2aa47d39abbb8a 14
+src/components/app/routes/products/components/product-row/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_90992164901adc 115
+src/components/app/routes/products/routes/:id/components/detail/style/skins/broadsheet/index.ts
+  s_8d35d908f9787a::t_c1f52749d14494 84,146
+src/components/app/components/session/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-32
+src/components/app/components/settings/components/choice/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-28
+readme.md
+  s_173baeab599ede::t_18b49ebbdc5828 186
+src/components/app/components/flags/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-24
+src/components/app/components/table/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-46
+src/components/root/components/toasts/components/notification/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-30
+src/components/app/components/palette/components/list/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-44
+src/components/root/components/toasts/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-23
+src/components/app/style/skins/saas/index.ts
+  s_173baeab599ede::t_18b49ebbdc5828 1-239
+src/components/app/components/lab/components/panel/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-47
+src/components/app/components/palette/components/list/components/command/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-24
+src/components/app/components/session/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-83
+src/components/app/components/modal/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-85
+src/components/root/style/skins/saas/index.ts
+  s_173baeab599ede::t_f15e94026dade4 161-170
+  s_173baeab599ede::t_18b49ebbdc5828 1-160,171-390
+src/store/slices/settings/style/skin/options.ts
+  s_173baeab599ede::t_18b49ebbdc5828 1
+src/components/app/components/palette/style/skins/saas/index.ts
+  s_173baeab599ede::t_7327c0805afbf9 1-38
+src/components/app/components/settings/style/skins/saas/index.ts
+  s_173baeab599ede::t_eaa5a92f5b88b7 1-63
+src/components/app/routes/observatory/components/seismic/style/skins/saas/index.ts
+  s_173baeab599ede::t_0fbbf3bb01f8a3 1-30
+src/components/app/routes/observatory/components/trams/style/skins/saas/index.ts
+  s_173baeab599ede::t_35a3da7b44e5d4 1-33
+src/components/app/routes/observatory/style/skins/saas/index.ts
+  s_173baeab599ede::t_4353e11a53afdd 1-17
+src/components/app/routes/orders/components/ledger/style/skins/saas/index.ts
+  s_173baeab599ede::t_15199946481c0f 1-36
+src/components/app/routes/orders/style/skins/saas/index.ts
+  s_173baeab599ede::t_b44ad828734015 1-23
+src/components/app/routes/products/components/bulk-price-link/style/skins/saas/index.ts
+  s_173baeab599ede::t_0676becf2fd640 1-20
+src/components/app/routes/products/components/create-link/style/skins/saas/index.ts
+  s_173baeab599ede::t_3fbf0205ebff73 1-20
+src/components/app/routes/products/components/filters/style/skins/saas/index.ts
+  s_173baeab599ede::t_14559f14f8216e 1-33
+src/components/app/routes/products/components/product-row/style/skins/saas/index.ts
+  s_173baeab599ede::t_9542dbd4f061e5 1-127
+src/components/app/routes/products/components/results/style/skins/saas/index.ts
+  s_173baeab599ede::t_558a0e4bbc4647 1-23
+src/components/app/routes/products/style/skins/saas/index.ts
+  s_173baeab599ede::t_ce78b33c6209d0 1-39
+src/components/app/routes/report/components/rates/style/skins/saas/index.ts
+  s_173baeab599ede::t_4f5da5790f5746 1-80
+src/components/app/routes/report/components/trades/style/skins/saas/index.ts
+  s_173baeab599ede::t_ab02c700aed541 1-37
+src/components/app/routes/report/style/skins/saas/index.ts
+  s_173baeab599ede::t_f2e0c52b44bbc7 1-24
+src/components/app/routes/stock/components/figure/style/skins/saas/index.ts
+  s_173baeab599ede::t_62233656ac8f00 1-24
+src/components/app/routes/stock/style/skins/saas/index.ts
+  s_173baeab599ede::t_49eace707afb83 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f616560495327d765d39df81106d0360f3ab220",
+  "prompts": {},
+  "sessions": {
+    "s_173baeab599ede": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27408-efce-7140-8f71-a779a8c627bb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_8d35d908f9787a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273db-aed1-76c3-beda-8e428366892f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
