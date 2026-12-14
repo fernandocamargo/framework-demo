@@ -33,15 +33,16 @@ export const stageStyle = (
   return fullBleed ? undefined : ISOLATED_STAGE_STYLE;
 };
 
+export const modeOf = (value: string) =>
+  MODES.includes(value) ? value : MODES[0];
+
 export const inRoot: Decorator = (Story, context) =>
   context.parameters.isRoot || context.title === titleOf(ROOT_CLASS) ? (
     <Story />
   ) : (
     <div
       className={ROOT_CLASS}
-      data-mode={
-        MODES.includes(context.globals.mode) ? context.globals.mode : MODES[0]
-      }
+      data-mode={modeOf(String(context.globals.mode))}
       style={stageStyle(
         Boolean(context.parameters.fullBleed),
         context.viewMode,

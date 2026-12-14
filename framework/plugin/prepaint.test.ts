@@ -172,6 +172,7 @@ export const verifyNamedModes = () => {
     `),
     ],
   ]);
+
   const canvas = resolveSkinCanvas("linen", skins);
 
   assert.deepEqual(canvas, {

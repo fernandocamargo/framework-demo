@@ -45,9 +45,11 @@ export const choose = async (
 
   await language.getByRole("button", { exact: true, name: locale }).click();
   await appearance.getByRole("button", { exact: true, name: skin }).click();
+
   const colorMode = page.getByRole("group", {
     name: /^(Color Mode|Modo de cor)$/,
   });
+
   const button = colorMode.getByRole("button", {
     name: mode === "dark" ? /^(Dark|Escuro)$/ : /^(Light|Claro)$/,
   });
