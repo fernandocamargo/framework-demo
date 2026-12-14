@@ -204,7 +204,11 @@ export function planRegistry(root: string) {
     if (open && layer === "handlers") demand(file, []);
 
     for (const symbol of values)
-      if ((layer !== "handlers") === (symbol.name === "default"))
+      if (
+        layer === "telemetry"
+          ? symbol.name === "listen"
+          : (layer !== "handlers") === (symbol.name === "default")
+      )
         demandsOf(
           symbol,
           checker,
@@ -329,9 +333,14 @@ export function isValue(checker: ts.TypeChecker, symbol: ts.Symbol) {
 }
 
 export function readLayers(directory: string) {
-  return ["activity", "async", "failure", "handlers", "state"].flatMap(
-    readLayer.bind(undefined, directory),
-  );
+  return [
+    "activity",
+    "async",
+    "failure",
+    "handlers",
+    "state",
+    "telemetry",
+  ].flatMap(readLayer.bind(undefined, directory));
 }
 
 export function readLayer(directory: string, layer: string) {

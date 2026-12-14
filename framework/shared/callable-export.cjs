@@ -33,6 +33,34 @@ const describe = (source, layer, create) => {
  * @param {import("./types.ts").Diagnostic[]} issues
  */
 const check = (source, layer, create, issues) => {
+  if (layer === "telemetry") {
+    const roles = source.statements.flatMap(readTelemetryRoles);
+
+    if (source.statements.some(isDefault))
+      issues.push(
+        create(
+          source,
+          source,
+          "framework/callable-export",
+          "telemetry.ts uses named exports (describe, match, listen), not a default export.",
+          "Remove the default export.",
+        ),
+      );
+
+    if (!roles.length || roles.some(invalidTelemetryRole))
+      issues.push(
+        create(
+          source,
+          source,
+          "framework/callable-export",
+          "telemetry.ts requires callable describe or listen exports.",
+          "Export a callable describe or listen.",
+        ),
+      );
+
+    return;
+  }
+
   if (["async", "state"].includes(layer) && !source.statements.some(isDefault))
     return;
 
@@ -44,6 +72,22 @@ const check = (source, layer, create, issues) => {
   )
     issues.push(describe(source, layer, create));
 };
+
+/** @param {import("typescript").Statement} statement */
+const readTelemetryRoles = (statement) =>
+  exportsOf.hasValues(typescript, statement)
+    ? [...statement.declarationList.declarations].filter(isTelemetryRole)
+    : [];
+
+/** @param {import("typescript").VariableDeclaration} declaration */
+const isTelemetryRole = (declaration) =>
+  typescript.isIdentifier(declaration.name) &&
+  ["describe", "listen"].includes(declaration.name.text);
+
+/** @param {import("typescript").VariableDeclaration} declaration */
+const invalidTelemetryRole = (declaration) =>
+  !declaration.initializer ||
+  !typescript.isArrowFunction(declaration.initializer);
 
 /** @param {import("typescript").Statement} statement */
 const isDefault = (statement) =>
@@ -60,4 +104,13 @@ const isDefault = (statement) =>
 
 const isDefaultSpecifier = (specifier) => specifier.name.text === "default";
 
-module.exports = { check, describe, isDefault, isDefaultSpecifier, typescript };
+module.exports = {
+  check,
+  describe,
+  invalidTelemetryRole,
+  isDefault,
+  isDefaultSpecifier,
+  isTelemetryRole,
+  readTelemetryRoles,
+  typescript,
+};

@@ -5,6 +5,8 @@ import type { TransitionStartFunction } from "react";
 import { isThenable, toError } from "./errors";
 import { finish, guard, run } from "./handler-guard";
 import { queries } from "./queries";
+import { recordHandlerIntent } from "./telemetry-bus";
+import { useTelemetryTarget } from "./telemetry-scope";
 
 export {
   finish,
@@ -29,6 +31,22 @@ export const start = <Parameters extends unknown[], Answer>(
   return answer;
 };
 
+export const invokeWithTelemetry = <Parameters extends unknown[], Answer>(
+  telemetryTarget: EventTarget,
+  folder: string | undefined,
+  name: string | undefined,
+  runAction: (...parameters: Parameters) => Answer,
+  ...parameters: Parameters
+) => {
+  try {
+    if (name) recordHandlerIntent(telemetryTarget, folder, name);
+  } catch {
+    /* Telemetry must not interrupt handlers. */
+  }
+
+  return runAction(...parameters);
+};
+
 export const useHandler = <Parameters extends unknown[], Answer>(
   handler: (...parameters: Parameters) => Answer,
   charted = false,
@@ -36,6 +54,7 @@ export const useHandler = <Parameters extends unknown[], Answer>(
   folder?: string,
   name?: string,
 ) => {
+  const telemetryTarget = useTelemetryTarget();
   const source = name ? `handlers.${name}` : undefined;
   const [pending, transition] = useTransition();
 
@@ -66,11 +85,14 @@ export const useHandler = <Parameters extends unknown[], Answer>(
     handler,
   );
 
-  return [
-    charted ? chartedAction : action,
-    charted ? false : pending,
-    error,
-  ] as const;
+  const target = charted ? chartedAction : action;
+
+  const invoke = (invokeWithTelemetry<
+    Parameters,
+    ReturnType<typeof target>
+  >).bind(undefined, telemetryTarget, folder, name, target);
+
+  return [invoke, charted ? false : pending, error] as const;
 };
 
 export const finishPromise = async (answer: PromiseLike<unknown>) => {

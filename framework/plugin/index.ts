@@ -129,6 +129,7 @@ import {
   statementOf,
   string,
 } from "./syntax.ts";
+import { enhance as enhanceTelemetry } from "./telemetry.ts";
 import type {
   Alias,
   BoundaryInputs,
@@ -1177,6 +1178,8 @@ export const isSimpleMessageFolder = ({
   fallbacks,
   i18n,
   read,
+  telemetryDescribeFile,
+  telemetryListenFile,
 }: Pick<
   ComponentInputs,
   | "aclFile"
@@ -1187,6 +1190,8 @@ export const isSimpleMessageFolder = ({
   | "fallbacks"
   | "i18n"
   | "read"
+  | "telemetryDescribeFile"
+  | "telemetryListenFile"
 >) =>
   Boolean(
     compile &&
@@ -1194,6 +1199,8 @@ export const isSimpleMessageFolder = ({
     !read &&
     !aclFile &&
     !activityFile &&
+    !telemetryDescribeFile &&
+    !telemetryListenFile &&
     !failureFile &&
     !fallbacks &&
     !children.length,
@@ -1227,6 +1234,7 @@ function componentModuleAst(input: ComponentInputs) {
   const outer = Boolean(
     input.aclFile ||
     input.activityFile ||
+    input.telemetryListenFile ||
     input.failureFile ||
     fallbacks ||
     input.i18n ||
@@ -1255,6 +1263,7 @@ function componentModuleAst(input: ComponentInputs) {
               ...(input.i18n ? ["useDeferredValue"] : []),
               ...(children.length ||
               input.activityFile ||
+              input.telemetryListenFile ||
               input.failureFile ||
               (lazy && input.read && input.asyncFile)
                 ? ["Fragment"]
@@ -1270,6 +1279,13 @@ function componentModuleAst(input: ComponentInputs) {
     imports.push(
       importStatement(input.activityFile, {
         named: [["framework:activity", "FrameworkActivityListener"]],
+      }),
+    );
+
+  if (input.telemetryListenFile)
+    imports.push(
+      importStatement(input.telemetryListenFile, {
+        named: [["framework:telemetry-listener", "FrameworkTelemetryListener"]],
       }),
     );
 
@@ -1789,6 +1805,7 @@ function boundaryAst(
     placeholderMessages,
     read,
     skins,
+    telemetryListenFile,
   }: BoundaryInputs,
 ) {
   const statements = [...ast.statements];
@@ -1965,6 +1982,7 @@ function boundaryAst(
   const outer = Boolean(
     aclFile ||
     activityFile ||
+    telemetryListenFile ||
     failureFile ||
     fallbacks ||
     reads ||
@@ -2121,6 +2139,7 @@ function boundaryAst(
   if (
     !aclFile &&
     !activityFile &&
+    !telemetryListenFile &&
     !failureFile &&
     !fallbacks &&
     !reads &&
@@ -2271,8 +2290,18 @@ function boundaryAst(
   if (placeholderMessages)
     statements.push(pendingAst("Pending", "query", "Placeholder"));
 
+  const telemetryListeners = telemetryListenFile
+    ? [
+        call(
+          identifier("createElement"),
+          identifier("FrameworkTelemetryListener"),
+        ),
+      ]
+    : [];
+
   const folderListeners = !aclFile
     ? [
+        ...telemetryListeners,
         ...(failureFile
           ? [
               call(
@@ -2293,6 +2322,7 @@ function boundaryAst(
     : [];
 
   const aclListeners = [
+    ...telemetryListeners,
     ...(failureFile
       ? [
           call(
@@ -2852,7 +2882,27 @@ export function transformComponentIdentity(
       moduleAst([]),
     );
 
-    const inject = `\n${printer.printFile(moduleAst(plan.body))}const ${pattern} = ${value};\n`;
+    const telemetry = layer === "render" && bindings.telemetryDescribeFile;
+    const telemetryInput = telemetry ? reserve("telemetryInput") : undefined;
+    const scope = telemetry ? reserve("FrameworkTelemetryScope") : undefined;
+
+    const describe = telemetry
+      ? reserve("frameworkTelemetryDescribe")
+      : undefined;
+
+    const create = telemetry ? reserve("createTelemetryElement") : undefined;
+
+    if (telemetry)
+      edits.prepend(
+        `import { TelemetryScope as ${scope} } from ${JSON.stringify(path.join(path.dirname(bindings.options.runtime), "telemetry-scope.tsx"))};\nimport { "framework:telemetry-describe" as ${describe} } from ${JSON.stringify(telemetry)};\nimport { createElement as ${create} } from "react";\n`,
+      );
+    const inject = `\n${printer.printFile(moduleAst(plan.body))}${telemetry ? `const ${telemetryInput} = ${value};\n` : ""}const ${pattern} = ${telemetry ? telemetryInput : value};\n`;
+
+    const wrapStart = telemetry
+      ? `return ${create}(${scope}, { describe: ${describe}, folder: ${JSON.stringify(componentPathValue)}, input: ${telemetryInput} }, (() => {`
+      : "";
+
+    const wrapEnd = telemetry ? "})());" : "";
 
     const parameter = plan.props.text;
 
@@ -2867,11 +2917,13 @@ export function transformComponentIdentity(
     if (body.type === "BlockStatement") {
       const first = body.body.find(hasNoDirective2);
 
-      edits.appendLeft(first?.start ?? body.end - 1, inject);
+      edits.appendLeft(first?.start ?? body.end - 1, inject + wrapStart);
+
+      if (telemetry) edits.appendLeft(body.end - 1, wrapEnd);
     } else {
       // The parser keeps parentheses, so the body's range covers them and `return` takes it whole.
-      edits.appendLeft(body.start, `{${inject}return `);
-      edits.appendLeft(body.end, ";\n}");
+      edits.appendLeft(body.start, `{${inject}${wrapStart}return `);
+      edits.appendLeft(body.end, `;${wrapEnd}\n}`);
     }
 
     renderForms(edits, code, body, plan.forms);
@@ -3206,7 +3258,8 @@ export const namesClients = (options: Options, file: string) => {
         findLayer(owner, "async") === file ||
         findLayer(owner, "failure") === file ||
         findLayer(owner, "handlers") === file ||
-        findLayer(owner, "state") === file))
+        findLayer(owner, "state") === file ||
+        findLayer(owner, "telemetry") === file))
   );
 };
 
@@ -3904,6 +3957,15 @@ export default function framework(userOptions: UserOptions) {
             listServices(options.root),
           );
 
+        if (!query && features.telemetry.file === file)
+          return enhanceTelemetry(
+            code,
+            file,
+            componentPath(options.root, layerOwner),
+            options.runtime,
+            listServices(options.root),
+          );
+
         if (!query && features.failure.file === file)
           return enhanceFailure(
             code,
@@ -4344,6 +4406,7 @@ export function* readFolderInputs(
     dir: directory,
     names: [
       ...layers.features.render.reads,
+      ...layers.features.telemetry.reads,
       ...(layers.features.shortcuts.callable
         ? layers.features.shortcuts.reads
         : []),
@@ -4360,6 +4423,9 @@ export function* readFolderInputs(
           folders.isProvided.bind(undefined, layers.features),
         )
       : layers.reads.all,
+    telemetryDescribeFile: layers.features.telemetry.hasDescribe
+      ? layers.features.telemetry.file
+      : null,
   };
 }
 
@@ -4492,6 +4558,16 @@ export function inspectComponentModule(
       ? features.activity.file
       : null;
 
+  const telemetryDescribeFile =
+    !isError && features.telemetry.hasDescribe ? features.telemetry.file : null;
+
+  const telemetryListenFile =
+    !isError &&
+    bindings.className !== "components/root" &&
+    features.telemetry.hasListen
+      ? features.telemetry.file
+      : null;
+
   const failureFile =
     !isError &&
     bindings.className !== "components/root" &&
@@ -4566,6 +4642,8 @@ export function inspectComponentModule(
     skins,
     style,
     styleScope,
+    telemetryDescribeFile,
+    telemetryListenFile,
   };
 
   const ast = boundaryAst(componentModuleAst(input), input);
@@ -4579,6 +4657,7 @@ export function inspectComponentModule(
     bindings.state,
     bindings.aclFile,
     features.activity.file,
+    features.telemetry.file,
     features.failure.file,
     features.i18n.file,
     placeholderFile,
@@ -4779,6 +4858,7 @@ export function* transformLayer(
   const { className, handlers, i18n, reads, translations } = plan;
 
   const needsBindings =
+    plan.telemetryDescribeFile ||
     plan.names.includes("acl") ||
     plan.names.includes("forms") ||
     reads.all.length ||

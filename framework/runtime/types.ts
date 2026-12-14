@@ -23,6 +23,7 @@ import type {
   ComponentType,
   ContextType,
   ReactNode,
+  Ref,
 } from "react";
 import type { ToastRegionProps } from "react-aria-components";
 import type { FallbackProps, useErrorBoundary } from "react-error-boundary";
@@ -1481,3 +1482,225 @@ declare module "react" {
     field?: NativeField;
   }
 }
+
+export type TelemetryBoundaryKind =
+  | "app"
+  | "dialog"
+  | "form"
+  | "page"
+  | "section"
+  | "widget";
+
+export type TelemetryTrailKind = "action" | TelemetryBoundaryKind;
+
+export type TelemetryMetaValue = boolean | null | number | string | undefined;
+
+export type TelemetryMeta = Readonly<Record<string, TelemetryMetaValue>>;
+
+export type TelemetryDescriptor = {
+  readonly kind: TelemetryBoundaryKind;
+  readonly meta?: TelemetryMeta;
+  readonly name: string;
+};
+
+export type TelemetryTrailNode = {
+  readonly folder?: string;
+  readonly kind: TelemetryTrailKind;
+  readonly meta?: TelemetryMeta;
+  readonly name: string;
+};
+
+export type TelemetryEventKind =
+  | "click"
+  | "dead_click"
+  | "form_abandon"
+  | "form_field"
+  | "form_submit"
+  | "hover_dwell"
+  | "intent"
+  | "pageview"
+  | "rage_click"
+  | "route_leave"
+  | "scroll"
+  | "session_pause"
+  | "session_start"
+  | "toggle";
+
+export type TelemetrySession = {
+  readonly deltaMs: number;
+  readonly elapsedMs: number;
+  readonly id: string;
+  readonly seq: number;
+  readonly visitId: string;
+};
+
+export type TelemetryTargetInfo = {
+  readonly label?: string;
+  readonly role?: string;
+  readonly tag?: string;
+  readonly xPct?: number;
+  readonly yPct?: number;
+};
+
+export type TelemetryMetrics = {
+  readonly abandonedForms?: number;
+  readonly clicks?: number;
+  readonly deadClicks?: number;
+  readonly durationMs?: number;
+  readonly dwellMs?: number;
+  readonly edited?: boolean;
+  readonly fieldsTouched?: number;
+  readonly interactions?: number;
+  readonly invalid?: boolean;
+  readonly open?: boolean;
+  readonly pagesVisited?: number;
+  readonly rageClicks?: number;
+  readonly scrollPct?: number;
+};
+
+export type TelemetryIntent = {
+  readonly folder?: string;
+  readonly handler: string;
+};
+
+export type TelemetryEvent = {
+  readonly at: number;
+  readonly id: string;
+  readonly intent?: TelemetryIntent;
+  readonly kind: TelemetryEventKind;
+  readonly metrics?: TelemetryMetrics;
+  readonly narrative: string;
+  readonly route: string;
+  readonly session: TelemetrySession;
+  readonly target?: TelemetryTargetInfo;
+  readonly trail: readonly TelemetryTrailNode[];
+};
+
+export type TelemetryMatcher = {
+  readonly boundaryKind?: OneOrMany<TelemetryBoundaryKind>;
+  readonly folder?: OneOrMany<string>;
+  readonly kind?: OneOrMany<TelemetryEventKind>;
+  readonly name?: OneOrMany<string>;
+  readonly route?: OneOrMany<string>;
+};
+
+export type TelemetryPredicate = (event: TelemetryEvent) => boolean;
+
+export type TelemetryFilter = TelemetryMatcher | TelemetryPredicate;
+
+export type TelemetryHandler = (event: TelemetryEvent) => void;
+
+export type TelemetryInjection<Services = object> = {
+  readonly services: Services;
+};
+
+export type TelemetryRegistration = {
+  readonly filter?: TelemetryFilter;
+  readonly folder?: string;
+  readonly handler: TelemetryHandler;
+};
+
+export type TelemetryRelayDetail = {
+  at?: number;
+  intent?: TelemetryIntent;
+  kind: TelemetryEventKind;
+  metrics?: TelemetryMetrics;
+  route?: string;
+  target?: TelemetryTargetInfo;
+  trail: TelemetryTrailNode[];
+};
+
+export type TelemetryDraft = Omit<TelemetryRelayDetail, "trail"> & {
+  trail?: TelemetryRelayDetail["trail"];
+};
+
+export type TelemetryDescribeFn<Input = never> = (
+  input: Input,
+) => null | TelemetryDescriptor | undefined;
+
+export type TelemetryDescriptorReader = () =>
+  | null
+  | TelemetryDescriptor
+  | undefined;
+
+export type TelemetryRelay = {
+  readonly dispose: () => void;
+  readonly subscribe: (notify: () => void) => () => void;
+  readonly target: EventTarget;
+};
+
+export type TelemetryPendingClick = {
+  intent?: TelemetryIntent;
+};
+
+export type TelemetryBusState = {
+  cleanup?: () => void;
+  history: readonly TelemetryEvent[];
+  last: number;
+  pending?: TelemetryPendingClick;
+  queued: boolean;
+  route: string;
+  routeStarted: number;
+  sequence: number;
+  sessionId: string;
+  started: number;
+  visitId: string;
+};
+
+export type TelemetryClickRecord = {
+  readonly at: number;
+  readonly element: Element;
+};
+
+export type TelemetryFieldTrack = {
+  edited: boolean;
+  invalid: boolean;
+  started: number;
+};
+
+export type TelemetryHoverTrack = {
+  readonly at: number;
+  clicked: boolean;
+  readonly element: Element;
+};
+
+export type TelemetrySensorState = {
+  abandoned: number;
+  clicks: TelemetryClickRecord[];
+  dead: number;
+  depth: number;
+  fields: Map<Element, TelemetryFieldTrack>;
+  forms: Map<HTMLFormElement, Set<Element>>;
+  frame: number;
+  hover?: TelemetryHoverTrack;
+  interactions: number;
+  milestones: Set<number>;
+  pages: number;
+  rage: number;
+  started: number;
+  submitted: Set<HTMLFormElement>;
+};
+
+export type TelemetryScopeProps<Input = unknown> = {
+  readonly children: ReactNode;
+  readonly describe: TelemetryDescribeFn<Input>;
+  readonly folder: string;
+  readonly input: Input;
+};
+
+export type TelemetryElementRefProps = {
+  ref?: Ref<Element>;
+};
+
+export type TelemetryCleanup = (() => void) | undefined | void;
+
+export type TelemetrySensorBridge = {
+  readonly clearPending: (pending: TelemetryPendingClick) => void;
+  readonly dispatch: (
+    target: EventTarget | undefined,
+    draft: TelemetryDraft,
+  ) => void;
+  readonly getRoute: () => string;
+  readonly resolveTarget: (element: Element | null) => EventTarget;
+  readonly setPending: (pending: TelemetryPendingClick) => void;
+};

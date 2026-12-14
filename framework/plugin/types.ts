@@ -60,6 +60,7 @@ export type LayerInputs = {
   sources: readonly string[];
   /** The folder's state file, whose statechart the render reads as `state` (a draft). */
   stateFile?: null | string;
+  telemetryDescribeFile?: null | string;
   translations: Translations;
 };
 
@@ -97,6 +98,8 @@ export type ComponentInputs = {
   skins: ReturnType<typeof listSkins>;
   style: null | string;
   styleScope: "component" | "global";
+  telemetryDescribeFile?: null | string;
+  telemetryListenFile?: null | string;
 };
 
 export type BoundaryInputs = Pick<
@@ -120,6 +123,8 @@ export type BoundaryInputs = Pick<
   | "placeholderMessages"
   | "read"
   | "skins"
+  | "telemetryDescribeFile"
+  | "telemetryListenFile"
 >;
 
 /** A kind of file event the watcher reports. */

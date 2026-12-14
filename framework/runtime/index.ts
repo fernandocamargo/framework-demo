@@ -53,6 +53,22 @@ export { prepareRoute, readyRoute } from "./route";
 
 export type { Shortcut, Shortcuts } from "./shortcuts";
 
+export {
+  clearTelemetry,
+  dispatchTelemetry,
+  emitRoutePageview,
+  getTelemetryHistory,
+  matchesTelemetry,
+  rootTelemetryTarget,
+} from "./telemetry-bus";
+
+export {
+  TelemetryScope,
+  useTelemetryHistory,
+  useTelemetryListener,
+  useTelemetryTarget,
+} from "./telemetry-scope";
+
 export { transition } from "./transition";
 
 export type {
@@ -111,6 +127,26 @@ export type {
   StateInjection,
   StateProps,
   StateStart,
+  TelemetryBoundaryKind,
+  TelemetryDescribeFn,
+  TelemetryDescriptor,
+  TelemetryEvent,
+  TelemetryEventKind,
+  TelemetryFilter,
+  TelemetryHandler,
+  TelemetryInjection,
+  TelemetryIntent,
+  TelemetryMatcher,
+  TelemetryMeta,
+  TelemetryMetaValue,
+  TelemetryMetrics,
+  TelemetryPredicate,
+  TelemetryRegistration,
+  TelemetryRelayDetail,
+  TelemetrySession,
+  TelemetryTargetInfo,
+  TelemetryTrailKind,
+  TelemetryTrailNode,
   WriteEntry,
   WriteReadEntry,
   ZeroPayloadEventNames,
