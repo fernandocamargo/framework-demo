@@ -80,13 +80,36 @@ export async function verifySentryTab({ page }: { page: Page }) {
   await panel.getByRole("tab", { exact: true, name: "Sentry" }).click();
   const sentry = panel.getByRole("region", { name: "Sentry error pipeline" });
   await expect(sentry).toBeVisible();
-  await sentry
-    .getByRole("button", { name: "Send test error to Sentry" })
-    .click();
+
+  await sentry.getByRole("button", { name: "Handler error" }).click();
+
+  await sentry.getByRole("button", { name: "Read error" }).click();
+  await expect(sentry.getByRole("alert")).toContainText("Read boundary caught");
+  await sentry.getByRole("button", { name: "Reset probe" }).click();
+  await expect(sentry.getByRole("alert")).toHaveCount(0);
+
+  await sentry.getByRole("button", { name: "Render boundary" }).click();
+  await expect(sentry.getByRole("alert")).toContainText(
+    "Render boundary caught",
+  );
+  await sentry.getByRole("button", { name: "Reset probe" }).click();
+  await expect(sentry.getByRole("alert")).toHaveCount(0);
+
   await panel.getByRole("tab", { exact: true, name: "API client" }).click();
-  await expect(
-    panel.getByRole("list", { name: "The API client's latest requests" }),
-  ).toContainText("Sentry pipeline check from Network lab");
+
+  const log = panel.getByRole("list", {
+    name: "The API client's latest requests",
+  });
+
+  await expect(log).toContainText(
+    "[handler] components/app/components/lab/components/panel/components/sentry#handlers.probeHandler: Sentry handler-surface probe from Network lab",
+  );
+  await expect(log).toContainText(
+    "[read] components/app/components/lab/components/panel/components/sentry/components/read-probe#async: Sentry read-surface probe from Network lab",
+  );
+  await expect(log).toContainText(
+    "[render] components/app/components/lab/components/panel/components/sentry/components/render-probe#boundary: Sentry render-boundary probe from Network lab",
+  );
 }
 
 test("a failing read reaches the lab log", verifyRead);

@@ -1710,3 +1710,31 @@ await test(
   "only an explicit failed marker consumes handler notices",
   verifyHandlerFailures,
 );
+
+export const verifyPropsMarkerHook = (context: TestContext) => {
+  for (const propsSource of [
+    "export default ({ environment: { mode } }) => ({ mode });",
+    "export default ({ session: { settings: { style: { skin } } } }) => ({ skin });",
+  ]) {
+    const root = rootOf(context, {
+      "components/panel/props.ts": propsSource,
+      "components/panel/render.tsx":
+        "export default ({ mode, skin }) => <p>{mode ?? skin}</p>;",
+    });
+
+    const plugin = framework({
+      cwd: root,
+      root,
+      runtime: path.resolve("framework/runtime/index.ts"),
+    });
+
+    const code = compileRender(plugin, path.join(root, "components/panel"));
+    assert.ok(code);
+    assert.match(code, /\busePropsFile_\(/);
+  }
+};
+
+await test(
+  "props.ts reading environment or session is imported as a hook so React Compiler never memoizes past its hooks",
+  verifyPropsMarkerHook,
+);

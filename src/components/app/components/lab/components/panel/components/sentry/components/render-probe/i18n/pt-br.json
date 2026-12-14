@@ -1,0 +1,5 @@
+{
+  "components/app/components/lab/components/panel/components/sentry/components/render-probe/message": "A superfície de render lançou erro no próprio error boundary e foi enviada com componentStack por root/failure.ts.",
+  "components/app/components/lab/components/panel/components/sentry/components/render-probe/reset": "Restaurar sonda",
+  "components/app/components/lab/components/panel/components/sentry/components/render-probe/title": "Boundary de render capturado"
+}

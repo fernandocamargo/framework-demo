@@ -3,6 +3,8 @@ import { createElement } from "react";
 import type { Entry } from "@/store/slices/lab/types";
 import type { Intl } from "framework";
 
+export const SURFACE_PATTERN = /^\[([a-z]+)\]\s+/u;
+
 export const isSentry = ({ kind }: Entry) => kind === "sentry";
 
 export const selectSentry = (entries: Entry[]) => entries.filter(isSentry);
@@ -15,12 +17,13 @@ export const formatRelease = (release: string | undefined) =>
 export const split = (text: string) => {
   const separator = text.indexOf(" · ");
 
-  return separator === -1
-    ? { eventId: undefined, summary: text }
-    : {
-        eventId: text.slice(0, separator),
-        summary: text.slice(separator + 3),
-      };
+  const eventId = separator === -1 ? undefined : text.slice(0, separator);
+  const body = separator === -1 ? text : text.slice(separator + 3);
+  const surfaceMatch = SURFACE_PATTERN.exec(body);
+  const surface = surfaceMatch?.[1];
+  const summary = surfaceMatch ? body.slice(surfaceMatch[0].length) : body;
+
+  return { eventId, summary, surface };
 };
 
 export const describe = (
@@ -28,15 +31,22 @@ export const describe = (
   formatTime: Intl["formatTime"],
   entry: Entry,
 ) => {
-  const { eventId, summary } = split(entry.text);
+  const { eventId, summary, surface } = split(entry.text);
 
   return createElement(
     "li",
     { key: entry.id },
     createElement(
-      "code",
+      "div",
       null,
-      eventId ? `${eventLabel} ${eventId.slice(0, 12)}` : eventLabel,
+      surface
+        ? createElement("mark", { "data-surface": surface }, surface)
+        : null,
+      createElement(
+        "code",
+        null,
+        eventId ? `${eventLabel} ${eventId.slice(0, 12)}` : eventLabel,
+      ),
     ),
     createElement(
       "time",
