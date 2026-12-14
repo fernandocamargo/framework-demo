@@ -3238,8 +3238,8 @@ export async function verifySessionForm() {
       "render.tsx":
         'import spies from "test:spies";\n' +
         source.replace(
-          "  const { busy,",
-          "  spies.services.rendered();\n  const { busy,",
+          "  return signedIn ? (",
+          "  spies.services.rendered();\n  return signedIn ? (",
         ),
     },
     { rendered, submitted },
