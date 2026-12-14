@@ -1,0 +1,14 @@
+src/components/app/routes/report/components/trades/style/skins/atelier/index.ts
+  h_c82b19fdcb9818 32,35-47,55-58,62-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "19fe24bc8b3b0cf90b5571e8fb13a734812166df",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
