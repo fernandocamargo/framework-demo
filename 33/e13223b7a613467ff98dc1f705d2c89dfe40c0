@@ -1,0 +1,18 @@
+e2e/observatory.spec.ts
+  h_c82b19fdcb9818 81-83,89-94,131-136,192-195
+src/components/app/components/modal/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 12,20-22,26-27,45-48,75-97,115-117
+src/components/app/components/session/style/skins/broadsheet/index.ts
+  h_c82b19fdcb9818 13,32-37,44,46-75,80,114-116,133-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "33e13223b7a613467ff98dc1f705d2c89dfe40c0",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
