@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { UserConfig } from "vite";
 
-import { read } from "#framework/storybook/head.ts";
+import { DOCS_ISOLATION_STYLE, read } from "#framework/storybook/head.ts";
 import {
   resolveStoriesOptions,
   storiesPlugin,
@@ -26,7 +26,8 @@ export const reset = read(
   ),
 );
 
-export const previewHead = (head = "") => `${head}\n${reset}`;
+export const previewHead = (head = "") =>
+  `${head}\n${reset}\n${DOCS_ISOLATION_STYLE}`;
 
 export const configure = (config: UserConfig) => ({
   ...config,
@@ -61,20 +62,12 @@ export default {
       order: [
         "Workshop",
         ["Overview"],
+        "Primitives",
+        "*",
+        "Compositions",
+        ["root", "app", "*"],
         "Pages",
-        [
-          "index",
-          "report",
-          "observatory",
-          "stock",
-          "products",
-          "orders",
-          "*",
-          "splat",
-        ],
-        "Shell",
-        ["app", "root", "*"],
-        "Components",
+        ["index", "*", "splat"],
         "*",
       ],
     },

@@ -30,7 +30,7 @@ import type { ScannedRoute } from "#framework/shared/types.ts";
 import type { Entry } from "#framework/shared/types.ts";
 
 import { HEADER } from "./constants.ts";
-import { folderGroup, titleOf } from "./titles.ts";
+import { folderGroup, hasChildComponents, titleOf } from "./titles.ts";
 import type {
   OverviewFolder,
   StoriesOptions,
@@ -230,7 +230,7 @@ export const prioritizeCanonical = (variations: string[], canonical: string) =>
     : variations;
 
 export const GROUP_RANK = new Map(
-  Object.entries({ Components: 2, Pages: 0, Shell: 1 }),
+  Object.entries({ Compositions: 1, Pages: 2, Primitives: 0 }),
 );
 
 export const compareOverview = (left: OverviewFolder, right: OverviewFolder) =>
@@ -521,8 +521,27 @@ export const describeExample = (taken: Set<string>, name: string) => ({
 export const readRender = ({ identifier }: { identifier: string }) =>
   `render${identifier}`;
 
+export const OVERLAY_PATTERN =
+  /components\/modal|helpers\/portal|\bModalOverlay\b/;
+
+/** Detects folders whose render or stage mounts a fixed overlay/portal so Docs isolates each preview in an iframe. */
+export const usesOverlay = (dir: string) => {
+  for (const layer of ["render", "stage"]) {
+    const file = findLayer(dir, layer);
+
+    if (file && OVERLAY_PATTERN.test(readFileSync(file, "utf8"))) return true;
+  }
+
+  return false;
+};
+
 /** One folder's story file. */
-function storyFile(options: StoriesOptions, dir: string, target: string) {
+function storyFile(
+  options: StoriesOptions,
+  dir: string,
+  target: string,
+  allFolders: readonly string[] = [],
+) {
   const id = componentPath(options.root, dir);
   const files = filesOf(dir);
   const stateFile = findLayer(dir, "state");
@@ -548,6 +567,11 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
   const reads = readsOf(options.root, dir);
   const root = path.join(options.root, "components/root");
   const isRoot = dir === root;
+  const isApp = id === "components/app";
+  const hasChildren = hasChildComponents(id, allFolders);
+  const group = folderGroup(id, hasChildren);
+  const title = titleOf(id, hasChildren);
+  const isolatedDocs = isRoot || usesOverlay(dir);
   const routes = scanRoutes(options.root);
   const owned = routes.filter(isOwned.bind(undefined, id));
   const index = routes.find(isIndex.bind(undefined, id));
@@ -735,11 +759,11 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
       : []),
     ...files.map(importSource.bind(undefined, target)),
     "",
-    `const folder = ${JSON.stringify({ files: files.map(describeFile), path: id, reads }, null, 2)}`,
+    `const folder = { ...${JSON.stringify({ files: files.map(describeFile), path: id, reads, title }, null, 2)}, group: ${JSON.stringify(group)} as const }`,
     `const sources = [${files.map(referenceSource).join(", ")}]`,
     "",
     "export default {",
-    `  title: ${JSON.stringify(titleOf(id))},`,
+    `  title: ${JSON.stringify(title)},`,
     "  beforeEach: synchronize,",
     "  component: Component,",
     ...(propVariations.includes("typical")
@@ -764,7 +788,7 @@ function storyFile(options: StoriesOptions, dir: string, target: string) {
     ...(excluded.length
       ? [`  excludeStories: ${JSON.stringify(excluded)},`]
       : []),
-    `  parameters: { fullBleed: ${JSON.stringify(router || isRoot)}, isRoot: ${JSON.stringify(isRoot)}, msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} /> } },`,
+    `  parameters: { fullBleed: ${JSON.stringify(isRoot || isApp)}, isRoot: ${JSON.stringify(isRoot)}, msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} />${isolatedDocs ? ", story: { iframeHeight: 540, inline: false }" : ""} } },`,
     "}",
     "",
   ];
@@ -851,6 +875,7 @@ export const isNotTestLayer = (layer: string) => layer !== "test";
 export const summarizeFolder = (
   options: StoriesOptions,
   dir: string,
+  allFolders: readonly string[] = [],
 ): OverviewFolder => {
   const id = componentPath(options.root, dir);
   const files = filesOf(dir);
@@ -866,7 +891,9 @@ export const summarizeFolder = (
   const index = routes.find(isIndex.bind(undefined, id));
   const routed = isRoot ? routes.filter(isTop.bind(undefined, routes)) : owned;
   const router = Boolean(routed.length || index);
-  const title = titleOf(id);
+  const hasChildren = hasChildComponents(id, allFolders);
+  const group = folderGroup(id, hasChildren);
+  const title = titleOf(id, hasChildren);
 
   const canonicalName = router
     ? propVariations.length
@@ -890,7 +917,7 @@ export const summarizeFolder = (
   return {
     docsId: toId(title, "docs"),
     files: files.length,
-    group: folderGroup(id),
+    group,
     layers: [...new Set(files.map(readLayer).filter(isNotTestLayer))],
     path: id,
     reads: reads.all,
@@ -944,8 +971,13 @@ export function writeStories(options: StoriesOptions) {
   const expected = new Map<string, string>();
   const skipped = new Set(options.skip);
   const overviewFolders: OverviewFolder[] = [];
+  const directories = listComponentFolders(options.root);
 
-  for (const dir of listComponentFolders(options.root)) {
+  const allFolders = directories.map(
+    componentPath.bind(undefined, options.root),
+  );
+
+  for (const dir of directories) {
     if (skipped.has(componentPath(options.root, dir))) continue;
 
     const target = path.join(
@@ -953,8 +985,8 @@ export function writeStories(options: StoriesOptions) {
       `${componentPath(options.root, dir).split("/").map(nameSegment).join("/")}.stories.tsx`,
     );
 
-    expected.set(target, storyFile(options, dir, target));
-    overviewFolders.push(summarizeFolder(options, dir));
+    expected.set(target, storyFile(options, dir, target, allFolders));
+    overviewFolders.push(summarizeFolder(options, dir, allFolders));
   }
 
   const storyCount = expected.size;

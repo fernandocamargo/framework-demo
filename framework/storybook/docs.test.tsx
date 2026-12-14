@@ -84,28 +84,28 @@ test("raw sources load when the folder docs mount and remain stable during that 
 test("overview catalog filters folders by group and search text and navigates via channel", async () => {
   const folders: OverviewFolder[] = [
     {
-      docsId: "pages-products-create-link--docs",
+      docsId: "primitives-products-create-link--docs",
       files: 4,
-      group: "Pages",
+      group: "Primitives",
       layers: ["render", "mocks", "style", "skin"],
       path: "components/app/routes/products/components/create-link",
       reads: ["settings/i18n/locale"],
       skins: 2,
       stories: 1,
-      storyId: "pages-products-create-link--typical",
-      title: "Pages/products/create-link",
+      storyId: "primitives-products-create-link--typical",
+      title: "Primitives/products/create-link",
     },
     {
-      docsId: "shell-palette--docs",
+      docsId: "compositions-palette--docs",
       files: 6,
-      group: "Shell",
+      group: "Compositions",
       layers: ["render", "state", "mocks"],
       path: "components/app/components/palette",
       reads: [],
       skins: 2,
       stories: 4,
-      storyId: "shell-palette--typical",
-      title: "Shell/palette",
+      storyId: "compositions-palette--typical",
+      title: "Compositions/palette",
     },
   ];
 
@@ -143,7 +143,10 @@ test("overview catalog filters folders by group and search text and navigates vi
 
   fireEvent.click(view.getByRole("link", { name: "Open story →" }));
   expect(emitted).toEqual([
-    { storyId: "pages-products-create-link--typical", viewMode: "story" },
+    {
+      storyId: "primitives-products-create-link--typical",
+      viewMode: "story",
+    },
   ]);
   view.unmount();
 });

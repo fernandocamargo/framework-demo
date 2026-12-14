@@ -6,6 +6,7 @@ import ts from "typescript";
 import type { ScannedRoute } from "#framework/shared/types.ts";
 
 import { locate, substitute, titleOf } from "./stories.ts";
+import { hasChildComponents } from "./titles.ts";
 import type { Difference, Element, Entry, Observation } from "./types.ts";
 
 export type { Difference, Element, Entry, Observation } from "./types.ts";
@@ -41,8 +42,11 @@ export const ariaStates = [
 export const isCanonical = ({ tags, type }: Entry) =>
   type === "story" && tags.includes("canonical");
 
-export const matches = (folder: string, { title }: Entry) =>
-  titleOf(folder) === title;
+export const matches = (
+  folder: string,
+  allFolders: readonly string[],
+  { title }: Entry,
+) => titleOf(folder, hasChildComponents(folder, allFolders)) === title;
 
 export const address = (routes: ScannedRoute[], route: ScannedRoute) =>
   substitute(locate(routes, route));

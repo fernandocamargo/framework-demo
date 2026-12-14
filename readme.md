@@ -449,6 +449,8 @@ npm run e2e        # 163 Playwright E2E specs against the production build (fixe
 
 **Repository conventions:** lowercase file/folder names (`npm run lint:paths`, except `AGENTS.md`, `CLAUDE.md`, `SKILL.md`); relative imports stay in-folder or below (`@/` across folders); module-scope declarations exported.
 
+**Workshop taxonomy & design-system credit:** Stockroom's Storybook (`npm run storybook`) organizes auto-generated component folders into **Primitives → Compositions → Pages**, adopting the taxonomy and design-engineering workshop conventions of [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds) and adapting them to Stockroom's folder contracts.
+
 **Data credits:** [NASA Blue Marble](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg) (CC BY-SA 3.0) · [EMSC SeismicPortal](https://www.seismicportal.eu/realtime.html) (CC BY 4.0) · [City of Helsinki](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/make-better-use-of-geospatial-data/open-geographic-data) (CC BY 4.0) · [HSL vehicle positions](https://digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) · [Countries GraphQL](https://github.com/trevorblades/countries).
 
 </details>

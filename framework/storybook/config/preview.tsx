@@ -48,10 +48,15 @@ export const inRoot: Decorator = (Story, context) =>
     </div>
   );
 
-export const describe = (value: (typeof LOCALES)[number]) => ({
-  title: value === "en-US" ? "English" : "Português (Brasil)",
-  value,
-});
+export const describe = (value: (typeof LOCALES)[number]) => {
+  const names = new Intl.DisplayNames([value], { type: "language" });
+  const label = names.of(value);
+
+  return {
+    title: label ? `${label.charAt(0).toUpperCase()}${label.slice(1)}` : value,
+    value,
+  };
+};
 
 export default {
   decorators: [inRoot],

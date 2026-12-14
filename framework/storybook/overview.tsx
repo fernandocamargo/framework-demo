@@ -276,9 +276,10 @@ export const matchesFilter = (
 ) => {
   if (filter === "Pages" && folder.group !== "Pages") return false;
 
-  if (filter === "Shell" && folder.group !== "Shell") return false;
+  if (filter === "Compositions" && folder.group !== "Compositions")
+    return false;
 
-  if (filter === "Components" && folder.group !== "Components") return false;
+  if (filter === "Primitives" && folder.group !== "Primitives") return false;
 
   if (filter === "state" && !folder.layers.includes("state")) return false;
 
@@ -405,38 +406,62 @@ export const renderFolderCard = (
   );
 };
 
+export const CREDIT_BAR_STYLE: CSSProperties = {
+  borderTop: "1px solid #d8d0c0",
+  color: "#575248",
+  fontSize: "12px",
+  lineHeight: 1.5,
+  marginTop: "36px",
+  paddingTop: "16px",
+};
+
+export const CREDIT_LINK_STYLE: CSSProperties = {
+  color: "#1b1a16",
+  fontWeight: 600,
+  textDecoration: "underline",
+};
+
 export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
   const docsContext = useContext(DocsContext);
   const [filter, setFilter] = useState<OverviewFilter>("all");
   const [query, setQuery] = useState("");
 
   const totalStories = folders.reduce(countStories, 0);
-  const pagesCount = folders.filter(inGroup.bind(undefined, "Pages")).length;
-  const shellCount = folders.filter(inGroup.bind(undefined, "Shell")).length;
 
-  const componentsCount = folders.filter(
-    inGroup.bind(undefined, "Components"),
+  const primitivesCount = folders.filter(
+    inGroup.bind(undefined, "Primitives"),
   ).length;
 
+  const compositionsCount = folders.filter(
+    inGroup.bind(undefined, "Compositions"),
+  ).length;
+
+  const pagesCount = folders.filter(inGroup.bind(undefined, "Pages")).length;
   const stateCount = folders.filter(hasLayer.bind(undefined, "state")).length;
   const asyncCount = folders.filter(hasLayer.bind(undefined, "async")).length;
 
   const filters: { count: number; id: OverviewFilter; label: string }[] = [
     { count: folders.length, id: "all", label: "All" },
-    ...(pagesCount
-      ? [{ count: pagesCount, id: "Pages" as const, label: "Pages" }]
-      : []),
-    ...(shellCount
-      ? [{ count: shellCount, id: "Shell" as const, label: "Shell" }]
-      : []),
-    ...(componentsCount
+    ...(primitivesCount
       ? [
           {
-            count: componentsCount,
-            id: "Components" as const,
-            label: "Components",
+            count: primitivesCount,
+            id: "Primitives" as const,
+            label: "Primitives",
           },
         ]
+      : []),
+    ...(compositionsCount
+      ? [
+          {
+            count: compositionsCount,
+            id: "Compositions" as const,
+            label: "Compositions",
+          },
+        ]
+      : []),
+    ...(pagesCount
+      ? [{ count: pagesCount, id: "Pages" as const, label: "Pages" }]
       : []),
     ...(stateCount
       ? [{ count: stateCount, id: "state" as const, label: "Statecharts" }]
@@ -456,52 +481,60 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
         <p style={LEAD_STYLE}>
           Every folder under <code>src/components</code> is scanned, rendered
           with its own mocks and statechart states, and documented
-          automatically. Pick any component below or use the sidebar organized
-          by <strong>Pages</strong> and <strong>Shell</strong>.
+          automatically. The catalogue follows a three-tier{" "}
+          <strong>Primitives → Compositions → Pages</strong> taxonomy so
+          designers and engineers share one map from atomic building blocks to
+          full routes.
         </p>
 
         <div style={STATS_GRID_STYLE}>
           <div style={STAT_CELL_STYLE}>
-            <div style={STAT_VALUE_STYLE}>{folders.length}</div>
-            <div style={STAT_LABEL_STYLE}>Component folders</div>
+            <div style={STAT_VALUE_STYLE}>{primitivesCount}</div>
+            <div style={STAT_LABEL_STYLE}>Primitives</div>
+          </div>
+          <div style={STAT_CELL_STYLE}>
+            <div style={STAT_VALUE_STYLE}>{compositionsCount}</div>
+            <div style={STAT_LABEL_STYLE}>Compositions</div>
+          </div>
+          <div style={STAT_CELL_STYLE}>
+            <div style={STAT_VALUE_STYLE}>{pagesCount}</div>
+            <div style={STAT_LABEL_STYLE}>Pages</div>
           </div>
           <div style={STAT_CELL_STYLE}>
             <div style={STAT_VALUE_STYLE}>{totalStories}</div>
             <div style={STAT_LABEL_STYLE}>Auto-generated stories</div>
           </div>
-          <div style={STAT_CELL_STYLE}>
-            <div style={STAT_VALUE_STYLE}>{SKINS.length || 3}</div>
-            <div style={STAT_LABEL_STYLE}>Live skins</div>
-          </div>
           <div style={{ ...STAT_CELL_STYLE, borderRight: "none" }}>
-            <div style={STAT_VALUE_STYLE}>{LOCALES.length || 2}</div>
-            <div style={STAT_LABEL_STYLE}>Locales</div>
+            <div style={STAT_VALUE_STYLE}>
+              {SKINS.length || 3} · {LOCALES.length || 2}
+            </div>
+            <div style={STAT_LABEL_STYLE}>Skins · Locales</div>
           </div>
         </div>
 
         <div style={GUIDE_GRID_STYLE}>
           <div>
-            <p style={GUIDE_TITLE_STYLE}>1. Switch skins &amp; language live</p>
+            <p style={GUIDE_TITLE_STYLE}>Primitives</p>
             <p style={GUIDE_TEXT_STYLE}>
-              Use the top toolbar to toggle <code>default</code>,{" "}
-              <code>dark</code>, and <code>broadsheet</code> skins or switch
-              between English and Português (Brasil) on any story.
+              Irreducible, single-purpose UI building blocks with no nested{" "}
+              <code>components/</code>—rows, figures, modals, controls, and
+              notifications.
             </p>
           </div>
           <div>
-            <p style={GUIDE_TITLE_STYLE}>2. Inspect every state</p>
+            <p style={GUIDE_TITLE_STYLE}>Compositions</p>
             <p style={GUIDE_TEXT_STYLE}>
-              Each folder includes its canonical story, every mock variation,
-              and every XState statechart state—plus live <strong>Docs</strong>{" "}
-              with folder anatomy and source code.
+              Multi-primitive interactive patterns and shell assemblies—panels,
+              ledgers, palettes, maps, and app chrome composed from primitives.
             </p>
           </div>
           <div>
-            <p style={GUIDE_TITLE_STYLE}>3. Test live props &amp; a11y</p>
+            <p style={GUIDE_TITLE_STYLE}>Pages &amp; live toolbar</p>
             <p style={GUIDE_TEXT_STYLE}>
-              Open the bottom <strong>Controls</strong>,{" "}
-              <strong>Interactions</strong>, and <strong>Accessibility</strong>{" "}
-              panels to edit args and verify axe-core checks in real time.
+              Full route screens wired to the data router. Switch{" "}
+              <strong>Skin</strong> and <strong>Language</strong> from the top
+              toolbar, or open <strong>Controls</strong> and{" "}
+              <strong>Accessibility</strong> below any story.
             </p>
           </div>
         </div>
@@ -533,6 +566,21 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
             No component folders match <code>{query}</code>.
           </div>
         )}
+
+        <footer style={CREDIT_BAR_STYLE}>
+          Taxonomy and design-system workshop organization adopted from{" "}
+          <a
+            href="https://github.com/figma/sds"
+            rel="noreferrer"
+            style={CREDIT_LINK_STYLE}
+            target="_blank"
+          >
+            Figma Simple Design System (figma/sds)
+          </a>{" "}
+          (Primitives → Compositions, welcome-first catalogue, and shared
+          design-engineering vocabulary), adapted to Stockroom&apos;s
+          auto-generated folder architecture.
+        </footer>
       </div>
     </Unstyled>
   );
