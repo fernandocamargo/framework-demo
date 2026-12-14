@@ -44,7 +44,12 @@ export const connect = (
 ) => {
   if (signal.aborted) return;
 
-  const connection = broker.connect(HSL_SOCKET, { reconnectPeriod: 5000 });
+  // Avoid mqtt.js worker-timers revoking its blob URL before WebKit loads the worker.
+  const connection = broker.connect(HSL_SOCKET, {
+    reconnectPeriod: 5000,
+    timerVariant: "native",
+  });
+
   signal.addEventListener("abort", end.bind(undefined, connection), {
     once: true,
   });
