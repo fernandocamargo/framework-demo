@@ -1,0 +1,74 @@
+e2e/failures.spec.ts
+  h_c82b19fdcb9818 83-97,99-112
+framework/plugin/markers.test.ts
+  h_c82b19fdcb9818 1713-1740
+framework/plugin/markers.ts
+  h_c82b19fdcb9818 389
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/async.ts
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/error.tsx
+  h_c82b19fdcb9818 1-18
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/helpers/recover.ts
+  h_c82b19fdcb9818 1-10
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/i18n.ts
+  h_c82b19fdcb9818 1-7
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/i18n/pt-br.json
+  h_c82b19fdcb9818 1-6
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/mocks.ts
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/placeholder.tsx
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/render.tsx
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/style.ts
+  h_c82b19fdcb9818 1-17
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/types.ts
+  h_c82b19fdcb9818 1-3
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/error.tsx
+  h_c82b19fdcb9818 1-18
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/helpers/recover.ts
+  h_c82b19fdcb9818 1-10
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/i18n.ts
+  h_c82b19fdcb9818 1-6
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/i18n/pt-br.json
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/mocks.ts
+  h_c82b19fdcb9818 1-5
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/render.tsx
+  h_c82b19fdcb9818 1-8
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/style.ts
+  h_c82b19fdcb9818 1-17
+src/components/app/components/lab/components/panel/components/sentry/components/render-probe/types.ts
+  h_c82b19fdcb9818 1-3
+src/components/app/components/lab/components/panel/components/sentry/handlers.ts
+  h_c82b19fdcb9818 1-9,11-34
+src/components/app/components/lab/components/panel/components/sentry/helpers/events.ts
+  h_c82b19fdcb9818 6-7,20-26,34,40,42-49
+src/components/app/components/lab/components/panel/components/sentry/i18n.ts
+  h_c82b19fdcb9818 5,16-22
+src/components/app/components/lab/components/panel/components/sentry/i18n/pt-br.json
+  h_c82b19fdcb9818 4,11-15
+src/components/app/components/lab/components/panel/components/sentry/render.tsx
+  h_c82b19fdcb9818 3-4,11,24-29,38,69-85
+src/components/app/components/lab/components/panel/components/sentry/state.test.ts
+  h_c82b19fdcb9818 1-84
+src/components/app/components/lab/components/panel/components/sentry/state.ts
+  h_c82b19fdcb9818 1-34
+src/components/app/components/lab/components/panel/components/sentry/style.ts
+  h_c82b19fdcb9818 75-83,85,87-88,103,116-148
+src/services/lab/helpers/probe.ts
+  h_c82b19fdcb9818 1-21
+src/services/lab/index.ts
+  h_c82b19fdcb9818 5-6,20-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c62d689acee8a05d824e0b3cf58706e414c7a365",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
