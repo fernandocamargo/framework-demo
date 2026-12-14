@@ -1,0 +1,37 @@
+src/components/app/components/modal/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_c06efc454d397d 130-153
+src/components/app/components/session/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_204ff95c1037ce 38-40,53,56,58-63,71,81,120-123,126
+src/components/app/routes/orders/components/ledger/components/order/style.ts
+  s_2e1e73c861ea94::t_6720bf8aa99986 1-43
+src/components/app/routes/products/components/product-row/style.ts
+  s_2e1e73c861ea94::t_06abc0feb765ea 1-43
+src/components/app/routes/products/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_0c88e44a749aea 9
+src/components/app/routes/stock/components/product/style.ts
+  s_2e1e73c861ea94::t_e25a6e4ac5890a 1-43
+src/components/app/routes/stock/components/row/style.ts
+  s_2e1e73c861ea94::t_27e56bd8e1b963 6-41
+src/components/app/style.ts
+  s_2e1e73c861ea94::t_62b7bb5b6535bf 91-101,190
+src/components/root/style/skins/broadsheet/index.ts
+  s_2e1e73c861ea94::t_dfe377b6338483 37-39,305
+src/components/root/style/skins/default/index.ts
+  s_2e1e73c861ea94::t_6f1f9736bca6da 61,293-298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9191519fbc53a2ad00027a0ba5e34070ec16d960",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
