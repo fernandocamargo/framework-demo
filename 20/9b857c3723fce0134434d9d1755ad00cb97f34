@@ -1,0 +1,14 @@
+framework/runtime/route.ts
+  h_c82b19fdcb9818 266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "209b857c3723fce0134434d9d1755ad00cb97f34",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
