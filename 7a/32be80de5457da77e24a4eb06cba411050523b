@@ -1,0 +1,19 @@
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_4c7558d6f7bf2a::t_270b937d50ffc5 3241-3242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7a32be80de5457da77e24a4eb06cba411050523b",
+  "prompts": {},
+  "sessions": {
+    "s_4c7558d6f7bf2a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a276cb-b1c9-7cd3-b736-4a69de42f2a7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
