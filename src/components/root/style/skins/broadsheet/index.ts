@@ -34,6 +34,9 @@ export default () => css`
     --overlay: rgb(0 0 0 / 48%);
     --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
     --ease: cubic-bezier(0.2, 0, 0, 1);
+    --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+    --door-in: 180ms;
+    --stagger-step: 28ms;
     --header: 80px;
     --control: 44px;
     --field: 44px;
@@ -299,7 +302,7 @@ export default () => css`
   }
 
   button[type="submit"],
-  button[aria-pressed="true"] {
+  button[aria-pressed="true"]:not(:has(> img)) {
     background: var(--accent);
     color: var(--on-accent);
     &:hover,
