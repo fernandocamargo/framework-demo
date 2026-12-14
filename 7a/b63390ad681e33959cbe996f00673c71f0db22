@@ -1,0 +1,16 @@
+perf/gate.mjs
+  h_c82b19fdcb9818 42-45
+playwright.config.ts
+  h_c82b19fdcb9818 54-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ab63390ad681e33959cbe996f00673c71f0db22",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
