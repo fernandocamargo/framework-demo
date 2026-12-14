@@ -39,16 +39,71 @@ export default ({
   if (catalogue !== "ready")
     return (
       <section className={className} aria-labelledby="observatory-title">
-        <h3 id="observatory-title">{title}</h3>
         {catalogue === "loading" ? (
-          <p>{loading}</p>
+          <>
+            <header>
+              <div>
+                <h3 id="observatory-title">{title}</h3>
+                <p>{loading}</p>
+              </div>
+              <output data-socket={socket}>
+                {{ connecting, live, reconnecting }[socket]}
+              </output>
+            </header>
+            <div aria-hidden="true" className="overview">
+              <figure className="atlas">
+                <figcaption>{atlas}</figcaption>
+                <div className="world" data-world-placeholder="" />
+              </figure>
+              <section aria-labelledby="observatory-feed" className="catalogue">
+                <h4 id="observatory-feed">{feed}</h4>
+                <ol>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                  <li>
+                    <span data-placeholder-bar="" />
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section
+              aria-hidden="true"
+              aria-labelledby="observatory-event"
+              className="details"
+            >
+              <div>
+                <h4 id="observatory-event">{detail}</h4>
+                <span data-placeholder-bar="" />
+              </div>
+              <section aria-labelledby="observatory-arrivals">
+                <h4 id="observatory-arrivals">{i18n.arrivals}</h4>
+                <span data-placeholder-bar="" />
+              </section>
+            </section>
+          </>
         ) : (
-          <Failure
-            message={failureMessage}
-            title={failed}
-            retryLabel={i18n.retry}
-            onRetry={handlers.retry}
-          />
+          <>
+            <h3 id="observatory-title">{title}</h3>
+            <Failure
+              message={failureMessage}
+              title={failed}
+              retryLabel={i18n.retry}
+              onRetry={handlers.retry}
+            />
+          </>
         )}
       </section>
     );
@@ -183,8 +238,11 @@ export default ({
 
           <section aria-labelledby="observatory-arrivals" className="stations">
             <h4 id="observatory-arrivals">{i18n.arrivals}</h4>
-            {!!picks.length && (
-              <table aria-labelledby="observatory-arrivals">
+            {(!!picks.length || state.picking) && (
+              <table
+                aria-busy={state.picking && picks.length === 0}
+                aria-labelledby="observatory-arrivals"
+              >
                 <thead>
                   <tr>
                     <th scope="col">{station}</th>
@@ -192,12 +250,65 @@ export default ({
                     <th scope="col">{i18n.time}</th>
                   </tr>
                 </thead>
-                <tbody>{picks.map(read.bind(undefined, clock))}</tbody>
+                {!!picks.length && (
+                  <tbody>{picks.map(read.bind(undefined, clock))}</tbody>
+                )}
+                {picks.length === 0 && (
+                  <tbody>
+                    <tr>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                      <td aria-hidden="true">
+                        <span data-placeholder-bar="" />
+                      </td>
+                    </tr>
+                  </tbody>
+                )}
               </table>
             )}
-            {picks.length === 0 && (
-              <p>{state.picking ? i18n.picking : noArrivals}</p>
-            )}
+            {picks.length === 0 &&
+              (state.picking ? (
+                <output>{i18n.picking}</output>
+              ) : (
+                <p>{noArrivals}</p>
+              ))}
           </section>
         </section>
       )}

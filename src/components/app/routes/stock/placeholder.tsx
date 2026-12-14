@@ -1,56 +1,204 @@
-export default ({ className, i18n: { loading } }) => (
+export default ({
+  className,
+  i18n: {
+    figures: {
+      low: figureLow,
+      out: figureOut,
+      products: figureProducts,
+      units: figureUnits,
+      value: figureValue,
+    },
+    loading,
+    shortest: { title },
+    table: { caption, category, offers, prices, units, value },
+  },
+}) => (
   <article className={className} aria-busy="true" aria-label={loading}>
-    <header aria-hidden="true" inert>
+    <header aria-hidden="true">
       <hgroup>
-        <h2>Stock summary headline placeholder</h2>
-        <p>Inventory summary description line across categories</p>
+        <h2>
+          <span data-placeholder-bar="" />
+        </h2>
+        <p>
+          <span data-placeholder-bar="" />
+        </p>
       </hgroup>
-      <time>Oct 16, 2026</time>
+      <time>
+        <span data-placeholder-bar="" />
+      </time>
     </header>
-    <dl aria-hidden="true" inert>
+    <dl aria-hidden="true">
       <div>
-        <dt>Products</dt>
-        <dd>194</dd>
+        <dt>{figureProducts}</dt>
+        <dd>
+          <span data-placeholder-bar="" />
+        </dd>
       </div>
       <div>
-        <dt>Units</dt>
-        <dd>9,420</dd>
+        <dt>{figureUnits}</dt>
+        <dd>
+          <span data-placeholder-bar="" />
+        </dd>
       </div>
       <div>
-        <dt>Value</dt>
-        <dd>$148,200</dd>
+        <dt>{figureValue}</dt>
+        <dd>
+          <span data-placeholder-bar="" />
+        </dd>
       </div>
       <div>
-        <dt>Low stock</dt>
-        <dd>6</dd>
+        <dt>{figureOut}</dt>
+        <dd>
+          <span data-placeholder-bar="" />
+        </dd>
       </div>
       <div>
-        <dt>Out</dt>
-        <dd>2</dd>
+        <dt>{figureLow}</dt>
+        <dd>
+          <span data-placeholder-bar="" />
+        </dd>
       </div>
     </dl>
-    <section aria-hidden="true" inert>
-      <h3>Shortest stock</h3>
+    <div aria-hidden="true" data-stock-table-placeholder="">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{category}</th>
+            <th scope="col">{offers}</th>
+            <th scope="col">{units}</th>
+            <th scope="col">{value}</th>
+            <th scope="col">{prices}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+          <tr>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+            <td aria-hidden="true">
+              <span data-placeholder-bar="" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <section aria-hidden="true">
+      <h3>{title}</h3>
       <ul>
         <li>
-          <span>Product name</span>
-          <span>2 left</span>
+          <span data-placeholder-bar="" />
+          <span data-placeholder-bar="" />
         </li>
         <li>
-          <span>Product name</span>
-          <span>4 left</span>
+          <span data-placeholder-bar="" />
+          <span data-placeholder-bar="" />
         </li>
         <li>
-          <span>Product name</span>
-          <span>5 left</span>
+          <span data-placeholder-bar="" />
+          <span data-placeholder-bar="" />
         </li>
         <li>
-          <span>Product name</span>
-          <span>7 left</span>
+          <span data-placeholder-bar="" />
+          <span data-placeholder-bar="" />
         </li>
         <li>
-          <span>Product name</span>
-          <span>9 left</span>
+          <span data-placeholder-bar="" />
+          <span data-placeholder-bar="" />
         </li>
       </ul>
     </section>

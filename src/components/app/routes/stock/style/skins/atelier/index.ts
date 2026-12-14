@@ -40,4 +40,68 @@ export default () => css`
     padding: 0;
     list-style: none;
   }
+  &[aria-busy="true"] [data-placeholder-bar],
+  &[aria-busy="true"] [data-placeholder-heading] {
+    display: inline-block;
+    inline-size: 70%;
+    block-size: 1lh;
+    background: linear-gradient(
+      90deg,
+      var(--placeholder),
+      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
+      var(--placeholder)
+    );
+    background-size: 200% 100%;
+    border-radius: var(--interim-radius);
+    animation: framework-interim-breathe 2.2s linear infinite;
+  }
+  &[aria-busy="true"] table {
+    inline-size: 100%;
+  }
+  &[aria-busy="true"] td {
+    height: 44px;
+  }
+  &[aria-busy="true"] [data-rates-table-placeholder],
+  &[aria-busy="true"] [data-stock-table-placeholder] {
+    overflow: auto;
+  }
+  &[aria-busy="true"] header h2 [data-placeholder-bar] {
+    inline-size: min(100%, 24ch);
+  }
+  &[aria-busy="true"] header p [data-placeholder-bar] {
+    inline-size: min(100%, 48ch);
+  }
+  &[aria-busy="true"] header time [data-placeholder-bar] {
+    inline-size: 10ch;
+  }
+  &[aria-busy="true"] > section li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-block-size: 44px;
+    padding: 8px var(--gutter);
+  }
+  &[aria-busy="true"] > section li [data-placeholder-bar]:last-child {
+    inline-size: 6ch;
+  }
+  &[aria-busy="true"] dl > div {
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+  &[aria-busy="true"] dt {
+    color: var(--subtle);
+    font-size: var(--type-caption);
+  }
+  &[aria-busy="true"] dd {
+    margin: 0;
+    font-size: var(--type-value);
+    line-height: 1.15;
+  }
 `;

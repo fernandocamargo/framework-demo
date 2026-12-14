@@ -5,6 +5,7 @@ export default () => css`
   & {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    overflow-anchor: none;
   }
   /* The entries are written onto a sheet that is already there; each row cascades in place. */
   > ul[aria-label] {

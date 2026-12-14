@@ -3,7 +3,6 @@ import { css } from "framework";
 export default () => css`
   > button {
     position: relative;
-    padding: var(--space-2) 14px;
     cursor: pointer;
   }
   > button > data {

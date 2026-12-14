@@ -1,5 +1,8 @@
 export default ({ className }) => (
-  <p className={className} role="status">
-    Loading the app…
-  </p>
+  <div
+    className={className}
+    aria-busy="true"
+    aria-label="Loading"
+    role="status"
+  />
 );
