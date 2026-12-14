@@ -16,17 +16,14 @@
 import { parse as parseMessage } from "@formatjs/icu-messageformat-parser";
 import { Fiber, Queue, Schema, Stream } from "effect";
 import MagicString from "magic-string";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import type { Dirent } from "node:fs";
 import {
   existsSync,
-  mkdirSync,
   readdirSync,
   readFileSync,
-  renameSync,
   rmSync,
   statSync,
-  writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -60,6 +57,7 @@ import { storeOf } from "#framework/shared/session.cjs";
 
 import { enhance as enhanceAcl } from "./acl.ts";
 import { enhance as enhanceActivity } from "./activity.ts";
+import { readNames as readSelectedNames } from "./address.ts";
 import { createAssetGroups } from "./assets.ts";
 import {
   BURST_WINDOW,
@@ -71,8 +69,14 @@ import {
   WATCH_KINDS,
 } from "./constants.ts";
 import { minifyCssTemplates } from "./css.ts";
+import { writeDeclaration } from "./declarations.ts";
 import { read as readEnvironment } from "./environment.ts";
-import { isDefaultExport, runtimeExports, topLevelNames } from "./exports.ts";
+import {
+  isDefaultExport,
+  reserve,
+  runtimeExports,
+  topLevelNames,
+} from "./exports.ts";
 import { enhance as enhanceFailure } from "./failure.ts";
 import { prepare as prepareForms, render as renderForms } from "./forms.ts";
 import {
@@ -85,11 +89,13 @@ import {
 import { isHook, isRouteHook } from "./markers.ts";
 import { read as readMarkup } from "./markup.ts";
 import { augment } from "./messages.ts";
+import { locate, resolveTarget } from "./paths.ts";
 import {
   CLIENTS_MARKER,
   provide as provideRoot,
   signatureOf,
 } from "./providers.ts";
+import { prepareRead } from "./reads.ts";
 import { planRegistry } from "./registry.ts";
 import { carry } from "./routes.ts";
 import {
@@ -98,11 +104,31 @@ import {
   enhanceStatechart,
   importAsync,
   operationsOf,
-  prepareRead,
   provideRead,
-  readNames as readSelectedNames,
 } from "./services.ts";
 import { declareState } from "./store.ts";
+import {
+  arrow,
+  assignment,
+  bindingOf,
+  call,
+  constant,
+  dynamicImport,
+  expose,
+  factory,
+  functionOf,
+  identifier,
+  importStatement,
+  member,
+  moduleAst,
+  object,
+  printer,
+  property,
+  publish,
+  spread,
+  statementOf,
+  string,
+} from "./syntax.ts";
 import type {
   Alias,
   BoundaryInputs,
@@ -113,7 +139,6 @@ import type {
   HandlerMode,
   HandlerTracking,
   HotContext,
-  ImportBindings,
   LayerInputs,
   Options,
   ProvidedClient,
@@ -159,141 +184,6 @@ export const describeProblem = ({
 
 export const catalogId = (file: string, compile: boolean) =>
   compile ? `${file}?${ICU_QUERY}` : file;
-
-export const factory = ts.factory;
-export const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
-
-export const identifier = (name: string) => factory.createIdentifier(name);
-
-export const string = (value: string) => factory.createStringLiteral(value);
-
-export const property = (target: ts.Expression, name: string) =>
-  factory.createPropertyAccessExpression(target, name);
-
-export const call = (target: ts.Expression, ...args: ts.Expression[]) =>
-  factory.createCallExpression(target, undefined, args);
-
-export const object = (properties: ts.ObjectLiteralElementLike[]) =>
-  factory.createObjectLiteralExpression(properties, true);
-
-export const assignment = (
-  name: string | ts.PropertyName,
-  initializer: ts.Expression,
-) => factory.createPropertyAssignment(name, initializer);
-
-export const arrow = (
-  body: ts.ConciseBody,
-  parameters: ts.ParameterDeclaration[] = [],
-  modifiers?: ts.Modifier[],
-) =>
-  factory.createArrowFunction(
-    modifiers,
-    undefined,
-    parameters,
-    undefined,
-    factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-    body,
-  );
-
-export const importToken = factory.createToken(ts.SyntaxKind.ImportKeyword);
-
-export const dynamicImport = (specifier: string) => {
-  if (!ts.isExpression(importToken)) throw new Error("Invalid import token");
-
-  return call(importToken, string(specifier));
-};
-
-export const moduleAst = (statements: ts.Statement[]) =>
-  factory.createSourceFile(
-    statements,
-    factory.createToken(ts.SyntaxKind.EndOfFileToken),
-    ts.NodeFlags.None,
-  );
-
-export const importStatement = (
-  specifier: string,
-  { defaultName, named = [], namespace }: ImportBindings = {},
-) =>
-  factory.createImportDeclaration(
-    undefined,
-    defaultName || named.length || namespace
-      ? factory.createImportClause(
-          false,
-          defaultName ? identifier(defaultName) : undefined,
-          namespace
-            ? factory.createNamespaceImport(identifier(namespace))
-            : named.length
-              ? factory.createNamedImports(named.map(describeImport))
-              : undefined,
-        )
-      : undefined,
-    string(specifier),
-    undefined,
-  );
-
-export const expose = (name: string, exported: string) =>
-  factory.createExportDeclaration(
-    undefined,
-    false,
-    factory.createNamedExports([
-      factory.createExportSpecifier(false, identifier(name), string(exported)),
-    ]),
-  );
-
-export const parameter = (name: string) =>
-  factory.createParameterDeclaration(undefined, undefined, identifier(name));
-
-export const spread = (expression: ts.Expression) =>
-  factory.createSpreadAssignment(expression);
-
-export const member = (name: string, key: string) =>
-  property(identifier(name), key);
-
-export const constant = (
-  name: string | ts.BindingName,
-  expression: ts.Expression,
-) =>
-  factory.createVariableStatement(
-    undefined,
-    factory.createVariableDeclarationList(
-      [
-        factory.createVariableDeclaration(
-          name,
-          undefined,
-          undefined,
-          expression,
-        ),
-      ],
-      ts.NodeFlags.Const,
-    ),
-  );
-
-export const publish = (expression: ts.Expression) =>
-  factory.createExportAssignment(undefined, false, expression);
-
-export const statementOf = (expression: ts.Expression) =>
-  factory.createExpressionStatement(expression);
-
-export const bindingOf = (name: string) =>
-  factory.createBindingElement(undefined, undefined, name);
-
-export const functionOf = (
-  name: string,
-  args: string[],
-  statements: ts.Statement[],
-  exported = false,
-) =>
-  factory.createFunctionDeclaration(
-    exported
-      ? [factory.createModifier(ts.SyntaxKind.ExportKeyword)]
-      : undefined,
-    undefined,
-    identifier(name),
-    undefined,
-    args.map(parameter),
-    undefined,
-    factory.createBlock(statements, true),
-  );
 
 function classNameAst(className: string, props: ts.Expression) {
   const passed = property(props, "className");
@@ -1071,9 +961,6 @@ export const collectName = (names: string[], { name }: { name: string }) => {
   names.push(name);
 };
 
-export const reserveName = (names: readonly string[], name: string): string =>
-  names.includes(name) ? reserveName(names, `${name}_`) : name;
-
 export const rename = (
   aliases: readonly { local: string; name: string }[],
   context: ts.TransformationContext,
@@ -1122,7 +1009,7 @@ export const hasName = (name: string, alias: { name: string }) =>
   alias.name === name;
 
 export const aliasName = (names: readonly string[], name: string) => ({
-  local: reserveName(names, name),
+  local: reserve(names, name),
   name,
 });
 
@@ -1184,19 +1071,6 @@ export const isExportAssignment = (
   statement: ESTree.Program["body"][number],
 ): statement is ESTree.ExportDefaultDeclaration =>
   statement.type === "ExportDefaultDeclaration";
-
-export const resolveTarget = (
-  options: Pick<Options, "root">,
-  source: string,
-  importer: string,
-) => {
-  if (source.startsWith("@/")) return path.join(options.root, source.slice(2));
-
-  if (source.startsWith("."))
-    return path.resolve(path.dirname(importer), source);
-
-  return null;
-};
 
 /** Unconditional markup selects children; authored imports keep their hook order stable. */
 export const childrenOf = (
@@ -2746,16 +2620,6 @@ export const storeDeclarationOf = (options: Options) => {
   return store ? { state: declareState(store) } : undefined;
 };
 
-/** Writes a declaration only when its text differs, through a temporary file, so a reader never sees half of it. */
-export const writeDeclaration = (file: string, source: string) => {
-  if (existsSync(file) && readFileSync(file, "utf8") === source) return;
-  mkdirSync(path.dirname(file), { recursive: true });
-  const temporary = `${file}.${randomUUID()}.tmp`;
-
-  writeFileSync(temporary, source);
-  renameSync(temporary, file);
-};
-
 export function writeTypes(options: Options) {
   const expected = new Map<string, string>(
     listComponentFolders(options.root).map(
@@ -3280,22 +3144,6 @@ export const configureFramework = (
       },
     },
   };
-};
-
-/** Whether a file can change which clients the services read: a service, or a folder's async, handlers or state layer. */
-/**
- * The folder a file belongs to, and the layer it holds there: `<layer>.<ext>`, or `<layer>/index.<ext>`
- * once the layer is a folder, as `findLayer` reads it.
- */
-export const locate = (file: string) => {
-  const name = path.basename(file).replace(CODE, "");
-  const parent = path.dirname(file);
-  const above = path.dirname(parent);
-  const layer = path.basename(parent);
-
-  return name === "index" && findLayer(above, layer) === file
-    ? { dir: above, layer }
-    : { dir: parent, layer: name };
 };
 
 /** The folder an edited file belongs to. */
@@ -4322,22 +4170,6 @@ export const isServiceIssue = (
 ) =>
   issue.rule === "framework/service-conflict" ||
   issue.rule === "framework/service-scope";
-
-export function describeImport(
-  entry: [string, (string | undefined)?] | string,
-) {
-  const [name, local = name] = Array.isArray(entry) ? entry : [entry];
-
-  return factory.createImportSpecifier(
-    false,
-    name === local
-      ? undefined
-      : /^[$_\p{ID_Start}][$\u200c\u200d\p{ID_Continue}]*$/u.test(name)
-        ? identifier(name)
-        : string(name),
-    identifier(local),
-  );
-}
 
 export function assignLoaded(loaded: ts.Expression, name: string) {
   return assignment(name, property(loaded, name));

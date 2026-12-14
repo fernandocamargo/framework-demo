@@ -1,5 +1,5 @@
-import { follow } from "@/components/app/components/modal/helpers/listener";
-import { describe } from "@/components/app/routes/products/routes/:id/routes/edit/helpers/values";
+import { follow } from "@/components/app/helpers/listener";
+import { describe } from "@/components/app/routes/products/helpers/values";
 
 import { read as readTitle } from "./helpers/product";
 import type { Context } from "./types";

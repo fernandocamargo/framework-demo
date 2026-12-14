@@ -1,5 +1,5 @@
-import type props from "@/components/app/routes/report/components/rates/props";
+import type { Quote } from "@/components/app/routes/report/types";
 
-export type Props = ReturnType<typeof props>["rows"][number] & {
+export type Props = Quote & {
   range: string;
 };

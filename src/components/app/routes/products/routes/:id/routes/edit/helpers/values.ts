@@ -8,6 +8,3 @@ export const prepare = (values: Changes): Changes => ({
   stock: Math.trunc(values.stock),
   title: values.title.trim(),
 });
-
-export const describe = (cause: unknown) =>
-  cause instanceof Error ? cause.message : String(cause);

@@ -14,6 +14,7 @@ import {
   start as startFailures,
 } from "./observers.ts";
 import { declare } from "./routes.ts";
+import { printTree } from "./trees.ts";
 import type { Classification, Placed, ProvidedClient } from "./types.ts";
 
 export type { Placed, ProvidedClient } from "./types.ts";
@@ -33,29 +34,6 @@ export const placeClient = (
   segments: name.split("."),
   value: `frameworkClient${index}`,
 });
-
-export const firstSegment = ({ segments }: Placed) => segments[0] ?? "";
-
-export const startsWith = (key: string, placed: Placed) =>
-  firstSegment(placed) === key;
-
-export const isLeaf = ({ segments }: Placed) => segments.length === 1;
-
-export const below = ({ segments, value }: Placed): Placed => ({
-  segments: segments.slice(1),
-  value,
-});
-
-/** `{ "countries": frameworkClient0, "rest": { "axios": frameworkClient1 } }`: the clients' tree as an object literal. */
-export const printTree = (placed: readonly Placed[]): string =>
-  `{ ${[...new Set(placed.map(firstSegment))].map(printKey.bind(undefined, placed)).join(", ")} }`;
-
-export const printKey = (placed: readonly Placed[], key: string) => {
-  const here = placed.filter(startsWith.bind(undefined, key));
-  const leaf = here.find(isLeaf);
-
-  return `${JSON.stringify(key)}: ${leaf ? leaf.value : printTree(here.map(below))}`;
-};
 
 export const treeOf = (clients: readonly ProvidedClient[]) =>
   printTree(clients.map(placeClient));

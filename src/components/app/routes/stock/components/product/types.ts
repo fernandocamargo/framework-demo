@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import type props from "@/components/app/routes/stock/props";
+import type { Report } from "@/components/app/routes/stock/types";
 
-export type Props = ReturnType<typeof props>["shortest"][number] & {
+export type Props = Report["shortest"][number] & {
   label: ReactNode;
 };

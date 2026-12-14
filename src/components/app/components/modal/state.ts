@@ -1,4 +1,4 @@
-import { create } from "./helpers/intent";
+import { create } from "@/components/app/helpers/intent";
 
 export const context = () => ({ intent: create() });
 

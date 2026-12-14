@@ -1,6 +1,6 @@
+import { LOW_STOCK } from "@/components/app/constants";
 import type { Listed } from "@/services/products/types";
 
-import { LOW_STOCK } from "./helpers/format";
 import type { CategoryRow, Lead, Totals } from "./types";
 
 // The report's figures use the complete inventory. Low stock means one to five units.

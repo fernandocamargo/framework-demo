@@ -1,8 +1,10 @@
 import Papa from "papaparse";
 
-import { collect, encode, read, save } from "./helpers";
+import { read } from "@/components/app/routes/report/helpers/rows";
+import type { Row } from "@/components/app/routes/report/types";
+
+import { collect, encode, save } from "./helpers";
 import mocks from "./mocks";
-import type { Row } from "./types";
 
 export const fields = ["Code", "Name", "Latest rate", "Change", "Low", "High"];
 

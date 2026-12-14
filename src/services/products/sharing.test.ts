@@ -1,6 +1,6 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 import { find, prepare } from "framework-typescript-plugin/plugin/interim.ts";
-import { prepareRead } from "framework-typescript-plugin/plugin/services.ts";
+import { prepareRead } from "framework-typescript-plugin/plugin/reads.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { runInNewContext } from "node:vm";

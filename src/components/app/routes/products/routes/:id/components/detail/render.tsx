@@ -1,7 +1,7 @@
 import { Button, Group, Heading } from "react-aria-components";
 
+import { TITLE } from "@/components/app/routes/products/constants";
 import Reviews from "@/components/app/routes/products/routes/:id/components/reviews";
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
 import { render } from "@/components/app/routes/products/routes/:id/helpers/pictures";
 
 export default ({

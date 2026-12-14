@@ -2,12 +2,11 @@ import { Button, Heading } from "react-aria-components";
 import { FocusScope } from "react-aria/FocusScope";
 
 import DeleteLink from "@/components/app/routes/products/components/delete-link";
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
+import { FOCUS, TITLE } from "@/components/app/routes/products/constants";
 import { FieldError } from "framework";
 
 import Category from "./components/category";
 import Save from "./components/save";
-import { FOCUS } from "./constants";
 
 export default ({
   acl: { allowed },

@@ -2,7 +2,7 @@ import type { NavigateFunction, NavigateOptions, To } from "react-router";
 import { createActor, waitFor } from "xstate";
 
 import { products } from "@/clients/dummyjson/fixtures";
-import { create, send } from "@/components/app/components/modal/helpers/intent";
+import { create, send } from "@/components/app/helpers/intent";
 import { read as permissions } from "@/services/auth/helpers/permissions";
 import { isDetailed } from "@/services/products/helpers/validation";
 import type { Detailed, Product } from "@/services/products/types";

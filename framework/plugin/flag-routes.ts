@@ -6,8 +6,8 @@ import folders from "#framework/shared/folders.cjs";
 
 import { read } from "./exports.ts";
 import { find } from "./flags.ts";
-import { resolveTarget } from "./index.ts";
 import { parse } from "./markers.ts";
+import { resolveTarget } from "./paths.ts";
 
 export const layers = [
   "acl",

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 
 import OrderRow from "@/components/app/routes/orders/components/ledger/components/order";
-import { CURRENCY } from "@/components/app/routes/orders/components/ledger/constants";
+import { CURRENCY } from "@/components/app/routes/orders/constants";
 import type { Order } from "@/services/orders/types";
 import type { Intl, Message } from "framework";
 

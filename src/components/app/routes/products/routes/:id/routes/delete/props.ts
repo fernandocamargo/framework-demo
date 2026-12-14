@@ -1,4 +1,4 @@
-import { matches } from "@/components/app/components/modal/helpers/intent";
+import { matches } from "@/components/app/helpers/intent";
 
 export default ({
   intent,

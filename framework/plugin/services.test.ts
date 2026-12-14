@@ -14,13 +14,13 @@ import { enhance as enhanceAcl } from "./acl.ts";
 import { topLevelNames } from "./exports.ts";
 import { rootOf } from "./fixture.ts";
 import { enhanceHandlers } from "./index.ts";
+import { prepareRead } from "./reads.ts";
 import { transform as transformRoutes } from "./route-data.ts";
 import {
   enhanceOperations,
   enhanceService,
   enhanceStatechart,
   operationsOf,
-  prepareRead,
   readAsyncNames,
   readWrites,
   servicesNamed,

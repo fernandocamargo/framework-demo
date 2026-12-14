@@ -2,7 +2,7 @@ import { Button, Heading } from "react-aria-components";
 import { FocusScope } from "react-aria/FocusScope";
 
 import Modal from "@/components/app/components/modal";
-import { FOCUS } from "@/components/app/routes/products/routes/:id/routes/edit/constants";
+import { FOCUS } from "@/components/app/routes/products/constants";
 import { FieldError } from "framework";
 
 import Action from "./components/action";

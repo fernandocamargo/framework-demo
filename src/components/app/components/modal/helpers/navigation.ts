@@ -1,6 +1,6 @@
 import type { NavigateFunction } from "react-router";
 
-import { send } from "./intent";
+import { send } from "@/components/app/helpers/intent";
 
 export const dismiss = (
   navigate: NavigateFunction,

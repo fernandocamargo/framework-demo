@@ -1,6 +1,6 @@
+import { format } from "@/components/app/routes/products/helpers/examples";
 import type { Mocks } from "framework";
 
-import { format } from "./helpers/examples";
 import type { Props } from "./types";
 
 export default {

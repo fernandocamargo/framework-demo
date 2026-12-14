@@ -1,6 +1,6 @@
 import { createElement } from "react";
 
-import { CURRENCY } from "@/components/app/routes/orders/components/ledger/constants";
+import { CURRENCY } from "@/components/app/routes/orders/constants";
 import OrderLine from "@/components/app/routes/orders/routes/:id/components/line";
 import type { Line } from "@/services/orders/types";
 import type { Intl, Message } from "framework";

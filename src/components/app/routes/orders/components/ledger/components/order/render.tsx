@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { CURRENCY } from "@/components/app/routes/orders/components/ledger/constants";
+import { CURRENCY } from "@/components/app/routes/orders/constants";
 
 export default ({
   city,

@@ -1,11 +1,4 @@
-export type Row = {
-  change: number;
-  code: string;
-  high: number;
-  low: number;
-  name: string;
-  rate: number;
-};
+import type { Row } from "@/components/app/routes/report/types";
 
 export type Props = {
   date: string;

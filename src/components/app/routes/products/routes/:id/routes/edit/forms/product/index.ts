@@ -1,10 +1,4 @@
+import read from "@/components/app/routes/products/routes/:id/routes/edit/helpers/defaults";
 import type { Read } from "@/components/app/routes/products/routes/:id/routes/edit/types";
 
-export default ({ data: product }: { data: Read }) => ({
-  brand: product.brand ?? "",
-  category: product.category ?? "",
-  description: product.description ?? "",
-  price: String(product.price ?? ""),
-  stock: String(product.stock ?? 0),
-  title: product.title ?? "",
-});
+export default ({ data }: { data: Read }) => read({ data });

@@ -10,6 +10,7 @@
 // - Order that means something is kept: a chart's states (the first one is where it starts), a
 //   component's keys (listed as declared), an object under a comment that says its order matters,
 //   the statements of a file, Maps and Sets.
+import boundaries from "eslint-plugin-boundaries";
 import perfectionist from "eslint-plugin-perfectionist";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig } from "eslint/config";
@@ -165,6 +166,55 @@ export default defineConfig([
   {
     files: ["**/*.{cjs,cts}"],
     languageOptions: { sourceType: "commonjs" },
+  },
+  {
+    files: ["src/components/app/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}"],
+    ignores: ["**/*.{test,spec,stories}.*", "**/__tests__/**"],
+    plugins: { boundaries },
+    rules: {
+      "boundaries/dependencies": [
+        "error",
+        {
+          checkInternals: true,
+          default: "disallow",
+          policies: [
+            {
+              allow: [
+                {
+                  dependency: {
+                    relationship: { to: ["internal", "child", "descendant"] },
+                  },
+                },
+                {
+                  dependency: {
+                    relationship: { to: ["parent", "ancestor"] },
+                  },
+                  to: {
+                    element: {
+                      fileInternalPath: [
+                        "helpers/**",
+                        "types.ts",
+                        "constants.ts",
+                      ],
+                    },
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    settings: {
+      "boundaries/elements": [
+        { pattern: ["components/*", "routes/*"], type: "component" },
+      ],
+      // An import of a component folder resolves to the declaration the plugin generates for it.
+      // This rule checks the files inside folders, not the folders' entries.
+      "boundaries/ignore": [".framework-types/**"],
+      // The app's tsconfig resolves the @/ alias for the boundaries plugin.
+      "import/resolver": { typescript: { project: "tsconfig.json" } },
+    },
   },
   // A folder's type declarations live in its types.ts, as the folder model says.
   {

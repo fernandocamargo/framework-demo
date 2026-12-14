@@ -1,11 +1,7 @@
-import { format } from "@/components/app/routes/products/components/product-row/helpers/category";
+import { AVAILABILITY, CURRENCY } from "@/components/app/constants";
+import { classify, formatMoney } from "@/components/app/helpers/format";
+import { format } from "@/components/app/routes/products/helpers/category";
 import { select } from "@/components/app/routes/products/routes/:id/helpers/images";
-import {
-  AVAILABILITY,
-  classify,
-  CURRENCY,
-  formatMoney,
-} from "@/components/app/routes/stock/helpers/format";
 
 export default ({
   data: {

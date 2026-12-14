@@ -10,7 +10,7 @@ import { scanRoutes } from "#framework/shared/routes.ts";
 import type { ScannedRoute } from "#framework/shared/types.ts";
 
 import { readI18nAsset, readSkinAsset } from "./assets.ts";
-import { locate } from "./index.ts";
+import { locate } from "./paths.ts";
 import { prefixOf } from "./registry.ts";
 import {
   demandsIn,

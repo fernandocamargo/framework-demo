@@ -6,8 +6,8 @@ import folders from "#framework/shared/folders.cjs";
 import { scanRoutes } from "#framework/shared/routes.ts";
 import type { ScannedRoute } from "#framework/shared/types.ts";
 
+import { writeDeclaration } from "./declarations.ts";
 import { uses } from "./flag-routes.ts";
-import { writeDeclaration } from "./index.ts";
 import { readRedirect } from "./pages.ts";
 import { usesSearch } from "./search-routes.ts";
 import {

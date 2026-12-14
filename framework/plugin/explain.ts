@@ -7,6 +7,7 @@ import diagnostics from "#framework/shared/diagnostics.cjs";
 import { runSync } from "#framework/shared/effect.ts";
 import folders from "#framework/shared/folders.cjs";
 
+import { describe as describeRead } from "./address.ts";
 import { readDeclarations, read as readExports } from "./exports.ts";
 import {
   find as findFlag,
@@ -14,16 +15,16 @@ import {
   select as selectFlags,
 } from "./flags.ts";
 import { collect as collectFields, select as selectForms } from "./forms.ts";
-import { describeLayer, folderInputsEffect, locate } from "./index.ts";
+import { describeLayer, folderInputsEffect } from "./index.ts";
 import { collect } from "./inputs.ts";
 import { declareBinding, hasMarkers, parse, patternOf } from "./markers.ts";
+import { locate } from "./paths.ts";
 import {
   available,
   describe as describeRoutes,
   resolve as resolveRoute,
 } from "./route-data.ts";
 import {
-  describe as describeRead,
   hookOf,
   isAsyncOperation,
   operationsOf,

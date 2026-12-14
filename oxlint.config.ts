@@ -20,6 +20,11 @@ export default defineConfig({
   overrides: [
     ...(cloudflare.overrides ?? []),
     {
+      files: ["framework/**/*", "src/**/*", "tools/**/*"],
+      // types.ts reads layer types with typeof; type imports do not exist at runtime.
+      rules: { "import/no-cycle": ["error", { ignoreTypes: true }] },
+    },
+    {
       files: ["framework/**/*", "src/**/*"],
       rules: { "import/no-relative-parent-imports": "error" },
     },

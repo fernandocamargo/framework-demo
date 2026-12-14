@@ -1,4 +1,4 @@
-import { describe } from "@/components/app/routes/products/routes/:id/routes/edit/helpers/values";
+import { describe } from "@/components/app/routes/products/helpers/values";
 
 import {
   canPreview as canPreviewValue,

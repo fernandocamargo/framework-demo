@@ -1,11 +1,6 @@
-import {
-  AVAILABILITY,
-  classify,
-  CURRENCY,
-  formatMoney,
-} from "@/components/app/routes/stock/helpers/format";
-
-import { format } from "./helpers/category";
+import { AVAILABILITY, CURRENCY } from "@/components/app/constants";
+import { classify, formatMoney } from "@/components/app/helpers/format";
+import { format } from "@/components/app/routes/products/helpers/category";
 
 export default ({
   intl: { formatNumber },

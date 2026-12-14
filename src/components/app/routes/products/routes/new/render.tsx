@@ -1,5 +1,5 @@
 import Modal from "@/components/app/components/modal";
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
+import { TITLE } from "@/components/app/routes/products/constants";
 
 import { render } from "./helpers/editor";
 

@@ -16,11 +16,11 @@ import { scanRoutes } from "#framework/shared/routes.ts";
 import type { Entry } from "#framework/shared/types.ts";
 
 import { read as readCallables } from "./exports.ts";
-import { resolveTarget } from "./index.ts";
 import { collect } from "./inputs.ts";
 import { select } from "./interim.ts";
 import { parse } from "./markers.ts";
 import { readTag } from "./markup.ts";
+import { resolveTarget } from "./paths.ts";
 import { exportsOf, planRegistry } from "./registry.ts";
 import { programOf } from "./services.ts";
 import type {

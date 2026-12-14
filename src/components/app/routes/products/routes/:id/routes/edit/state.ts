@@ -1,9 +1,9 @@
 import { replaceEqualDeep } from "@tanstack/react-query";
 
-import { follow } from "@/components/app/components/modal/helpers/listener";
+import { follow } from "@/components/app/helpers/listener";
+import { describe } from "@/components/app/routes/products/helpers/values";
 
 import defaultsOf from "./forms/product";
-import { describe } from "./helpers/values";
 import type { Context } from "./types";
 
 export const description =

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import type props from "@/components/app/routes/stock/props";
+import type { Report } from "@/components/app/routes/stock/types";
 
-export type Props = Omit<ReturnType<typeof props>["figures"][number], "key"> & {
+export type Props = Omit<Report["figures"][number], "key"> & {
   label: ReactNode;
 };

@@ -6,13 +6,13 @@ import type { ESTree, Plugin } from "vite";
 
 import folders from "#framework/shared/folders.cjs";
 
+import { describe } from "./address.ts";
 import { readDeclarations, readDefault } from "./exports.ts";
 import { find } from "./flags.ts";
-import { resolveTarget } from "./index.ts";
 import { parse } from "./markers.ts";
+import { resolveTarget } from "./paths.ts";
 import { exportsOf, factoryOf } from "./registry.ts";
 import {
-  describe,
   isAsynchronousOperation,
   operationKey,
   programOf,

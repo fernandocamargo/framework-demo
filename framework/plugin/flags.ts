@@ -12,7 +12,6 @@ import {
   reserve,
   topLevelNames,
 } from "./exports.ts";
-import { locate } from "./index.ts";
 import {
   hasKey,
   isProperty,
@@ -21,6 +20,7 @@ import {
   parse,
   patternOf,
 } from "./markers.ts";
+import { locate } from "./paths.ts";
 import { expose } from "./route-data.ts";
 import type { Callable, FlagOptions as Options } from "./types.ts";
 

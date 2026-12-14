@@ -1,7 +1,7 @@
 import { Button, Heading } from "react-aria-components";
 
 import Session from "@/components/app/components/session";
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
+import { TITLE } from "@/components/app/routes/products/constants";
 
 export default ({
   acl: { allowed },

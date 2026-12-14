@@ -1,4 +1,4 @@
-import { CURRENCY } from "@/components/app/routes/orders/components/ledger/constants";
+import { CURRENCY } from "@/components/app/routes/orders/constants";
 import {
   describe,
   format,

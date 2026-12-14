@@ -1,6 +1,6 @@
 import { Button, Heading } from "react-aria-components";
 
-import { CURRENCY } from "@/components/app/routes/orders/components/ledger/constants";
+import { CURRENCY } from "@/components/app/routes/orders/constants";
 import { create } from "@/components/app/routes/orders/routes/:id/helpers/lines";
 
 export default ({

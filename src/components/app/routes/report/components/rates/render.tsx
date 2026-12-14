@@ -1,6 +1,6 @@
 import Export from "@/components/app/routes/report/components/export";
-import { read } from "@/components/app/routes/report/components/export/helpers";
 import Trades from "@/components/app/routes/report/components/trades";
+import { read } from "@/components/app/routes/report/helpers/rows";
 
 import {
   createFigure,

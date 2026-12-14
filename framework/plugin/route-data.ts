@@ -7,6 +7,11 @@ import diagnostics from "#framework/shared/diagnostics.cjs";
 import folders from "#framework/shared/folders.cjs";
 
 import {
+  readNames as readAddress,
+  selectParameter,
+  selectSearch,
+} from "./address.ts";
+import {
   isDefaultExport,
   read,
   readDeclarations,
@@ -15,7 +20,6 @@ import {
   reserve,
   topLevelNames,
 } from "./exports.ts";
-import { locate } from "./index.ts";
 import {
   followsHooks,
   hasKey,
@@ -26,11 +30,7 @@ import {
   parse,
   patternOf,
 } from "./markers.ts";
-import {
-  readNames as readAddress,
-  selectParameter,
-  selectSearch,
-} from "./services.ts";
+import { locate } from "./paths.ts";
 import type { Callable, RouteDataOptions as Options } from "./types.ts";
 
 export type { RouteDataOptions as Options } from "./types.ts";

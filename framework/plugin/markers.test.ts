@@ -1029,7 +1029,8 @@ await test("field controls reject a repeated marker", verifyRepeatedField);
 export const verifyFlags = async (context: TestContext) => {
   const { transform } = await import("./flags.ts");
   const { enhance } = await import("./acl.ts");
-  const { enhanceOperations, prepareRead } = await import("./services.ts");
+  const { enhanceOperations } = await import("./services.ts");
+  const { prepareRead } = await import("./reads.ts");
 
   const root = rootOf(context, {
     "clients/flags/definitions.ts":
@@ -1164,7 +1165,7 @@ await test(
 
 export const verifyReadOptions = async (context: TestContext) => {
   const { transform } = await import("./read-options.ts");
-  const { prepareRead } = await import("./services.ts");
+  const { prepareRead } = await import("./reads.ts");
 
   const root = rootOf(context, {
     "components/identity/async.ts":

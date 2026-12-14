@@ -1,7 +1,7 @@
 import { fromCallback } from "xstate";
 import type { CallbackLogicFunction } from "xstate";
 
-import type { Intent, Message } from "@/components/app/components/modal/types";
+import type { Intent, Message } from "@/components/app/types";
 
 export const forward = (
   send: (message: Message) => void,

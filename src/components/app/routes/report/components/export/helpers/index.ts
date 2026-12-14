@@ -1,23 +1,6 @@
 import type Papa from "papaparse";
 
-import type { Row } from "@/components/app/routes/report/components/export/types";
-import type props from "@/components/app/routes/report/components/rates/props";
-
-export const read = ({
-  change: { value: change },
-  code,
-  high: { value: high },
-  low: { value: low },
-  name,
-  rate: { value: rate },
-}: ReturnType<typeof props>["rows"][number]): Row => ({
-  change,
-  code,
-  high,
-  low,
-  name,
-  rate,
-});
+import type { Row } from "@/components/app/routes/report/types";
 
 export const collect = ({ change, code, high, low, name, rate }: Row) => [
   code,

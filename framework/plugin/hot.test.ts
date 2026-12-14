@@ -22,14 +22,13 @@ import type { EnvironmentModuleNode } from "vite";
 import { compileRender, put, rootOf } from "./fixture.ts";
 import framework, {
   cacheKeyOf,
-  moduleAst,
-  printer,
   reload,
   resolveOptions,
   skinsAst,
   staleRendersOf,
   writeTypes,
 } from "./index.ts";
+import { moduleAst, printer } from "./syntax.ts";
 
 export const hookContext = {
   addWatchFile() {},

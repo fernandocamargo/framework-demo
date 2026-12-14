@@ -8,7 +8,3 @@ export type Props = {
   pathname: string;
   role?: "alertdialog" | "dialog";
 };
-
-export type Intent = { target?: EventTarget; type: "cancel" | "close" };
-
-export type Message = { type: Intent["type"] };

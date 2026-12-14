@@ -6,7 +6,7 @@ import readLedger from "./components/ledger/async";
 import { summarize } from "./components/ledger/helpers/paging";
 import { format } from "./components/ledger/helpers/rows";
 import readRegions from "./components/regions/async";
-import { PLACES } from "./components/regions/style/tiles";
+import { PLACES } from "./components/regions/helpers/grid";
 import { change } from "./helpers/search";
 
 export const orders = pagedCarts.flatMap(join.bind(undefined, users));

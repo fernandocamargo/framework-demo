@@ -1,4 +1,4 @@
-import { DEMOS } from "@/components/app/components/session/helpers/accounts";
+import { DEMOS } from "@/components/app/constants";
 
 import { serve as enable } from "./helpers/flags";
 import type { SignIn } from "./types";

@@ -9,7 +9,7 @@ import folders from "#framework/shared/folders.cjs";
 import { slicesOf, storeOf } from "#framework/shared/session.cjs";
 
 import { isDefaultExport, reserve, topLevelNames } from "./exports.ts";
-import { printTree } from "./providers.ts";
+import { printTree } from "./trees.ts";
 import type { Change, SessionOptions as Options, Slice } from "./types.ts";
 
 export type { Change, SessionOptions as Options, Slice } from "./types.ts";

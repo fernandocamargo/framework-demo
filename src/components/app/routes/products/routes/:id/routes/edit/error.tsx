@@ -1,6 +1,6 @@
 import { Button, Heading } from "react-aria-components";
 
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
+import { TITLE } from "@/components/app/routes/products/constants";
 
 export default ({
   i18n: {

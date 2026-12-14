@@ -1,6 +1,6 @@
 import { createElement } from "react";
 
-import { TITLE } from "@/components/app/routes/products/routes/:id/constants";
+import { TITLE } from "@/components/app/routes/products/constants";
 
 export const createFallback = (close: string, loading: string) =>
   createElement(

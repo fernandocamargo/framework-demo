@@ -8,6 +8,7 @@ import diagnostics from "#framework/shared/diagnostics.cjs";
 import bindings from "#framework/shared/field-binding.cjs";
 import folders from "#framework/shared/folders.cjs";
 
+import { reserve } from "./exports.ts";
 import {
   assignment,
   call,
@@ -20,8 +21,7 @@ import {
   object,
   printer,
   property,
-  reserveName,
-} from "./index.ts";
+} from "./syntax.ts";
 import type { Alias, LayerInputs } from "./types.ts";
 
 export const prepare = (
@@ -400,7 +400,7 @@ export const transform = (root: string, code: string, id: string) => {
     );
 
   const edits = new MagicString(code);
-  const control = reserveName(code.match(/\w+/g) ?? [], "FrameworkControl");
+  const control = reserve(code.match(/\w+/g) ?? [], "FrameworkControl");
   lower(edits, source, control, source);
 
   if (edits.hasChanged())

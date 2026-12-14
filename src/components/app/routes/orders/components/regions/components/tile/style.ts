@@ -1,4 +1,4 @@
-import { rules } from "@/components/app/routes/orders/components/regions/style/tiles";
+import { rules } from "@/components/app/routes/orders/components/regions/helpers/grid";
 import { css } from "framework";
 
 export default () => css`

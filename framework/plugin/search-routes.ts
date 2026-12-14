@@ -6,8 +6,8 @@ import folders from "#framework/shared/folders.cjs";
 
 import { read } from "./exports.ts";
 import { layers } from "./flag-routes.ts";
-import { resolveTarget } from "./index.ts";
 import { hasKey, isProperty, keyOf, parse, patternOf } from "./markers.ts";
+import { resolveTarget } from "./paths.ts";
 import type { Callable, MarkerMember } from "./types.ts";
 
 export const STABLE_LOCATION_KEYS = new Set(["hash", "pathname", "state"]);

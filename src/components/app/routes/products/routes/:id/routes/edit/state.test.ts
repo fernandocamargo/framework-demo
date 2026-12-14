@@ -1,7 +1,7 @@
 import type { NavigateOptions, To } from "react-router";
 import { waitFor } from "xstate";
 
-import { create, send } from "@/components/app/components/modal/helpers/intent";
+import { create, send } from "@/components/app/helpers/intent";
 import type { Changes } from "@/services/products/types";
 import {
   createTestForm,

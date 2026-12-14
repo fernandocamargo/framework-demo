@@ -20,15 +20,15 @@ import {
 } from "#framework/shared/mocks.ts";
 import type { Entry } from "#framework/shared/types.ts";
 
+import { describe } from "./address.ts";
 import { remove } from "./examples.ts";
 import { reserve, topLevelNames } from "./exports.ts";
-import { locate, resolveTarget } from "./index.ts";
+import { locate, resolveTarget } from "./paths.ts";
 import { CLASSIFICATION, classify, createProgram } from "./routes.ts";
 import {
   branchesOf,
   defaultExportOf,
   demandsIn,
-  describe,
   localOf,
   serviceNamed,
   servicesNamed,

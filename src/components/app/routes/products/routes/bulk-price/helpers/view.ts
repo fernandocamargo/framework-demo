@@ -1,6 +1,7 @@
 import { createElement, Fragment } from "react";
 import { Button } from "react-aria-components";
 
+import { formatMoney } from "@/components/app/helpers/format";
 import Action from "@/components/app/routes/products/routes/bulk-price/components/action";
 import type schema from "@/components/app/routes/products/routes/bulk-price/forms/change/schema";
 import { change } from "@/components/app/routes/products/routes/bulk-price/rule";
@@ -12,7 +13,6 @@ import type {
   StepsProps,
   Values,
 } from "@/components/app/routes/products/routes/bulk-price/types";
-import { formatMoney } from "@/components/app/routes/stock/helpers/format";
 import type { Category, Listed } from "@/services/products/types";
 import type { Field, Intl } from "framework";
 

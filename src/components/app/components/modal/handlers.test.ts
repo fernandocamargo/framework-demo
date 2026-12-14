@@ -1,8 +1,9 @@
 import type { NavigateOptions, To } from "react-router";
 import { createActor, createMachine } from "xstate";
 
-import { create, matches } from "./helpers/intent";
-import { follow } from "./helpers/listener";
+import { create, matches } from "@/components/app/helpers/intent";
+import { follow } from "@/components/app/helpers/listener";
+
 import { dismiss } from "./helpers/navigation";
 
 export async function verifyClosing() {

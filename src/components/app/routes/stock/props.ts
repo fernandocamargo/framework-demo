@@ -1,11 +1,7 @@
-import {
-  formatMoney,
-  formatProduct,
-  formatRow,
-  LOW_STOCK,
-  name,
-  readUnits,
-} from "./helpers/format";
+import { LOW_STOCK } from "@/components/app/constants";
+import { formatMoney } from "@/components/app/helpers/format";
+
+import { formatProduct, formatRow, name, readUnits } from "./helpers/format";
 import { byCategory, lead, shortest, totals } from "./summary";
 
 export default ({
