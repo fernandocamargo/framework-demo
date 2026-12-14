@@ -84,14 +84,25 @@ export default () => css`
     display: contents;
   }
   [itemprop="offers"] > div {
+    --stock-stepper: 28px;
     grid-area: stock;
-    display: flex;
+    display: grid;
+    grid-template-areas: "decrease inventory increase";
+    grid-template-columns: var(--stock-stepper) max-content var(--stock-stepper);
     align-items: center;
     justify-content: end;
     gap: 10px;
+    min-block-size: var(--stock-stepper);
+  }
+  [itemprop="offers"] > div > button:first-of-type {
+    grid-area: decrease;
+  }
+  [itemprop="offers"] > div > button:last-of-type {
+    grid-area: increase;
   }
   /* The count is a figure. A low count is marked; an empty shelf is marked in red. */
   [itemprop="inventoryLevel"] {
+    grid-area: inventory;
     min-inline-size: 11ch;
     padding: 2px 0;
     color: var(--dim);
@@ -118,9 +129,9 @@ export default () => css`
   }
   /* The steppers answer intent: they are drawn in pencil until the hand is on the entry. */
   [itemprop="offers"] > div > button {
-    inline-size: 28px;
-    block-size: 28px;
-    min-block-size: 28px;
+    inline-size: var(--stock-stepper);
+    block-size: var(--stock-stepper);
+    min-block-size: var(--stock-stepper);
     padding: 0;
     border-color: transparent;
     background: transparent;
@@ -199,10 +210,8 @@ export default () => css`
     color: var(--sheet);
   }
   @media (pointer: coarse) {
-    [itemprop="offers"] > div > button {
-      inline-size: 44px;
-      block-size: 44px;
-      min-block-size: 44px;
+    [itemprop="offers"] > div {
+      --stock-stepper: 44px;
     }
     > div:not([itemprop]) > a {
       display: inline-flex;

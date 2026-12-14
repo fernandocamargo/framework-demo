@@ -6,8 +6,8 @@ export default () => css`
     inset: 0;
     z-index: 100;
     display: grid;
-    place-items: center;
-    padding: var(--space-3);
+    place-items: start center;
+    padding: clamp(32px, 7vh, 72px) var(--space-4);
     background: var(--overlay);
     backdrop-filter: var(--scrim-filter);
     view-transition-name: scrim;
@@ -18,7 +18,8 @@ export default () => css`
   }
   > .react-aria-Modal {
     inline-size: min(48rem, 100%);
-    max-block-size: calc(100dvh - 24px);
+    min-block-size: 10rem;
+    max-block-size: calc(100dvh - clamp(64px, 14vh, 144px));
     overflow: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--layer-border);
@@ -66,6 +67,10 @@ export default () => css`
     }
   }
   .react-aria-Dialog footer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background: var(--layer);
     display: flex;
     flex-wrap: wrap;
     justify-content: end;
@@ -80,6 +85,23 @@ export default () => css`
     min-block-size: min(30rem, 75dvh);
     > ul {
       padding: var(--space-4);
+    }
+  }
+  @media (width < 48rem) {
+    & {
+      place-items: end center;
+      padding: 24px 0 0;
+    }
+    > .react-aria-Modal {
+      inline-size: 100%;
+      max-block-size: calc(100dvh - 24px);
+      border-inline: 0;
+      border-block-end: 0;
+      border-end-end-radius: 0;
+      border-end-start-radius: 0;
+    }
+    .react-aria-Dialog footer {
+      padding-block-end: calc(var(--space-4) + env(safe-area-inset-bottom));
     }
   }
 `;

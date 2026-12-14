@@ -119,6 +119,7 @@ export type BoundaryInputs = Pick<
   | "placeholder"
   | "placeholderMessages"
   | "read"
+  | "skins"
 >;
 
 /** A kind of file event the watcher reports. */

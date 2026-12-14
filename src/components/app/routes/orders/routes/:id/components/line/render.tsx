@@ -26,7 +26,7 @@ export default ({
       <figure>
         <img alt="" itemProp="image" loading="lazy" src={thumbnail} />
       </figure>
-      <Link to={`/products/${id}`}>
+      <Link to={`/products/${id}`} preventScrollReset>
         <span itemProp="name">{title}</span>
       </Link>
     </span>

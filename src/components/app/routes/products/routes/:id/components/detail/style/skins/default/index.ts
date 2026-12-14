@@ -56,6 +56,7 @@ export default () => css`
   > .react-aria-Group > figure > div > img {
     inline-size: 100%;
     block-size: 100%;
+    display: block;
     object-fit: contain;
     mix-blend-mode: multiply;
   }

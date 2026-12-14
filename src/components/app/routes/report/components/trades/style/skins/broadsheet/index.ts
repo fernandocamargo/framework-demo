@@ -1,13 +1,9 @@
 import { css } from "framework";
 
-/* The block holds a head row and the eight trades that the feed keeps (TRADE_LIMIT). */
 export default () => css`
   & {
     --trade-padding: var(--space-4);
     --trade-row: 40px;
-    min-block-size: calc(
-      2 * var(--trade-padding) + 9 * var(--trade-row) + 2.1rem + 2px
-    );
     padding: var(--trade-padding);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -66,7 +62,7 @@ export default () => css`
   thead > tr {
     block-size: var(--trade-row);
   }
-  > section[aria-busy="true"] > svg {
+  > [data-trades-body][aria-busy="true"] > svg {
     display: none;
   }
   @media (max-width: 40rem) {

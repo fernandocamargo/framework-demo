@@ -129,7 +129,8 @@ export default () => css`
   }
   @media (width < 48rem) {
     > button {
-      max-inline-size: 11rem;
+      min-inline-size: 0;
+      max-inline-size: min(11rem, 100%);
       padding-inline: 14px;
     }
     [popover] {

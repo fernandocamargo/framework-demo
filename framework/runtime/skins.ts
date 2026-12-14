@@ -1,10 +1,12 @@
 import type { Action } from "@reduxjs/toolkit";
 import { queryOptions } from "@tanstack/react-query";
+import { use } from "react";
 import { REHYDRATE } from "redux-persist";
 
 import { isObject, isText as isString, report } from "./errors.ts";
 import { queries } from "./queries.ts";
 import { isBootstrapped, listener, store } from "./session.ts";
+import { trackSkin } from "./skin-installation.ts";
 import { install } from "./style.ts";
 import type {
   FlatSession,
@@ -105,6 +107,40 @@ export const applySingleSkin = (
 
 export const ignore = () => undefined;
 
+export const useSkinReady = (
+  path: string,
+  scope: string,
+  loaders: SkinLoaders,
+) => {
+  if (!isBootstrapped()) return;
+
+  const target = resolveSkin(loaders, store.getState());
+
+  if (!target) return;
+
+  // Registered folders keep their current sheet until the skin batch commits.
+  if (
+    typeof document !== "undefined" &&
+    document.head.querySelector(
+      `style[data-component="${CSS.escape(path)}"][data-skin][media="all"]`,
+    )
+  )
+    return;
+
+  const options = skinQuery(path, loaders, target);
+
+  const existing = queries.getQueryCache().find<SkinEntry>({
+    exact: true,
+    queryKey: options.queryKey,
+  });
+
+  const loaded =
+    existing?.state.data ??
+    use(existing?.promise ?? queries.fetchQuery(options));
+
+  if (loaded.module) installSkin(path, scope, target, loaded.module);
+};
+
 export const switchRegisteredSkin = (entry: RegisteredSkin) => {
   const { loaders, path, scope } = entry;
   const state = store.getState();
@@ -124,9 +160,11 @@ export const switchRegisteredSkin = (entry: RegisteredSkin) => {
     return;
   }
 
-  void queries
-    .ensureQueryData(skinQuery(path, loaders, target))
-    .then(applySingleSkin.bind(undefined, entry, target), ignore);
+  trackSkin(
+    queries
+      .ensureQueryData(skinQuery(path, loaders, target))
+      .then(applySingleSkin.bind(undefined, entry, target), ignore),
+  );
 };
 
 export const resolveUpdatedSkin = (module: SkinModule) =>
@@ -210,9 +248,11 @@ export const dispatchSkinChange = () => {
     return;
   }
 
-  void Promise.all(pending).then(
-    commitSkinBatch.bind(undefined, expected, snapshot),
-    ignore,
+  trackSkin(
+    Promise.all(pending).then(
+      commitSkinBatch.bind(undefined, expected, snapshot),
+      ignore,
+    ),
   );
 };
 

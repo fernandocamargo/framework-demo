@@ -223,6 +223,16 @@ export default () => css`
 
   /* A phone: the sheets move to a bar under the thumb, and the tools to a sheet that rises from it. */
   @media (width < 48rem) {
+    > header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px 10rem;
+    }
+    > header > [class~="components/app/components/palette"] {
+      grid-column: 2;
+    }
+    > header > [class~="components/app/components/session"] {
+      grid-column: 3;
+    }
     > header > h1 {
       margin-inline-end: auto;
     }

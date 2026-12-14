@@ -100,8 +100,14 @@ export default () => css`
   a {
     color: var(--muted);
   }
+  section[aria-labelledby="observatory-feed"] {
+    --seismic-feed-size: 15rem;
+    display: grid;
+    grid-template-rows: auto var(--seismic-feed-size);
+    align-content: start;
+  }
   section[aria-labelledby="observatory-feed"] ol {
-    max-block-size: 15rem;
+    scrollbar-gutter: stable;
     overflow-y: auto;
     margin: 0;
     padding: 0;

@@ -6,9 +6,11 @@ export default () => css`
     grid-area: status;
     display: flex;
     align-items: center;
-    align-self: center;
+    align-self: stretch;
+    justify-self: stretch;
     gap: 8px;
     margin: 0;
+    min-block-size: calc(2lh + 28px);
     padding: 14px var(--gutter);
     color: var(--dim);
     font-size: var(--type-caption);
@@ -46,6 +48,7 @@ export default () => css`
   }
   @media (max-width: 40rem) {
     &:is(output) {
+      min-block-size: calc(2lh + 16px);
       padding-block: 4px 12px;
     }
   }

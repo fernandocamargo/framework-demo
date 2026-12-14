@@ -2,12 +2,22 @@ import { css } from "framework";
 
 export default () => css`
   > button {
+    position: relative;
     padding: var(--space-2) 14px;
     cursor: pointer;
   }
-  data {
-    margin-inline-start: var(--space-2);
+  > button > data {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    min-inline-size: 1.25em;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--type-caption);
     font-variant-numeric: tabular-nums;
+    text-align: center;
+    pointer-events: none;
   }
   &[data-loading] {
     position: fixed;

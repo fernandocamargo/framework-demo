@@ -8,7 +8,9 @@ export default () => css`
     display: grid;
     gap: var(--space-3);
     inline-size: min(24rem, calc(100vw - 2rem));
-    max-block-size: calc(100dvh - var(--header) - var(--footer) - 16px);
+    block-size: min(20rem, calc(100dvh - var(--header) - var(--footer) - 16px));
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-auto-rows: auto;
     overflow: auto;
     padding: var(--space-4);
     border: 1px solid var(--border-strong);
@@ -51,6 +53,9 @@ export default () => css`
     line-height: var(--lh, 1.4);
     letter-spacing: var(--tracking-panel, normal);
   }
+  [itemprop="step"] {
+    overflow: auto;
+  }
   [itemprop="text"] {
     color: var(--muted);
     font-size: var(--type-small);
@@ -60,7 +65,7 @@ export default () => css`
       inset-block-end: calc(
         56px + var(--space-4) + env(safe-area-inset-bottom)
       );
-      max-block-size: calc(100dvh - 7rem - env(safe-area-inset-bottom));
+      block-size: min(20rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
     }
   }
   progress {

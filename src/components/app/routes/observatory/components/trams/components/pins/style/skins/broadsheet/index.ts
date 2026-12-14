@@ -3,16 +3,12 @@ import { css } from "framework";
 export default () => css`
   &:is(output) {
     grid-area: status;
-    align-self: baseline;
+    align-self: start;
+    min-block-size: 2lh;
     margin: 0;
-    text-align: end;
-  }
-  @media (max-width: 40rem) {
-    &:is(output) {
-      text-align: start;
-    }
-  }
-  &:is(output) {
+    justify-self: stretch;
+    text-align: start;
+
     color: var(--muted);
     font-size: var(--type-small);
   }

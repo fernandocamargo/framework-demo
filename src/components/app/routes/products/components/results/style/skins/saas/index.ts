@@ -20,4 +20,10 @@ export default () => css`
     gap: var(--space-2);
     font-size: 0;
   }
+  @media (width < 48rem) {
+    > div {
+      flex-basis: 100%;
+      min-block-size: var(--control);
+    }
+  }
 `;

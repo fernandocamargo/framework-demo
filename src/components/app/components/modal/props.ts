@@ -1,6 +1,7 @@
 // React Compiler may memoize handler factories. Read route context in the props hook.
 export default ({
   children,
+  fillOnMobile,
   label,
   labelledBy,
   onDismiss,
@@ -12,6 +13,7 @@ export default ({
   },
 }) => ({
   children,
+  fillOnMobile,
   label,
   labelledBy,
   navigate,

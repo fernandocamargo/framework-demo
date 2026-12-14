@@ -119,6 +119,7 @@ export default ({
       labelledBy="bulk-price-title"
       onDismiss={dismiss}
       pathname="/products"
+      fillOnMobile
     >
       <section
         className={className}

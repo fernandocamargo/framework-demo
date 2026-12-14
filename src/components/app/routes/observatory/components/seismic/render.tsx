@@ -115,9 +115,9 @@ export default ({
           </small>
         </figure>
 
-        {!!events.length && (
-          <section aria-labelledby="observatory-feed" className="catalogue">
-            <h4 id="observatory-feed">{feed}</h4>
+        <section aria-labelledby="observatory-feed" className="catalogue">
+          <h4 id="observatory-feed">{feed}</h4>
+          {!!events.length && (
             <ol>
               {events.map(
                 list.bind(undefined, {
@@ -129,8 +129,8 @@ export default ({
                 }),
               )}
             </ol>
-          </section>
-        )}
+          )}
+        </section>
       </div>
 
       {details && (

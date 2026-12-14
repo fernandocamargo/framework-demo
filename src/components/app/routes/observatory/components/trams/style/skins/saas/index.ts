@@ -12,7 +12,7 @@ export default () => css`
   figure {
     display: grid;
     grid-template-areas: "title status" "map map" "credit credit";
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) min(48%, 20rem);
     gap: var(--space-3);
     margin: 0;
   }
