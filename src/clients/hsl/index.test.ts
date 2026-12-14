@@ -56,6 +56,7 @@ export async function verifyStoppedAfterConnection() {
     expect(connection.options).toMatchObject({
       host: new URL(HSL_SOCKET).hostname,
       reconnectPeriod: 5000,
+      timerVariant: "native",
     });
     expect(subscribe).toHaveBeenCalledExactlyOnceWith(TRAM_TOPIC);
     expect(end).not.toHaveBeenCalled();
