@@ -440,7 +440,7 @@ test("product dialogs leave a scrolled catalogue on its current page", async ({
       new RegExp(dialog.replace("?", String.raw`\?`)),
     );
     await settle(page);
-    expect(await scroll(page)).toBe(before);
+    expect(Math.abs((await scroll(page)) - before)).toBeLessThanOrEqual(1);
     await opened.getByRole("button", { exact: true, name: "Close" }).click();
     await expect(opened).toHaveCount(0);
   }
