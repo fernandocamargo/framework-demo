@@ -180,11 +180,12 @@ test("the report is the default route and loads its styles", async ({
   // footer's preferences and their choices, the skins of the active Report and its loaded children,
   // and the toasts container. Unvisited routes, error layers, and lazy panels load no skins on
   // startup.
-  await expect(skins).toHaveCount(14);
+  await expect(skins).toHaveCount(15);
   const owners = await Promise.all((await skins.all()).map(readOwner));
 
   expect(owners.sort(compareOwners)).toEqual([
     "components/app",
+    "components/app/components/flags",
     "components/app/components/keyboard",
     "components/app/components/palette",
     "components/app/components/session",
