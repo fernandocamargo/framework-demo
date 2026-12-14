@@ -1,0 +1,132 @@
+src/components/app/routes/observatory/components/trams/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 16
+framework/plugin/index.ts
+  s_249f67dfe2a51e::t_731797e887d64f 1239-1241,1335-1338,1819-1823,1845,1847-1855
+  s_249f67dfe2a51e::t_ee064cd0dc26d6 826,832,1218,1265-1267,1791,1796-1818,1824-1832,2130,2319
+framework/plugin/types.ts
+  s_249f67dfe2a51e::t_ee064cd0dc26d6 122
+src/components/app/components/palette/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 15-39,41-48,52-54,56-59,65-73
+src/components/app/components/tour/components/panel/style.ts
+  s_249f67dfe2a51e::t_c23a860862f666 11-13,56-58,68
+src/components/app/routes/report/components/trades/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 21,25,32
+src/components/app/components/modal/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 9-10,21-22,70-73,90-105
+  s_249f67dfe2a51e::t_29b34c0a776312 106
+src/components/app/routes/observatory/components/trams/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 16-22
+src/components/app/routes/observatory/components/trams/components/pins/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 10
+  s_249f67dfe2a51e::t_ee9bcd1e6b6be6 9,13,51
+src/components/app/routes/observatory/components/trams/style/skins/broadsheet/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 17
+src/components/app/routes/products/routes/:id/components/detail/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 59
+src/components/app/routes/report/components/trades/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 15-28,30-37,39
+  s_249f67dfe2a51e::t_12484351fefc1f 14,29,38,40
+framework/runtime/route.ts
+  s_249f67dfe2a51e::t_ee064cd0dc26d6 255-260
+  s_249f67dfe2a51e::t_64649cc81cce7e 19
+src/components/app/routes/orders/routes/:id/components/line/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 29
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 118-120,132-133
+src/components/app/components/lab/style.ts
+  s_249f67dfe2a51e::t_c23a860862f666 9
+  s_249f67dfe2a51e::t_caa23b98eb8a34 5,10-17,19-20
+src/components/app/routes/observatory/components/trams/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 15
+src/components/app/routes/observatory/components/seismic/style.ts
+  s_249f67dfe2a51e::t_c23a860862f666 110
+  s_249f67dfe2a51e::t_396db2b4e622b5 103-108
+framework/runtime/skin-installation.ts
+  s_249f67dfe2a51e::t_64649cc81cce7e 2-13
+  s_249f67dfe2a51e::t_99c2217a4a2dda 1
+src/components/app/routes/observatory/components/trams/components/pins/style/skins/broadsheet/index.ts
+  s_249f67dfe2a51e::t_c23a860862f666 9-10
+  s_249f67dfe2a51e::t_71d86ca7644b58 6-7,11
+src/components/app/routes/products/components/bulk-price-link/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 8
+src/components/app/components/modal/props.ts
+  s_249f67dfe2a51e::t_aa42a3e519c3bd 4,16
+framework/runtime/skins.ts
+  s_249f67dfe2a51e::t_ee064cd0dc26d6 3,115-137,140-143,163-167,251-255
+  s_249f67dfe2a51e::t_64649cc81cce7e 9
+  s_249f67dfe2a51e::t_731797e887d64f 110-114,138-139
+e2e/stability.spec.ts
+  s_249f67dfe2a51e::t_26ed913c2e8a66 341,343,364,366,373,375,378,380,421,423-467
+  s_249f67dfe2a51e::t_aa42a3e519c3bd 400-402
+  s_249f67dfe2a51e::t_33b7c3a52eff43 1-340,342,344-363,365,367-372,374,376-377,379,381-399,403-420,422,468-469
+src/components/app/routes/observatory/components/trams/style.ts
+  s_249f67dfe2a51e::t_c23a860862f666 1-18
+src/components/app/routes/products/components/create-link/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 8
+src/components/app/routes/products/components/delete-link/render.tsx
+  s_249f67dfe2a51e::t_c23a860862f666 16
+src/components/app/routes/report/components/trades/style.ts
+  s_249f67dfe2a51e::t_c23a860862f666 1-15
+e2e/fixtures/trams.ts
+  s_2e1e73c861ea94::t_a5ebbb2341774b 1,13,15-17,20,35
+framework/runtime/__tests__/skins.test.ts
+  s_249f67dfe2a51e::t_a7f791e065a0a0 4,15,25,51,117,120-121,264,277-278,335,786-832
+index.html
+  s_249f67dfe2a51e::t_8d401fd19c8850 15-21
+src/components/app/components/lab/helpers/content.ts
+  s_249f67dfe2a51e::t_139b3c7c12da5f 23-24
+src/components/app/components/modal/render.tsx
+  s_249f67dfe2a51e::t_6a864ec63bd404 10,27
+src/components/app/components/modal/style.ts
+  s_249f67dfe2a51e::t_4fac36db8bfaed 1-9
+src/components/app/components/modal/types.ts
+  s_249f67dfe2a51e::t_13f284592ce2fb 5
+src/components/app/components/session/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_55b574fb134d2f 132-133
+src/components/app/routes/observatory/components/seismic/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_71dd9c70e96f1d 102-104
+src/components/app/routes/products/components/product-row/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_d37fb7088a466d 87,89-91,95-101,105,132-134,213-214
+src/components/app/routes/products/components/product-row/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_b7518f217c51e2 124
+src/components/app/routes/products/components/results/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_f72389793267ad 23-28
+src/components/app/routes/products/routes/:id/render.tsx
+  s_2e1e73c861ea94::t_e89b3c10d561c0 9-14
+src/components/app/routes/products/routes/bulk-price/render.tsx
+  s_249f67dfe2a51e::t_a2e318b8d2c921 122
+src/components/app/routes/report/components/trades/style/skins/broadsheet/index.ts
+  s_249f67dfe2a51e::t_84a39f04005170 65
+src/components/app/routes/report/components/trades/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_95c334244db3f5 54,57,64
+src/components/app/style/skins/default/index.ts
+  s_249f67dfe2a51e::t_1934d7f69ba632 226-235
+src/components/app/style/skins/saas/index.ts
+  s_249f67dfe2a51e::t_71b6f57e5b3e0d 185-194
+vite.config.ts
+  s_249f67dfe2a51e::t_9e1dfd267b19c4 124-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aed76d3e8f2f64da28f33d9542b00e45e34f8429",
+  "prompts": {},
+  "sessions": {
+    "s_249f67dfe2a51e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2744b-1b6d-74e2-9295-2c45218ab6da",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
