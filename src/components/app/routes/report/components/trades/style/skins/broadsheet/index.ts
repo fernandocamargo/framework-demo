@@ -12,7 +12,6 @@ export default () => css`
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { theme } from "#framework/storybook/theme.ts";
 import { titleOf } from "#framework/storybook/titles.ts";
 
-import { LOCALES, ROOT_CLASS, SKINS } from "./constants.ts";
+import { LOCALES, MODES, ROOT_CLASS, SKINS } from "./constants.ts";
 
 import.meta.glob("/src/clients/flags/index.ts", { eager: true });
 
@@ -39,6 +39,9 @@ export const inRoot: Decorator = (Story, context) =>
   ) : (
     <div
       className={ROOT_CLASS}
+      data-mode={
+        MODES.includes(context.globals.mode) ? context.globals.mode : MODES[0]
+      }
       style={stageStyle(
         Boolean(context.parameters.fullBleed),
         context.viewMode,
@@ -70,6 +73,15 @@ export default {
         title: "Language",
       },
     },
+    mode: {
+      description: "The page's color mode",
+      toolbar: {
+        dynamicTitle: true,
+        icon: "contrast",
+        items: [...MODES],
+        title: "Color Mode",
+      },
+    },
     skin: {
       description: "The page's skin",
       toolbar: {
@@ -80,7 +92,7 @@ export default {
       },
     },
   },
-  initialGlobals: { locale: LOCALES[0], skin: SKINS[0] },
+  initialGlobals: { locale: LOCALES[0], mode: MODES[0], skin: SKINS[0] },
   parameters: {
     docs: { theme },
     layout: "fullscreen",

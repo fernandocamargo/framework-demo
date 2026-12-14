@@ -12,7 +12,6 @@ export default () => css`
     -webkit-backdrop-filter: grayscale(1);
     backdrop-filter: grayscale(1);
     color: var(--text);
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

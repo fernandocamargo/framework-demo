@@ -175,7 +175,7 @@ export async function verifyKeys({ page }: { page: Page }) {
 
 export async function verifyRestoration({ page }: { page: Page }) {
   await open(page);
-  await choose(page, "pt-BR", "dark");
+  await choose(page, "pt-BR", "default", "dark");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Fazer o tour" }).click();
   await forward(page).click();
@@ -197,8 +197,9 @@ export async function verifyRestoration({ page }: { page: Page }) {
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
-      .getByRole("button", { exact: true, name: "dark" }),
+      .getByRole("button", { exact: true, name: "default" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await expect(
     page.getByRole("button", { name: "Fazer o tour" }),
   ).toBeVisible();

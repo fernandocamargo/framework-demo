@@ -207,7 +207,7 @@ export const verifyStockStatement = async ({ page }: { page: Page }) => {
   await expect(
     main.getByRole("heading", { name: "The stock could not be read." }),
   ).toBeVisible();
-  await choose(page, "pt-BR", "dark");
+  await choose(page, "pt-BR", "default", "dark");
   await expect(
     main.getByRole("heading", { exact: true, name: "Estoque" }),
   ).toBeVisible();
@@ -281,7 +281,7 @@ export const verifyAccountHeight = async ({ page }: { page: Page }) => {
     account.getByRole("button", { exact: true, name: "Retry" }),
   ).toBeVisible();
   await expect(header).toHaveCSS("height", "48px");
-  await choose(page, "en-US", "dark");
+  await choose(page, "en-US", "default", "dark");
   await expect(header).toHaveCSS("height", "48px");
   await account.getByRole("button", { name: "Account unavailable" }).click();
   await expect(

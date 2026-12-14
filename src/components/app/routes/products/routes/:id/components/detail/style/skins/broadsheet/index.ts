@@ -4,7 +4,6 @@ export default () => css`
   & {
     display: grid;
     gap: var(--space-4);
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
@@ -82,7 +81,7 @@ export default () => css`
     block-size: 100%;
     object-fit: contain;
     filter: grayscale(1) contrast(1.18);
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--image-blend);
   }
   .react-aria-Group > figure > figcaption {
     display: grid;
@@ -144,7 +143,7 @@ export default () => css`
     block-size: auto;
     object-fit: contain;
     filter: grayscale(1) contrast(1.18);
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--image-blend);
   }
   [itemprop="offers"] {
     display: flex;

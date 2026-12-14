@@ -1,4 +1,11 @@
-export default ({ className, handlers: { select }, label, pressed }) => (
+export default ({
+  className,
+  handlers: { select },
+  i18n: { dark, light },
+  kind,
+  label,
+  pressed,
+}) => (
   <li className={className}>
     <button
       aria-pressed={pressed}
@@ -6,7 +13,7 @@ export default ({ className, handlers: { select }, label, pressed }) => (
       onClick={select}
       type="button"
     >
-      {label}
+      {kind === "mode" ? (label === "dark" ? dark : light) : label}
     </button>
   </li>
 );

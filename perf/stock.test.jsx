@@ -34,15 +34,14 @@ export const locate = (selector) => ({
   isVisible: vi.fn().mockResolvedValue(true),
 });
 
-/** The saved settings: the settings show a group for the locale and one for the skin. */
-export const PRESSED = ["pt-BR", "dark"];
+export const PRESSED = "pt-BR";
 
 export const findByRole = (role, options) => ({
   count: vi
     .fn()
     .mockResolvedValue(
       role === "button"
-        ? Number(PRESSED.includes(options.name) && options.pressed)
+        ? Number(PRESSED === options.name && options.pressed)
         : role === "row"
           ? 4
           : 5,
@@ -56,7 +55,7 @@ export const findByRole = (role, options) => ({
 export async function verifySavedSkin() {
   const shown = render(
     <>
-      <style data-component="components/root" data-skin="dark" media="all">
+      <style data-component="components/root" data-skin="default" media="all">
         {"article { color-scheme: dark; }"}
       </style>
       <style
@@ -74,6 +73,8 @@ export async function verifySavedSkin() {
     'style[data-component="components/app/routes/stock"]',
   );
 
+  const root = render(<div className="components/root" data-mode="dark" />);
+
   const page = { getByRole: findByRole, locator: locate };
   const step = seededStep(["pt-BR", "dark"], STOCK_COLD);
 
@@ -87,6 +88,7 @@ export async function verifySavedSkin() {
     stylesheet.remove();
     expect(await step.check(page)).toBe(false);
   } finally {
+    root.unmount();
     shown.container.append(stylesheet);
     shown.unmount();
   }

@@ -32,7 +32,12 @@ export const open = async (page: Page) => {
   await expect(page.getByRole("banner")).toHaveCount(1);
 };
 
-export const choose = async (page: Page, locale: string, skin: string) => {
+export const choose = async (
+  page: Page,
+  locale: string,
+  skin: "broadsheet" | "default",
+  mode: "dark" | "light" = "light",
+) => {
   await open(page);
   // The legends follow the locale: English, then Brazilian Portuguese.
   const language = page.getByRole("group", { name: /^(Language|Idioma)$/ });
@@ -40,6 +45,16 @@ export const choose = async (page: Page, locale: string, skin: string) => {
 
   await language.getByRole("button", { exact: true, name: locale }).click();
   await appearance.getByRole("button", { exact: true, name: skin }).click();
+  const colorMode = page.getByRole("group", {
+    name: /^(Color Mode|Modo de cor)$/,
+  });
+  const button = colorMode.getByRole("button", {
+    name: mode === "dark" ? /^(Dark|Escuro)$/ : /^(Light|Claro)$/,
+  });
+
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(colorMode.locator('[aria-pressed="true"]')).toHaveCount(1);
   await expect(
     language.getByRole("button", { exact: true, name: locale }),
   ).toHaveAttribute("aria-pressed", "true");

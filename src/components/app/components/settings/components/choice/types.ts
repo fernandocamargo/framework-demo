@@ -1,5 +1,5 @@
 export type Props = {
-  kind: "locale" | "skin";
+  kind: "locale" | "mode" | "skin";
   label: string;
   pressed: boolean;
 };

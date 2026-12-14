@@ -233,10 +233,7 @@ test("an empty search offers a link to clear the filters", checkEmpty);
 
 test("Stock links each category to its filtered catalogue", checkStockLink);
 
-test(
-  "the catalogue uses Brazilian Portuguese and the dark skin",
-  checkSettings,
-);
+test("the catalogue uses Brazilian Portuguese and dark mode", checkSettings);
 
 export const checkWrite = async ({ page }: { page: Page }) => {
   const writing = new Subject<void>();

@@ -40,7 +40,6 @@ export default () => css`
     font-variant-numeric: tabular-nums;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

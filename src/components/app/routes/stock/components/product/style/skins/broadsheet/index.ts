@@ -11,7 +11,6 @@ export default () => css`
     border-block-end: 1px solid var(--border);
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

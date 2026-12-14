@@ -5,7 +5,6 @@ export default () => css`
     display: grid;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

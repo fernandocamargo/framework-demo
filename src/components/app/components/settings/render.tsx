@@ -2,7 +2,14 @@ import { create } from "./helpers/choices";
 
 export default ({
   className,
-  i18n: { close, language, preferences, skin: skinLabel, title },
+  i18n: {
+    close,
+    language,
+    mode: modeLabel,
+    preferences,
+    skin: skinLabel,
+    title,
+  },
   session: {
     settings: {
       i18n: {
@@ -10,6 +17,8 @@ export default ({
         locale: { options: locales },
       },
       style: {
+        mode,
+        mode: { options: modes },
         skin,
         skin: { options: skins },
       },
@@ -47,6 +56,12 @@ export default ({
         <fieldset>
           <legend>{skinLabel}</legend>
           <menu>{skins.map(create.bind(undefined, "skin", skin))}</menu>
+        </fieldset>
+      )}
+      {!!modes.length && (
+        <fieldset>
+          <legend>{modeLabel}</legend>
+          <menu>{modes.map(create.bind(undefined, "mode", mode))}</menu>
         </fieldset>
       )}
     </dialog>

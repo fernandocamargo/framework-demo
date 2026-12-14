@@ -1,1 +1,1 @@
-export default ["default", "dark", "broadsheet"] as const;
+export default ["default", "broadsheet"] as const;

@@ -6,8 +6,8 @@ the people who count, price and ship what is on the shelves. Both are printed wi
 the same press. A person who sees both feels that they belong together, and does
 not need to know why.
 
-This document is the source for the default and dark skins. The broadsheet skin
-keeps its own design.
+This document describes the Default skin in light and dark modes. Broadsheet
+uses its own palette and typography in both modes.
 
 ## 1. The relation to the explainer
 
@@ -70,9 +70,8 @@ Other routes use the cream stock.
 | `--scrim`   | Tracing paper over the page, under a dialog      | paper at 78%, blur 3px        | paper at 78%, blur 3px     |
 | `--lift`    | The shadow of a sheet: hard, no blur             | `6px 6px 0` ink (4px small)   | `6px 6px 0` near black     |
 
-The dark skin is not a recolour. It is the same card printed as a plate: the
-ground is near black with the route's hue, the lines are chalk, and what is solid
-in the default skin (ink on paper) is its negative.
+Default in dark mode prints the stock card as a plate. The ground is near black
+with the route's hue, the lines are chalk, and solid ink on paper is reversed.
 
 ### Measured contrast (WCAG), worst case over the five stocks
 
@@ -191,7 +190,7 @@ Every route is one sheet, and every sheet is set the same way.
 - **Measures.** A meter or a progress bar is an ink bar, 8px, on `--paper-3`.
   The progress of work in hand (a bulk change) is hatched.
 - **Maps and pictures.** A plate inside ink rules, with no radius. Marks on a map
-  are ink on sheet. The mark in hand is the spot colour or solid ink. The dark skin
+  are ink on sheet. The mark in hand is the spot colour or solid ink. Dark mode
   dims a map plate.
 - **Steps.** A flow shows its steps as a strip of numbered cells. The step in hand
   is printed solid.

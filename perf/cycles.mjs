@@ -44,7 +44,7 @@ const engine = env.ENGINE ?? "chromium";
 const label = env.LABEL ?? "current";
 const [flow] = select(env.VISIT);
 
-// SEED="pt-BR/dark" makes the visit a first one in that locale and skin, its first step only.
+// SEED="pt-BR/dark" makes the visit a first one in that locale and mode, its first step only.
 const seed = env.SEED?.split("/");
 
 const COLD =
@@ -58,15 +58,15 @@ const STEPS = seed
       ? STOCK_STEPS
       : REPORT_STEPS;
 
-/** Runs in the page before the app: the session as a visitor who chose this locale and skin. */
-export function seedSession([locale, skin]) {
+/** Runs in the page before the app: the session as a visitor who chose this locale and mode. */
+export function seedSession([locale, mode]) {
   try {
     localStorage.setItem(
       "persist:stockroom-session",
       JSON.stringify({
         _persist: JSON.stringify({ rehydrated: true, version: 1 }),
         "settings/i18n/locale": JSON.stringify(locale),
-        "settings/style/skin": JSON.stringify(skin),
+        "settings/style/mode": JSON.stringify(mode),
       }),
     );
   } catch {

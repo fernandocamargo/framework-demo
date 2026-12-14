@@ -5,16 +5,22 @@ import type { Plugin, ResolvedConfig } from "vite";
 import { SESSION_STORAGE_KEY } from "#framework/runtime/constants";
 import folders from "#framework/shared/folders.cjs";
 
-import { initialSkinOf } from "./pages.ts";
-import type { PrepaintCanvas, PrepaintConfig, RawSkinCanvas } from "./types.ts";
+import { firstOptionOf, initialSkinOf } from "./pages.ts";
+import type {
+  PrepaintCanvas,
+  PrepaintConfig,
+  PrepaintSkin,
+  RawSkinCanvas,
+} from "./types.ts";
 
 export const BASE_IMPORT_PATTERN =
   /import\s+\w+\s+from\s+["'][^"']*\/style\/skins\/([^"'/]+)(?:\/index)?(?:\.ts)?["']/u;
 
-export const ROOT_CANVAS_PATTERN = /:root:has\(\s*&\s*\)\s*\{([^}]*)\}/gu;
+export const ROOT_CANVAS_PATTERN =
+  /:root:has\(\s*&(?:\[data-mode=["']([^"']+)["']\])?\s*\)\s*\{([^}]*)\}/gu;
 
 export const ROUTE_HUE_PATTERN =
-  /:root:has\(\s*&[^)]*\[href\$="([^"]+)"\][^)]*\)\s*\{([^}]*)\}/gu;
+  /:root:has\(\s*&(?:\[data-mode=["']([^"']+)["']\])?\s+[^)]*\[href\$="([^"]+)"\][^)]*\)\s*\{([^}]*)\}/gu;
 
 export const RESET_TAG_PATTERN =
   /<style\s+id="document-reset">[\s\S]*?<\/style>/u;
@@ -32,78 +38,109 @@ export const compareRoutePrefix = (
   right: [string, string],
 ) => right[0].length - left[0].length || left[0].localeCompare(right[0]);
 
+export const assignDeclarations = (canvas: PrepaintCanvas, body: string) => {
+  const bg = readDeclaration(body, "background");
+  const c = readDeclaration(body, "color-scheme");
+  const h = readDeclaration(body, "--root-hue");
+
+  if (bg) canvas.bg = bg;
+
+  if (c) canvas.c = c;
+
+  if (h) canvas.h = h;
+};
+
+export const canvasFor = (
+  base: PrepaintCanvas,
+  modes: Map<string, PrepaintCanvas>,
+  mode: string | undefined,
+) => {
+  if (!mode) return base;
+
+  const canvas = modes.get(mode) ?? {};
+
+  modes.set(mode, canvas);
+
+  return canvas;
+};
+
 export const parseSkinCanvas = (source: string): RawSkinCanvas => {
   const result: RawSkinCanvas = {};
+  const modes = new Map<string, PrepaintCanvas>();
   const baseMatch = BASE_IMPORT_PATTERN.exec(source);
 
   if (baseMatch?.[1]) result.base = baseMatch[1];
 
-  for (const match of source.matchAll(ROOT_CANVAS_PATTERN)) {
-    const body = match[1] ?? "";
-    const background = readDeclaration(body, "background");
-    const colorScheme = readDeclaration(body, "color-scheme");
-    const hue = readDeclaration(body, "--root-hue");
+  for (const [, mode, body] of source.matchAll(ROOT_CANVAS_PATTERN))
+    assignDeclarations(canvasFor(result, modes, mode), body ?? "");
 
-    if (background) result.bg = background;
+  for (const [, mode, route, body] of source.matchAll(ROUTE_HUE_PATTERN)) {
+    const hue = readDeclaration(body ?? "", "--root-hue");
 
-    if (colorScheme) result.c = colorScheme;
+    if (!route || !hue) continue;
+    const canvas = canvasFor(result, modes, mode);
 
-    if (hue) result.h = hue;
+    canvas.r ??= {};
+    canvas.r[route] = hue;
   }
 
-  const routes: [string, string][] = [];
-
-  for (const match of source.matchAll(ROUTE_HUE_PATTERN)) {
-    const route = match[1];
-    const hue = readDeclaration(match[2] ?? "", "--root-hue");
-
-    if (route && hue) routes.push([route, hue]);
-  }
-
-  if (routes.length)
-    result.r = Object.fromEntries(routes.sort(compareRoutePrefix));
+  if (modes.size) result.m = Object.fromEntries(modes);
 
   return result;
+};
+
+export const mergeCanvas = (
+  inherited: PrepaintCanvas,
+  own: PrepaintCanvas,
+): PrepaintCanvas => {
+  const { bg, c, h } = { ...inherited, ...own };
+  const routes = Object.entries({ ...inherited.r, ...own.r });
+
+  return {
+    ...(bg && { bg }),
+    ...(c && { c }),
+    ...(h && { h }),
+    ...(routes.length && {
+      r: Object.fromEntries(routes.sort(compareRoutePrefix)),
+    }),
+  };
 };
 
 export const resolveSkinCanvas = (
   name: string,
   skins: Map<string, RawSkinCanvas>,
   visited = new Set<string>(),
-): PrepaintCanvas => {
+): PrepaintSkin => {
   const own = skins.get(name);
 
   if (!own || visited.has(name)) return {};
 
   visited.add(name);
   const inherited = own.base ? resolveSkinCanvas(own.base, skins, visited) : {};
-  const merged: PrepaintCanvas = {};
+  const canvas: PrepaintSkin = mergeCanvas(inherited, own);
+  const modes = new Map(Object.entries(inherited.m ?? {}));
 
-  const bg = own.bg ?? inherited.bg;
-  const c = own.c ?? inherited.c;
-  const h = own.h ?? inherited.h;
+  for (const [mode, override] of Object.entries(own.m ?? {}))
+    modes.set(mode, mergeCanvas(modes.get(mode) ?? {}, override));
 
-  const combinedRoutes = [
-    ...Object.entries(inherited.r ?? {}),
-    ...Object.entries(own.r ?? {}),
-  ];
+  if (modes.size) canvas.m = Object.fromEntries(modes);
 
-  if (bg) merged.bg = bg;
-
-  if (c) merged.c = c;
-
-  if (h) merged.h = h;
-
-  if (combinedRoutes.length) {
-    const map = new Map(combinedRoutes);
-    merged.r = Object.fromEntries([...map.entries()].sort(compareRoutePrefix));
-  }
-
-  return merged;
+  return canvas;
 };
 
-export const hasCanvasRule = (canvas: PrepaintCanvas) =>
-  Boolean(canvas.bg ?? canvas.c ?? canvas.h);
+export const completeModes = ({ m, ...base }: PrepaintSkin): PrepaintSkin => {
+  if (!m) return base;
+
+  const modes = new Map<string, PrepaintCanvas>();
+
+  for (const [mode, override] of Object.entries(m))
+    modes.set(mode, mergeCanvas(base, override));
+
+  return { ...base, m: Object.fromEntries(modes) };
+};
+
+export const hasCanvasRule = ({ bg, c, h, m }: PrepaintSkin): boolean =>
+  Boolean(bg ?? c ?? h) || Object.values(m ?? {}).some(hasCanvasRule);
 
 export const normalizeBase = (base: string) => {
   if (!base || base === "/" || base === "./") return "";
@@ -130,20 +167,26 @@ export const extractPrepaint = (
   for (const { file, name } of skinFiles)
     if (file) raw.set(name, parseSkinCanvas(readFileSync(file, "utf8")));
 
-  const resolved: Record<string, PrepaintCanvas> = {};
+  const resolved: Record<string, PrepaintSkin> = {};
 
   for (const { name } of skinFiles) {
     const canvas = resolveSkinCanvas(name, raw);
 
-    if (hasCanvasRule(canvas)) resolved[name] = canvas;
+    if (hasCanvasRule(canvas)) resolved[name] = completeModes(canvas);
   }
 
   if (!Object.keys(resolved).length) return null;
+
+  const mode = firstOptionOf(
+    path.join(root, "store/slices/settings/style/mode"),
+    "",
+  );
 
   return {
     b: normalizeBase(base),
     d: initialSkinOf(root),
     k: `persist:${SESSION_STORAGE_KEY}`,
+    ...(mode && { m: mode }),
     s: resolved,
   };
 };
@@ -151,7 +194,7 @@ export const extractPrepaint = (
 export const buildPrepaintScript = (config: PrepaintConfig) => {
   const payload = JSON.stringify(config).replaceAll("<", String.raw`\u003c`);
 
-  return `<script id="framework-prepaint">(()=>{try{var c=${payload},s=c.d;try{var r=localStorage.getItem(c.k);if(r){var j=JSON.parse(r),v=j&&j["settings/style/skin"];if(typeof v==="string"){var u=JSON.parse(v);if(typeof u==="string")s=u}}}catch{}var k=c.s[s]||c.s[c.d];if(!k)return;var p=location.pathname.replace(/\\/+$/,"")||"/";if(c.b&&(p===c.b||p.startsWith(c.b+"/")))p=p.slice(c.b.length)||"/";var h=k.h;if(k.r)for(var m in k.r)if(p===m||p.startsWith(m+"/")){h=k.r[m];break}var a=[];if(h)a.push("--root-hue:"+h);if(k.c)a.push("color-scheme:"+k.c);if(k.bg)a.push("background:"+k.bg);if(!a.length)return;var e=document.createElement("style");e.id="framework-prepaint-style";e.textContent="@layer reset{:root{"+a.join(";")+"}}";document.head.appendChild(e)}catch{}})()</script>`;
+  return `<script id="framework-prepaint">(()=>{try{var c=${payload},j;try{j=JSON.parse(localStorage.getItem(c.k))}catch{}function read(key){try{var v=JSON.parse(j[key]);if(typeof v==="string")return v}catch{}}var s=read("settings/style/skin"),m=read("settings/style/mode"),k=s!==undefined&&Object.hasOwn(c.s,s)?c.s[s]:c.s[c.d];if(!k)return;if(k.m){if(m!==undefined&&Object.hasOwn(k.m,m))k=k.m[m];else if(c.m!==undefined&&Object.hasOwn(k.m,c.m))k=k.m[c.m]}var p=location.pathname.replace(/\\/+$/,"")||"/";if(c.b&&(p===c.b||p.startsWith(c.b+"/")))p=p.slice(c.b.length)||"/";var h=k.h;if(k.r)for(var r in k.r)if(p===r||p.startsWith(r+"/")){h=k.r[r];break}var a=[];if(h)a.push("--root-hue:"+h);if(k.c)a.push("color-scheme:"+k.c);if(k.bg)a.push("background:"+k.bg);if(!a.length)return;var e=document.createElement("style");e.id="framework-prepaint-style";e.textContent="@layer reset{:root{"+a.join(";")+"}}";document.head.appendChild(e)}catch{}})()</script>`;
 };
 
 export const injectPrepaint = (html: string, script: string) => {

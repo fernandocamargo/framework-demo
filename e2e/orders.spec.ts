@@ -120,7 +120,7 @@ export const checkSearch = async ({ page }: { page: Page }) => {
 
 export const checkSettings = async ({ page }: { page: Page }) => {
   await page.goto("/orders?region=TX");
-  await choose(page, "pt-BR", "dark");
+  await choose(page, "pt-BR", "default", "dark");
   await expect(
     page.getByRole("heading", { exact: true, name: "Pedidos" }),
   ).toBeVisible();
@@ -304,7 +304,7 @@ export const checkOutside = async ({ page }: { page: Page }) => {
 
 export const checkDialogSettings = async ({ page }: { page: Page }) => {
   await page.goto("/orders?region=TX");
-  await choose(page, "pt-BR", "dark");
+  await choose(page, "pt-BR", "default", "dark");
   await page.keyboard.press("Escape");
   await page.getByRole("link", { exact: true, name: "Pedido 12" }).click();
   const dialog = page.getByRole("dialog", { exact: true, name: "Pedido 12" });
@@ -351,7 +351,7 @@ test(
 );
 
 test(
-  "order dialogs support Portuguese messages and the dark skin",
+  "order dialogs support Portuguese messages and dark mode",
   checkDialogSettings,
 );
 

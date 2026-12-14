@@ -61,4 +61,4 @@ test(
   checkStock,
 );
 
-test("the stock report uses the session language and dark skin", checkSettings);
+test("the stock report uses the session language and dark mode", checkSettings);

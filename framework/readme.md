@@ -60,7 +60,7 @@ export const select = ({
   session: {
     settings: {
       style: {
-        skin: { set },
+        mode: { set },
       },
     },
   },
@@ -69,7 +69,7 @@ export const select = ({
 
 A layer reads a slice as its plain value, `skin`. It destructures the same key again for the slice's writes and list, `skin, skin: { set, options }`. The marker has no `value` key. Generated declarations type the value with its writes and list beside it, and type each default `set` payload from its slice value. Redux Persist retains its restoration rule: the saved session replaces an earlier write. No queue holds early writes.
 
-Each settings slice declares its names once in `options.ts`: `settings/i18n/locale/options.ts` for languages, and `settings/style/skin/options.ts` for skins. The file default-exports a nonempty string array with `as const`. The initializer returns the first option. Layers receive the list beside `set`, for example `locale, locale: { options, set }`. The generated session value and default write use the list's union of names. Storybook's constants re-export those same lists for both toolbars. Tests import the lists too.
+Language, skin, and color mode each declare their names in `options.ts` beside their initializer under `settings/i18n/locale`, `settings/style/skin`, and `settings/style/mode`. Each options file default-exports a nonempty string array with `as const`. The initializer returns the first option. Layers receive the list beside `set`, for example `locale, locale: { options, set }`. The generated session value and default write use the list's union of names. The Storybook toolbars and tests use the same lists.
 
 The folder check compares every `i18n/<locale>.json` and `style/skins/<name>/` with its corresponding list. It canonicalizes locale filenames with `Intl.Locale`, so lowercase filenames match canonical language names. An unknown name stops the build. Its diagnostic names the file or folder, the unknown name, and the list file. An empty skin folder also receives the check. A component can omit files for listed names and use the existing fallback behavior.
 
@@ -467,7 +467,7 @@ Every skin loads on demand through dynamic `import()`, grouped by static reachab
 
 A folder follows the stored skin before its first render (`prepareRoute` and split route loaders await active skins and translations before rendering). An unavailable selection uses its default skin. Without a default, the runtime installs an empty selected sheet. The shared style stays active. Hot disposal removes the listener. A hot skin edit updates only the selected skin. A hot style edit calls the new style function and updates the shared sheet.
 
-Root owns each theme's variables. Descendants inherit them. Component skins retain their local typography, surfaces, and layout. Stories use the same Root theme. The preview supplies Root's class without a separate stylesheet.
+Root sets `data-mode` from the saved color mode. Each root skin owns its base variables and its mode overrides, which descendants inherit. Mode changes use the same stylesheets and the regular session selector. The preview supplies Root's class and mode for isolated stories. Before the app mounts, prepaint reads the saved skin and mode and applies the matching document canvas and route hue in the reset layer.
 
 The modal uses React Aria's `UNSAFE_PortalProvider`. Its `getContainer` calls a named DOM query in the modal's `helpers/portal.ts`. The portal enters the existing Root element and inherits its theme variables. No ref or effect holds the container. A dialog route scopes its local root rules to the inner `.react-aria-Modal`. Those rules never paint the overlay. The modal's skin owns the backdrop.
 

@@ -38,7 +38,6 @@ export default () => css`
     box-shadow: var(--shadow);
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

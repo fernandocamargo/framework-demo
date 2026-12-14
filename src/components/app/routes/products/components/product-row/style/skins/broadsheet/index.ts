@@ -66,7 +66,6 @@ export default () => css`
     font-weight: 700;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;
@@ -113,7 +112,7 @@ export default () => css`
     block-size: auto;
     object-fit: contain;
     filter: grayscale(1) contrast(1.18);
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--image-blend);
   }
   &:not(:has(> figure))::before {
     background: var(--placeholder);

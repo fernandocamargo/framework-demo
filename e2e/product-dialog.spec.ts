@@ -197,7 +197,7 @@ test(
   checkProductFailure,
 );
 
-test("the dialog uses Brazilian Portuguese and the dark skin", checkSettings);
+test("the dialog uses Brazilian Portuguese and dark mode", checkSettings);
 
 export const serveGalleryProduct = (route: Route) => {
   const { searchParams } = new URL(route.request().url());

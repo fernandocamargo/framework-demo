@@ -189,11 +189,11 @@ export const verifyVisits = () => {
   assert.deepEqual(select("stock"), ["stock"]);
   assert.throws(select.bind(undefined, "unknown"), /Unknown VISIT: unknown/);
   assert.equal(STOCK_STEPS[0], STOCK_COLD);
-  assert.equal(STOCK_STEPS[1].name, "change Stock skin");
+  assert.equal(STOCK_STEPS[1].name, "change Stock color mode");
 };
 
 test(
-  "the gate rejects unknown visits and includes a Stock cold visit and skin change",
+  "the gate rejects unknown visits and includes a Stock cold visit and color mode change",
   verifyVisits,
 );
 
@@ -203,14 +203,22 @@ export const verifyStockRenders = () => {
 
   assert.equal(isUnexpectedRender(cold, call), false);
   assert.equal(
-    isUnexpectedRender(cold, { ...call, phase: "change Stock skin" }),
+    isUnexpectedRender(cold, { ...call, phase: "change Stock color mode" }),
     true,
   );
   assert.equal(
     isUnexpectedRender(cold, {
       ...call,
+      path: "components/root",
+      phase: "change Stock color mode",
+    }),
+    false,
+  );
+  assert.equal(
+    isUnexpectedRender(cold, {
+      ...call,
       path: "components/app/components/settings",
-      phase: "change Stock skin",
+      phase: "change Stock color mode",
     }),
     false,
   );
@@ -218,7 +226,7 @@ export const verifyStockRenders = () => {
     isUnexpectedRender(cold, {
       ...call,
       path: "components/app/components/settings/components/choice",
-      phase: "change Stock skin",
+      phase: "change Stock color mode",
     }),
     false,
   );
@@ -226,7 +234,7 @@ export const verifyStockRenders = () => {
     isUnexpectedRender(cold, {
       ...call,
       path: "components/app/components/settings-other",
-      phase: "change Stock skin",
+      phase: "change Stock color mode",
     }),
     true,
   );
@@ -234,13 +242,13 @@ export const verifyStockRenders = () => {
     isUnexpectedRender(cold, {
       ...call,
       kept: false,
-      phase: "change Stock skin",
+      phase: "change Stock color mode",
     }),
     false,
   );
 };
 
 test(
-  "Stock permits consumer renders during its cold visit and settings renders during its skin change",
+  "Stock permits consumer renders during its cold visit and root and settings renders during its color mode change",
   verifyStockRenders,
 );

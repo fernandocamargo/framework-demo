@@ -30,7 +30,6 @@ export default () => css`
     min-block-size: 26rem;
   }
   & {
-    color-scheme: light;
     font:
       16px / 1.5 var(--serif),
       serif;

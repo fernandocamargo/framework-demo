@@ -32,6 +32,7 @@ export default () => css`
     --radius-l: 0;
     --radius-full: 9999px;
     --overlay: rgb(0 0 0 / 48%);
+    --image-blend: multiply;
     --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
     --ease: cubic-bezier(0.2, 0, 0, 1);
     --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
@@ -65,6 +66,7 @@ export default () => css`
     --surface-3: #e6decd;
     --surface-4: #e6decd;
     --plate: #ece4d4;
+    --rating-track: #c9c0ae;
     --border: #1c1a17;
     --border-strong: #1c1a17;
     --border-tertiary: #1c1a17;
@@ -94,6 +96,43 @@ export default () => css`
   :root:has(&) {
     color-scheme: light;
     background: #f1ebdf;
+  }
+
+  &[data-mode="dark"] {
+    --bg: #191714;
+    --surface: #231f1a;
+    --surface-2: #2e2821;
+    --surface-3: #383026;
+    --surface-4: #42392e;
+    --plate: #2e2821;
+    --rating-track: #65594b;
+    --border: #8d7e6a;
+    --border-strong: #b6a58e;
+    --border-tertiary: #65594b;
+    --text: #f3ead9;
+    --muted: #c6b8a2;
+    --subtle: #b6a58e;
+    --link: #ffa08e;
+    --accent: #ff9a86;
+    --accent-hover: #ffb29f;
+    --accent-pressed: #ee806c;
+    --accent-soft: #422923;
+    --on-accent: #291714;
+    --on-accent-hover: var(--on-accent);
+    --danger: #ff9a86;
+    --danger-soft: var(--accent-soft);
+    --warn: #efc579;
+    --warn-soft: #3e301b;
+    --ok: #b2d49d;
+    --ok-soft: #263520;
+    --overlay: rgb(0 0 0 / 65%);
+    --shadow: 6px 6px 0 #100e0b;
+    --image-blend: normal;
+    color-scheme: dark;
+  }
+  :root:has(&[data-mode="dark"]) {
+    color-scheme: dark;
+    background: #191714;
   }
 
   header > button[aria-label] > span[aria-hidden="true"] {

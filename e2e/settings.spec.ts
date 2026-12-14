@@ -9,6 +9,7 @@ import {
   SOCKET_URL,
 } from "../src/clients/emsc/constants.ts";
 import LOCALES from "../src/store/slices/settings/i18n/locale/options.ts";
+import MODES from "../src/store/slices/settings/style/mode/options.ts";
 import SKINS from "../src/store/slices/settings/style/skin/options.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
@@ -18,18 +19,22 @@ import { choose } from "./fixtures/settings.ts";
 import { mockStock } from "./fixtures/stock.ts";
 import { mockTrams } from "./fixtures/trams.ts";
 
-// Each skin is selected in both languages, then the original settings are restored.
+// Every skin and mode combination is selected in both languages.
 export const describe = (
   skin: (typeof SKINS)[number],
+  mode: (typeof MODES)[number],
   locale: (typeof LOCALES)[number],
 ) => ({
   locale,
+  mode,
   report: locale === "pt-BR" ? "Relatório" : "Report",
   skin,
 });
 
 export const create = (skin: (typeof SKINS)[number]) =>
-  [...LOCALES].reverse().map(describe.bind(undefined, skin));
+  MODES.flatMap((mode) =>
+    [...LOCALES].reverse().map(describe.bind(undefined, skin, mode)),
+  );
 
 export const CHOICES = [...SKINS.slice(1), SKINS[0]].flatMap(create);
 
@@ -141,7 +146,7 @@ export const checkSkip = async ({
   await expect(skip).toBeFocused();
 
   for (const choice of CHOICES) {
-    await choose(page, choice.locale, choice.skin);
+    await choose(page, choice.locale, choice.skin, choice.mode);
     await page.keyboard.press("Escape");
     await expect(
       page.getByRole("dialog", { name: /^(Preferences|Preferências):/ }),
@@ -171,8 +176,11 @@ test(
 export const recordError = (errors: string[], error: Error) =>
   errors.push(error.message);
 
-/** Each half keeps a switch between two skins and between both languages, so no test runs long. */
-export const PARTS = [CHOICES.slice(0, 3), CHOICES.slice(3)];
+export const PARTS = [
+  CHOICES.slice(0, 3),
+  CHOICES.slice(3, 6),
+  CHOICES.slice(6),
+];
 
 export const checkChoices = async (
   page: Page,
@@ -186,8 +194,9 @@ export const checkChoices = async (
   await page.evaluate("window.__framework.idle()");
 
   for (const choice of choices) {
-    await choose(page, choice.locale, choice.skin);
+    await choose(page, choice.locale, choice.skin, choice.mode);
     await verifySheets(page, choice.skin);
+    await expect(page.getByRole("main")).toHaveCSS("color-scheme", choice.mode);
     await expect(
       page.getByRole("group", {
         exact: true,
@@ -225,6 +234,10 @@ export const checkChoices = async (
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.evaluate("window.__framework.idle()");
       await verifySheets(page, choice.skin);
+      await expect(page.getByRole("dialog")).toHaveCSS(
+        "color-scheme",
+        choice.mode,
+      );
       await expect(page.getByRole("dialog")).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -259,7 +272,7 @@ test("a route that cannot be fetched shows an error layer, never a blank page", 
   await expect(
     page.getByRole("heading", { name: "The dollar fell 4% against BRL" }),
   ).toBeVisible();
-  await choose(page, "en-US", "dark");
+  await choose(page, "en-US", "default", "dark");
   await expect(page.getByRole("article")).toHaveCSS("color-scheme", "dark");
   await page.evaluate("window.__framework.idle()");
   server.gone = true;
@@ -359,7 +372,10 @@ export const checkMobile = async ({ page }: { page: Page }) => {
   await expect(footer).toBeHidden();
 };
 
-export const checkSkinWidth = async (page: Page, skin: string) => {
+export const checkSkinWidth = async (
+  page: Page,
+  skin: (typeof SKINS)[number],
+) => {
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/report");
   await choose(page, "en-US", skin);
@@ -384,53 +400,79 @@ export const checkSkinWidth = async (page: Page, skin: string) => {
   }
 };
 
-export const checkPrepaint = async ({ page }: { page: Page }) => {
+export const checkPrepaint = async (
+  page: Page,
+  skin: (typeof SKINS)[number],
+) => {
   await page.goto("/observatory");
-  await choose(page, "en-US", "dark");
+  await choose(page, "en-US", skin, "dark");
   await page.keyboard.press("Escape");
+  const document = page.locator("html");
+  const root = page.locator('[class~="components/root"]');
 
-  const initial = await page.evaluate(() => ({
-    hue: getComputedStyle(document.documentElement)
-      .getPropertyValue("--root-hue")
-      .trim(),
-    prepaint: document.getElementById("framework-prepaint-style")?.textContent,
-  }));
+  await expect(root).toHaveAttribute("data-mode", "dark");
+  await expect(document).toHaveCSS("color-scheme", "dark");
 
-  expect(initial.hue).toBe("232");
-
-  // Reloading /observatory in dark mode paints the dark observatory canvas before React mounts.
+  await page.route("**/*.js", (route) => route.abort());
   await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(root).toHaveCount(0);
+  await expect(document).toHaveCSS("color-scheme", "dark");
 
-  const preMount = await page.evaluate(() => ({
-    prepaint:
-      document.getElementById("framework-prepaint-style")?.textContent ?? "",
-  }));
+  if (skin === "default") {
+    await expect(document).toHaveCSS("--root-hue", "232");
+    await expect(document).toHaveCSS(
+      "background-color",
+      "oklch(0.165 0.018 232)",
+    );
+  } else {
+    await expect(document).toHaveCSS("background-color", "rgb(25, 23, 20)");
+  }
 
-  expect(preMount.prepaint).toContain("--root-hue:232");
-  expect(preMount.prepaint).toContain("color-scheme:dark");
-
-  // Once mounted, switching back to default and navigating overrides the reset-layer pre-paint.
-  await choose(page, "en-US", "default");
+  await page.unroute("**/*.js");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-mode", "dark");
+  await choose(page, "en-US", skin, "light");
   await page.keyboard.press("Escape");
   await page.getByRole("link", { exact: true, name: "Report" }).click();
-  await expect
-    .poll(() =>
-      page.evaluate(() => ({
-        hue: getComputedStyle(document.documentElement)
-          .getPropertyValue("--root-hue")
-          .trim(),
-        scheme: getComputedStyle(document.documentElement).colorScheme,
-      })),
-    )
-    .toEqual({ hue: "62", scheme: "light" });
+  await expect(document).toHaveCSS("color-scheme", "light");
+
+  if (skin === "default") await expect(document).toHaveCSS("--root-hue", "62");
 };
+
+export const seedLegacySkin = () => {
+  localStorage.setItem(
+    "persist:stockroom-session",
+    JSON.stringify({
+      _persist: JSON.stringify({ rehydrated: true, version: 1 }),
+      "settings/i18n/locale": JSON.stringify("pt-BR"),
+      "settings/style/skin": JSON.stringify("dark"),
+    }),
+  );
+};
+
+test("a saved dark skin opens in Default dark mode and keeps its language", async ({
+  page,
+}) => {
+  await page.addInitScript(seedLegacySkin);
+  await page.goto("/report");
+  await expect(page.locator('[class~="components/root"]')).toHaveAttribute(
+    "data-mode",
+    "dark",
+  );
+  expect(
+    await page.locator("#framework-prepaint-style").textContent(),
+  ).toContain("color-scheme:dark");
+  await expect(
+    page.getByRole("button", { name: "Preferências: pt-BR · default" }),
+  ).toBeVisible();
+});
 
 test("a phone shows the tab bar and opens the tools as a sheet", checkMobile);
 
-test(
-  "reloading paints the stored skin and route hue before mount without blocking later switches",
-  checkPrepaint,
-);
+for (const skin of SKINS)
+  test(`reloading paints the ${skin} canvas in the stored mode before mount`, ({
+    page,
+  }) => checkPrepaint(page, skin));
 
 for (const skin of SKINS)
   test(`the ${skin} skin contains every page and both dialogs at 390 pixels`, async ({
