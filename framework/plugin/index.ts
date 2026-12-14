@@ -1178,7 +1178,6 @@ export const isSimpleMessageFolder = ({
   fallbacks,
   i18n,
   read,
-  telemetryDescribeFile,
   telemetryListenFile,
 }: Pick<
   ComponentInputs,
@@ -1190,7 +1189,6 @@ export const isSimpleMessageFolder = ({
   | "fallbacks"
   | "i18n"
   | "read"
-  | "telemetryDescribeFile"
   | "telemetryListenFile"
 >) =>
   Boolean(
@@ -1199,7 +1197,6 @@ export const isSimpleMessageFolder = ({
     !read &&
     !aclFile &&
     !activityFile &&
-    !telemetryDescribeFile &&
     !telemetryListenFile &&
     !failureFile &&
     !fallbacks &&
@@ -1857,6 +1854,7 @@ function boundaryAst(
       fallbacks,
       i18n,
       read,
+      telemetryListenFile,
     })
   ) {
     const wrapped = withSkin(
@@ -2788,6 +2786,47 @@ export const writeSessionDeclaration = (options: Options) => {
   }
 };
 
+export const collectDirectReturns = (
+  node: ESTree.Statement | null | undefined,
+  found: ESTree.ReturnStatement[],
+) => {
+  if (!node) return;
+
+  switch (node.type) {
+    case "BlockStatement":
+      for (const item of node.body) collectDirectReturns(item, found);
+      break;
+    case "DoWhileStatement":
+    case "ForInStatement":
+    case "ForOfStatement":
+    case "ForStatement":
+    case "LabeledStatement":
+    case "WhileStatement":
+      collectDirectReturns(node.body, found);
+      break;
+    case "IfStatement":
+      collectDirectReturns(node.consequent, found);
+      collectDirectReturns(node.alternate, found);
+      break;
+    case "ReturnStatement":
+      found.push(node);
+      break;
+    case "SwitchStatement":
+      for (const entry of node.cases)
+        for (const item of entry.consequent) collectDirectReturns(item, found);
+      break;
+    case "TryStatement":
+      collectDirectReturns(node.block, found);
+
+      if (node.handler) collectDirectReturns(node.handler.body, found);
+
+      collectDirectReturns(node.finalizer, found);
+      break;
+    default:
+      break;
+  }
+};
+
 /**
  * Adds generated props to the consumer's own function and binds it to the folder's name, which React
  * Compiler needs in every build; in dev it also gets a display name for Fast Refresh.
@@ -2898,11 +2937,9 @@ export function transformComponentIdentity(
       );
     const inject = `\n${printer.printFile(moduleAst(plan.body))}${telemetry ? `const ${telemetryInput} = ${value};\n` : ""}const ${pattern} = ${telemetry ? telemetryInput : value};\n`;
 
-    const wrapStart = telemetry
-      ? `return ${create}(${scope}, { describe: ${describe}, folder: ${JSON.stringify(componentPathValue)}, input: ${telemetryInput} }, (() => {`
+    const wrapPrefix = telemetry
+      ? `${create}(${scope}, { describe: ${describe}, folder: ${JSON.stringify(componentPathValue)}, input: ${telemetryInput} }, `
       : "";
-
-    const wrapEnd = telemetry ? "})());" : "";
 
     const parameter = plan.props.text;
 
@@ -2917,13 +2954,27 @@ export function transformComponentIdentity(
     if (body.type === "BlockStatement") {
       const first = body.body.find(hasNoDirective2);
 
-      edits.appendLeft(first?.start ?? body.end - 1, inject + wrapStart);
+      edits.appendLeft(first?.start ?? body.end - 1, inject);
 
-      if (telemetry) edits.appendLeft(body.end - 1, wrapEnd);
+      if (telemetry) {
+        const returns: ESTree.ReturnStatement[] = [];
+
+        collectDirectReturns(body, returns);
+
+        for (const statement of returns)
+          if (statement.argument) {
+            edits.appendLeft(statement.argument.start, `${wrapPrefix}(`);
+            edits.appendLeft(statement.argument.end, "))");
+          }
+      }
+    } else if (telemetry) {
+      // The parser keeps parentheses, so the body's range covers them and `return` takes it whole.
+      edits.appendLeft(body.start, `{${inject}return ${wrapPrefix}(`);
+      edits.appendLeft(body.end, `));\n}`);
     } else {
       // The parser keeps parentheses, so the body's range covers them and `return` takes it whole.
-      edits.appendLeft(body.start, `{${inject}${wrapStart}return `);
-      edits.appendLeft(body.end, `;${wrapEnd}\n}`);
+      edits.appendLeft(body.start, `{${inject}return `);
+      edits.appendLeft(body.end, `;\n}`);
     }
 
     renderForms(edits, code, body, plan.forms);

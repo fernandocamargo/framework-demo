@@ -35,5 +35,6 @@
   "components/app/components/lab/components/panel/tabs/renders": "Renders",
   "components/app/components/lab/components/panel/tabs/sentry": "Sentry",
   "components/app/components/lab/components/panel/kinds/sentry": "sentry",
-  "components/app/components/lab/components/panel/actions/sellOut": "Esgotar o produto em edição"
+  "components/app/components/lab/components/panel/actions/sellOut": "Esgotar o produto em edição",
+  "components/app/components/lab/components/panel/tabs/telemetry": "Telemetria"
 }

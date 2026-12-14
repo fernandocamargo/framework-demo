@@ -40,6 +40,7 @@ export default {
     network: "API client",
     renders: "Renders",
     sentry: "Sentry",
+    telemetry: "Telemetry",
   },
   title: "Network lab",
   token: {
