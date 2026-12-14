@@ -39,14 +39,10 @@ const fail = (message, output = "") => {
 if (!process.argv.includes("--no-build")) {
   const vite = path.join(root, "node_modules/vite/bin/vite.js");
 
-  const built = node([
-    vite,
-    "build",
-    "--config",
-    "perf/vite.config.ts",
-    "--logLevel",
-    "warn",
-  ]);
+  const built = node(
+    [vite, "build", "--config", "perf/vite.config.ts", "--logLevel", "warn"],
+    { SENTRY_DSN: "" },
+  );
 
   if (built.status !== 0) {
     fail("The perf build failed.", built.stdout + built.stderr);
