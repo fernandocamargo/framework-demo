@@ -384,7 +384,53 @@ export const checkSkinWidth = async (page: Page, skin: string) => {
   }
 };
 
+export const checkPrepaint = async ({ page }: { page: Page }) => {
+  await page.goto("/observatory");
+  await choose(page, "en-US", "dark");
+  await page.keyboard.press("Escape");
+
+  const initial = await page.evaluate(() => ({
+    hue: getComputedStyle(document.documentElement)
+      .getPropertyValue("--root-hue")
+      .trim(),
+    prepaint: document.getElementById("framework-prepaint-style")?.textContent,
+  }));
+
+  expect(initial.hue).toBe("232");
+
+  // Reloading /observatory in dark mode paints the dark observatory canvas before React mounts.
+  await page.reload({ waitUntil: "domcontentloaded" });
+
+  const preMount = await page.evaluate(() => ({
+    prepaint:
+      document.getElementById("framework-prepaint-style")?.textContent ?? "",
+  }));
+
+  expect(preMount.prepaint).toContain("--root-hue:232");
+  expect(preMount.prepaint).toContain("color-scheme:dark");
+
+  // Once mounted, switching back to default and navigating overrides the reset-layer pre-paint.
+  await choose(page, "en-US", "default");
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { exact: true, name: "Report" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => ({
+        hue: getComputedStyle(document.documentElement)
+          .getPropertyValue("--root-hue")
+          .trim(),
+        scheme: getComputedStyle(document.documentElement).colorScheme,
+      })),
+    )
+    .toEqual({ hue: "62", scheme: "light" });
+};
+
 test("a phone shows the tab bar and opens the tools as a sheet", checkMobile);
+
+test(
+  "reloading paints the stored skin and route hue before mount without blocking later switches",
+  checkPrepaint,
+);
 
 for (const skin of SKINS)
   test(`the ${skin} skin contains every page and both dialogs at 390 pixels`, async ({

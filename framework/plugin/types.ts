@@ -403,3 +403,21 @@ export type TransformedFinding = {
 };
 
 export type Hooks = DevEnvironment["pluginContainer"];
+
+export type PrepaintCanvas = {
+  bg?: string;
+  c?: string;
+  h?: string;
+  r?: Record<string, string>;
+};
+
+export type RawSkinCanvas = PrepaintCanvas & {
+  base?: string;
+};
+
+export type PrepaintConfig = {
+  b: string;
+  d: string;
+  k: string;
+  s: Record<string, PrepaintCanvas>;
+};
