@@ -1,0 +1,28 @@
+e2e/settings.spec.ts
+  h_c82b19fdcb9818 387-427,430-434
+framework/plugin/core.ts
+  h_c82b19fdcb9818 15,28
+framework/plugin/prepaint.test.ts
+  h_c82b19fdcb9818 1-147
+framework/plugin/prepaint.ts
+  h_c82b19fdcb9818 1-194
+framework/plugin/types.ts
+  h_c82b19fdcb9818 406-423
+framework/runtime/constants.ts
+  h_c82b19fdcb9818 4-6
+framework/runtime/session.ts
+  h_c82b19fdcb9818 27,39
+package.json
+  h_c82b19fdcb9818 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "51a74931df2e4a99ace61df394ed0f0fb09f8f75",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
