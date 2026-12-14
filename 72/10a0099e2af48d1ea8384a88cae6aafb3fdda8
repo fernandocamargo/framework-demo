@@ -1,0 +1,39 @@
+framework/storybook/overview.tsx
+  s_c731f4d14fc015::t_787a59ea82fe13 572-579,587-588
+  s_2e1e73c861ea94::t_b859895841a328 571
+readme.md
+  s_c731f4d14fc015::t_787a59ea82fe13 452
+  s_8d35d908f9787a::t_e2de75694ac547 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7210a0099e2af48d1ea8384a88cae6aafb3fdda8",
+  "prompts": {},
+  "sessions": {
+    "s_2e1e73c861ea94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10f64ec-3cc5-4146-a999-e273fdf29e66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_8d35d908f9787a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273db-aed1-76c3-beda-8e428366892f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_c731f4d14fc015": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273db-ac6d-7ef0-9771-e6ac003f8f6c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
