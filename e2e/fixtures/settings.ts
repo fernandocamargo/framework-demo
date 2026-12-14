@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
+import type SKINS from "../../src/store/slices/settings/style/skin/options.ts";
 import { settle } from "./navigation.ts";
 
 export const open = async (page: Page) => {
@@ -35,7 +36,7 @@ export const open = async (page: Page) => {
 export const choose = async (
   page: Page,
   locale: string,
-  skin: "broadsheet" | "default",
+  skin: (typeof SKINS)[number],
   mode: "dark" | "light" = "light",
 ) => {
   await open(page);

@@ -61,13 +61,21 @@ export const verifyExtraction = () => {
   assert.equal(config.s.default?.r?.["/orders"], "304");
   assert.equal(config.s.default?.r?.["/report"], "62");
   assert.equal(config.s.default?.r?.["/stock"], "158");
-  assert.deepEqual(Object.keys(config.s).sort(), ["broadsheet", "default"]);
+  assert.deepEqual(Object.keys(config.s).sort(), [
+    "broadsheet",
+    "default",
+    "saas",
+  ]);
   assert.equal(config.s.default?.m?.dark?.c, "dark");
   assert.equal(config.s.default?.m?.dark?.h, "92");
   assert.equal(config.s.default?.m?.dark?.r?.["/observatory"], "232");
   assert.equal(config.s.broadsheet?.bg, "#f1ebdf");
   assert.equal(config.s.broadsheet?.c, "light");
   assert.equal(config.s.broadsheet?.m?.dark?.bg, "#191714");
+  assert.equal(config.s.saas?.bg, "#f8fafc");
+  assert.equal(config.s.saas?.c, "light");
+  assert.equal(config.s.saas?.m?.dark?.bg, "#0b0f17");
+  assert.equal(config.s.saas?.m?.dark?.c, "dark");
 };
 
 export const verifyExecution = () => {
