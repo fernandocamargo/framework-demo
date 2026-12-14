@@ -62,16 +62,16 @@ export const verifyExtraction = () => {
   assert.equal(config.s.default?.r?.["/report"], "62");
   assert.equal(config.s.default?.r?.["/stock"], "158");
   assert.deepEqual(Object.keys(config.s).sort(), [
-    "broadsheet",
+    "atelier",
     "default",
     "saas",
   ]);
   assert.equal(config.s.default?.m?.dark?.c, "dark");
   assert.equal(config.s.default?.m?.dark?.h, "92");
   assert.equal(config.s.default?.m?.dark?.r?.["/observatory"], "232");
-  assert.equal(config.s.broadsheet?.bg, "#f1ebdf");
-  assert.equal(config.s.broadsheet?.c, "light");
-  assert.equal(config.s.broadsheet?.m?.dark?.bg, "#191714");
+  assert.equal(config.s.atelier?.bg, "#f4f1eb");
+  assert.equal(config.s.atelier?.c, "light");
+  assert.equal(config.s.atelier?.m?.dark?.bg, "#0e0d0c");
   assert.equal(config.s.saas?.bg, "#f8fafc");
   assert.equal(config.s.saas?.c, "light");
   assert.equal(config.s.saas?.m?.dark?.bg, "#0b0f17");
@@ -116,38 +116,38 @@ export const verifyExecution = () => {
   assert.match(nestedOrder?.textContent ?? "", /--root-hue:304/);
   assert.match(nestedOrder?.textContent ?? "", /color-scheme:light/);
 
-  const broadsheet = runPrepaint(script, {
+  const atelier = runPrepaint(script, {
     pathname: "/framework-demo/observatory",
     stored: JSON.stringify({
-      "settings/style/skin": JSON.stringify("broadsheet"),
+      "settings/style/skin": JSON.stringify("atelier"),
     }),
   });
 
-  assert.match(broadsheet?.textContent ?? "", /background:#f1ebdf/);
-  assert.doesNotMatch(broadsheet?.textContent ?? "", /--root-hue:/);
+  assert.match(atelier?.textContent ?? "", /background:#f4f1eb/);
+  assert.doesNotMatch(atelier?.textContent ?? "", /--root-hue:/);
 
-  const broadsheetDark = runPrepaint(script, {
+  const atelierDark = runPrepaint(script, {
     pathname: "/framework-demo/observatory",
     stored: JSON.stringify({
       "settings/style/mode": JSON.stringify("dark"),
-      "settings/style/skin": JSON.stringify("broadsheet"),
+      "settings/style/skin": JSON.stringify("atelier"),
     }),
   });
 
   assert.equal(
-    broadsheetDark?.textContent,
-    "@layer reset{:root{color-scheme:dark;background:#191714}}",
+    atelierDark?.textContent,
+    "@layer reset{:root{color-scheme:dark;background:#0e0d0c}}",
   );
 
   const unknownMode = runPrepaint(script, {
     pathname: "/",
     stored: JSON.stringify({
       "settings/style/mode": JSON.stringify("constructor"),
-      "settings/style/skin": JSON.stringify("broadsheet"),
+      "settings/style/skin": JSON.stringify("atelier"),
     }),
   });
 
-  assert.equal(unknownMode?.textContent, broadsheet?.textContent);
+  assert.equal(unknownMode?.textContent, atelier?.textContent);
 
   const malformedSkin = runPrepaint(script, {
     pathname: "/framework-demo/observatory",
@@ -224,7 +224,7 @@ export const verifyInjection = () => {
 };
 
 await test(
-  "prepaint extracts route hues and mode canvas rules from both root skins",
+  "prepaint extracts route hues and mode canvas rules from all root skins",
   verifyExtraction,
 );
 

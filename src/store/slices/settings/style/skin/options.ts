@@ -1,1 +1,1 @@
-export default ["default", "saas", "broadsheet"] as const;
+export default ["default", "saas", "atelier"] as const;

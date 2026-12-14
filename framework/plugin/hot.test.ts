@@ -180,7 +180,7 @@ await test("folder modules compose optional fallbacks and install static skins",
     'export default () => "";' + "\n",
   );
   writeFileSync(
-    path.join(dir, "style/skins/broadsheet.ts"),
+    path.join(dir, "style/skins/atelier.ts"),
     'export default () => "";\n',
   );
 

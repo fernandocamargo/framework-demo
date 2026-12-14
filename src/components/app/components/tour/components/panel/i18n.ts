@@ -46,7 +46,7 @@ export default {
       title: "A product opens over the list",
     },
     skin: {
-      text: "The broadsheet skin gives the headings, panels, and network lab a newspaper style. Open Preferences in the footer to see the selected skin. On a phone, open More first.",
+      text: "The atelier skin uses stone surfaces, serif headings, and a floating tools dock. Open Preferences in the footer to see the selected skin. On a phone, open More first.",
       title: "The same page, another skin",
     },
     slow: {

@@ -382,8 +382,18 @@ export const checkMobile = async ({ page }: { page: Page }) => {
 export const checkSkinWidth = async (
   page: Page,
   skin: (typeof SKINS)[number],
+  width: number,
 ) => {
-  await page.setViewportSize({ height: 844, width: 390 });
+  const errors: string[] = [];
+
+  if (skin === "atelier") {
+    page.on("pageerror", recordError.bind(undefined, errors));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+  }
+
+  await page.setViewportSize({ height: 844, width });
   await page.goto("/report");
   await choose(page, "en-US", skin);
 
@@ -405,6 +415,8 @@ export const checkSkinWidth = async (
       await page.keyboard.press("Escape");
     }
   }
+
+  expect(errors).toEqual([]);
 };
 
 export const checkPrepaint = async (
@@ -434,7 +446,7 @@ export const checkPrepaint = async (
   } else {
     await expect(document).toHaveCSS(
       "background-color",
-      skin === "saas" ? "rgb(11, 15, 23)" : "rgb(25, 23, 20)",
+      skin === "saas" ? "rgb(11, 15, 23)" : "rgb(14, 13, 12)",
     );
   }
 
@@ -448,12 +460,15 @@ export const checkPrepaint = async (
 
   if (skin === "default") await expect(document).toHaveCSS("--root-hue", "62");
 
-  if (skin === "saas") {
+  if (skin !== "default") {
     await page.route("**/*.js", (route) => route.abort());
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(root).toHaveCount(0);
     await expect(document).toHaveCSS("color-scheme", "light");
-    await expect(document).toHaveCSS("background-color", "rgb(248, 250, 252)");
+    await expect(document).toHaveCSS(
+      "background-color",
+      skin === "saas" ? "rgb(248, 250, 252)" : "rgb(244, 241, 235)",
+    );
   }
 };
 
@@ -492,68 +507,89 @@ for (const skin of SKINS)
     page,
   }) => checkPrepaint(page, skin));
 
-for (const skin of SKINS)
-  test(`the ${skin} skin contains every page and both dialogs at 390 pixels`, async ({
+for (const skin of SKINS) {
+  for (const width of skin === "atelier" ? [390, 320] : [390])
+    test(`the ${skin} skin contains every page and both dialogs at ${width} pixels`, async ({
+      page,
+    }) => checkSkinWidth(page, skin, width));
+}
+
+for (const skin of ["saas", "atelier"] as const)
+  test(`${skin} switches modes and adapts the shell without browser errors`, async ({
     page,
-  }) => checkSkinWidth(page, skin));
+  }) => {
+    const errors: string[] = [];
 
-test("SaaS switches modes and adapts the shell without browser errors", async ({
-  page,
-}) => {
-  const errors: string[] = [];
+    page.on("pageerror", recordError.bind(undefined, errors));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
 
-  page.on("pageerror", recordError.bind(undefined, errors));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
-  });
+    await page.setViewportSize({ height: 900, width: 1280 });
+    await page.goto("/report");
 
-  await page.setViewportSize({ height: 900, width: 1280 });
-  await page.goto("/report");
+    const header = page.getByRole("banner");
+    const navigation = header.getByRole("navigation");
+    const main = page.getByRole("main");
 
-  const header = page.getByRole("banner");
-  const navigation = header.getByRole("navigation");
-  const main = page.getByRole("main");
+    for (const mode of MODES) {
+      await choose(page, "en-US", skin, mode);
+      await page.keyboard.press("Escape");
+      await expect(main).toHaveCSS("color-scheme", mode);
 
-  for (const mode of MODES) {
-    await choose(page, "en-US", "saas", mode);
+      if (skin === "atelier") {
+        const dock = page.getByRole("contentinfo", { name: "Tools" });
+        await expect(header).toHaveCSS("backdrop-filter", "blur(14px)");
+        await expect(navigation).toHaveCSS("display", "flex");
+        await expect(dock).toHaveCSS("position", "fixed");
+        await expect(dock).toHaveCSS("bottom", "20px");
+        await expect(dock).toHaveCSS("backdrop-filter", "blur(16px)");
+
+        const box = await dock.boundingBox();
+
+        if (!box) throw new Error("Could not measure the command dock");
+
+        expect(box.width).toBeLessThan(1280);
+        expect(box.x + box.width / 2).toBeCloseTo(640, 0);
+      } else {
+        await expect(header).toHaveCSS("width", "232px");
+        await expect(navigation).toHaveCSS("display", "grid");
+      }
+
+      await expect(header).toHaveCSS("position", "sticky");
+      await checkWidth(page);
+    }
+
+    await openAccount(page);
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    await verifySheets(page, skin);
     await page.keyboard.press("Escape");
-    await expect(main).toHaveCSS("color-scheme", mode);
-    await expect(header).toHaveCSS("width", "232px");
-    await expect(header).toHaveCSS("position", "sticky");
-    await expect(navigation).toHaveCSS("display", "grid");
+
+    for (const name of ["Command palette", "Feature flags", "Network lab"]) {
+      await page.getByRole("button", { exact: true, name }).click();
+
+      const tool = page.getByRole(
+        name === "Network lab" ? "complementary" : "dialog",
+        { exact: true, name },
+      );
+
+      await expect(tool).toBeVisible();
+      await verifySheets(page, skin);
+      await tool.getByRole("button", { name: /^Close/ }).click();
+      await expect(tool).toBeHidden();
+    }
+
+    for (const width of [1023, 390, 320]) {
+      await page.setViewportSize({ height: 844, width });
+      await expect(navigation).toHaveCSS("position", "fixed");
+      await checkWidth(page);
+    }
+
+    await choose(page, "pt-BR", skin, "light");
+    await expect(main).toHaveCSS("color-scheme", "light");
     await checkWidth(page);
-  }
-
-  await openAccount(page);
-  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
-  await verifySheets(page, "saas");
-  await page.keyboard.press("Escape");
-
-  for (const name of ["Command palette", "Feature flags", "Network lab"]) {
-    await page.getByRole("button", { exact: true, name }).click();
-
-    const tool = page.getByRole(
-      name === "Network lab" ? "complementary" : "dialog",
-      { exact: true, name },
-    );
-
-    await expect(tool).toBeVisible();
-    await verifySheets(page, "saas");
-    await tool.getByRole("button", { name: /^Close/ }).click();
-    await expect(tool).toBeHidden();
-  }
-
-  for (const width of [1023, 390, 320]) {
-    await page.setViewportSize({ height: 844, width });
-    await expect(navigation).toHaveCSS("position", "fixed");
-    await checkWidth(page);
-  }
-
-  await choose(page, "pt-BR", "saas", "light");
-  await expect(main).toHaveCSS("color-scheme", "light");
-  await checkWidth(page);
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
 
 test("SaaS styles a toast from a refused stock write", async ({ page }) => {
   await mockProducts(page, Promise.resolve(), true);

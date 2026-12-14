@@ -24,7 +24,7 @@
   "components/app/components/tour/components/panel/steps/person/title": "Um administrador entra",
   "components/app/components/tour/components/panel/steps/product/text": "O endereço indica um produto, e a janela dele abre sobre a lista. As avaliações são lidas à parte.",
   "components/app/components/tour/components/panel/steps/product/title": "Um produto abre sobre a lista",
-  "components/app/components/tour/components/panel/steps/skin/text": "O visual de jornal muda os títulos, os painéis e o laboratório de rede. Abra Preferências no rodapé para ver o visual selecionado. No celular, abra Mais primeiro.",
+  "components/app/components/tour/components/panel/steps/skin/text": "O visual atelier usa superfícies de pedra, títulos com serifa e uma barra de ferramentas flutuante. Abra Preferências no rodapé para ver o visual selecionado. No celular, abra Mais primeiro.",
   "components/app/components/tour/components/panel/steps/skin/title": "A mesma página, outro estilo",
   "components/app/components/tour/components/panel/steps/slow/text": "Cada requisição agora espera 1,5 segundo. Observe o catálogo enquanto a segunda página carrega.",
   "components/app/components/tour/components/panel/steps/slow/title": "Respostas lentas atrasam a página",

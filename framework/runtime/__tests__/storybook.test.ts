@@ -238,7 +238,7 @@ export async function verifySettings() {
   const dispatch = vi.spyOn(store, "dispatch");
 
   try {
-    for (const skin of ["default", "saas", "broadsheet"]) {
+    for (const skin of ["default", "saas", "atelier"]) {
       await synchronize({ globals: { locale: "pt-BR", mode: "dark", skin } });
       expect(store.getState()["settings/i18n/locale"]).toBe("pt-BR");
       expect(store.getState()["settings/style/mode"]).toBe("dark");
@@ -247,7 +247,7 @@ export async function verifySettings() {
 
     await synchronize({ globals: { locale: "en-US", mode: "light" } });
     expect(store.getState()["settings/i18n/locale"]).toBe("en-US");
-    expect(store.getState()["settings/style/skin"]).toBe("broadsheet");
+    expect(store.getState()["settings/style/skin"]).toBe("atelier");
     expect(store.getState()["settings/style/mode"]).toBe("light");
     await synchronize({ globals: { skin: "default" } });
     expect(store.getState()["settings/i18n/locale"]).toBe("en-US");

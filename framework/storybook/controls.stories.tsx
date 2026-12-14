@@ -37,7 +37,7 @@ export default {
 export const Edit = {
   ...figure.typical,
   args: { ...figure.typical.args, text: "321", value: 321 },
-  globals: { mode: "dark", skin: "broadsheet" },
+  globals: { mode: "dark", skin: "atelier" },
   name: "Args change the figure text and data value",
   play: verify,
   tags: ["!dev", "variant"],

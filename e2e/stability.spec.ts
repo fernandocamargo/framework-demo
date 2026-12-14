@@ -11,6 +11,7 @@ import {
 import { andes, describe, ridge } from "../src/clients/emsc/fixtures.ts";
 import { KRAKEN_SOCKET } from "../src/clients/kraken/constants.ts";
 import { trade } from "../src/clients/kraken/fixtures.ts";
+import SKINS from "../src/store/slices/settings/style/skin/options.ts";
 import { settle } from "./fixtures/navigation.ts";
 import {
   mockProducts,
@@ -21,7 +22,7 @@ import { mockReport } from "./fixtures/report.ts";
 import { API_URL } from "./fixtures/session.ts";
 import { mockTrams } from "./fixtures/trams.ts";
 
-type Skin = "default" | "saas";
+type Skin = (typeof SKINS)[number];
 
 declare global {
   interface Window {
@@ -146,8 +147,8 @@ const mockSeismic = async (page: Page) => {
   return () => socket;
 };
 
-for (const skin of ["default", "saas"] as const) {
-  for (const width of [390, 1280]) {
+for (const skin of SKINS) {
+  for (const width of skin === "atelier" ? [320, 390, 1280] : [390, 1280]) {
     for (const latency of [0, 120]) {
       test.describe(`${skin} at ${width}px with ${latency}ms chunk latency`, () => {
         test.beforeEach(async ({ page }) => {
@@ -328,32 +329,33 @@ const addProducts = async (page: Page) => {
   );
 };
 
-for (const width of [390, 1280]) {
-  test(`SaaS palette preserves scroll at ${width}px`, async ({ page }) => {
-    test.skip(
-      test.info().project.name !== "chromium",
-      "Uses Chromium layout-shift entries",
-    );
-    await prepare(page, "saas", width, 120);
-    await mockProducts(page);
-    await addProducts(page);
-    await page.goto("/products");
-    await expect(
-      page.getByRole("link", { exact: true, name: "Item 01" }),
-    ).toBeVisible();
-    await page.evaluate(() => window.scrollTo(0, 450));
-    const before = await scroll(page);
-    const beforeShifts = (await shifts(page, true)).value;
-    expect(before).toBeGreaterThan(0);
+for (const skin of ["saas", "atelier"] as const) {
+  for (const width of skin === "atelier" ? [320, 390, 1280] : [390, 1280])
+    test(`${skin} palette preserves scroll at ${width}px`, async ({ page }) => {
+      test.skip(
+        test.info().project.name !== "chromium",
+        "Uses Chromium layout-shift entries",
+      );
+      await prepare(page, skin, width, 120);
+      await mockProducts(page);
+      await addProducts(page);
+      await page.goto("/products");
+      await expect(
+        page.getByRole("link", { exact: true, name: "Item 01" }),
+      ).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, 450));
+      const before = await scroll(page);
+      const beforeShifts = (await shifts(page, true)).value;
+      expect(before).toBeGreaterThan(0);
 
-    await page.getByRole("button", { name: "Command palette" }).click();
-    const dialog = page.getByRole("dialog", { name: "Command palette" });
-    await expect(dialog).toBeVisible();
-    const overlay = page.locator(".react-aria-ModalOverlay");
-    await expect(overlay).toHaveCSS("position", "fixed");
-    expect(await scroll(page)).toBe(before);
-    expect((await shifts(page, true)).value).toBe(beforeShifts);
-  });
+      await page.getByRole("button", { name: "Command palette" }).click();
+      const dialog = page.getByRole("dialog", { name: "Command palette" });
+      await expect(dialog).toBeVisible();
+      const overlay = page.locator(".react-aria-ModalOverlay");
+      await expect(overlay).toHaveCSS("position", "fixed");
+      expect(await scroll(page)).toBe(before);
+      expect((await shifts(page, true)).value).toBe(beforeShifts);
+    });
 }
 
 test("the Network lab badge and a pending request leave Feature flags in place", async ({

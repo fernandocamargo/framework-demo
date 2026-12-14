@@ -110,7 +110,7 @@ export async function verifyClosed() {
   await waitFor(verifyRegistered);
   await openPreferences();
   onRender.mockClear();
-  fireEvent.click(screen.getByRole("button", { name: "broadsheet" }));
+  fireEvent.click(screen.getByRole("button", { name: "atelier" }));
   expect(onRender).not.toHaveBeenCalled();
   expect(screen.queryByRole("complementary")).toBeNull();
 }
@@ -126,7 +126,7 @@ export async function verifyAppearance() {
   show(vi.fn<ProfilerOnRenderCallback>());
   await openPreferences();
   fireEvent.click(await screen.findByRole("button", { name: "pt-BR" }));
-  fireEvent.click(screen.getByRole("button", { name: "broadsheet" }));
+  fireEvent.click(screen.getByRole("button", { name: "atelier" }));
   fireEvent.click(await screen.findByRole("button", { name: "Escuro" }));
   await act(
     open.bind(
@@ -143,7 +143,7 @@ export async function verifyAppearance() {
   await screen.findByRole("button", { name: "Fazer o tour" });
   expect(
     screen
-      .getByRole("button", { name: "broadsheet" })
+      .getByRole("button", { name: "atelier" })
       .getAttribute("aria-pressed"),
   ).toBe("true");
   expect(

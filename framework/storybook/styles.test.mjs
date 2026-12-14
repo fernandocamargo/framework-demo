@@ -97,39 +97,32 @@ await test("order line quantity and total keep the original tabular digits", () 
     );
 });
 
-await test("Broadsheet rows retain the narrow table typography and cell padding", () => {
-  for (const child of ["quote", "trades/components/trade"]) {
-    const owner = `components/app/routes/report/components/${child === "quote" ? "rates" : "trades"}`;
-    const folder = `components/app/routes/report/components/${child}`;
-    const table = child === "quote" ? "components/app/components/table" : null;
-    const content = `<table><thead><tr><th>Currency</th></tr></thead><tbody><tr class="${folder}"><th>Currency</th><td>1.5400</td></tr></tbody></table>`;
-    const markup = `<section class="${owner}">${table ? `<div class="${table}">${content}</div>` : content}</section>`;
-    const parent = scope(owner, `src/${owner}/style/skins/broadsheet/index.ts`);
+await test("Atelier report tables use compact tabular figures and tracked headers", () => {
+  const table = "components/app/components/table";
+  const trades = "components/app/routes/report/components/trades";
 
-    const shared = table
-      ? scope(table, `src/${table}/style/skins/broadsheet/index.ts`)
-      : "";
+  for (const [wrapper, row] of [
+    [table, "components/app/routes/report/components/quote"],
+    [trades, `${trades}/components/trade`],
+  ]) {
+    const content = `<table><thead><tr><th>Currency</th></tr></thead><tbody><tr class="${row}"><td><data>1.5400</data></td></tr></tbody></table>`;
+    const markup = `<section class="${wrapper}">${content}</section>`;
 
-    const current = `${parent}${shared}${scope(folder, `src/${folder}/style/skins/broadsheet/index.ts`)}`;
+    const rules = [wrapper, row]
+      .map((folder) =>
+        scope(folder, `src/${folder}/style/skins/atelier/index.ts`),
+      )
+      .join("\n");
 
     assert.equal(
-      measure(current, markup, "td", ["font-size"], true)["font-size"],
+      measure(rules, markup, "td > data", ["font-size"])["font-size"],
       "12px",
-      child,
+      row,
     );
     assert.equal(
-      measure(current, markup, "td", ["padding-inline-start"], true)[
-        "padding-inline-start"
-      ],
-      "3px",
-      child,
-    );
-    assert.equal(
-      measure(current, markup, "thead th", ["padding-inline-start"], true)[
-        "padding-inline-start"
-      ],
-      "3px",
-      child,
+      measure(rules, markup, "thead th", ["letter-spacing"])["letter-spacing"],
+      "0.88px",
+      wrapper,
     );
   }
 });

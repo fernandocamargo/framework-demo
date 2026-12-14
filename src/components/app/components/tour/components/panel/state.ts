@@ -74,8 +74,8 @@ export const forgetError = () => ({ error: null });
 
 export const rememberRemote = () => ({ remote: true });
 
-export const wearBroadsheet = ({ props: { setSkin } }) => {
-  setSkin("broadsheet");
+export const wearAtelier = ({ props: { setSkin } }) => {
+  setSkin("atelier");
 
   return undefined;
 };
@@ -172,8 +172,8 @@ export default ({ async: { serve, signIn } }) => ({
     },
   },
   skin: {
-    description: "The page wears the broadsheet skin.",
-    entry: wearBroadsheet,
+    description: "The page wears the atelier skin.",
+    entry: wearAtelier,
     on: {
       back: "flag",
       leave: { actions: tidy },

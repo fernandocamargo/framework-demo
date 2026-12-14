@@ -100,7 +100,7 @@ export async function verifyWalking({ page }: { page: Page }) {
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
-      .getByRole("button", { exact: true, name: "broadsheet" }),
+      .getByRole("button", { exact: true, name: "atelier" }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
   await forward(page).click();
@@ -189,7 +189,7 @@ export async function verifyRestoration({ page }: { page: Page }) {
   await expect(
     page
       .getByRole("group", { name: /^(Skin|Visual)$/ })
-      .getByRole("button", { exact: true, name: "broadsheet" }),
+      .getByRole("button", { exact: true, name: "atelier" }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
   await panel(page).getByRole("button", { name: "Fechar o tour" }).click();
