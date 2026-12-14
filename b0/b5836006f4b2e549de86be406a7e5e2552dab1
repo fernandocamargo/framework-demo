@@ -1,0 +1,58 @@
+e2e/lab.spec.ts
+  h_c82b19fdcb9818 368-411
+framework/plugin/core.ts
+  h_c82b19fdcb9818 16,37
+framework/plugin/render-observer.ts
+  h_c82b19fdcb9818 1-22
+framework/runtime/__tests__/render-cycles.test.ts
+  h_c82b19fdcb9818 1-115
+framework/runtime/index.ts
+  h_c82b19fdcb9818 10-13,50-51,97
+framework/runtime/render-cycles.ts
+  h_c82b19fdcb9818 1-323
+framework/runtime/types.ts
+  h_c82b19fdcb9818 1410-1470
+src/components/app/components/lab/components/panel/components/renders/handlers.ts
+  h_c82b19fdcb9818 1-11
+src/components/app/components/lab/components/panel/components/renders/helpers/entries.ts
+  h_c82b19fdcb9818 1-16
+src/components/app/components/lab/components/panel/components/renders/helpers/format.ts
+  h_c82b19fdcb9818 1-53
+src/components/app/components/lab/components/panel/components/renders/helpers/watch.ts
+  h_c82b19fdcb9818 1-23
+src/components/app/components/lab/components/panel/components/renders/i18n.ts
+  h_c82b19fdcb9818 1-18
+src/components/app/components/lab/components/panel/components/renders/i18n/pt-br.json
+  h_c82b19fdcb9818 1-13
+src/components/app/components/lab/components/panel/components/renders/render.tsx
+  h_c82b19fdcb9818 1-61
+src/components/app/components/lab/components/panel/components/renders/state.test.ts
+  h_c82b19fdcb9818 1-92
+src/components/app/components/lab/components/panel/components/renders/state.ts
+  h_c82b19fdcb9818 1-59
+src/components/app/components/lab/components/panel/components/renders/style.ts
+  h_c82b19fdcb9818 1-120
+src/components/app/components/lab/components/panel/components/renders/types.ts
+  h_c82b19fdcb9818 1-30
+src/components/app/components/lab/components/panel/i18n.ts
+  h_c82b19fdcb9818 41
+src/components/app/components/lab/components/panel/i18n/pt-br.json
+  h_c82b19fdcb9818 35
+src/components/app/components/lab/components/panel/render.tsx
+  h_c82b19fdcb9818 6,51,234,250-252
+src/components/app/components/lab/components/panel/style.ts
+  h_c82b19fdcb9818 205
+vite.config.ts
+  h_c82b19fdcb9818 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b0b5836006f4b2e549de86be406a7e5e2552dab1",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
