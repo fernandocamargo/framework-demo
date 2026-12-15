@@ -509,8 +509,8 @@ export const locate = (routes: ScannedRoute[], route: ScannedRoute): string => {
 
 export const isDefault = (route: ScannedRoute) => route.name === "index";
 
-export const tag = (canonical: boolean) =>
-  `tags: [${JSON.stringify(canonical ? "canonical" : "variant")}]`;
+export const tag = (canonical: boolean, hoistSingle = false) =>
+  `tags: ${JSON.stringify(hoistSingle ? [canonical ? "canonical" : "variant", "!dev"] : [canonical ? "canonical" : "variant"])}`;
 
 export const describeExample = (taken: Set<string>, name: string) => ({
   address: "/",
@@ -701,6 +701,11 @@ function storyFile(
     ...files.map(referenceSource),
   ];
 
+  const isSingle =
+    states.length +
+      (router ? routeStories.length : Math.max(1, propVariations.length)) ===
+    1;
+
   const lines = [
     HEADER,
     `// From ${posix(path.relative(options.cwd, dir))}: its files, what the framework knows of them, and a story per example.`,
@@ -779,13 +784,7 @@ function storyFile(
       ? ['  args: propVariations["typical"],']
       : []),
     '  argTypes: { className: { control: "text" } },',
-    `  tags: ${JSON.stringify(
-      states.length +
-        (router ? routeStories.length : Math.max(1, propVariations.length)) ===
-        1
-        ? ["autodocs", "single"]
-        : ["autodocs"],
-    )},`,
+    `  tags: ${JSON.stringify(isSingle ? ["autodocs", "single"] : ["autodocs"])},`,
     ...(!router
       ? [
           "  render: (args: ComponentProps<typeof Component>) => <Component {...args} />,",
@@ -821,7 +820,7 @@ function storyFile(
         isRoot
           ? `export const render${identifier} = (args: ComponentProps<typeof Component>["root"]) => <Component createRouter={createAt.bind(undefined, [${JSON.stringify(address)}])} root={args} />`
           : `export const render${identifier} = (Story: ComponentType) => <WithRoutes initialEntries={[${JSON.stringify(substitute(base + (address === "/" && base ? "" : address)))}]} routes={[{ ${index && base ? `path: ${JSON.stringify(substitute(base))}, ` : ""}${element}children: [${tree}] }${fallback}]}><Story /></WithRoutes>`,
-        `export const ${identifier} = { name: ${JSON.stringify(name)}, ${variationSet.has(name) ? `args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ` : ""}${isRoot ? `render: render${identifier}` : `render: (args: ComponentProps<typeof Component>) => <Component {...args} />, decorators: [render${identifier}]`}, ${tag(propVariations.length ? name === "typical" : identifier === routeStories[0]?.identifier)} }`,
+        `export const ${identifier} = { name: ${JSON.stringify(name)}, ${variationSet.has(name) ? `args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ` : ""}${isRoot ? `render: render${identifier}` : `render: (args: ComponentProps<typeof Component>) => <Component {...args} />, decorators: [render${identifier}]`}, ${tag(propVariations.length ? name === "typical" : identifier === routeStories[0]?.identifier, isSingle)} }`,
       );
     }
   } else if (propVariations.length) {
@@ -837,12 +836,12 @@ function storyFile(
         : "";
 
       lines.push(
-        `export const ${exportName(name, taken)} = { name: ${JSON.stringify(name)}, args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ${location}render: (args: ComponentProps<typeof Component>) => ${provided}, ${tag(name === canonical)} }`,
+        `export const ${exportName(name, taken)} = { name: ${JSON.stringify(name)}, args: propVariations[${JSON.stringify(name)}] satisfies ComponentProps<typeof Component>, ${location}render: (args: ComponentProps<typeof Component>) => ${provided}, ${tag(name === canonical, isSingle)} }`,
       );
     }
   } else {
     lines.push(
-      `export const ${exportName("Live", taken)} = { name: 'Live', ${tag(true)} }`,
+      `export const ${exportName("Live", taken)} = { name: 'Live', ${tag(true, isSingle)} }`,
     );
   }
 

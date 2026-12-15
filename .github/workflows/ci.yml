@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
   schedule:
     - cron: "0 6 * * 1"
 
@@ -106,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: ${{ github.ref == 'refs/heads/main' && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
+        engine: ${{ (github.ref == 'refs/heads/main' || github.event_name == 'merge_group') && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
         shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     container:
@@ -170,7 +171,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: ${{ github.ref == 'refs/heads/main' && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
+        engine: ${{ (github.ref == 'refs/heads/main' || github.event_name == 'merge_group') && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
@@ -200,10 +201,10 @@ jobs:
           retention-days: 14
 
   # Navigation within the report keeps the report mounted without framework rerenders.
-  # Runs on main before production deploy (and locally via `npm run signoff` / `npm run perf:gate`).
+  # Runs on main / merge_group before production deploy (and locally via `npm run signoff` / `npm run perf:gate`).
   renders:
     needs: classify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.app == 'true'
+    if: (github.event_name == 'merge_group' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && needs.classify.outputs.app == 'true'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
@@ -286,7 +287,7 @@ jobs:
       - name: Evaluate CI gate
         env:
           APP_CHANGED: ${{ needs.classify.outputs.app }}
-          IS_MAIN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          IS_MAIN: ${{ github.event_name == 'merge_group' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
           NEEDS_JSON: ${{ toJson(needs) }}
         run: |
           node -e '

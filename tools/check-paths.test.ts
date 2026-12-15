@@ -27,7 +27,9 @@ await test("the path check rejects staged and case-only working-tree names", (t)
   mkdirSync(path.join(cwd, "guide"));
   mkdirSync(path.join(cwd, "generated"));
   mkdirSync(path.join(cwd, ".agents/skills/statecharts"), { recursive: true });
+  mkdirSync(path.join(cwd, ".github"), { recursive: true });
   writeFileSync(path.join(cwd, ".gitignore"), "/generated/\n");
+  writeFileSync(path.join(cwd, ".github/CODEOWNERS"), "* @owner\n");
   writeFileSync(path.join(cwd, "AGENTS.md"), "");
   writeFileSync(path.join(cwd, "CLAUDE.md"), "");
   writeFileSync(path.join(cwd, ".agents/skills/statecharts/SKILL.md"), "");

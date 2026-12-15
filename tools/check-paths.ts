@@ -4,6 +4,7 @@ export const instructionPaths = new Set([
   ".agents/skills/effect/SKILL.md",
   ".agents/skills/rxjs/SKILL.md",
   ".agents/skills/statecharts/SKILL.md",
+  ".github/CODEOWNERS",
   "AGENTS.md",
   "CLAUDE.md",
 ]);

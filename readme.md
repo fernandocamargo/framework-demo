@@ -379,7 +379,7 @@ Product UI behavior is verified in **real browsers**, not jsdom provider soups:
   - **Exhaustive backend-outcome matrices** ([`auth-matrix.spec.ts`](e2e/dst/auth-matrix.spec.ts), [`editor-matrix.spec.ts`](e2e/dst/editor-matrix.spec.ts)): systematically assert how the UI responds to `200`, malformed `200` payloads (Effect Schema rejection), `400`, `401 → refresh → replay`, `401 → 401` guest convergence, blocked cookies, `403`, `429`, `500`, connection aborts, slow double-submit barriers, and deterministic out-of-order responses (`stale` arriving after `newer`).
   - **Seeded browser explorer** ([`explorer.spec.ts`](e2e/dst/explorer.spec.ts)): driven by a 32-bit `xoshiro128**` PRNG ([`prng.ts`](e2e/dst/prng.ts)) that also pins `Math.random()` inside the page. Any failure emits a one-command replay (`SEED=<n> npx playwright test --config playwright.dst.config.ts ...`) with the full request/fault tape.
   - **Continuous global invariants** ([`invariants.ts`](e2e/dst/invariants.ts)): asserted automatically after every step — zero uncaught `pageerror` or React invariant errors, zero stuck `aria-busy` / `data-pending` / `inert` locks, zero raw transport leaks in alerts/toasts, and zero privileged controls rendered for `guest` or `user` roles.
-- **Local signoff first, lean CI on PRs:** Run `npm run signoff` ([`tools/signoff.ts`](tools/signoff.ts)) locally before opening or merging a PR. It runs all 21 static gates, pure unit tests, builds `dist/` **once**, and runs both `e2e/dst/` and full Chromium `e2e/` against that single pre-built bundle. PR CI runs a lean Chromium gate (no duplicate `push` + `pull_request` runs), while `main` runs the full 3-engine matrix (`chromium`, `webkit`, `firefox`) and the 54-run `perf:gate` once before production deployment.
+- **Local signoff first, server-enforced merge gates:** Run `npm run signoff` ([`tools/signoff.ts`](tools/signoff.ts)) locally before opening or merging a PR. It runs all static gates (including [`tools/check-route-e2e.ts`](tools/check-route-e2e.ts), which verifies every discovered route in `src/` is exercised by `e2e/` and forbids unconditional `test.skip` / `test.fixme`), pure unit tests, builds `dist/` **once**, and runs both `e2e/dst/` and full Chromium `e2e/` against that single pre-built bundle. Nobody can bypass local checks to land untested code: `main` is protected by a server-side GitHub Ruleset requiring pull requests and the `ci-gate` status check (no direct pushes or force-pushes), [`.github/CODEOWNERS`](.github/CODEOWNERS) guards CI workflows, lint configs, and DST invariants, PR CI runs a lean Chromium gate, and `merge_group` / `main` runs the full 3-engine matrix (`chromium`, `webkit`, `firefox`) plus the 54-run `perf:gate` before production deployment.
 
 ```sh
 npm run signoff                          # Local pre-merge signoff (single build + static + unit + DST + E2E)
@@ -439,7 +439,7 @@ Full 20-point binary ledger and local reproduction commands: **[`perf/scorecard.
 ```sh
 npm ci
 npm run dev        # http://localhost:5180 (live public APIs: DummyJSON, Frankfurter, Kraken, HSL MQTT, EMSC)
-npm run signoff    # Local pre-merge signoff: 21 static gates, unit tests, single build, DST matrices + explorer, E2E
+npm run signoff    # Local pre-merge signoff: static gates, unit tests, single build, DST matrices + explorer, E2E
 npm run dst        # Blazing-fast Deterministic Simulation Testing (e2e/dst/) against existing dist/
 npm run perf:gate  # 54-run render gate across Chromium, WebKit, and Firefox
 npm run e2e        # Playwright E2E specs against the production build (fixed fixtures)
@@ -448,26 +448,26 @@ npm run e2e        # Playwright E2E specs against the production build (fixed fi
 <details>
 <summary>All scripts, Mapbox setup, data credits, and repository conventions</summary>
 
-| Script                                   | What it does                                                                                                                                                          |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                            | Dev server on port 5180.                                                                                                                                              |
-| `npm run build`, `npm run preview`       | Production build and preview server on port 5181.                                                                                                                     |
-| `npm run check`, `npm run check:static`  | All 11 static gates (lockfile, initial-entry, styles, state tests, references, Playwright image pin, ESLint, Oxlint, oxfmt, typecheck, transforms), tests, build.     |
-| `npm run typecheck`                      | Generates folder declarations & stories, runs TypeScript with the framework plugin and convention checks.                                                             |
-| `npm run test`                           | `node --test` for framework/tooling (`test:framework`) and Vitest for app/runtime (`test:unit`).                                                                      |
-| `npm run lint`, `npm run lint:slop`      | ESLint (`--max-warnings=0`) + path check; Oxlint (`--deny-warnings`).                                                                                                 |
-| `npm run format`, `npm run format:check` | ESLint/Oxlint autofix + oxfmt format or check.                                                                                                                        |
-| `npm run e2e`                            | Builds, serves, and runs Playwright E2E (Chromium locally; set `WEBKIT`/`FIREFOX` for extra engines).                                                                 |
-| `npm run dst`                            | Runs Deterministic Simulation Testing (`e2e/dst/` — backend outcome matrices + seeded chaos explorer) via loopback server against pre-built `dist/`.                  |
-| `npm run signoff`                        | Local pre-merge signoff: `check:static`, `test:unit`, single fixture `dist/` build, `dst`, and Chromium `e2e` (`SIGNOFF_FULL=1` adds `test:framework` + `perf:gate`). |
-| `npm run perf:gate`                      | 54-run render gate in Chromium, WebKit, and Firefox.                                                                                                                  |
-| `npm run perf`, `npm run perf:frames`    | Render counts and LoAF / Event Timing / forced-layout profiling ([`perf/readme.md`](perf/readme.md)).                                                                 |
-| `npm run doctor`                         | Static React Doctor scan (`0.9.23`, telemetry off, blocking on warnings); pass `runtime` for CDP trace scan.                                                          |
-| `npm run storybook`                      | Storybook workshop on port 6006.                                                                                                                                      |
-| `npm run test-storybook`                 | Renders all 162 stories across Chromium, WebKit, and Firefox.                                                                                                         |
-| `npm run parity`                         | Computed-style parity between production build and static Storybook across all 3 engines.                                                                             |
-| `npm run framework:explain`              | Framework CLI explainer.                                                                                                                                              |
-| `npm run dead`                           | Knip + framework mount-graph dead-code scan.                                                                                                                          |
+| Script                                   | What it does                                                                                                                                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                            | Dev server on port 5180.                                                                                                                                                           |
+| `npm run build`, `npm run preview`       | Production build and preview server on port 5181.                                                                                                                                  |
+| `npm run check`, `npm run check:static`  | All static gates (lockfile, initial-entry, styles, state tests, route-E2E coverage, references, Playwright image pin, ESLint, Oxlint, oxfmt, typecheck, transforms), tests, build. |
+| `npm run typecheck`                      | Generates folder declarations & stories, runs TypeScript with the framework plugin and convention checks.                                                                          |
+| `npm run test`                           | `node --test` for framework/tooling (`test:framework`) and Vitest for app/runtime (`test:unit`).                                                                                   |
+| `npm run lint`, `npm run lint:slop`      | ESLint (`--max-warnings=0`) + path check; Oxlint (`--deny-warnings`).                                                                                                              |
+| `npm run format`, `npm run format:check` | ESLint/Oxlint autofix + oxfmt format or check.                                                                                                                                     |
+| `npm run e2e`                            | Builds, serves, and runs Playwright E2E (Chromium locally; set `WEBKIT`/`FIREFOX` for extra engines).                                                                              |
+| `npm run dst`                            | Runs Deterministic Simulation Testing (`e2e/dst/` — backend outcome matrices + seeded chaos explorer) via loopback server against pre-built `dist/`.                               |
+| `npm run signoff`                        | Local pre-merge signoff: `check:static`, `test:unit`, single fixture `dist/` build, `dst`, and Chromium `e2e` (`SIGNOFF_FULL=1` adds `test:framework` + `perf:gate`).              |
+| `npm run perf:gate`                      | 54-run render gate in Chromium, WebKit, and Firefox.                                                                                                                               |
+| `npm run perf`, `npm run perf:frames`    | Render counts and LoAF / Event Timing / forced-layout profiling ([`perf/readme.md`](perf/readme.md)).                                                                              |
+| `npm run doctor`                         | Static React Doctor scan (`0.9.23`, telemetry off, blocking on warnings); pass `runtime` for CDP trace scan.                                                                       |
+| `npm run storybook`                      | Storybook workshop on port 6006.                                                                                                                                                   |
+| `npm run test-storybook`                 | Renders all 162 stories across Chromium, WebKit, and Firefox.                                                                                                                      |
+| `npm run parity`                         | Computed-style parity between production build and static Storybook across all 3 engines.                                                                                          |
+| `npm run framework:explain`              | Framework CLI explainer.                                                                                                                                                           |
+| `npm run dead`                           | Knip + framework mount-graph dead-code scan.                                                                                                                                       |
 
 **Optional satellite imagery on `/observatory`:** create a public Mapbox token (`styles:tiles`, restricted to `http://localhost:5180`), set `VITE_MAPBOX_TOKEN` in `.env.local`, and restart Vite ([token restrictions](https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions)).
 

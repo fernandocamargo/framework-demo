@@ -215,6 +215,23 @@ export const TAXONOMY_BADGE_STYLE: CSSProperties = {
   verticalAlign: "middle",
 };
 
+export const ANATOMY_DETAILS_STYLE: CSSProperties = {
+  borderTop: "1px solid #d8d0c0",
+  marginTop: "32px",
+  paddingTop: "16px",
+};
+
+export const ANATOMY_SUMMARY_STYLE: CSSProperties = {
+  color: "#1b1a16",
+  cursor: "pointer",
+  fontFamily: '"Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
+  fontSize: "16px",
+  fontWeight: 700,
+  letterSpacing: "-0.01em",
+  listStylePosition: "outside",
+  marginBottom: "14px",
+};
+
 export const TAXONOMY_LABEL = new Map([
   ["Compositions", "Composition"],
   ["Pages", "Page"],
@@ -236,11 +253,25 @@ export function FolderDocs({ folder }: { folder: Folder }) {
       <Unstyled>
         <header style={DOC_HEADER_STYLE}>
           <p style={DOC_EYEBROW_STYLE}>{displayTitle(title)}</p>
-          <h1 style={DOC_TITLE_STYLE}>{heading}</h1>
-          <p style={DOC_PATH_STYLE}>
+          <h1 style={DOC_TITLE_STYLE}>
             {badge && <span style={TAXONOMY_BADGE_STYLE}>{badge}</span>}
-            <code>src/{folder.path}</code> · {folder.files.length}{" "}
-            {folder.files.length === 1 ? "file" : "files"}
+            {heading}
+          </h1>
+        </header>
+      </Unstyled>
+
+      <Primary />
+      <Controls />
+      <Stories includePrimary={false} title="States & variations" />
+
+      <Unstyled>
+        <details style={ANATOMY_DETAILS_STYLE}>
+          <summary style={ANATOMY_SUMMARY_STYLE}>
+            Implementation &amp; framework anatomy ({folder.files.length}{" "}
+            {folder.files.length === 1 ? "file" : "files"})
+          </summary>
+          <p style={DOC_PATH_STYLE}>
+            <code>src/{folder.path}</code>
           </p>
           <p style={DOC_SUMMARY_STYLE}>
             {folder.reads.all.length
@@ -256,55 +287,48 @@ export function FolderDocs({ folder }: { folder: Folder }) {
               <span style={PURE_CHIP_STYLE}>Pure — no reactive reads</span>
             </div>
           )}
-        </header>
-      </Unstyled>
 
-      <Primary />
-      <Controls />
-      <Stories includePrimary={false} title="States & variations" />
+          <h2 style={SECTION_HEADING_STYLE}>Folder anatomy</h2>
+          <table style={TABLE_STYLE}>
+            <thead>
+              <tr>
+                <th style={TH_STYLE}>File</th>
+                <th style={TH_STYLE}>Layer</th>
+                <th style={TH_STYLE}>Job</th>
+                <th style={TH_STYLE}>Given</th>
+                <th style={TH_STYLE}>Follows</th>
+              </tr>
+            </thead>
+            {!!folder.files.length && (
+              <tbody>
+                {folder.files.map(renderFile.bind(undefined, folder))}
+              </tbody>
+            )}
+          </table>
 
-      <Unstyled>
-        <h2 style={SECTION_HEADING_STYLE}>Folder anatomy</h2>
-        <table style={TABLE_STYLE}>
-          <thead>
-            <tr>
-              <th style={TH_STYLE}>File</th>
-              <th style={TH_STYLE}>Layer</th>
-              <th style={TH_STYLE}>Job</th>
-              <th style={TH_STYLE}>Given</th>
-              <th style={TH_STYLE}>Follows</th>
-            </tr>
-          </thead>
-          {!!folder.files.length && (
-            <tbody>
-              {folder.files.map(renderFile.bind(undefined, folder))}
-            </tbody>
+          <h2 style={SECTION_HEADING_STYLE}>Sources</h2>
+          {!!tabs.length && (
+            <nav aria-label="Source files" style={TAB_ROW_STYLE}>
+              {tabs.map(renderSourceTab.bind(undefined, selected, setSelected))}
+              <button
+                aria-pressed={selected === -1}
+                onClick={setSelected.bind(undefined, -1)}
+                style={selected === -1 ? TAB_ACTIVE_STYLE : TAB_BUTTON_STYLE}
+                type="button"
+              >
+                All files
+              </button>
+            </nav>
           )}
-        </table>
-
-        <h2 style={SECTION_HEADING_STYLE}>Sources</h2>
-        {!!tabs.length && (
-          <nav aria-label="Source files" style={TAB_ROW_STYLE}>
-            {tabs.map(renderSourceTab.bind(undefined, selected, setSelected))}
-            <button
-              aria-pressed={selected === -1}
-              onClick={setSelected.bind(undefined, -1)}
-              style={selected === -1 ? TAB_ACTIVE_STYLE : TAB_BUTTON_STYLE}
-              type="button"
-            >
-              All files
-            </button>
-          </nav>
-        )}
+          <Suspense fallback={<p>Loading sources…</p>}>
+            <ReadSources
+              files={folder.files}
+              selected={selected}
+              sources={sources}
+            />
+          </Suspense>
+        </details>
       </Unstyled>
-
-      <Suspense fallback={<p>Loading sources…</p>}>
-        <ReadSources
-          files={folder.files}
-          selected={selected}
-          sources={sources}
-        />
-      </Suspense>
     </>
   );
 }

@@ -984,14 +984,27 @@ export const verifyTree = async () => {
     "pages-splat--live",
     "compositions-root--index",
     "pages-products--typical",
-    "pages-products-id-edit--typical",
+    "pages-products-edit--typical",
   ])
     assert.ok(index.entries[identifier], identifier);
   assert.ok(
-    index.entries["pages-products-id-edit--typical"]?.tags.includes(
-      "canonical",
-    ),
+    index.entries["pages-products-edit--typical"]?.tags.includes("canonical"),
   );
+
+  // Every title stays within Group / Domain / Component (max 3 segments) and omits glue folders.
+  for (const folder of allFolders) {
+    const title = titleOf(folder, hasChildComponents(folder, allFolders));
+    assert.ok(title.split("/").length <= 3, title);
+    assert.doesNotMatch(title, /\/(?:components|routes)(?:\/|$)/);
+  }
+
+  // Single-story components hoist Docs directly onto the leaf by omitting the duplicate story in dev.
+  assert.ok(index.entries["pages-report--typical"]);
+  assert.equal(
+    index.entries["pages-report--typical"]?.tags.includes("dev"),
+    false,
+  );
+  assert.ok(index.entries["pages-report--docs"]?.tags.includes("dev"));
 };
 
 export const isStoryEntry = (entry: { type: string }) => entry.type === "story";
@@ -1129,6 +1142,34 @@ await test("sidebar labels humanize story, group, and docs names", () => {
       type: "component",
     }),
     "Create link",
+  );
+  assert.equal(
+    renderLabel({
+      depth: 1,
+      id: "pages-report--docs",
+      importPath: "./report.stories.tsx",
+      name: "report",
+      parent: "pages",
+      prepared: false,
+      tags: ["dev", "autodocs", "single"],
+      title: "Pages/report",
+      type: "docs",
+    }),
+    "Report",
+  );
+  assert.equal(
+    renderLabel({
+      depth: 1,
+      id: "pages-splat--docs",
+      importPath: "./splat.stories.tsx",
+      name: "splat",
+      parent: "pages",
+      prepared: false,
+      tags: ["dev", "autodocs", "single"],
+      title: "Pages/splat",
+      type: "docs",
+    }),
+    "*",
   );
 });
 
