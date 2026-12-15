@@ -2440,7 +2440,7 @@ export const verifyLoaderPreparation = async (context: TestContext) => {
       const parent = routes[0].children.find(route => route.path === "parent");
       const child = parent.children[0].children?.[0] ?? parent.children[0];
       const loader = await child.lazy.loader();
-      const input = { context: provide(clients), params: { name: "Ada", unused: "hidden" }, request: new Request("https://example.test/parent/Ada?unused=hidden&days=2&days=9") };
+      const input = { context: provide({ current: clients }), params: { name: "Ada", unused: "hidden" }, request: new Request("https://example.test/parent/Ada?unused=hidden&days=2&days=9") };
       const options = prepare(input);
       export const Probe = () => { assert.deepEqual(useRead().queryKey, options.queryKey); return null; };
       renderToString(createElement(OpenFeatureProvider, null, createElement(Clients, { value: clients }, createElement(MemoryRouter, { initialEntries: ["/parent/Ada?unused=hidden&days=2&days=9"] }, createElement(Routes, null, createElement(Route, { path: "/parent/:name", element: createElement(Probe) }))))));
@@ -2453,13 +2453,13 @@ export const verifyLoaderPreparation = async (context: TestContext) => {
       queries.clear();
       calls.length = 0;
       access.parent = false;
-      await loader({ ...input, context: provide(clients) });
+      await loader({ ...input, context: provide({ current: clients }) });
       assert.deepEqual(calls, ["profile", "parent"]);
       queries.clear();
       calls.length = 0;
       access.parent = true;
       access.child = false;
-      await loader({ ...input, context: provide(clients) });
+      await loader({ ...input, context: provide({ current: clients }) });
       assert.deepEqual(calls, ["profile", "parent", "child"]);
       queries.clear();
     `,
@@ -2521,7 +2521,7 @@ export const verifyLoaderLifecycle = async (context: TestContext) => {
       };
       await queries.ensureQueryData(messages("en-US"));
       const started = once(changes, "read");
-      const router = createMemoryRouter(createFrameworkRoutes({}), { initialEntries: ["/reading"], getContext: provide.bind(undefined, {}) });
+      const router = createMemoryRouter(createFrameworkRoutes({}), { initialEntries: ["/reading"], getContext: provide.bind(undefined, { current: {} }) });
       await started;
       assert.equal(router.state.initialized, false);
       assert.match(await show(router), /WAITING_DESTINATION/);

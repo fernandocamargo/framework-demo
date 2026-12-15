@@ -1,2 +1,2 @@
-export default (value: string, search: string) =>
+export const match = (value: string, search: string) =>
   value.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());

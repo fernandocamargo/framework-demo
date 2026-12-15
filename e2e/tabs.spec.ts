@@ -94,3 +94,36 @@ test(
   "a stock change in one tab reaches the other tab when it gains focus",
   checkSharedStock,
 );
+
+test("a feature flag change reaches another open tab", async ({ context }) => {
+  const products = catalogue.map(copy);
+  const first = await context.newPage();
+  await mockSharedCatalogue(first, products);
+  await first.goto("/products");
+  await enter(first, "Avery (user)");
+
+  const second = await context.newPage();
+  await mockSharedCatalogue(second, products);
+  await second.goto("/products");
+  await open(second);
+  await expect(second.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await expect(rows(second).first()).toBeVisible();
+
+  const timeOrigin = await second.evaluate(() => performance.timeOrigin);
+
+  const addOne = rows(second)
+    .first()
+    .getByRole("button", { name: "Add one to stock" });
+
+  await expect(addOne).toHaveCount(0);
+
+  await first.bringToFront();
+  await first.getByRole("button", { name: "Feature flags" }).click();
+  await first
+    .getByRole("dialog", { name: "Feature flags" })
+    .getByRole("combobox", { name: "Stock count in the rows" })
+    .selectOption("everyone");
+
+  await expect(addOne).toBeVisible();
+  expect(await second.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+});

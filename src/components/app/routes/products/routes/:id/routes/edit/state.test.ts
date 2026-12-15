@@ -14,7 +14,7 @@ import {
 import seed from "./forms/product";
 import schema from "./forms/product/schema";
 import { send as submitChanges } from "./helpers/submission";
-import describe, { context, isDirty, rememberRead } from "./state";
+import describe, { context, guard, isDirty, rememberRead } from "./state";
 
 export const defaults = {
   brand: "North",
@@ -89,6 +89,15 @@ export function verifyConfirmation() {
   );
 
   try {
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(true);
+    form.reset(defaults);
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(false);
+    form.setValue("title", "Changed lamp", { shouldDirty: true });
+
+    actor.send({ navigation: true, type: "close" });
+    expect(actor.getSnapshot().hasTag("confirmingDiscard")).toBe(true);
+    actor.send({ type: "keepEditing" });
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(true);
     expect(send(dirty.intent)).toBe(false);
     expect(actor.getSnapshot().hasTag("confirmingDiscard")).toBe(true);
     expect(navigate).not.toHaveBeenCalled();
@@ -100,10 +109,8 @@ export function verifyConfirmation() {
       { pathname: "/products", search: "?q=lamp" },
       { flushSync: true, preventScrollReset: true, viewTransition: true },
     );
-    actor.send({ type: "keepEditing" });
-    form.reset(dirty.defaults);
-    expect(send(dirty.intent)).toBe(false);
-    expect(navigate).toHaveBeenCalledTimes(2);
+    expect(actor.getSnapshot().hasTag("closing")).toBe(true);
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(false);
   } finally {
     actor.stop();
   }
@@ -172,6 +179,7 @@ export async function verifySaving(confirmDiscard: boolean) {
     );
     expect(send(props.intent)).toBe(false);
     expect(actor.getSnapshot().hasTag("saving")).toBe(true);
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(false);
     expect(navigate).not.toHaveBeenCalled();
     await waitFor(actor, (snapshot) => snapshot.hasTag("failed"));
     expect(actor.getSnapshot().context).toEqual({
@@ -183,6 +191,7 @@ export async function verifySaving(confirmDiscard: boolean) {
     form.setValue("title", latest.title, { shouldDirty: true });
     form.setValue("price", latest.price, { shouldDirty: true });
     form.setValue("stock", latest.stock, { shouldDirty: true });
+    expect(make(guard, { props, snapshot: actor.getSnapshot() })).toBe(true);
     const prompted = confirmDiscard && !send(props.intent);
 
     expect(prompted).toBe(confirmDiscard);

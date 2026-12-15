@@ -1,6 +1,6 @@
 import type { Read } from "@/components/app/routes/products/routes/:id/routes/edit/types";
 
-export default ({ data: product }: { data: Read }) => ({
+export const defaults = ({ data: product }: { data: Read }) => ({
   brand: product.brand ?? "",
   category: product.category ?? "",
   description: product.description ?? "",

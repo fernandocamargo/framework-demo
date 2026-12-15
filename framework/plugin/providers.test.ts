@@ -112,9 +112,10 @@ await test("Root owns a browser data router made once per mount; its render name
     code,
     /createFrameworkElement\(FrameworkRouter, \{ createRouter: createFrameworkBrowser, root: props \}\)/,
   );
+  assert.match(code, /clientsRef\.current = clients/);
   assert.match(
     code,
-    /useFrameworkState\(createFrameworkRouter.bind\(undefined, props, createRouter, clients\)\)/,
+    /useFrameworkState\(createFrameworkRouter.bind\(undefined, props, createRouter, clientsRef\)\)/,
   );
   assert.match(
     code,

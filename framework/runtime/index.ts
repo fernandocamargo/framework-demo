@@ -106,6 +106,7 @@ export type {
   Injection,
   Language,
   Mocks,
+  NavigationGuardInput,
   OwnData,
   PlaceholderProps,
   PreparedProps,

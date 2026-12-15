@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { Disclosure } from "react-aria-components";
 
 import { render } from "./helpers/content";
-import load from "./helpers/panel";
+import { load } from "./helpers/panel";
 
 export const Panel = lazy(load);
 

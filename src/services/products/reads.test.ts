@@ -30,7 +30,7 @@ import {
   update,
 } from "./index";
 import type { Category, Page, Update } from "./types";
-import writes from "./writes";
+import { writes } from "./writes";
 
 export const key = (path: string): QueryKey => ["framework", "read", path];
 

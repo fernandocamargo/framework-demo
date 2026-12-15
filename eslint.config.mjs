@@ -19,6 +19,7 @@ import tseslint from "typescript-eslint";
 import noForbiddenHooks from "./framework/shared/no-forbidden-hooks.mjs";
 import destructureLayerInputs from "./tools/eslint/destructure-layer-inputs.mjs";
 import exportModuleDeclarations from "./tools/eslint/export-module-declarations.mjs";
+import noDefaultExportInNamedLayers from "./tools/eslint/no-default-export-in-named-layers.mjs";
 import noDirectCssImport from "./tools/eslint/no-direct-css-import.mjs";
 import noI18nInProps from "./tools/eslint/no-i18n-in-props.mjs";
 import nonemptyMapContainer from "./tools/eslint/nonempty-map-container.mjs";
@@ -117,6 +118,7 @@ export default defineConfig([
         rules: {
           "destructure-layer-inputs": destructureLayerInputs,
           "export-module-declarations": exportModuleDeclarations,
+          "no-default-export-in-named-layers": noDefaultExportInNamedLayers,
           "no-direct-css-import": noDirectCssImport,
           "no-forbidden-hooks": noForbiddenHooks,
           "no-i18n-in-props": noI18nInProps,
@@ -308,6 +310,16 @@ export default defineConfig([
       "src/{services,clients}/**/index.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
     ],
     rules: { "framework/destructure-layer-inputs": "error" },
+  },
+  {
+    files: [
+      "src/**/handlers.ts",
+      "src/**/telemetry.ts",
+      "src/**/helpers/**/*.{ts,tsx}",
+      "src/services/**/*.{ts,tsx}",
+    ],
+    ignores: ["**/mocks.ts", "**/*.test.*"],
+    rules: { "framework/no-default-export-in-named-layers": "error" },
   },
   {
     files: ["src/**/services/**/index.{js,jsx,ts,tsx,mjs,mts,cjs,cts}"],

@@ -3,7 +3,7 @@ import { lazy } from "react";
 import { find } from "@/helpers/portal";
 import { Commands } from "framework/ui";
 
-import load from "./helpers/list";
+import { load } from "./helpers/list";
 
 export const List = lazy(load);
 

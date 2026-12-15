@@ -13,6 +13,7 @@ import type { ESTree } from "vite";
 import { parseAst } from "vite";
 
 import diagnostics from "#framework/shared/diagnostics.cjs";
+import callables from "#framework/shared/exports.cjs";
 import folders from "#framework/shared/folders.cjs";
 
 import { readNames } from "./address.ts";
@@ -413,7 +414,7 @@ export function enhanceService({
   service: Service;
   services: readonly Service[];
 }) {
-  const writes = readWrites(file);
+  const { name: writesExport, writes } = readWrites(file);
   const names = readOperationNames(code, file);
   const asynchronous = readAsyncNames(code, file);
 
@@ -484,7 +485,7 @@ export function enhanceService({
     "const FrameworkService = createFrameworkServiceContext(null);",
     ...(writes.length
       ? [
-          `import frameworkWrites from ${JSON.stringify(path.join(path.dirname(file), "writes.ts"))};`,
+          `import { ${writesExport} as frameworkWrites } from ${JSON.stringify(path.join(path.dirname(file), "writes.ts"))};`,
           `import { useWrite as useFrameworkWrite } from ${JSON.stringify(path.join(path.dirname(runtime), "writes.ts"))};`,
         ]
       : []),
@@ -807,6 +808,7 @@ export function enhanceStatechart({
   const exports = new Map(runtimeExports(code, file));
   const context = exports.get("context");
   const description = exports.get("description");
+  const guard = exports.get("guard");
   const persist = exports.get("persist");
   const view = exports.get("view");
 
@@ -850,6 +852,7 @@ export function enhanceStatechart({
     ...(context ? [`context: ${context}`] : []),
     ...(description ? [`description: ${description}`] : []),
     ...(flags.keys.length ? ["flags"] : []),
+    ...(guard ? [`guard: ${guard}`] : []),
     `id: ${JSON.stringify(className)}`,
     ...(persist ? [`persist: ${persist}`] : []),
     ...(read
@@ -1105,10 +1108,10 @@ export const isAsyncOperation = ([name]: [string, string]) =>
   name !== "query" && name !== "stream";
 
 /** Each entry names an operation imported from the adjacent service by reference. */
-export const readWrites = (file: string): Write[] => {
+export const readWrites = (file: string) => {
   const filename = path.join(path.dirname(file), "writes.ts");
 
-  if (!existsSync(filename)) return [];
+  if (!existsSync(filename)) return { name: "writes", writes: [] };
 
   const source = ts.createSourceFile(
     filename,
@@ -1117,19 +1120,18 @@ export const readWrites = (file: string): Write[] => {
     true,
   );
 
-  const exported = source.statements.find(ts.isExportAssignment);
-
-  const entries =
-    exported && ts.isArrowFunction(exported.expression)
-      ? exported.expression.body
-      : undefined;
+  const named = callables.readNamed(ts, source, "writes");
+  const entries = (named ?? callables.readDefault(ts, source))?.body;
 
   if (!entries || !ts.isArrayLiteralExpression(entries))
     throw new Error(
       `${filename}: export a pure function that returns an array of writes`,
     );
 
-  return entries.elements.map(readWrite.bind(undefined, source));
+  return {
+    name: named ? "writes" : "default",
+    writes: entries.elements.map(readWrite.bind(undefined, source)),
+  };
 };
 
 export const readWrite = (

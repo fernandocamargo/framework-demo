@@ -1,6 +1,6 @@
 import { OpenFeature } from "@openfeature/web-sdk";
 
-import { read, serve } from "./configuration";
+import { canSync, connect, read, serve, storageKey } from "./configuration";
 import { ready } from "./index";
 
 test("configuration changes preserve other choices and restore targeted ways", async () => {
@@ -24,4 +24,41 @@ test("configuration changes preserve other choices and restore targeted ways", a
   expect(read("stockCount")).toBe("admins");
   await serve("deletions", "on");
   await serve("largeChangeAt", "moderators");
+});
+
+test("stored overrides initialize and storage events update the provider without rebroadcasting", async () => {
+  await ready;
+  expect(canSync(window)).toBe(false);
+  const onError = vi.fn<() => void>();
+  const write = vi.spyOn(Storage.prototype, "setItem");
+
+  window.localStorage.setItem(storageKey, JSON.stringify({ deletions: "off" }));
+  const disconnect = connect(window, onError);
+
+  try {
+    expect(read("deletions")).toBe("off");
+
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        deletions: "on",
+        liveMap: "invalid",
+        stockCount: "everyone",
+      }),
+    );
+    write.mockClear();
+    window.dispatchEvent(new StorageEvent("storage", { key: storageKey }));
+
+    expect(read("deletions")).toBe("on");
+    expect(read("liveMap")).toBe("off");
+    expect(read("stockCount")).toBe("everyone");
+    expect(write).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+  } finally {
+    disconnect();
+    write.mockRestore();
+    window.localStorage.removeItem(storageKey);
+    await serve("deletions", "on");
+    await serve("stockCount", "admins");
+  }
 });

@@ -147,6 +147,55 @@ export const checkDiscard = async ({ page }: { page: Page }) => {
   await expect(page).toHaveURL(/\/products\?q=lamp$/);
 };
 
+export const checkNavigationGuard = async (
+  page: Page,
+  destination: "back" | "link",
+) => {
+  await page.goto("/products?q=lamp");
+  await rows(page)
+    .filter({ hasText: "Lamp A" })
+    .getByRole("link", { exact: true, name: "Edit" })
+    .click();
+
+  const title = page
+    .getByRole("dialog", { name: "Edit product" })
+    .getByRole("textbox", { name: "Title" });
+
+  await title.fill("Unsaved lamp");
+
+  const question = page.getByRole("alertdialog", {
+    name: "Discard unsaved changes?",
+  });
+
+  const navigate = async () => {
+    if (destination === "back") await page.evaluate(() => history.back());
+    else
+      await page
+        .locator('a[href="/stock"]')
+        .evaluate((link: HTMLElement) => link.click());
+  };
+
+  await navigate();
+  await expect(question).toBeVisible();
+  await question.getByRole("button", { name: "Keep editing" }).click();
+  await expect(question).toHaveCount(0);
+  await expect(page).toHaveURL(/\/products\/1\/edit/);
+  await expect(title).toHaveValue("Unsaved lamp");
+
+  await navigate();
+  await expect(question).toBeVisible();
+  await question.getByRole("button", { name: "Discard changes" }).click();
+  await expect(page).toHaveURL(
+    destination === "back" ? /\/products\?q=lamp$/ : /\/stock$/,
+  );
+  await expect(question).toHaveCount(0);
+};
+
+for (const destination of ["back", "link"] as const)
+  test(`unsaved changes block ${destination} until the draft is discarded`, async ({
+    page,
+  }) => checkNavigationGuard(page, destination));
+
 export const checkCreating = async ({ page }: { page: Page }) => {
   await page.goto("/products");
   await enter(page);

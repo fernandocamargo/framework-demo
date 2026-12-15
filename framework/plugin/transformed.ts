@@ -60,6 +60,12 @@ export const linter = (cwd: string) =>
         },
         rules: RULES,
       },
+      {
+        files: ["**/components/root/render.{js,jsx,ts,tsx}"],
+        rules: {
+          "framework/no-forbidden-hooks": ["error", ["useRef:useFrameworkRef"]],
+        },
+      },
     ],
     overrideConfigFile: true,
   });

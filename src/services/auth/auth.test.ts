@@ -19,7 +19,7 @@ import { read } from "./helpers/permissions";
 import { isProfile } from "./helpers/profile";
 import { enter, isSignedOut, leave } from "./helpers/session";
 import { expire, permissions, profile, revoke, signIn, signOut } from "./index";
-import writes from "./writes";
+import { writes } from "./writes";
 
 export const person = people[0];
 
