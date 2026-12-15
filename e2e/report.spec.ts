@@ -296,51 +296,56 @@ test("live trade eviction keeps surviving rows pinned to their DOM nodes", async
           type: "snapshot",
         }),
       );
+      sendBatch = (ids: number[]) => {
+        socket.send(
+          JSON.stringify({
+            channel: "trade",
+            data: ids.map(trade),
+            type: "update",
+          }),
+        );
+      };
     });
-    sendBatch = (ids: number[]) => {
-      socket.send(
-        JSON.stringify({
-          channel: "trade",
-          data: ids.map(trade),
-          type: "update",
-        }),
-      );
-    };
   });
 
-  await page.clock.install();
   await page.goto("/report");
   const holdings = page.getByRole("table", { name: "Latest BTC/USD trades" });
   const bodyRows = holdings.locator("tbody tr");
 
-  await page.clock.fastForward(TRADE_BATCH_MS + 500);
   await expect(bodyRows).toHaveCount(8);
 
-  const readIds = () =>
-    bodyRows.evaluateAll((nodes) =>
-      nodes.map((node) => node.querySelector("data")?.getAttribute("value")),
-    );
+  const initialIds = await holdings.evaluate((table) => {
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
 
-  const initialIds = await readIds();
-  const initialHandles = await bodyRows.elementHandles();
+    rows.forEach((node, index) => {
+      node.setAttribute("data-slot", String(index));
+    });
+
+    return rows.map((node) =>
+      node.querySelector("data")?.getAttribute("value"),
+    );
+  });
 
   sendBatch?.([9]);
-  await page.clock.fastForward(TRADE_BATCH_MS + 500);
-  await expect.poll(readIds).toContain("90009");
+  await expect(holdings.getByText("$90,009.00")).toBeVisible();
 
-  const nextIds = await readIds();
-  const nextHandles = await bodyRows.elementHandles();
+  const { nextIds, sameNodes } = await holdings.evaluate((table) => {
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
 
-  expect(nextHandles).toHaveLength(8);
+    return {
+      nextIds: rows.map((node) =>
+        node.querySelector("data")?.getAttribute("value"),
+      ),
+      sameNodes: rows.map(
+        (node, index) => node.getAttribute("data-slot") === String(index),
+      ),
+    };
+  });
 
-  for (let index = 0; index < 8; index++) {
-    const sameNode = await nextHandles[index]?.evaluate(
-      (node, previous) => node === previous,
-      initialHandles[index],
-    );
-
-    expect(sameNode).toBe(nextIds[index] === initialIds[index]);
-  }
+  expect(nextIds).toHaveLength(8);
+  expect(sameNodes).toEqual(
+    nextIds.map((id, index) => id === initialIds[index]),
+  );
 });
 
 test.describe("document reset", () => {
