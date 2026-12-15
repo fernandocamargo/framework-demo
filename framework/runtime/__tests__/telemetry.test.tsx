@@ -12,9 +12,12 @@ import {
   recordHandlerIntent,
   registerTelemetryListener,
   rootTelemetryTarget,
+  telemetryElements,
+  telemetryRefs,
   telemetryState,
 } from "#framework/runtime/telemetry-bus";
 import {
+  TelemetryAnchor,
   TelemetryScope,
   useTelemetryTarget,
 } from "#framework/runtime/telemetry-scope.tsx";
@@ -92,6 +95,16 @@ export const PortalTrigger = () => {
     </button>
   );
 };
+
+export const PortaledDialog = ({ portalHost }: { portalHost: HTMLElement }) =>
+  createPortal(
+    <TelemetryAnchor>
+      <dialog open>
+        <button type="button">Action</button>
+      </dialog>
+    </TelemetryAnchor>,
+    portalHost,
+  );
 
 export const reset = () => {
   cleanup();
@@ -247,6 +260,51 @@ test("preserves logical parent across portals without re-rendering memoized chil
   ]);
   expect(clickEvent?.trail[1]?.meta).toEqual({ id: 2, label: "Desk B" });
 
+  stop();
+});
+
+test("anchors portal clicks to the full scope trail and releases the anchor on unmount", async () => {
+  const received = vi.fn<(event: TelemetryEvent) => void>();
+  const stop = registerTelemetryListener("components/root", received);
+
+  const { getByRole, unmount } = render(
+    <TelemetryScope
+      describe={readPageDescriptor}
+      folder="components/app/routes/products"
+      input={undefined}
+    >
+      <section>
+        <TelemetryScope
+          describe={describeDialog}
+          folder="components/app/routes/products/components/dialog"
+          input={undefined}
+        >
+          <PortaledDialog portalHost={document.body} />
+        </TelemetryScope>
+      </section>
+    </TelemetryScope>,
+  );
+
+  const dialog = getByRole("dialog");
+  expect(dialog.parentElement).toBe(document.body);
+  expect(telemetryElements.has(dialog)).toBe(true);
+  expect(telemetryRefs.size).toBe(1);
+
+  getByRole("button", { name: "Action" }).click();
+  await flushMicrotasks();
+
+  expect(received).toHaveBeenCalledTimes(1);
+
+  const event = received.mock.calls[0]?.[0];
+  expect(event?.kind).toBe("click");
+  expect(event?.trail.map(readNodeName)).toEqual([
+    "Products Catalogue",
+    "Product Details",
+  ]);
+
+  unmount();
+  expect(telemetryElements.size).toBe(0);
+  expect(telemetryRefs.size).toBe(0);
   stop();
 });
 

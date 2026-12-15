@@ -92,6 +92,12 @@ test("records an ordered report-to-product recovery story and keeps recording af
     beats.filter({ hasText: 'Clicked "Lamp A"' }).locator("div > span"),
   ).toHaveText(["Stockroom", "Products Catalogue", "Product Card"]);
 
+  await expect(retry.locator("div > span")).toHaveText([
+    "Stockroom",
+    "Products Catalogue",
+    "Product Details",
+  ]);
+
   const expected = [
     [report, "pageview"],
     [leaving, "route_leave"],

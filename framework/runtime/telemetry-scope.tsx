@@ -7,7 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import type { ReactElement, Ref } from "react";
+import type { ReactElement, ReactNode, Ref } from "react";
 
 import {
   createTelemetryRelay,
@@ -17,6 +17,7 @@ import {
   rootTelemetryTarget,
   setRelayDescriptor,
   subscribeTelemetryHistory,
+  telemetryRefs,
   unregisterTelemetryElement,
 } from "./telemetry-bus";
 import type {
@@ -123,6 +124,37 @@ export const useTelemetryListener = (
 };
 
 export const useTelemetryTarget = () => useContext(TelemetryContext);
+
+export const getTelemetryRef = (target: EventTarget) => {
+  if (target === rootTelemetryTarget) return;
+
+  const cached = telemetryRefs.get(target);
+
+  if (cached) return cached;
+
+  const ref = bindTelemetryElement.bind(undefined, target, undefined);
+  telemetryRefs.set(target, ref);
+
+  return ref;
+};
+
+export const useTelemetryRef = () => getTelemetryRef(useTelemetryTarget());
+
+export const TelemetryAnchor = ({ children }: { children: ReactNode }) => {
+  const telemetryRef = useTelemetryRef();
+  const target = useTelemetryTarget();
+
+  if (!telemetryRef || !isValidElement<TelemetryElementRefProps>(children))
+    return children;
+
+  const originalRef = children.props.ref;
+
+  const ref = originalRef
+    ? bindTelemetryElement.bind(undefined, target, originalRef)
+    : telemetryRef;
+
+  return cloneElement(children, { ref });
+};
 
 export const useTelemetryHistory = () =>
   useSyncExternalStore(

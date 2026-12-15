@@ -20,6 +20,7 @@ import { markResource, report } from "./errors";
 import { Isolate } from "./isolate";
 import { Context, EXCLUSIVE, LAUNCHERS } from "./shortcut-scope";
 import { OPTIONS } from "./shortcuts";
+import { useTelemetryRef } from "./telemetry-scope";
 import type {
   Command,
   CommandViewProps,
@@ -183,8 +184,14 @@ export const Wait = ({
     stopPropagation: true,
   });
 
+  const telemetryRef = useTelemetryRef();
+
   const overlay = (
-    <div className={`${className} react-aria-ModalOverlay`} data-loading="">
+    <div
+      className={`${className} react-aria-ModalOverlay`}
+      data-loading=""
+      ref={telemetryRef}
+    >
       <div aria-busy="true" className="react-aria-Modal">
         <header style={WAIT_HEADER_STYLE}>
           <strong>{label}</strong>

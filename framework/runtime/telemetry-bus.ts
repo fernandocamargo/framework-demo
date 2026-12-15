@@ -39,6 +39,11 @@ export const telemetryWatchers = new Set<() => void>();
 
 export const telemetryElements = new Map<Element, EventTarget>();
 
+export const telemetryRefs = new Map<
+  EventTarget,
+  (element: Element | null) => (() => void) | undefined
+>();
+
 export const telemetryDescriptors = new Map<
   EventTarget,
   TelemetryDescriptorReader
@@ -325,6 +330,7 @@ export const detachRelay = (
 ) => {
   target.removeEventListener(TELEMETRY_EVENT, listener);
   telemetryDescriptors.delete(target);
+  telemetryRefs.delete(target);
 };
 
 export const subscribeRelay = (
@@ -524,6 +530,7 @@ export const clearTelemetry = (preserveListeners = false) => {
   telemetryState.cleanup?.();
   telemetryState.cleanup = undefined;
   telemetryElements.clear();
+  telemetryRefs.clear();
   telemetryDescriptors.clear();
   telemetryListeners.clear();
   telemetryWatchers.clear();
