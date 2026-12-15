@@ -1,0 +1,14 @@
+framework/storybook/ready.ts
+  h_c82b19fdcb9818 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "154626e0cba1e7993e6e129dd9e0a4f1ca85c1a6",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
