@@ -272,6 +272,82 @@ test("Kraken trades update independently of the exchange-rate table", async ({
   ).toBe(true);
 });
 
+test("live trade eviction keeps surviving rows pinned to their DOM nodes", async ({
+  page,
+}) => {
+  const trade = (id: number) => ({
+    ord_type: "market",
+    price: 90_000 + id,
+    qty: 0.015,
+    side: "buy",
+    symbol: "BTC/USD",
+    timestamp: `2026-11-23T10:00:0${id % 10}Z`,
+    trade_id: id,
+  });
+
+  let sendBatch: ((ids: number[]) => void) | undefined;
+
+  await page.routeWebSocket(KRAKEN_SOCKET, (socket) => {
+    socket.onMessage(() => {
+      socket.send(
+        JSON.stringify({
+          channel: "trade",
+          data: [1, 2, 3, 4, 5, 6, 7, 8].map(trade),
+          type: "snapshot",
+        }),
+      );
+      sendBatch = (ids: number[]) => {
+        socket.send(
+          JSON.stringify({
+            channel: "trade",
+            data: ids.map(trade),
+            type: "update",
+          }),
+        );
+      };
+    });
+  });
+
+  await page.goto("/report");
+  const holdings = page.getByRole("table", { name: "Latest BTC/USD trades" });
+  const bodyRows = holdings.locator("tbody tr");
+
+  await expect(bodyRows).toHaveCount(8);
+
+  const initialIds = await holdings.evaluate((table) => {
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+
+    rows.forEach((node, index) => {
+      node.setAttribute("data-slot", String(index));
+    });
+
+    return rows.map((node) =>
+      node.querySelector("data")?.getAttribute("value"),
+    );
+  });
+
+  sendBatch?.([9]);
+  await expect(holdings.getByText("$90,009.00")).toBeVisible();
+
+  const { nextIds, sameNodes } = await holdings.evaluate((table) => {
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+
+    return {
+      nextIds: rows.map((node) =>
+        node.querySelector("data")?.getAttribute("value"),
+      ),
+      sameNodes: rows.map(
+        (node, index) => node.getAttribute("data-slot") === String(index),
+      ),
+    };
+  });
+
+  expect(nextIds).toHaveLength(8);
+  expect(sameNodes).toEqual(
+    nextIds.map((id, index) => id === initialIds[index]),
+  );
+});
+
 test.describe("document reset", () => {
   test.use({ javaScriptEnabled: false });
 

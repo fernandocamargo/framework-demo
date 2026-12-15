@@ -321,4 +321,23 @@ export default defineConfig([
     ],
     rules: { "framework/no-i18n-in-props": "error" },
   },
+  // Consumer UI behavior is verified in real browsers (e2e/ and Storybook), while src/ unit tests
+  // stay pure (statecharts, schemas, helpers, services, clients) with zero jsdom React mounting.
+  {
+    files: ["src/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              message:
+                "Do not mount React components in jsdom under src/. Verify UI behavior in e2e/ (or Storybook) and keep src/ tests pure.",
+              name: "@testing-library/react",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);

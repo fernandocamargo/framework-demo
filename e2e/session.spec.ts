@@ -60,6 +60,55 @@ test("a sign-in shows the person and the picture", async ({ page }) => {
   ).toBeVisible();
 });
 
+base(
+  "sign-in verifies once, sign-out skips profile reads, and restoration reads once",
+  async ({ baseURL, page }) => {
+    if (!baseURL) throw new Error("The session test needs a base URL.");
+
+    let profileReads = 0;
+
+    await mockProducts(page);
+    await mockSession(page);
+    await page.route(`${API_URL}/auth/me`, async (route) => {
+      profileReads += 1;
+
+      return read(route);
+    });
+    await page.goto("/products");
+    await open(page);
+    await expect(
+      account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
+    ).toBeVisible();
+    expect(profileReads).toBe(1);
+
+    profileReads = 0;
+    await account(page)
+      .getByRole("button", { name: "Sign in as Emily (admin)" })
+      .click();
+    await expect(account(page).getByText("Emily Johnson")).toBeVisible();
+    await expect.poll(() => profileReads).toBe(2);
+
+    await account(page).getByRole("button", { name: "Sign out" }).click();
+    await expect(
+      account(page).getByRole("button", { name: "Sign in as Emily (admin)" }),
+    ).toBeVisible();
+    expect(profileReads).toBe(2);
+
+    profileReads = 0;
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+    await page
+      .context()
+      .addCookies([{ name: "demoAccount", url: baseURL, value: "emilys" }]);
+    await page.reload();
+    await open(page);
+    await expect(account(page).getByText("Emily Johnson")).toBeVisible();
+    expect(profileReads).toBe(1);
+  },
+);
+
 base("a 401 brings one refresh and one repeat", async ({ baseURL, page }) => {
   const requests: string[] = [];
 

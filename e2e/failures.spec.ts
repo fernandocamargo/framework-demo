@@ -233,6 +233,22 @@ export const verifyStockWrite = async ({ page }: { page: Page }) => {
     "The stock count was not saved. Try again.",
   );
   await expect(notice).not.toContainText("500");
+  await notice.getByRole("button", { name: "Dismiss notification" }).click();
+  await expect(notice.getByRole("alertdialog")).toHaveCount(0);
+
+  await choose(page, "pt-BR", "default", "light");
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("listitem")
+    .filter({ hasText: "Lamp A" })
+    .getByRole("button", { name: "Adicionar uma unidade ao estoque" })
+    .click();
+  const translated = page.getByRole("region", { name: "Erros" });
+  await expect(translated).toBeVisible();
+  await translated
+    .getByRole("button", { name: "Dispensar notificação" })
+    .click();
+  await expect(translated.getByRole("alertdialog")).toHaveCount(0);
 };
 
 test(

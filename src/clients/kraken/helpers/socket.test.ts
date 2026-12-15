@@ -4,7 +4,6 @@ import {
   QueryObserver,
 } from "@tanstack/react-query";
 import type { QueryFunctionContext } from "@tanstack/react-query";
-import { waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
 import create from "@/clients/kraken/index";
@@ -45,7 +44,7 @@ export async function verify() {
   const stop = observer.subscribe(ignore);
 
   try {
-    await waitFor(expectOpened.bind(undefined, construct));
+    await vi.waitFor(expectOpened.bind(undefined, construct));
     const socket = construct.mock.instances[0];
 
     if (!socket) throw new Error("Expected a socket connection.");
@@ -54,14 +53,14 @@ export async function verify() {
     expect(socket.send).toHaveBeenCalledWith(
       expect.stringContaining('"subscribe"'),
     );
-    await waitFor(expectReady.bind(undefined, observer));
+    await vi.waitFor(expectReady.bind(undefined, observer));
     focusManager.setFocused(false);
     focusManager.setFocused(true);
     await Promise.resolve();
     expect(construct).toHaveBeenCalledTimes(1);
     expect(socket.close).not.toHaveBeenCalled();
     stop();
-    await waitFor(expectClosed.bind(undefined, socket));
+    await vi.waitFor(expectClosed.bind(undefined, socket));
   } finally {
     stop();
     client.unmount();

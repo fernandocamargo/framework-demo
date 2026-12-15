@@ -1,5 +1,4 @@
 import { OpenFeature } from "@openfeature/web-sdk";
-import { waitFor } from "@testing-library/react";
 
 import { people } from "@/clients/dummyjson/auth";
 import type { Profile } from "@/services/auth/types";
@@ -42,14 +41,14 @@ test("sign-in, sign-out and restoration each set context once, and another read 
 
   try {
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("admin"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("admin"));
     expect(context).toHaveBeenCalledExactlyOnceWith({
       role: "admin",
       targetingKey: "1",
     });
 
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("guest"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("guest"));
     expect(context).toHaveBeenCalledTimes(2);
     expect(context).toHaveBeenLastCalledWith({
       role: "guest",
@@ -64,7 +63,7 @@ test("sign-in, sign-out and restoration each set context once, and another read 
     expect(context).toHaveBeenCalledTimes(2);
 
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
     expect(context).toHaveBeenCalledTimes(3);
   } finally {
     stop();
@@ -78,7 +77,7 @@ test("lazy initialization sets an already restored session context once without 
   const stop = subscribe();
 
   try {
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
     expect(context).toHaveBeenCalledExactlyOnceWith({
       role: "user",
       targetingKey: "3",
@@ -97,21 +96,21 @@ test("equal identity and role skip context updates, and a role change updates on
 
   try {
     queries.setQueryData(options.queryKey, person);
-    await waitFor(() => expect(context).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(context).toHaveBeenCalledTimes(1));
 
     queries.setQueryData(options.queryKey, { ...person });
     queries.setQueryData(options.queryKey, { ...person, firstName: "Changed" });
     expect(context).toHaveBeenCalledTimes(1);
 
     queries.setQueryData(options.queryKey, { ...person, role: "moderator" });
-    await waitFor(() => expect(context).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(context).toHaveBeenCalledTimes(2));
     expect(context).toHaveBeenLastCalledWith({
       role: "moderator",
       targetingKey: "1",
     });
 
     queries.setQueryData(options.queryKey, { ...people[1], role: "moderator" });
-    await waitFor(() => expect(context).toHaveBeenCalledTimes(3));
+    await vi.waitFor(() => expect(context).toHaveBeenCalledTimes(3));
     expect(context).toHaveBeenLastCalledWith({
       role: "moderator",
       targetingKey: "2",
@@ -192,7 +191,7 @@ test("the same subscription follows sign-out and restoration after query cache c
 
   try {
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("admin"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("admin"));
     expect(context).toHaveBeenCalledTimes(1);
 
     queries.clear();
@@ -204,7 +203,7 @@ test("the same subscription follows sign-out and restoration after query cache c
     expect(context).toHaveBeenCalledTimes(1);
 
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("guest"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("guest"));
     expect(context).toHaveBeenCalledTimes(2);
     expect(context).toHaveBeenLastCalledWith({
       role: "guest",
@@ -213,7 +212,7 @@ test("the same subscription follows sign-out and restoration after query cache c
 
     queries.clear();
     await queries.fetchQuery({ queryFn: read, queryKey: options.queryKey });
-    await waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
+    await vi.waitFor(() => expect(OpenFeature.getContext().role).toBe("user"));
     expect(context).toHaveBeenCalledTimes(3);
     expect(context).toHaveBeenLastCalledWith({
       role: "user",

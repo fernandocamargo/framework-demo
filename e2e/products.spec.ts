@@ -259,6 +259,15 @@ export const checkWrite = async ({ page }: { page: Page }) => {
   await expect(
     page.getByRole("dialog").locator('[itemprop="inventoryLevel"]'),
   ).toHaveAttribute("value", "1");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  const remove = row.getByRole("button", { name: "Remove one from stock" });
+  await remove.click();
+  await expect(count).toHaveAttribute("value", "0");
+  await expect(remove).toBeDisabled();
+  await page.reload();
+  await expect(count).toHaveAttribute("value", "0");
 };
 
 export const checkRefusal = async ({ page }: { page: Page }) => {

@@ -1,4 +1,3 @@
-import { waitFor } from "@testing-library/react";
 import { follow } from "framework-typescript-plugin/runtime/statechart";
 import { setImmediate } from "node:timers/promises";
 import { firstValueFrom, Subject } from "rxjs";
@@ -120,11 +119,11 @@ export async function verifyUpdates() {
 
   try {
     queries.setQueryData(queryKey, snapshot([selected]));
-    await waitFor(expectSelected.bind(undefined, actor, selected));
+    await vi.waitFor(expectSelected.bind(undefined, actor, selected));
     expect(actor.getSnapshot().hasTag("picked")).toBe(true);
     const revised = { ...selected, revised: selected.revised + 1 };
     queries.setQueryData(queryKey, snapshot([revised]));
-    await waitFor(expectSelected.bind(undefined, actor, revised));
+    await vi.waitFor(expectSelected.bind(undefined, actor, revised));
   } finally {
     actor.stop();
     queries.removeQueries({ queryKey });
@@ -220,7 +219,7 @@ export async function verifyPendingSelection() {
         replacement.id,
       ]);
       resumed.next([arrival]);
-      await waitFor(() => {
+      await vi.waitFor(() => {
         expect(next.getSnapshot().hasTag("picked")).toBe(true);
         expect(next.getSnapshot().context).toMatchObject({
           arrivals: [arrival],
