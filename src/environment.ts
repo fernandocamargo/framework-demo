@@ -8,7 +8,6 @@ export const env = {
   mapboxToken: import.meta.env.VITE_MAPBOX_TOKEN,
   posthogHost: import.meta.env.VITE_POSTHOG_HOST,
   posthogKey: import.meta.env.VITE_POSTHOG_KEY,
-  sentryDsn: import.meta.env.VITE_SENTRY_DSN,
 } satisfies Env;
 
 export default { entity, env };

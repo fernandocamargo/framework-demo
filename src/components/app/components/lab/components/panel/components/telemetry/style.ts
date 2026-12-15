@@ -21,6 +21,9 @@ export default () => css`
     border: 1px solid var(--pencil, var(--border));
     background: var(--paper-2, var(--surface-2));
   }
+  > dl > div:last-child {
+    grid-column: 1 / -1;
+  }
   dt {
     color: var(--dim, var(--muted));
   }

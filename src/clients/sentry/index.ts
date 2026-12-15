@@ -1,5 +1,6 @@
 import type { BrowserOptions } from "@sentry/browser";
 
+import { narrativeEntry, telemetryNode } from "@/helpers/telemetry";
 import { describeError, getTelemetryHistory } from "framework";
 import type { FailureDetail, TelemetryEvent } from "framework";
 
@@ -124,19 +125,6 @@ export const captureFailure = async (
   }
 };
 
-export const telemetryNode = (node: TelemetryEvent["trail"][number]) => ({
-  ...node,
-});
-
-export const narrativeEntry = (event: TelemetryEvent) => ({
-  at: event.at,
-  kind: event.kind,
-  narrative: event.narrative,
-  route: event.route,
-  seq: event.session.seq,
-  trail: event.trail.map(telemetryNode),
-});
-
 export const addTelemetryBreadcrumb = (
   state: SentryState,
   event: TelemetryEvent,
@@ -155,20 +143,28 @@ export const addTelemetryBreadcrumb = (
   });
 };
 
-export const createClient = (config: SentryConfig) => {
-  const state: SentryState = { ready: undefined };
+export const state: SentryState = { ready: undefined };
 
+export const isSentryLoaded = () => Boolean(state.loaded);
+
+export const createClient = (
+  config: SentryConfig,
+  clientState: SentryState = { ready: undefined },
+) => {
   return {
-    breadcrumb: addTelemetryBreadcrumb.bind(undefined, state),
-    capture: captureFailure.bind(undefined, config, state, importSentry),
+    breadcrumb: addTelemetryBreadcrumb.bind(undefined, clientState),
+    capture: captureFailure.bind(undefined, config, clientState, importSentry),
   };
 };
 
 export default ({
   environment: { mode, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE },
 }) =>
-  createClient({
-    dsn: SENTRY_DSN,
-    environment: SENTRY_ENVIRONMENT ?? mode,
-    release: SENTRY_RELEASE,
-  });
+  createClient(
+    {
+      dsn: SENTRY_DSN,
+      environment: SENTRY_ENVIRONMENT ?? mode,
+      release: SENTRY_RELEASE,
+    },
+    state,
+  );

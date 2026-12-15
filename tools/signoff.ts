@@ -119,27 +119,18 @@ const totalStarted = performance.now();
 
 const timings: { elapsed: number; label: string }[] = [
   {
-    elapsed: await runStep("Static checks (21 gates)", "npm", [
-      "run",
-      "check:static",
-    ]),
+    elapsed: await runStep("Static checks", "npm", ["run", "check:static"]),
     label: "check:static",
   },
   {
-    elapsed: await runStep("Pure unit & framework runtime tests", "npm", [
-      "run",
-      "test:unit",
-    ]),
+    elapsed: await runStep("Unit tests", "npm", ["run", "test:unit"]),
     label: "Unit tests",
   },
 ];
 
 if (process.env.SIGNOFF_FULL === "1")
   timings.push({
-    elapsed: await runStep("Framework compiler tests", "npm", [
-      "run",
-      "test:tools",
-    ]),
+    elapsed: await runStep("Tooling tests", "npm", ["run", "test:tools"]),
     label: "Tooling & perf tests",
   });
 

@@ -8,14 +8,18 @@ export default ({
   handlers: { reset },
   i18n: {
     beatsLabel,
+    cookieless,
     empty,
     frictionLabel,
     intro,
     listLabel,
+    localOnly,
     reset: resetLabel,
     sessionLabel,
+    sinkLabel,
     title,
   },
+  sinkHost,
   state: {
     context: { events },
   },
@@ -34,6 +38,10 @@ export default ({
       <div>
         <dt>{frictionLabel}</dt>
         <dd>{countFriction(events)}</dd>
+      </div>
+      <div>
+        <dt>{sinkLabel}</dt>
+        <dd>{sinkHost ? `${sinkHost} · ${cookieless}` : localOnly}</dd>
       </div>
     </dl>
     <Button isDisabled={count(events) === 0} onPress={reset}>
