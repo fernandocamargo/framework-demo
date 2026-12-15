@@ -1,0 +1,14 @@
+tools/check-static.ts
+  h_c82b19fdcb9818 89-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9fa6ff24a6d606b3bc1f767adf6a937ce915536b",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
