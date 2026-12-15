@@ -87,6 +87,16 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
     name: "check:state-tests",
   },
   {
+    args: ["--test", "tools/check-route-e2e.test.ts"],
+    command: process.execPath,
+    name: "check:route-e2e:test",
+  },
+  {
+    args: ["tools/check-route-e2e.ts"],
+    command: process.execPath,
+    name: "check:route-e2e",
+  },
+  {
     args: ["tools/check-paths.ts"],
     command: process.execPath,
     name: "lint:paths",
