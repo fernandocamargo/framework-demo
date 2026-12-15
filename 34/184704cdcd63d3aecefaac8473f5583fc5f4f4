@@ -1,0 +1,42 @@
+framework/runtime/command-panel.tsx
+  s_507e852b981d20::t_9098c005d6fee9 13,81,99
+framework/runtime/__tests__/telemetry.test.tsx
+  s_507e852b981d20::t_9098c005d6fee9 15-16,20,99-108,266-307
+  s_507e852b981d20::t_91b4552a07172c 308-310
+src/components/app/components/modal/render.tsx
+  s_507e852b981d20::t_9098c005d6fee9 5,21-34
+e2e/telemetry.spec.ts
+  s_507e852b981d20::t_9098c005d6fee9 95-100
+src/components/app/components/tour/components/panel/render.tsx
+  s_507e852b981d20::t_9098c005d6fee9 5,51-57,59-88
+framework/runtime/telemetry-scope.tsx
+  s_507e852b981d20::t_9098c005d6fee9 10,20,128-131,133-150,152-157
+  s_507e852b981d20::t_c27c69528e1d67 132,151
+  s_507e852b981d20::t_345db5657aa6d4 158
+framework/runtime/command-bindings.tsx
+  s_507e852b981d20::t_c27c69528e1d67 188
+  s_507e852b981d20::t_9098c005d6fee9 23,187,190-194
+framework/runtime/ui.ts
+  s_507e852b981d20::t_9098c005d6fee9 24-25
+framework/runtime/telemetry-bus.ts
+  s_507e852b981d20::t_9098c005d6fee9 42-46,533
+  s_507e852b981d20::t_2799e6ed5e3439 333
+framework/runtime/index.ts
+  s_507e852b981d20::t_9098c005d6fee9 67,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "34184704cdcd63d3aecefaac8473f5583fc5f4f4",
+  "prompts": {},
+  "sessions": {
+    "s_507e852b981d20": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a62-6967-7ef0-b8c6-2ec4ea4e2705",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
