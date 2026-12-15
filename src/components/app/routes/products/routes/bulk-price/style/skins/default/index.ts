@@ -75,14 +75,12 @@ export default () => css`
   & > form > fieldset > [data-placeholder-rows] > [data-placeholder-bar] {
     display: block;
     block-size: 44px;
-    background: linear-gradient(
-      90deg,
-      var(--placeholder),
-      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
-      var(--placeholder)
-    );
-    background-size: 200% 100%;
-    animation: framework-interim-breathe 2.2s linear infinite;
+    background: var(--interim-gradient);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    box-shadow: var(--interim-shadow);
+    animation: framework-interim-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
+      infinite;
     border-block-end: 1px solid var(--pencil);
   }
   fieldset > output {

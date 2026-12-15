@@ -44,14 +44,12 @@ export default () => css`
   }
   [data-map-placeholder],
   [data-atlas-placeholder] {
-    background: linear-gradient(
-      90deg,
-      var(--placeholder),
-      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
-      var(--placeholder)
-    );
-    background-size: 200% 100%;
-    animation: framework-interim-breathe 2.2s linear infinite;
+    background: var(--interim-gradient);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    box-shadow: var(--interim-shadow);
+    animation: framework-interim-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
+      infinite;
   }
   [data-feed-placeholder] {
     display: grid;
@@ -64,15 +62,13 @@ export default () => css`
     > span {
     display: block;
     block-size: 28px;
-    background: linear-gradient(
-      90deg,
-      var(--placeholder),
-      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
-      var(--placeholder)
-    );
-    background-size: 200% 100%;
+    background: var(--interim-gradient);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    box-shadow: var(--interim-shadow);
     border-radius: var(--interim-radius);
-    animation: framework-interim-breathe 2.2s linear infinite;
+    animation: framework-interim-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
+      infinite;
   }
 
   @media (max-width: 48rem) {

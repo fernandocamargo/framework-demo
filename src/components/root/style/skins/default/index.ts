@@ -95,9 +95,20 @@ export default () => css`
     --selected: var(--ink);
     --overlay: var(--scrim);
     --shadow: var(--lift);
-    --placeholder: var(--paper-2);
-    --interim-fill: var(--paper-2);
-    --interim-border: var(--pencil);
+    --placeholder: color-mix(in srgb, var(--paper-2) 68%, var(--sheet));
+    --interim-fill: var(--placeholder);
+    --interim-sheen: color-mix(in srgb, var(--sheet) 82%, var(--paper-2));
+    --interim-border: transparent;
+    --interim-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--line) 12%, transparent);
+    --interim-gradient: linear-gradient(
+      105deg,
+      var(--interim-fill) 0%,
+      var(--interim-fill) 36%,
+      var(--interim-sheen) 50%,
+      var(--interim-fill) 64%,
+      var(--interim-fill) 100%
+    );
     --interim-radius: 0;
     --ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
     --ease: var(--ease-arrive);
@@ -147,6 +158,10 @@ export default () => css`
     --ok: #8bd89a;
     --ok-soft: oklch(0.27 0.04 150);
     --map-filter: brightness(0.78) contrast(1.08) saturate(0.85);
+    --placeholder: color-mix(in srgb, var(--paper-2) 76%, var(--sheet));
+    --interim-sheen: color-mix(in srgb, var(--paper-3) 68%, var(--ink) 10%);
+    --interim-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--line) 14%, transparent);
     color-scheme: dark;
   }
   /* Each route is printed on its own stock. The stocks share one lightness and one chroma. */
@@ -664,11 +679,14 @@ export default () => css`
   /* Waiting: the sheet is already ruled, and nothing is entered yet. */
   @keyframes ruled-breathe {
     0%,
-    100% {
+    38% {
       opacity: 1;
     }
-    50% {
-      opacity: 0.85;
+    68% {
+      opacity: 0.64;
+    }
+    100% {
+      opacity: 1;
     }
   }
   :where(
@@ -687,27 +705,28 @@ export default () => css`
       background: linear-gradient(
           90deg,
           transparent var(--gutter),
-          var(--paper-2) var(--gutter) 38%,
+          var(--placeholder) var(--gutter) 38%,
           transparent 38% 82%,
-          var(--paper-2) 82% calc(100% - var(--gutter)),
+          var(--placeholder) 82% calc(100% - var(--gutter)),
           transparent calc(100% - var(--gutter))
         )
-        0 center / 100% 14px no-repeat;
+        0 center / 100% 13px no-repeat;
     }
     > li:nth-child(even) {
       background: linear-gradient(
           90deg,
           transparent var(--gutter),
-          var(--paper-2) var(--gutter) 28%,
+          var(--placeholder) var(--gutter) 28%,
           transparent 28% 85%,
-          var(--paper-2) 85% calc(100% - var(--gutter)),
+          var(--placeholder) 85% calc(100% - var(--gutter)),
           transparent calc(100% - var(--gutter))
         )
-        0 center / 100% 14px no-repeat;
+        0 center / 100% 13px no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       > li {
-        animation: ruled-breathe 2.2s var(--ease-move) infinite;
+        animation: ruled-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
+          infinite;
       }
     }
   }
@@ -721,10 +740,11 @@ export default () => css`
     }
   }
   header > button[aria-label]:has(> span[aria-hidden="true"]) {
+    gap: 0;
     font-size: 0;
   }
   header > button[aria-label] > span[aria-hidden="true"] {
-    display: inline;
+    display: inline-block;
     font: 400 20px / 1 var(--sans);
   }
 

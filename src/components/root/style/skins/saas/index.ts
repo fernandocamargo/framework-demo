@@ -37,9 +37,20 @@ export default () => css`
     --layer-border: var(--border-strong);
     --field-surface: var(--surface);
     --selected: var(--accent);
-    --placeholder: var(--surface-3);
+    --placeholder: color-mix(in srgb, var(--surface-2) 64%, var(--surface-3));
     --interim-fill: var(--placeholder);
-    --interim-border: var(--border);
+    --interim-sheen: color-mix(in srgb, var(--surface) 88%, var(--surface-2));
+    --interim-border: transparent;
+    --interim-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 72%), 0 1px 2px rgb(15 23 42 / 4%);
+    --interim-gradient: linear-gradient(
+      105deg,
+      var(--interim-fill) 0%,
+      var(--interim-fill) 36%,
+      var(--interim-sheen) 50%,
+      var(--interim-fill) 64%,
+      var(--interim-fill) 100%
+    );
     --interim-radius: var(--radius-s);
     --plate: #f1f5f9;
     --rating-track: var(--surface-4);
@@ -147,6 +158,10 @@ export default () => css`
     --overlay: rgb(3 6 13 / 68%);
     --ring: 0 0 0 3px rgb(129 140 248 / 32%);
     --map-filter: brightness(0.82) saturate(0.85);
+    --placeholder: color-mix(in srgb, var(--surface-2) 76%, var(--surface));
+    --interim-sheen: color-mix(in srgb, var(--surface-4) 72%, var(--text) 9%);
+    --interim-shadow:
+      inset 0 1px 0 rgb(248 250 252 / 6%), 0 1px 2px rgb(0 0 0 / 24%);
     color-scheme: dark;
   }
 
@@ -386,17 +401,22 @@ export default () => css`
     list-style: none;
     > li {
       min-block-size: 52px;
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
       border-radius: var(--radius);
-      background: linear-gradient(
-        90deg,
-        var(--surface-2),
-        var(--surface-3),
-        var(--surface-2)
-      );
-      background-size: 200% 100%;
-      animation: saas-shimmer 2200ms linear infinite;
+      background: var(--interim-gradient);
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      box-shadow: var(--interim-shadow);
+      animation: saas-shimmer 2200ms cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
     }
+  }
+  header > button[aria-label]:has(> span[aria-hidden="true"]) {
+    gap: 0;
+    font-size: 0;
+  }
+  header > button[aria-label] > span[aria-hidden="true"] {
+    display: inline-block;
+    line-height: 1;
   }
 
   @keyframes status-sheen {
@@ -431,8 +451,12 @@ export default () => css`
   }
 
   @keyframes saas-shimmer {
-    to {
-      background-position: -200% 0;
+    0%,
+    38% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0% 0;
     }
   }
   @keyframes saas-breathe {

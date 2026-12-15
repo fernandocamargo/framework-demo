@@ -31,11 +31,12 @@ install({
   }
   ${SCOPE}:is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas),
   ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas, [data-interim-static], [data-interim-static] *) {
-    background: linear-gradient(90deg, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 11%, transparent))), color-mix(in srgb, var(--interim-fill, var(--placeholder, Canvas)) 85%, CanvasText 15%), var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 11%, transparent)))) !important;
-    background-size: 200% 100% !important;
+    background: var(--interim-gradient, linear-gradient(105deg, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 0%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 36%, var(--interim-sheen, color-mix(in srgb, Canvas 82%, CanvasText 6%)) 50%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 64%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 100%)) !important;
+    background-size: 260% 100% !important;
+    background-position: 100% 0;
     border-color: var(--interim-border, transparent) !important;
     border-radius: var(--interim-radius, var(--radius-s, 0.2rem));
-    box-shadow: none !important;
+    box-shadow: var(--interim-shadow, none) !important;
     text-shadow: none;
   }
   ${SCOPE} meter::-webkit-meter-bar,
@@ -62,8 +63,31 @@ install({
     animation: none !important;
     transition: none !important;
   }
+  img[data-image-loading],
+  img[data-image-error] {
+    color: transparent !important;
+    background: var(--interim-gradient, linear-gradient(105deg, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 0%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 36%, var(--interim-sheen, color-mix(in srgb, Canvas 82%, CanvasText 6%)) 50%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 64%, var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) 100%)) !important;
+    background-size: 260% 100% !important;
+    background-position: 100% 0;
+    box-shadow: var(--interim-shadow, none);
+    object-position: -9999px -9999px !important;
+  }
+  img[data-image-error] {
+    background: var(--interim-fill, var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))) !important;
+  }
+  @keyframes framework-image-arrive {
+    from {
+      opacity: 0.01;
+    }
+  }
   @keyframes framework-interim-breathe {
-    to { background-position: -200% 0; }
+    0%,
+    38% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0% 0;
+    }
   }
   @keyframes framework-interim-media {
     0%,
@@ -76,9 +100,13 @@ install({
   }
   @media (prefers-reduced-motion: no-preference) {
     ${SCOPE}:is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas),
-    ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas, [data-interim-static], [data-interim-static] *) {
-      animation: framework-interim-breathe 2.2s linear
+    ${SCOPE} :is(:not(:has(*)), button, a, input, select, textarea):not(img, svg, canvas, [data-interim-static], [data-interim-static] *),
+    img[data-image-loading] {
+      animation: framework-interim-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
         infinite;
+    }
+    img[data-image-loaded] {
+      animation: framework-image-arrive 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     ${SCOPE} :is(img, svg, canvas) {
       animation: framework-interim-media 2.2s linear

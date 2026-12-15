@@ -78,6 +78,7 @@ export default () => css`
     }
   }
   > header > button {
+    gap: 0;
     inline-size: 48px;
     min-block-size: 48px;
     padding: 0;
@@ -85,9 +86,10 @@ export default () => css`
     border-inline-start: 1px solid var(--border-strong);
     background: transparent;
     color: var(--text);
+    font-size: 0;
     translate: none;
     > span[aria-hidden="true"] {
-      display: inline;
+      display: inline-block;
       font: 400 22px / 1 var(--sans);
     }
     &:is(:hover, [data-hovered]) {
