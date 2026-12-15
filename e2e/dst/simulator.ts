@@ -17,9 +17,12 @@ import {
 import {
   catalogue,
   categories,
+  detailedCarts,
   inventory,
+  pagedCarts,
   picture,
   reviews,
+  users,
 } from "../../src/clients/dummyjson/fixtures.ts";
 import {
   compare,
@@ -572,6 +575,42 @@ export class LoopbackSimulator {
       );
 
       return;
+    }
+
+    if (method === "GET") {
+      const orderMatch = /^\/api\/(carts|users)(?:\/([^/]+))?$/u.exec(pathname);
+
+      if (orderMatch) {
+        const [, resource, id] = orderMatch;
+        const carts = resource === "carts";
+
+        const payload = id
+          ? (carts ? detailedCarts : users).find(identify.bind(undefined, id))
+          : carts
+            ? { carts: pagedCarts, total: pagedCarts.length }
+            : { total: users.length, users };
+
+        const status = payload ? 200 : 404;
+
+        this.record(
+          method,
+          fullPath,
+          account,
+          payload ? "ok" : "not-found",
+          status,
+        );
+        sendPayload(
+          res,
+          status,
+          JSON.stringify(
+            payload ?? {
+              message: carts ? "Cart not found." : "User not found.",
+            },
+          ),
+        );
+
+        return;
+      }
     }
 
     if (pathname === "/api/products/categories" && method === "GET") {

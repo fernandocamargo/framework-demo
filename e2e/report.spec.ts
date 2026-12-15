@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
-import type { Locator, Page, Route } from "@playwright/test";
+import type { Locator, Page, Route, WebSocketRoute } from "@playwright/test";
 
 import { BASE_URL as COUNTRIES_URL } from "../src/clients/countries/constants.ts";
 import { BASE_URL, RATES_PATH } from "../src/clients/frankfurter/constants.ts";
-import { KRAKEN_SOCKET } from "../src/clients/kraken/constants.ts";
-import { snapshot } from "../src/clients/kraken/fixtures.ts";
+import { KRAKEN_SOCKET, RETRY_MS } from "../src/clients/kraken/constants.ts";
+import {
+  trade as fixtureTrade,
+  snapshot,
+} from "../src/clients/kraken/fixtures.ts";
 import { TRADE_BATCH_MS } from "../src/services/trades/constants.ts";
 import { check } from "./fixtures/microdata.ts";
 import { settle } from "./fixtures/navigation.ts";
@@ -270,6 +273,54 @@ test("Kraken trades update independently of the exchange-rate table", async ({
   expect(
     await rates.evaluate((node, original) => node === original, table),
   ).toBe(true);
+});
+
+test("Kraken reconnects after a dropped socket and renders new trades", async ({
+  page,
+}) => {
+  const connections: WebSocketRoute[] = [];
+  let subscriptions = 0;
+
+  await page.routeWebSocket(KRAKEN_SOCKET, (socket) => {
+    connections.push(socket);
+    socket.onMessage(() => {
+      subscriptions++;
+      socket.send(JSON.stringify(snapshot));
+    });
+  });
+  await page.clock.install();
+  await page.goto("/report");
+
+  const rates = page.getByRole("table", { name: "USD reference rates" });
+  const trades = page.getByRole("table", { name: "Latest BTC/USD trades" });
+
+  await expect(rates).toBeVisible();
+  await expect.poll(() => subscriptions).toBe(1);
+  await page.clock.fastForward(TRADE_BATCH_MS + 500);
+  await expect(trades.getByText("$91,234.50")).toBeVisible();
+  expect(connections).toHaveLength(1);
+  await connections[0]?.close();
+  await page.clock.runFor(RETRY_MS);
+  await expect.poll(() => subscriptions).toBe(2);
+  expect(connections).toHaveLength(2);
+
+  const update = {
+    channel: "trade",
+    data: [
+      {
+        ...fixtureTrade,
+        price: 92_000,
+        timestamp: "2026-11-23T10:01:00Z",
+        trade_id: 9,
+      },
+    ],
+    type: "update",
+  };
+
+  connections[1]?.send(JSON.stringify(update));
+  await page.clock.fastForward(TRADE_BATCH_MS + 500);
+  await expect(trades.getByText("$92,000.00")).toBeVisible();
+  await expect(rates).toBeVisible();
 });
 
 test("live trade eviction keeps surviving rows pinned to their DOM nodes", async ({
