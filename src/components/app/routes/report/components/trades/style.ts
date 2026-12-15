@@ -26,15 +26,13 @@ export default () => css`
     display: inline-block;
     inline-size: 70%;
     block-size: 1lh;
-    background: linear-gradient(
-      90deg,
-      var(--placeholder),
-      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
-      var(--placeholder)
-    );
-    background-size: 200% 100%;
+    background: var(--interim-gradient);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    box-shadow: var(--interim-shadow);
     border-radius: var(--interim-radius);
-    animation: framework-interim-breathe 2.2s linear infinite;
+    animation: framework-interim-breathe 2200ms cubic-bezier(0.25, 0.1, 0.25, 1)
+      infinite;
   }
   > [data-trades-body] {
     block-size: 248px;

@@ -52,9 +52,21 @@ export default () => css`
     --layer-border: var(--border-strong);
     --field-surface: var(--surface);
     --selected: var(--accent);
-    --placeholder: var(--surface-2);
+    --placeholder: color-mix(in srgb, var(--surface-2) 72%, var(--surface));
     --interim-fill: var(--placeholder);
-    --interim-border: var(--border);
+    --interim-sheen: color-mix(in srgb, var(--surface) 86%, var(--surface-2));
+    --interim-border: transparent;
+    --interim-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--surface) 75%, transparent),
+      0 1px 2px rgb(20 18 16 / 4%);
+    --interim-gradient: linear-gradient(
+      105deg,
+      var(--interim-fill) 0%,
+      var(--interim-fill) 36%,
+      var(--interim-sheen) 50%,
+      var(--interim-fill) 64%,
+      var(--interim-fill) 100%
+    );
     --interim-radius: var(--radius-s);
     --rating-track: var(--surface-4);
     --image-blend: multiply;
@@ -143,6 +155,10 @@ export default () => css`
     --shadow-card: 0 1px 2px rgb(0 0 0 / 28%);
     --image-blend: normal;
     --map-filter: brightness(0.76) contrast(1.08) saturate(0.8);
+    --placeholder: color-mix(in srgb, var(--surface-2) 82%, var(--surface));
+    --interim-sheen: color-mix(in srgb, var(--surface-3) 76%, var(--text) 8%);
+    --interim-shadow:
+      inset 0 1px 0 rgb(242 237 230 / 6%), 0 1px 2px rgb(0 0 0 / 22%);
     color-scheme: dark;
   }
 
@@ -421,18 +437,22 @@ export default () => css`
     list-style: none;
     > li {
       min-block-size: 52px;
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
       border-radius: var(--radius);
-      background: var(--surface-2);
-      background: linear-gradient(
-        90deg,
-        var(--surface-2),
-        var(--surface-3),
-        var(--surface-2)
-      );
-      background-size: 200% 100%;
-      animation: stone-shimmer 2200ms linear infinite;
+      background: var(--interim-gradient);
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      box-shadow: var(--interim-shadow);
+      animation: stone-shimmer 2200ms cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
     }
+  }
+  header > button[aria-label]:has(> span[aria-hidden="true"]) {
+    gap: 0;
+    font-size: 0;
+  }
+  header > button[aria-label] > span[aria-hidden="true"] {
+    display: inline-block;
+    line-height: 1;
   }
 
   @keyframes status-sheen {
@@ -467,8 +487,12 @@ export default () => css`
   }
 
   @keyframes stone-shimmer {
-    to {
-      background-position: -200% 0;
+    0%,
+    38% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0% 0;
     }
   }
 

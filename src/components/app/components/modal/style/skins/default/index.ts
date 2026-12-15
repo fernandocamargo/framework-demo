@@ -144,11 +144,20 @@ export default () => css`
     list-style: none;
     > li {
       block-size: 56px;
-      border: 1px solid var(--pencil);
-      background: var(--paper-2);
+      border: 1px solid color-mix(in srgb, var(--pencil) 65%, transparent);
+      background: var(--interim-gradient);
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      box-shadow: var(--interim-shadow);
     }
     > li:first-child {
       block-size: 160px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      > li {
+        animation: framework-interim-breathe 2200ms
+          cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      }
     }
   }
   /* A sheet that could not be read. */

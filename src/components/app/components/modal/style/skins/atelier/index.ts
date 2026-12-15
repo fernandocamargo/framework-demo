@@ -68,11 +68,14 @@ export default () => css`
   }
   .react-aria-Dialog header > button {
     flex: none;
+    gap: 0;
     inline-size: var(--control);
     padding: 0;
     font-size: 0;
     > span[aria-hidden="true"] {
+      display: inline-block;
       font-size: 20px;
+      line-height: 1;
     }
   }
   .react-aria-Dialog footer {

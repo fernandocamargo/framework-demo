@@ -8,6 +8,7 @@ import environment from "./environment.ts";
 import examples from "./examples.ts";
 import flags from "./flags.ts";
 import forms from "./forms.ts";
+import images from "./images.ts";
 import interim from "./interim.ts";
 import markers from "./markers.ts";
 import observers from "./observers.ts";
@@ -32,6 +33,7 @@ export default (options: Options) => [
   session(options),
   markers(options),
   forms(options),
+  images(options),
   interim(options),
   routeData(options),
   flags(options),
