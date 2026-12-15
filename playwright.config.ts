@@ -45,6 +45,7 @@ export default defineConfig({
   ],
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   testDir: "e2e",
+  testIgnore: ["dst/**"],
   use: { baseURL: url, trace: "retain-on-failure" },
   webServer: process.env.E2E_URL
     ? undefined

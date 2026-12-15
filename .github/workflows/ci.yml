@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "0 6 * * 1"
@@ -105,7 +106,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit, firefox]
+        engine: ${{ github.ref == 'refs/heads/main' && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
         shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     container:
@@ -169,7 +170,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit, firefox]
+        engine: ${{ github.ref == 'refs/heads/main' && fromJson('["chromium", "webkit", "firefox"]') || fromJson('["chromium"]') }}
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
@@ -187,6 +188,9 @@ jobs:
       - run: xvfb-run -a npm run e2e -- --project=${{ matrix.engine }}
         env:
           HOME: /root
+      - run: xvfb-run -a npx playwright test --config playwright.dst.config.ts --project=${{ matrix.engine }}
+        env:
+          HOME: /root
       # A failed run keeps its traces, so a failure seen only on CI can be read afterwards.
       - if: failure()
         uses: actions/upload-artifact@v4
@@ -196,9 +200,10 @@ jobs:
           retention-days: 14
 
   # Navigation within the report keeps the report mounted without framework rerenders.
+  # Runs on main before production deploy (and locally via `npm run signoff` / `npm run perf:gate`).
   renders:
     needs: classify
-    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.app == 'true'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
@@ -281,6 +286,7 @@ jobs:
       - name: Evaluate CI gate
         env:
           APP_CHANGED: ${{ needs.classify.outputs.app }}
+          IS_MAIN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           NEEDS_JSON: ${{ toJson(needs) }}
         run: |
           node -e '
@@ -290,9 +296,12 @@ jobs:
               process.exit(1);
             }
             const app = process.env.APP_CHANGED;
+            const isMain = process.env.IS_MAIN === "true";
             const required =
               app === "true"
-                ? ["check", "framework-tests", "stories", "e2e", "renders"]
+                ? isMain
+                  ? ["check", "framework-tests", "stories", "e2e", "renders"]
+                  : ["check", "framework-tests", "stories", "e2e"]
                 : app === "false"
                   ? ["static-check"]
                   : null;
