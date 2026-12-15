@@ -1,0 +1,14 @@
+src/components/root/style/skins/default/index.ts
+  h_c82b19fdcb9818 194-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8f680204dcd8c6713aac6151ceea995b3f0b9a1",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
