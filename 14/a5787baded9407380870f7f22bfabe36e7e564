@@ -1,0 +1,71 @@
+src/components/app/components/lab/components/panel/components/sentry/components/issues/helpers/snapshot.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-9,11-27
+  s_b23c91306a52a9::t_d10d98be590ed1 10
+src/components/app/components/lab/components/panel/components/sentry/components/issues/async.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-3
+tools/fetch-sentry-snapshot.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 2-24,27-37,40-55,57-65
+  s_b23c91306a52a9::t_8dad9a5cc3b237 1,25-26,38-39,56
+src/components/app/components/lab/components/panel/components/sentry/components/issues/i18n.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-2,4-7
+  s_b23c91306a52a9::t_2cf4f0dddb6adf 3
+.github/workflows/ci.yml
+  s_b23c91306a52a9::t_96b30f6aec34cb 121-123
+src/components/app/components/lab/components/panel/components/sentry/components/issues/helpers/schema.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-20,22-35
+  s_b23c91306a52a9::t_728f8ba96b0113 21
+src/components/app/components/lab/components/panel/components/sentry/components/issues/i18n/pt-br.json
+  s_b23c91306a52a9::t_96b30f6aec34cb 1,7
+  s_b23c91306a52a9::t_59139703372ec6 2-6
+e2e/failures.spec.ts
+  s_b23c91306a52a9::t_cacf3123fa0080 88-92
+  s_b23c91306a52a9::t_6384206e1d067a 4,78-87,93-101,104,109-111,150-154
+src/components/app/components/lab/components/panel/components/sentry/components/issues/mocks.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 2-18,24
+  s_b23c91306a52a9::t_08d10eabb730c9 1,19-23
+src/components/app/components/lab/components/panel/components/sentry/components/issues/props.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-12,16
+  s_b23c91306a52a9::t_07a27c4c1f5e4c 13-15
+tools/fetch-sentry-snapshot.test.ts
+  s_b23c91306a52a9::t_cacf3123fa0080 76
+  s_b23c91306a52a9::t_c399b22bb4d233 1-75,77-85
+src/components/app/components/lab/components/panel/components/sentry/render.tsx
+  s_b23c91306a52a9::t_96b30f6aec34cb 3,91
+src/components/app/components/lab/components/panel/components/sentry/components/issues/placeholder.tsx
+  s_b23c91306a52a9::t_96b30f6aec34cb 1,3-8
+  s_b23c91306a52a9::t_2fd60520b8ca63 2
+src/components/app/components/lab/components/panel/components/sentry/components/issues/types.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 2-3
+  s_b23c91306a52a9::t_cafb0051ea296b 1,4-5
+.gitignore
+  s_b23c91306a52a9::t_96b30f6aec34cb 15
+src/components/app/components/lab/components/panel/components/sentry/components/issues/render.tsx
+  s_b23c91306a52a9::t_96b30f6aec34cb 2-10,14-15
+  s_b23c91306a52a9::t_f93dbc557bbdcc 1,11-13
+src/components/app/components/lab/components/panel/components/sentry/components/issues/style.ts
+  s_b23c91306a52a9::t_96b30f6aec34cb 1-62
+e2e/tour.spec.ts
+  s_b23c91306a52a9::t_2f67a608bc966a 169
+src/components/app/components/lab/components/panel/components/sentry/components/issues/helpers/row.ts
+  s_b23c91306a52a9::t_33ab99e8d84a43 1-36
+src/components/app/components/tour/components/panel/state.test.ts
+  s_b23c91306a52a9::t_f9d5ba3de2373e 88-93,121,150,176
+src/components/app/components/tour/components/panel/state.ts
+  s_b23c91306a52a9::t_e34e6c4bf63807 30,37-40,47-50,57-60,67,103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "14a5787baded9407380870f7f22bfabe36e7e564",
+  "prompts": {},
+  "sessions": {
+    "s_b23c91306a52a9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27be1-604b-71c0-bf59-3398f8c47a70",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
