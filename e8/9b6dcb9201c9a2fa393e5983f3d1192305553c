@@ -1,0 +1,38 @@
+.github/CODEOWNERS
+  h_c82b19fdcb9818 1-9
+.github/workflows/ci.yml
+  h_c82b19fdcb9818 7,110,174,204,207,290
+framework/storybook/docs.tsx
+  h_c82b19fdcb9818 218-234,256,258-274,291-321,323-330
+framework/storybook/labels.ts
+  h_c82b19fdcb9818 6-7
+framework/storybook/stories.test.ts
+  h_c82b19fdcb9818 987,991,993-1007,1146-1173
+framework/storybook/stories.ts
+  h_c82b19fdcb9818 512-513,704-708,787,823,839,844
+framework/storybook/titles.ts
+  h_c82b19fdcb9818 21,31-42,93,96,100-103,105
+package.json
+  h_c82b19fdcb9818 21,32
+readme.md
+  h_c82b19fdcb9818 382,442,451-470
+tools/check-paths.test.ts
+  h_c82b19fdcb9818 30,32
+tools/check-paths.ts
+  h_c82b19fdcb9818 7
+tools/check-route-e2e.test.ts
+  h_c82b19fdcb9818 1-59
+tools/check-route-e2e.ts
+  h_c82b19fdcb9818 1-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e89b6dcb9201c9a2fa393e5983f3d1192305553c",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
