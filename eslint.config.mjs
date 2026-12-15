@@ -10,22 +10,12 @@
 // - Order that means something is kept: a chart's states (the first one is where it starts), a
 //   component's keys (listed as declared), an object under a comment that says its order matters,
 //   the statements of a file, Maps and Sets.
+import { rules } from "@everything-dies/death-by-a-thousand-cuts/eslint";
 import boundaries from "eslint-plugin-boundaries";
 import perfectionist from "eslint-plugin-perfectionist";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
-
-import noForbiddenHooks from "./framework/shared/no-forbidden-hooks.mjs";
-import destructureLayerInputs from "./tools/eslint/destructure-layer-inputs.mjs";
-import exportModuleDeclarations from "./tools/eslint/export-module-declarations.mjs";
-import noDefaultExportInNamedLayers from "./tools/eslint/no-default-export-in-named-layers.mjs";
-import noDirectCssImport from "./tools/eslint/no-direct-css-import.mjs";
-import noI18nInProps from "./tools/eslint/no-i18n-in-props.mjs";
-import nonemptyMapContainer from "./tools/eslint/nonempty-map-container.mjs";
-import serviceOperations from "./tools/eslint/service-operations.mjs";
-import sortJsxProps from "./tools/eslint/sort-jsx-props.mjs";
-import typesInTypesFile from "./tools/eslint/types-in-types-file.mjs";
 
 const ORDER_MATTERS = { flags: "i", pattern: "order matters" };
 
@@ -56,8 +46,7 @@ const CREATE_ELEMENT_OUTSIDE_TS = {
 };
 
 // No inline functions (code style): a call or a `new` takes a named function, declared and exported
-// on its own. The rule covers the framework and the app. Tests and stories are outside it, and so is
-// the microdata check, a Node script that walks a parsed page.
+// on its own. Tests and stories are outside the rule.
 const INLINE_CALLBACKS = {
   message: "No inline functions: pass a named function (code style).",
   selector:
@@ -68,7 +57,6 @@ const INLINE_CALLBACKS_OUTSIDE = [
   "**/*.test.*",
   "**/__tests__/**",
   "**/*.stories.*",
-  "framework/microdata/check.ts",
 ];
 
 // Objects whose order means something keep it; `kept` adds more of them.
@@ -90,17 +78,14 @@ export default defineConfig([
   {
     ignores: [
       "dist/",
-      "packages/death-by-a-thousand-cuts/src/dist/",
+      ".cache/framework/stories/",
       "storybook-static/",
-      "framework-stories/",
       ".framework-types/",
       "test-results/",
       "playwright-report/",
       "perf/dist/",
       "perf/out/",
       "public/",
-      // Vendored, with its own upstream (tools/oxlint/anti-slop/upstream.md); Oxlint loads it.
-      "tools/oxlint/anti-slop/",
     ],
   },
   {
@@ -115,20 +100,7 @@ export default defineConfig([
       reportUnusedDisableDirectives: "error",
     },
     plugins: {
-      framework: {
-        rules: {
-          "destructure-layer-inputs": destructureLayerInputs,
-          "export-module-declarations": exportModuleDeclarations,
-          "no-default-export-in-named-layers": noDefaultExportInNamedLayers,
-          "no-direct-css-import": noDirectCssImport,
-          "no-forbidden-hooks": noForbiddenHooks,
-          "no-i18n-in-props": noI18nInProps,
-          "nonempty-map-container": nonemptyMapContainer,
-          "service-operations": serviceOperations,
-          "sort-jsx-props": sortJsxProps,
-          "types-in-types-file": typesInTypesFile,
-        },
-      },
+      framework: { rules },
       perfectionist,
     },
     rules: {
@@ -153,7 +125,7 @@ export default defineConfig([
             ["parent", "sibling", "index"],
             "unknown",
           ],
-          internalPattern: ["^framework(/.*)?$", "^@/.+", "^#framework/.+"],
+          internalPattern: ["^framework(/.*)?$", "^@/.+"],
           newlinesBetween: 1,
           newlinesInside: 0,
           type: "natural",
@@ -221,7 +193,7 @@ export default defineConfig([
   },
   // A folder's type declarations live in its types.ts, as the folder model says.
   {
-    files: ["{src,framework,tools}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],
+    files: ["{src,tools}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],
     ignores: [
       "**/*.test.*",
       "**/*.spec.*",
@@ -240,9 +212,9 @@ export default defineConfig([
     },
   },
   // React's own rules, the ones React Compiler checks among them (`refs`, `immutability`, …), over
-  // the framework and the app. All are errors.
+  // the app. All are errors.
   {
-    files: ["{framework,src}/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}"],
+    files: ["src/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}"],
     plugins: { "react-hooks": reactHooks },
     rules: {
       "no-restricted-syntax": ["error", ...DIRECT_COMPONENT_CALLS],
@@ -254,7 +226,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["{framework,src}/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}"],
+    files: ["src/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}"],
     rules: { "framework/export-module-declarations": "error" },
   },
   {
@@ -264,10 +236,7 @@ export default defineConfig([
     },
   },
   {
-    files: [
-      "{framework,src}/**/*.{cjs,cts,js,jsx,mjs,mts,tsx}",
-      "**/*.{jsx,tsx}",
-    ],
+    files: ["src/**/*.{cjs,cts,js,jsx,mjs,mts,tsx}", "**/*.{jsx,tsx}"],
     rules: {
       "no-restricted-syntax": [
         "error",
@@ -278,7 +247,7 @@ export default defineConfig([
   },
   // The same selectors as above, with the inline-function rule: a later block replaces the list.
   {
-    files: ["{framework,src}/**/*.ts"],
+    files: ["src/**/*.ts"],
     ignores: INLINE_CALLBACKS_OUTSIDE,
     rules: {
       "no-restricted-syntax": [
@@ -289,7 +258,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["{framework,src}/**/*.{cjs,cts,js,jsx,mjs,mts,tsx}"],
+    files: ["src/**/*.{cjs,cts,js,jsx,mjs,mts,tsx}"],
     ignores: INLINE_CALLBACKS_OUTSIDE,
     rules: {
       "no-restricted-syntax": [

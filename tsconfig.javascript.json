@@ -1,8 +1,5 @@
 {
-  // The framework's CommonJS (loaded by tsserver with `require`) and the lint rules, checked for
-  // what they do until they move to TypeScript. They carry no annotations yet, so implicit `any`
-  // (parameters, and caught errors) is allowed here, and only here; an explicit `any` stays
-  // forbidden (check-source.ts).
+  // Check consumer tooling written in JavaScript.
   "extends": "./tsconfig.node.json",
   "compilerOptions": {
     "checkJs": true,
@@ -10,11 +7,6 @@
     "noImplicitAny": false,
     "useUnknownInCatchVariables": false
   },
-  "include": [
-    "framework/shared/*.cjs",
-    "framework/shared/*.mjs",
-    "framework/typescript/*.cjs",
-    "tools/eslint/*.mjs"
-  ],
+  "include": ["perf/totals.mjs"],
   "exclude": ["**/*.test.*"]
 }

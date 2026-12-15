@@ -1,1 +1,1 @@
-export { default } from "./framework/plugin/dead-entries.ts";
+export { deadEntries as default } from "@everything-dies/death-by-a-thousand-cuts/plugin";

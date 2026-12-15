@@ -1,6 +1,10 @@
+import {
+  find,
+  prepare,
+  runtime,
+} from "@everything-dies/death-by-a-thousand-cuts/plugin";
+import { prepareRead } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import type { QueryFunctionContext } from "@tanstack/react-query";
-import { find, prepare } from "framework-typescript-plugin/plugin/interim.ts";
-import { prepareRead } from "framework-typescript-plugin/plugin/reads.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { runInNewContext } from "node:vm";
@@ -42,7 +46,7 @@ export const compile = (folder: string) => {
     code: readFileSync(file, "utf8"),
     file,
     root,
-    runtime: path.resolve("framework/runtime/index.ts"),
+    runtime,
     services: [
       {
         index: path.resolve("src/services/products/index.ts"),

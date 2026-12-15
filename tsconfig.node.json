@@ -27,14 +27,10 @@
     "playwright.config.ts",
     "playwright.dst.config.ts",
     "e2e",
-    "framework/microdata/write-vocabulary.ts",
-    "framework/plugin/**/*.ts",
-    "framework/shared/**/*.ts",
-    "framework/storybook/**/*.ts",
-    "framework/typescript/**/*.ts",
+    ".storybook/**/*config.ts",
+    ".storybook/main.ts",
+    ".storybook/parity.spec.ts",
     "perf/vite.config.ts",
     "tools/**/*.ts"
-  ],
-  // Vendored, with its own upstream; Oxlint loads it.
-  "exclude": ["tools/oxlint/anti-slop"]
+  ]
 }

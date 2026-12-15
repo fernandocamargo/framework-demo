@@ -1,4 +1,3 @@
-import { follow } from "framework-typescript-plugin/runtime/statechart";
 import { setImmediate } from "node:timers/promises";
 import { firstValueFrom, Subject } from "rxjs";
 import { expect, test, vi } from "vitest";
@@ -6,6 +5,7 @@ import type { AnyActorRef } from "xstate";
 import { createActor } from "xstate";
 
 import type { Arrival, Quake, Snapshot } from "@/services/earthquakes/types";
+import { follow } from "framework/testing";
 import { intlOf, make, messagesOf } from "framework/testing";
 import { queries } from "framework/testing";
 import { build } from "framework/testing";

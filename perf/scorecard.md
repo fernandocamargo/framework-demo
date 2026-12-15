@@ -51,7 +51,7 @@ Points 1–5 determine **Rendering efficiency** (normalized to 10); all 10 point
 | 1     | ESLint, Oxlint and formatter checks green                       | `npm run lint`, `npm run lint:slop` (`--deny-warnings`), `npm run format:check` (`oxfmt`)                                                   | **Pass** (`0` warnings, `0` errors across 1,158 files, 312 rules) |
 | 2     | Type checking and compiled-transform checks green               | `npm run typecheck` (`tsc` + framework TS plugin) and `npm run check:transforms`                                                            | **Pass** (731 files/modules, `0` findings)                        |
 | 3     | Layer, invariant, lockfile checks and production build green    | `check:lockfile`, `check:initial-entry`, `check:styles`, `check:state-tests`, `check:references`, `check:playwright-image`, `npm run build` | **Pass** (`180.1 KB` gz on `/report`, 6 preloaded chunks)         |
-| 4     | Node framework and tooling tests green                          | `npm run test:framework` (`node --test`, 4 shards in CI)                                                                                    | **Pass** (`793/793`, CI attempt 1)                                |
+| 4     | Node framework and tooling tests green in the measured revision | Historical baseline (`node --test`, 4 shards in CI)                                                                                         | **Pass** (`793/793`, CI attempt 1)                                |
 | 5     | Vitest unit project green on the full run                       | `npm run test:unit` (app, runtime, microdata, perf recorder)                                                                                | **Pass** (`608/608` across 124 files, CI attempt 1)               |
 | 6     | Three-engine production E2E green on the first run              | `npm run e2e` in Chromium, Firefox and WebKit (pinned Playwright container, zero retries)                                                   | **Pass** (`489/489`, `163 × 3`, CI attempt 1)                     |
 | 7     | Three-engine Storybook browser suite and static build green     | `npm run test-storybook` (12 CI shards) + `npm run build-storybook`                                                                         | **Pass** (`486/486`, `162 × 3`, CI attempt 1)                     |
@@ -63,7 +63,7 @@ Points 1–5 determine **Rendering efficiency** (normalized to 10); all 10 point
 
 ```sh
 npm run check:static       # All 11 static, lint, type, style, invariant and lockfile gates
-npm run test               # 793 Node framework/tooling tests + 608 Vitest unit tests
+npm run test               # Stockroom tooling tests and Vitest unit tests
 npm run build              # Production Vite build
 npm run perf:gate          # 54-run render gate across Chromium, WebKit and Firefox
 npm run perf:frames        # Long Animation Frames (LoAF), Event Timing and forced-layout trace

@@ -7,8 +7,6 @@
   "ignorePatterns": [
     "package-lock.json",
     "public/explainer/",
-    "framework/microdata/vocabulary.json",
-    "tools/oxlint/anti-slop/",
     "public/authorship/experiment/data/",
     "public/manifesto/backstage/data/",
     "public/authorship/backstage/data/"

@@ -1,7 +1,9 @@
+import {
+  layerOf,
+  listComponentFolders,
+} from "@everything-dies/death-by-a-thousand-cuts/folders";
 import { statSync } from "node:fs";
 import path from "node:path";
-
-import { layerOf, listComponentFolders } from "../framework/shared/folders.cjs";
 
 export const hasTest = (base: string) =>
   [`${base}.test.ts`, `${base}.test.tsx`].some((file) =>

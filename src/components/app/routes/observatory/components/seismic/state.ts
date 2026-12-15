@@ -1,4 +1,4 @@
-import type { StateExamples } from "framework-typescript-plugin/storybook/types";
+import type { StateExamples } from "@everything-dies/death-by-a-thousand-cuts/storybook";
 
 import type { Quake } from "@/services/earthquakes/types";
 

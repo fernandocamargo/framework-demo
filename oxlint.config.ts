@@ -4,41 +4,32 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   ...cloudflare,
   categories: { ...cloudflare.categories, correctness: "error" },
-  ignorePatterns: [
-    ...(cloudflare.ignorePatterns ?? []),
-    "tools/oxlint/anti-slop/**",
-    "public/**",
-  ],
+  ignorePatterns: [...(cloudflare.ignorePatterns ?? []), "public/**"],
   jsPlugins: [
     ...(cloudflare.jsPlugins ?? []),
-    { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
+    {
+      name: "anti-slop",
+      specifier: "@everything-dies/death-by-a-thousand-cuts/oxlint",
+    },
     {
       name: "anti-slop-effect",
-      specifier: "./tools/oxlint/anti-slop/effect/index.ts",
+      specifier: "@everything-dies/death-by-a-thousand-cuts/oxlint/effect",
     },
   ],
   overrides: [
     ...(cloudflare.overrides ?? []),
     {
-      files: ["framework/**/*", "src/**/*", "tools/**/*"],
+      files: ["src/**/*", "tools/**/*"],
       // types.ts reads layer types with typeof; type imports do not exist at runtime.
       rules: { "import/no-cycle": ["error", { ignoreTypes: true }] },
     },
     {
-      files: ["framework/**/*", "src/**/*"],
+      files: ["src/**/*"],
       rules: { "import/no-relative-parent-imports": "error" },
     },
     {
       // Every folder that imports Effect.
-      files: [
-        "framework/microdata/**/*",
-        "framework/plugin/**/*",
-        "framework/runtime/**/*",
-        "framework/shared/**/*",
-        "framework/storybook/**/*",
-        "framework/typescript/**/*",
-        "src/clients/sdk/**/*",
-      ],
+      files: ["src/clients/sdk/**/*"],
       rules: {
         "anti-slop-effect/no-manual-effect-error-tag": "error",
         "anti-slop-effect/no-manual-tag-comparison": "error",
@@ -74,21 +65,12 @@ export default defineConfig({
       rules: { "react/display-name": "off" },
     },
     {
-      // tsserver loads the compiler's CommonJS entrypoints with require.
-      files: ["**/*.cjs"],
-      rules: { "@typescript-eslint/no-require-imports": "off" },
-    },
-    {
       // node:test tracks the promises returned when registering tests.
       files: ["**/*.test.{cjs,mjs}"],
       rules: { "typescript/no-floating-promises": "off" },
     },
     {
-      files: [
-        "framework/**/write-*.{mjs,ts}",
-        "framework/typescript/check.cjs",
-        "perf/*.mjs",
-      ],
+      files: ["perf/*.mjs"],
       rules: { "no-console": "off" },
     },
     {
@@ -103,37 +85,6 @@ export default defineConfig({
       // The startup status is a paragraph in the document.
       files: ["src/components/root/placeholder.tsx"],
       rules: { "jsx-a11y/prefer-tag-over-role": "off" },
-    },
-    {
-      // Inspect exports at the framework's dynamic module boundaries.
-      files: ["framework/runtime/i18n.ts", "framework/typescript/index.cjs"],
-      rules: { "@nkzw/no-instanceof": "off" },
-    },
-    {
-      // These tests exercise generated modules and dynamic service injection.
-      files: [
-        "framework/runtime/__tests__/compiled-folder.test.tsx",
-        "framework/runtime/__tests__/constant-functions.test.ts",
-      ],
-      rules: { "typescript/no-unsafe-call": "off" },
-    },
-    {
-      files: ["framework/runtime/__tests__/compiled-folder.test.tsx"],
-      rules: {
-        "import/no-namespace": "off",
-        "typescript/no-implied-eval": "off",
-      },
-    },
-    {
-      // A test gives an operation only what its destructuring reads, as the framework's hooks do;
-      // `make` is the one place that says so to the type checker.
-      files: ["framework/runtime/testing.ts"],
-      rules: { "typescript/no-unsafe-type-assertion": "off" },
-    },
-    {
-      // Inline type queries keep these declarations ambient.
-      files: ["framework/runtime/virtual.d.ts"],
-      rules: { "typescript/consistent-type-imports": "off" },
     },
   ],
   rules: {

@@ -145,22 +145,12 @@ const pinned = {
       rules: { "react/display-name": "off" },
     },
     {
-      files: ["**/*.cjs"],
-      reason:
-        "tsserver loads the compiler's CommonJS entrypoints with require.",
-      rules: { "@typescript-eslint/no-require-imports": "off" },
-    },
-    {
       files: ["**/*.test.{cjs,mjs}"],
       reason: "node:test tracks the promises returned when registering tests.",
       rules: { "typescript/no-floating-promises": "off" },
     },
     {
-      files: [
-        "framework/**/write-*.{mjs,ts}",
-        "framework/typescript/check.cjs",
-        "perf/*.mjs",
-      ],
+      files: ["perf/*.mjs"],
       reason: "no recorded reason",
       rules: { "no-console": "off" },
     },
@@ -174,39 +164,6 @@ const pinned = {
       files: ["src/components/root/placeholder.tsx"],
       reason: "The startup status is a paragraph in the document.",
       rules: { "jsx-a11y/prefer-tag-over-role": "off" },
-    },
-    {
-      files: ["framework/runtime/i18n.ts", "framework/typescript/index.cjs"],
-      reason: "Inspect exports at the framework's dynamic module boundaries.",
-      rules: { "@nkzw/no-instanceof": "off" },
-    },
-    {
-      files: [
-        "framework/runtime/__tests__/compiled-folder.test.tsx",
-        "framework/runtime/__tests__/constant-functions.test.ts",
-      ],
-      reason:
-        "These tests exercise generated modules and dynamic service injection.",
-      rules: { "typescript/no-unsafe-call": "off" },
-    },
-    {
-      files: ["framework/runtime/__tests__/compiled-folder.test.tsx"],
-      reason: "no recorded reason",
-      rules: {
-        "import/no-namespace": "off",
-        "typescript/no-implied-eval": "off",
-      },
-    },
-    {
-      files: ["framework/runtime/testing.ts"],
-      reason:
-        "A test gives an operation only what its destructuring reads, as the framework's hooks do.",
-      rules: { "typescript/no-unsafe-type-assertion": "off" },
-    },
-    {
-      files: ["framework/runtime/virtual.d.ts"],
-      reason: "Inline type queries keep these declarations ambient.",
-      rules: { "typescript/consistent-type-imports": "off" },
     },
   ],
 };

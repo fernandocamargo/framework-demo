@@ -2,7 +2,7 @@
 // one pinned version, run through npx (it is not a dependency), with its telemetry, its score API
 // and its supply-chain lookups off.
 //
-//   node perf/doctor.mjs                         the static scan: findings by rule, and the runtime's
+//   node perf/doctor.mjs                         the static scan: findings by rule
 //   node perf/doctor.mjs runtime [label] [first step] [last step]
 //                                                the runtime scan (a Chrome trace) over the active
 //                                                report flow, on the last perf build (`npm run perf` builds it)
@@ -17,6 +17,8 @@
 // measures: its long frames at a search and at a change of page are its own (perf/frames.mjs
 // measures the same steps with nothing injected).
 
+import folders from "@everything-dies/death-by-a-thousand-cuts/folders";
+import { transformComponentIdentity } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import { chromium } from "@playwright/test";
 import { Predicate } from "effect";
 import { spawn, spawnSync } from "node:child_process";
@@ -37,14 +39,9 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { transformComponentIdentity } from "../framework/plugin/index.ts";
-import folders from "../framework/shared/folders.cjs";
 import { STEPS } from "./steps.mjs";
 
 const VERSION = "0.9.23";
-
-const UPSTREAM_RULES =
-  "https://github.com/millionco/react-doctor/blob/6477745de287cea9bae6aecf6d8847d280ba5ee3/packages/oxlint-plugin-react-doctor/src/plugin/rules";
 
 const QUIET = ["--no-telemetry", "--no-supply-chain"];
 const env = { ...process.env, REACT_DOCTOR_NO_TELEMETRY: "1" };
@@ -55,187 +52,7 @@ const EXACT_FILE_PATTERN =
 // Reviewed false positives for react-doctor 0.9.23. Each entry matches one rule
 // in one exact file (never a pattern or folder) up to its expected occurrence
 // count, with evidence and a draft upstream issue awaiting owner review.
-export const REVIEWED_IGNORES = [
-  {
-    filePath: "framework/runtime/command-bindings.tsx",
-    message:
-      "`flushSync` forces an immediate update, which skips View Transitions and concurrent rendering.",
-    occurrences: 1,
-    reason:
-      "In `select`, `flushSync(close.bind(undefined, setOrigin))` synchronously unmounts React Aria's command palette `ModalOverlay` so `inert` is cleared and focus is restored before `current.callback(new KeyboardEvent('keydown'), current)` invokes `.focus()` on a command target. Without `flushSync`, the overlay stays `inert` during the synchronous callback and focus commands fail.",
-    references: [
-      "https://react.dev/reference/react-dom/flushSync",
-      `${UPSTREAM_RULES}/view-transitions/no-flush-sync.ts#L52-L62`,
-      `${UPSTREAM_RULES}/view-transitions/no-flush-sync.ts#L164-L201`,
-    ],
-    rule: "no-flush-sync",
-    ruleChecks:
-      "Flags any `import { flushSync } from 'react-dom'` unless a hardcoded positioning/media library is imported, `flushSync` runs inside `startViewTransition`, the enclosing function measures DOM, or the immediately following statement (`statements[statementIndex + 1]`) directly invokes a method in `IMPERATIVE_DOM_MUTATION_NAMES` (which includes `focus`) or a same-file helper containing one.",
-    summary:
-      "flushSync clears React Aria ModalOverlay inert state before dispatching a focus command callback",
-    symbol: "select",
-    upstreamIssue: {
-      body: [
-        "### Summary",
-        "`no-flush-sync` already exempts `flushSync` followed by `.focus()` via `IMPERATIVE_DOM_MUTATION_NAMES` (`no-flush-sync.ts#L52-L62`), but `isFollowedByImperativeDomMutation` (`no-flush-sync.ts#L164-L201`) only inspects `statements[statementIndex + 1]` and only recognizes direct lexical `.focus()` calls or same-file helpers.",
-        "",
-        "### Repro",
-        "```ts",
-        "import { flushSync } from 'react-dom';",
-        "",
-        "export function runCommand(closeOverlay: () => void, lookup: () => (() => void) | undefined) {",
-        "  flushSync(closeOverlay);",
-        "  const callback = lookup();",
-        "  if (!callback) return;",
-        "  callback(); // registered command focuses an element once the modal's `inert` state clears",
-        "}",
-        "```",
-        "",
-        "### Expected",
-        "Guard statements between `flushSync` and the imperative call (or an imperative callback documented as needing committed DOM after closing an `inert` overlay) should not be treated as an unjustified `flushSync`.",
-      ].join("\n"),
-      title:
-        "no-flush-sync: false positive when flushSync precedes a guarded or callback-dispatched imperative focus call",
-    },
-  },
-  {
-    filePath: "framework/runtime/handlers.ts",
-    message:
-      "useMutation with no cache update here can leave your users looking at stale data after it runs.",
-    occurrences: 1,
-    reason:
-      "`useHandler` is not a server write and owns no cached queries to invalidate. It wraps arbitrary async UI event handlers in `useMutation` with `meta: { frameworkHandler: true, frameworkInline: inline }` solely to track async rejections and route them through `MutationCache.onError` (`framework/runtime/queries.ts`). Server writes live in `useWrite` (`framework/runtime/writes.ts`).",
-    references: [
-      "https://tanstack.com/query/latest/docs/reference/MutationCache",
-      `${UPSTREAM_RULES}/tanstack-query/query-mutation-missing-invalidation.ts#L48-L61`,
-      `${UPSTREAM_RULES}/tanstack-query/query-mutation-missing-invalidation.ts#L585-L635`,
-    ],
-    rule: "query-mutation-missing-invalidation",
-    ruleChecks:
-      "Flags every `useMutation({ mutationFn, ... })` in a file importing `@tanstack/*query*` unless a local cache update is found or an enclosing/callee identifier matches `READ_ONLY_MUTATION_WORDS`.",
-    summary:
-      "tracks async UI handler failures through MutationCache.onError; not a server write",
-    symbol: "useHandler",
-    upstreamIssue: {
-      body: [
-        "### Summary",
-        "`query-mutation-missing-invalidation` (`query-mutation-missing-invalidation.ts#L585-L635`) assumes every `useMutation` whose name does not match `READ_ONLY_MUTATION_WORDS` (`#L48-L61`) mutates cached server state. Generic hooks that use `useMutation` with `meta` to report async UI handler rejections through `MutationCache.onError` own no queries to invalidate.",
-        "",
-        "### Repro",
-        "```ts",
-        "import { useMutation } from '@tanstack/react-query';",
-        "",
-        "export function useHandler(queries: QueryClient, inline = false) {",
-        "  return useMutation(",
-        "    {",
-        "      meta: { frameworkHandler: true, frameworkInline: inline },",
-        "      mutationFn: async (promise: PromiseLike<unknown>) => {",
-        "        await promise;",
-        "      },",
-        "    },",
-        "    queries,",
-        "  );",
-        "}",
-        "```",
-        "",
-        "### Expected",
-        "A `useMutation` wrapper whose `mutationFn` only awaits/tracks an arbitrary caller promise for `MutationCache.onError` (with no server write or query keys in scope) should not be flagged as missing cache invalidation.",
-      ].join("\n"),
-      title:
-        "query-mutation-missing-invalidation: false positive on useMutation wrappers used for MutationCache error tracking rather than server writes",
-    },
-  },
-  {
-    filePath: "framework/runtime/statechart.ts",
-    message:
-      "useState(bind()) re-runs bind() on every render & throws the result away.",
-    occurrences: 2,
-    reason:
-      "Both `useState((build<...>).bind(undefined, chart, props))` and `useState(bindEvents.bind(undefined, built.events, actor))` pass a zero-argument bound initializer function to React. `Function.prototype.bind` does not execute `build` or `bindEvents`; React invokes the returned initializer only on initial mount, matching the documented lazy initializer pattern.",
-    references: [
-      "https://react.dev/reference/react/useState#avoiding-recreating-the-initial-state",
-      `${UPSTREAM_RULES}/state-and-effects/rerender-lazy-state-init.ts#L58-L82`,
-      `${UPSTREAM_RULES}/state-and-effects/rerender-lazy-state-init.ts#L170-L201`,
-    ],
-    rule: "rerender-lazy-state-init",
-    ruleChecks:
-      "`findEagerInitializerCall` (`#L58-L82`) treats any `CallExpression` passed as the first argument to `useState(...)` as an eager call that runs on every render (exempting only `TRIVIAL_INITIALIZER_NAMES`, primitive `.toString()`, zero-arg `Date` getters, and hooks in `#L170-L201`). It does not recognize `fn.bind(...)` returns a function without invoking `fn`.",
-    summary:
-      "Function.prototype.bind returns a lazy initializer function without invoking build or bindEvents",
-    symbol: "useStatechart",
-    upstreamIssue: {
-      body: [
-        "### Summary",
-        "`rerender-lazy-state-init` flags `useState(fn.bind(undefined, arg))` with `useState(bind()) re-runs bind() on every render & throws the result away.` because `findEagerInitializerCall` (`rerender-lazy-state-init.ts#L58-L82`) treats every `CallExpression` as an eager value computation and `#L170-L201` does not exempt `Function.prototype.bind`.",
-        "",
-        "### Repro",
-        "```ts",
-        "import { useState } from 'react';",
-        "",
-        "function buildMachine(config: Config) {",
-        "  return createExpensiveMachine(config);",
-        "}",
-        "",
-        "export function useMachine(config: Config) {",
-        "  const [machine] = useState(buildMachine.bind(undefined, config));",
-        "  return machine;",
-        "}",
-        "```",
-        "",
-        "### Expected",
-        "`fn.bind(...)` returns a function without invoking `fn`, so React runs `buildMachine` only once on mount (identical to `useState(() => buildMachine(config))`). The rule should exempt non-computed `.bind(...)` calls passed directly as `useState`'s initializer argument.",
-      ].join("\n"),
-      title:
-        "rerender-lazy-state-init: false positive on useState(fn.bind(...))",
-    },
-  },
-  {
-    filePath: "framework/runtime/writes.ts",
-    message:
-      "useMutation with no cache update here can leave your users looking at stale data after it runs.",
-    occurrences: 1,
-    reason:
-      "`useWrite` updates and invalidates `queries` across all three lifecycle hooks: `onMutate: prepare.bind(...)` calls `queries.cancelQueries` and `queries.setQueryData`; `onError: rollback` calls `queries.setQueryData` via `restore`; `onSettled: settle.bind(...)` delegates through `refresh` to `queries.invalidateQueries` and `queries.resetQueries`.",
-    references: [
-      "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations",
-      `${UPSTREAM_RULES}/tanstack-query/query-mutation-missing-invalidation.ts#L335-L403`,
-    ],
-    rule: "query-mutation-missing-invalidation",
-    ruleChecks:
-      "`createCacheUpdateDetector` (`#L335-L403`) follows lifecycle callbacks only when passed as a bare `Identifier`/`MemberExpression` (`#L393-L400`) or invoked directly as `CallExpression.callee` (`#L384-L390`). It does not unwrap `fn.bind(...)` on `onMutate`/`onSettled` or inspect same-file helpers passed as arguments to `.forEach()`, `.flatMap()`, or `.map()`.",
-    summary:
-      "onMutate/onError/onSettled cancel, update, restore, invalidate, and reset queries via bound helpers",
-    symbol: "useWrite",
-    upstreamIssue: {
-      body: [
-        "### Summary",
-        "`query-mutation-missing-invalidation` misses same-file `QueryClient` invalidations and cache writes in `createCacheUpdateDetector` (`query-mutation-missing-invalidation.ts#L335-L403`) in two cases:",
-        "1. Lifecycle properties bound with `.bind(...)` (`onSettled: settle.bind(undefined, reads)`), because `#L393-L400` only inspects bare `Identifier` / `MemberExpression` property values and `#L385` checks `.bind` rather than `callee.object` (`settle`).",
-        "2. Same-file cache helpers passed as callbacks to array methods (`.forEach(restore)`, `.flatMap(refresh.bind(...))`, `.map(invalidate)`), because `#L385` checks only `CallExpression.callee` and not callback arguments.",
-        "",
-        "### Repro",
-        "```ts",
-        "import { useMutation } from '@tanstack/react-query';",
-        "",
-        "const invalidate = (filters: QueryFilters) => queries.invalidateQueries(filters);",
-        "const settle = (filters: QueryFilters[]) => Promise.all(filters.map(invalidate));",
-        "",
-        "export function useWrite(operation: () => Promise<void>, filters: QueryFilters[]) {",
-        "  return useMutation({",
-        "    mutationFn: operation,",
-        "    onSettled: settle.bind(undefined, filters),",
-        "  });",
-        "}",
-        "```",
-        "",
-        "### Expected",
-        "Unwrapping `.bind(...)` on lifecycle callbacks and resolving same-file helper references passed to standard iteration methods (`.map`, `.flatMap`, `.forEach`) recognizes the `invalidateQueries` / `setQueryData` / `resetQueries` calls.",
-      ].join("\n"),
-      title:
-        "query-mutation-missing-invalidation: false positive when lifecycle callbacks use fn.bind(...) or delegate cache updates via array callbacks",
-    },
-  },
-];
+export const REVIEWED_IGNORES = [];
 
 const here = (file) => path.join(import.meta.dirname, file);
 
@@ -373,13 +190,13 @@ function copyProject(project) {
 
   for (const name of [
     "e2e",
-    "framework",
     "package.json",
     "playwright.config.ts",
     "src",
     "tools",
     "tsconfig.json",
     "tsconfig.node.json",
+    "tsconfig.javascript.json",
     "vite.config.ts",
   ])
     cpSync(path.join(root, name), path.join(project, name), {
@@ -498,19 +315,6 @@ async function main() {
 
     for (const [rule, count] of [...byRule].sort((a, b) => b[1] - a[1]))
       console.log(`${String(count).padStart(5)}  ${rule}`);
-
-    const runtimeRemaining = remaining.filter((each) =>
-      each.filePath.startsWith("framework/runtime/"),
-    );
-
-    if (runtimeRemaining.length > 0) {
-      console.log("\nin the framework's runtime:");
-
-      for (const finding of runtimeRemaining)
-        console.log(
-          `  ${finding.rule}  ${finding.filePath}:${finding.line}  ${finding.message.split(". ")[0]}`,
-        );
-    }
 
     if (ignored.length > 0) {
       console.log("\nignored (reviewed):");
