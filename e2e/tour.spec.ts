@@ -166,6 +166,7 @@ export async function verifyKeys({ page }: { page: Page }) {
   await page.keyboard.press(",");
   await expect(page).toHaveURL(/\/products\/4\?sort=price:desc$/);
   await forward(page).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL(/page=2/);
   await page.keyboard.press(",");
   await expect(

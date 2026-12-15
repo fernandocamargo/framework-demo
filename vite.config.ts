@@ -194,7 +194,7 @@ export default defineConfig({
         extends: true,
         optimizeDeps: {
           entries: [".cache/framework/stories/**/*.stories.tsx"],
-          include: ["@testing-library/dom", "papaparse"],
+          include: ["@testing-library/dom", "papaparse", "web-vitals"],
         },
         plugins: [storybookTest({ configDir: ".storybook" })],
         test: {
