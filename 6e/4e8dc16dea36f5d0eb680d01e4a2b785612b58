@@ -1,0 +1,47 @@
+src/components/app/components/lab/components/panel/components/sentry/components/read-probe/placeholder.tsx
+  s_62aff6c48b978e::t_5bb71b1447d359 2
+src/components/app/components/lab/helpers/content.ts
+  s_62aff6c48b978e::t_bc6c8824b4f82e 47
+src/components/app/components/session/render.tsx
+  s_62aff6c48b978e::t_6b77ddd85ead04 48
+src/components/app/components/tour/helpers/content.ts
+  s_62aff6c48b978e::t_4cca16ac961b15 36-40
+src/components/app/routes/observatory/components/seismic/render.tsx
+  s_62aff6c48b978e::t_ca16e411560880 47,50-52,140-142
+src/components/app/routes/observatory/components/trams/components/pins/placeholder.tsx
+  s_62aff6c48b978e::t_fdedbb3f0a1d57 3
+src/components/app/routes/observatory/placeholder.tsx
+  s_62aff6c48b978e::t_58fcf95917c3c3 4
+src/components/app/routes/orders/routes/:id/components/detail/placeholder.tsx
+  s_62aff6c48b978e::t_42640237a34b7e 6-8
+src/components/app/routes/products/routes/:id/components/detail/placeholder.tsx
+  s_62aff6c48b978e::t_4951dd5e1ad459 13
+src/components/app/routes/products/routes/:id/routes/edit/placeholder.tsx
+  s_62aff6c48b978e::t_d28352477e75d6 17
+src/components/app/routes/products/routes/bulk-price/render.tsx
+  s_62aff6c48b978e::t_e9b3502f8dd436 154
+src/components/app/routes/report/components/rates/placeholder.tsx
+  s_62aff6c48b978e::t_2513f398cfbed8 20
+src/components/root/style/skins/atelier/index.ts
+  s_62aff6c48b978e::t_3efefdcdb929de 180-185,438-468
+src/components/root/style/skins/default/index.ts
+  s_62aff6c48b978e::t_a7f8b7a0f4cdbb 211-216,634-663
+src/components/root/style/skins/saas/index.ts
+  s_62aff6c48b978e::t_1f0138ab7c84d3 180-185,402-432
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6e4e8dc16dea36f5d0eb680d01e4a2b785612b58",
+  "prompts": {},
+  "sessions": {
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
