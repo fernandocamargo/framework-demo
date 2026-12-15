@@ -165,16 +165,20 @@ export default () => css`
     color-scheme: dark;
   }
   /* Each route is printed on its own stock. The stocks share one lightness and one chroma. */
-  &:has(nav > a[aria-current="page"][href$="/report"]) {
+  &:has(nav > a[aria-current="page"][href$="/report"]),
+  &[data-route="/report"] {
     --hue: 62;
   }
-  &:has(nav > a[aria-current="page"][href$="/observatory"]) {
+  &:has(nav > a[aria-current="page"][href$="/observatory"]),
+  &[data-route="/observatory"] {
     --hue: 232;
   }
-  &:has(nav > a[aria-current="page"][href$="/stock"]) {
+  &:has(nav > a[aria-current="page"][href$="/stock"]),
+  &[data-route="/stock"] {
     --hue: 158;
   }
-  &:has(nav > a[aria-current="page"][href$="/orders"]) {
+  &:has(nav > a[aria-current="page"][href$="/orders"]),
+  &[data-route="/orders"] {
     --hue: 304;
   }
   /* An unmatched address can still have an active navigation prefix. */
@@ -197,6 +201,18 @@ export default () => css`
     --root-hue: 158;
   }
   :root:has(& nav > a[aria-current="page"][href$="/orders"]) {
+    --root-hue: 304;
+  }
+  :root:has(&[data-route="/report"]) {
+    --root-hue: 62;
+  }
+  :root:has(&[data-route="/observatory"]) {
+    --root-hue: 232;
+  }
+  :root:has(&[data-route="/stock"]) {
+    --root-hue: 158;
+  }
+  :root:has(&[data-route="/orders"]) {
     --root-hue: 304;
   }
   :root:has(& [class~="components/app/routes/*"]) {
