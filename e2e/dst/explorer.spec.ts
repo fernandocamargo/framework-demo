@@ -79,7 +79,10 @@ for (const runSeed of SEEDS)
         const account = page.getByRole("region", { name: "Account" });
         const trigger = account.locator(":scope > button[popovertarget]");
 
-        if (await trigger.isVisible()) {
+        if (
+          !(await page.getByRole("dialog").count()) &&
+          (await trigger.isVisible())
+        ) {
           await trigger.click();
           await page.keyboard.press("Escape");
         }
@@ -101,9 +104,13 @@ for (const runSeed of SEEDS)
         }
       }
 
-      // Close any open dialog before checking quiescence invariants.
-      if (await page.getByRole("dialog").count())
+      // Let any navigation started by this step finish, then dismiss any modal before checking quiescence.
+      await page.evaluate("window.__framework?.idle?.()");
+
+      if (await page.getByRole("dialog").count()) {
         await page.keyboard.press("Escape");
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+      }
 
       await invariants.assertQuiescent({ role: "guest" });
     }
