@@ -597,6 +597,14 @@ function storyFile(
   const imported = routes;
   const ancestor = routes.filter(contains.bind(undefined, id)).at(-1);
   const pattern = ancestor ? locate(routes, ancestor) : "*";
+
+  const segment = pattern.split("/")[1];
+
+  const topRoute =
+    segment && segment !== "*" && !segment.startsWith(":")
+      ? `route: ${JSON.stringify(`/${segment}`)}, `
+      : "";
+
   const base = ancestor ? pattern : "";
   const matched = ancestor ? pattern : "/";
   const address = substitute(matched);
@@ -796,7 +804,7 @@ function storyFile(
     ...(excluded.length
       ? [`  excludeStories: ${JSON.stringify(excluded)},`]
       : []),
-    `  parameters: { fullBleed: ${JSON.stringify(isRoot || isApp)}, isRoot: ${JSON.stringify(isRoot)}, msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} />${isolatedDocs ? ", story: { iframeHeight: 540, inline: false }" : ""} } },`,
+    `  parameters: { fullBleed: ${JSON.stringify(isRoot || isApp)}, isRoot: ${JSON.stringify(isRoot)}, ${topRoute}msw: [${mocks.map(nameMocks).map(spread).join(", ")}], docs: { page: () => <FolderDocs key={folder.path} folder={{ ...folder, sources }} />${isolatedDocs ? ", story: { iframeHeight: 540, inline: false }" : ""} } },`,
     "}",
     "",
   ];

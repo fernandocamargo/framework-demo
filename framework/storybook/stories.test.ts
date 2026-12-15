@@ -1,3 +1,4 @@
+import { getResponse, http, HttpResponse } from "msw";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { on, once } from "node:events";
@@ -28,6 +29,7 @@ import type { Mocks } from "#framework/runtime/types";
 
 import { read } from "./head.ts";
 import { render as renderLabel } from "./labels.ts";
+import { responseHandlers } from "./network.ts";
 import {
   componentPath,
   isUsedImport,
@@ -556,7 +558,7 @@ export const verifyFixtures = () => {
       path.resolve("framework/storybook/config/preview.tsx"),
       "utf8",
     ),
-    /msw|react-router|frameworkRouter|loaders:/,
+    /react-router|frameworkRouter|loaders:/,
   );
 };
 
@@ -564,6 +566,113 @@ await test(
   "every story receives handlers and ready checks, and shells keep only their own entry",
   verifyFixtures,
 );
+
+export const verifyRouteParameters = () => {
+  const options = resolveStoriesOptions({ root: "src" });
+
+  writeStories(options);
+
+  for (const route of ["stock", "report", "orders", "observatory"]) {
+    const source = readFileSync(
+      path.join(options.out, `components/app/routes/${route}.stories.tsx`),
+      "utf8",
+    );
+
+    assert.ok(source.includes(`route: "/${route}"`), route);
+  }
+
+  for (const folder of ["app", "app/routes/index", "app/routes/*"]) {
+    const source = readFileSync(
+      path.join(
+        options.out,
+        `components/${folder.replace("*", "splat")}.stories.tsx`,
+      ),
+      "utf8",
+    );
+
+    assert.doesNotMatch(source, /route: "\//, folder);
+  }
+};
+
+await test(
+  "generated route parameters use the top-level route",
+  verifyRouteParameters,
+);
+
+export const verifyResponseModes = async (context: TestContext) => {
+  Object.defineProperty(globalThis, "location", {
+    configurable: true,
+    value: new URL("https://workshop.example"),
+  });
+
+  context.after(Reflect.deleteProperty.bind(undefined, globalThis, "location"));
+
+  for (const [mode, status, message] of [
+    ["unauthorized", 401, "Session expired."],
+    ["error", 503, "Simulated service failure."],
+  ] as const) {
+    const handlers = responseHandlers(mode);
+
+    const response = await getResponse(
+      handlers,
+      new Request("https://dummyjson.com/products"),
+    );
+
+    assert.equal(response?.status, status);
+    assert.deepEqual(await response.json(), { message });
+
+    for (const url of [
+      "https://workshop.example/products",
+      "https://placehold.co/240x180",
+      "https://tiles.openfreemap.org/styles/positron",
+    ])
+      assert.equal(await getResponse(handlers, new Request(url)), undefined);
+  }
+
+  for (const [url, body] of [
+    [
+      "https://dummyjson.com/products/search?q=desk",
+      { products: [], total: 0 },
+    ],
+    ["https://dummyjson.com/products/categories", []],
+    ["https://dummyjson.com/carts", { carts: [], total: 0 }],
+    ["https://dummyjson.com/users", { total: 0, users: [] }],
+    ["https://countries.trevorblades.com", { data: { countries: [] } }],
+    ["https://www.seismicportal.eu/fdsnws/event/1/query", { features: [] }],
+    ["https://api.frankfurter.dev/v2/rates", []],
+  ] as const) {
+    const response = await getResponse(
+      responseHandlers("empty"),
+      new Request(url),
+    );
+
+    assert.equal(response?.status, 200);
+    assert.deepEqual(await response.json(), body);
+  }
+};
+
+await test(
+  "workshop responses preserve assets and return service-specific JSON",
+  verifyResponseModes,
+);
+
+export const readFixtureProducts = () => HttpResponse.json({ total: 1 });
+
+export const verifySlowResponse = async () => {
+  const url = "https://dummyjson.com/products";
+  const started = performance.now();
+
+  const response = await getResponse(
+    [...responseHandlers("slow"), http.get(url, readFixtureProducts)],
+    new Request(url),
+  );
+
+  assert.ok(performance.now() - started >= 2950);
+  assert.equal(response?.status, 200);
+  assert.deepEqual(await response.json(), { total: 1 });
+};
+
+await test("slow responses delay the normal fixture", verifySlowResponse);
 
 export const verifyFallbacks = () => {
   const options = resolveStoriesOptions({ root: "src" });
@@ -686,6 +795,7 @@ export const verifyDynamicRoutes = (context: TestContext) => {
     );
 
     assert.match(source, /initialEntries=\{\["\/products\/1"\]\}/);
+    assert.match(source, /route: "\/products"/);
     assert.match(
       source,
       /path: "\/products\/1", element: <Render pattern="\/products\/:id" \/>/,

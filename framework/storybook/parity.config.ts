@@ -26,6 +26,7 @@ export default defineConfig({
   use: {
     colorScheme: "light",
     navigationTimeout: 15_000,
+    reducedMotion: "reduce",
     viewport: { height: 900, width: 1280 },
   },
   // The workshop gets its own root: Vite refuses a second preview of one project.
