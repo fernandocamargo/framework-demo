@@ -44,7 +44,7 @@ export const render = (
                   createElement("h2", { "data-slot": "loading-title" }, title),
                   createElement(
                     "output",
-                    { "data-slot": "loading-status" },
+                    { "data-loading-text": "", "data-slot": "loading-status" },
                     loading,
                   ),
                 ),

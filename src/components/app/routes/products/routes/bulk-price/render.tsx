@@ -151,7 +151,7 @@ export default ({
             </label>
             {loadingProducts && (
               <>
-                <output>{loading}</output>
+                <output data-loading-text="">{loading}</output>
                 {renderPlaceholderRows()}
               </>
             )}

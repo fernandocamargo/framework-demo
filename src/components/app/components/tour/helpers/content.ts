@@ -33,7 +33,11 @@ export const render = (
               "div",
               { "aria-busy": "true", "data-loading": "" },
               createElement("header", null, createElement("h2", null, label)),
-              createElement("p", { role: "status" }, loading),
+              createElement(
+                "p",
+                { "data-loading-text": "", role: "status" },
+                loading,
+              ),
               createElement(
                 "ul",
                 { "aria-hidden": "true" },

@@ -45,7 +45,7 @@ export default ({
       <PopoverBody
         fallback={
           <div aria-busy="true">
-            <output>{loading}</output>
+            <output data-loading-text="">{loading}</output>
             <ul aria-hidden="true">
               <li />
               <li />

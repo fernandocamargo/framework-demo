@@ -177,6 +177,12 @@ export default () => css`
     }
   }
 
+  :where(h1, h2, h3, h4, h5, h6, figcaption) {
+    text-wrap: balance;
+  }
+  :where(p) {
+    text-wrap: pretty;
+  }
   :where(h1, h2, h3) {
     color: var(--text);
     font-weight: 650;
@@ -390,6 +396,37 @@ export default () => css`
       );
       background-size: 200% 100%;
       animation: saas-shimmer 2200ms linear infinite;
+    }
+  }
+
+  @keyframes status-sheen {
+    0%,
+    42% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0% 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-loading-text]) {
+      display: inline-block;
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      background-image: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--dim) 72%, var(--paper)) 0%,
+        color-mix(in srgb, var(--dim) 72%, var(--paper)) 38%,
+        var(--ink) 50%,
+        color-mix(in srgb, var(--dim) 72%, var(--paper)) 62%,
+        color-mix(in srgb, var(--dim) 72%, var(--paper)) 100%
+      );
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: status-sheen 2200ms cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
     }
   }
 

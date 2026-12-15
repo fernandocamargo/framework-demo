@@ -10,7 +10,7 @@ export default ({ className, i18n: { close, loading } }) => (
     itemScope
   >
     <header>
-      <Heading id={TITLE} slot="title">
+      <Heading data-loading-text="" id={TITLE} slot="title">
         {loading}
       </Heading>
       <Button aria-label={close} slot="close">
