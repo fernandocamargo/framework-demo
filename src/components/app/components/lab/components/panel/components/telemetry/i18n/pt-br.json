@@ -6,5 +6,8 @@
   "components/app/components/lab/components/panel/components/telemetry/sessionLabel": "Sessão",
   "components/app/components/lab/components/panel/components/telemetry/beatsLabel": "Eventos",
   "components/app/components/lab/components/panel/components/telemetry/frictionLabel": "Atritos",
-  "components/app/components/lab/components/panel/components/telemetry/listLabel": "Eventos da sessão"
+  "components/app/components/lab/components/panel/components/telemetry/listLabel": "Eventos da sessão",
+  "components/app/components/lab/components/panel/components/telemetry/cookieless": "sem cookies",
+  "components/app/components/lab/components/panel/components/telemetry/localOnly": "Somente local",
+  "components/app/components/lab/components/panel/components/telemetry/sinkLabel": "Destino"
 }

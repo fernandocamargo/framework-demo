@@ -32,18 +32,13 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
     name: "check:source",
   },
   {
-    args: ["tools/style-ownership.ts"],
-    command: process.execPath,
+    args: ["check-styles", "--root", "src"],
+    command: bin("dbatc"),
     name: "check:styles",
   },
   {
-    args: ["--test", "tools/check-initial-entry.test.ts"],
-    command: process.execPath,
-    name: "check:initial-entry:test",
-  },
-  {
-    args: ["tools/check-initial-entry.ts"],
-    command: process.execPath,
+    args: ["check-initial-entry", "--root", "src"],
+    command: bin("dbatc"),
     name: "check:initial-entry",
   },
   {
@@ -72,18 +67,13 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
     name: "check:static:test",
   },
   {
-    args: ["tools/check-state-tests.ts"],
-    command: process.execPath,
+    args: ["check-state-tests", "--root", "src"],
+    command: bin("dbatc"),
     name: "check:state-tests",
   },
   {
-    args: ["--test", "tools/check-route-e2e.test.ts"],
-    command: process.execPath,
-    name: "check:route-e2e:test",
-  },
-  {
-    args: ["tools/check-route-e2e.ts"],
-    command: process.execPath,
+    args: ["check-route-e2e", "--root", "src", "--e2e", "e2e"],
+    command: bin("dbatc"),
     name: "check:route-e2e",
   },
   {

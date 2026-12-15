@@ -9,7 +9,6 @@ declare global {
     readonly VITE_MAPBOX_TOKEN?: string;
     readonly VITE_POSTHOG_HOST?: string;
     readonly VITE_POSTHOG_KEY?: string;
-    readonly VITE_SENTRY_DSN?: string;
   }
 }
 
@@ -21,7 +20,6 @@ declare module "framework" {
     mapboxToken?: string;
     posthogHost?: string;
     posthogKey?: string;
-    sentryDsn?: string;
   }
 
   /** The app's fixed data source. */

@@ -1,6 +1,5 @@
 import framework, {
   core,
-  runtime,
 } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import babel from "@rolldown/plugin-babel";
 import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
@@ -8,7 +7,6 @@ import type { SentryVitePluginOptions } from "@sentry/bundler-plugins/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { fileURLToPath } from "node:url";
 import type { Rolldown } from "vite";
 import { defineConfig } from "vitest/config";
 
@@ -127,10 +125,6 @@ export default defineConfig({
       JSON.stringify(sessionStorageKey),
   },
   devtools: { apply: "serve" },
-  optimizeDeps: {
-    // The compiler must transform the published runtime's reducer and ACL modules.
-    exclude: ["framework", "@everything-dies/death-by-a-thousand-cuts"],
-  },
   plugins: [
     {
       enforce: "pre",
@@ -150,8 +144,8 @@ export default defineConfig({
       name: "stockroom:inline-fonts",
     },
     // Before the framework: the environment, the session and the clients, and the markers that reach them.
-    core({ root: "src", runtime, sessionStorageKey }),
-    framework({ root: "src", runtime }),
+    core({ root: "src", sessionStorageKey }),
+    framework({ root: "src" }),
     react(),
     // React Compiler, through Babel: the documented route for @vitejs/plugin-react 6.
     babel({ presets: [reactCompilerPreset()] }),
@@ -179,19 +173,6 @@ export default defineConfig({
     createSentryPlugin(),
   ],
   preview: { port: 5181, strictPort: true },
-  resolve: {
-    alias: [
-      ...["flags", "session", "testing", "ui"].map((entry) => ({
-        find: `framework/${entry}`,
-        replacement: fileURLToPath(
-          import.meta.resolve(
-            `@everything-dies/death-by-a-thousand-cuts/${entry}`,
-          ),
-        ),
-      })),
-      { find: /^framework$/, replacement: runtime },
-    ],
-  },
   server: { port: 5180, strictPort: true },
   test: {
     projects: [

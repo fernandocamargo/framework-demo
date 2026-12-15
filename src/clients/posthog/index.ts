@@ -1,4 +1,9 @@
-import { describeError } from "framework";
+import { narrativeEntry, telemetryNode } from "@/helpers/telemetry";
+import {
+  describeError,
+  getTelemetryHistory,
+  getTelemetrySession,
+} from "framework";
 import type { FailureDetail, TelemetryEvent } from "framework";
 
 import { DEFAULT_HOST } from "./constants";
@@ -21,10 +26,16 @@ export const initPostHog = async (
   const posthog = await loadSdk();
 
   posthog.init(key, {
+    advanced_disable_feature_flags: true,
     api_host: host ?? DEFAULT_HOST,
     autocapture: false,
+    capture_dead_clicks: false,
     capture_exceptions: false,
     capture_pageview: false,
+    capture_performance: false,
+    disable_external_dependency_loading: true,
+    disable_session_recording: true,
+    disable_surveys: true,
     persistence: "memory",
   });
 
@@ -72,6 +83,8 @@ export const captureFailure = async (
       handled: failure.handled,
       inline: Boolean(failure.inline),
       location: failure.location,
+      session_id: getTelemetrySession().id,
+      session_narrative: getTelemetryHistory().slice(-20).map(narrativeEntry),
       snapshot,
       source: failure.source ?? "unknown",
       status: failure.status,
@@ -115,10 +128,6 @@ export const trackTelemetry = async (
     logPostHogError(cause);
   }
 };
-
-export const telemetryNode = (node: TelemetryEvent["trail"][number]) => ({
-  ...node,
-});
 
 export default ({ env: { posthogHost, posthogKey } }) => {
   const state: PostHogState = { ready: undefined };

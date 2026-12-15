@@ -8,12 +8,20 @@ import type { PostHogClient, PostHogState } from "@/clients/posthog/types";
 import {
   captureFailure as captureSentryFailure,
   createClient as createSentry,
+  isSentryLoaded,
   parseDsn,
+  state as sentryState,
 } from "@/clients/sentry";
-import type { SentrySdk, SentryState } from "@/clients/sentry/types";
+import type { SentrySdk } from "@/clients/sentry/types";
 import { HttpError } from "@/helpers/http";
 import { report as createReport } from "@/services/monitoring";
 import { read } from "@/store/slices/lab/helpers/session";
+import {
+  clearTelemetry,
+  dispatchTelemetry,
+  getTelemetryHistory,
+  getTelemetrySession,
+} from "framework";
 import type { FailureDetail } from "framework";
 import { make } from "framework/testing";
 
@@ -170,7 +178,6 @@ export async function verifyLazySentryAndPostHog() {
       init: posthogInit,
     });
 
-  const sentryState: SentryState = { ready: undefined };
   const posthogState: PostHogState = { ready: undefined };
 
   const first = createDetail({
@@ -216,6 +223,8 @@ export async function verifyLazySentryAndPostHog() {
   expect(loadSentrySdk).not.toHaveBeenCalled();
   expect(loadPostHogSdk).not.toHaveBeenCalled();
 
+  expect(isSentryLoaded()).toBe(false);
+
   const sentryConfig = {
     dsn: "https://public@example.ingest.sentry.io/1",
     environment: "production",
@@ -227,8 +236,21 @@ export async function verifyLazySentryAndPostHog() {
     captureSentryFailure(sentryConfig, sentryState, loadSentrySdk, second),
   ]);
 
+  expect(isSentryLoaded()).toBe(true);
+  sentryState.ready = undefined;
+  delete sentryState.loaded;
+
   expect(firstEventId).toBe("a1b2c3d4e5f60718293a4b5c6d7e8f90");
   expect(secondEventId).toBe("a1b2c3d4e5f60718293a4b5c6d7e8f90");
+
+  clearTelemetry();
+
+  for (let beat = 0; beat < 22; beat++) {
+    dispatchTelemetry(undefined, { kind: "click", route: `/orders/${beat}` });
+  }
+
+  const history = getTelemetryHistory().slice(-20);
+  const sessionId = getTelemetrySession().id;
 
   await Promise.all([
     capturePostHogFailure(
@@ -282,10 +304,16 @@ export async function verifyLazySentryAndPostHog() {
   expect(loadPostHogSdk).toHaveBeenCalledTimes(1);
   expect(posthogInit).toHaveBeenCalledTimes(1);
   expect(posthogInit).toHaveBeenCalledWith("phc_test_key", {
+    advanced_disable_feature_flags: true,
     api_host: "https://eu.i.posthog.com",
     autocapture: false,
+    capture_dead_clicks: false,
     capture_exceptions: false,
     capture_pageview: false,
+    capture_performance: false,
+    disable_external_dependency_loading: true,
+    disable_session_recording: true,
+    disable_surveys: true,
     persistence: "memory",
   });
   expect(posthogCaptureException).toHaveBeenCalledTimes(2);
@@ -293,6 +321,7 @@ export async function verifyLazySentryAndPostHog() {
   const [posthogError, posthogContext] =
     posthogCaptureException.mock.calls[0] ?? [];
 
+  expect(history).toHaveLength(20);
   expect(posthogError).toBe(first.error);
   expect(posthogContext).toMatchObject({
     componentStack: undefined,
@@ -301,12 +330,40 @@ export async function verifyLazySentryAndPostHog() {
     handled: true,
     inline: false,
     location: "orders.js:44:2",
+    session_id: sessionId,
+    session_narrative: history.map(
+      ({ at, kind, narrative, route, session, trail }) => ({
+        at,
+        kind,
+        narrative,
+        route,
+        seq: session.seq,
+        trail,
+      }),
+    ),
     snapshot: { router: { location: { pathname: "/products" } } },
     source: "async",
     status: 503,
     statusText: "Service Unavailable",
     surface: "read",
   });
+
+  clearTelemetry(true);
+  await capturePostHogFailure(
+    "phc_test_key",
+    undefined,
+    posthogState,
+    loadPostHogSdk,
+    first,
+  );
+  expect(posthogCaptureException).toHaveBeenLastCalledWith(
+    first.error,
+    expect.objectContaining({
+      session_id: sessionId,
+      session_narrative: [],
+    }),
+  );
+  clearTelemetry();
 }
 
 test(
