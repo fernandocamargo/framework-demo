@@ -20,7 +20,8 @@ export default () => css`
   }
   &[data-loading] {
     position: fixed;
-    inset-block: calc(var(--header) + 8px) calc(var(--footer) + 8px);
+    inset-block: calc(var(--header) + 8px)
+      var(--lab-bottom, calc(var(--footer) + 8px));
     inset-inline-end: 1rem;
     z-index: 200;
     display: grid;

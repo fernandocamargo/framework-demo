@@ -100,6 +100,7 @@ export default () => css`
     --field: 44px;
     --header: 64px;
     --footer: 48px;
+    --lab-bottom: calc(var(--footer) + 32px + env(safe-area-inset-bottom));
     --segment: var(--control);
     --account-row: var(--control);
     --content-width: 82rem;
