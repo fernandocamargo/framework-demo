@@ -535,12 +535,25 @@ export const usesOverlay = (dir: string) => {
   return false;
 };
 
+export const printTopKeptRoute = (
+  routes: ScannedRoute[],
+  omitted: ScannedRoute | undefined,
+  route: ScannedRoute,
+) =>
+  isTop(routes, route) && isKept(omitted, route)
+    ? [printRoute(routes, omitted, undefined, route)]
+    : [];
+
 /** One folder's story file. */
 function storyFile(
   options: StoriesOptions,
   dir: string,
   target: string,
   allFolders: readonly string[] = [],
+  routes: ScannedRoute[] = scanRoutes(options.root),
+  mocks: readonly string[] = folders
+    .listClients(options.root)
+    .flatMap(findMocks),
 ) {
   const id = componentPath(options.root, dir);
   const files = filesOf(dir);
@@ -572,7 +585,6 @@ function storyFile(
   const group = folderGroup(id, hasChildren);
   const title = titleOf(id, hasChildren);
   const isolatedDocs = isRoot || usesOverlay(dir);
-  const routes = scanRoutes(options.root);
   const owned = routes.filter(isOwned.bind(undefined, id));
   const index = routes.find(isIndex.bind(undefined, id));
   const routed = isRoot ? routes.filter(isTop.bind(undefined, routes)) : owned;
@@ -610,7 +622,6 @@ function storyFile(
     ? `<Render pattern=${JSON.stringify(parameterPattern)} />`
     : "<Render />";
 
-  const mocks = folders.listClients(options.root).flatMap(findMocks);
   // Root has no parent, so it has no stage, and its story renders its own providers.
   const stageFile = isRoot ? null : findLayer(dir, "stage");
 
@@ -625,9 +636,7 @@ function storyFile(
 
   const application = routes.length
     ? `{ element: <Application />, children: [${routes
-        .filter(isTop.bind(undefined, routes))
-        .filter(isKept.bind(undefined, omitted))
-        .map(printRoute.bind(undefined, routes, omitted, undefined))
+        .flatMap(printTopKeptRoute.bind(undefined, routes, omitted))
         .join(", ")}] }`
     : "";
 
@@ -876,6 +885,7 @@ export const summarizeFolder = (
   options: StoriesOptions,
   dir: string,
   allFolders: readonly string[] = [],
+  routes: ScannedRoute[] = scanRoutes(options.root),
 ): OverviewFolder => {
   const id = componentPath(options.root, dir);
   const files = filesOf(dir);
@@ -886,7 +896,6 @@ export const summarizeFolder = (
   const reads = readsOf(options.root, dir);
   const root = path.join(options.root, "components/root");
   const isRoot = dir === root;
-  const routes = scanRoutes(options.root);
   const owned = routes.filter(isOwned.bind(undefined, id));
   const index = routes.find(isIndex.bind(undefined, id));
   const routed = isRoot ? routes.filter(isTop.bind(undefined, routes)) : owned;
@@ -977,6 +986,9 @@ export function writeStories(options: StoriesOptions) {
     componentPath.bind(undefined, options.root),
   );
 
+  const routes = scanRoutes(options.root);
+  const mocks = folders.listClients(options.root).flatMap(findMocks);
+
   for (const dir of directories) {
     if (skipped.has(componentPath(options.root, dir))) continue;
 
@@ -985,8 +997,11 @@ export function writeStories(options: StoriesOptions) {
       `${componentPath(options.root, dir).split("/").map(nameSegment).join("/")}.stories.tsx`,
     );
 
-    expected.set(target, storyFile(options, dir, target, allFolders));
-    overviewFolders.push(summarizeFolder(options, dir, allFolders));
+    expected.set(
+      target,
+      storyFile(options, dir, target, allFolders, routes, mocks),
+    );
+    overviewFolders.push(summarizeFolder(options, dir, allFolders, routes));
   }
 
   const storyCount = expected.size;

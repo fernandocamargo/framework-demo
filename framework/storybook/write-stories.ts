@@ -46,7 +46,12 @@ writeFileSync(
   project,
   JSON.stringify({
     compilerOptions: {
+      incremental: true,
       plugins: [{ name: "framework-typescript-plugin", root: options.root }],
+      tsBuildInfoFile: path.resolve(
+        options.cwd,
+        "node_modules/.cache/tsc/app.tsbuildinfo",
+      ),
     },
     extends: path.resolve(options.cwd, "tsconfig.json"),
     files: globSync(posix(path.join(options.out, "**/*.stories.tsx"))),

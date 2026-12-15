@@ -21,7 +21,7 @@ import folders from "#framework/shared/folders.cjs";
 import noForbiddenHooks from "#framework/shared/no-forbidden-hooks.mjs";
 
 import core from "./core.ts";
-import framework from "./index.ts";
+import { createFrameworkPlugin } from "./index.ts";
 import type {
   TransformedFinding as Finding,
   Hooks,
@@ -133,7 +133,10 @@ export const serve = (options: Options) =>
     dev: { createEnvironment },
     logLevel: "error",
     optimizeDeps: { include: [], noDiscovery: true },
-    plugins: [core(options), framework(options)],
+    plugins: [
+      core(options),
+      createFrameworkPlugin(options, { skipChecks: true, staticScan: true }),
+    ],
     resolve: {
       alias: [
         {

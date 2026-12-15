@@ -23,6 +23,11 @@ export type UserOptions = {
   types?: string;
 };
 
+export type FrameworkPluginMode = {
+  skipChecks?: boolean;
+  staticScan?: boolean;
+};
+
 export type Options = Required<UserOptions>;
 
 export type ImportBindings = {
