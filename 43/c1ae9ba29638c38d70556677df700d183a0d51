@@ -1,0 +1,20 @@
+framework/runtime/__tests__/skins.test.ts
+  h_c82b19fdcb9818 661-684
+framework/runtime/style.ts
+  h_c82b19fdcb9818 45-65,80
+src/components/app/style.ts
+  h_c82b19fdcb9818 162-164,168-169
+src/components/root/style/skins/atelier/index.ts
+  h_c82b19fdcb9818 501-502
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "43c1ae9ba29638c38d70556677df700d183a0d51",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
