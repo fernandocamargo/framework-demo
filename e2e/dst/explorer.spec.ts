@@ -3,6 +3,8 @@
 // while the loopback simulator injects deterministic backend faults from the same SEED.
 // Replay any failure with: `SEED=<n> npx playwright test --config playwright.dst.config.ts e2e/dst/explorer.spec.ts`
 
+import type { Page } from "@playwright/test";
+
 import { expect, test } from "./fixture.ts";
 import { Prng, readSeed } from "./prng.ts";
 
@@ -21,6 +23,19 @@ const SEEDS = process.env.SEED
 const QUERIES = ["lamp", "desk", "cable", ""];
 
 const ROUTES = ["/products", "/stock"];
+
+const dismissAnyDialog = async (page: Page) => {
+  const dialog = page.getByRole("dialog");
+
+  if (!(await dialog.count())) return;
+
+  const close = dialog.getByRole("button", { name: "Close" });
+
+  if (await close.isVisible()) await close.click();
+  else await page.keyboard.press("Escape");
+
+  await expect(dialog).toHaveCount(0);
+};
 
 for (const runSeed of SEEDS)
   test(`seeded chaos journey preserves global invariants (SEED=${runSeed})`, async ({
@@ -43,6 +58,9 @@ for (const runSeed of SEEDS)
     });
 
     for (let step = 0; step < STEPS_PER_SEED; step++) {
+      // Clear any modal that finished mounting asynchronously after the previous step.
+      await dismissAnyDialog(page);
+
       const action = prng.pick([
         "navigate",
         "search",
@@ -64,25 +82,20 @@ for (const runSeed of SEEDS)
           await searchbox.press("Enter");
         }
       } else if (action === "open-or-close-dialog") {
-        const openDialog = page.getByRole("dialog");
+        const firstProduct = page
+          .getByRole("list", { exact: true, name: "Products" })
+          .getByRole("link")
+          .first();
 
-        if (await openDialog.count()) await page.keyboard.press("Escape");
-        else {
-          const firstProduct = page
-            .getByRole("list", { exact: true, name: "Products" })
-            .getByRole("link")
-            .first();
-
-          if (await firstProduct.isVisible()) await firstProduct.click();
+        if (await firstProduct.isVisible()) {
+          await firstProduct.click();
+          await expect(page.getByRole("dialog")).toBeVisible();
         }
       } else if (action === "toggle-account-popover") {
         const account = page.getByRole("region", { name: "Account" });
         const trigger = account.locator(":scope > button[popovertarget]");
 
-        if (
-          !(await page.getByRole("dialog").count()) &&
-          (await trigger.isVisible())
-        ) {
+        if (await trigger.isVisible()) {
           await trigger.click();
           await page.keyboard.press("Escape");
         }
@@ -106,12 +119,7 @@ for (const runSeed of SEEDS)
 
       // Let any navigation started by this step finish, then dismiss any modal before checking quiescence.
       await page.evaluate("window.__framework?.idle?.()");
-
-      if (await page.getByRole("dialog").count()) {
-        await page.keyboard.press("Escape");
-        await expect(page.getByRole("dialog")).toHaveCount(0);
-      }
-
+      await dismissAnyDialog(page);
       await invariants.assertQuiescent({ role: "guest" });
     }
 
