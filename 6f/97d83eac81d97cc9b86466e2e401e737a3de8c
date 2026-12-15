@@ -1,0 +1,70 @@
+e2e/failures.spec.ts
+  s_62aff6c48b978e::t_10f3bc198f3e70 236-251
+e2e/product-editor.spec.ts
+  s_62aff6c48b978e::t_d823465d641c2f 5,48-57,59-60,65-68,217-222,473-500
+e2e/products.spec.ts
+  s_62aff6c48b978e::t_1eb1e0eeffc944 262-270
+e2e/report.spec.ts
+  s_62aff6c48b978e::t_fab15c7e0eba6c 275-298,308,309-310,311-314,315-316,319,323,326,328,349-350
+  s_62aff6c48b978e::t_a46d7951f77057 299-307,317-318,320-322,324-325,327,329-348
+e2e/session.spec.ts
+  s_62aff6c48b978e::t_fb7174426b8d99 63-111
+e2e/tour.spec.ts
+  s_62aff6c48b978e::t_cd16eeec3f0600 149-150,174,177-190,269-273
+framework/runtime/__tests__/failure.test.ts
+  s_62aff6c48b978e::t_76d025721b401e 7-13,27-33,45-48,362-517
+framework/runtime/__tests__/flags.test.tsx
+  s_62aff6c48b978e::t_130120d50920dc 2-3,21-22,26-27,29-50,53,55,61,64,82-83,92-93,102-103,106-107,110-114,119,122-123,128,133-149,152-161
+src/clients/flags/context.test.ts
+  s_62aff6c48b978e::t_4133931c0c61ba 44,51,66,80,99,106,113,194,206,215
+src/clients/kraken/helpers/socket.test.ts
+  s_62aff6c48b978e::t_3fa2e4065ffacc 47,56,63
+src/components/app/routes/observatory/components/seismic/state.test.ts
+  s_62aff6c48b978e::t_e02bdfcb3d77df 122,126,222
+.github/workflows/ci.yml
+  s_62aff6c48b978e::t_353a69de304e41 5,109,173,191-193,203,206,289,299,302-304
+e2e/dst/auth-matrix.spec.ts
+  s_62aff6c48b978e::t_a0aa0217b260e8 1-243
+e2e/dst/editor-matrix.spec.ts
+  s_62aff6c48b978e::t_2ee637576d70ec 1-160
+e2e/dst/explorer.spec.ts
+  s_62aff6c48b978e::t_4b75c3e8a2530f 1-118
+e2e/dst/fixture.ts
+  s_62aff6c48b978e::t_1ef43db1d51af9 1-101
+e2e/dst/invariants.ts
+  s_62aff6c48b978e::t_0f95cd0bfb2922 1-130
+e2e/dst/simulator.ts
+  s_62aff6c48b978e::t_9e540d597383c0 1-752
+framework/storybook/network.ts
+  s_62aff6c48b978e::t_264270e63a7dc5 1,6-13,15-16
+package.json
+  s_62aff6c48b978e::t_45656411b8d7ba 24-25
+playwright.config.ts
+  s_62aff6c48b978e::t_f0549b00984908 48
+playwright.dst.config.ts
+  s_62aff6c48b978e::t_4a29474db3e071 1-48
+readme.md
+  s_62aff6c48b978e::t_f2f08f92340dbd 373-393,422,442-443,445,451-470
+src/clients/countries/mocks.ts
+  s_62aff6c48b978e::t_0034bea95a46a1 8-13
+tools/signoff.ts
+  s_62aff6c48b978e::t_deee01cfcff862 1-204
+tsconfig.node.json
+  s_62aff6c48b978e::t_01f11bd54b5ffa 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6f97d83eac81d97cc9b86466e2e401e737a3de8c",
+  "prompts": {},
+  "sessions": {
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
