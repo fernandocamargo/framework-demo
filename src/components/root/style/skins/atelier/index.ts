@@ -498,6 +498,8 @@ export default () => css`
   }
   :root:has(&)::view-transition-group(atelier-scrim) {
     z-index: 1;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   :root:has(&)::view-transition-group(atelier-sheet) {
     z-index: 2;

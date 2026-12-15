@@ -42,6 +42,27 @@ export const position = (path: string, escaped: string, skin?: string) => {
   );
 };
 
+export const KEYFRAMES = /@keyframes\s+[^{]+\{(?:[^{}]|\{[^{}]*\})*\}/gu;
+
+export const collectKeyframe = (keyframes: string[], match: string) => {
+  keyframes.push(match);
+
+  return "";
+};
+
+export const hoistKeyframes = (rules: string) => {
+  if (!rules.includes("@keyframes")) return rules;
+
+  const keyframes: string[] = [];
+
+  const body = rules.replaceAll(
+    KEYFRAMES,
+    collectKeyframe.bind(undefined, keyframes),
+  );
+
+  return keyframes.length ? `${body}\n${keyframes.join("\n")}` : rules;
+};
+
 export const install = ({ path, rules, skin }: Rules) => {
   if (typeof document === "undefined") return;
 
@@ -56,7 +77,7 @@ export const install = ({ path, rules, skin }: Rules) => {
   );
 
   const sheet = existing ?? document.createElement("style");
-  const content = rules ? `@layer styles {\n${rules}\n}` : "";
+  const content = rules ? `@layer styles {\n${hoistKeyframes(rules)}\n}` : "";
   sheet.dataset.component = path;
 
   if (sheet.textContent !== content) sheet.textContent = content;
