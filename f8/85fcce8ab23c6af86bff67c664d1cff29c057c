@@ -1,0 +1,14 @@
+e2e/dst/explorer.spec.ts
+  h_c82b19fdcb9818 82-85,107-110,112-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f885fcce8ab23c6af86bff67c664d1cff29c057c",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
