@@ -13,6 +13,7 @@ export const outputs = [
   "**/node_modules/**",
   ".git",
   "dist",
+  "packages/death-by-a-thousand-cuts/src/dist",
   "output",
   "perf/dist",
   "perf/out",

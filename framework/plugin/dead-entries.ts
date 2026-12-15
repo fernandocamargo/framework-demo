@@ -39,7 +39,7 @@ export const resolve = (directory: string): [string, string[]] => [
 ];
 
 // Convention entries are loaded by path. Knip's plugins supply tool and test entries.
-export default {
+export const demo = {
   entry: [
     "src/main.tsx",
     "src/environment.ts",
@@ -56,6 +56,7 @@ export default {
     "src/store/slices/**",
     // Knip loads the report adapter by its command-line path.
     "framework/cli/knip.ts",
+    "tools/stage-package.ts",
     "framework/runtime/*.{ts,tsx}",
     "framework/typescript/index.cjs",
   ],
@@ -80,4 +81,17 @@ export default {
   },
   vite: true,
   vitest: true,
+} satisfies KnipConfig;
+
+export default {
+  ignoreExportsUsedInFile: true,
+  workspaces: {
+    ".": demo,
+    "packages/*": { entry: ["bin/*.js", "src/*.{js,cjs,d.ts,d.cts}"] },
+    "packages/death-by-a-thousand-cuts": {
+      entry: ["bin/*.js", "src/*.{js,cjs,d.ts,d.cts}"],
+      // The dependency graph behind these shims is staged by prepack.
+      ignoreIssues: { "package.json": ["dependencies", "subpaths"] },
+    },
+  },
 } satisfies KnipConfig;

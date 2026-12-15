@@ -90,6 +90,7 @@ export default defineConfig([
   {
     ignores: [
       "dist/",
+      "packages/death-by-a-thousand-cuts/src/dist/",
       "storybook-static/",
       "framework-stories/",
       ".framework-types/",
