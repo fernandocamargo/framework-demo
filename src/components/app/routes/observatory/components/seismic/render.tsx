@@ -44,10 +44,12 @@ export default ({
             <header>
               <div>
                 <h3 id="observatory-title">{title}</h3>
-                <p>{loading}</p>
+                <p data-loading-text="">{loading}</p>
               </div>
               <output data-socket={socket}>
-                {{ connecting, live, reconnecting }[socket]}
+                <span data-loading-text={socket === "live" ? undefined : ""}>
+                  {{ connecting, live, reconnecting }[socket]}
+                </span>
               </output>
             </header>
             <div aria-hidden="true" className="overview">
@@ -135,7 +137,9 @@ export default ({
           <p>{eventCount({ count: events.length })}</p>
         </div>
         <output data-socket={socket}>
-          {{ connecting, live, reconnecting }[socket]}
+          <span data-loading-text={socket === "live" ? undefined : ""}>
+            {{ connecting, live, reconnecting }[socket]}
+          </span>
         </output>
       </header>
 

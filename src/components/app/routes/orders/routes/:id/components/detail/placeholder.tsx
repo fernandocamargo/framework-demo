@@ -3,7 +3,9 @@ import { Button, Heading } from "react-aria-components";
 export default ({ className, i18n: { close, loading, total } }) => (
   <article className={className} aria-busy="true">
     <header>
-      <Heading slot="title">{loading}</Heading>
+      <Heading data-loading-text="" slot="title">
+        {loading}
+      </Heading>
       <Button aria-label={close} slot="close">
         <span aria-hidden="true">×</span>
         {close}

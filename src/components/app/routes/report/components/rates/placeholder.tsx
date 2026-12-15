@@ -17,7 +17,7 @@ export default ({
       &nbsp;
     </h3>
     <p>
-      <output>{loading}</output>
+      <output data-loading-text="">{loading}</output>
     </p>
     <dl aria-hidden="true">
       <div>
