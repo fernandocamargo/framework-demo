@@ -1,0 +1,47 @@
+.github/workflows/ci.yml
+  s_62aff6c48b978e::t_353a69de304e41 5,109,173,191-193,203,206,289,299,302-304
+e2e/dst/auth-matrix.spec.ts
+  s_62aff6c48b978e::t_a0aa0217b260e8 1-243
+e2e/dst/editor-matrix.spec.ts
+  s_62aff6c48b978e::t_2ee637576d70ec 1-160
+e2e/dst/explorer.spec.ts
+  s_62aff6c48b978e::t_4b75c3e8a2530f 1-118
+e2e/dst/fixture.ts
+  s_62aff6c48b978e::t_1ef43db1d51af9 1-101
+e2e/dst/invariants.ts
+  s_62aff6c48b978e::t_0f95cd0bfb2922 1-130
+e2e/dst/simulator.ts
+  s_62aff6c48b978e::t_9e540d597383c0 1-752
+framework/storybook/network.ts
+  s_62aff6c48b978e::t_264270e63a7dc5 1,6-13,15-16
+package.json
+  s_62aff6c48b978e::t_45656411b8d7ba 24-25
+playwright.config.ts
+  s_62aff6c48b978e::t_f0549b00984908 48
+playwright.dst.config.ts
+  s_62aff6c48b978e::t_4a29474db3e071 1-48
+readme.md
+  s_62aff6c48b978e::t_f2f08f92340dbd 373-393,422,442-443,445,451-470
+src/clients/countries/mocks.ts
+  s_62aff6c48b978e::t_0034bea95a46a1 8-13
+tools/signoff.ts
+  s_62aff6c48b978e::t_deee01cfcff862 1-204
+tsconfig.node.json
+  s_62aff6c48b978e::t_01f11bd54b5ffa 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "255e71ae958f7fa537d379804594fa25768179cd",
+  "prompts": {},
+  "sessions": {
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
