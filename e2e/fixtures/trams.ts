@@ -13,11 +13,19 @@ import { mockSession } from "./session.ts";
 export const mockTrams = async (page: Page, publishOnSubscribe = true) => {
   await mockSession(page);
   let socket: undefined | WebSocketRoute;
-  const send = () => socket?.send(Buffer.from(publish));
-  const feed = { closed: false, send, subscriptions: 0 };
+  const send = (packet = publish) => socket?.send(Buffer.from(packet));
+
+  const feed = {
+    close: () => socket?.close(),
+    closed: false,
+    connections: 0,
+    send,
+    subscriptions: 0,
+  };
 
   await page.routeWebSocket(HSL_SOCKET, (route) => {
     socket = route;
+    feed.connections++;
     route.onClose(() => {
       feed.closed = true;
     });

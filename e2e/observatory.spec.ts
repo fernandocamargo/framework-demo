@@ -8,7 +8,11 @@ import {
   SOCKET_URL,
 } from "../src/clients/emsc/constants.ts";
 import { andes, coast, describe, ridge } from "../src/clients/emsc/fixtures.ts";
-import { POLL_MS } from "../src/services/earthquakes/constants.ts";
+import { position, publish } from "../src/clients/hsl/fixtures.ts";
+import {
+  POLL_MS,
+  RECONNECT_MS,
+} from "../src/services/earthquakes/constants.ts";
 import { POSITION_BATCH_MS } from "../src/services/trams/constants.ts";
 import { mockReport } from "./fixtures/report.ts";
 import { mockTrams } from "./fixtures/trams.ts";
@@ -283,6 +287,74 @@ export const serveCatalogue = (route: Route) => {
 
   return route.fulfill({ headers, json: describe(id, "PAC") });
 };
+
+test("EMSC reconnects after a dropped socket and displays a new earthquake", async ({
+  page,
+}) => {
+  const connections: WebSocketRoute[] = [];
+
+  await mockTrams(page);
+  await page.routeWebSocket(SOCKET_URL, (socket) => {
+    connections.push(socket);
+  });
+  await page.route(
+    (url) => url.origin === BASE_URL && url.pathname === EVENTS_PATH,
+    serveCatalogue,
+  );
+  await page.clock.install();
+  await page.goto("/observatory");
+
+  const seismic = page.getByRole("region", { name: "Seismic observatory" });
+  const status = seismic.locator("output[data-socket]");
+  const earthquake = seismic.getByRole("button", { name: /Central Andes/i });
+
+  await expect(status).toHaveText("WebSocket live");
+  await expect(earthquake).toHaveCount(0);
+  expect(connections).toHaveLength(1);
+  await connections[0]?.close();
+  await expect(status).toHaveText("Reconnecting");
+  await page.clock.runFor(RECONNECT_MS);
+  await expect(status).toHaveText("WebSocket live");
+  expect(connections).toHaveLength(2);
+
+  connections[1]?.send(JSON.stringify({ action: "update", data: andes }));
+  await expect(earthquake).toBeVisible();
+});
+
+test("HSL MQTT reconnects and renders new tram positions", async ({ page }) => {
+  const trams = await mockTrams(page);
+
+  await page.routeWebSocket(SOCKET_URL, () => {});
+  await page.route(
+    (url) => url.origin === BASE_URL && url.pathname === EVENTS_PATH,
+    serveCatalogue,
+  );
+  await page.clock.install();
+  await page.goto("/observatory");
+
+  const tramMap = page.getByRole("region", { name: "Helsinki trams" });
+
+  await expect(tramMap).toContainText("1 tram in view");
+  expect(trams.connections).toBe(1);
+  expect(trams.subscriptions).toBe(1);
+  await trams.close();
+  await page.clock.runFor(5000);
+  await expect.poll(() => trams.subscriptions).toBe(2);
+  expect(trams.connections).toBe(2);
+
+  const payload = new TextEncoder().encode(
+    JSON.stringify({
+      VP: { ...position.VP, desi: "9", lat: 60.18, tsi: 2, veh: 9 },
+    }),
+  );
+
+  const header = publish.slice(0, 5);
+  header[1] = payload.length + 3;
+  trams.send(new Uint8Array([...header, ...payload]));
+
+  await expect(tramMap).toContainText("2 trams in view");
+  await expect(tramMap.getByText("9", { exact: true })).toBeVisible();
+});
 
 // Persistence is required of the tab: a storage that refuses the seismic
 // flow's read or write shows the Maps error layer, in place of the route.
