@@ -83,7 +83,7 @@ test("products and stock fit the viewport and product modals fill the bottom she
   for (const [pathname, name] of [
     ["/products/1", "Lamp A"],
     ["/products/bulk-price", "Bulk price change"],
-  ]) {
+  ] as const) {
     await page.goto(pathname);
     await expect(
       modal.getByRole("dialog", { exact: true, name }),
