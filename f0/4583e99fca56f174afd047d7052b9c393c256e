@@ -1,0 +1,87 @@
+framework/plugin/types.ts
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 243-247
+src/components/app/routes/stock/components/figure/render.tsx
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 2
+vite.config.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 18-19,124,150
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 125-128
+  s_35abb02c0771eb::t_fe857c32b8e4ae 129
+framework/plugin/prepaint.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 156,189,218,223,241
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 228-234
+framework/storybook/vite.d.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 2-8
+framework/runtime/__tests__/locale-read.test.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 6,10
+framework/storybook/config/network.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 1-47
+src/components/app/routes/stock/components/row/render.tsx
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 16
+framework/storybook/config/preview.tsx
+  s_35abb02c0771eb::t_bf90a88548fbcf 6,10-12
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 59-60
+framework/storybook/overview.tsx
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 10-15,580-599
+  s_35abb02c0771eb::t_bf90a88548fbcf 429-433,488,579,600
+framework/plugin/prepaint.test.ts
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 57-60
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 56
+framework/runtime/constants.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 5
+framework/storybook/stories.test.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 30,273,277,611-617,622,653
+framework/runtime/interim.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 62
+framework/storybook/config/brand.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 1-16
+framework/runtime/session.ts
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 110
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 39-40
+src/components/app/routes/products/components/product-row/render.tsx
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 29
+framework/storybook/constants.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 28-35
+framework/storybook/network.ts
+  s_35abb02c0771eb::t_45b7b412ad4930 72
+  s_35abb02c0771eb::t_bf90a88548fbcf 4-5,8-11,21,25,32,62-64,70
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 16-18,65-68,73-75
+framework/runtime/__tests__/compiled-folder.test.tsx
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 679,760
+  s_35abb02c0771eb::t_a1d1152f554def 60
+framework/storybook/theme.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 3-6
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 7-38
+framework/storybook/types.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 1,23-29
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 60-64
+framework/runtime/__tests__/pipeline.test.tsx
+  s_35abb02c0771eb::t_cbbc5d1cdc92f5 736
+  s_35abb02c0771eb::t_98c274ec0c1d24 33
+framework/storybook/stories.ts
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 60-67
+  s_35abb02c0771eb::t_bf90a88548fbcf 58,68,77,79-80,86,88,90,741,977
+framework/storybook/config/manager.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 6-8
+src/components/app/routes/orders/components/ledger/components/order/render.tsx
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 16-21
+src/components/app/routes/stock/components/product/render.tsx
+  s_35abb02c0771eb::t_f1d7a35d2dd51a 4
+framework/storybook/config/stories.ts
+  s_35abb02c0771eb::t_bf90a88548fbcf 5-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f04583e99fca56f174afd047d7052b9c393c256e",
+  "prompts": {},
+  "sessions": {
+    "s_35abb02c0771eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a62-7d9f-7430-88c8-68ee18d0a949",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
