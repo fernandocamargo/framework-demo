@@ -1,0 +1,16 @@
+src/components/app/components/lab/style.ts
+  h_c82b19fdcb9818 23-24
+src/components/root/style/skins/atelier/index.ts
+  h_c82b19fdcb9818 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2dbc39cc89ece92f5b506b143f7640a5e6cf5c8d",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
