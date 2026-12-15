@@ -18,6 +18,8 @@ export const forward = (
 export const listen = ({
   sendBack,
 }: Parameters<CallbackLogicFunction<Event, RecordEvent>>[0]) =>
-  observeRenderCycles(forward.bind(undefined, sendBack));
+  observeRenderCycles(forward.bind(undefined, sendBack), {
+    ignorePrefixes: ["components/app/components/lab"],
+  });
 
 export const observe = fromCallback(listen);

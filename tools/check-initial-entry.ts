@@ -1,10 +1,13 @@
+import {
+  layerOf,
+  listComponentFolders,
+} from "@everything-dies/death-by-a-thousand-cuts/folders";
+import { programOf } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { createActor, createMachine, enqueueActions } from "xstate";
 
-import { programOf } from "../framework/plugin/services.ts";
-import { layerOf, listComponentFolders } from "../framework/shared/folders.cjs";
 import type {
   Action,
   Binding,

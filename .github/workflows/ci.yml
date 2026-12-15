@@ -58,8 +58,7 @@ jobs:
 
   # The parts of `npm run check` that need no shard: the lockfile, the convention and style
   # checks, the linters, the format check, the types (tsc, and the framework's checker with its
-  # convention checks), the compiled transforms, the Vitest unit project and a build. The
-  # framework's own tests run beside it, in shards.
+  # convention checks), the compiled transforms, the consumer tests, and a build.
   check:
     needs: classify
     if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
@@ -72,31 +71,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check:static
+      - name: tools-tests
+        run: npm run test:tools
       - run: npm run test:unit
       - run: npm run build
-
-  # The framework's own tests: many of them compile a whole app with TypeScript, Vite and the
-  # editor plugin, so they take most of the time of `npm run check`. Node sorts the files by
-  # path and gives each shard every fourth file. NODE_OPTIONS carries the flag,
-  # because Node reads a flag after the file list as one more file.
-  framework-tests:
-    needs: classify
-    if: github.event_name != 'schedule' && needs.classify.outputs.app == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run test:framework
-        env:
-          NODE_OPTIONS: --test-shard=${{ matrix.shard }}/4
 
   # The stories as tests: one job for each engine and a quarter of the stories, so that one browser
   # session holds a quarter of the story frames. With thirds, a Chromium session still lost its
@@ -150,7 +128,7 @@ jobs:
           VITE_POSTHOG_HOST: ${{ vars.VITE_POSTHOG_HOST }}
           VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
       # Storybook at storybook/: its build links its files relatively, so it needs no base.
-      - run: npx storybook build --config-dir framework/storybook/config --output-dir dist/storybook --quiet
+      - run: npx storybook build --config-dir .storybook --output-dir dist/storybook --quiet
         env:
           STORYBOOK_DISABLE_TELEMETRY: 1
       # Each Pages artifact carries earlier assets for pages that remain open.
@@ -282,8 +260,7 @@ jobs:
   # Single required status check for branch protection so skipped app jobs never deadlock merges.
   ci-gate:
     if: always() && github.event_name != 'schedule'
-    needs:
-      [classify, check, framework-tests, stories, e2e, renders, static-check]
+    needs: [classify, check, stories, e2e, renders, static-check]
     runs-on: ubuntu-latest
     steps:
       - name: Evaluate CI gate
@@ -303,8 +280,8 @@ jobs:
             const required =
               app === "true"
                 ? isMain
-                  ? ["check", "framework-tests", "stories", "e2e", "renders"]
-                  : ["check", "framework-tests", "stories", "e2e"]
+                  ? ["check", "stories", "e2e", "renders"]
+                  : ["check", "stories", "e2e"]
                 : app === "false"
                   ? ["static-check"]
                   : null;

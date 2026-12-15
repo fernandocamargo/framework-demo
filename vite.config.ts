@@ -1,17 +1,16 @@
+import framework, {
+  core,
+  runtime,
+} from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import babel from "@rolldown/plugin-babel";
 import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
 import type { SentryVitePluginOptions } from "@sentry/bundler-plugins/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Rolldown } from "vite";
 import { defineConfig } from "vitest/config";
-
-import core from "./framework/plugin/core.ts";
-import framework from "./framework/plugin/index.ts";
-
-const runtime = path.resolve(import.meta.dirname, "framework/runtime/index.ts");
 
 const INLINE_CSS_LIMIT = 4096;
 
@@ -114,7 +113,7 @@ export default defineConfig({
             {
               name: "core",
               priority: 2,
-              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\b)|react-stately[\\/]dist[\\/]private[\\/]toast[\\/]useToastState\.mjs$|react-aria[\\/]dist[\\/]private[\\/]i18n[\\/](?:I18nProvider|useDefaultLocale|utils)\.mjs$)|framework[\\/]runtime[\\/](?:activity-bus|activity-hook|activity-listener|activity-view|boundary|clients|commands|constants|deferred|errors|failure|failure-listener|handler-guard|i18n|index|interim|loader|message-folder|platform|popover|prefetch|queries|render-cycles|route|session|shortcut-scope|skins|style|telemetry-bus|telemetry-scope|telemetry-sensors|toasts|transition|ui)\.[jt]sx?$|src[\\/](?:helpers[\\/]http[\\/](?:index|error)\.ts$|store[\\/]slices[\\/]lab[\\/]helpers[\\/]session\.ts$|services[\\/]auth[\\/]))/,
+              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\b)|react-stately[\\/]dist[\\/]private[\\/]toast[\\/]useToastState\.mjs$|react-aria[\\/]dist[\\/]private[\\/]i18n[\\/](?:I18nProvider|useDefaultLocale|utils)\.mjs$)|node_modules[\\/]@everything-dies[\\/]death-by-a-thousand-cuts[\\/]src[\\/]dist[\\/]framework[\\/]runtime[\\/](?:activity-bus|activity-hook|activity-listener|activity-view|boundary|clients|commands|constants|deferred|errors|failure|failure-listener|handler-guard|i18n|index|interim|loader|message-folder|platform|popover|prefetch|queries|render-cycles|route|session|shortcut-scope|skins|style|telemetry-bus|telemetry-scope|telemetry-sensors|toasts|transition|ui)\.[jt]sx?$|src[\\/](?:helpers[\\/]http[\\/](?:index|error)\.ts$|store[\\/]slices[\\/]lab[\\/]helpers[\\/]session\.ts$|services[\\/]auth[\\/]))/,
             },
           ],
         },
@@ -128,6 +127,10 @@ export default defineConfig({
       JSON.stringify(sessionStorageKey),
   },
   devtools: { apply: "serve" },
+  optimizeDeps: {
+    // The compiler must transform the published runtime's reducer and ACL modules.
+    exclude: ["framework", "@everything-dies/death-by-a-thousand-cuts"],
+  },
   plugins: [
     {
       enforce: "pre",
@@ -178,35 +181,15 @@ export default defineConfig({
   preview: { port: 5181, strictPort: true },
   resolve: {
     alias: [
-      {
-        find: "framework/flags",
-        replacement: path.resolve(
-          import.meta.dirname,
-          "framework/runtime/snapshot-flags.ts",
+      ...["flags", "session", "testing", "ui"].map((entry) => ({
+        find: `framework/${entry}`,
+        replacement: fileURLToPath(
+          import.meta.resolve(
+            `@everything-dies/death-by-a-thousand-cuts/${entry}`,
+          ),
         ),
-      },
-      {
-        find: "framework/session",
-        replacement: path.resolve(
-          import.meta.dirname,
-          "framework/runtime/session.ts",
-        ),
-      },
-      {
-        find: "framework/testing",
-        replacement: path.resolve(
-          import.meta.dirname,
-          "framework/runtime/testing.ts",
-        ),
-      },
-      {
-        find: "framework/ui",
-        replacement: path.resolve(
-          import.meta.dirname,
-          "framework/runtime/ui.ts",
-        ),
-      },
-      { find: "framework", replacement: runtime },
+      })),
+      { find: /^framework$/, replacement: runtime },
     ],
   },
   server: { port: 5180, strictPort: true },
@@ -219,21 +202,20 @@ export default defineConfig({
           globals: true,
           include: [
             "src/**/*.test.{ts,tsx}",
-            "framework/runtime/__tests__/*.test.{ts,tsx}",
-            "framework/microdata/*.test.ts",
+            ".storybook/*.test.tsx",
             "perf/*.test.jsx",
           ],
           name: "unit",
-          setupFiles: ["framework/runtime/__tests__/setup.ts"],
+          setupFiles: ["src/test-setup.ts"],
         },
       },
       {
         extends: true,
         optimizeDeps: {
           entries: [".cache/framework/stories/**/*.stories.tsx"],
-          include: ["papaparse"],
+          include: ["@testing-library/dom", "papaparse"],
         },
-        plugins: [storybookTest({ configDir: "framework/storybook/config" })],
+        plugins: [storybookTest({ configDir: ".storybook" })],
         test: {
           browser: {
             enabled: true,
@@ -250,7 +232,9 @@ export default defineConfig({
             }),
           },
           name: "storybook",
-          setupFiles: ["framework/storybook/setup.ts"],
+          setupFiles: [
+            "@everything-dies/death-by-a-thousand-cuts/storybook/setup",
+          ],
         },
       },
     ],

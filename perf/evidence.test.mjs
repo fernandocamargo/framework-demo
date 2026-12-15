@@ -1,3 +1,8 @@
+import {
+  compileRender,
+  rootOf,
+} from "@everything-dies/death-by-a-thousand-cuts/plugin";
+import framework from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -5,8 +10,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
-import { compileRender, rootOf } from "../framework/plugin/fixture.ts";
-import framework from "../framework/plugin/index.ts";
 import { gateLabel, writeEvidence } from "./evidence.mjs";
 import { MAP_STEPS } from "./maps.mjs";
 import { STEPS } from "./steps.mjs";

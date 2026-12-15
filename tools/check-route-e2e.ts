@@ -2,11 +2,10 @@
 // by at least one browser spec in `e2e/`, and that no unconditional `test.skip(...)` or
 // `test.fixme(...)` disables E2E coverage silently.
 
+import { scanRoutes } from "@everything-dies/death-by-a-thousand-cuts/folders";
+import type { ScannedRoute } from "@everything-dies/death-by-a-thousand-cuts/folders";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-
-import { scanRoutes } from "../framework/shared/routes.ts";
-import type { ScannedRoute } from "../framework/shared/types.ts";
 
 const SPEC_FILE = /\.spec\.[cm]?[jt]sx?$/u;
 

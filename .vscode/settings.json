@@ -24,7 +24,7 @@
     "editor.formatOnSave": true
   },
   // The framework's TypeScript plugin types what the framework injects. It loads only in the
-  // project's own TypeScript, so VS Code offers to switch to it once (framework/readme.md, Editors).
+  // project's own TypeScript, so VS Code offers to switch to it once (https://github.com/everything-dies/death-by-a-thousand-cuts).
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "typescript.enablePromptUseWorkspaceTsdk": true,

@@ -1,11 +1,11 @@
 {
   // The app's project. The framework's TypeScript plugin types every argument the framework
   // injects: editors load it when they run this project's TypeScript, and `npm run typecheck`
-  // runs it through framework/typescript/check.cjs. Plain `tsc -p .` does not load plugins, so
+  // runs it through dbatc check-types. Plain `tsc -p .` does not load plugins, so
   // it would report those arguments as implicit `any`.
   // `rootDirs` merges the declarations the Vite plugin writes for component folders
   // (.framework-types/, written by `npm run types`) with the sources. The story files the
-  // framework writes for Storybook (framework-stories/, `npm run stories`) are checked with them.
+  // framework writes for Storybook (.cache/framework/stories/, `npm run stories`) are checked with them.
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
@@ -29,24 +29,35 @@
     "rootDirs": [".", "./.framework-types"],
     "paths": {
       "#environment": ["./.framework-types/environment.d.ts"],
-      "framework": ["./framework/runtime"],
-      "framework/flags": ["./framework/runtime/snapshot-flags"],
-      "framework/session": ["./framework/runtime/session"],
-      "framework/testing": ["./framework/runtime/testing"],
-      "framework/ui": ["./framework/runtime/ui"],
+      "framework": [
+        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/index.d.ts"
+      ],
+      "framework/flags": [
+        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/flags.d.ts"
+      ],
+      "framework/session": [
+        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/session.d.ts"
+      ],
+      "framework/testing": [
+        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/testing.d.ts"
+      ],
+      "framework/ui": [
+        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/ui.d.ts"
+      ],
       "@/*": ["./src/*", "./.framework-types/src/*"]
     },
-    "plugins": [{ "name": "framework-typescript-plugin", "root": "./src" }]
+    "plugins": [
+      {
+        "name": "@everything-dies/death-by-a-thousand-cuts/typescript",
+        "root": "./src"
+      }
+    ]
   },
   "include": [
     "src",
-    "framework/runtime",
-    "framework/microdata",
-    "framework/storybook",
     // Storybook's configuration. A folder whose name starts with a dot needs the star:
     // TypeScript includes no file of `.storybook` named as a directory.
     ".storybook/**/*",
-    "framework-stories",
     // Includes every message registry augmentation, even for folders not imported by the app.
     ".framework-types/src",
     // The environment's declaration, written by the plugin from the .env files.

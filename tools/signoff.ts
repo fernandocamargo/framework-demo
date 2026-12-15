@@ -4,7 +4,7 @@
 //
 // Usage:
 //   npm run signoff                     # check:static + test:unit + single build + DST + Chromium E2E
-//   SIGNOFF_FULL=1 npm run signoff      # also runs test:framework + perf:gate
+//   SIGNOFF_FULL=1 npm run signoff      # also runs test:tools + perf:gate
 //   SIGNOFF_NO_BUILD=1 npm run signoff  # reuse existing dist/
 
 import { spawn } from "node:child_process";
@@ -130,7 +130,7 @@ const timings: { elapsed: number; label: string }[] = [
       "run",
       "test:unit",
     ]),
-    label: "test:unit",
+    label: "Unit tests",
   },
 ];
 
@@ -138,9 +138,9 @@ if (process.env.SIGNOFF_FULL === "1")
   timings.push({
     elapsed: await runStep("Framework compiler tests", "npm", [
       "run",
-      "test:framework",
+      "test:tools",
     ]),
-    label: "test:framework",
+    label: "Tooling & perf tests",
   });
 
 const needsBuild =

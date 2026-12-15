@@ -1,13 +1,15 @@
+import {
+  checkMicrodata,
+  vocabulary,
+} from "@everything-dies/death-by-a-thousand-cuts/microdata";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-import { checkMicrodata } from "../framework/microdata/check.ts";
 import { mockFaults } from "./fixtures/lab.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { mockSession } from "./fixtures/session.ts";
 import { choose, open as openPreferences } from "./fixtures/settings.ts";
-import { vocabulary } from "./fixtures/tour.ts";
 
 export const panel = (page: Page) =>
   page.getByRole("complementary", { name: /^(Guided tour|Tour guiado)$/ });

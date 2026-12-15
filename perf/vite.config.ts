@@ -1,3 +1,4 @@
+import { RENDER } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 // Instrument the consumer functions themselves. The Profiler child exists only in this build.
 import MagicString from "magic-string";
 import path from "node:path";
@@ -5,7 +6,6 @@ import ts from "typescript";
 import { mergeConfig } from "vite";
 import type { Plugin } from "vite";
 
-import { RENDER } from "../framework/plugin/constants.ts";
 import base from "../vite.config.ts";
 
 const components = path.resolve(import.meta.dirname, "../src/components");

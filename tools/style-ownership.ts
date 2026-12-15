@@ -1,3 +1,9 @@
+import {
+  findLayer,
+  listComponentFolders,
+  listSkins,
+} from "@everything-dies/death-by-a-thousand-cuts/folders";
+import { runtime } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import { Predicate, Schema } from "effect";
 import type { Selector, SelectorComponent } from "lightningcss";
 import { transform } from "lightningcss";
@@ -8,11 +14,6 @@ import postcss from "postcss";
 import ts from "typescript";
 import { createServer } from "vite";
 
-import {
-  findLayer,
-  listComponentFolders,
-  listSkins,
-} from "../framework/shared/folders.cjs";
 import type { Folder, Markup, Violation } from "./types.ts";
 
 export type { Folder, Markup, Violation } from "./types.ts";
@@ -308,7 +309,7 @@ export const inspect = async (root: string): Promise<Violation[]> => {
     resolve: {
       alias: {
         "@": path.resolve(root),
-        framework: path.resolve("framework/runtime/index.ts"),
+        framework: runtime,
       },
     },
     server: { hmr: false, middlewareMode: true, watch: null, ws: false },

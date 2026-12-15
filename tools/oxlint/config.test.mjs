@@ -10,8 +10,8 @@ export const check = async () => {
   const eslint = new ESLint();
 
   for (const filename of [
-    "framework/runtime/testing.ts",
-    "framework/plugin/session.test.ts",
+    "src/components/app/render.tsx",
+    "src/services/auth/auth.test.ts",
   ]) {
     const { rules } = await eslint.calculateConfigForFile(filename);
 

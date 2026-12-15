@@ -1,13 +1,9 @@
-import {
-  clearActivity,
-  registerActivityListener,
-} from "framework-typescript-plugin/runtime/activity-bus.ts";
-
 import { observe } from "@/services/lab";
 import { read } from "@/store/slices/lab/helpers/session";
 import initialize from "@/store/slices/lab/settings";
 import type { Settings } from "@/store/slices/lab/types";
 import { session } from "framework/session";
+import { clearActivity, registerActivityListener } from "framework/testing";
 
 import { createHttp } from "./index";
 import type { Wire } from "./types";

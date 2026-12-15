@@ -9,36 +9,26 @@ const bin = (name: string) =>
 
 export const GENERATORS: readonly StaticTask[] = [
   {
-    args: [
-      "framework/plugin/write-types.ts",
-      "--root",
-      "src",
-      "--runtime",
-      "framework/runtime/index.ts",
-    ],
-    command: process.execPath,
+    args: ["types", "--root", "src"],
+    command: bin("dbatc"),
     name: "types",
   },
   {
-    args: [
-      "framework/storybook/write-stories.ts",
-      "--config",
-      "framework/storybook/config/stories.ts",
-    ],
-    command: process.execPath,
+    args: ["stories", "--config", ".storybook/stories.ts"],
+    command: bin("dbatc"),
     name: "stories",
   },
 ];
 
 export const INDEPENDENT_TASKS: readonly StaticTask[] = [
   {
-    args: ["framework/plugin/check-transforms.ts"],
-    command: process.execPath,
+    args: ["check-transforms"],
+    command: bin("dbatc"),
     name: "check:transforms",
   },
   {
-    args: ["framework/typescript/check-source.ts"],
-    command: process.execPath,
+    args: ["check-source"],
+    command: bin("dbatc"),
     name: "check:source",
   },
   {
@@ -75,11 +65,6 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
     args: ["tools/check-playwright-image.ts"],
     command: process.execPath,
     name: "check:playwright-image",
-  },
-  {
-    args: ["--test", "tools/check-packages.test.ts"],
-    command: process.execPath,
-    name: "check:packages",
   },
   {
     args: ["--test", "tools/check-static.test.ts"],
@@ -126,12 +111,8 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
 
 export const GENERATED_DEPENDENT_TASKS: readonly StaticTask[] = [
   {
-    args: [
-      "framework/typescript/check.cjs",
-      "-p",
-      ".cache/framework/tsconfig.json",
-    ],
-    command: process.execPath,
+    args: ["check-types", "-p", ".cache/framework/tsconfig.json"],
+    command: bin("dbatc"),
     name: "typecheck:app",
   },
   {

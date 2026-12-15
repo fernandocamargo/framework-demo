@@ -18,5 +18,5 @@ Demo boundaries
 - Trams: `src/services/trams/helpers/feed.ts`. Check stale messages, expiry, and idle ticks.
 - Seismic: `src/services/earthquakes/helpers/feed.ts`. Check poll and retry overlap, recovery, and reconnect cancellation.
 - Async iterator bridge: `src/helpers/feed/index.ts`. Check producer teardown, queued values, and abort before the first pull.
-- Query-to-XState bridge: `framework/runtime/queries.ts`. Check the initial value, unchanged references, and observer removal when the actor stops.
-- Storybook session: `framework/storybook/session.ts`. Check completed bootstrap and delayed restore.
+- Query-to-XState bridge: [queries.ts](https://github.com/everything-dies/death-by-a-thousand-cuts/blob/v0.1.1/framework/runtime/queries.ts). Check the initial value, unchanged references, and observer removal when the actor stops.
+- Storybook session: [session.ts](https://github.com/everything-dies/death-by-a-thousand-cuts/blob/v0.1.1/framework/storybook/session.ts). Check completed bootstrap and delayed restore.
