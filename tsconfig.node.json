@@ -25,6 +25,7 @@
     "vite.config.ts",
     "oxlint.config.ts",
     "playwright.config.ts",
+    "playwright.dst.config.ts",
     "e2e",
     "framework/microdata/write-vocabulary.ts",
     "framework/plugin/**/*.ts",
