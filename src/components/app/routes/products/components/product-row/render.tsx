@@ -26,6 +26,7 @@ export default ({
 }) => (
   <li
     className={className}
+    data-interim-still=""
     itemProp="itemListElement"
     itemType="https://schema.org/Product"
     itemScope

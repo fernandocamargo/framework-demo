@@ -13,6 +13,7 @@ export default ({
 }) => (
   <tr
     className={className}
+    data-interim-still=""
     itemProp="mentions"
     itemType="https://schema.org/AggregateOffer"
     itemScope

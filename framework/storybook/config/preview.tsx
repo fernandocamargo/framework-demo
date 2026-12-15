@@ -3,11 +3,13 @@ import type { MswApi } from "msw-storybook-addon";
 import type { CSSProperties } from "react";
 
 import { queries } from "#framework/runtime/queries";
+import { RESPONSES } from "#framework/storybook/constants.ts";
 import { responseHandlers } from "#framework/storybook/network.ts";
-import { theme } from "#framework/storybook/theme.ts";
 import { titleOf } from "#framework/storybook/titles.ts";
 
-import { LOCALES, MODES, RESPONSES, ROOT_CLASS, SKINS } from "./constants.ts";
+import { theme } from "./brand.ts";
+import { LOCALES, MODES, ROOT_CLASS, SKINS } from "./constants.ts";
+import { network } from "./network.ts";
 
 import.meta.glob("/src/clients/flags/index.ts", { eager: true });
 
@@ -54,7 +56,8 @@ export const applyResponse = (context: StoryContext & { msw?: MswApi }) => {
 
   const response = responseOf(context);
 
-  if (response !== "typical") context.msw.use(...responseHandlers(response));
+  if (response !== "typical")
+    context.msw.use(...responseHandlers(response, network));
 
   if (response === activeResponse) return;
 

@@ -1,3 +1,4 @@
+import type { JsonBodyType } from "msw";
 import type { ReactNode } from "react";
 import type { RouteObject } from "react-router";
 import type { ESTree } from "vite";
@@ -18,6 +19,13 @@ export type Folder = {
 };
 
 export type FolderGroup = "Compositions" | "Pages" | "Primitives";
+
+export type NetworkOptions = {
+  emptyResponse?: (target: URL) => JsonBodyType | undefined;
+  passthroughHosts?: readonly string[];
+};
+
+export type OverviewBrand = Pick<StoriesOptionsInput, "brand" | "designSystem">;
 
 export type OverviewFolder = {
   docsId: string;
@@ -49,10 +57,11 @@ export type StoryChannel = {
 
 export type StoriesOptionsInput = typeof storiesOptionsSchema.Type;
 
-export type StoriesOptions = Required<StoriesOptionsInput> & {
-  docs: string;
-  overview: string;
-};
+export type StoriesOptions = OverviewBrand &
+  Required<Omit<StoriesOptionsInput, "brand" | "designSystem">> & {
+    docs: string;
+    overview: string;
+  };
 
 export type StoryFile = { file: string; layer: string; name: string };
 

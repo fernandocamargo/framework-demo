@@ -13,7 +13,12 @@ export default ({
   query = "",
   region,
 }) => (
-  <li className={className} itemType="https://schema.org/Order" itemScope>
+  <li
+    className={className}
+    data-interim-still=""
+    itemType="https://schema.org/Order"
+    itemScope
+  >
     <Link to={{ pathname: `/orders/${id}`, search: query }} preventScrollReset>
       <span itemProp="orderNumber">{number}</span>
     </Link>

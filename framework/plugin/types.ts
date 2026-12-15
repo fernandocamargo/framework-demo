@@ -240,7 +240,11 @@ export type Change = {
   type: "create" | "delete" | "update";
 };
 
-export type CoreOptions = { root: string; runtime: string };
+export type CoreOptions = {
+  root: string;
+  runtime: string;
+  sessionStorageKey?: string;
+};
 
 export type InterimPlanned = {
   complete: boolean;

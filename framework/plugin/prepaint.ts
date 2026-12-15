@@ -153,6 +153,7 @@ export const normalizeBase = (base: string) => {
 export const extractPrepaint = (
   root: string,
   base: string,
+  sessionStorageKey = SESSION_STORAGE_KEY,
 ): null | PrepaintConfig => {
   const rootDirectory = path.join(root, "components/root");
 
@@ -185,7 +186,7 @@ export const extractPrepaint = (
   return {
     b: normalizeBase(base),
     d: initialSkinOf(root),
-    k: `persist:${SESSION_STORAGE_KEY}`,
+    k: `persist:${sessionStorageKey}`,
     ...(mode && { m: mode }),
     s: resolved,
   };
@@ -214,23 +215,30 @@ export const captureConfig = (
 
 export const transformHtml = (
   source: string,
+  sessionStorageKey: string | undefined,
   state: { base: string; cwd: string },
   html: string,
 ) => {
   const root = path.resolve(state.cwd, source);
-  const config = extractPrepaint(root, state.base);
+  const config = extractPrepaint(root, state.base, sessionStorageKey);
 
   return config ? injectPrepaint(html, buildPrepaintScript(config)) : html;
 };
 
-export default ({ root }: { root: string }): Plugin => {
+export default ({
+  root,
+  sessionStorageKey,
+}: {
+  root: string;
+  sessionStorageKey?: string;
+}): Plugin => {
   const state = { base: "/", cwd: process.cwd() };
 
   return {
     configResolved: captureConfig.bind(undefined, state),
     name: "framework:prepaint",
     transformIndexHtml: {
-      handler: transformHtml.bind(undefined, root, state),
+      handler: transformHtml.bind(undefined, root, sessionStorageKey, state),
       order: "pre",
     },
   };

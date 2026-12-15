@@ -20,11 +20,3 @@ export const SKINS = Object.values(
 ).flat();
 
 export const ROOT_CLASS = "components/root";
-
-export const RESPONSES = [
-  "typical",
-  "slow",
-  "empty",
-  "unauthorized",
-  "error",
-] as const;

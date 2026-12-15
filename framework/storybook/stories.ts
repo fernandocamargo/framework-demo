@@ -55,7 +55,17 @@ export const {
 } = folders;
 
 export const storiesOptionsSchema = Schema.Struct({
+  brand: Schema.optional(Schema.String),
   cwd: Schema.optional(Schema.String),
+  designSystem: Schema.optional(
+    Schema.Struct({
+      name: Schema.String,
+      sourceName: Schema.String,
+      sourceUrl: Schema.String,
+      url: Schema.String,
+    }),
+  ),
+  network: Schema.optional(Schema.String),
   out: Schema.optional(Schema.String),
   root: Schema.String,
   skip: Schema.optional(Schema.Array(Schema.String)),
@@ -64,14 +74,20 @@ export const storiesOptionsSchema = Schema.Struct({
 /** `skip`: component paths with no story file, such as a page that only works inside the app's own shell. */
 
 export function resolveStoriesOptions({
+  brand,
   cwd = process.cwd(),
+  designSystem,
+  network = path.resolve(import.meta.dirname, "network.ts"),
   out = ".cache/framework/stories",
   root,
   skip = [],
 }: StoriesOptionsInput): StoriesOptions {
   return {
+    brand,
     cwd,
+    designSystem,
     docs: path.resolve(import.meta.dirname, "docs.tsx"),
+    network: path.resolve(cwd, network),
     out: path.resolve(cwd, out),
     overview: path.resolve(import.meta.dirname, "overview.tsx"),
     root: path.resolve(cwd, root),
@@ -722,7 +738,7 @@ function storyFile(
     `import { synchronize } from ${JSON.stringify(module_(target, path.resolve(import.meta.dirname, "session.ts")))}`,
     `import { ready } from ${JSON.stringify(module_(target, path.resolve(import.meta.dirname, "ready.ts")))}`,
     "import { mswLoader } from 'msw-storybook-addon/csf3'",
-    `import { start } from ${JSON.stringify(module_(target, path.resolve(import.meta.dirname, "network.ts")))}`,
+    `import { start } from ${JSON.stringify(module_(target, options.network))}`,
     ...mocks.map(importMocks.bind(undefined, target)),
     ...(!isRoot
       ? ['import { OpenFeatureProvider } from "@openfeature/react-sdk"']
@@ -958,7 +974,7 @@ export const overviewFile = (
     "",
     '<Meta title="Workshop/Overview" />',
     "",
-    `<OverviewCatalog folders={${JSON.stringify(folders)}} />`,
+    `<OverviewCatalog folders={${JSON.stringify(folders)}} {...${JSON.stringify({ brand: options.brand, designSystem: options.designSystem })}} />`,
     "",
   ].join("\n");
 

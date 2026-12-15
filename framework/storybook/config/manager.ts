@@ -1,10 +1,11 @@
 import { addons } from "storybook/manager-api";
 
 import { render } from "#framework/storybook/labels.ts";
-import { theme } from "#framework/storybook/theme.ts";
 import { migrateLegacyPath } from "#framework/storybook/titles.ts";
 
-if (typeof window !== "undefined") {
+import { theme } from "./brand.ts";
+
+if (globalThis.window) {
   const url = new URL(window.location.href);
   const current = url.searchParams.get("path");
   const migrated = current ? migrateLegacyPath(current) : undefined;

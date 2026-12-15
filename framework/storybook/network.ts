@@ -1,68 +1,35 @@
 import { delay, http, HttpResponse, passthrough } from "msw";
 import type { HttpResponseResolver } from "msw";
 
-import type { RESPONSES } from "./config/constants.ts";
+import type { RESPONSES } from "./constants.ts";
+import type { NetworkOptions } from "./types.ts";
 import { refuse } from "./unhandled.ts";
 
-export const isAssetHost = (hostname: string) =>
-  hostname === "placehold.co" || hostname === "tiles.openfreemap.org";
-
-export const blockExternal = ({ request }: { request: Request }) => {
+export const blockExternal = (
+  { passthroughHosts = [] }: NetworkOptions,
+  { request }: { request: Request },
+) => {
   const target = new URL(request.url);
 
   if (target.origin === globalThis.location?.origin) return;
 
-  return isAssetHost(target.hostname) ? passthrough() : HttpResponse.error();
+  return passthroughHosts.includes(target.hostname)
+    ? passthrough()
+    : HttpResponse.error();
 };
 
-export const emptyResponse = (target: URL) => {
-  const { hostname, pathname, searchParams } = target;
-
-  if (hostname === "countries.trevorblades.com")
-    return { data: { countries: [] } };
-
-  if (
-    hostname === "www.seismicportal.eu" &&
-    pathname === "/fdsnws/event/1/query"
-  )
-    return searchParams.has("eventid")
-      ? { properties: { origins: { features: [] } } }
-      : { features: [] };
-
-  if (hostname === "api.frankfurter.dev")
-    return pathname === "/v2/rates" ? [] : { rates: {} };
-
-  if (hostname !== "dummyjson.com") return;
-
-  if (pathname === "/products/categories") return [];
-
-  if (
-    searchParams.get("select") === "reviews" &&
-    pathname.startsWith("/products/")
-  )
-    return { reviews: [] };
-
-  if (
-    pathname === "/products" ||
-    pathname === "/products/search" ||
-    pathname.startsWith("/products/category/")
-  )
-    return { products: [], total: 0 };
-
-  if (pathname === "/carts") return { carts: [], total: 0 };
-
-  if (pathname === "/users") return { total: 0, users: [] };
-};
+export const emptyList = () => [];
 
 export const respond = async (
   mode: (typeof RESPONSES)[number],
+  { emptyResponse = emptyList, passthroughHosts = [] }: NetworkOptions,
   { request }: Parameters<HttpResponseResolver>[0],
 ) => {
   const target = new URL(request.url);
 
   if (
     target.origin === globalThis.location?.origin ||
-    isAssetHost(target.hostname)
+    passthroughHosts.includes(target.hostname)
   )
     return;
 
@@ -92,12 +59,20 @@ export const respond = async (
   }
 };
 
-export const responseHandlers = (mode: (typeof RESPONSES)[number]) =>
-  mode === "typical" ? [] : [http.all("*", respond.bind(undefined, mode))];
+export const responseHandlers = (
+  mode: (typeof RESPONSES)[number],
+  options: NetworkOptions = {},
+) =>
+  mode === "typical"
+    ? []
+    : [http.all("*", respond.bind(undefined, mode, options))];
 
-export const start = async () => {
+export const start = async (options: NetworkOptions = {}) => {
   const { setupWorker } = await import("msw/browser");
-  const worker = setupWorker(http.all("*", blockExternal));
+
+  const worker = setupWorker(
+    http.all("*", blockExternal.bind(undefined, options)),
+  );
 
   await worker.start({
     onUnhandledFrame: refuse,
