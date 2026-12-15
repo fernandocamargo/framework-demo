@@ -222,7 +222,7 @@ export default { add: "Add one to stock" };
 ```ts
 import { inventory, setStock } from "./index";
 
-export default () => [
+export const writes = () => [
   { operation: setStock, reads: [{ operation: inventory }] },
 ];
 ```
@@ -425,7 +425,7 @@ export const signIn =
 import type schema from "../forms/sign-in/schema";
 import type { Messages } from "../types";
 
-export default (
+export const enter = (
   signIn: (values: typeof schema.Type, messages: Messages) => Promise<void>,
   messages: Messages,
   { password, username }: typeof schema.Type,
@@ -435,7 +435,7 @@ export default (
 #### `form/components/sign-in/handlers.ts`
 
 ```ts
-import enter from "./helpers/enter";
+import { enter } from "./helpers/enter";
 
 export const submit = ({
   async: { signIn },
@@ -579,7 +579,7 @@ components/help/
 import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 
-import load from "./helpers/panel";
+import { load } from "./helpers/panel";
 
 export const Panel = lazy(load);
 
@@ -598,7 +598,7 @@ export default ({ i18n: { loading, open }, search: { help } }) => (
 #### `deferred/components/help/helpers/panel.ts`
 
 ```ts
-export default () => import("../components/panel");
+export const load = () => import("../components/panel");
 ```
 
 #### `deferred/components/help/components/panel/render.tsx`
