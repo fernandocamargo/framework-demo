@@ -29,21 +29,6 @@
     "rootDirs": [".", "./.framework-types"],
     "paths": {
       "#environment": ["./.framework-types/environment.d.ts"],
-      "framework": [
-        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/index.d.ts"
-      ],
-      "framework/flags": [
-        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/flags.d.ts"
-      ],
-      "framework/session": [
-        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/session.d.ts"
-      ],
-      "framework/testing": [
-        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/testing.d.ts"
-      ],
-      "framework/ui": [
-        "./node_modules/@everything-dies/death-by-a-thousand-cuts/src/ui.d.ts"
-      ],
       "@/*": ["./src/*", "./.framework-types/src/*"]
     },
     "plugins": [
@@ -62,6 +47,8 @@
     ".framework-types/src",
     // The environment's declaration, written by the plugin from the .env files.
     ".framework-types/environment.d.ts",
+    // Ambient module aliases for `framework` and `framework/*`, written by `dbatc types`.
+    ".framework-types/modules.d.ts",
     // The framework's Environment and Session, filled in from those declarations.
     ".framework-types/framework.d.ts"
   ]

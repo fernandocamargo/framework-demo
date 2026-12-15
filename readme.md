@@ -42,7 +42,7 @@
 
 ## Design system, skins, i18n, and shell UX
 
-- **Three skins × Light and Dark modes:** Switch live between `default`, `saas`, and `atelier` skins — each with Light and Dark palettes, OKLCH route-tinted paper stocks, distinct layout densities, and lazy-loaded folder-scoped CSS with zero unused skin styles in the bundle.
+- **Four skins × Light and Dark modes:** Switch live between `default`, `saas`, `atelier`, and render-swappable `monolith` skins — each with Light and Dark palettes, OKLCH route-tinted paper stocks, distinct layout densities, and lazy-loaded folder-scoped CSS with zero unused skin styles in the bundle.
 - **Internationalization (`en` and `pt-BR`):** Every user-facing string is compiled through FormatJS ICU messages with checked argument signatures and live locale switching in shell settings.
 - **Shell workflows & accessibility:** Command Palette (<kbd>⌘</kbd>+<kbd>K</kbd>) with searchable routes and actions, keyboard shortcut directory, guided interactive product Tour, React Aria accessible controls and modal sheets, View Transitions and non-shifting interim placeholders, session/role switcher, runtime feature-flag toggles, and Schema.org `30.1` microdata validated on rendered HTML.
 - **Storybook Workshop & Figma Design System:** [Storybook](https://fernandocamargo.github.io/framework-demo/storybook/) auto-generates 160 folder stories (+ 2 check stories) from component `mocks.ts` files — organized under **Primitives → Compositions → Pages** (adapted from [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds)), synchronized with the [Stockroom Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr), with live Skin, Locale, and Response toolbar switchers, axe-core accessibility audits, and 3-browser computed-style parity against production.
@@ -62,7 +62,7 @@ Open the **Network lab** panel inside the running app ([`components/lab/`](src/c
 
 ## Built on `@everything-dies/death-by-a-thousand-cuts`
 
-Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.2.1`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
+Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.3.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
 
 - **[How the build wires a folder & folder contract](https://github.com/everything-dies/death-by-a-thousand-cuts#how-the-build-wires-a-folder)** — compiler wiring, layer filenames, exports, and `dbatc` CLI
 - **[Testing philosophy: E2E-first, DST, and local signoff](https://github.com/everything-dies/death-by-a-thousand-cuts#testing-philosophy-e2e-first-deterministic-simulation-testing-dst-and-local-signoff)** — implemented here in [`e2e/dst/`](e2e/dst) and [`tools/signoff.ts`](tools/signoff.ts)

@@ -44,6 +44,8 @@ export default defineConfig({
         "src/clients/**/index.ts",
         "src/components/**/{acl,activity,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state,telemetry}.{ts,tsx}",
         "src/components/**/{acl,activity,async,error,failure,handlers,i18n,placeholder,props,render,shortcuts,state,telemetry}/index.{ts,tsx}",
+        "src/components/**/render/skins/*.{ts,tsx}",
+        "src/components/**/render/skins/*/index.{ts,tsx}",
         "src/services/**/index.ts",
         "src/store/slices/**/{index,reducers}.ts",
         "src/store/slices/**/reducers/index.ts",
@@ -61,6 +63,8 @@ export default defineConfig({
       files: [
         "src/components/**/{error,placeholder,render}.tsx",
         "src/components/**/{error,placeholder,render}/index.tsx",
+        "src/components/**/render/skins/*.tsx",
+        "src/components/**/render/skins/*/index.tsx",
       ],
       rules: { "react/display-name": "off" },
     },
