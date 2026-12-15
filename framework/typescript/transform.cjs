@@ -55,13 +55,32 @@ const LAYERS = new Set([
 
 /**
  * @param {typeof import('typescript')} ts
- * @param {{ root: string, runtime?: string }} options `root`: the framework's root folder, absolute.
+ * @param {{ cache?: boolean, root: string, runtime?: string }} options `root`: the framework's root folder, absolute.
  */
-function createTransformer(ts, { root, runtime = "framework" }) {
+function createTransformer(ts, { cache = false, root, runtime = "framework" }) {
   const types = `import(${JSON.stringify(runtime)})`;
 
   const moduleType = (file) =>
     `typeof import(${JSON.stringify(folders.posix(folders.stripExtension(file)))})`;
+
+  let cachedClients;
+  let cachedServices;
+  let cachedFlags;
+  const cachedTrees = new Map();
+
+  const readClients = () =>
+    cache ? (cachedClients ??= listClients(root)) : listClients(root);
+
+  const readServices = () =>
+    cache ? (cachedServices ??= listServices(root)) : listServices(root);
+
+  const readFlags = () => {
+    if (!cache) return flags.locate(root);
+
+    if (cachedFlags === undefined) cachedFlags = flags.locate(root) ?? null;
+
+    return cachedFlags;
+  };
 
   /** What the framework calls in this file, or null when it calls nothing. */
   function kind(fileName) {
@@ -148,6 +167,10 @@ function createTransformer(ts, { root, runtime = "framework" }) {
   }
 
   function trees(fileName) {
+    const dir = path.dirname(fileName);
+
+    if (cache && cachedTrees.has(dir)) return cachedTrees.get(dir);
+
     // `[name, module]` and `[path, module]` entries; the runtime's types build the trees from
     // them, so hovers show the clients and operations, not this text.
     const entry = (name, file) =>
@@ -155,12 +178,10 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
     const union = (entries) => (entries.length ? entries.join(" | ") : "never");
 
-    const clients = listClients(root).map(
-      describeClient.bind(undefined, entry),
-    );
+    const clients = readClients().map(describeClient.bind(undefined, entry));
 
     const services = folders
-      .visibleServices(listServices(root), fileName)
+      .visibleServices(readServices(), fileName)
       .map(describeService.bind(undefined, entry));
 
     const value = {
@@ -169,6 +190,8 @@ function createTransformer(ts, { root, runtime = "framework" }) {
     };
 
     value.signature = String(hash(value.clients + value.services));
+
+    if (cache) cachedTrees.set(dir, value);
 
     return value;
   }
@@ -230,7 +253,7 @@ function createTransformer(ts, { root, runtime = "framework" }) {
 
   function annotation(found, text, fileName) {
     const type = annotateLayer(found, text, fileName);
-    const definitions = flags.locate(root);
+    const definitions = readFlags();
 
     return definitions &&
       [

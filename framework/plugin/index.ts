@@ -137,6 +137,7 @@ import type {
   Child,
   Classification,
   ComponentInputs,
+  FrameworkPluginMode,
   HandlerMode,
   HandlerTracking,
   HotContext,
@@ -3738,13 +3739,23 @@ export const resolveRuntimeSubpath = (runtime: string, source: string) => {
   return entry ? path.join(path.dirname(runtime), entry) : null;
 };
 
-export default function framework(userOptions: UserOptions) {
+export function createFrameworkPlugin(
+  userOptions: UserOptions,
+  { skipChecks = false, staticScan = false }: FrameworkPluginMode = {},
+) {
   const options = resolveOptions(userOptions);
   const isInside = (file: string) => file.startsWith(options.root + path.sep);
 
   const target = resolveTarget.bind(undefined, options);
 
   let isBuild = false;
+  let cachedServices: ReturnType<typeof listServices> | undefined;
+
+  const servicesOf = () =>
+    isBuild || staticScan
+      ? (cachedServices ??= listServices(options.root))
+      : listServices(options.root);
+
   /** The sources each component folder's files read, as last written into its module. */
   const readsSeen = new Map<string, string>();
   /** Each running dev server's file-event stream, interrupted when that server closes. */
@@ -3752,7 +3763,11 @@ export default function framework(userOptions: UserOptions) {
 
   return {
     buildStart() {
-      for (const { index } of listServices(options.root)) {
+      cachedServices = undefined;
+
+      if (skipChecks) return;
+
+      for (const { index } of servicesOf()) {
         const source = ts.createSourceFile(
           index,
           readFileSync(index, "utf8"),
@@ -3968,7 +3983,7 @@ export default function framework(userOptions: UserOptions) {
 
       // A service file gains, where it is, its hook.
       if (!query && findServiceRoot(options.root, file)) {
-        const services = listServices(options.root);
+        const services = servicesOf();
         const service = services.find(isServiceFile.bind(undefined, file));
 
         const source = ts.createSourceFile(
@@ -4003,7 +4018,7 @@ export default function framework(userOptions: UserOptions) {
             code,
             file,
             options.runtime,
-            listServices(options.root),
+            servicesOf(),
             options.root,
           );
 
@@ -4013,7 +4028,7 @@ export default function framework(userOptions: UserOptions) {
             file,
             componentPath(options.root, layerOwner),
             options.runtime,
-            listServices(options.root),
+            servicesOf(),
           );
 
         if (!query && features.telemetry.file === file)
@@ -4022,7 +4037,7 @@ export default function framework(userOptions: UserOptions) {
             file,
             componentPath(options.root, layerOwner),
             options.runtime,
-            listServices(options.root),
+            servicesOf(),
           );
 
         if (!query && features.failure.file === file)
@@ -4031,7 +4046,7 @@ export default function framework(userOptions: UserOptions) {
             file,
             componentPath(options.root, layerOwner),
             options.runtime,
-            listServices(options.root),
+            servicesOf(),
           );
 
         if (features.handlers.file === file) {
@@ -4052,7 +4067,7 @@ export default function framework(userOptions: UserOptions) {
         }
 
         if (!query && features.async.file === file) {
-          const services = listServices(options.root);
+          const services = servicesOf();
 
           if (features.async.callable) {
             for (const selection of selectMocks(code, file, services))
@@ -4097,7 +4112,7 @@ export default function framework(userOptions: UserOptions) {
             file,
             root: options.root,
             runtime: options.runtime,
-            services: listServices(options.root),
+            services: servicesOf(),
           });
         }
 
@@ -4250,6 +4265,10 @@ export default function framework(userOptions: UserOptions) {
         : null;
     },
   } satisfies Plugin;
+}
+
+export default function framework(userOptions: UserOptions) {
+  return createFrameworkPlugin(userOptions);
 }
 
 export {

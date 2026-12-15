@@ -16,6 +16,19 @@ const posix = (file) => file.split(path.sep).join("/");
 
 const isDirectory = (file) => existsSync(file) && statSync(file).isDirectory();
 
+/** @param {import("node:fs").Dirent} left @param {import("node:fs").Dirent} right */
+const compareEntry = (left, right) =>
+  left.name < right.name ? -1 : left.name > right.name ? 1 : 0;
+
+/** @param {string} dir */
+const readEntries = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).sort(compareEntry);
+
+/** @param {string} dir @param {import("node:fs").Dirent} entry */
+const isEntryDirectory = (dir, entry) =>
+  entry.isDirectory() ||
+  (entry.isSymbolicLink() && isDirectory(path.join(dir, entry.name)));
+
 const isCode = (entry) =>
   CODE.test(entry) && !TEST.test(entry) && !entry.endsWith(".d.ts");
 
@@ -26,16 +39,16 @@ const stripExtension = (file) => file.replace(CODE, "");
 function findLayer(dir, name) {
   if (!isDirectory(dir)) return null;
 
-  for (const entry of readdirSync(dir).sort()) {
-    const file = path.join(dir, entry);
+  for (const entry of readEntries(dir)) {
+    const file = path.join(dir, entry.name);
 
-    if (entry === name && isDirectory(file)) {
+    if (entry.name === name && isEntryDirectory(dir, entry)) {
       const index = readdirSync(file).find(isIndex);
 
       if (index) return path.join(file, index);
     }
 
-    if (isCode(entry) && stripExtension(entry) === name) return file;
+    if (isCode(entry.name) && stripExtension(entry.name) === name) return file;
   }
 
   return null;
@@ -86,11 +99,12 @@ function listComponentFolders(root) {
 
   /** @param {string} dir */
   const visit = (dir) => {
-    for (const entry of readdirSync(dir).sort()) {
-      const child = path.join(dir, entry);
+    for (const entry of readEntries(dir)) {
+      if (entry.name.startsWith(".") || entry.name === "forms") continue;
 
-      if (!isDirectory(child) || entry.startsWith(".") || entry === "forms")
-        continue;
+      if (!isEntryDirectory(dir, entry)) continue;
+
+      const child = path.join(dir, entry.name);
 
       if (isComponentFolder(root, child)) folders.push(child);
       visit(child);
@@ -321,11 +335,14 @@ const visitServices = (services, directory, segments) => {
 
   if (index) services.push({ index, segments });
 
-  for (const entry of readdirSync(directory).sort()) {
-    const child = path.join(directory, entry);
+  for (const entry of readEntries(directory)) {
+    if (entry.name.startsWith(".") || !isEntryDirectory(directory, entry))
+      continue;
 
-    if (isDirectory(child) && !entry.startsWith("."))
-      visitServices(services, child, [...segments, entry]);
+    visitServices(services, path.join(directory, entry.name), [
+      ...segments,
+      entry.name,
+    ]);
   }
 };
 
@@ -1275,12 +1292,17 @@ function messagesOf(root, file, code = readFileSync(file, "utf8")) {
   return { issues, leaves, literals };
 }
 
+/** @type {{ parse: ((message: string) => unknown) | undefined }} */
+const icuParser = { parse: undefined };
+
 function parseMessage(message) {
   // An ES module, which Node loads with `require` from 20.19 on. Required from this file's own
   // path: Vite bundles its config, this file with it, and a bare `require` there resolves wrongly.
-  const { parse } = createRequire(__filename)(
-    "@formatjs/icu-messageformat-parser",
-  );
+  const parse =
+    icuParser.parse ??
+    (icuParser.parse = createRequire(__filename)(
+      "@formatjs/icu-messageformat-parser",
+    ).parse);
 
   return parse(message);
 }
@@ -1481,12 +1503,17 @@ const isStyleFolder = (dir) =>
 function directoriesBelow(dir) {
   if (!isDirectory(dir)) return [];
 
-  return readdirSync(dir)
-    .sort()
-    .filter(isVisible)
-    .map(joinDirectory.bind(undefined, dir))
-    .filter(isDirectory)
-    .flatMap(expandDirectory);
+  /** @type {string[]} */
+  const found = [];
+
+  for (const entry of readEntries(dir)) {
+    if (entry.name.startsWith(".") || !isEntryDirectory(dir, entry)) continue;
+
+    const child = path.join(dir, entry.name);
+    found.push(child, ...directoriesBelow(child));
+  }
+
+  return found;
 }
 
 /**
@@ -1497,10 +1524,19 @@ function directoriesBelow(dir) {
 function codeFilesBelow(dir) {
   if (!isDirectory(dir)) return [];
 
-  return readdirSync(dir)
-    .sort()
-    .filter(isVisible)
-    .flatMap(expandCode.bind(undefined, dir));
+  /** @type {string[]} */
+  const found = [];
+
+  for (const entry of readEntries(dir)) {
+    if (entry.name.startsWith(".")) continue;
+
+    const child = path.join(dir, entry.name);
+
+    if (isEntryDirectory(dir, entry)) found.push(...codeFilesBelow(child));
+    else if (isCode(entry.name)) found.push(child);
+  }
+
+  return found;
 }
 
 /**
@@ -1511,11 +1547,16 @@ function codeFilesBelow(dir) {
 function codeFilesIn(dir) {
   if (!isDirectory(dir)) return [];
 
-  return readdirSync(dir)
-    .sort()
-    .filter(isVisibleCode)
-    .map(joinDirectory.bind(undefined, dir))
-    .filter(isRegularFile);
+  /** @type {string[]} */
+  const found = [];
+
+  for (const entry of readEntries(dir)) {
+    if (entry.name.startsWith(".") || !isCode(entry.name)) continue;
+
+    if (!isEntryDirectory(dir, entry)) found.push(path.join(dir, entry.name));
+  }
+
+  return found;
 }
 
 /** The client folders: the folders directly in `clients`. @param {string} root */
@@ -1769,6 +1810,7 @@ const createProgram = (typescript, root, files, injected = true) => {
   const { createTransformer } = require("#framework/typescript/transform.cjs");
 
   const transformer = createTransformer(typescript, {
+    cache: true,
     root,
     runtime: path.join(__dirname, "../runtime/index.ts"),
   });
@@ -1801,11 +1843,11 @@ const inspectTypes = (
 
 /**
  * One compiler program owns the source files and types for the whole convention check.
- * @param {string} root @param {string[]} files
+ * @param {string} root @param {string[]} files @param {import("typescript").Program} [existing]
  * @returns {{ file: string; message: string }[]}
  */
-const inspectFiles = (root, files) => {
-  const program = createProgram(typescriptFor(root), root, files);
+const inspectFiles = (root, files, existing) => {
+  const program = existing ?? createProgram(typescriptFor(root), root, files);
 
   return files.flatMap(checkFile.bind(undefined, root, program));
 };
@@ -2163,7 +2205,7 @@ const CHECKED_LAYERS = ["components", "services", "clients", "store/slices"];
  */
 const readFiles = (root, layer) => codeFilesBelow(path.join(root, layer));
 
-function problems(root) {
+function problems(root, program) {
   return [
     ...checkNames(root),
     ...directoriesBelow(path.join(root, "components"))
@@ -2178,6 +2220,7 @@ function problems(root) {
     ...inspectFiles(
       root,
       CHECKED_LAYERS.flatMap(readFiles.bind(undefined, root)),
+      program,
     ),
   ];
 }
@@ -2236,6 +2279,7 @@ module.exports = {
   codeFilesIn,
   collect,
   collidesForm,
+  compareEntry,
   componentPath,
   componentProblems,
   conflictsWithExport,
@@ -2281,6 +2325,7 @@ module.exports = {
   holdsClients,
   i18nProblems,
   icuNames,
+  icuParser,
   importsOperation,
   includeAll,
   injectionProblems,
@@ -2298,6 +2343,7 @@ module.exports = {
   isDefaultAssignment,
   isDefaultOptions,
   isDirectory,
+  isEntryDirectory,
   isFormDirectory,
   isFormFolder,
   isFunctionLayer,
@@ -2358,6 +2404,7 @@ module.exports = {
   readClientFolder,
   readDeclaration,
   readEffect,
+  readEntries,
   readFiles,
   readKey,
   readOption,

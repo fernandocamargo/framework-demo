@@ -65,21 +65,18 @@ function main() {
   const root = path.resolve(path.dirname(configPath), entry.root ?? ".");
 
   const transformer = createTransformer(ts, {
+    cache: true,
     root,
     runtime: entry.runtime ?? "framework",
   });
 
-  // Convention mistakes first, each naming its file and rule.
-  const mistakes = folders.problems(root);
-
-  for (const problem of mistakes)
-    console.error(
-      `${path.relative(process.cwd(), path.join(root, problem.file))}: ${problem.message}`,
-    );
-
   // Each layer file as TypeScript sees it, and its original, to report errors where they are.
   const originals = new Map();
-  const host = ts.createCompilerHost(parsed.options, true);
+
+  const host = parsed.options.incremental
+    ? ts.createIncrementalCompilerHost(parsed.options)
+    : ts.createCompilerHost(parsed.options, true);
+
   const getSourceFile = host.getSourceFile.bind(host);
 
   host.getSourceFile = readSource.bind(
@@ -87,14 +84,34 @@ function main() {
     getSourceFile,
     transformer,
     originals,
+    host.createHash?.bind(host),
   );
 
-  const program = ts.createProgram({
-    host,
-    options: parsed.options,
-    projectReferences: parsed.projectReferences,
-    rootNames: parsed.fileNames,
-  });
+  const builder = parsed.options.incremental
+    ? ts.createIncrementalProgram({
+        host,
+        options: parsed.options,
+        projectReferences: parsed.projectReferences,
+        rootNames: parsed.fileNames,
+      })
+    : undefined;
+
+  const program = builder
+    ? builder.getProgram()
+    : ts.createProgram({
+        host,
+        options: parsed.options,
+        projectReferences: parsed.projectReferences,
+        rootNames: parsed.fileNames,
+      });
+
+  // Convention mistakes first, reusing this program instead of building a second one.
+  const mistakes = folders.problems(root, program);
+
+  for (const problem of mistakes)
+    console.error(
+      `${path.relative(process.cwd(), path.join(root, problem.file))}: ${problem.message}`,
+    );
 
   const original = (diagnostic) => {
     const found = diagnostic.file && originals.get(diagnostic.file.fileName);
@@ -132,10 +149,17 @@ function main() {
     )
     .flatMap(convert.bind(undefined, originals, program));
 
-  const diagnostics = [
-    ...conventions,
-    ...ts.getPreEmitDiagnostics(program).map(original),
-  ];
+  const preEmit = builder
+    ? [
+        ...builder.getConfigFileParsingDiagnostics(),
+        ...builder.getOptionsDiagnostics(),
+        ...builder.getSyntacticDiagnostics(),
+        ...builder.getGlobalDiagnostics(),
+        ...builder.getSemanticDiagnostics(),
+      ]
+    : ts.getPreEmitDiagnostics(program);
+
+  const diagnostics = [...conventions, ...preEmit.map(original)];
 
   if (diagnostics.length) fail(diagnostics);
 
@@ -206,6 +230,7 @@ function main() {
   }
 
   if (errors || mistakes.length) process.exitCode = 1;
+  else builder?.emit();
 }
 
 module.exports = main;
@@ -254,6 +279,7 @@ function readSource(
   getSourceFile,
   transformer,
   originals,
+  createHash,
   fileName,
   languageVersion,
   onError,
@@ -272,7 +298,16 @@ function readSource(
   if (!insertions.length) return source;
   originals.set(fileName, { mapping: createMapping(insertions), source });
 
-  return ts.createSourceFile(fileName, text, languageVersion, true);
+  const transformed = ts.createSourceFile(
+    fileName,
+    text,
+    languageVersion,
+    true,
+  );
+
+  if (createHash) transformed.version = createHash(text);
+
+  return transformed;
 }
 
 function isAuthored(root, file) {
