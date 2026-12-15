@@ -4,7 +4,13 @@ import {
   useQueryErrorResetBoundary,
   useSuspenseQuery,
 } from "@tanstack/react-query";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { Script } from "node:vm";
 import {
   createElement,
@@ -18,7 +24,13 @@ import {
 import type { ComponentType, PropsWithChildren } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import type { FallbackProps } from "react-error-boundary";
-import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
+import {
+  createMemoryRouter,
+  Outlet,
+  RouterProvider,
+  useLocation,
+} from "react-router";
+import type { LoaderFunctionArgs, RouterState } from "react-router";
 import ts from "typescript";
 
 import { provide } from "#framework/plugin/providers.ts";
@@ -30,7 +42,10 @@ import { Catch } from "#framework/runtime/boundary.tsx";
 import { Clients } from "#framework/runtime/clients";
 import { markFailure, PART, partOf } from "#framework/runtime/errors";
 import { Failure } from "#framework/runtime/failure";
-import { provide as provideLoader } from "#framework/runtime/loader";
+import {
+  provide as provideLoader,
+  read as readLoader,
+} from "#framework/runtime/loader";
 import { queries } from "#framework/runtime/queries";
 import {
   matchRoute,
@@ -343,4 +358,160 @@ export async function verifyOfflineRouteError() {
 test(
   "when both a split route and its error layer fail to fetch, the framework fallback stays inside the parent and recovers",
   verifyOfflineRouteError,
+);
+
+export const routeRequest = vi.fn<() => Promise<string>>();
+
+export const prepareRouteQuery = (search: string) => ({
+  queryFn: routeRequest,
+  queryKey: ["route-retry-recovery", search],
+  retry: false,
+  staleTime: Infinity,
+});
+
+export const ShowRoute = () => {
+  const { search } = useLocation();
+  const { data } = useSuspenseQuery(prepareRouteQuery(search));
+
+  return createElement("p", { "data-testid": "route-value" }, data);
+};
+
+export const FailRoute = () => createElement(Failure, useFailure());
+
+export const hideFallback = () => null;
+
+export const loadRoute = ({ request: { signal, url } }: LoaderFunctionArgs) =>
+  readLoader(prepareRouteQuery(new URL(url).search), signal);
+
+export const finishNavigation = (resolve: () => void, state: RouterState) => {
+  if (state.revalidation === "idle" && state.navigation.state === "idle")
+    resolve();
+};
+
+export const retryRoute = async (
+  scenario: string,
+  router: ReturnType<typeof createMemoryRouter>,
+  completed: Promise<void>,
+) => {
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+  if (scenario === "depart") await router.navigate("/other");
+  await completed;
+};
+
+export const verifyRouteRecovered = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(routeRequest).toHaveBeenCalledTimes(3);
+  expect(
+    queries.getQueryState(prepareRouteQuery("?q=lamp").queryKey)?.status,
+  ).toBe("success");
+  expect(screen.getByTestId("route-value").textContent).toBe("Lamp A");
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(router.state.location).toMatchObject({
+    hash: "#catalogue",
+    pathname: "/items",
+    search: "?q=lamp",
+    state: { origin: "retry" },
+  });
+  expect(router.state.historyAction).toBe("REPLACE");
+  expect(router.state.preventScrollReset).toBe(true);
+};
+
+export const verifyRouteRefused = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(routeRequest).toHaveBeenCalledTimes(3);
+  expect(screen.getByRole("alert")).toBeDefined();
+  expect(router.state.historyAction).toBe("PUSH");
+};
+
+export const verifyRouteDeparted = (
+  router: ReturnType<typeof createMemoryRouter>,
+) => {
+  expect(screen.getByText("Other page")).toBeDefined();
+  expect(router.state.location.pathname).toBe("/other");
+  expect(router.state.historyAction).toBe("PUSH");
+};
+
+export async function verifyUseFailureRetry(
+  scenario: string,
+  verify: typeof verifyRouteRecovered,
+) {
+  clean();
+  routeRequest.mockReset().mockResolvedValue("Lamp A");
+  const completed = Promise.withResolvers<void>();
+  const pending = Promise.withResolvers<string>();
+
+  const router = createMemoryRouter(
+    [
+      {
+        children: [
+          {
+            element: createElement(ShowRoute),
+            errorElement: createElement(FailRoute),
+            HydrateFallback: hideFallback,
+            loader: loadRoute,
+            path: "items",
+          },
+          { element: createElement("p", null, "Other page"), path: "other" },
+        ],
+        element: createElement(Outlet),
+      },
+    ],
+    { initialEntries: ["/items"] },
+  );
+
+  const shown = render(
+    createElement(
+      QueryClientProvider,
+      { client: queries },
+      createElement(RouterProvider, { router }),
+    ),
+  );
+
+  try {
+    await screen.findByTestId("route-value");
+    routeRequest.mockRejectedValue(new Error("The server answered 500."));
+    await act(
+      router.navigate.bind(router, "/items?q=lamp#catalogue", {
+        state: { origin: "retry" },
+      }),
+    );
+    await screen.findByRole("button", { name: "Try again" });
+
+    if (scenario === "recover") routeRequest.mockResolvedValue("Lamp A");
+
+    if (scenario === "depart") routeRequest.mockReturnValue(pending.promise);
+
+    const stop = router.subscribe(
+      finishNavigation.bind(undefined, completed.resolve),
+    );
+
+    try {
+      await act(
+        retryRoute.bind(undefined, scenario, router, completed.promise),
+      );
+      verify(router);
+
+      return router.state.navigation.state;
+    } finally {
+      stop();
+    }
+  } finally {
+    pending.resolve("Lamp A");
+    shown.unmount();
+    router.dispose();
+  }
+}
+
+test.each([
+  ["recover", verifyRouteRecovered],
+  ["refuse", verifyRouteRefused],
+  ["depart", verifyRouteDeparted],
+] as const)(
+  "useFailure retry preserves location and history semantics on %s",
+  async (scenario, verify) => {
+    expect(await verifyUseFailureRetry(scenario, verify)).toBe("idle");
+  },
 );

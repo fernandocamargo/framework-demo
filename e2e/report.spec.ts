@@ -272,6 +272,77 @@ test("Kraken trades update independently of the exchange-rate table", async ({
   ).toBe(true);
 });
 
+test("live trade eviction keeps surviving rows pinned to their DOM nodes", async ({
+  page,
+}) => {
+  const trade = (id: number) => ({
+    ord_type: "market",
+    price: 90_000 + id,
+    qty: 0.015,
+    side: "buy",
+    symbol: "BTC/USD",
+    timestamp: `2026-11-23T10:00:0${id % 10}Z`,
+    trade_id: id,
+  });
+
+  let sendBatch: ((ids: number[]) => void) | undefined;
+
+  await page.routeWebSocket(KRAKEN_SOCKET, (socket) => {
+    socket.onMessage(() => {
+      socket.send(
+        JSON.stringify({
+          channel: "trade",
+          data: [1, 2, 3, 4, 5, 6, 7, 8].map(trade),
+          type: "snapshot",
+        }),
+      );
+    });
+    sendBatch = (ids: number[]) => {
+      socket.send(
+        JSON.stringify({
+          channel: "trade",
+          data: ids.map(trade),
+          type: "update",
+        }),
+      );
+    };
+  });
+
+  await page.clock.install();
+  await page.goto("/report");
+  const holdings = page.getByRole("table", { name: "Latest BTC/USD trades" });
+  const bodyRows = holdings.locator("tbody tr");
+
+  await page.clock.fastForward(TRADE_BATCH_MS + 500);
+  await expect(bodyRows).toHaveCount(8);
+
+  const readIds = () =>
+    bodyRows.evaluateAll((nodes) =>
+      nodes.map((node) => node.querySelector("data")?.getAttribute("value")),
+    );
+
+  const initialIds = await readIds();
+  const initialHandles = await bodyRows.elementHandles();
+
+  sendBatch?.([9]);
+  await page.clock.fastForward(TRADE_BATCH_MS + 500);
+  await expect.poll(readIds).toContain("90009");
+
+  const nextIds = await readIds();
+  const nextHandles = await bodyRows.elementHandles();
+
+  expect(nextHandles).toHaveLength(8);
+
+  for (let index = 0; index < 8; index++) {
+    const sameNode = await nextHandles[index]?.evaluate(
+      (node, previous) => node === previous,
+      initialHandles[index],
+    );
+
+    expect(sameNode).toBe(nextIds[index] === initialIds[index]);
+  }
+});
+
 test.describe("document reset", () => {
   test.use({ javaScriptEnabled: false });
 

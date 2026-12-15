@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import type { Page, Request } from "@playwright/test";
 import { firstValueFrom, Subject } from "rxjs";
 
+import { pressPrimary } from "./fixtures/keyboard.ts";
 import { mockEditor } from "./fixtures/product-editor.ts";
 import { enter } from "./fixtures/session.ts";
 
@@ -44,14 +45,27 @@ export const checkEditing = async ({ page }: { page: Page }) => {
   await editor
     .getByRole("spinbutton", { exact: true, name: "Price" })
     .fill("44.50");
+  const updates: Request[] = [];
+  page.on("request", (req) => {
+    if (isUpdate(req)) updates.push(req);
+  });
+
+  const save = editor.getByRole("button", {
+    exact: true,
+    name: "Save product",
+  });
+
   const request = page.waitForRequest(isUpdate);
-  await editor
-    .getByRole("button", { exact: true, name: "Save product" })
-    .click();
+  await save.focus();
+  await page.keyboard.press("Enter");
   expect((await request).postDataJSON()).toMatchObject({
     price: 44.5,
     title: "Lamp revised",
   });
+  await expect(save).toHaveAttribute("data-pending", "true");
+  await expect(save).toBeFocused();
+  await page.keyboard.press("Enter");
+  expect(updates).toHaveLength(1);
   // The pending request proves that the write updates the row before its answer arrives.
   await expect(
     page
@@ -200,6 +214,12 @@ export const checkReadOnly = async ({ page }: { page: Page }) => {
   await expect(editor.getByRole("note")).toContainText(
     "You do not have permission",
   );
+  const updates: Request[] = [];
+  page.on("request", (req) => {
+    if (isUpdate(req)) updates.push(req);
+  });
+  await pressPrimary(page, "s");
+  expect(updates).toHaveLength(0);
   await page.goto("/products/new");
   await expect(
     page
@@ -449,6 +469,34 @@ export const problems = [
     value: "1.5",
   },
 ] as const;
+
+test("Mod+S saves an edited product from the keyboard", async ({ page }) => {
+  await page.goto("/products?q=lamp");
+  await enter(page);
+  await rows(page)
+    .filter({ hasText: "Lamp A" })
+    .getByRole("link", { exact: true, name: "Edit" })
+    .click();
+
+  const editor = page.getByRole("dialog", {
+    exact: true,
+    name: "Edit product",
+  });
+
+  await editor
+    .getByRole("textbox", { exact: true, name: "Title" })
+    .fill("Lamp via shortcut");
+  await page.evaluate("window.__framework.idle()");
+  const request = page.waitForRequest(isUpdate);
+  await pressPrimary(page, "s");
+  expect((await request).postDataJSON()).toMatchObject({
+    title: "Lamp via shortcut",
+  });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(
+    rows(page).filter({ hasText: "Lamp via shortcut" }),
+  ).toBeVisible();
+});
 
 for (const problem of problems)
   test(`${problem.name}: ${problem.message}`, async ({ page }) => {

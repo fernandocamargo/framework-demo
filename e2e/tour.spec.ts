@@ -146,6 +146,8 @@ export async function verifyKeys({ page }: { page: Page }) {
   await expect(panel(page)).toHaveCount(0);
   await page.keyboard.press("t");
   await expect(panel(page)).toBeVisible();
+  await page.keyboard.press("t");
+  await expect(panel(page)).toBeVisible();
   await page.keyboard.press(",");
   await expect(
     panel(page).getByRole("heading", { name: "The address holds the filters" }),
@@ -169,8 +171,23 @@ export async function verifyKeys({ page }: { page: Page }) {
   ).toBeVisible();
   await panel(page).getByRole("button", { name: "Close the tour" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(panel(page)).toHaveCount(0);
   await page.getByRole("searchbox", { name: "Search products" }).fill("t");
   await expect(panel(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await expect(panel(page)).toBeVisible();
+}
+
+export async function verifyFaultResetOnStart({ page }: { page: Page }) {
+  await open(page, "/orders");
+  await lab(page).click();
+  await page.getByRole("radio", { name: /^500$/ }).click();
+  await page.getByRole("button", { name: "Close the network lab" }).click();
+  await expect(lab(page).locator("data")).toHaveText("1");
+  await page.getByRole("button", { name: "Take the tour" }).click();
+  await expect(panel(page)).toBeVisible();
+  await expect(lab(page).locator("data")).toHaveCount(0);
+  await expect(rows(page)).toHaveCount(12);
 }
 
 export async function verifyRestoration({ page }: { page: Page }) {
@@ -248,4 +265,9 @@ test(
 test(
   "a refused demo sign-in reports its reason and permits leaving",
   verifySignInFailure,
+);
+
+test(
+  "starting the tour clears active lab faults before loading the catalogue",
+  verifyFaultResetOnStart,
 );
