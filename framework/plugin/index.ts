@@ -1989,9 +1989,11 @@ function boundaryAst(
   );
 
   if (outer && canInterim) {
+    const interimFallback = Boolean(placeholder && read && !interim);
+
     const mocked = call(
       identifier("createElement"),
-      identifier(RENDER),
+      identifier(interimFallback ? "Placeholder" : RENDER),
       identifier("props"),
     );
 
@@ -2043,7 +2045,7 @@ function boundaryAst(
                     ),
               ]
             : []),
-          ...(read && !interim
+          ...(read && !interim && !placeholder
             ? [
                 factory.createThrowStatement(
                   call(
@@ -2216,10 +2218,10 @@ function boundaryAst(
     ]),
   );
 
-  const withErrorFallback = (fallback: ts.CallExpression) =>
-    placeholder || interim || reads || lazy
+  const withErrorFallback = (fallback: ts.CallExpression, hasPending = true) =>
+    hasPending && (placeholder || interim || reads || lazy)
       ? withPlaceholder(fallback)
-      : lazyError
+      : lazyError || placeholder || interim || reads || lazy
         ? call(
             identifier("createElement"),
             identifier("Suspense"),
@@ -2228,7 +2230,11 @@ function boundaryAst(
           )
         : fallback;
 
-  const withError = (content: ts.CallExpression, fallback = errorFallback) =>
+  const withError = (
+    content: ts.CallExpression,
+    fallback = errorFallback,
+    hasPending = true,
+  ) =>
     error
       ? call(
           identifier("createElement"),
@@ -2238,7 +2244,7 @@ function boundaryAst(
             assignment("onReset", identifier("reset")),
             assignment(
               "fallbackRender",
-              arrow(withErrorFallback(fallback), [
+              arrow(withErrorFallback(fallback, hasPending), [
                 factory.createParameterDeclaration(
                   undefined,
                   undefined,
@@ -2423,6 +2429,7 @@ function boundaryAst(
                           object([assignment("value", identifier("REFUSED"))]),
                           errorFallback,
                         ),
+                        false,
                       ),
                     )
                   : withError(
@@ -2447,6 +2454,7 @@ function boundaryAst(
                         object([assignment("value", identifier("REFUSED"))]),
                         errorFallback,
                       ),
+                      false,
                     ),
               ),
             ],

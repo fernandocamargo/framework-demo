@@ -46,9 +46,6 @@ export default () => css`
     background: var(--overlay);
     backdrop-filter: var(--scrim-filter);
     transition: opacity var(--door-in) var(--ease-arrive);
-    @starting-style {
-      opacity: 0;
-    }
     place-items: start center;
     padding-block-start: clamp(16px, 16dvh, 160px);
   }
@@ -65,11 +62,6 @@ export default () => css`
       clip-path var(--sheet-in) var(--ease-arrive),
       translate var(--sheet-in) var(--ease-arrive),
       opacity var(--sheet-in) var(--ease-arrive);
-    @starting-style {
-      clip-path: inset(0 0 12% 0);
-      translate: 0 10px;
-      opacity: 0;
-    }
   }
   @media (width < 48rem) {
     &.react-aria-ModalOverlay {

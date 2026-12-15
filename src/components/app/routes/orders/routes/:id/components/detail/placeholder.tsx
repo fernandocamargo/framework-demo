@@ -1,6 +1,6 @@
 import { Button, Heading } from "react-aria-components";
 
-export default ({ className, i18n: { close, loading } }) => (
+export default ({ className, i18n: { close, loading, total } }) => (
   <article className={className} aria-busy="true">
     <header>
       <Heading slot="title">{loading}</Heading>
@@ -10,8 +10,8 @@ export default ({ className, i18n: { close, loading } }) => (
       </Button>
     </header>
     <div aria-hidden="true" data-slot="delivery" inert>
-      <span>Street address and city</span>
-      <span>Country</span>
+      <span data-placeholder-bar="" />
+      <span data-placeholder-bar="" />
     </div>
     <ol aria-hidden="true" inert>
       <li />
@@ -19,8 +19,8 @@ export default ({ className, i18n: { close, loading } }) => (
       <li />
     </ol>
     <p aria-hidden="true" data-slot="total" inert>
-      <span>Total</span>
-      <span>$000.00</span>
+      <span data-interim-static="">{total}</span>
+      <span data-placeholder-bar="" />
     </p>
   </article>
 );

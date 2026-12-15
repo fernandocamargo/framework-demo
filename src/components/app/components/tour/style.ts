@@ -6,6 +6,9 @@ export default () => css`
     inset: auto auto calc(var(--footer) + 8px) 1rem;
     z-index: 210;
     display: grid;
+    block-size: min(20rem, calc(100dvh - var(--header) - var(--footer) - 16px));
+    min-block-size: min(18.5rem, 60dvh);
+    padding: var(--space-4);
     inline-size: min(24rem, calc(100vw - 2rem));
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);

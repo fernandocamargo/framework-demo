@@ -153,15 +153,20 @@ export const Hint = ({ hotkey }: Required<Pick<Props, "hotkey">>) => {
 };
 
 export const WAIT_HEADER_STYLE: CSSProperties = Object.freeze({
+  alignItems: "center",
   borderBlockEnd: "1px solid var(--line, var(--border-strong, currentColor))",
+  display: "flex",
+  gap: "12px",
+  justifyContent: "space-between",
   padding: "14px 16px",
 });
 
-export const WAIT_LABEL_STYLE: CSSProperties = Object.freeze({
-  color: "var(--dim, var(--muted, inherit))",
-  display: "block",
-  fontSize: "var(--type-caption, 12px)",
-  fontWeight: 600,
+export const WAIT_STATUS_STYLE: CSSProperties = Object.freeze({
+  blockSize: "1px",
+  clipPath: "inset(50%)",
+  inlineSize: "1px",
+  overflow: "hidden",
+  position: "absolute",
 });
 
 export const Wait = ({
@@ -182,7 +187,11 @@ export const Wait = ({
     <div className={`${className} react-aria-ModalOverlay`} data-loading="">
       <div aria-busy="true" className="react-aria-Modal">
         <header style={WAIT_HEADER_STYLE}>
-          <output style={WAIT_LABEL_STYLE}>{label}…</output>
+          <strong>{label}</strong>
+          <output style={WAIT_STATUS_STYLE}>{label}…</output>
+          <button aria-label="Close" onClick={onClose} type="button">
+            ×
+          </button>
         </header>
         <ul aria-hidden="true">
           <li />

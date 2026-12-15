@@ -37,6 +37,21 @@ export default () => css`
     line-height: 1;
     letter-spacing: -0.04em;
   }
+  &[aria-busy="true"]
+    > :is([data-slot="delivery"], [data-slot="total"])
+    > [data-placeholder-bar] {
+    display: block;
+    inline-size: 40%;
+    block-size: 1lh;
+    background: linear-gradient(
+      90deg,
+      var(--placeholder),
+      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
+      var(--placeholder)
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: framework-interim-breathe 2.2s linear infinite;
+  }
   &[aria-busy="true"] > [data-slot="delivery"] {
     display: grid;
     justify-items: start;
@@ -66,6 +81,12 @@ export default () => css`
     }
   }
   @media (width < 48rem) {
+    &[aria-busy="true"] > :is([data-slot="delivery"], [data-slot="total"]) {
+      padding-inline: 16px;
+    }
+    &[aria-busy="true"] > [data-slot="total"] > span:last-child {
+      font-size: 26px;
+    }
     [itemprop="orderDelivery"],
     > [itemprop="acceptedOffer"] {
       padding-inline: 16px;
