@@ -30,7 +30,7 @@ export default {
       forbiddenHook:
         "{{name}} needs the owner's approval: reach state through React, a maintained library or the framework.",
     },
-    schema: [],
+    schema: [{ items: { type: "string" }, type: "array" }],
     type: "problem",
   },
 };
@@ -86,6 +86,13 @@ export function inspectVariable(namespaces, checkPattern, node) {
 }
 
 export function reportHook(context, node, name) {
+  if (
+    context.options[0]?.includes(
+      node.local?.type === "Identifier" ? `${name}:${node.local.name}` : name,
+    )
+  )
+    return;
+
   if (FORBIDDEN_HOOKS.has(name))
     context.report({ data: { name }, messageId: "forbiddenHook", node });
 }

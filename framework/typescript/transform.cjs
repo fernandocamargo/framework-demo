@@ -713,6 +713,14 @@ function createTransformer(ts, { cache = false, root, runtime = "framework" }) {
         ? [...received.get(name)].join(" | ")
         : `${types}.StateEvent`;
 
+      if (name === "guard") {
+        annotate(
+          fn,
+          `${types}.NavigationGuardInput<${types}.StateContext<${self}>, ${prepared}>`,
+        );
+        continue;
+      }
+
       annotate(
         fn,
         name === "context"
@@ -1074,7 +1082,9 @@ function createTransformer(ts, { cache = false, root, runtime = "framework" }) {
       true,
     );
 
-    const exported = exportsOf.readDefault(ts, source);
+    const exported =
+      exportsOf.readNamed(ts, source, "writes") ??
+      exportsOf.readDefault(ts, source);
 
     if (!exported) return [];
     const body = unwrapExpression(exported.body);

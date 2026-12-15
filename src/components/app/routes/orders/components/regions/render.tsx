@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-import load from "./helpers/map";
+import { load } from "./helpers/map";
 import { create } from "./helpers/tiles";
 
 export const LiveMap = lazy(load);

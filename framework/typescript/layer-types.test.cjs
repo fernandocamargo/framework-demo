@@ -751,7 +751,7 @@ const verifyWriteTypes = (context) => {
     path.join(service, "writes.ts"),
     [
       'import { list, rename } from "./index";',
-      "export default () => [{ operation: rename, reads: [{ operation: list, update: (items, id, title) => items.map((item) => (item.id === id ? { ...item, title } : item)) }] }];",
+      "export const writes = () => [{ operation: rename, reads: [{ operation: list, update: (items, id, title) => items.map((item) => (item.id === id ? { ...item, title } : item)) }] }];",
     ].join("\n") + "\n",
   );
 
@@ -771,7 +771,7 @@ const verifyWriteTypes = (context) => {
     [
       'import { list, rename } from "./index";',
       "const wrong = (items: { id: number; title: string }[], id: string) => items.filter((item) => String(item.id) !== id);",
-      "export default () => [{ operation: rename, reads: [{ operation: list, update: wrong }] }];",
+      "export const writes = () => [{ operation: rename, reads: [{ operation: list, update: wrong }] }];",
     ].join("\n") + "\n",
   );
 
@@ -785,7 +785,7 @@ const verifyWriteTypes = (context) => {
     [
       'import { list, rename } from "./index";',
       "const wrongReturn = (_items: { id: number; title: string }[], id: number) => id;",
-      "export default () => [{ operation: rename, reads: [{ operation: list, update: wrongReturn }] }];",
+      "export const writes = () => [{ operation: rename, reads: [{ operation: list, update: wrongReturn }] }];",
     ].join("\n") + "\n",
   );
 

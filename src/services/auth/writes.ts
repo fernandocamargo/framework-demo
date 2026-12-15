@@ -1,6 +1,6 @@
 import { profile, revoke, signIn, signOut } from "./index";
 
-export default () => [
+export const writes = () => [
   {
     operation: signIn,
     reads: [{ operation: profile }],

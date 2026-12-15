@@ -26,5 +26,5 @@ export const createFallback = (close: string, loading: string) =>
     ),
   );
 
-export default () =>
+export const load = () =>
   import("@/components/app/routes/products/routes/:id/components/detail");

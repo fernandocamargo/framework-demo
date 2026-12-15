@@ -37,6 +37,24 @@ await test("an effect or ref hook in produced code fails the check, as in the so
   assert.deepEqual(findings.map(readRule), ["framework/no-forbidden-hooks"]);
 });
 
+await test("only the generated router can import the clients ref hook alias", async () => {
+  const code = 'import { useRef as useFrameworkRef } from "react";';
+
+  const findings = await lint(process.cwd(), [
+    { code, name: "src/components/root/render.tsx" },
+    { code, name: "src/components/probe/render.tsx" },
+    {
+      code: 'import { useRef } from "react";',
+      name: "src/components/root/render.tsx",
+    },
+  ]);
+
+  assert.deepEqual(findings.map(readRule), [
+    "framework/no-forbidden-hooks",
+    "framework/no-forbidden-hooks",
+  ]);
+});
+
 await test("a marker in a function React does not see as a hook fails the check once replaced", async (context) => {
   const root = rootOf(context);
   const file = path.join(root, "components/probe/helpers.ts");

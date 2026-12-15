@@ -13,9 +13,9 @@ export type { Dependencies } from "./types.ts";
 
 export const Clients = createContext<Dependencies>({});
 
-export const provide = (clients: Dependencies) => {
+export const provide = (clientsRef: { current: Dependencies }) => {
   const context = new RouterContextProvider();
-  context.set(Clients, clients);
+  context.set(Clients, clientsRef.current);
 
   return context;
 };

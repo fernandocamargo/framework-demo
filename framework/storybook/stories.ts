@@ -1158,6 +1158,7 @@ export const readIndex = ({ index }: { index: string }) => index;
 
 /** Storybook shares the app's origin on Pages; its session must use a separate storage area. */
 export const configure = (options: StoriesOptions) => ({
+  define: { "import.meta.env.VITE_STORYBOOK_SESSION": "true" },
   optimizeDeps: {
     entries: [
       posix(path.join(options.out, "**/*.stories.tsx")),

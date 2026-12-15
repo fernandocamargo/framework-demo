@@ -1,3 +1,6 @@
+import type { UseFormReturn } from "react-hook-form";
+import type { NavigateFunction } from "react-router";
+
 import type { Changes, Detailed } from "@/services/products/types";
 
 export type Read = Partial<Detailed>;
@@ -5,7 +8,7 @@ export type Read = Partial<Detailed>;
 export type Props = { intent?: EventTarget };
 
 export type Events = {
-  close: object;
+  close: { navigation?: boolean };
   discard: object;
   keepEditing: object;
   keepMine: { changes: Changes };
@@ -14,6 +17,15 @@ export type Events = {
   takeTheirs: { product: Read };
 };
 
-export type Context = { baseline?: Read; changed: boolean; error: string };
+export type Context = {
+  baseline?: Read;
+  changed: boolean;
+  error: string;
+  navigation?: boolean;
+};
 
 export type Values = Record<keyof Changes, string>;
+
+export type DraftControl = Pick<UseFormReturn<Values>, "getValues">;
+
+export type Destination = { navigate: NavigateFunction; query: string };

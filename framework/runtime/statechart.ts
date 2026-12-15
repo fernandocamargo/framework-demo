@@ -35,10 +35,11 @@ import type { QueryObserverOptions } from "@tanstack/query-core";
 import { QueryObserver } from "@tanstack/query-core";
 import { shallowEqual, useActorRef, useSelector } from "@xstate/react";
 import { Predicate } from "effect";
-import { useContext, useState, useSyncExternalStore } from "react";
+import { useContext, useId, useState, useSyncExternalStore } from "react";
 import { useErrorBoundary } from "react-error-boundary";
 import { UNSAFE_DataRouterContext } from "react-router";
 import type {
+  ActorRefFrom,
   Snapshot as ActorSnapshot,
   AnyActorLogic,
   AnyActorRef,
@@ -79,6 +80,7 @@ import type {
   Input,
   Invocation,
   StatechartLatest as Latest,
+  NavigationGuardInput,
   StatechartOperation as Operation,
   QueryEvent,
   SnapshotRouter as Router,
@@ -570,6 +572,7 @@ export function useStatechart<
   const route = useContext(UNSAFE_DataRouterContext);
   const router = unwrapRouter(route?.router);
   const { showBoundary } = useErrorBoundary();
+  const blockerKey = useId();
 
   const [built] = useState(
     (build<Context, Props, Services, View, Evaluated>).bind(
@@ -592,6 +595,19 @@ export function useStatechart<
     },
     observer,
   );
+
+  const [subscribeBlocker] = useState(
+    (prepareBlocker<Context, Props>).bind(
+      undefined,
+      router,
+      blockerKey,
+      actor,
+      chart.guard,
+      built.latest,
+    ),
+  );
+
+  useSyncExternalStore(subscribeBlocker, ignore, ignore);
 
   const failure = actor.getSnapshot();
 
@@ -635,6 +651,76 @@ export function useStatechart<
   // actor's error before it selects.
   return present(context, actor, flags, events);
 }
+
+export const prepareBlocker = <Context, Props>(
+  router: Router | undefined,
+  key: string,
+  actor: ActorRefFrom<AnyStateMachine>,
+  guard: Chart<Context, Props, unknown>["guard"],
+  latest: { props: Props },
+) =>
+  router && guard
+    ? (blockNavigation<Context, Props>).bind(
+        undefined,
+        router,
+        key,
+        actor,
+        guard,
+        latest,
+      )
+    : noBlocker;
+
+export const noBlocker = () => ignore;
+
+export const blockNavigation = <Context, Props>(
+  router: Router,
+  key: string,
+  actor: ActorRefFrom<AnyStateMachine>,
+  guard: (input: NavigationGuardInput<Context, Props>) => boolean,
+  latest: { props: Props },
+) => {
+  const blocks = () =>
+    guard({ props: latest.props, snapshot: actor.getSnapshot() });
+
+  let confirming: Snapshot | undefined;
+
+  const beforeUnload = (event: BeforeUnloadEvent) => {
+    if (blocks()) event.preventDefault();
+  };
+
+  const onRoute: Parameters<Router["subscribe"]>[0] = ({ blockers }) => {
+    if (blockers.get(key)?.state !== "blocked" || confirming) return;
+
+    actor.send({ navigation: true, type: "close" });
+    confirming = actor.getSnapshot();
+  };
+
+  const onSnapshot = (snapshot: Snapshot) => {
+    if (!confirming || snapshot.matches(confirming.value)) return;
+
+    confirming = undefined;
+    const blocker = router.state.blockers.get(key);
+
+    if (blocker?.state !== "blocked") return;
+
+    if (blocks()) blocker.reset();
+    else blocker.proceed();
+  };
+
+  router.getBlocker(key, blocks);
+
+  const stop = router.subscribe(onRoute);
+  const subscription = actor.subscribe(onSnapshot);
+
+  window.addEventListener("beforeunload", beforeUnload);
+
+  return () => {
+    subscription.unsubscribe();
+    stop();
+    router.deleteBlocker(key);
+    window.removeEventListener("beforeunload", beforeUnload);
+  };
+};
 
 export const capture = (actor: AnyActorRef, router?: Router) =>
   sanitize(

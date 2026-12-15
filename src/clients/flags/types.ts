@@ -15,3 +15,7 @@ export type Way = Pick<
 export type Context = ReturnType<typeof describe>;
 
 export type Values = FlagValues<typeof definitions>;
+
+export type Transport = { channel?: BroadcastChannel; window?: Window };
+
+export type Overrides = Partial<Record<Name, string>>;

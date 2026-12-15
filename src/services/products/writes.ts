@@ -11,7 +11,7 @@ import {
   update,
 } from "./index";
 
-export default () => [
+export const writes = () => [
   {
     operation: setStock,
     reads: [

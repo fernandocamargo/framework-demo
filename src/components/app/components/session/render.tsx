@@ -2,7 +2,7 @@ import { lazy } from "react";
 
 import { PopoverBody } from "framework/ui";
 
-import load from "./helpers/panel";
+import { load } from "./helpers/panel";
 
 export const Panel = lazy(load);
 

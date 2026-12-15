@@ -1,1 +1,1 @@
-export default (message: string) => message;
+export const empty = (message: string) => message;

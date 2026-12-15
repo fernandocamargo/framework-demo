@@ -689,12 +689,15 @@ export const verifyWrites = (context: TestContext) => {
     "services/products/index.ts":
       "export const search = () => async () => []; export const get = () => async () => ({}); export const setStock = () => async () => ({});",
     "services/products/writes.ts":
-      'import { search, setStock as change } from "./index"; export default () => [{ operation: change, reads: [{ operation: search, update: replace }] }];',
+      'import { search, setStock as change } from "./index"; export const writes = () => [{ operation: change, reads: [{ operation: search, update: replace }] }];',
   });
 
   const file = path.join(root, "services/products/index.ts");
   const service = { index: file, segments: ["products"] };
-  assert.deepEqual(readWrites(file), [{ index: 0, operation: "setStock" }]);
+  assert.deepEqual(readWrites(file), {
+    name: "writes",
+    writes: [{ index: 0, operation: "setStock" }],
+  });
 
   const { code } = enhanceService({
     code: readFileSync(file, "utf8"),
@@ -704,6 +707,7 @@ export const verifyWrites = (context: TestContext) => {
     services: [service],
   });
 
+  assert.match(code, /import \{ writes as frameworkWrites \}/);
   assert.match(
     code,
     /useFrameworkWrite\(frameworkMade\["setStock"\], frameworkWrites\(\)\[0\], frameworkLocations, frameworkInline, frameworkFolder, "services\/products\.setStock"\)/,

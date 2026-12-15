@@ -1,7 +1,7 @@
 import { match } from "@/components/app/components/session/helpers/accounts";
 import { DEMOS } from "@/components/app/constants";
 
-import enter from "./helpers/enter";
+import { enter } from "./helpers/enter";
 import { isElement } from "./helpers/prevent";
 
 export const signIn =

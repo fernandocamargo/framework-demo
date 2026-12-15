@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 
-import load, { createFallback } from "./helpers/detail";
+import { createFallback, load } from "./helpers/detail";
 
 export const Detail = lazy(load);
 

@@ -1,7 +1,7 @@
 import { createFormControl } from "react-hook-form";
 
 import type { Props } from "@/components/app/routes/products/routes/:id/routes/edit/components/category/types";
-import defaults from "@/components/app/routes/products/routes/:id/routes/edit/helpers/defaults";
+import { defaults } from "@/components/app/routes/products/routes/:id/routes/edit/helpers/defaults";
 import type { Values } from "@/components/app/routes/products/routes/:id/routes/edit/types";
 import type { Changes } from "@/services/products/types";
 

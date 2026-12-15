@@ -814,6 +814,11 @@ export type States<Context, Props, Evaluated = Record<never, never>> = {
   readonly [name: string]: StateConfig<Context, Props, Evaluated>;
 };
 
+export type NavigationGuardInput<Context, Props> = {
+  props: Props;
+  snapshot: Pick<Snapshot, "hasTag" | "matches"> & { context: Context };
+};
+
 /** What the enhanced `state.ts` hands the hook. */
 export type Chart<
   Context,
@@ -827,6 +832,9 @@ export type Chart<
   description?: string;
   eventNames?: Flags;
   flags?: Evaluated;
+  guard?: (
+    input: NavigationGuardInput<NoInfer<Context>, NoInfer<Props>>,
+  ) => boolean;
   id: string;
   invoke?: AnyInvokeConfig;
   /** Whether the flow is saved for the tab and restored when the component comes back. */

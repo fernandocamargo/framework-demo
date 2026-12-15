@@ -386,7 +386,7 @@ export const declare = (
   ];
 
   return [
-    'import { use as useFrameworkContext, useState as useFrameworkState, useSyncExternalStore as useFrameworkStore } from "react";',
+    'import { use as useFrameworkContext, useRef as useFrameworkRef, useState as useFrameworkState, useSyncExternalStore as useFrameworkStore } from "react";',
     `import { Clients as FrameworkRouterClients } from ${JSON.stringify(path.join(runtime, "clients.ts"))};`,
     `import { provide as provideFrameworkContext } from ${JSON.stringify(path.join(runtime, "loader.ts"))};`,
     `import { subscribe as subscribeFrameworkActivity, ignore as ignoreFrameworkActivity } from ${JSON.stringify(path.join(runtime, "activity-hook.ts"))};`,
@@ -423,8 +423,8 @@ export const declare = (
       .join(", ")}] }];`,
     `  return ${preloadable.length ? "frameworkLoadedRoutes.size ? routes.map(resolveFrameworkRoute) : routes" : "routes"};`,
     "}",
-    "function createFrameworkRouter(props, createRouter, clients) {",
-    "  return createRouter(createFrameworkRoutes(props), { getContext: provideFrameworkContext.bind(undefined, clients) });",
+    "function createFrameworkRouter(props, createRouter, clientsRef) {",
+    "  return createRouter(createFrameworkRoutes(props), { getContext: provideFrameworkContext.bind(undefined, clientsRef) });",
     "}",
     "function createFrameworkBrowser(routes, options) {",
     // Vite's own base, not the app's decoded environment, which has no BASE_URL: the router fell back
@@ -436,7 +436,9 @@ export const declare = (
     "}",
     "function FrameworkRouterContent({ createRouter, root: props }) {",
     "  const clients = useFrameworkContext(FrameworkRouterClients);",
-    "  const [router] = useFrameworkState(createFrameworkRouter.bind(undefined, props, createRouter, clients));",
+    "  const clientsRef = useFrameworkRef(clients);",
+    "  clientsRef.current = clients;",
+    "  const [router] = useFrameworkState(createFrameworkRouter.bind(undefined, props, createRouter, clientsRef));",
     ...(gate
       ? [
           "  const [view] = useFrameworkState(gateFrameworkRouter.bind(undefined, router, frameworkSearchRoutes));",

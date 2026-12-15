@@ -16,7 +16,7 @@ import {
   update,
 } from "./index";
 import type { Detailed, Page } from "./types";
-import writes from "./writes";
+import { writes } from "./writes";
 
 export function checkWrites() {
   expect(writes()).toEqual([

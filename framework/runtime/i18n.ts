@@ -5,7 +5,7 @@
 
 import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { parse } from "@formatjs/icu-messageformat-parser";
-import type { Action } from "@reduxjs/toolkit";
+import type { Action, Dispatch, ListenerEffectAPI } from "@reduxjs/toolkit";
 import { keepPreviousData } from "@tanstack/query-core";
 import { queryOptions } from "@tanstack/react-query";
 import { use } from "react";
@@ -262,8 +262,22 @@ export const preloadMessages = (spec: MessagesSpec) => {
 
 export const localeEvents = new globalThis.EventTarget();
 
-export const dispatchLocaleChange = () => {
+export const dispatchLocaleChange = async (
+  _action: Action,
+  api: Pick<
+    ListenerEffectAPI<FlatSession, Dispatch>,
+    "delay" | "getOriginalState" | "getState"
+  >,
+) => {
+  const previous = readLocale(api.getOriginalState());
+  const locale = readLocale(api.getState());
   localeEvents.dispatchEvent(new globalThis.Event("change"));
+
+  if (previous && locale && locale !== previous) {
+    // Let the client providers commit the new locale before observers refetch.
+    await api.delay(0);
+    void queries.invalidateQueries({ queryKey: ["framework", "read"] });
+  }
 };
 
 listener.startListening({
