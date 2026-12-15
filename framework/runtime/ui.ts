@@ -21,6 +21,8 @@ export const DialogScope = lazy(load);
 
 export { default as ShortcutScope } from "./shortcut-scope";
 
+export { TelemetryAnchor } from "./telemetry-scope";
+
 export { default as ToastOutlet } from "./toasts";
 
 export { ViewTransition } from "./transition";

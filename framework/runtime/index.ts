@@ -64,9 +64,11 @@ export {
 } from "./telemetry-bus";
 
 export {
+  TelemetryAnchor,
   TelemetryScope,
   useTelemetryHistory,
   useTelemetryListener,
+  useTelemetryRef,
   useTelemetryTarget,
 } from "./telemetry-scope";
 

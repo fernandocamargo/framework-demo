@@ -10,6 +10,7 @@ import { UNSAFE_PortalProvider as PortalProvider } from "react-aria/PortalProvid
 
 import { belongs, describe } from "./command-bindings";
 import { OPTIONS } from "./shortcuts";
+import { useTelemetryRef } from "./telemetry-scope";
 import type {
   Command,
   CommandCache,
@@ -77,6 +78,7 @@ export const Show = ({
     capture: true,
     stopPropagation: true,
   });
+  const telemetryRef = useTelemetryRef();
   const [cache] = useState(createCommandCache);
   const registrations = useHotkeyRegistrations();
   const scopes = useHotkeyScopesState();
@@ -94,6 +96,7 @@ export const Show = ({
       <ModalOverlay
         className={`${className} react-aria-ModalOverlay`}
         onOpenChange={onOpenChange}
+        ref={telemetryRef}
         isDismissable
         isOpen
       >
