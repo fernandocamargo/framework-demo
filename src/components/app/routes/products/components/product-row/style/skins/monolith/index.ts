@@ -86,7 +86,7 @@ export default () => css`
   }
   .actions {
     justify-content: end;
-    min-block-size: var(--control);
+    min-block-size: calc(var(--control) + var(--space-3) * 2);
     background: var(--plate);
   }
 `;

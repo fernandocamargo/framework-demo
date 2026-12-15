@@ -21,6 +21,7 @@ export const serve = async (route: Route) => {
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("../../src", import.meta.url)),
+        framework: "@everything-dies/death-by-a-thousand-cuts",
       },
     },
   });
