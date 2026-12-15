@@ -658,6 +658,30 @@ test(
   verifyBottomUpMountOrder,
 );
 
+export function verifyKeyframesHoisted() {
+  install({
+    path: "components/animated",
+    rules:
+      ".animated {\n  & { animation: fade 1s; }\n  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }\n}",
+    skin: "default",
+  });
+
+  const sheet = document.head.querySelector<HTMLStyleElement>(
+    'style[data-component="components/animated"][data-skin="default"]',
+  );
+
+  const text = sheet?.textContent ?? "";
+
+  expect(text).toMatch(
+    /@layer styles \{\n\.animated \{\n\s*& \{ animation: fade 1s; \}\n\s*\}\n@keyframes fade \{ from \{ opacity: 0; \} to \{ opacity: 1; \} \}\n\}/,
+  );
+}
+
+test(
+  "scoped styles hoist @keyframes outside the component selector into @layer styles",
+  verifyKeyframesHoisted,
+);
+
 export async function verifySingleListenerHub() {
   const listener = createListenerMiddleware<State>();
   const startListening = vi.spyOn(listener, "startListening");

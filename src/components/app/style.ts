@@ -159,10 +159,14 @@ export default () => css`
     opacity: 0;
   }
 
-  /* Scrim leads briefly, then the rigid card seats whole onto the table; exits run slower and gentler. */
+  /* Scrim leads briefly, then the rigid card seats whole onto the table; exits run slower and gentler.
+     Strip copied backdrop-filter from the transition group so Chrome does not flash a ghost blur
+     frame after the old scrim snapshot reaches opacity 0. */
   ::view-transition-group(scrim) {
     z-index: 1;
     animation: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   ::view-transition-group(sheet) {
     z-index: 2;
