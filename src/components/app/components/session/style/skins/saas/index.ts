@@ -57,6 +57,9 @@ export default () => css`
       font-size: 20px;
     }
   }
+  & > [popover] > div[aria-busy="true"] {
+    min-block-size: 19rem;
+  }
   [popover] > div[aria-busy="true"],
   [popover] > p {
     padding: var(--space-4);

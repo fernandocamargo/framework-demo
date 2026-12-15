@@ -26,12 +26,6 @@ export default () => css`
     translate 210ms var(--ease-arrive, ease-out),
     scale 210ms var(--ease-arrive, ease-out),
     box-shadow 210ms var(--ease-arrive, ease-out);
-  @starting-style {
-    opacity: 0;
-    translate: 10px 0;
-    scale: 0.985;
-    box-shadow: 0 0 0 var(--shadow-ink, transparent);
-  }
 
   > header {
     display: grid;
@@ -257,10 +251,6 @@ export default () => css`
       transition:
         opacity 180ms var(--ease-arrive, ease-out),
         translate 180ms var(--ease-arrive, ease-out);
-      @starting-style {
-        opacity: 0;
-        translate: 0 -4px;
-      }
     }
     > li:last-child {
       border-block-end: 0;

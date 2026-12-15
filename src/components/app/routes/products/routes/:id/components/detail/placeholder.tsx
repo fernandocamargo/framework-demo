@@ -22,12 +22,12 @@ export default ({ className, i18n: { close, loading } }) => (
       <div />
     </div>
     <p aria-hidden="true" data-slot="offer" inert>
-      <span>$00.00</span>
-      <span>In stock</span>
+      <span data-placeholder-bar="" />
+      <span data-placeholder-bar="" />
     </p>
     <p aria-hidden="true" data-slot="description" inert>
-      <span>Loading product description line one…</span>
-      <span>Loading product description line two…</span>
+      <span data-placeholder-bar="" />
+      <span data-placeholder-bar="" />
     </p>
     <section aria-hidden="true" inert>
       <div />

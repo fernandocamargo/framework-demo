@@ -197,6 +197,21 @@ export default () => css`
     aspect-ratio: 4 / 3;
     margin: 12px;
   }
+  &[aria-busy="true"]
+    > :is([data-slot="offer"], [data-slot="description"])
+    > [data-placeholder-bar] {
+    display: block;
+    inline-size: 40%;
+    block-size: 1lh;
+    background: linear-gradient(
+      90deg,
+      var(--placeholder),
+      color-mix(in srgb, var(--placeholder) 85%, var(--ink) 15%),
+      var(--placeholder)
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: framework-interim-breathe 2.2s linear infinite;
+  }
   &[aria-busy="true"] > [data-slot="offer"] {
     grid-area: offer;
     display: flex;
@@ -257,6 +272,17 @@ export default () => css`
       aspect-ratio: auto;
       block-size: 240px;
       padding: 12px;
+    }
+    &[aria-busy="true"] > .react-aria-Group > div {
+      block-size: 240px;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+    &[aria-busy="true"] > [data-slot="offer"] {
+      padding: 16px;
+    }
+    &[aria-busy="true"] > [data-slot="description"] {
+      padding: 14px 16px 20px;
     }
     > [itemprop="offers"] {
       padding: 16px;

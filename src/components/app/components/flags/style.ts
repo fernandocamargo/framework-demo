@@ -24,6 +24,9 @@ export default () => css`
     -webkit-backdrop-filter: blur(0);
     backdrop-filter: blur(0);
   }
+  &[data-loading] > .react-aria-Modal {
+    min-block-size: min(18rem, calc(100dvh - 2rem));
+  }
   > .react-aria-Modal {
     inline-size: min(36rem, 100%);
     max-block-size: calc(100dvh - 8rem);

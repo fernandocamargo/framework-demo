@@ -27,12 +27,6 @@ export default () => css`
       translate 190ms var(--ease-arrive, ease-out),
       scale 190ms var(--ease-arrive, ease-out),
       box-shadow 190ms var(--ease-arrive, ease-out);
-    @starting-style {
-      opacity: 0;
-      translate: 0 6px;
-      scale: 0.975;
-      box-shadow: 0 0 0 var(--shadow-ink, transparent);
-    }
   }
   &:is(aside) > header {
     display: flex;

@@ -2,7 +2,16 @@ import { Button, Heading } from "react-aria-components";
 
 import { TITLE } from "@/components/app/routes/products/constants";
 
-export default ({ className, i18n: { close, loading } }) => (
+export default ({
+  className,
+  i18n: {
+    cancel,
+    close,
+    fields: { brand, category, description, price, stock, title },
+    loading,
+    save,
+  },
+}) => (
   <section className={className} aria-busy="true">
     <header>
       <Heading id={TITLE} slot="title">
@@ -15,36 +24,36 @@ export default ({ className, i18n: { close, loading } }) => (
     </header>
     <fieldset aria-hidden="true" inert>
       <label>
-        <span>Title</span>
+        <span data-interim-static="">{title}</span>
         <input tabIndex={-1} type="text" value="" readOnly />
       </label>
       <label>
-        <span>Description</span>
+        <span data-interim-static="">{description}</span>
         <textarea tabIndex={-1} value="" readOnly />
       </label>
       <label>
-        <span>Category</span>
+        <span data-interim-static="">{category}</span>
         <select aria-label={loading} tabIndex={-1} disabled />
       </label>
       <label>
-        <span>Brand</span>
+        <span data-interim-static="">{brand}</span>
         <input tabIndex={-1} type="text" value="" readOnly />
       </label>
       <label>
-        <span>Price</span>
+        <span data-interim-static="">{price}</span>
         <input tabIndex={-1} type="text" value="" readOnly />
       </label>
       <label>
-        <span>Stock</span>
+        <span data-interim-static="">{stock}</span>
         <input tabIndex={-1} type="text" value="" readOnly />
       </label>
     </fieldset>
     <footer aria-hidden="true" inert>
       <button tabIndex={-1} type="button" disabled>
-        Cancel
+        {cancel}
       </button>
       <button tabIndex={-1} type="button" disabled>
-        Save
+        {save}
       </button>
     </footer>
   </section>

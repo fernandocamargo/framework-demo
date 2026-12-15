@@ -12,7 +12,7 @@ export default () => css`
     --border-tertiary: var(--border);
     --border-control: var(--border-strong);
     --text: #0f172a;
-    --muted: #64748b;
+    --muted: #526179;
     --subtle: #526179;
     --accent: #4f46e5;
     --accent-hover: #4338ca;
@@ -130,9 +130,9 @@ export default () => css`
     --text: #f8fafc;
     --muted: #94a3b8;
     --subtle: #a4b2c7;
-    --accent: #6366f1;
-    --accent-hover: #818cf8;
-    --accent-pressed: #a5b4fc;
+    --accent: #818cf8;
+    --accent-hover: #a5b4fc;
+    --accent-pressed: #c7d2fe;
     --accent-soft: #25264d;
     --link: #a5b4fc;
     --on-accent: #070a14;

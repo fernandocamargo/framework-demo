@@ -261,3 +261,14 @@ export const renderExecutionSection = ({
       ),
   );
 };
+
+export const renderPlaceholderRows = () =>
+  createElement(
+    "div",
+    { "aria-hidden": true, "data-placeholder-rows": "" },
+    createElement("span", { "data-placeholder-bar": "" }),
+    createElement("span", { "data-placeholder-bar": "" }),
+    createElement("span", { "data-placeholder-bar": "" }),
+    createElement("span", { "data-placeholder-bar": "" }),
+    createElement("span", { "data-placeholder-bar": "" }),
+  );

@@ -11,6 +11,7 @@ import {
   exceeds,
   renderCategories,
   renderExecutionSection,
+  renderPlaceholderRows,
   renderPreviewSection,
   renderSelections,
   renderSteps,
@@ -148,14 +149,19 @@ export default ({
                 {renderCategories(categories)}
               </select>
             </label>
-            {loadingProducts && <output>{loading}</output>}
+            {loadingProducts && (
+              <>
+                <output>{loading}</output>
+                {renderPlaceholderRows()}
+              </>
+            )}
             {error && (
               <div role="alert">
                 <p>{loadFailed({ message: error })}</p>
                 <Button onPress={retry}>{retryLabel}</Button>
               </div>
             )}
-            {renderSelections(items, selectedField)}
+            {!loadingProducts && renderSelections(items, selectedField)}
           </fieldset>
           <fieldset disabled={applying} hidden={!settingRule}>
             <label>

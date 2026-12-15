@@ -32,6 +32,7 @@ export const render = (
             fallback: createElement(
               "div",
               { "aria-busy": "true", "data-loading": "" },
+              createElement("header", null, createElement("h2", null, label)),
               createElement("p", { role: "status" }, loading),
               createElement(
                 "ul",

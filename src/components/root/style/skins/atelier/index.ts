@@ -15,9 +15,9 @@ export default () => css`
     --border-strong: rgb(20 18 16 / 28%);
     --border-tertiary: var(--border);
     --border-control: var(--border-strong);
-    --accent: #c4451c;
-    --accent-hover: #a53612;
-    --accent-pressed: #8a2b0d;
+    --accent: #a93714;
+    --accent-hover: #8f2d0f;
+    --accent-pressed: #76240a;
     --accent-soft: rgb(196 69 28 / 10%);
     --link: var(--accent);
     --on-accent: #fbf9f5;
@@ -100,6 +100,7 @@ export default () => css`
     --field: 44px;
     --header: 64px;
     --footer: 48px;
+    --lab-bottom: calc(var(--footer) + 32px + env(safe-area-inset-bottom));
     --segment: var(--control);
     --account-row: var(--control);
     --content-width: 82rem;
