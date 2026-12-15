@@ -1,0 +1,168 @@
+tools/check-state-tests.ts
+  s_1528aa92fe70cf::t_2cc0b11169faf1 1-4
+tools/signoff.ts
+  s_b6fa01bad1bec1::t_a47b6ed1e45896 133,143
+  s_1528aa92fe70cf::t_6e8bbcf338532d 7,141
+tsconfig.javascript.json
+  s_1528aa92fe70cf::t_cb85669e31511a 10
+  s_1528aa92fe70cf::t_a2bfeef7c920c4 2
+.agents/skills/effect/SKILL.md
+  s_b6fa01bad1bec1::t_e234e1d4dba467 9
+.storybook/controls.stories.tsx
+  s_1528aa92fe70cf::t_6e8bbcf338532d 2-43
+  s_b6fa01bad1bec1::t_657823065b0ae6 1
+perf/doctor.mjs
+  s_1528aa92fe70cf::t_11ef34e402f3c1 20-21
+  s_1528aa92fe70cf::t_5e8ec7abc7198a 5,55,199
+e2e/tour.spec.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1,4
+  s_1528aa92fe70cf::t_27b3a0e1fdfff6 2-3
+.storybook/parity.spec.ts
+  s_1528aa92fe70cf::t_cb85669e31511a 26
+  s_1528aa92fe70cf::t_2cc0b11169faf1 1-5,17-19
+  s_1528aa92fe70cf::t_11ef34e402f3c1 25
+  s_1528aa92fe70cf::t_6e8bbcf338532d 6-15,27-99
+  s_b6fa01bad1bec1::t_2c21add3615985 16,20-24
+perf/vite.config.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1
+eslint.config.mjs
+  s_1528aa92fe70cf::t_2cc0b11169faf1 239
+  s_1528aa92fe70cf::t_94d1b2139d3c1b 13,49,81,103,128,196,215,217,229,250,261
+.storybook/preview.tsx
+  s_b6fa01bad1bec1::t_2c21add3615985 1-5
+  s_1528aa92fe70cf::t_cb85669e31511a 44
+  s_1528aa92fe70cf::t_6e8bbcf338532d 6-43,45-156
+src/components/app/routes/observatory/components/seismic/state.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1
+perf/evidence.test.mjs
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1-5
+oxlint.config.ts
+  s_1528aa92fe70cf::t_2cc0b11169faf1 7,10-13
+  s_b6fa01bad1bec1::t_bd3f0d37085a87 16,22,27,32,73
+tsconfig.json
+  s_1528aa92fe70cf::t_2cc0b11169faf1 32-46,49-54
+  s_1528aa92fe70cf::t_1a0a5e457e3603 4,8
+.storybook/parity.config.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1-50
+vite.config.ts
+  s_1528aa92fe70cf::t_2cc0b11169faf1 187-189,191-192,205,209,216,218,235-237
+  s_1528aa92fe70cf::t_3e1102e7e37116 130-133
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1-4
+  s_62aff6c48b978e::t_fedd19d63333f7 11,116,184-186
+e2e/fixtures/microdata.ts
+  s_1528aa92fe70cf::t_2cc0b11169faf1 1-4
+.storybook/styles.test.mjs
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1
+  s_1528aa92fe70cf::t_6e8bbcf338532d 2-147
+.github/workflows/ci.yml
+  s_1528aa92fe70cf::t_6e8bbcf338532d 61,74-75,131,263,283-284
+.storybook/main.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1-6,11-14,19-24,26-75
+  s_1528aa92fe70cf::t_2cc0b11169faf1 7-10,25
+  s_1528aa92fe70cf::t_11ef34e402f3c1 15-18
+.storybook/router.stories.tsx
+  s_1528aa92fe70cf::t_6e8bbcf338532d 2-61
+  s_b6fa01bad1bec1::t_5c71dffb9b1dd6 1
+perf/scorecard.md
+  s_1528aa92fe70cf::t_2cc0b11169faf1 54
+  s_1528aa92fe70cf::t_08c2eda0c0dbfa 66
+readme.md
+  s_1528aa92fe70cf::t_c757362e0160ad 17,371,388
+  s_1528aa92fe70cf::t_2cc0b11169faf1 145,415-422,459,464
+  s_b6fa01bad1bec1::t_ad9a5cc050733a 146-147,160
+.storybook/brand.ts
+  s_b6fa01bad1bec1::t_2c21add3615985 1
+  s_1528aa92fe70cf::t_6e8bbcf338532d 2-16
+src/components/app/components/lab/components/panel/components/renders/helpers/watch.ts
+  s_b6fa01bad1bec1::t_a47b6ed1e45896 21-23
+tools/style-ownership.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1-6
+  s_1528aa92fe70cf::t_6e8bbcf338532d 312
+.storybook/stories.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1-18
+perf/doctor.test.mjs
+  s_1528aa92fe70cf::t_2cc0b11169faf1 51-58
+  s_1528aa92fe70cf::t_0cc93b3ce51c45 4,6-11,13-22,24-25,27-29,32,34-37,40,43-47,50,60,65
+public/explainer/index.html
+  s_1528aa92fe70cf::t_c757362e0160ad 1253-1254
+.agents/skills/rxjs/SKILL.md
+  s_b6fa01bad1bec1::t_e234e1d4dba467 21-22
+.storybook/constants.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1,3,5-7
+  s_1528aa92fe70cf::t_cb85669e31511a 2,4
+tools/check-route-e2e.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 5-6
+src/test-setup.ts
+  s_1528aa92fe70cf::t_a7b9f584207c59 3-5,8-17
+  s_1528aa92fe70cf::t_045a9cc2df6026 1,6
+knip.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 1
+tools/check-static.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 12-13,17-18,25-26,30-31,114-115
+.storybook/manager.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 5
+  s_b6fa01bad1bec1::t_2c21add3615985 1-4
+  s_1528aa92fe70cf::t_6e8bbcf338532d 6-23
+src/services/products/sharing.test.ts
+  s_1528aa92fe70cf::t_6e8bbcf338532d 6,49
+  s_1528aa92fe70cf::t_2cc0b11169faf1 1-5
+tools/check-initial-entry.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 1-5
+package.json
+  s_1528aa92fe70cf::t_6e8bbcf338532d 10,13-14,20-21,34,39-41,44-48
+  s_62aff6c48b978e::t_082c69d33c6eff 52,98-99,101,127
+src/components/app/routes/observatory/components/seismic/state.test.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 8
+src/helpers/http/lab.test.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 6
+.storybook/network.ts
+  s_b6fa01bad1bec1::t_2c21add3615985 1
+  s_1528aa92fe70cf::t_6e8bbcf338532d 2-47
+src/services/lab/lab.test.ts
+  s_1528aa92fe70cf::t_11ef34e402f3c1 7
+.storybook/controls.test.tsx
+  s_b6fa01bad1bec1::t_2c21add3615985 4
+  s_1528aa92fe70cf::t_6e8bbcf338532d 5-9,12-39
+  s_1528aa92fe70cf::t_28ef7ab1ca167d 10-11
+  s_1528aa92fe70cf::t_2cc0b11169faf1 1-3
+.vscode/settings.json
+  s_1528aa92fe70cf::t_79b6d9f12dbb04 27
+tools/oxlint/config.test.mjs
+  s_1528aa92fe70cf::t_21cf8c8ac7ffa1 13-14
+tools/oxlint/strictness.test.mjs
+  s_b6fa01bad1bec1::t_7e91ff727b2294 153
+tsconfig.node.json
+  s_1528aa92fe70cf::t_68a125a3bf44d6 30-32,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d6f05a0475196f0d1827b7a9142fae60357dd3b9",
+  "prompts": {},
+  "sessions": {
+    "s_1528aa92fe70cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b0e-70f5-7983-a5b1-d268801b7c7f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_62aff6c48b978e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98251dee-3927-41bb-893b-547cc0a31d39",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_b6fa01bad1bec1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b3a-80ee-7863-bbf6-42c1320677fa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
