@@ -1,0 +1,14 @@
+framework/guide.md
+  h_c82b19fdcb9818 225,428,438,582,601
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0133b57f898803e18823c22a452051eb1af136df",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
