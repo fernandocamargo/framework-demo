@@ -191,19 +191,27 @@ export default () => css`
     color-scheme: light;
     background: oklch(0.962 0.026 var(--root-hue));
   }
-  :root:has(& nav > a[aria-current="page"][href$="/report"]),
+  :root:has(& nav > a[aria-current="page"][href$="/report"]) {
+    --root-hue: 62;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/observatory"]) {
+    --root-hue: 232;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/stock"]) {
+    --root-hue: 158;
+  }
+  :root:has(& nav > a[aria-current="page"][href$="/orders"]) {
+    --root-hue: 304;
+  }
   :root:has(&[data-route="/report"]) {
     --root-hue: 62;
   }
-  :root:has(& nav > a[aria-current="page"][href$="/observatory"]),
   :root:has(&[data-route="/observatory"]) {
     --root-hue: 232;
   }
-  :root:has(& nav > a[aria-current="page"][href$="/stock"]),
   :root:has(&[data-route="/stock"]) {
     --root-hue: 158;
   }
-  :root:has(& nav > a[aria-current="page"][href$="/orders"]),
   :root:has(&[data-route="/orders"]) {
     --root-hue: 304;
   }
