@@ -20,7 +20,6 @@ export const ready = async ({
   await (window.__framework?.idle ?? whenIdle)();
   await waitFor(verify.bind(undefined, canvasElement), {
     container: canvasElement,
-    // Lazy components can start more reads after the first idle period.
-    timeout: 10_000,
+    timeout: 2000,
   });
 };
