@@ -1,14 +1,13 @@
 import { REHYDRATE } from "redux-persist";
 
-import { SESSION_STORAGE_KEY } from "#framework/runtime/constants";
 import { localeEvents } from "#framework/runtime/i18n";
 import { Clients, provide } from "#framework/runtime/loader";
 import { queries } from "#framework/runtime/queries";
-import { store } from "#framework/runtime/session";
+import { key, store } from "#framework/runtime/session";
 
 export const rehydrate = (locale: string | undefined) =>
   store.dispatch({
-    key: SESSION_STORAGE_KEY,
+    key,
     payload: { "settings/i18n/locale": locale },
     type: REHYDRATE,
   });

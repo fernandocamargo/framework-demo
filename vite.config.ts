@@ -15,6 +15,8 @@ const runtime = path.resolve(import.meta.dirname, "framework/runtime/index.ts");
 
 const INLINE_CSS_LIMIT = 4096;
 
+export const sessionStorageKey = "stockroom-session";
+
 export const matchesHref = (href: string, fileName: string) =>
   fileName.endsWith(".css") && href.endsWith(`/${fileName}`);
 
@@ -119,6 +121,12 @@ export default defineConfig({
       },
     },
   },
+  define: {
+    "import.meta.env.FRAMEWORK_SESSION_DEVTOOLS_NAME":
+      JSON.stringify("Stockroom session"),
+    "import.meta.env.FRAMEWORK_SESSION_STORAGE_KEY":
+      JSON.stringify(sessionStorageKey),
+  },
   devtools: { apply: "serve" },
   plugins: [
     {
@@ -139,7 +147,7 @@ export default defineConfig({
       name: "stockroom:inline-fonts",
     },
     // Before the framework: the environment, the session and the clients, and the markers that reach them.
-    core({ root: "src", runtime }),
+    core({ root: "src", runtime, sessionStorageKey }),
     framework({ root: "src", runtime }),
     react(),
     // React Compiler, through Babel: the documented route for @vitejs/plugin-react 6.

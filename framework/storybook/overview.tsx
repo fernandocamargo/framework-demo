@@ -7,7 +7,12 @@ import type { ChangeEvent, CSSProperties, MouseEvent } from "react";
 
 import { LOCALES, SKINS } from "./config/constants.ts";
 import { displayTitle, humanizeSegment } from "./titles.ts";
-import type { OverviewFilter, OverviewFolder, StoryChannel } from "./types.ts";
+import type {
+  OverviewBrand,
+  OverviewFilter,
+  OverviewFolder,
+  StoryChannel,
+} from "./types.ts";
 
 export const SELECT_STORY = "selectStory";
 
@@ -421,7 +426,11 @@ export const CREDIT_LINK_STYLE: CSSProperties = {
   textDecoration: "underline",
 };
 
-export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
+export function OverviewCatalog({
+  brand = "Component Workshop",
+  designSystem,
+  folders,
+}: OverviewBrand & { folders: OverviewFolder[] }) {
   const docsContext = useContext(DocsContext);
   const [filter, setFilter] = useState<OverviewFilter>("all");
   const [query, setQuery] = useState("");
@@ -476,7 +485,7 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
   return (
     <Unstyled>
       <div style={PAGE_STYLE}>
-        <p style={EYEBROW_STYLE}>Stockroom · Component Workshop</p>
+        <p style={EYEBROW_STYLE}>{brand}</p>
         <h1 style={HEADING_STYLE}>Browse every component, live</h1>
         <p style={LEAD_STYLE}>
           Every folder under <code>src/components</code> is scanned, rendered
@@ -567,26 +576,28 @@ export function OverviewCatalog({ folders }: { folders: OverviewFolder[] }) {
           </div>
         )}
 
-        <footer style={CREDIT_BAR_STYLE}>
-          <a
-            href="https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr"
-            rel="noreferrer"
-            style={CREDIT_LINK_STYLE}
-            target="_blank"
-          >
-            Stockroom Figma Design System
-          </a>{" "}
-          mirrors the Primitives → Compositions → Pages taxonomy, adapted from{" "}
-          <a
-            href="https://github.com/figma/sds"
-            rel="noreferrer"
-            style={CREDIT_LINK_STYLE}
-            target="_blank"
-          >
-            Figma Simple Design System (figma/sds)
-          </a>
-          .
-        </footer>
+        {designSystem && (
+          <footer style={CREDIT_BAR_STYLE}>
+            <a
+              href={designSystem.url}
+              rel="noreferrer"
+              style={CREDIT_LINK_STYLE}
+              target="_blank"
+            >
+              {designSystem.name}
+            </a>{" "}
+            mirrors the Primitives → Compositions → Pages taxonomy, adapted from{" "}
+            <a
+              href={designSystem.sourceUrl}
+              rel="noreferrer"
+              style={CREDIT_LINK_STYLE}
+              target="_blank"
+            >
+              {designSystem.sourceName}
+            </a>
+            .
+          </footer>
+        )}
       </div>
     </Unstyled>
   );

@@ -36,7 +36,8 @@ import type {
 } from "./types.ts";
 
 /** Where Redux Persist keeps the whole session, as the owner's store did. */
-export const key = SESSION_STORAGE_KEY;
+export const key =
+  import.meta.env.FRAMEWORK_SESSION_STORAGE_KEY ?? SESSION_STORAGE_KEY;
 
 export const ignoredActions = [
   FLUSH,
@@ -106,7 +107,7 @@ export const middleware = (getDefaultMiddleware: Defaults) =>
  * the extension shows this store by name, and where each action was dispatched from.
  */
 export const devTools = import.meta.env.DEV && {
-  name: "Stockroom session",
+  name: import.meta.env.FRAMEWORK_SESSION_DEVTOOLS_NAME ?? "Framework session",
   trace: true,
 };
 

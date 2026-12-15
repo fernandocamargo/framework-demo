@@ -53,7 +53,11 @@ export const verifyExtraction = () => {
   assert.ok(config);
   assert.equal(config.b, "/framework-demo");
   assert.equal(config.d, "default");
-  assert.equal(config.k, "persist:stockroom-session");
+  assert.equal(config.k, "persist:framework-session");
+  assert.equal(
+    extractPrepaint(root, "/", "custom-session")?.k,
+    "persist:custom-session",
+  );
   assert.equal(config.m, "light");
   assert.equal(config.s.default?.c, "light");
   assert.equal(config.s.default?.h, "92");

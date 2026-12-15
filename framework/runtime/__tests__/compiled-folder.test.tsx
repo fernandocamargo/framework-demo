@@ -57,6 +57,7 @@ import { queries } from "#framework/runtime/queries";
 import * as route from "#framework/runtime/route";
 import {
   isBootstrapped,
+  key,
   listener,
   restoreSession,
   Session,
@@ -675,7 +676,7 @@ export const readSession = (name: keyof ReturnType<typeof store.getState>) => {
 
 export const restore = (locale: string): UnknownAction =>
   store.dispatch({
-    key: "stockroom-session",
+    key,
     payload: { "settings/i18n/locale": locale },
     type: "persist/REHYDRATE",
   });
@@ -756,7 +757,7 @@ export const selectionLayers = {
 
 export const selectSkin = (skin: string): UnknownAction =>
   store.dispatch({
-    key: "stockroom-session",
+    key,
     payload: { "settings/style/skin": skin },
     type: "persist/REHYDRATE",
   });

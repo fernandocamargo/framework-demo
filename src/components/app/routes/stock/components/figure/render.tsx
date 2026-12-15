@@ -1,5 +1,5 @@
 export default ({ className, label, text, value }) => (
-  <div className={className}>
+  <div className={className} data-interim-still="">
     <dt>{label}</dt>
     <dd>
       <data value={value}>{text}</data>

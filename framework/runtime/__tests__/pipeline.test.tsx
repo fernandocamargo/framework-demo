@@ -30,6 +30,7 @@ import {
 } from "#framework/runtime/queries";
 import { loadRouteError, useFailure } from "#framework/runtime/route";
 import {
+  key,
   listener,
   reportStorageError,
   store,
@@ -732,7 +733,7 @@ export async function verifySessionPipeline() {
     reportStorageError(new Error("Storage quota exceeded"));
     store.dispatch({
       err: new Error("Corrupt storage"),
-      key: "stockroom-session",
+      key,
       type: REHYDRATE,
     });
     await waitFor(() => expect(receive).toHaveBeenCalledTimes(3));

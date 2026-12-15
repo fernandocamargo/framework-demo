@@ -27,6 +27,7 @@ import { build, createServer, resolveConfig } from "vite";
 
 import type { Mocks } from "#framework/runtime/types";
 
+import { network } from "./config/network.ts";
 import { read } from "./head.ts";
 import { render as renderLabel } from "./labels.ts";
 import { responseHandlers } from "./network.ts";
@@ -269,11 +270,11 @@ export const verifyStorage = async () => {
 
   assert.equal(
     storybookStorage,
-    path.resolve("node_modules/redux-persist/es/storage/session.js"),
+    realpathSync("node_modules/redux-persist/es/storage/session.js"),
   );
   assert.equal(
     appStorage,
-    path.resolve("node_modules/redux-persist/es/storage/index.js"),
+    realpathSync("node_modules/redux-persist/es/storage/index.js"),
   );
 };
 
@@ -607,11 +608,18 @@ export const verifyResponseModes = async (context: TestContext) => {
 
   context.after(Reflect.deleteProperty.bind(undefined, globalThis, "location"));
 
+  const generic = await getResponse(
+    responseHandlers("empty"),
+    new Request("https://example.com/items"),
+  );
+
+  assert.deepEqual(await generic?.json(), []);
+
   for (const [mode, status, message] of [
     ["unauthorized", 401, "Session expired."],
     ["error", 503, "Simulated service failure."],
   ] as const) {
-    const handlers = responseHandlers(mode);
+    const handlers = responseHandlers(mode, network);
 
     const response = await getResponse(
       handlers,
@@ -642,7 +650,7 @@ export const verifyResponseModes = async (context: TestContext) => {
     ["https://api.frankfurter.dev/v2/rates", []],
   ] as const) {
     const response = await getResponse(
-      responseHandlers("empty"),
+      responseHandlers("empty", network),
       new Request(url),
     );
 
