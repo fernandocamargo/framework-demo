@@ -1,0 +1,9 @@
+# Protect CI gates, lint/strictness rules, Playwright configs, and DST invariants from unreviewed weakening.
+/.github/workflows/ @fernandocamargo
+/eslint.config.mjs @fernandocamargo
+/oxlint.config.ts @fernandocamargo
+/playwright.config.ts @fernandocamargo
+/playwright.dst.config.ts @fernandocamargo
+/e2e/dst/invariants.ts @fernandocamargo
+/tools/check-*.ts @fernandocamargo
+/tools/signoff.ts @fernandocamargo

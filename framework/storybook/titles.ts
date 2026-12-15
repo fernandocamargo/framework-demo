@@ -18,7 +18,7 @@ export const titleSegment = (segment: string) =>
 export const isGlue = (segment: string, index: number, segments: string[]) =>
   index > 0 &&
   index < segments.length - 1 &&
-  (segment === "components" || segment === "routes");
+  (segment === "components" || segment === "routes" || segment.startsWith(":"));
 
 export const stripGlue = (segments: string[]) => segments.filter(isKeptSegment);
 
@@ -27,6 +27,18 @@ export const isKeptSegment = (
   index: number,
   segments: string[],
 ) => !isGlue(segment, index, segments);
+
+/**
+ * Caps depth inside a taxonomy group (`Primitives`, `Compositions`, `Pages`) to at most two
+ * levels (`Domain/Leaf`) so navigating to any component requires at most one sidebar unfold.
+ */
+export const collapseDepth = (segments: string[]): string[] => {
+  if (segments.length <= 2) return segments;
+
+  const [domain, ...tail] = segments;
+
+  return [domain ?? "", tail.join("-")];
+};
 
 export const isRouteFolder = (folder: string) => {
   const parts = folder.split("/");
@@ -78,17 +90,19 @@ export const titleOf = (folder: string, hasChildren = false) => {
   const rest = parts.slice(1);
 
   if (rest[0] === "app" && rest[1] === "routes" && rest.length > 2)
-    return [group, ...stripGlue(rest.slice(2))].join("/");
+    return [group, ...collapseDepth(stripGlue(rest.slice(2)))].join("/");
 
   if (rest[0] === "app" && rest[1] === "components" && rest.length > 2)
-    return [group, ...stripGlue(rest.slice(2))].join("/");
+    return [group, ...collapseDepth(stripGlue(rest.slice(2)))].join("/");
 
   if (rest[0] === "app") return `${group}/app`;
 
-  if (rest[0] === "root")
-    return [group, "root", ...stripGlue(rest.slice(2))].join("/");
+  if (rest[0] === "root" && rest.length > 2)
+    return [group, ...collapseDepth(stripGlue(rest.slice(2)))].join("/");
 
-  return [group, ...stripGlue(rest)].join("/");
+  if (rest[0] === "root") return `${group}/root`;
+
+  return [group, ...collapseDepth(stripGlue(rest))].join("/");
 };
 
 export const displaySegment = (label: string | undefined) =>
