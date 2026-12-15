@@ -1,0 +1,19 @@
+e2e/mobile.spec.ts
+  s_628a99eb4fee37::t_f04a0b43b2e7b7 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4b8c2bfc2e33462e602a95be90730a7aaf3e6ea9",
+  "prompts": {},
+  "sessions": {
+    "s_628a99eb4fee37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27989-99e6-7843-a1ed-262c441a348f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
