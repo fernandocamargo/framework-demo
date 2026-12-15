@@ -118,6 +118,9 @@ jobs:
           cache: npm
       - run: npm ci
       # The build under the repository's name, whatever that is.
+      - run: node tools/fetch-sentry-snapshot.ts
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

@@ -85,11 +85,12 @@ export async function verifyWalk() {
     }
 
     await vi.waitFor(() => expect(serve).toHaveBeenCalledOnce());
-    expect(navigate.mock.calls.map(([target]) => target)).toEqual([
-      "/products/4?sort=price:desc",
-      "/products?sort=price:desc&page=2",
-      "/products?sort=price:desc&page=3",
-      "/products?sort=price:desc",
+    const options = { flushSync: true, preventScrollReset: true };
+    expect(navigate.mock.calls).toEqual([
+      ["/products/4?sort=price:desc", options],
+      ["/products?sort=price:desc&page=2", options],
+      ["/products?sort=price:desc&page=3", options],
+      ["/products?sort=price:desc", options],
     ]);
     expect(change.mock.calls).toEqual([
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
@@ -117,6 +118,7 @@ export async function verifyWalk() {
       offline: false,
     });
     expect(navigate).toHaveBeenLastCalledWith("/products", {
+      flushSync: true,
       preventScrollReset: true,
     });
     expect(setSkin).toHaveBeenCalledWith("default");
@@ -145,6 +147,7 @@ export function verifyBack() {
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
     ]);
     expect(navigate).toHaveBeenLastCalledWith("/products?sort=price:desc", {
+      flushSync: true,
       preventScrollReset: true,
     });
   } finally {
@@ -170,6 +173,7 @@ export function verifyLeaving(step: (typeof STEPS)[number]) {
       offline: false,
     });
     expect(navigate).toHaveBeenLastCalledWith("/products", {
+      flushSync: true,
       preventScrollReset: true,
     });
     expect(setLocale).toHaveBeenLastCalledWith("en-US");

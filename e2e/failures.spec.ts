@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page, Route } from "@playwright/test";
 
+import { populated } from "../src/components/app/components/lab/components/panel/components/sentry/components/issues/mocks.ts";
 import { mockFaults } from "./fixtures/lab.ts";
 import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
@@ -74,12 +75,40 @@ export async function verifyPromise({ page }: { page: Page }) {
 export const acceptSentry = (route: Route) =>
   route.fulfill({ json: { id: "e2e-test-event" }, status: 200 });
 
+export const serveSnapshot = (route: Route) =>
+  route.fulfill({ json: populated });
+
+export const serveHtml = (route: Route) =>
+  route.fulfill({ body: "<!doctype html>", contentType: "text/html" });
+
+export async function verifySnapshot({ page }: { page: Page }) {
+  await page.route("**/sentry-snapshot.json", serveSnapshot);
+  const panel = await open(page);
+  await panel.getByRole("tab", { exact: true, name: "Sentry" }).click();
+
+  const issues = panel.getByRole("region", {
+    name: "Recent production issues",
+  });
+
+  const issue = issues.getByRole("link", { name: /STOCKROOM-1/ });
+  await expect(issue).toHaveAttribute(
+    "href",
+    "https://everything-dies.sentry.io/issues/123/",
+  );
+  await expect(issues).toContainText("12 events");
+  await expect(issues).toContainText("GET /products");
+}
+
 export async function verifySentryTab({ page }: { page: Page }) {
   await page.route("**/ingest*.sentry.io/**", acceptSentry);
+  await page.route("**/sentry-snapshot.json", serveHtml);
   const panel = await open(page);
   await panel.getByRole("tab", { exact: true, name: "Sentry" }).click();
   const sentry = panel.getByRole("region", { name: "Sentry error pipeline" });
   await expect(sentry).toBeVisible();
+  await expect(sentry).toContainText(
+    "Issue snapshots populate on GitHub Pages builds.",
+  );
 
   await sentry.getByRole("button", { name: "Handler error" }).click();
 
@@ -117,6 +146,11 @@ test("a failing read reaches the lab log", verifyRead);
 test("a throwing handler reaches the lab log", verifyHandler);
 
 test("an unhandled rejection reaches the lab log", verifyPromise);
+
+test(
+  "the Sentry tab displays production issues from the build snapshot",
+  verifySnapshot,
+);
 
 test("the Sentry tab triggers the failure pipeline", verifySentryTab);
 

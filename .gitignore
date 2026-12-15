@@ -12,3 +12,4 @@ playwright-report
 perf/dist
 perf/out
 reports/
+/public/sentry-snapshot.json

@@ -1,5 +1,6 @@
 import { Button } from "react-aria-components";
 
+import Issues from "./components/issues";
 import ReadProbe from "./components/read-probe";
 import RenderProbe from "./components/render-probe";
 import { isEmpty, render } from "./helpers/events";
@@ -87,6 +88,7 @@ export default ({
         {isEmpty(events) && <li data-empty="">{none}</li>}
         {render(events, eventIdLabel, formatTime)}
       </ol>
+      <Issues />
     </section>
   );
 };

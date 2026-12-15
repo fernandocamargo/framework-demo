@@ -27,35 +27,44 @@ export const context = ({ input: { locale, skin } }): Context => ({
 });
 
 export const showAddress = ({ props: { navigate } }) => {
-  navigate(ADDRESS, { preventScrollReset: true });
+  navigate(ADDRESS, { flushSync: true, preventScrollReset: true });
 
   return undefined;
 };
 
 export const openProduct = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 0, latency: 0, offline: false });
-  navigate("/products/4?sort=price:desc", { preventScrollReset: true });
+  navigate("/products/4?sort=price:desc", {
+    flushSync: true,
+    preventScrollReset: true,
+  });
 
   return undefined;
 };
 
 export const slowRequests = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 0, latency: 1500, offline: false });
-  navigate("/products?sort=price:desc&page=2", { preventScrollReset: true });
+  navigate("/products?sort=price:desc&page=2", {
+    flushSync: true,
+    preventScrollReset: true,
+  });
 
   return undefined;
 };
 
 export const breakRequests = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 500, latency: 0, offline: false });
-  navigate("/products?sort=price:desc&page=3", { preventScrollReset: true });
+  navigate("/products?sort=price:desc&page=3", {
+    flushSync: true,
+    preventScrollReset: true,
+  });
 
   return undefined;
 };
 
 export const healRequests = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 0, latency: 0, offline: false });
-  navigate(ADDRESS, { preventScrollReset: true });
+  navigate(ADDRESS, { flushSync: true, preventScrollReset: true });
 
   return undefined;
 };
@@ -91,7 +100,7 @@ export const tidy = ({
   props: { change, close, navigate, setLocale, setSkin },
 }) => {
   change({ failureRate: 0, force: 0, latency: 0, offline: false });
-  navigate("/products", { preventScrollReset: true });
+  navigate("/products", { flushSync: true, preventScrollReset: true });
 
   restore(before, setLocale, setSkin);
   close?.();

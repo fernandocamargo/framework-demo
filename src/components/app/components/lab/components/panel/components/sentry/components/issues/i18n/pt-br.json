@@ -1,0 +1,7 @@
+{
+  "components/app/components/lab/components/panel/components/sentry/components/issues/empty": "Nenhum problema de produção pendente.",
+  "components/app/components/lab/components/panel/components/sentry/components/issues/events": "{count, plural, one {# evento} other {# eventos}}",
+  "components/app/components/lab/components/panel/components/sentry/components/issues/loading": "Carregando problemas de produção…",
+  "components/app/components/lab/components/panel/components/sentry/components/issues/title": "Problemas recentes em produção",
+  "components/app/components/lab/components/panel/components/sentry/components/issues/unavailable": "Os problemas são coletados durante as builds do GitHub Pages."
+}
