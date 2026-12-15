@@ -40,7 +40,11 @@ export const create = (target: string): Explanation => ({
   version: 1,
 });
 
-export const read = (target: string, cwd = process.cwd()): Explanation => {
+export const read = (
+  target: string,
+  cwd = process.cwd(),
+  runtime = "framework/runtime/index.ts",
+): Explanation => {
   const base = create(target);
 
   try {
@@ -49,7 +53,7 @@ export const read = (target: string, cwd = process.cwd()): Explanation => {
     const options = resolveOptions({
       cwd: project,
       root: "src",
-      runtime: "framework/runtime/index.ts",
+      runtime,
     });
 
     const file = realpathSync(path.resolve(project, target));
@@ -243,7 +247,11 @@ export const renderDiagnostic = (issue: Diagnostic) =>
 export const renderProblem = (problem: Explanation["problems"][number]) =>
   `${problem.file}:${problem.line ?? 1} ${problem.message}`;
 
-export const run = (arguments_: string[], cwd = process.cwd()) => {
+export const run = (
+  arguments_: string[],
+  cwd = process.cwd(),
+  runtime?: string,
+) => {
   try {
     const { positionals, values } = parseArgs({
       allowPositionals: true,
@@ -256,7 +264,10 @@ export const run = (arguments_: string[], cwd = process.cwd()) => {
         "Usage: npm run framework:explain -- <folder-or-file> [--json]",
       );
 
-    return format(read(positionals[0] ?? "", cwd), values.json ?? false);
+    return format(
+      read(positionals[0] ?? "", cwd, runtime),
+      values.json ?? false,
+    );
   } catch (error) {
     return format(
       {

@@ -1,0 +1,118 @@
+{
+  "name": "@everything-dies/death-by-a-thousand-cuts",
+  "version": "0.1.0",
+  "description": "React folder architecture with zero consumer hooks, compiler-wired layers, deterministic testing, and generated Storybook stories.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fernandocamargo/framework-demo.git",
+    "directory": "packages/death-by-a-thousand-cuts"
+  },
+  "homepage": "https://github.com/fernandocamargo/framework-demo/tree/main/packages/death-by-a-thousand-cuts#readme",
+  "keywords": [
+    "react",
+    "vite",
+    "typescript",
+    "storybook"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./ui": "./src/ui.js",
+    "./session": "./src/session.js",
+    "./flags": "./src/flags.js",
+    "./testing": "./src/testing.js",
+    "./plugin": "./src/plugin.js",
+    "./typescript": "./src/typescript.cjs",
+    "./storybook": "./src/storybook.js",
+    "./microdata": "./src/microdata.js",
+    "./eslint": "./src/eslint.js",
+    "./oxlint": "./src/oxlint.js"
+  },
+  "bin": {
+    "dbatc": "./bin/dbatc.js",
+    "death-by-a-thousand-cuts": "./bin/dbatc.js"
+  },
+  "files": [
+    "readme.md",
+    "license",
+    "src",
+    "bin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "scripts": {
+    "prepack": "node ../../tools/stage-package.ts"
+  },
+  "imports": {
+    "#framework/runtime/*": "./src/dist/framework/runtime/*.ts",
+    "#framework/runtime/*.tsx": "./src/dist/framework/runtime/*.tsx",
+    "#framework/*": "./src/dist/framework/*",
+    "#framework-js/runtime/*": "./src/dist/framework/runtime/*.js",
+    "#framework-js/*.ts": "./src/dist/framework/*.js",
+    "#framework-js/*": "./src/dist/framework/*"
+  },
+  "dependencies": {
+    "@babel/core": "7.29.13",
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@hookform/resolvers": "7.0.10",
+    "@openfeature/react-sdk": "1.4.1",
+    "@openfeature/web-sdk": "1.10.0",
+    "@reduxjs/toolkit": "2.16.0",
+    "@storybook/addon-docs": "11.0.2",
+    "@tanstack/query-core": "5.108.4",
+    "@tanstack/react-hotkeys": "0.30.1",
+    "@tanstack/react-query": "5.108.4",
+    "@xstate/react": "6.1.0",
+    "dotenv": "18.0.10",
+    "effect": "4.2.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "lightningcss": "1.33.0",
+    "magic-string": "1.4.5",
+    "react-aria": "3.54.0",
+    "react-aria-components": "1.23.0",
+    "react-error-boundary": "6.1.6",
+    "react-hook-form": "7.92.0",
+    "react-intl": "12.2.3",
+    "react-redux": "9.3.1",
+    "react-router": "8.5.3",
+    "redux-persist": "6.0.0",
+    "rxjs": "7.8.2",
+    "typescript-eslint": "8.74.0",
+    "xstate": "5.33.4"
+  },
+  "peerDependencies": {
+    "@oxlint/plugins": "1.96.0",
+    "@testing-library/react": "16.3.3",
+    "msw": "3.0.8",
+    "msw-storybook-addon": "3.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "11.0.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "@oxlint/plugins": {
+      "optional": true
+    },
+    "@testing-library/react": {
+      "optional": true
+    },
+    "msw": {
+      "optional": true
+    },
+    "msw-storybook-addon": {
+      "optional": true
+    },
+    "storybook": {
+      "optional": true
+    }
+  }
+}

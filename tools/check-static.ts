@@ -77,6 +77,11 @@ export const INDEPENDENT_TASKS: readonly StaticTask[] = [
     name: "check:playwright-image",
   },
   {
+    args: ["--test", "tools/check-packages.test.ts"],
+    command: process.execPath,
+    name: "check:packages",
+  },
+  {
     args: ["--test", "tools/check-static.test.ts"],
     command: process.execPath,
     name: "check:static:test",
