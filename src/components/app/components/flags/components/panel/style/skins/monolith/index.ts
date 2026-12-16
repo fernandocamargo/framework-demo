@@ -2,12 +2,25 @@ import { css } from "framework";
 
 export default () => css`
   & {
+    box-sizing: border-box;
+    max-block-size: calc(
+      100dvh - clamp(32px, 7vh, 72px) - var(--footer) - 48px
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-4);
     border: 0;
     border-radius: 0px;
     background: var(--layer);
     color: var(--text);
     box-shadow: none;
+  }
+  @media (width < 48rem) {
+    & {
+      max-block-size: calc(
+        100dvh - var(--header) - 88px - env(safe-area-inset-bottom)
+      );
+    }
   }
   & > header {
     align-items: center;

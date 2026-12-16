@@ -62,6 +62,7 @@ export default () => css`
   form > [role="alertdialog"] {
     position: sticky;
     inset-block-end: 0;
+    z-index: 1;
     inline-size: auto;
     margin: 0;
     display: grid;

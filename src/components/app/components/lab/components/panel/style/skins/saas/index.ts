@@ -44,4 +44,11 @@ export default () => css`
   [role="tabpanel"] > ol > li[itemtype]::after {
     border-radius: var(--radius-full);
   }
+  @media (width < 64rem) {
+    & {
+      inset-block-end: calc(
+        var(--tools-bottom, 76px + env(safe-area-inset-bottom)) + var(--space-3)
+      );
+    }
+  }
 `;

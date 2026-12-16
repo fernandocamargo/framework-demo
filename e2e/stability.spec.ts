@@ -466,7 +466,7 @@ test("product dialogs leave a scrolled catalogue on its current page", async ({
   }
 });
 
-test("the guided tour keeps the same top edge between steps", async ({
+test("the guided tour keeps the same bottom edge between steps", async ({
   page,
 }) => {
   await mockProducts(page);
@@ -476,14 +476,17 @@ test("the guided tour keeps the same top edge between steps", async ({
   const panel = page.getByRole("complementary", { name: "Guided tour" });
   const next = panel.locator("menu li").last().getByRole("button");
   const initial = await bounds(panel);
+  const initialBottom = initial.y + initial.height;
   await next.click();
   await expect(
     panel.getByRole("heading", { name: "A product opens over the list" }),
   ).toBeVisible();
-  expect((await bounds(panel)).y).toBeCloseTo(initial.y, 0);
+  const second = await bounds(panel);
+  expect(second.y + second.height).toBeCloseTo(initialBottom, 0);
   await next.click();
   await expect(
-    panel.getByRole("heading", { name: "Slow answers delay the page" }),
+    panel.getByRole("heading", { name: "Live trades and rates stay still" }),
   ).toBeVisible();
-  expect((await bounds(panel)).y).toBeCloseTo(initial.y, 0);
+  const third = await bounds(panel);
+  expect(third.y + third.height).toBeCloseTo(initialBottom, 0);
 });

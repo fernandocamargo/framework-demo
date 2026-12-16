@@ -10,6 +10,7 @@ export const describe = (
   return {
     count: STEPS.length,
     index: index + 1,
+    name,
     text: name ? steps[name].text : "",
     title: name ? steps[name].title : "",
   };

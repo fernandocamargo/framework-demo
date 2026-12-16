@@ -366,6 +366,11 @@ export default () => css`
   }
 
   @media (width < 48rem) {
+    & {
+      inset-block-end: calc(
+        56px + var(--space-3) + env(safe-area-inset-bottom)
+      );
+    }
     > div > section > div {
       grid-template-columns: minmax(0, 1fr);
     }

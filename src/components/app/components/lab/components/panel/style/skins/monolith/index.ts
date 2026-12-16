@@ -100,7 +100,9 @@ export default () => css`
   }
   @media (width < 64rem) {
     & {
-      inset-block-end: calc(var(--tools-bottom) + var(--space-1));
+      inset-block-end: calc(
+        var(--tools-bottom, 76px + env(safe-area-inset-bottom)) + var(--space-2)
+      );
     }
   }
 `;

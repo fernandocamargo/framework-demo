@@ -23,7 +23,11 @@ export default ({
         )}
       </button>
     )}
-    <div id={popoverId} popover={popoverId ? "auto" : undefined}>
+    <div
+      data-react-aria-top-layer={popoverId ? "true" : undefined}
+      id={popoverId}
+      popover={popoverId ? "auto" : undefined}
+    >
       {popoverId && (
         <header>
           <h2>{guest}</h2>

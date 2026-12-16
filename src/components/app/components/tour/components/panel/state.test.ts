@@ -88,24 +88,27 @@ export async function verifyWalk() {
     const options = { flushSync: true, preventScrollReset: true };
     expect(navigate.mock.calls).toEqual([
       ["/products/4?sort=price:desc", options],
+      ["/report", options],
       ["/products?sort=price:desc&page=2", options],
       ["/products?sort=price:desc&page=3", options],
       ["/products?sort=price:desc", options],
+      ["/report", options],
     ]);
     expect(change.mock.calls).toEqual([
+      [{ failureRate: 0, force: 0, latency: 0, offline: false }],
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
       [{ failureRate: 0, force: 0, latency: 1500, offline: false }],
       [{ failureRate: 0, force: 500, latency: 0, offline: false }],
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
     ]);
-    expect(change.mock.invocationCallOrder[1]).toBeLessThan(
+    expect(change.mock.invocationCallOrder[2]).toBeLessThan(
       navigate.mock.invocationCallOrder[2] ?? 0,
     );
     expect(signIn).toHaveBeenCalledWith(
       { cookiesBlocked: messages.cookiesBlocked, refused: messages.refused },
       expect.any(AbortSignal),
     );
-    expect(setSkin).toHaveBeenCalledWith("atelier");
+    expect(setSkin.mock.calls).toEqual([["atelier"], ["monolith"]]);
     expect(setLocale).toHaveBeenCalledWith("pt-BR");
     setLocale.mockClear();
     setSkin.mockClear();
@@ -130,26 +133,61 @@ export async function verifyWalk() {
 }
 
 export function verifyBack() {
-  const { actor, change, navigate } = start();
+  const { actor, change, navigate, setLocale, setSkin } = start();
 
   try {
     STEPS.slice(1).forEach(next.bind(undefined, actor));
+    setLocale.mockClear();
+    setSkin.mockClear();
+    change.mockClear();
+    navigate.mockClear();
 
     for (const step of STEPS.slice(0, -1).reverse()) {
       actor.send({ type: "back" });
       expect(actor.getSnapshot().hasTag(step)).toBe(true);
     }
 
-    expect(change.mock.calls.slice(-4)).toEqual([
+    expect(setLocale).toHaveBeenCalledExactlyOnceWith("en-US");
+    expect(setSkin.mock.calls).toEqual([
+      ["monolith"],
+      ["atelier"],
+      ["default"],
+    ]);
+    expect(change.mock.calls).toEqual([
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
       [{ failureRate: 0, force: 500, latency: 0, offline: false }],
       [{ failureRate: 0, force: 0, latency: 1500, offline: false }],
       [{ failureRate: 0, force: 0, latency: 0, offline: false }],
+      [{ failureRate: 0, force: 0, latency: 0, offline: false }],
     ]);
-    expect(navigate).toHaveBeenLastCalledWith("/products?sort=price:desc", {
-      flushSync: true,
-      preventScrollReset: true,
-    });
+    expect(navigate.mock.calls).toEqual([
+      ["/report", { flushSync: true, preventScrollReset: true }],
+      [
+        "/products?sort=price:desc",
+        { flushSync: true, preventScrollReset: true },
+      ],
+      [
+        "/products?sort=price:desc",
+        { flushSync: true, preventScrollReset: true },
+      ],
+      [
+        "/products?sort=price:desc&page=3",
+        { flushSync: true, preventScrollReset: true },
+      ],
+      [
+        "/products?sort=price:desc&page=2",
+        { flushSync: true, preventScrollReset: true },
+      ],
+      ["/report", { flushSync: true, preventScrollReset: true }],
+      [
+        "/products/4?sort=price:desc",
+        { flushSync: true, preventScrollReset: true },
+      ],
+      [
+        "/products?sort=price:desc",
+        { flushSync: true, preventScrollReset: true },
+      ],
+    ]);
   } finally {
     actor.stop();
   }
@@ -183,10 +221,9 @@ export function verifyLeaving(step: (typeof STEPS)[number]) {
   }
 }
 
-export async function verifyFailures(cause: Error | string) {
-  const { actor, close, serve, signIn } = start();
-  signIn.mockRejectedValueOnce(cause).mockResolvedValueOnce(undefined);
-  serve.mockRejectedValueOnce(new Error("Unavailable"));
+export async function verifyErrorClearedOnExit(cause: Error | string) {
+  const { actor, signIn } = start();
+  signIn.mockRejectedValueOnce(cause);
 
   try {
     STEPS.slice(1, 6).forEach(next.bind(undefined, actor));
@@ -197,15 +234,44 @@ export async function verifyFailures(cause: Error | string) {
       ),
     );
     expect(actor.getSnapshot().hasTag("person")).toBe(true);
-    expect(actor.getSnapshot().context).toHaveProperty(
-      "error",
-      "Invalid credentials",
+    next(actor);
+    expect(actor.getSnapshot().hasTag("flag")).toBe(true);
+    expect(actor.getSnapshot().context).toHaveProperty("error", null);
+  } finally {
+    actor.stop();
+  }
+}
+
+export async function verifyFailures(cause: Error | string) {
+  const { actor, close, serve, setSkin, signIn } = start();
+  signIn.mockRejectedValueOnce(cause).mockResolvedValueOnce(undefined);
+  serve.mockRejectedValue(new Error("Unavailable"));
+
+  try {
+    STEPS.slice(1, 6).forEach(next.bind(undefined, actor));
+    await vi.waitFor(() =>
+      expect(actor.getSnapshot().context).toHaveProperty(
+        "error",
+        "Invalid credentials",
+      ),
     );
+    expect(actor.getSnapshot().hasTag("person")).toBe(true);
     actor.send({ type: "back" });
+    expect(actor.getSnapshot().context).toHaveProperty("error", null);
     next(actor);
     await vi.waitFor(() => expect(signIn).toHaveBeenCalledTimes(2));
     expect(actor.getSnapshot().context).toHaveProperty("error", null);
     next(actor);
+    await waitFor(actor, (snapshot) => snapshot.hasTag("skin"));
+    expect(actor.getSnapshot().context).toHaveProperty("remote", true);
+    next(actor);
+    expect(actor.getSnapshot().hasTag("monolith")).toBe(true);
+    expect(actor.getSnapshot().context).toHaveProperty("remote", false);
+    actor.send({ type: "back" });
+    expect(actor.getSnapshot().hasTag("skin")).toBe(true);
+    setSkin.mockClear();
+    actor.send({ type: "back" });
+    expect(setSkin).toHaveBeenCalledWith("default");
     await waitFor(actor, (snapshot) => snapshot.hasTag("skin"));
     expect(actor.getSnapshot().context).toHaveProperty("remote", true);
     actor.send({ type: "leave" });
@@ -239,7 +305,7 @@ test(
 );
 
 test(
-  "each Back event restores the previous step, including network settings",
+  "each Back event restores the previous step, including network settings, skin, and locale",
   verifyBack,
 );
 
@@ -249,7 +315,12 @@ test.each(STEPS)(
 );
 
 test.each([new Error("Invalid credentials"), "Invalid credentials"])(
-  "refused sign-in supports reentry and unavailable flags continue with a message",
+  "a refused sign-in clears its error when leaving the person step",
+  verifyErrorClearedOnExit,
+);
+
+test.each([new Error("Invalid credentials"), "Invalid credentials"])(
+  "refused sign-in supports reentry and unavailable flags clear remote notice on exit",
   verifyFailures,
 );
 
@@ -272,6 +343,7 @@ export function verifyAppearance(before: Appearance) {
 test.each<Appearance>([
   { locale: "en-US", skin: "default" },
   { locale: "pt-BR", skin: "atelier" },
+  { locale: "en-US", skin: "saas" },
 ])(
   "the tour restores appearance supplied by its layer props: %j",
   verifyAppearance,

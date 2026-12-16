@@ -4,7 +4,7 @@ export default () => css`
   & {
     --dock-bottom: calc(16px + env(safe-area-inset-bottom));
     --tabs-bottom: calc(12px + env(safe-area-inset-bottom));
-    --tools-bottom: calc(72px + env(safe-area-inset-bottom));
+    --tools-bottom: calc(76px + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -235,6 +235,16 @@ export default () => css`
     }
     > main {
       padding-block-end: calc(var(--tools-bottom) + var(--space-5));
+    }
+    > footer[popover]:not(:popover-open):has(:popover-open) {
+      position: fixed;
+      inset: auto auto 0 0;
+      display: block;
+      inline-size: 0;
+      block-size: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
     }
     > footer[popover] {
       position: fixed;

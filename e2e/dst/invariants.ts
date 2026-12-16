@@ -67,7 +67,9 @@ export const attachInvariants = (page: Page): InvariantMonitor => {
         'button[aria-busy="true"]',
       ).length;
 
-      const openDialogs = document.querySelectorAll('[role="dialog"]').length;
+      const openDialogs = document.querySelectorAll(
+        '[role="dialog"], [role="alertdialog"]',
+      ).length;
 
       const main = document.querySelector("main");
       const stuckInertMain = openDialogs === 0 && Boolean(main?.inert);

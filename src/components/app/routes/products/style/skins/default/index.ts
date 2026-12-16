@@ -31,7 +31,7 @@ export default () => css`
     margin-block-end: 132px;
   }
   &[aria-busy="true"]:not([inert]) > header > h2 {
-    font-size: var(--page-title, 40px);
+    font-size: 40px;
     letter-spacing: -0.045em;
   }
   &[aria-busy="true"]:not([inert]) > header > p {

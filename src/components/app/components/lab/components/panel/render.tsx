@@ -7,6 +7,7 @@ import Renders from "./components/renders";
 import Sentry from "./components/sentry";
 import Telemetry from "./components/telemetry";
 import { isEmpty, render } from "./helpers/entries";
+import { watchEscape } from "./helpers/escape";
 
 export default ({
   activeFaults,
@@ -69,6 +70,7 @@ export default ({
   tokenMinutes,
 }) => (
   <aside
+    ref={watchEscape.bind(undefined, close)}
     className={className}
     aria-label={title}
     data-react-aria-top-layer="true"
