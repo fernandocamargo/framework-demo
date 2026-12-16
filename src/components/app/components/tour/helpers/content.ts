@@ -1,10 +1,14 @@
-import { createElement, Fragment, Suspense } from "react";
+import { createElement, Fragment, lazy, Suspense } from "react";
 import type { ComponentType } from "react";
 import { DisclosurePanel } from "react-aria-components";
 import type { DisclosureRenderProps } from "react-aria-components";
 
 import Launcher from "@/components/app/components/tour/components/launcher";
 import type { Props } from "@/components/app/components/tour/components/panel/types";
+
+import { load } from "./panel";
+
+export const Panel = lazy(load);
 
 export const close = (disclosure: DisclosureRenderProps["state"]) =>
   disclosure.collapse();

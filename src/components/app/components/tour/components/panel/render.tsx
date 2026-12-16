@@ -1,8 +1,7 @@
 import { Button } from "react-aria-components";
 import { createPortal } from "react-dom";
 
-import { find } from "@/helpers/portal";
-import { TelemetryAnchor } from "framework/ui";
+import { portalContainer, TelemetryAnchor } from "framework/ui";
 
 import { describe } from "./helpers/step";
 
@@ -86,6 +85,6 @@ export default ({
         </menu>
       </aside>
     </TelemetryAnchor>,
-    find() ?? document.body,
+    portalContainer() ?? document.body,
   );
 };

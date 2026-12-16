@@ -62,7 +62,7 @@ Open the **Network lab** panel inside the running app ([`components/lab/`](src/c
 
 ## Built on `@everything-dies/death-by-a-thousand-cuts`
 
-Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.4.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
+Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.5.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
 
 - **[How the build wires a folder & folder contract](https://github.com/everything-dies/death-by-a-thousand-cuts#how-the-build-wires-a-folder)** — compiler wiring, layer filenames, exports, and `dbatc` CLI
 - **[Testing philosophy: E2E-first, DST, and local signoff](https://github.com/everything-dies/death-by-a-thousand-cuts#testing-philosophy-e2e-first-deterministic-simulation-testing-dst-and-local-signoff)** — implemented here in [`e2e/dst/`](e2e/dst) and [`tools/signoff.ts`](tools/signoff.ts)

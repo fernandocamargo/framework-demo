@@ -1,10 +1,6 @@
-import { lazy } from "react";
-
 import { PopoverBody } from "framework/ui";
 
-import { load } from "./helpers/panel";
-
-export const Panel = lazy(load);
+import { Panel } from "./helpers/panel";
 
 export default ({
   className,

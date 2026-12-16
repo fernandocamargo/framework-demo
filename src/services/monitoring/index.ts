@@ -25,3 +25,9 @@ export const report =
     void captureSentry(failure).then(recordSentry.bind(undefined, summary));
     void capturePostHog(failure);
   };
+
+export const readIssues = () => async () => {
+  const { loadSnapshot } = await import("@/clients/sentry/snapshot");
+
+  return loadSnapshot();
+};

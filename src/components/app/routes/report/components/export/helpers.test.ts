@@ -3,7 +3,7 @@ import Papa from "papaparse";
 import { read } from "@/components/app/routes/report/helpers/rows";
 import type { Row } from "@/components/app/routes/report/types";
 
-import { collect, encode, save } from "./helpers";
+import { collect, encode, writeCsv } from "./helpers";
 import mocks from "./mocks";
 
 export const fields = ["Code", "Name", "Latest rate", "Change", "Low", "High"];
@@ -83,53 +83,23 @@ export function verifyRows() {
   ).toEqual([fields]);
 }
 
-export const inspect = function (this: HTMLAnchorElement) {
-  expect(this.isConnected).toBe(true);
-  expect(this.download).toBe("report-2026-10-16.csv");
-  expect(this.href).toBe("blob:report");
-};
-
 export async function verifyDownload() {
-  vi.useFakeTimers();
+  const saveText = vi
+    .fn<
+      (filename: string, content: string, mimeType: string) => Promise<void>
+    >()
+    .mockResolvedValue();
 
-  const createObjectURL = vi
-    .fn<(blob: Blob) => string>()
-    .mockReturnValue("blob:report");
+  const papa = await import("papaparse");
 
-  const revokeObjectURL = vi.fn<(url: string) => void>();
+  await writeCsv(saveText, "2026-10-16", fields, mocks.typical.rows, papa);
 
-  vi.stubGlobal("URL", { createObjectURL, revokeObjectURL });
-
-  const click = vi
-    .spyOn(HTMLAnchorElement.prototype, "click")
-    .mockImplementation(inspect);
-
-  const saving = save(
-    "2026-10-16",
-    fields,
-    mocks.typical.rows,
-    await import("papaparse"),
-  );
-
-  expect(click).toHaveBeenCalledOnce();
-  expect(createObjectURL).toHaveBeenCalledOnce();
-  expect(createObjectURL.mock.calls[0]?.[0].type).toBe(
+  expect(saveText).toHaveBeenCalledExactlyOnceWith(
+    "report-2026-10-16.csv",
+    encode(papa.default.unparse, fields, mocks.typical.rows),
     "text/csv;charset=utf-8",
   );
-  expect(document.querySelector("a[download]")).toBeNull();
-  expect(revokeObjectURL).not.toHaveBeenCalled();
-  await vi.runAllTimersAsync();
-  await saving;
-  expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith("blob:report");
 }
-
-export const restore = () => {
-  vi.useRealTimers();
-  vi.restoreAllMocks();
-  vi.unstubAllGlobals();
-};
-
-afterEach(restore);
 
 test(
   "CSV preserves commas, quotes, Unicode and line breaks and protects formula text",
@@ -147,6 +117,6 @@ test(
 );
 
 test(
-  "a download uses the rates date and releases its object URL after the click",
+  "a download uses the rates date and delegates encoded CSV to the download service",
   verifyDownload,
 );

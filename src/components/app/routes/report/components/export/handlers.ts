@@ -1,7 +1,8 @@
-import { save } from "./helpers";
+import { writeCsv } from "./helpers";
 
 export const download =
   ({
+    async: { saveText },
     date,
     i18n: {
       columns: { change, code, high, low, name, rate },
@@ -10,5 +11,11 @@ export const download =
   }) =>
   () =>
     import("papaparse").then(
-      save.bind(undefined, date, [code, name, rate, change, low, high], rows),
+      writeCsv.bind(
+        undefined,
+        saveText,
+        date,
+        [code, name, rate, change, low, high],
+        rows,
+      ),
     );

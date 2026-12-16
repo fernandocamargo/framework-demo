@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import type { Props } from "@/components/app/components/lab/components/panel/types";
 import type { Launcher } from "@/components/app/components/lab/types";
-import { find } from "@/helpers/portal";
+import { portalContainer } from "framework/ui";
 
 export const render = (
   { className, faults, label, loading, title }: Launcher,
@@ -59,7 +59,7 @@ export const render = (
             },
             createElement(Panel, { disclosure: state }),
           ),
-          find() ?? document.body,
+          portalContainer() ?? document.body,
         ),
     ),
   );

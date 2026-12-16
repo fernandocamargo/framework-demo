@@ -60,3 +60,5 @@ export const REGIONS: Region[] = [
 ];
 
 export const UNKNOWN = "??";
+
+export { STYLE } from "@/clients/openfreemap/constants";

@@ -1,3 +1,5 @@
-import { loadSnapshot } from "./helpers/snapshot";
-
-export default () => loadSnapshot();
+export default ({
+  services: {
+    monitoring: { readIssues },
+  },
+}) => readIssues();

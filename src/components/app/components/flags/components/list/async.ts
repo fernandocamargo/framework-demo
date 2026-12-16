@@ -1,3 +1,5 @@
-import { serve as configure } from "@/clients/flags/configuration";
-
-export const serve = () => configure;
+export const serve = ({
+  services: {
+    flags: { serve },
+  },
+}) => serve;

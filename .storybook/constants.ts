@@ -4,4 +4,4 @@ export { default as MODES } from "../src/store/slices/settings/style/mode/option
 
 export { default as SKINS } from "../src/store/slices/settings/style/skin/options.ts";
 
-export const ROOT_CLASS = "components/root";
+export { ROOT_CLASS } from "@everything-dies/death-by-a-thousand-cuts/storybook/browser";

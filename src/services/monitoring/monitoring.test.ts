@@ -13,8 +13,9 @@ import {
   state as sentryState,
 } from "@/clients/sentry";
 import type { SentrySdk } from "@/clients/sentry/types";
+import { populated } from "@/components/app/components/lab/components/panel/components/sentry/components/issues/mocks";
 import { HttpError } from "@/helpers/http";
-import { report as createReport } from "@/services/monitoring";
+import { report as createReport, readIssues } from "@/services/monitoring";
 import { read } from "@/store/slices/lab/helpers/session";
 import {
   clearTelemetry,
@@ -369,4 +370,39 @@ export async function verifyLazySentryAndPostHog() {
 test(
   "Sentry and PostHog clients initialize lazily once on first failure and attach framework metadata",
   verifyLazySentryAndPostHog,
+);
+
+export async function verifyReadIssues() {
+  const fetchMock = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(
+      new Response(JSON.stringify(populated), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    )
+    .mockResolvedValueOnce(
+      new Response("<!doctype html>", {
+        headers: { "content-type": "text/html" },
+        status: 200,
+      }),
+    )
+    .mockRejectedValueOnce(new Error("Network error"));
+
+  vi.stubGlobal("fetch", fetchMock);
+
+  try {
+    const loadIssues = make(readIssues, {});
+
+    expect(await loadIssues()).toEqual(populated);
+    expect(await loadIssues()).toBeNull();
+    expect(await loadIssues()).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+}
+
+test(
+  "readIssues decodes JSON snapshots and returns null for HTML or network errors",
+  verifyReadIssues,
 );

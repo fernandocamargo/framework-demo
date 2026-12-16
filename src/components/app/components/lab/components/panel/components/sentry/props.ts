@@ -1,4 +1,4 @@
-import { isSentryLoaded, parseDsn } from "@/clients/sentry";
+import { isSentryLoaded, parseDsn } from "@/services/monitoring/helpers/sentry";
 
 import { formatRelease, selectSentry } from "./helpers/events";
 
