@@ -50,14 +50,6 @@ export default () => css`
       scale: 0.97;
     }
   }
-  @supports (position-area: block-start span-inline-end) {
-    [popover] {
-      inset: auto;
-      position-anchor: --preferences;
-      position-area: block-start span-inline-end;
-      margin: 0 0 0 -1px;
-    }
-  }
   [popover] > header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

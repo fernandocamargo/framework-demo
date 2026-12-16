@@ -26,7 +26,7 @@ type Skin = (typeof SKINS)[number];
 
 declare global {
   interface Window {
-    layoutShifts: LayoutShift[];
+    layoutShifts: RecordedShift[];
   }
 }
 
@@ -36,6 +36,19 @@ type LayoutShift = PerformanceEntry & {
     currentRect: DOMRectReadOnly;
     node: Node | null;
     previousRect: DOMRectReadOnly;
+  }[];
+  value: number;
+};
+
+type RecordedShift = {
+  hadRecentInput: boolean;
+  sources: {
+    className: string | undefined;
+    delta: number[];
+    startTime: number;
+    tag: string | undefined;
+    text: string | undefined;
+    value: number;
   }[];
   value: number;
 };
@@ -61,7 +74,28 @@ const prepare = async (
             Array.isArray(entry.sources),
         );
 
-      window.layoutShifts.push(...entries);
+      window.layoutShifts.push(
+        ...entries.map(({ hadRecentInput, sources, startTime, value }) => ({
+          hadRecentInput,
+          sources: sources.map(({ currentRect, node, previousRect }) => ({
+            className:
+              node && "className" in node
+                ? String(node.className)
+                : node?.parentElement?.className,
+            delta: [
+              currentRect.x - previousRect.x,
+              currentRect.y - previousRect.y,
+              currentRect.width - previousRect.width,
+              currentRect.height - previousRect.height,
+            ],
+            startTime,
+            tag: node?.nodeName,
+            text: node?.textContent?.trim().slice(0, 40),
+            value,
+          })),
+          value,
+        })),
+      );
     }).observe({ buffered: true, type: "layout-shift" });
 
     localStorage.setItem(
@@ -92,23 +126,7 @@ const shifts = (page: Page, includeInput = false) =>
     );
 
     return {
-      sources: entries.flatMap(({ sources, startTime, value }) =>
-        sources.map(({ currentRect, node, previousRect }) => ({
-          className:
-            node && "className" in node
-              ? String(node.className)
-              : node?.parentElement?.className,
-          delta: [
-            currentRect.x - previousRect.x,
-            currentRect.y - previousRect.y,
-            currentRect.width - previousRect.width,
-            currentRect.height - previousRect.height,
-          ],
-          startTime,
-          text: node?.textContent?.trim().slice(0, 40),
-          value,
-        })),
-      ),
+      sources: entries.flatMap(({ sources }) => sources),
       value: entries.reduce((sum, entry) => sum + entry.value, 0),
     };
   }, includeInput);
