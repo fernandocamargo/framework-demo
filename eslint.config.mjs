@@ -322,4 +322,28 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["src/components/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.*", "**/mocks.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              message:
+                "Do not mount React components in jsdom under src/. Verify UI behavior in e2e/ (or Storybook) and keep src/ tests pure.",
+              name: "@testing-library/react",
+            },
+          ],
+          patterns: [
+            {
+              group: ["@/clients", "@/clients/*"],
+              message: "Components must access clients through src/services/.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);

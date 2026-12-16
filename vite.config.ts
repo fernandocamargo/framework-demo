@@ -1,5 +1,6 @@
 import framework, {
   core,
+  CORE_RUNTIME_PATTERN,
 } from "@everything-dies/death-by-a-thousand-cuts/plugin";
 import babel from "@rolldown/plugin-babel";
 import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
@@ -111,7 +112,9 @@ export default defineConfig({
             {
               name: "core",
               priority: 2,
-              test: /(?:node_modules[\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\/]react-query|@reduxjs[\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\/]|@tanstack[\\/]query-core[\\/]build[\\/]modern[\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\b)|react-stately[\\/]dist[\\/]private[\\/]toast[\\/]useToastState\.mjs$|react-aria[\\/]dist[\\/]private[\\/]i18n[\\/](?:I18nProvider|useDefaultLocale|utils)\.mjs$)|node_modules[\\/]@everything-dies[\\/]death-by-a-thousand-cuts[\\/]src[\\/]dist[\\/]framework[\\/]runtime[\\/](?:activity-bus|activity-hook|activity-listener|activity-view|boundary|clients|commands|constants|deferred|errors|failure|failure-listener|handler-guard|i18n|index|interim|loader|message-folder|platform|popover|prefetch|queries|render-cycles|route|session|shortcut-scope|skins|style|telemetry-bus|telemetry-scope|telemetry-sensors|toasts|transition|ui)\.[jt]sx?$|src[\\/](?:helpers[\\/]http[\\/](?:index|error)\.ts$|store[\\/]slices[\\/]lab[\\/]helpers[\\/]session\.ts$|services[\\/]auth[\\/]))/,
+              test: new RegExp(
+                `(?:node_modules[\\\\/](?:(?:react|react-dom|scheduler|react-router|@tanstack[\\\\/]react-query|@reduxjs[\\\\/]toolkit|immer|react-redux|redux|redux-persist|@formatjs|intl-messageformat|react-intl|react-error-boundary|reselect|use-sync-external-store|clsx)[\\\\/]|@tanstack[\\\\/]query-core[\\\\/]build[\\\\/]modern[\\\\/](?!infiniteQueryBehavior|streamedQuery|mutationObserver|mutation\\b)|react-stately[\\\\/]dist[\\\\/]private[\\\\/]toast[\\\\/]useToastState\\.mjs$|react-aria[\\\\/]dist[\\\\/]private[\\\\/]i18n[\\\\/](?:I18nProvider|useDefaultLocale|utils)\\.mjs$)|${CORE_RUNTIME_PATTERN.source}|src[\\\\/](?:helpers[\\\\/]http[\\\\/](?:index|error)\\.ts$|store[\\\\/]slices[\\\\/]lab[\\\\/]helpers[\\\\/]session\\.ts$|services[\\\\/]auth[\\\\/]))`,
+              ),
             },
           ],
         },
@@ -156,21 +159,6 @@ export default defineConfig({
       generateBundle: { handler: copy, order: "post" },
       name: "stockroom:pages-fallback",
     },
-    {
-      apply: "build",
-      config: () => ({
-        resolve: {
-          alias: [
-            {
-              find: /^@formatjs\/icu-messageformat-parser$/,
-              replacement: "@formatjs/icu-messageformat-parser/no-parser.js",
-            },
-          ],
-        },
-      }),
-      // Stockroom's production messages come from compiled folders.
-      name: "stockroom:compiled-icu",
-    },
     // After all other plugins so hidden source maps reflect the final bundle and stay out of dist/.
     createSentryPlugin(),
   ],
@@ -189,7 +177,7 @@ export default defineConfig({
             "perf/*.test.jsx",
           ],
           name: "unit",
-          setupFiles: ["src/test-setup.ts"],
+          setupFiles: ["framework/testing/auto"],
         },
       },
       {

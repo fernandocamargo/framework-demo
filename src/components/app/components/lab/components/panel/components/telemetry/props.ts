@@ -1,5 +1,5 @@
-import { DEFAULT_HOST } from "@/clients/posthog/constants";
 import { env } from "@/environment";
+import { DEFAULT_HOST } from "@/services/telemetry/constants";
 
 export const resolveSinkHost = (
   key: string | undefined,

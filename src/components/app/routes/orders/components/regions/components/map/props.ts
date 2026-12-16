@@ -1,4 +1,4 @@
-import { STYLE } from "@/clients/openfreemap/constants";
+import { STYLE } from "@/services/orders/constants";
 
 import { includes } from "./helpers/markers";
 

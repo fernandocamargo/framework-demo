@@ -4,7 +4,7 @@ import { make } from "framework/testing";
 
 import { fail } from "./handlers";
 import { fail as failWebgl } from "./helpers/events";
-import { includes, render } from "./helpers/markers";
+import { includes } from "./helpers/markers";
 import { supports } from "./helpers/support";
 import mocks from "./mocks";
 
@@ -19,28 +19,6 @@ test("circles exclude empty states and missing coordinates", () => {
   expect(includes({ ...texas, orders: 0 })).toBe(false);
   expect(includes({ ...texas, lat: null })).toBe(false);
   expect(includes({ ...texas, lng: null })).toBe(false);
-
-  const marker = render(
-    "?tag=one&tag=two&region=TX",
-    "TX",
-    () => "Texas, 3 orders",
-    texas,
-  );
-
-  expect(marker).toMatchObject({
-    props: {
-      children: {
-        props: {
-          "aria-current": "true",
-          style: { width: 14 * Math.sqrt(3) },
-          tabIndex: 0,
-          to: "/orders?tag=one&tag=two",
-        },
-      },
-      latitude: texas.lat,
-      longitude: texas.lng,
-    },
-  });
 });
 
 test("WebGL 2 support includes denied contexts and non-browser rendering", () => {

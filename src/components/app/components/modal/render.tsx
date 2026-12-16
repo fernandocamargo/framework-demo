@@ -1,8 +1,7 @@
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { UNSAFE_PortalProvider as PortalProvider } from "react-aria/PortalProvider";
 
-import { find } from "@/helpers/portal";
-import { ShortcutScope, TelemetryAnchor } from "framework/ui";
+import { portalContainer, ShortcutScope, TelemetryAnchor } from "framework/ui";
 
 export default ({
   children,
@@ -17,7 +16,7 @@ export default ({
   },
 }) => (
   <ShortcutScope>
-    <PortalProvider getContainer={find}>
+    <PortalProvider getContainer={portalContainer}>
       <TelemetryAnchor>
         <ModalOverlay
           className={className}

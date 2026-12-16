@@ -21,34 +21,19 @@ export const encode = (
     { escapeFormulae: /^\s*[=+\-@\t\r\n＝＋－＠]/u, quotes: true },
   );
 
-export const delay = (resolve: () => void) => setTimeout(resolve, 0);
-
-export const waitTick = () => new Promise<void>(delay);
-
-export const save = async (
+export const writeCsv = (
+  saveText: (
+    filename: string,
+    content: string,
+    mimeType: string,
+  ) => Promise<void>,
   date: string,
   fields: string[],
   rows: readonly Row[],
   { default: { unparse } }: { default: typeof Papa },
-) => {
-  const contents = encode(unparse, fields, rows);
-
-  const url = URL.createObjectURL(
-    new Blob([contents], { type: "text/csv;charset=utf-8" }),
+) =>
+  saveText(
+    `report-${date}.csv`,
+    encode(unparse, fields, rows),
+    "text/csv;charset=utf-8",
   );
-
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = `report-${date}.csv`;
-  document.body.append(link);
-
-  try {
-    link.click();
-    link.remove();
-    await waitTick();
-  } finally {
-    link.remove();
-    URL.revokeObjectURL(url);
-  }
-};

@@ -1,4 +1,4 @@
-import { read } from "@/clients/flags/configuration";
+import { read } from "@/services/flags/helpers/configuration";
 
 export default ({
   className,

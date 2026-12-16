@@ -1,17 +1,12 @@
-import { lazy } from "react";
+import { portalContainer, ToastOutlet } from "framework/ui";
 
-import { find } from "@/helpers/portal";
-import { ToastOutlet } from "framework/ui";
-
-import { loadNotification } from "./helpers/queue";
-
-export const Notification = lazy(loadNotification);
+import { Notification } from "./helpers/queue";
 
 export default ({ className, i18n: { title } }) => (
   <ToastOutlet
     className={className}
     title={title}
-    getContainer={find}
+    getContainer={portalContainer}
     notification={Notification}
   />
 );
