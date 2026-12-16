@@ -394,7 +394,7 @@ export const checkSkinWidth = async (
 ) => {
   const errors: string[] = [];
 
-  if (skin === "atelier") {
+  if (skin === "atelier" || skin === "monolith") {
     page.on("pageerror", recordError.bind(undefined, errors));
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
@@ -430,6 +430,12 @@ export const checkSkinWidth = async (
   expect(errors).toEqual([]);
 };
 
+export const PREPAINT_BG = {
+  atelier: { dark: "rgb(14, 13, 12)", light: "rgb(244, 241, 235)" },
+  monolith: { dark: "rgb(10, 11, 13)", light: "rgb(242, 241, 237)" },
+  saas: { dark: "rgb(11, 15, 23)", light: "rgb(248, 250, 252)" },
+} as const;
+
 export const checkPrepaint = async (
   page: Page,
   skin: (typeof SKINS)[number],
@@ -457,7 +463,7 @@ export const checkPrepaint = async (
   } else {
     await expect(document).toHaveCSS(
       "background-color",
-      skin === "saas" ? "rgb(11, 15, 23)" : "rgb(14, 13, 12)",
+      PREPAINT_BG[skin].dark,
     );
   }
 
@@ -478,7 +484,7 @@ export const checkPrepaint = async (
     await expect(document).toHaveCSS("color-scheme", "light");
     await expect(document).toHaveCSS(
       "background-color",
-      skin === "saas" ? "rgb(248, 250, 252)" : "rgb(244, 241, 235)",
+      PREPAINT_BG[skin].light,
     );
   }
 };
@@ -519,13 +525,15 @@ for (const skin of SKINS)
   }) => checkPrepaint(page, skin));
 
 for (const skin of SKINS) {
-  for (const width of skin === "atelier" ? [390, 320] : [390])
+  for (const width of skin === "atelier" || skin === "monolith"
+    ? [390, 320]
+    : [390])
     test(`the ${skin} skin contains every page and both dialogs at ${width} pixels`, async ({
       page,
     }) => checkSkinWidth(page, skin, width));
 }
 
-for (const skin of ["saas", "atelier"] as const)
+for (const skin of ["saas", "atelier", "monolith"] as const)
   test(`${skin} switches modes and adapts the shell without browser errors`, async ({
     page,
   }) => {
@@ -562,6 +570,21 @@ for (const skin of ["saas", "atelier"] as const)
 
         expect(box.width).toBeLessThan(1280);
         expect(box.x + box.width / 2).toBeCloseTo(640, 0);
+      } else if (skin === "monolith") {
+        const dock = page.getByRole("contentinfo", { name: "Tools" });
+        await expect(navigation).toHaveCSS("display", "flex");
+        await expect(dock).toHaveCSS("position", "fixed");
+        await expect(dock).toHaveCSS("bottom", "16px");
+        await expect(dock).toHaveCSS("right", "16px");
+        await expect(dock).toHaveCSS("border-radius", "0px");
+        await expect(dock).toHaveCSS("box-shadow", "none");
+
+        const box = await dock.boundingBox();
+
+        if (!box) throw new Error("Could not measure the utility dock");
+
+        expect(box.width).toBeLessThan(1280);
+        expect(box.x + box.width).toBeCloseTo(1264, 0);
       } else {
         await expect(header).toHaveCSS("width", "232px");
         await expect(navigation).toHaveCSS("display", "grid");
