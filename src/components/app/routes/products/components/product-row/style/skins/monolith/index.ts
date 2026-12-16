@@ -74,10 +74,14 @@ export default () => css`
     letter-spacing: -0.045em;
   }
   .actuator {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: var(--control) max-content var(--control);
     align-items: center;
     gap: var(--space-1);
+    min-block-size: var(--control);
+  }
+  .actuator > [itemprop="inventoryLevel"] {
+    grid-column: 2;
   }
   .actuator > button {
     min-inline-size: var(--control);
