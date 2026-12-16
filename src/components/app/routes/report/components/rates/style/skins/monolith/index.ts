@@ -72,7 +72,7 @@ export default () => css`
   }
   .quotes,
   .tape {
-    padding-inline: var(--gutter);
+    min-inline-size: 0;
   }
   .places > summary {
     padding: var(--space-3) var(--space-4);

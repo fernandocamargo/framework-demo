@@ -1,6 +1,7 @@
 import {
   responseHandlers,
   RESPONSES,
+  synchronize,
   titleOf,
 } from "@everything-dies/death-by-a-thousand-cuts/storybook/browser";
 import type { Decorator, Preview, StoryContext } from "@storybook/react-vite";
@@ -102,8 +103,15 @@ export const describe = (value: (typeof LOCALES)[number]) => {
   };
 };
 
+export const prepareStory = async (
+  context: StoryContext & { msw?: MswApi },
+) => {
+  applyResponse(context);
+  await synchronize(context);
+};
+
 export default {
-  beforeEach: applyResponse,
+  beforeEach: prepareStory,
   decorators: [inRoot],
   globalTypes: {
     locale: {

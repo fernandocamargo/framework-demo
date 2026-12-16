@@ -42,7 +42,7 @@
 
 ## Design system, skins, i18n, and shell UX
 
-- **Four skins × Light and Dark modes:** Switch live between `default`, `saas`, `atelier`, and render-swappable `monolith` skins — each with Light and Dark palettes, OKLCH route-tinted paper stocks, distinct layout densities, and lazy-loaded folder-scoped CSS with zero unused skin styles in the bundle.
+- **Four skins × Light and Dark modes:** Switch live between `default`, `saas`, `atelier`, and render-swappable `monolith` skins (layout overrides across Report, Stock, Products, and Orders) — each with Light and Dark palettes, OKLCH route-tinted paper stocks, distinct layout densities, lazy-loaded folder-scoped CSS with zero unused skin styles in the bundle, and W3C DTCG token exports (`npm run tokens`, see [Design tokens & Figma bridge](docs/design-tokens.md)).
 - **Internationalization (`en` and `pt-BR`):** Every user-facing string is compiled through FormatJS ICU messages with checked argument signatures and live locale switching in shell settings.
 - **Shell workflows & accessibility:** Command Palette (<kbd>⌘</kbd>+<kbd>K</kbd>) with searchable routes and actions, keyboard shortcut directory, guided interactive product Tour, React Aria accessible controls and modal sheets, View Transitions and non-shifting interim placeholders, session/role switcher, runtime feature-flag toggles, and Schema.org `30.1` microdata validated on rendered HTML.
 - **Storybook Workshop & Figma Design System:** [Storybook](https://fernandocamargo.github.io/framework-demo/storybook/) auto-generates 160 folder stories (+ 2 check stories) from component `mocks.ts` files — organized under **Primitives → Compositions → Pages** (adapted from [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds)), synchronized with the [Stockroom Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr), with live Skin, Locale, and Response toolbar switchers, axe-core accessibility audits, and 3-browser computed-style parity against production.
@@ -55,14 +55,14 @@ Open the **Network lab** panel inside the running app ([`components/lab/`](src/c
 
 - **Live failure injection:** Inject latency, failure rates, forced `500`/`429` responses, offline mode, token expiry/revocation, and mid-edit conflicts to verify error boundaries, in-place retry, toast notifications, and optimistic cache rollback on demand.
 - **Render-cycle inspector:** Highlight live React render activity across the page while keeping `0` wasted commits, discards, or unmounts across the 54-run `perf:gate`.
-- **Error monitoring (Sentry):** Unhandled errors and boundary catches flow through [`src/components/root/failure.ts`](src/components/root/failure.ts) → [`src/services/monitoring/`](src/services/monitoring), loading `@sentry/browser` lazily on the first failure with hidden source maps uploaded automatically in CI.
-- **Product telemetry (PostHog EU):** Cookieless, memory-persisted analytics (zero autocapture, zero external script loading or session recording) wired through [`src/services/telemetry/`](src/services/telemetry). Component `telemetry.ts` descriptors compose human-readable UI trails and session narratives along the component tree — including across portaled modals and dialogs.
+- **Error monitoring (Sentry):** Unhandled errors and boundary catches flow through [`src/components/root/failure.ts`](src/components/root/failure.ts) → [`src/services/monitoring/`](src/services/monitoring), loading only the tree-shaken Sentry core lazily on the first failure (`~29 KB` gzip) with hidden source maps uploaded in CI and build-time unresolved issue snapshots in Network lab.
+- **Product telemetry (PostHog EU):** Cookieless, memory-persisted analytics via `posthog-js/dist/module.slim.no-external` (`~56 KB` gzip, zero autocapture, zero external script loading or session recording) wired through [`src/services/telemetry/`](src/services/telemetry). Component `telemetry.ts` descriptors compose human-readable UI trails and session narratives along the component tree — including across portaled modals and dialogs.
 
 ---
 
 ## Built on `@everything-dies/death-by-a-thousand-cuts`
 
-Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.3.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
+Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.4.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
 
 - **[How the build wires a folder & folder contract](https://github.com/everything-dies/death-by-a-thousand-cuts#how-the-build-wires-a-folder)** — compiler wiring, layer filenames, exports, and `dbatc` CLI
 - **[Testing philosophy: E2E-first, DST, and local signoff](https://github.com/everything-dies/death-by-a-thousand-cuts#testing-philosophy-e2e-first-deterministic-simulation-testing-dst-and-local-signoff)** — implemented here in [`e2e/dst/`](e2e/dst) and [`tools/signoff.ts`](tools/signoff.ts)

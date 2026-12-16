@@ -119,6 +119,8 @@ export default defineConfig({
     },
   },
   define: {
+    __SENTRY_DEBUG__: false,
+    __SENTRY_TRACING__: false,
     "import.meta.env.FRAMEWORK_SESSION_DEVTOOLS_NAME":
       JSON.stringify("Stockroom session"),
     "import.meta.env.FRAMEWORK_SESSION_STORAGE_KEY":

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { check } from "./fixtures/microdata.ts";
 import { settle } from "./fixtures/navigation.ts";
+import { mockOrders } from "./fixtures/orders.ts";
 import { mockProducts } from "./fixtures/products.ts";
 import { mockReport } from "./fixtures/report.ts";
 import { enter } from "./fixtures/session.ts";
@@ -11,6 +12,7 @@ const routes = [
   { path: "/report", root: 'section[aria-labelledby="report-rates"]' },
   { path: "/stock", root: 'article[aria-labelledby="stock-headline"]' },
   { path: "/products", root: 'li[itemtype="https://schema.org/Product"]' },
+  { path: "/orders", root: 'section[aria-labelledby="orders-title"]' },
 ];
 
 test("Settings swaps each live render skin and restores the default", async ({
@@ -18,6 +20,7 @@ test("Settings swaps each live render skin and restores the default", async ({
 }) => {
   await mockReport(page);
   await mockProducts(page);
+  await mockOrders(page);
   await page.setViewportSize({ height: 900, width: 1280 });
   await page.goto("/report");
   await enter(page);
