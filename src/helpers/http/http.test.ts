@@ -468,3 +468,113 @@ test(
   "send retains the request signal across garbage collection until wire settles",
   checkAbortRetention,
 );
+
+export const headerOf = (call: Parameters<Wire> | undefined, name: string) =>
+  new Headers(call?.[1].headers).get(name);
+
+export async function checkCrossOriginBearer() {
+  const wire = vi
+    .fn<Wire>()
+    .mockResolvedValueOnce(
+      Response.json({ accessToken: "access-1", refreshToken: "refresh-1" }),
+    )
+    .mockResolvedValueOnce(status(500))
+    .mockResolvedValueOnce(status(401))
+    .mockResolvedValueOnce(
+      Response.json({ accessToken: "access-2", refreshToken: "refresh-2" }),
+    )
+    .mockResolvedValueOnce(Response.json("ready"))
+    .mockResolvedValueOnce(Response.json({}))
+    .mockResolvedValueOnce(Response.json("guest"));
+
+  const http = connectAuthenticated(wire);
+
+  await http.post("/auth/login", { password: "secret", username: "emilys" });
+  expect(headerOf(wire.mock.calls[0], "authorization")).toBeNull();
+
+  await expect(http.get("/auth/me", isText)).resolves.toBe("ready");
+  expect(headerOf(wire.mock.calls[1], "authorization")).toBe("Bearer access-1");
+  expect(headerOf(wire.mock.calls[2], "authorization")).toBe("Bearer access-1");
+  expect(wire.mock.calls[3]?.[0]).toBe("https://example.test/auth/refresh");
+  expect(headerOf(wire.mock.calls[3], "authorization")).toBeNull();
+  expect(wire.mock.calls[3]?.[1].body).toBe(
+    JSON.stringify({ refreshToken: "refresh-1" }),
+  );
+  expect(headerOf(wire.mock.calls[4], "authorization")).toBe("Bearer access-2");
+
+  await http.post("/auth/logout", {});
+  expect(headerOf(wire.mock.calls[5], "authorization")).toBeNull();
+
+  await expect(http.get("/auth/me", isText)).resolves.toBe("guest");
+  expect(headerOf(wire.mock.calls[6], "authorization")).toBeNull();
+}
+
+export async function checkSameOriginCookies() {
+  const origin = globalThis.location.origin;
+
+  const wire = vi
+    .fn<Wire>()
+    .mockResolvedValueOnce(
+      Response.json({ accessToken: "access-1", refreshToken: "refresh-1" }),
+    )
+    .mockResolvedValueOnce(status(401))
+    .mockResolvedValueOnce(
+      Response.json({ accessToken: "access-2", refreshToken: "refresh-2" }),
+    )
+    .mockResolvedValueOnce(Response.json("ready"));
+
+  const http = createHttp({
+    authenticate: true,
+    backoff: 0,
+    baseUrl: origin,
+    wire,
+  });
+
+  await http.post("/auth/login", { password: "secret", username: "emilys" });
+  await expect(http.get("/auth/me", isText)).resolves.toBe("ready");
+  expect(wire.mock.calls[2]?.[0]).toBe(`${origin}/auth/refresh`);
+  expect(wire.mock.calls[2]?.[1].body).toBe("{}");
+  expect(
+    wire.mock.calls.every((call) => !headerOf(call, "authorization")),
+  ).toBe(true);
+}
+
+export async function checkCrossOriginWithoutTokens() {
+  const wire = vi
+    .fn<Wire>()
+    .mockResolvedValueOnce(Response.json({}))
+    .mockResolvedValueOnce(Response.json("ready"))
+    .mockResolvedValueOnce(
+      Response.json({ accessToken: "access-1", refreshToken: "refresh-1" }),
+    )
+    .mockResolvedValueOnce(status(401))
+    .mockResolvedValueOnce(Response.json("cleared"));
+
+  const http = connectAuthenticated(wire);
+
+  await http.post("/auth/login", {});
+  await expect(http.get("/auth/me", isText)).resolves.toBe("ready");
+  expect(headerOf(wire.mock.calls[1], "authorization")).toBeNull();
+
+  await http.post("/auth/login", {});
+  await expect(http.post("/auth/login", {})).rejects.toMatchObject({
+    status: 401,
+  });
+  await expect(http.get("/auth/me", isText)).resolves.toBe("cleared");
+  expect(headerOf(wire.mock.calls[4], "authorization")).toBeNull();
+}
+
+test(
+  "cross-origin auth uses in-memory bearer tokens on reads, retries, refresh and logout",
+  checkCrossOriginBearer,
+);
+
+test(
+  "same-origin auth remains cookie-only even when login and refresh return tokens",
+  checkSameOriginCookies,
+);
+
+test(
+  "cross-origin auth omits bearer headers without tokens and clears stale tokens on login",
+  checkCrossOriginWithoutTokens,
+);

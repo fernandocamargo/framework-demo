@@ -277,11 +277,14 @@ export default () => css`
     }
     > footer[popover] {
       position: fixed;
-      inset: auto 0 calc(56px + env(safe-area-inset-bottom));
+      inset: auto 0 calc(56px + var(--space-3) + env(safe-area-inset-bottom));
       display: none;
       grid-template-columns: minmax(0, 1fr);
       inline-size: 100%;
-      max-block-size: calc(100dvh - 144px - env(safe-area-inset-bottom));
+      max-block-size: calc(
+        100dvh - var(--header) - 56px - var(--space-4) -
+          env(safe-area-inset-bottom)
+      );
       padding: 0;
       anchor-name: --tools;
       view-transition-name: none;

@@ -187,3 +187,53 @@ test("a simulated expired access token uses one cookie refresh and restores the 
   });
   expect(read().settings.expired).toBe(false);
 });
+
+test("a simulated expired access token refreshes cross-origin bearer tokens and updates Authorization", async () => {
+  const wire = vi.fn<Wire>().mockImplementation(async (address) => {
+    if (address.endsWith("/auth/login"))
+      return Response.json({
+        accessToken: "access-1",
+        refreshToken: "refresh-1",
+      });
+
+    if (address.endsWith("/http/401"))
+      return Response.json({ message: "Expired." }, { status: 401 });
+
+    if (address.endsWith("/auth/refresh"))
+      return Response.json({
+        accessToken: "access-2",
+        refreshToken: "refresh-2",
+      });
+
+    return Response.json("ready");
+  });
+
+  const client = createHttp({
+    authenticate: true,
+    baseUrl: "https://example.test",
+    lab: true,
+    wire,
+  });
+
+  await client.post("/auth/login", { password: "secret", username: "emilys" });
+  change({ expired: true, tokenMinutes: 5 });
+  await expect(client.patch("/products/1", { stock: 7 }, isText)).resolves.toBe(
+    "ready",
+  );
+  expect(wire.mock.calls.map(([address]) => address)).toEqual([
+    "https://example.test/auth/login",
+    "https://example.test/http/401",
+    "https://example.test/auth/refresh",
+    "https://example.test/products/1",
+  ]);
+  expect(wire.mock.calls[2]?.[1].body).toBe(
+    JSON.stringify({ expiresInMins: 5, refreshToken: "refresh-1" }),
+  );
+  expect(
+    new Headers(wire.mock.calls[2]?.[1].headers).get("authorization"),
+  ).toBeNull();
+  expect(
+    new Headers(wire.mock.calls[3]?.[1].headers).get("authorization"),
+  ).toBe("Bearer access-2");
+  expect(read().settings.expired).toBe(false);
+});

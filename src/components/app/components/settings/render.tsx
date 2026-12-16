@@ -31,6 +31,7 @@ export default ({
     </button>
     <dialog
       aria-label={preferences({ locale, skin })}
+      data-react-aria-top-layer="true"
       id="preferences"
       popover="auto"
     >

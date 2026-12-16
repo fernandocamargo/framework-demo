@@ -409,3 +409,21 @@ test("render cycles stays dormant until toggled on, then counts only committing 
   await expect(toggle).not.toBeChecked();
   await expect(page.locator("[data-framework-render-overlay]")).toHaveCount(0);
 });
+
+test("Escape closes the network lab only after any open dialog", async ({
+  page,
+}) => {
+  const panel = await open(page);
+  await expect(panel).toBeVisible();
+
+  await page.getByRole("link", { exact: true, name: "Lamp A" }).click();
+  const dialog = page.getByRole("dialog", { name: "Lamp A" });
+  await expect(dialog).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(panel).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+});

@@ -1,20 +1,24 @@
 import { ADDRESS } from "@/components/app/components/tour/constants";
 
 import { describe } from "./helpers/problem";
-import { restore } from "./helpers/restore";
+import {
+  restoreLocale as putBackLocale,
+  restoreSkin as putBackSkin,
+  restore,
+} from "./helpers/restore";
 import type { Context } from "./types";
 
 export const STEPS = [
   "address",
   "product",
+  "report",
   "slow",
   "failing",
-  "healed",
   "person",
   "flag",
   "skin",
+  "monolith",
   "language",
-  "finished",
 ] as const;
 
 export const description =
@@ -42,6 +46,13 @@ export const openProduct = ({ props: { change, navigate } }) => {
   return undefined;
 };
 
+export const openReport = ({ props: { change, navigate } }) => {
+  change({ failureRate: 0, force: 0, latency: 0, offline: false });
+  navigate("/report", { flushSync: true, preventScrollReset: true });
+
+  return undefined;
+};
+
 export const slowRequests = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 0, latency: 1500, offline: false });
   navigate("/products?sort=price:desc&page=2", {
@@ -62,11 +73,11 @@ export const breakRequests = ({ props: { change, navigate } }) => {
   return undefined;
 };
 
-export const healRequests = ({ props: { change, navigate } }) => {
+export const enterPerson = ({ props: { change, navigate } }) => {
   change({ failureRate: 0, force: 0, latency: 0, offline: false });
   navigate(ADDRESS, { flushSync: true, preventScrollReset: true });
 
-  return undefined;
+  return { error: null };
 };
 
 export const readMessages = ({
@@ -83,14 +94,38 @@ export const forgetError = () => ({ error: null });
 
 export const rememberRemote = () => ({ remote: true });
 
+export const forgetRemote = () => ({ remote: false });
+
 export const wearAtelier = ({ props: { setSkin } }) => {
   setSkin("atelier");
 
   return undefined;
 };
 
+export const restoreSkin = ({ context: { before }, props: { setSkin } }) => {
+  putBackSkin(before, setSkin);
+
+  return undefined;
+};
+
+export const wearMonolith = ({ props: { navigate, setSkin } }) => {
+  setSkin("monolith");
+  navigate("/report", { flushSync: true, preventScrollReset: true });
+
+  return undefined;
+};
+
 export const speakPortuguese = ({ props: { setLocale } }) => {
   setLocale("pt-BR");
+
+  return undefined;
+};
+
+export const restoreLocale = ({
+  context: { before },
+  props: { setLocale },
+}) => {
+  putBackLocale(before, setLocale);
 
   return undefined;
 };
@@ -105,7 +140,7 @@ export const tidy = ({
   restore(before, setLocale, setSkin);
   close?.();
 
-  return { before: null };
+  return { before: null, error: null, remote: false };
 };
 
 export default ({ async: { serve, signIn } }) => ({
@@ -123,6 +158,16 @@ export default ({ async: { serve, signIn } }) => ({
     on: {
       back: { actions: showAddress, target: "address" },
       leave: { actions: tidy },
+      next: "report",
+    },
+  },
+  report: {
+    description:
+      "The report opens with a live Kraken BTC/USD trade tape and FX rates.",
+    entry: openReport,
+    on: {
+      back: "product",
+      leave: { actions: tidy },
       next: "slow",
     },
   },
@@ -130,7 +175,7 @@ export default ({ async: { serve, signIn } }) => ({
     description: "Requests wait 1.5 seconds while the second page loads.",
     entry: slowRequests,
     on: {
-      back: "product",
+      back: "report",
       leave: { actions: tidy },
       next: "failing",
     },
@@ -142,28 +187,21 @@ export default ({ async: { serve, signIn } }) => ({
     on: {
       back: "slow",
       leave: { actions: tidy },
-      next: "healed",
-    },
-  },
-  healed: {
-    description: "The network recovers and the first catalogue page returns.",
-    entry: healRequests,
-    on: {
-      back: "failing",
-      leave: { actions: tidy },
       next: "person",
     },
   },
   person: {
-    description: "Emily signs in with the demo admin account.",
-    entry: forgetError,
+    description:
+      "Network faults clear, the first catalogue page returns, and Emily signs in as admin.",
+    entry: enterPerson,
+    exit: forgetError,
     invoke: {
       input: readMessages,
       onError: { actions: rememberError },
       src: signIn,
     },
     on: {
-      back: "healed",
+      back: "failing",
       leave: { actions: tidy },
       next: "flag",
     },
@@ -183,26 +221,29 @@ export default ({ async: { serve, signIn } }) => ({
   skin: {
     description: "The page wears the atelier skin.",
     entry: wearAtelier,
+    exit: forgetRemote,
     on: {
-      back: "flag",
+      back: { actions: restoreSkin, target: "flag" },
+      leave: { actions: tidy },
+      next: "monolith",
+    },
+  },
+  monolith: {
+    description:
+      "The monolith skin reshapes /report into a cockpit and live tape rail.",
+    entry: wearMonolith,
+    on: {
+      back: { actions: showAddress, target: "skin" },
       leave: { actions: tidy },
       next: "language",
     },
   },
   language: {
-    description: "The page and tour use Brazilian Portuguese.",
+    description:
+      "The page and tour use Brazilian Portuguese, and Finish restores the original appearance.",
     entry: speakPortuguese,
     on: {
-      back: "skin",
-      leave: { actions: tidy },
-      next: "finished",
-    },
-  },
-  finished: {
-    description:
-      "Finish restores the original appearance and disables network faults.",
-    on: {
-      back: "language",
+      back: { actions: restoreLocale, target: "monolith" },
       leave: { actions: tidy },
       next: { actions: tidy },
     },

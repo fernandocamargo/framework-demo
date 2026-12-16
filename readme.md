@@ -14,7 +14,7 @@
 
 **Stockroom** is a live inventory back-office and market-observatory showcase application built on [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`@everything-dies/dbatc` / `@everything-dies/dba1000c`). Across 68 component folders in `src/`, product code calls **zero React hooks** while combining REST, GraphQL, WebSocket, and MQTT live feeds, optimistic mutations, XState conflict workflows, role-based access control, multi-skin theming, Sentry error monitoring, cookieless PostHog telemetry, and Deterministic Simulation Testing.
 
-**[Live app](https://fernandocamargo.github.io/framework-demo/)** · **[Storybook workshop](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr)** · **[Framework repo](https://github.com/everything-dies/death-by-a-thousand-cuts)**
+**[Live app](https://fernandocamargo.github.io/framework-demo/)** · **[Storybook workshop](https://fernandocamargo.github.io/framework-demo/storybook/)** · **[Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr)** · **[Design tokens (W3C DTCG)](https://fernandocamargo.github.io/framework-demo/tokens/index.json)** · **[Framework repo](https://github.com/everything-dies/death-by-a-thousand-cuts)**
 
 <p>
   <a href="https://fernandocamargo.github.io/framework-demo/">
@@ -46,6 +46,14 @@
 - **Internationalization (`en` and `pt-BR`):** Every user-facing string is compiled through FormatJS ICU messages with checked argument signatures and live locale switching in shell settings.
 - **Shell workflows & accessibility:** Command Palette (<kbd>⌘</kbd>+<kbd>K</kbd>) with searchable routes and actions, keyboard shortcut directory, guided interactive product Tour, React Aria accessible controls and modal sheets, View Transitions and non-shifting interim placeholders, session/role switcher, runtime feature-flag toggles, and Schema.org `30.1` microdata validated on rendered HTML.
 - **Storybook Workshop & Figma Design System:** [Storybook](https://fernandocamargo.github.io/framework-demo/storybook/) auto-generates 160 folder stories (+ 2 check stories) from component `mocks.ts` files — organized under **Primitives → Compositions → Pages** (adapted from [Figma Simple Design System (`figma/sds`)](https://github.com/figma/sds)), synchronized with the [Stockroom Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr), with live Skin, Locale, and Response toolbar switchers, axe-core accessibility audits, and 3-browser computed-style parity against production.
+
+### Figma, `figma/sds`, and Figma Code Connect
+
+Stockroom connects design and engineering through a structured workflow linking the [Stockroom Figma Design System](https://www.figma.com/design/bfAYytVXahbZ24LNmKnnwr) to production code:
+
+- **Taxonomy adapted from [`figma/sds`](https://github.com/figma/sds):** Storybook and semantic token organization adopt the **Primitives → Compositions → Pages** hierarchy from Figma's Simple Design System community library.
+- **W3C DTCG token exports:** All four skins (`default`, `saas`, `atelier`, `monolith`) across Light and Dark modes export to DTCG 2025.10 JSON via `npm run tokens` (published live at [tokens/index.json](https://fernandocamargo.github.io/framework-demo/tokens/index.json)), ready for Tokens Studio or Figma's Variables REST API (see [`docs/design-tokens.md`](docs/design-tokens.md)).
+- **Figma Code Connect & zero-refactor skinning:** Published Figma components map via [Figma Code Connect](https://developers.figma.com/docs/code-connect/) (`.figma.ts` templates) directly to Stockroom folder components, displaying real production imports and props in Dev Mode. Meanwhile, `style/skins/` and `render/skins/` let designers iterate on density, visual style, and layout structures (`monolith`) without refactoring business logic, statecharts, or access control.
 
 ---
 

@@ -43,3 +43,18 @@ export type HttpErrorDetails = {
 export type HttpSlot = {
   client?: Promise<HttpClient>;
 };
+
+export type RefreshBody = {
+  expiresInMins?: number;
+  refreshToken?: string;
+};
+
+export type TokenHolder = {
+  access?: string;
+  refresh?: string;
+};
+
+export type TokenPair = {
+  accessToken: string;
+  refreshToken?: string;
+};

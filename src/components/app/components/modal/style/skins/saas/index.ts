@@ -19,9 +19,12 @@ export default () => css`
   > .react-aria-Modal {
     inline-size: min(48rem, 100%);
     min-block-size: 10rem;
-    max-block-size: calc(100dvh - clamp(64px, 14vh, 144px));
-    overflow: auto;
-    overscroll-behavior: contain;
+    max-block-size: calc(
+      100dvh - clamp(32px, 7vh, 72px) - var(--footer) - 36px
+    );
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
     border: 1px solid var(--layer-border);
     border-radius: var(--radius-l);
     background: var(--layer);
@@ -44,6 +47,10 @@ export default () => css`
   }
   .react-aria-Dialog {
     min-inline-size: 0;
+    min-block-size: 0;
+    max-block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 0;
     background: transparent;
     box-shadow: none;
