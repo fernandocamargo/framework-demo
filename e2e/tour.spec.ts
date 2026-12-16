@@ -375,7 +375,9 @@ export async function verifyMobileMoreDrawer({ page }: { page: Page }) {
   await launcher.click();
   await expect(panel(page)).toBeVisible();
   await expect(page.locator("#tools:popover-open")).toHaveCount(0);
-  await expect(launcher).not.toHaveAttribute("aria-busy", "true");
+  await expect(
+    tools.locator('button[data-tour-open="true"]'),
+  ).not.toHaveAttribute("aria-busy", "true");
 }
 
 for (const [skin, viewport] of [
