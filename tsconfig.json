@@ -1,42 +1,23 @@
 {
-  // The app's project. The framework's TypeScript plugin types every argument the framework
-  // injects: editors load it when they run this project's TypeScript, and `npm run typecheck`
-  // runs it through dbatc check-types. Plain `tsc -p .` does not load plugins, so
-  // it would report those arguments as implicit `any`.
-  // `rootDirs` merges the declarations the Vite plugin writes for component folders
-  // (.framework-types/, written by `npm run types`) with the sources. The story files the
-  // framework writes for Storybook (.cache/framework/stories/, `npm run stories`) are checked with them.
+  "extends": "@everything-dies/death-by-a-thousand-cuts/tsconfig.json",
+  // The app's project extends the framework's TypeScript preset (which wires the plugin,
+  // strictness, bundler resolution, and rootDirs). `npm run typecheck` runs it through
+  // dbatc check-types so framework-injected layer arguments are typed cleanly.
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
     "lib": ["ES2022", "ES2024.Promise", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
     "isolatedModules": true,
     "moduleDetection": "force",
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "allowJs": true,
-    "jsx": "react-jsx",
-    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["vite/client", "vitest/globals"],
-    "rootDirs": [".", "./.framework-types"],
     "paths": {
       "#environment": ["./.framework-types/environment.d.ts"],
       "@/*": ["./src/*", "./.framework-types/src/*"]
-    },
-    "plugins": [
-      {
-        "name": "@everything-dies/death-by-a-thousand-cuts/typescript",
-        "root": "./src"
-      }
-    ]
+    }
   },
   "include": [
     "src",

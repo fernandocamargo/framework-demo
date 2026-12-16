@@ -14,7 +14,7 @@ export const endpoint = `https://de.sentry.io/api/0/projects/${organization}/${p
 export const sanitize = Schema.decodeUnknownSync(Schema.Array(issueSchema));
 
 export async function fetchSentrySnapshot(
-  token = process.env.SENTRY_AUTH_TOKEN,
+  token = process.env.SENTRY_ISSUES_TOKEN ?? process.env.SENTRY_AUTH_TOKEN,
   path = "public/sentry-snapshot.json",
   request = fetch,
 ) {

@@ -32,7 +32,7 @@ export const parseDsn = (dsn: string | undefined): SentryTarget | undefined => {
   }
 };
 
-export const importSentry: SentryLoader = () => import("@sentry/browser");
+export const importSentry: SentryLoader = () => import("./sdk");
 
 export const initSentry = async (
   config: SentryInitConfig,

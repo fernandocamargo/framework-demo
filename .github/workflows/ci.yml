@@ -121,6 +121,8 @@ jobs:
       - run: node tools/fetch-sentry-snapshot.ts
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ISSUES_TOKEN: ${{ secrets.SENTRY_ISSUES_TOKEN }}
+      - run: node tools/export-tokens.ts
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

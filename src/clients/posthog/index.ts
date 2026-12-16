@@ -16,7 +16,7 @@ export const logPostHogError = (cause: unknown) => {
 };
 
 export const importPostHog: PostHogLoader = async () =>
-  (await import("posthog-js")).default;
+  (await import("posthog-js/dist/module.slim.no-external")).default;
 
 export const initPostHog = async (
   key: string,
