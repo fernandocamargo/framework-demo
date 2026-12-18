@@ -9,6 +9,7 @@ declare global {
     readonly VITE_MAPBOX_TOKEN?: string;
     readonly VITE_POSTHOG_HOST?: string;
     readonly VITE_POSTHOG_KEY?: string;
+    readonly VITE_RECORDER_POC?: string;
   }
 }
 

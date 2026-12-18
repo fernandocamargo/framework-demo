@@ -57,6 +57,7 @@ export default defineConfig({
           SENTRY_DSN: "",
           VITE_API_URL: "/api",
           VITE_MAPBOX_TOKEN: "pk.fixture",
+          VITE_RECORDER_POC: "1",
         },
         reuseExistingServer: false,
         timeout: 120_000,

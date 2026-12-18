@@ -1,6 +1,7 @@
 import BulkPriceLink from "@/components/app/routes/products/components/bulk-price-link";
 import CreateLink from "@/components/app/routes/products/components/create-link";
 import Filters from "@/components/app/routes/products/components/filters";
+import { recorderRef } from "@/components/app/routes/products/helpers/recorder";
 
 export default ({
   categories,
@@ -20,7 +21,7 @@ export default ({
           {title}
         </h2>
         <p>
-          <output>
+          <output ref={recorderRef("products.status")}>
             <data itemProp="numberOfItems" value={total}>
               {summary({ category, count: total, filter, q: filters.q })}
             </data>
