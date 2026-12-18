@@ -1,5 +1,7 @@
 import { createTheme } from "@everything-dies/death-by-a-thousand-cuts/storybook/manager";
 
+import { palette } from "./palette.ts";
+
 export const brandMark = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="176" height="26" viewBox="0 0 176 26" fill="none">' +
     '<rect x="1" y="4" width="18" height="18" fill="#1b1a16"/>' +
@@ -13,4 +15,5 @@ export const theme = createTheme({
   brandImage: brandMark,
   brandTitle: "Stockroom Workshop",
   brandUrl: "../",
+  palette,
 });

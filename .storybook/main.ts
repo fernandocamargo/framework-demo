@@ -25,8 +25,10 @@ export const reset = read(
   readFileSync(path.resolve(import.meta.dirname, "../index.html"), "utf8"),
 );
 
+export const brand = `<style id="stockroom-brand">\n${readFileSync(path.resolve(import.meta.dirname, "preview.css"), "utf8")}</style>`;
+
 export const previewHead = (head = "") =>
-  `${head}\n${reset}\n${DOCS_ISOLATION_STYLE}`;
+  `${head}\n${reset}\n${DOCS_ISOLATION_STYLE}\n${brand}`;
 
 export const configure = (config: UserConfig) => ({
   ...config,
