@@ -1,18 +1,24 @@
 const contract = "showcase-product-search@1";
 const names = ["products.search", "products.applyFilters"];
+
 const selectors = (id) =>
   new Set(
-    [id, id.replaceAll(".", "\\.")].flatMap((value) => [
+    [id, id.replaceAll(".", String.raw`\.`)].flatMap((value) => [
       `[data-flow-id='${value}']`,
       `[data-flow-id="${value}"]`,
       `pierce/[data-flow-id='${value}']`,
       `pierce/[data-flow-id="${value}"]`,
     ]),
   );
+
 const searchSelectors = selectors(names[0]);
 const applySelectors = selectors(names[1]);
+
 const isObject = (value) =>
-  value !== null && typeof value === "object" && !Array.isArray(value);
+  value !== null &&
+  value !== undefined &&
+  Object.getPrototypeOf(value) === Object.prototype;
+
 const matchesTarget = (step, known) =>
   Array.isArray(step.selectors) &&
   step.selectors.some(
@@ -21,9 +27,11 @@ const matchesTarget = (step, known) =>
       selector.length === 1 &&
       known.has(selector[0]),
   );
+
 function isProductPath(url) {
   try {
     const parsed = new URL(url);
+
     return (
       parsed.protocol === "http:" &&
       ["127.0.0.1", "localhost"].includes(parsed.hostname) &&
@@ -34,6 +42,7 @@ function isProductPath(url) {
     return false;
   }
 }
+
 function validEvents(events, expectedNavigation) {
   return (
     events === undefined ||
@@ -81,34 +90,42 @@ export function convertRecording(recording) {
     throw Error("invalid");
   const steps = recording.steps;
   let index = 0;
+
   if (steps[index]?.type === "setViewport") index++;
   const nav = steps[index];
+
   if (!validNavigate(nav, isProductPath)) throw Error("navigation");
 
   const origin = new URL(nav.url).origin;
+
   const sameProducts = (url) =>
     isProductPath(url) && new URL(url).origin === origin;
+
   index++;
   let changes = 0;
   let applied = false;
+
   for (; index < steps.length; index++) {
     const step = steps[index];
+
     if (!isObject(step)) throw Error("step");
+
     if (
       validStep(step, "click") &&
       !applied &&
       matchesTarget(step, searchSelectors)
     )
       continue;
+
     if (
       validStep(step, "change") &&
       !applied &&
-      matchesTarget(step, searchSelectors) &&
-      typeof step.value === "string"
+      matchesTarget(step, searchSelectors)
     ) {
       changes++;
       continue;
     }
+
     if (
       validStep(step, "click", sameProducts) &&
       changes > 0 &&
@@ -118,6 +135,7 @@ export function convertRecording(recording) {
       applied = true;
       continue;
     }
+
     if (
       applied &&
       index === steps.length - 1 &&
@@ -126,9 +144,12 @@ export function convertRecording(recording) {
       continue;
     throw Error("step");
   }
+
   if (!changes || !applied) throw Error("incomplete");
+
   return { contract, steps: [...names], version: 1 };
 }
+
 export function exportRecordingText(recording) {
   try {
     return JSON.stringify(convertRecording(recording), null, 2);
@@ -136,6 +157,7 @@ export function exportRecordingText(recording) {
     return JSON.stringify({ error: "unsupported-recording" });
   }
 }
+
 export function validateDraft(value) {
   return (
     isObject(value) &&
@@ -148,6 +170,7 @@ export function validateDraft(value) {
     value.steps[1] === names[1]
   );
 }
+
 export function approveDraft(draft, query, expected) {
   if (
     !validateDraft(draft) ||
@@ -155,5 +178,6 @@ export function approveDraft(draft, query, expected) {
     !["oneLamp", "threeLamps"].includes(expected)
   )
     throw Error("invalid");
+
   return { contract, expected, query, steps: [...names], version: 1 };
 }

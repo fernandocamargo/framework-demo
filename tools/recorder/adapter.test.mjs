@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import { approveDraft, convertRecording } from "./extension/adapter.mjs";
 import { generate } from "./generate.mjs";
+
 const base = [
   {
     assertedEvents: [
@@ -16,22 +17,23 @@ const base = [
     url: "http://localhost:5181/products",
   },
   {
-    selectors: [["[data-flow-id='products\\.search']"]],
+    selectors: [[String.raw`[data-flow-id='products\.search']`]],
     target: "main",
     type: "click",
   },
   {
-    selectors: [["[data-flow-id='products\\.search']"]],
+    selectors: [[String.raw`[data-flow-id='products\.search']`]],
     target: "main",
     type: "change",
     value: "secret must not escape",
   },
   {
-    selectors: [["[data-flow-id='products\\.applyFilters']"]],
+    selectors: [[String.raw`[data-flow-id='products\.applyFilters']`]],
     target: "main",
     type: "click",
   },
 ];
+
 test("converts escaped single-quoted selectors, omits values, allows local result navigation", () => {
   const draft = convertRecording({
     steps: [
@@ -39,6 +41,7 @@ test("converts escaped single-quoted selectors, omits values, allows local resul
       { type: "navigate", url: "http://localhost:5181/products?q=secret" },
     ],
   });
+
   assert.deepEqual(draft, {
     contract: "showcase-product-search@1",
     steps: ["products.search", "products.applyFilters"],
@@ -46,6 +49,7 @@ test("converts escaped single-quoted selectors, omits values, allows local resul
   });
   assert.equal(JSON.stringify(draft).includes("secret"), false);
 });
+
 test("rejects foreign navigation, XPath-only selectors, and asserted foreign navigation", () => {
   for (const steps of [
     [...base.slice(0, 3), { ...base[3], selectors: [["//button"]] }],

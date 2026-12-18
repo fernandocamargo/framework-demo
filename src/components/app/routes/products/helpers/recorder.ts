@@ -33,12 +33,14 @@ export const createRecorderRefs = () => {
       }
 
       nodes.add(node);
+
       if (capture) {
         node.setAttribute("data-flow-id", id);
       }
 
       return () => {
         nodes.delete(node);
+
         if (capture) {
           node.removeAttribute("data-flow-id");
         }

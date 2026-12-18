@@ -21,9 +21,12 @@ file.onchange = async () => {
 
   try {
     const selected = file.files[0];
-    if (!selected || selected.size > 32768) throw new Error();
+
+    if (!selected || selected.size > 32_768) throw new Error();
     const candidate = JSON.parse(await selected.text());
+
     if (selection !== latestSelection) return;
+
     if (!validateDraft(candidate)) throw new Error();
     draft = candidate;
     status.textContent = "Valid draft. Select both values.";
@@ -36,14 +39,17 @@ file.onchange = async () => {
 };
 
 query.onchange = expected.onchange = ready;
+
 document.querySelector("#form").onsubmit = (event) => {
   event.preventDefault();
 
   try {
     const approved = approveDraft(draft, query.value, expected.value);
+
     const blob = new Blob([JSON.stringify(approved, null, 2) + "\n"], {
       type: "application/json",
     });
+
     const url = URL.createObjectURL(blob);
     link.href = url;
     link.click();
