@@ -123,6 +123,274 @@
           }
         }
       }
+      /* Interim skeleton shimmer, carried over 1:1 from the framework runtime (0.5.x), which no longer ships visual CSS. */
+      @keyframes framework-image-arrive {
+        from {
+          opacity: 0.01;
+        }
+      }
+
+      @keyframes framework-interim-breathe {
+        0%,
+        38% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: 0% 0;
+        }
+      }
+
+      @keyframes framework-interim-media {
+        0%,
+        100% {
+          opacity: 0.16;
+        }
+        50% {
+          opacity: 0.08;
+        }
+      }
+
+      @layer styles {
+        :is(
+          [aria-busy][inert],
+          [aria-busy="true"] [aria-hidden="true"][inert]
+        ):not([data-interim-static]),
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :not([data-interim-static], [data-interim-static] *),
+        :is(
+            [aria-busy][inert],
+            [aria-busy="true"] [aria-hidden="true"][inert]
+          ):not([data-interim-static])::before,
+        :is(
+            [aria-busy][inert],
+            [aria-busy="true"] [aria-hidden="true"][inert]
+          ):not([data-interim-static])::after,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :not([data-interim-static], [data-interim-static] *)::before,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :not([data-interim-static], [data-interim-static] *)::after {
+          color: transparent !important;
+          -webkit-text-fill-color: transparent !important;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :is(input, textarea)::placeholder {
+          color: transparent !important;
+          -webkit-text-fill-color: transparent !important;
+        }
+        :is(
+            [aria-busy][inert],
+            [aria-busy="true"] [aria-hidden="true"][inert]
+          ):is(:not(:has(*)), button, a, input, select, textarea):not(
+            img,
+            svg,
+            canvas
+          ),
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :is(:not(:has(*)), button, a, input, select, textarea):not(
+            img,
+            svg,
+            canvas,
+            [data-interim-static],
+            [data-interim-static] *
+          ) {
+          background: var(
+            --interim-gradient,
+            linear-gradient(
+              105deg,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                0%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                36%,
+              var(
+                  --interim-sheen,
+                  color-mix(in srgb, Canvas 82%, CanvasText 6%)
+                )
+                50%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                64%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                100%
+            )
+          ) !important;
+          background-size: 260% 100% !important;
+          background-position: 100% 0;
+          border-color: var(--interim-border, transparent) !important;
+          border-radius: var(--interim-radius, var(--radius-s, 0.2rem));
+          box-shadow: var(--interim-shadow, none) !important;
+          text-shadow: none;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          meter::-webkit-meter-bar,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          meter::-webkit-meter-optimum-value,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          meter::-webkit-meter-suboptimum-value,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          meter::-webkit-meter-even-less-good-value {
+          background: transparent !important;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          progress::-webkit-progress-bar,
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          progress::-webkit-progress-value {
+          background: transparent !important;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          meter::-moz-meter-bar {
+          background: transparent !important;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          progress::-moz-progress-bar {
+          background: transparent !important;
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          :is(img, svg, canvas) {
+          opacity: 0.16;
+          filter: grayscale(1);
+        }
+        :is([aria-busy][inert], [aria-busy="true"] [aria-hidden="true"][inert])
+          [data-interim-still] {
+          animation: none !important;
+          transition: none !important;
+        }
+        img[data-image-loading],
+        img[data-image-error] {
+          color: transparent !important;
+          background: var(
+            --interim-gradient,
+            linear-gradient(
+              105deg,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                0%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                36%,
+              var(
+                  --interim-sheen,
+                  color-mix(in srgb, Canvas 82%, CanvasText 6%)
+                )
+                50%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                64%,
+              var(
+                  --interim-fill,
+                  var(
+                    --placeholder,
+                    color-mix(in srgb, CanvasText 8%, transparent)
+                  )
+                )
+                100%
+            )
+          ) !important;
+          background-size: 260% 100% !important;
+          background-position: 100% 0;
+          box-shadow: var(--interim-shadow, none);
+          object-position: -9999px -9999px !important;
+        }
+        img[data-image-error] {
+          background: var(
+            --interim-fill,
+            var(--placeholder, color-mix(in srgb, CanvasText 8%, transparent))
+          ) !important;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          :is(
+              [aria-busy][inert],
+              [aria-busy="true"] [aria-hidden="true"][inert]
+            ):is(:not(:has(*)), button, a, input, select, textarea):not(
+              img,
+              svg,
+              canvas
+            ),
+          :is(
+              [aria-busy][inert],
+              [aria-busy="true"] [aria-hidden="true"][inert]
+            )
+            :is(:not(:has(*)), button, a, input, select, textarea):not(
+              img,
+              svg,
+              canvas,
+              [data-interim-static],
+              [data-interim-static] *
+            ),
+          img[data-image-loading] {
+            animation: framework-interim-breathe 2200ms
+              cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+          }
+          img[data-image-loaded] {
+            animation: framework-image-arrive 180ms
+              cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+          :is(
+              [aria-busy][inert],
+              [aria-busy="true"] [aria-hidden="true"][inert]
+            )
+            :is(img, svg, canvas) {
+            animation: framework-interim-media 2.2s linear infinite;
+          }
+        }
+      }
+
+      /* Command palette wait state: the header layout the framework used to inline (0.5.x). */
+      [data-loading] header[data-command-header] {
+        align-items: center;
+        border-block-end: 1px solid
+          var(--line, var(--border-strong, currentColor));
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
+
+      /* Progressive entrance stagger: the first six items of a list or grid arrive 40ms apart. */
+      @supports (transition-delay: calc(sibling-index() * 1ms)) {
+        @media (prefers-reduced-motion: no-preference) {
+          [data-stagger] > :not(:hover) {
+            transition-delay: calc(min(sibling-index(), 6) * 40ms);
+          }
+        }
+      }
     </style>
   </head>
   <body>

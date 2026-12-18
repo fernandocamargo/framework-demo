@@ -44,7 +44,9 @@ export default ({
         </Link>
       </section>
     ) : (
-      <ul aria-label={list}>{items.map(create.bind(undefined, query))}</ul>
+      <ul aria-label={list} data-stagger="">
+        {items.map(create.bind(undefined, query))}
+      </ul>
     )}
     {pages > 1 && (
       <nav aria-label={label}>

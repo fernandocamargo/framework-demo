@@ -1,0 +1,43 @@
+/* Stockroom warm-paper palette for the framework-generated Storybook pages (docs, overview). */
+html:has(.sbdocs-wrapper),
+.sbdocs {
+  --dbatc-accent: #ff5a00;
+  --dbatc-accent-ink: #b83d00;
+  --dbatc-accent-surface: #fff0e6;
+  --dbatc-font-base:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --dbatc-font-code: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --dbatc-ink: #1b1a16;
+  --dbatc-ink-muted: #5c574d;
+  --dbatc-ink-soft: #3d3a33;
+  --dbatc-inverse-ink: #fbf9f4;
+  --dbatc-line: #d8d0c0;
+  --dbatc-line-soft: #e5dfd2;
+  --dbatc-line-strong: #c8bfb0;
+  --dbatc-raised: #fbf9f4;
+  --dbatc-success: #176b2f;
+  --dbatc-success-line: #b8d9c0;
+  --dbatc-success-surface: #eaf4ec;
+  --dbatc-surface: #fbf9f4;
+  --dbatc-surface-alt: #f4efe4;
+  --dbatc-surface-stage: #f6f1e6;
+}
+
+html:has(.sbdocs-wrapper) {
+  color-scheme: light;
+  background: #fbf9f4;
+}
+
+.sbdocs.sbdocs-wrapper {
+  background: #fbf9f4;
+  color: #1b1a16;
+}
+
+.sbdocs .docs-story {
+  background: #f6f1e6;
+}
+
+.sbdocs .docs-story [class~="components/root"] {
+  background: var(--bg, var(--paper));
+  color: var(--text, var(--ink));
+}

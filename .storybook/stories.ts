@@ -2,6 +2,7 @@
 // framework writes. Storybook (main.ts) and `npm run stories`
 // read these same options.
 import { LOCALES, SKINS } from "./constants.ts";
+import { palette } from "./palette.ts";
 
 export default {
   brand: "Stockroom · Component Workshop",
@@ -13,6 +14,7 @@ export default {
   },
   localeCount: LOCALES.length,
   network: ".storybook/network.ts",
+  palette,
   root: "src",
   skinCount: SKINS.length,
 };

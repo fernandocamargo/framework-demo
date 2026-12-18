@@ -149,7 +149,12 @@ export default defineConfig({
       name: "stockroom:inline-fonts",
     },
     // Before the framework: the environment, the session and the clients, and the markers that reach them.
-    core({ root: "src", sessionStorageKey }),
+    core({
+      prepaintAnchor: "document-reset",
+      prepaintHueProperty: "--root-hue",
+      root: "src",
+      sessionStorageKey,
+    }),
     framework({ root: "src" }),
     react(),
     // React Compiler, through Babel: the documented route for @vitejs/plugin-react 6.
