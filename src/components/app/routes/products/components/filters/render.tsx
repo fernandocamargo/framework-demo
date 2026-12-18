@@ -1,5 +1,7 @@
 import { Form } from "react-router";
 
+import { recorderRef } from "@/components/app/routes/products/helpers/recorder";
+
 import { create } from "./helpers/options";
 
 export default ({
@@ -37,6 +39,7 @@ export default ({
       <label>
         <span data-interim-static="">{searchLabel}</span>
         <input
+          ref={recorderRef("products.search")}
           placeholder={placeholder}
           defaultValue={q}
           name="q"
@@ -65,7 +68,9 @@ export default ({
           <option value="stock:desc">{stockDescending}</option>
         </select>
       </label>
-      <button type="submit">{apply}</button>
+      <button ref={recorderRef("products.applyFilters")} type="submit">
+        {apply}
+      </button>
     </Form>
   </search>
 );

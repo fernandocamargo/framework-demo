@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Review product search draft</title>
+  <style>
+    body {
+      font: 16px/1.5 system-ui;
+      max-width: 38rem;
+      margin: 2rem;
+    }
+    label {
+      display: block;
+      margin: 0.7rem 0;
+    }
+    select,
+    input,
+    button {
+      font: inherit;
+    }
+  </style>
+  <h1>Review local draft</h1>
+  <p>
+    Choose the query and expected result separately. Drafts are checked in this
+    page.
+  </p>
+  <form id="form">
+    <label
+      >Draft JSON
+      <input id="file" type="file" accept="application/json,.json" required
+    /></label>
+    <p id="status" role="status" aria-live="polite"></p>
+    <label
+      >Query
+      <select id="query">
+        <option value="">Choose</option>
+        <option>lamp</option>
+        <option>lamp b</option>
+      </select></label
+    ><label
+      >Expected result
+      <select id="expected">
+        <option value="">Choose</option>
+        <option>threeLamps</option>
+        <option>oneLamp</option>
+      </select></label
+    ><button disabled id="download">Download approved.json</button>
+  </form>
+  <a id="approved-file" hidden download="approved.json"></a>
+  <script type="module" src="review.mjs"></script>
+</html>

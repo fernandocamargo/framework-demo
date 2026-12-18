@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Showcase Recorder Export",
+  "version": "1.0.0",
+  "description": "Exports a sanitized local product search flow.",
+  "devtools_page": "devtools.html",
+  "options_page": "review.html"
+}
