@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
 import type { Page, Request, Route } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -116,7 +116,24 @@ export async function mockObservatory(page: Page) {
   );
 }
 
-test.beforeEach(async ({ page }) => {
+export const watchRequests = async (
+  { page }: { page: Page },
+  provide: (pending: Set<Request>) => Promise<void>,
+) => {
+  const pending = new Set<Request>();
+
+  page.on("request", pending.add.bind(pending));
+  page.on("requestfinished", pending.delete.bind(pending));
+  page.on("requestfailed", pending.delete.bind(pending));
+  await provide(pending);
+};
+
+export const test = base.extend<{ pending: Set<Request> }>({
+  pending: watchRequests,
+});
+
+// Asking for `pending` here starts the watch before the first request of each test.
+test.beforeEach(async ({ page, pending: _pending }) => {
   await mockReport(page);
   await mockObservatory(page);
   await mockStock(page);
@@ -387,10 +404,27 @@ export const visibleImagesLoaded = () =>
       image.complete,
   );
 
+export const listPending = (pending: Set<Request>) =>
+  Array.from(pending, (request) => request.url());
+
+// WebKit cancels what a page still loads when the test leaves it, and the page that is going away
+// reports each cancel as an error. Leave only a page with nothing in flight.
+export const leave = async (
+  page: Page,
+  path: string,
+  pending: Set<Request>,
+) => {
+  await page.evaluate("window.__framework.idle()");
+  await page.waitForFunction(visibleImagesLoaded);
+  await expect.poll(listPending.bind(undefined, pending)).toEqual([]);
+  await page.goto(path);
+};
+
 export const checkSkinWidth = async (
   page: Page,
   skin: (typeof SKINS)[number],
   width: number,
+  pending: Set<Request>,
 ) => {
   const errors: string[] = [];
 
@@ -402,12 +436,11 @@ export const checkSkinWidth = async (
   }
 
   await page.setViewportSize({ height: 844, width });
-  await page.goto("/report");
+  await leave(page, "/report", pending);
   await choose(page, "en-US", skin);
-  await page.waitForFunction(visibleImagesLoaded);
 
   for (const route of ROUTES) {
-    await page.goto(route.path);
+    await leave(page, route.path, pending);
     await page.evaluate("window.__framework.idle()");
     await page.waitForFunction(visibleImagesLoaded);
     await checkWidth(page);
@@ -530,7 +563,8 @@ for (const skin of SKINS) {
     : [390])
     test(`the ${skin} skin contains every page and both dialogs at ${width} pixels`, async ({
       page,
-    }) => checkSkinWidth(page, skin, width));
+      pending,
+    }) => checkSkinWidth(page, skin, width, pending));
 }
 
 for (const skin of ["saas", "atelier", "monolith"] as const)
