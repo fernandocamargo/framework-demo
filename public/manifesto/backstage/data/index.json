@@ -19,6 +19,10 @@
   {
    "file": "drafts/draft-05.md",
    "words": 6601
+  },
+  {
+   "file": "drafts/draft-06.md",
+   "words": 6913
   }
  ],
  "files": [
@@ -26,6 +30,7 @@
   "files/owner-questions.md",
   "files/sources.md",
   "files/audit.md",
+  "files/claims-audit-why-small-2026-12-26.md",
   "files/design-review.md",
   "files/design-review-2.md",
   "files/how-this-was-made.md",
@@ -60,6 +65,11 @@
   {
    "file": "diffs/draft-04-to-05.diff",
    "added": 4,
+   "removed": 0
+  },
+  {
+   "file": "diffs/draft-05-to-06.diff",
+   "added": 12,
    "removed": 0
   }
  ]
