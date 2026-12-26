@@ -3,7 +3,7 @@
 // while the loopback simulator injects deterministic backend faults from the same SEED.
 // Replay any failure with: `SEED=<n> npx playwright test --config playwright.dst.config.ts e2e/dst/explorer.spec.ts`
 
-import type { Page } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
 
 import { expect, test } from "./fixture.ts";
 import { Prng, readSeed } from "./prng.ts";
@@ -37,6 +37,34 @@ const dismissAnyDialog = async (page: Page) => {
   await expect(dialog).toHaveCount(0);
 };
 
+// A canceled load of these kinds reaches the page as an error. Pictures stay out of the wait.
+const LOADS = new Set(["fetch", "script", "xhr"]);
+
+const watchLoads = (page: Page) => {
+  const loading = new Set<Request>();
+
+  page.on("request", (request) => {
+    if (LOADS.has(request.resourceType())) loading.add(request);
+  });
+  page.on("requestfinished", (request) => loading.delete(request));
+  page.on("requestfailed", (request) => loading.delete(request));
+
+  return loading;
+};
+
+// A `page.goto` during a load makes WebKit cancel that load, and the page that is going away still
+// reports the cancel as an error. `idle()` does not wait for a lazy chunk, so also count loads.
+const leaveFor = async (page: Page, loading: Set<Request>, url: string) => {
+  await expect
+    .poll(async () => {
+      await page.evaluate("window.__framework?.idle?.()");
+
+      return loading.size;
+    })
+    .toBe(0);
+  await page.goto(url);
+};
+
 for (const runSeed of SEEDS)
   test(`seeded chaos journey preserves global invariants (SEED=${runSeed})`, async ({
     invariants,
@@ -44,6 +72,7 @@ for (const runSeed of SEEDS)
     sim,
   }) => {
     const prng = new Prng(runSeed);
+    const loading = watchLoads(page);
 
     await page.goto(`${sim.baseURL}/products`);
     await expect(page.getByRole("main")).toBeVisible();
@@ -71,11 +100,7 @@ for (const runSeed of SEEDS)
 
       if (action === "navigate") {
         const target = prng.pick(ROUTES);
-
-        // A `page.goto` during a load makes WebKit cancel that load, and the page that is going
-        // away still reports each cancel as an error. Leave only a quiet page.
-        await page.evaluate("window.__framework?.idle?.()");
-        await page.goto(`${sim.baseURL}${target}`);
+        await leaveFor(page, loading, `${sim.baseURL}${target}`);
       } else if (action === "search") {
         const searchbox = page.getByRole("searchbox", {
           name: "Search products",
@@ -133,7 +158,7 @@ for (const runSeed of SEEDS)
 
     // Final recovery pass: disable chaos, navigate to /products, and confirm clean recovery.
     sim.disableChaos();
-    await page.goto(`${sim.baseURL}/products`);
+    await leaveFor(page, loading, `${sim.baseURL}/products`);
     await expect(
       page.getByRole("list", { exact: true, name: "Products" }),
     ).toBeVisible();
