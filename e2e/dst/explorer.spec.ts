@@ -71,6 +71,10 @@ for (const runSeed of SEEDS)
 
       if (action === "navigate") {
         const target = prng.pick(ROUTES);
+
+        // A `page.goto` during a load makes WebKit cancel that load, and the page that is going
+        // away still reports each cancel as an error. Leave only a quiet page.
+        await page.evaluate("window.__framework?.idle?.()");
         await page.goto(`${sim.baseURL}${target}`);
       } else if (action === "search") {
         const searchbox = page.getByRole("searchbox", {
