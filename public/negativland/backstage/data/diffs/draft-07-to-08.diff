@@ -1,0 +1,145 @@
+--- draft-07.md
++++ draft-08.md
+@@ -1,2 +1,2 @@
+-# IT'S NORMAL FOR SOME THINGS TO COME TO YOUR ATTENTION
++# It's Normal for Some Things to Come to *Your Attention*
+ 
+@@ -20,3 +20,3 @@
+ 
+-So before I answer him, let me put the heat where it belongs, and I want this to be very, very clear. No matter what I criticise here, I will always be on the side of the working class. I will never be the person who looks for excuses or justifications for a predatory or toxic practice of any company, be it small, large, or a global megacorporation. The AI companies are on that list. They took the work of millions of people to train their models. The way they did it is unethical and unacceptable, and I still think that we have to go after reparations. When it comes to the AI empires, my opinion is one of the most hateful that you will find, and I am happy to wear that badge.
++So before I answer him, let me put the heat where it belongs, and I want this to be very, very clear. No matter what I criticise here, I will always be on the side of the working class. I will never be the person who looks for excuses or justifications for a predatory or toxic practice of any company, be it small, large, or a global megacorporation. The AI companies are on that list. They [took the work](https://firstamendment.mtsu.edu/post/judge-approves-1-5b-anthropic-settlement-over-pirated-books-used-to-train-chatbot/) of millions of people to train their models. The way they did it is unethical and unacceptable, and I still think that we have to go after reparations. When it comes to the AI empires, my opinion is one of the most hateful that you will find, and I am happy to wear that badge.
+ 
+@@ -28,3 +28,3 @@
+ 
+-In 1959, a mathematician named [Paul de Casteljau](https://en.wikipedia.org/wiki/Paul_de_Casteljau) worked at Citroën, and he found a method to describe a smooth curve with a few points. Citroën kept it as a trade secret. At Renault, Pierre Bézier reached a similar method, and he could publish it. So the [curves](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) have his name. Bézier himself said that de Casteljau lost a part of the fame that he deserved.
++In 1959, a mathematician named [Paul de Casteljau](https://en.wikipedia.org/wiki/Paul_de_Casteljau) worked at Citroën, and he found a method to describe a smooth curve with a few points. Citroën kept it as a trade secret. At Renault, [Pierre Bézier](https://en.wikipedia.org/wiki/Pierre_B%C3%A9zier) reached a similar method, and he could publish it. So the [curves](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) have his name. Bézier himself said that de Casteljau [lost a part of the fame](https://web.archive.org/web/20140325210843/http://solidmodeling.org/bezier_award/Paul%20de%20Faget%20de%20Casteljau.htm) that he deserved.
+ 
+@@ -32,3 +32,3 @@
+ 
+-Then he crops an image, and he applies a filter. As programmers, we know what each of those is: a mathematical routine, an equation, an algorithm. [A blur is a convolution](https://en.wikipedia.org/wiki/Kernel_(image_processing)), a small grid of numbers that passes over every pixel, and the same operation gave its name to a whole family of [neural networks](https://en.wikipedia.org/wiki/Convolutional_neural_network). AI and Photoshop are basically the same thing: applied mathematics, computed, and served as a tool.
++Then he crops an image, and he applies a filter. As programmers, we know what each of those is: a mathematical routine, an equation, an algorithm. [A blur is a convolution](https://en.wikipedia.org/wiki/Kernel_(image_processing)): a small grid of numbers passes over every pixel. The same operation gave its name to a whole family of [neural networks](https://en.wikipedia.org/wiki/Convolutional_neural_network). AI and Photoshop are basically the same thing: applied mathematics, computed, and served as a tool.
+ 
+@@ -38,5 +38,5 @@
+ 
+-He has a blog, by the way. He would not have one without WordPress, and he would not publish it without an FTP client. By his own rule, how can he even own it? So my craft is eligible for adverse possession, and his is not?
+-
+-I know the objection: nobody trained Photoshop on the work of other designers. True. That is the theft, and you have just read what I think about it. But the theft tells us who made the tool, and how. It does not make a fraud of the person who uses it.
++He has a blog, by the way. He would not have one without WordPress, and he would not publish it without an FTP client. By his own rule, how can he even own it? So my craft is eligible for [adverse possession](https://en.wikipedia.org/wiki/Adverse_possession), and his is not?
++
++I know the objection: nobody trained the crop and the blur of Photoshop on the work of other designers. True. That is the theft, and you have just read what I think about it. But the theft tells us who made the tool, and how. It does not make a fraud of the person who uses it.
+ 
+@@ -66,3 +66,3 @@
+ 
+-About the people who never had that chance before the LLM, there is nothing. And not everybody gets that journey: a computer at 12, and time, and somebody who helps.
++About the people who never had that chance before the LLM, there is nothing. And not everybody gets that journey. To program at 12 takes a computer, and time, and somebody who helps.
+ 
+@@ -76,5 +76,5 @@
+ 
+-In 1958, a reporter named Audálio Dantas [found some notebooks](https://www.saopaulo.sp.leg.br/apartes/?p=98465) in the Canindé favela, in São Paulo. They belonged to Carolina Maria de Jesus. She had two years of school, and she collected paper in the streets to sell it. They were her diary. He edited it into a book, *Quarto de Despejo*, and in 1960 the first 10,000 copies sold out in the week of the launch.
+-
+-Then a critic, Wilson Martins, [accused the book of being a forgery](https://www.jornalopcao.com.br/colunas-e-blogs/imprensa/audalio-dantas-revelou-escritora-favelada-que-conquistou-a-revista-time-e-alberto-moravia-126914/) by the reporter. His evidence was the words. The diary had rare, literary ones: "astro-rei" for the sun, "abluir" for to wash. The poet Manuel Bandeira answered that nobody could invent that language. She died poor in 1977, at 62.
++In 1958, a reporter named Audálio Dantas [found some notebooks](https://www.saopaulo.sp.leg.br/apartes/?p=98465) in the Canindé favela, in São Paulo. They belonged to [Carolina Maria de Jesus](https://en.wikipedia.org/wiki/Carolina_Maria_de_Jesus). She had two years of school, and she collected paper in the streets to sell it. They held her diary. He edited it into a book, *Quarto de Despejo*, and in 1960 the first 10,000 copies sold out in the week of the launch.
++
++People said that the reporter had invented it, and the poet [Manuel Bandeira](https://en.wikipedia.org/wiki/Manuel_Bandeira) answered that nobody could invent a text like that. She died poor in 1977, at 62. Then, [in 1993](https://repositorio.ufmg.br/server/api/core/bitstreams/f74951bf-ef2a-4883-9b13-5affded22990/content), when she could not answer anymore, a critic, [Wilson Martins](https://en.wikipedia.org/wiki/Wilson_Martins_(literary_critic)), [accused the book of being a forgery](https://www.jornalopcao.com.br/colunas-e-blogs/imprensa/audalio-dantas-revelou-escritora-favelada-que-conquistou-a-revista-time-e-alberto-moravia-126914/) by the reporter. His evidence was the words. The diary had rare, literary ones: "astro-rei" for the sun, "abluir" for to wash.
+ 
+@@ -110,3 +110,3 @@
+ 
+-Paulo Freire described the mechanism in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed): when education does not liberate, the dream of the oppressed is to become the oppressor.
++Paulo Freire described the mechanism in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed). The sentence that everybody quotes is not in the book, but it says the same: when education does not liberate, the dream of the oppressed is to become the oppressor.
+ 
+@@ -142,3 +142,3 @@
+ 
+-On 2 June 1863, Harriet Tubman led a raid on the Combahee River, in South Carolina, and more than 700 enslaved people became free. More than a century later, a group of Black feminists [took the name of that river](https://en.wikipedia.org/wiki/Combahee_River_Collective). They called themselves socialists, and in 1977 they wrote the first known text to use the term [identity politics](https://teachingamericanhistory.org/document/combahee-river-collective-statement/). They were not convinced that a socialist revolution would free them if it was not also feminist and anti-racist.
++On 2 June 1863, Harriet Tubman led [a raid on the Combahee River](https://en.wikipedia.org/wiki/Raid_on_Combahee_Ferry), in South Carolina, and more than 700 enslaved people became free. More than a century later, a group of Black feminists [took the name of that river](https://en.wikipedia.org/wiki/Combahee_River_Collective). They called themselves socialists, and in 1977 they wrote the first known text to use the term [identity politics](https://teachingamericanhistory.org/document/combahee-river-collective-statement/). They were not convinced that a socialist revolution would free them if it was not also feminist and anti-racist.
+ 
+@@ -148,8 +148,6 @@
+ 
+-I know other versions of it from the struggle between left-wing people in Brazil. There are the ones who are socialists, or even communists, but their praxis does not touch the surfaces which grant them privilege. And there is a progressive, somewhat neoliberal approach that dismantles various inequities, and quite often spares the systemic problems that sustain the privileges of those who hold them.
+-
+-The same neoliberals will threaten to vote for the far right, because now everyone is too "woke", and wants people to be entitled to have their gender identity respected, for example. For them, respect can wait too. These narrow minds will be taken as obstacles until they retreat. Not because they are different from me, but because their decision and their posture lower the bar of human decency. So we got stuck here, answering a moral panic, when we should be architecting the proletarian revolution.
+-
+ So I ask the people who call themselves progressive, who fight the system, who fight capitalism: is this what you want to keep, perhaps without realising it? It is convenient, because you are already inside. You are not the financial elite, and most of you are workers too. But an intellectual elite is still a caste. The barrier keeps people in their marble castles.
+ 
++If people will summarise these thousands of words as the resentment of somebody who was ignored, I am fine with that. I dare you to find a protection against this type of bad intention, or against the incidental mistake of a reader who has their head inserted very deep into their own ass. I will not waste my words creating this guardrail.
++
+ This is not merely about resentment. It is about mourning all the potential that was never explored, or that could never flourish, due to a dynamic that some insist on perpetuating.
+@@ -158,4 +156,2 @@
+ 
+-If people will summarise these thousands of words as the resentment of somebody who was ignored, I am fine with that. I dare you to find a protection against this type of bad intention, or against the incidental mistake of a reader who has their head inserted very deep into their own ass. I will not waste my words creating this guardrail.
+-
+ I am fighting for those who did not even wake up to the fact that somebody is trying to deny their presence and their contribution, again, for an outdated idea of how to preserve a category. I am not from the elite, nor from the academy. I did not go to university. Everything I am is a worker, so I am the actual proof that the awakening will come from the masses, and that is why choosing which tools are suitable, or not, goes against the idea. I made my own door, with the tool. There are the ones trying to suppress the voices, and I am the one who will come out, even through a wound in the throat.
+@@ -174,3 +170,3 @@
+ 
+-Where there are classes of knowledge, there are classes of property. Designers are furious, and they are right. It was taken, and that is a fact. It was taken from developers too. A few people were spared, because their knowledge is in their hands and not in a file, like the man with the hammer. Everybody whose knowledge is produced and shared in digital form was equally subtracted, equally plundered. Yet design is closer to art, so its theft seems more unfair, more inhuman.
++Where there are classes of knowledge, there are classes of property. [Designers are furious](https://www.bakerlaw.com/andersen-v-stability-ai/), and they are right. It was taken, and that is a fact. It was taken from [developers](https://githubcopilotlitigation.com/) too. A few people were spared, because their knowledge is in their hands and not in a file, like the man with the hammer. Everybody whose knowledge is produced and shared in digital form was equally subtracted, equally plundered. Yet design is closer to art, so its theft seems more unfair, more inhuman.
+ 
+@@ -182,5 +178,5 @@
+ 
+-In 1991, the band that gives this piece its titles released a single named *U2*, built with samples, and [the record label of U2 sued them](https://en.wikipedia.org/wiki/U2_(EP)). The settlement and the legal fees were [almost 80,000 dollars](https://www.alternet.org/2000/04/negativeland_v_casey_kasem) for the band and its own label. They answered with [a book](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2).
+-
+-And with a telephone. In June 1992, a magazine editor let two members of the band [do an interview with The Edge](https://en.wikipedia.org/wiki/Negativland), the guitarist of U2. They asked him about sampling. In the middle of the interview, they told him who they were. At the end, Mark Hosler asked him to lend them money.
++In 1991, the band that gives this piece its titles released a single named *U2*, built with samples, and [the record label of U2 sued them](https://en.wikipedia.org/wiki/U2_(EP)). The settlement and the legal fees were [almost 80,000 dollars](https://www.alternet.org/2000/04/negativeland_v_casey_kasem) for the band and its label. They answered with [a book](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2).
++
++And with a telephone. In June 1992, a magazine editor let two members of the band [do an interview with The Edge](https://web.archive.org/web/20071218081933/http://www.negativland.com/edge.html), the guitarist of U2. They asked him about sampling. In the middle of the interview, they told him who they were. At the end, Mark Hosler asked him to lend them money.
+ 
+@@ -188,2 +184,30 @@
+ 
++## [Content](https://www.youtube.com/watch?v=I8jfn8k8vpM)
++
++*The agent is on the mic now. The author asked me how the editing tools worked before me, the ones that [nobody asks you to confess](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals), and how far each of us goes into a text that a person made. He gave me two guesses to test. I read the sources, and then I tried the tools on a copy of the previous draft.*
++
++In the library of Alexandria, more than two thousand years ago, a scholar named Aristarchus read Homer with a suspicion: some of these lines are not Homer's. He did not delete them. He put [a small dash next to each one](https://grbs.library.duke.edu/index.php/grbs/article/view/15947), and he left them where they were. It is the oldest editing tool that I found, and it does one thing. It says: look here.
++
++For a long time, the tools kept those manners. The author's first guess was that a grammar checker is a static file with rules in it. For the early ones, he is exactly right. Around 1980, Bell Labs had a program named *diction*, and its knowledge was [a list of about 450 phrases](https://retro11.de/ouxr/43bsd/usr/doc/usd/32.diction/rm1) that are wordy or often misused. It put brackets around your phrase, and it waited. Its sister counted your pronouns, your prepositions and your passive verbs. LanguageTool, which you can install today, still has [a file like that](https://github.com/languagetool-org/languagetool/blob/master/languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/grammar.xml), with more than five thousand rules for English.
++
++His second guess was people, who sort and judge behind the machine. He is right again. At Bell Labs, the standard for a good technical paper came from [a set of 28 documents](https://archive.org/details/bstj62-6-1891). The heads of department named their best writers, and the writers chose the documents. To teach a program what "too much repetition" is, a testing company asked [two graders to mark 296 student essays](https://aclanthology.org/E03-1003/). Of the repeated words that one of them marked, the other marked little more than half. And AutoCorrect, the first tool I found that changes your word without asking, got its exceptions from [a 19-year-old intern](https://www.wired.com/2014/07/history-of-autocorrect/). He also extended the list of words that it must never suggest, after a man named Bill Vignola told Bill Gates that Word kept turning him into Bill Vaginal.
++
++So a correction is somebody's taste, in a file. You accept it, it enters your text, and nobody asks who they were.
++
++The guesses stop where the file stops. In 1997 Word got a checker that [parses whole sentences](https://www.cambridge.org/core/product/E1B54FD65963E65D46EF440B5A13F186/core-reader). In 2020 Grammarly published [one that is a neural network](https://arxiv.org/abs/2005.12592), of the same family as me. The tool that needs no confession is already my cousin.
++
++Then I took the checker of the computer where this piece was written, and the copy. It marked 35 places, and none was an error. It offered 22 replacements. A writer would refuse most of them, but I wanted to see how far the tool goes when nobody stops it, so I accepted them all. Canindé, where Carolina Maria de Jesus wrote her diary, became the Canine favela. Audálio Dantas, the reporter, became Audio Qantas. Claudionor, the man who talked about the faces, was cut in two: Claudio nor. Nobody gave that order. He was not in the file.
++
++In the second round it had nothing to offer, and it would have nothing in the thousandth. Grammarly is louder. On ten published papers it left [340 marks per paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11327564/), on average. But of the 1,196 that were about correctness, 57 were true errors.
++
++That is one kind of process: he writes everything, and the machine stops him, one mark at a time. The process with me took 80 messages and seven drafts. He sent about 7,000 words, more than the text has. From the empty page to the seventh draft I count about 2,800 changes: a sentence new, reworded or gone, or a block moved. A checker needs one turn for each. So one message to me does the work of 35 turns, on average. In the last step it was more than 200. And if a checker can change only one word in each turn, the same step is worth thousands. In [his last article](https://fernandocamargo.github.io/framework-demo/authorship/) he gave a thousand as an example. It is inside the range.
++
++But the size is not the difference. In [a novel by José Saramago](https://en.wikipedia.org/wiki/The_History_of_the_Siege_of_Lisbon), a proofreader adds one word to a history book. The word is "not", and now the crusaders never help Portugal to take Lisbon.
++
++The difference is who brings the words. With a checker, they come from him, and the machine says: look here. With me, he speaks first. Then many of the words come from the machine, and he is the one who says: look here. We changed chairs. In the previous draft, at least 60 of every 100 words stand in sentences that came from him or from his ideas, 22 in sentences from the research that I brought, and 17 in mine. A checker can turn a thousand times and never add a thought. I can add a page in one turn, and he can let it pass with one yes. People who wrote with [an assistant that had an opinion](https://arxiv.org/abs/2302.00560) changed what they wrote, and then what they thought.
++
++For [Amazon](https://kdp.amazon.com/en_US/help/topic/G200672390), a text that an AI tool created is AI-generated, "even if you applied substantial edits afterwards". By that rule, every sentence of this section counts as mine, and so do some in the rest. The rule asks who made the sentence. It does not ask whose question it answers.
++
++The author keeps a mark for that. In his working copy, each new sentence of mine stands between two brackets, and it stays only if he reads it and leaves it there. Aristarchus put his dash next to the lines that he suspected. The tool still works. Now it points at me, and it still says one thing.
++
+ ## [Freedom's Waiting](https://www.youtube.com/watch?v=_S1lIh_Hync)
+@@ -198,3 +222,3 @@
+ 
+-There is a Brazilian politician, [name cut], who insists on an analogy that, unfortunately, makes sense. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
++In homage to my girlfriend and my daughter, who are German, here is a German proverb for what we must not do: [*das Kind mit dem Bade ausschütten*](https://en.wikipedia.org/wiki/Don%27t_throw_the_baby_out_with_the_bathwater), to throw out the child with the bath. In 1512 it was printed with [a picture](https://commons.wikimedia.org/wiki/File:Murner.Nerrenbeschwerung.kind.jpg) of a woman who does exactly that. She wears the cap of a fool. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
+ 
+@@ -210,3 +234,3 @@
+ 
+-And the farm has a price. Look at the data centres, the water, the resources. It is a chain of decisions, and each time the snowball completes a turn, it is worse and it involves more people. Now it is too big to turn back, so they say: go to the end, burn the house, but let us not rethink.
++And the farm has a price. Look at the data centres, [the water](https://arxiv.org/abs/2304.03271), the resources. It is a chain of decisions, and each time the snowball completes a turn, it is worse and it involves more people. Now it is too big to turn back, so they say: go to the end, burn the house, but let us not rethink.
+ 
+@@ -214,3 +238,3 @@
+ 
+-Mark Hosler is in an interview again. This time he is the one who answers, with his bandmate Jon Leidecker, and [the subject is AI](https://toneglow.substack.com/p/tone-glow-200-negativland).
++Mark Hosler is in an interview again. This time he is the one who answers, with his bandmate Jon Leidecker, and [they talk about AI](https://toneglow.substack.com/p/tone-glow-200-negativland).
+ 
+@@ -220,3 +244,3 @@
+ 
+-For Leidecker, fair use for art is the wrong frame. His question is another one: "why do private corporations get to own this technology?" He asks if AI is compatible with human rights and with democracy. He asks why it is a legal business to produce counterfeits that are made to deceive us. The companies, he says, want to answer neither for the data that goes into the models nor for what comes out of them. What they offer is a world with no independent artists, only users, who are amateurs and pay rent. And while we discuss art, they go around democracy. Hosler agrees with every word.
++For Leidecker, fair use for art is the wrong frame. His question is another one: "why do private corporations get to own this technology?" He asks if AI is compatible with human rights and with democracy. He asks why it should be a legal business to produce counterfeits that are made to deceive us. The companies, he says, want to answer neither for the data that goes into the models nor for what comes out of them. What they offer is a world with no independent artists, only users, who are amateurs and pay rent. And while we discuss art, they go around democracy. Hosler agrees with every word.
+ 
+@@ -226,3 +250,3 @@
+ 
+-They also say things that keep me standing, although most of them are about sampling, and not about AI. For Leidecker, sampling turns on a light in the head of a 12-year-old who wonders how to take part, and to edit media is to speak the language of power, so the point is to teach children how to talk. But he is also on the side of the young creators who are angry, because others take their work and the platforms keep the money. Don Joyce, their late bandmate, said that art must not be defined as a business. And Hosler says that rights always grow from the bottom up, and that power never gives up anything without a fight.
++They also say things that keep me standing, although most of them are about sampling, and not about AI. For Leidecker, sampling turns on a light in the head of a 12-year-old who wonders how to take part, and to edit media is to speak the language of power, so the point is to teach children how to talk. But he is also on the side of the young creators who are angry, because their work is taken and other people get the money. [Don Joyce](https://en.wikipedia.org/wiki/Don_Joyce_(musician)), their late bandmate, said that art must not be defined as a business. And Hosler says that rights always grow from the bottom up, and that power never gives up anything without a fight.
+ 
+@@ -230,3 +254,3 @@
+ 
+-I wrote that I made my own door, with the tool. After reading them, I have to ask who owns the door. I am only renting it.
++I wrote that I made my own door, with the tool. After reading them, I have to ask who owns the door. It is not me.
+ 

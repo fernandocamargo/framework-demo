@@ -131,3 +131,14 @@ Draft 3 is draft 2 plus the owner's audio message (owner log #954, a machine tra
 
 - Palantir's 22-point manifesto (April 2026), a summary of Alex Karp and Nicholas Zamiska's *The Technological Republic*, as reported by TechCrunch on 19 April 2026: https://techcrunch.com/2026/04/19/palantir-posts-mini-manifesto-denouncing-regressive-and-harmful-cultures/ (read in the built-in browser on 2026-12-08). Quotes used, as TechCrunch gives them: "is not whether A.I. weapons will be built"; "postwar neutering of Germany and Japan"; "have produced wonders"; "have proven middling, and worse, regressive and harmful". Not read: the post on X itself. Other coverage: Fortune (2026-04-22), Al Jazeera (2026-04-21), Euronews (2026-04-22), Engadget.
 
+
+## Added for "Why that small?" (2026-12-20, checked again on 2026-12-26)
+
+An independent reader opened every link and compared each claim with its source. One line was wrong and four were too strong, and all five are corrected: [the check](claims-audit-why-small-2026-12-26.md).
+
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/ : Nelson Cowan, "The Magical Mystery Four", *Current Directions in Psychological Science*, 2010. "A central memory store limited to 3 to 5 meaningful items in young adults". The limit shows when rehearsal and grouping are blocked. The whole article was read.
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4159388/ : Ma, Husain and Bays, "Changing concepts of working memory", *Nature Neuroscience*, 2014. The other side of the argument: a limited resource that is shared among all the things in mind, and not a fixed number of places. Both sides accept a limit. The abstract and parts of the article were read.
+- https://www.gutenberg.org/ebooks/41568 : Alfred North Whitehead, *An Introduction to Mathematics* (1911), the start of chapter 5, "The Symbolism of Mathematics". The quotation is word for word. The sentence after it in the text is a paraphrase of the next sentence of the book. It is a philosophical remark, and not an experiment.
+- https://doi.org/10.14279/depositonce-8052 : Parasuraman and Manzey, "Complacency and Bias in Human Use of Automation: An Attentional Integration", *Human Factors*, 2010, in the open copy of the Technical University of Berlin. The journal is at https://doi.org/10.1177/0018720810376055. Abstract: complacency "cannot be overcome with simple practice". It appears when people do several tasks at once, and the experience of a failure of the automation reduces it.
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC8358584/ : Grinschgl and others, 2021. Three experiments with one copying task. Offloading makes the task faster, and it can hurt the memory of what was offloaded, in the same session. People who knew that a test would come lost almost nothing. So the text says "can".
+- The paper dolls rest on software reuse, and not on psychology. No source.

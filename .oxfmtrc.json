@@ -9,6 +9,7 @@
     "public/explainer/",
     "public/authorship/experiment/data/",
     "public/manifesto/backstage/data/",
-    "public/authorship/backstage/data/"
+    "public/authorship/backstage/data/",
+    "public/negativland/backstage/data/"
   ]
 }
