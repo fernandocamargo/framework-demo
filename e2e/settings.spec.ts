@@ -116,13 +116,24 @@ export async function mockObservatory(page: Page) {
   );
 }
 
+// Firefox can issue an image request that it never reports as finished or failed. There the watch
+// leaves images to the document; the other engines report them.
+export const hold = (
+  engine: string,
+  pending: Set<Request>,
+  request: Request,
+) => {
+  if (engine !== "firefox" || request.resourceType() !== "image")
+    pending.add(request);
+};
+
 export const watchRequests = async (
-  { page }: { page: Page },
+  { browserName, page }: { browserName: string; page: Page },
   provide: (pending: Set<Request>) => Promise<void>,
 ) => {
   const pending = new Set<Request>();
 
-  page.on("request", pending.add.bind(pending));
+  page.on("request", hold.bind(undefined, browserName, pending));
   page.on("requestfinished", pending.delete.bind(pending));
   page.on("requestfailed", pending.delete.bind(pending));
   await provide(pending);
@@ -404,6 +415,9 @@ export const visibleImagesLoaded = () =>
       image.complete,
   );
 
+export const accountPictureLoaded = () =>
+  document.querySelector<HTMLImageElement>('[itemprop="image"]')?.complete;
+
 export const listPending = (pending: Set<Request>) =>
   Array.from(pending, (request) => request.url());
 
@@ -415,6 +429,8 @@ export const leave = async (
   pending: Set<Request>,
 ) => {
   await page.evaluate("window.__framework.idle()");
+  // The account read can start after the page reports idle. Wait for the picture it brings.
+  await page.waitForFunction(accountPictureLoaded);
   await page.waitForFunction(visibleImagesLoaded);
   await expect.poll(listPending.bind(undefined, pending)).toEqual([]);
   await page.goto(path);
