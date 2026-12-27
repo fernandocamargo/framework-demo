@@ -176,6 +176,27 @@ export const checkFocusReturn = async ({ page }: { page: Page }) => {
   await expect(link).toBeFocused();
 };
 
+// The product detail's chunk is found by what it holds, as its file name changes with each build.
+// It gets no answer, so the dialog stays in its loading state.
+export const holdDetail = async (route: Route) => {
+  const response = await route.fetch();
+  const body = await response.text();
+
+  if (!body.includes("gallery-next")) await route.fulfill({ body, response });
+};
+
+export const checkClosingWhileLoading = async ({ page }: { page: Page }) => {
+  await page.route("**/assets/render-*.js", holdDetail);
+  await page.goto("/products?q=lamp");
+  await page.getByRole("link", { exact: true, name: "Lamp A" }).click();
+  const dialog = page.getByRole("dialog");
+
+  await expect(dialog).toContainText("Reading the product");
+  await dialog.getByRole("button", { exact: true, name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL("/products?q=lamp");
+};
+
 test.beforeEach(prepare);
 
 test("a catalogue row opens a product with its own reviews", checkReviews);
@@ -186,6 +207,11 @@ test(
 );
 
 test("a deep link opens the product and survives a reload", checkDeepLink);
+
+test(
+  "the close button closes while the product detail's code loads",
+  checkClosingWhileLoading,
+);
 
 test(
   "a reviews failure leaves the product visible and supports retry",
