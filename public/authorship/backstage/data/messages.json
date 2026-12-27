@@ -990,5 +990,69 @@
   "filed": "process and the articles (make sure, and make it impossible to skip, that every satellite file is updated)",
   "words": "Make sure (and make it impossible to skip) to update all the other satellite files",
   "translation": null
+ },
+ {
+  "n": 1429,
+  "date": "2026-12-11",
+  "context": "While the curator started the machine with the anatomy skill",
+  "filed": "the manifesto and the authorship essay (their illustrations can be redrawn with the right skill)",
+  "words": "If we created illustrations with the wrong skill, we still can replace them with good quality ones",
+  "translation": null
+ },
+ {
+  "n": 1430,
+  "date": "2026-12-11",
+  "context": "From the proposal card, after the machine became the combined page's main view",
+  "filed": "the manifesto and the authorship essay (redraw the articles' figures with the anatomy skill, in this session)",
+  "words": "Do this task here: “Redraw the articles' figures with the anatomy skill”",
+  "translation": null
+ },
+ {
+  "n": 1431,
+  "date": "2026-12-11",
+  "context": "After the curator measured the articles' figures against the anatomy skill's bar",
+  "filed": "the manifesto and the authorship essay (fix the figures with issues, and the machine gun)",
+  "words": "Just the ones with issues and perhaps the machine gun, which could be better imho",
+  "translation": null
+ },
+ {
+  "n": 1432,
+  "date": "2026-12-11",
+  "context": "After the curator showed the factory and draft before and after",
+  "filed": "the authorship essay (the factory's parts and gun are still weak and clash with the other figures; use Fable if needed)",
+  "words": "I rhink both the parts and the machine gun are a bit lame. Not so compatible with the others. Can we improve? Use fable if necessary",
+  "translation": null
+ },
+ {
+  "n": 1433,
+  "date": "2026-12-11",
+  "context": "After the factory's second pass, with the gun in ink when assembled",
+  "filed": "the authorship essay (the gun in the same tones as the vacuum cleaner)",
+  "words": "The rifle can be the same color of the vaccum, perhaps even better",
+  "translation": null
+ },
+ {
+  "n": 1462,
+  "date": "2026-12-12",
+  "context": "During the devstral smoke test, about the factory figure's redraw (#1431 to #1433)",
+  "filed": "the authorship essay (were the redrawn figures published)",
+  "words": "Did we push the changes on the illustrations? I still can see the lame one for the machine gun",
+  "translation": null
+ },
+ {
+  "n": 1463,
+  "date": "2026-12-12",
+  "context": "After the curator reported the redrawn figures live (main da1bd3dc)",
+  "filed": "the authorship essay (the ship figure still has several loose lines)",
+  "words": "The boat is still super broken, several loose lines",
+  "translation": null
+ },
+ {
+  "n": 1465,
+  "date": "2026-12-12",
+  "context": "After the curator showed the ship's second pass (at rest, 30 planks with the tool at the helm, the bow at 4×)",
+  "filed": "the authorship essay (publish the redrawn ship)",
+  "words": "Yes, publish",
+  "translation": null
  }
 ]

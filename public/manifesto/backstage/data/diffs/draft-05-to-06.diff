@@ -1,0 +1,17 @@
+--- draft-05.md
++++ draft-06.md
+@@ -218,2 +218,14 @@
+ 
++**Why that small?** Because of what a person can hold in mind. People keep only a few things in mind at once. Nelson Cowan's review puts it at [three to five meaningful items](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/) in young adults. The number is still argued about, and so is [the kind of limit](https://pmc.ncbi.nlm.nih.gov/articles/PMC4159388/). That there is a limit is not. So the framework gives the person one decision at a time: what this button does. It does not give them the cache, the error states or the order of the calls.
++
++Think of a chain of paper dolls. You fold the paper many times, and you cut once. When you unfold it, the same shape repeats along the whole table, and the scissors never knew how many layers they went through. The plumbing works like that cut: a person makes it once, and every screen carries it.
++
++Alfred North Whitehead wrote in 1911, about mathematical notation: "[Civilization advances by extending the number of important operations which we can perform without thinking about them.](https://www.gutenberg.org/ebooks/41568)" He added that thinking is for the few moments that decide. I read that as a job description for a framework.
++
++One thing must stay in view. The plumbing goes out of sight. The next decision does not. It stays in the signature, the types and the shape of the folder.
++
++A hidden place also needs a check that does not rest on trust. People who watch automation while they do other work check it too little, and that [complacency does not go away with simple practice](https://doi.org/10.14279/depositonce-8052). That is why I want a wall, and not a request.
++
++Moving work out of the head can have a price. Studies of offloading find that it [helps now and can cost later memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC8358584/). I do not know what it costs a team that no longer reads the plumbing. That is a question, not a claim.
++
+ Some vocabulary, once. A *typed contract* is a description, checked by the compiler, of what a piece of code receives and returns. A *language server* is the program behind the red squiggles in your editor. A *linter* checks for patterns the team forbids. They answer in seconds, and always with the same answer. So when the author, human or model, steps outside, the answer looks like this (an illustration, not real output):

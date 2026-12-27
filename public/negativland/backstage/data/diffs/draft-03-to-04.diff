@@ -1,0 +1,250 @@
+--- draft-03.md
++++ draft-04.md
+@@ -10,3 +10,5 @@
+ 
+-Before anything else, a disclaimer, and I want it to be very, very clear. No matter what I criticise here, I will always be on the side of the working class. I will never look for excuses for a predatory or toxic practice of any company: small, large, or a global megacorporation. The AI companies are included. They are the first on the list. [verify: the voice note is garbled here, "principalmente as DEI"; I read "as de IA"]
++I tried to show my work to a friend who is a designer, with a career as long as mine. He asked me: "Would you be able to produce the same thing yourself?"
++
++Before I answer him, a disclaimer, and I want it to be very, very clear. [bridge] No matter what I criticise here, I will always be on the side of the working class. I will never look for excuses for a predatory or toxic practice of any company: small, large, or a global megacorporation. The AI companies are included. They are the first on the list. [verify: the voice note is garbled here, "principalmente as DEI"; I read "as de IA"]
+ 
+@@ -18,5 +20,5 @@
+ 
+-I have a friend who is a designer, with a career as long as mine. I tried to show him my work, [cut: private] He even asked me: "Would you be able to produce the same thing yourself?"
+-
+-The irony is that I would. Maybe not with such a polished narrative, and maybe I would not cross some of the historical data, unless I paid somebody for it. And that would be fine by any journalistic and editorial ethics. It is normal to have an editor, and a researcher. But let me give him the question back.
++Let me go back to my friend. [bridge] [cut: private] Would I be able to produce the same thing myself? The irony is that I would. Maybe not with such a polished narrative, and maybe I would not cross some of the historical data, unless I paid somebody for it. And that would be fine by any journalistic and editorial ethics. It is normal to have an editor, and a researcher.
++
++Then he compared me to a person who orders a pizza and says that he made it. It is the worst analogy ever. So let me give him the question back.
+ 
+@@ -26,11 +28,9 @@
+ 
+-I know the objections. Nobody trained Photoshop on the work of other designers. True, and it is the theft that I named above. It tells us who made the tool, and how. It does not make a fraud of the person who uses it. [bridge] And still, the animosity that I met came towards me, not towards OpenAI or Anthropic. As if I were the one doing something illegal, for taking advantage of a technology which already exploits me, and benefiting from it.
+-
+-[cut: private] I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut: private]
+-
+-One more objection is fair: which part of the work is mine, then? I answered it [in my last article](https://fernandocamargo.github.io/framework-demo/authorship/#my-rule), and I will come back to it. [bridge]
+-
+-But hold on. If it is painting, drawing or writing, I am only worthy of the result when I carry the knowledge myself. If it is mathematics, apparently, it does not count. Not everybody has the gift of writing, of research, of curation. In the same way, everybody can create software today, and that is really great!
+-
+-He compared me to a person who orders a pizza and says that he made it. It is the worst analogy ever. So does my friend own his designs and his articles? They depend on mathematics that he does not master [cut: private]. If both sorts of tools, AI and editing software, are a literal representation of mathematics, who draws the line? And why? How can he even own his blog, if he would not be capable of having one without WordPress, or of publishing it without an FTP client? The same applies to the journalist whom you will meet later. [bridge] So my craft is eligible for adverse possession, and theirs is not?
++But hold on. If it is painting, drawing or writing, I am only worthy of the result when I carry the knowledge myself. If it is mathematics, apparently, it does not count. Who draws the line? And why? How can he even own his blog, if he would not be capable of having one without WordPress, or of publishing it without an FTP client? So my craft is eligible for adverse possession, and his is not?
++
++Not everybody has the gift of writing, of research, of curation. In the same way, everybody can create software today, and that is really great!
++
++I know the objection. Nobody trained Photoshop on the work of other designers. True, and it is the theft that I named above. It tells us who made the tool, and how. It does not make a fraud of the person who uses it. [bridge] And still, the animosity that I met came towards me, not towards OpenAI or Anthropic. As if I were the one doing something illegal, for taking advantage of a technology which already exploits me, and benefiting from it.
++
++I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut: private]
+ 
+@@ -38,3 +38,3 @@
+ 
+-I still believe that he read me with the best intentions. A gate can close with good intentions too. [bridge] But he was arguing with an opinion of mine that never existed in the first place. [cut: private] I was ready to hear that it was boring, or in bad taste. I was not ready for a strawman who defends the opposite of what I say.
++I still believe that he read me with the best intentions. A gate can close with good intentions too. [bridge] But he was arguing with an opinion of mine that never existed in the first place, [verify: which opinion did he give you? One sentence, in your words. Without it, the reader cannot see the strawman] and he did not come with any actual critique of the piece itself. I was ready to hear that it was boring, or in bad taste. I was not ready for a strawman who defends the opposite of what I say.
+ 
+@@ -46,13 +46,13 @@
+ 
+-There is an article that makes it obvious: [*Objections to "AI"*](https://eugenrochko.com/robots). It is one person, and it does not mean that everybody thinks like that. I would sign a good part of it: the theft, and the power that moves to a few billionaires. And its author built Mastodon, which is open source. [bridge] But the credentials come before the objections: a degree in computer science, with a minor in philosophy, and he has been programming since he was 12. So what were we supposed to expect? He says that the journey is worth at least as much as the destination. Not everybody gets that journey: a computer at 12, and time, and somebody who helps. He worries about the next generations, who may never get the chance to learn, because of the LLM. He does not mention the people who never had that chance before it. [bridge]
+-
+-He does not claim the exclusion, and he does not need to. I did not find one line about reforming the LLM, only reasons to refuse it. You do the math. Would I ever dare to jump into this arena without the LLMs in the first place? Not fighting the exclusion should also be taken as an ideology, and as a position. The fight against racism taught us that logic: [bridge] it is not enough to not be racist, you need to [be anti-racist](https://www.penguin.co.uk/discover/articles/ibram-x-kendi-definition-of-antiracist). Paulo Freire said it about the conflict between the powerful and the powerless: whoever [washes their hands of it](https://en.wikiquote.org/wiki/Paulo_Freire) takes the side of the powerful. [bridge]
+-
+-Would he be able to sustain the same narrative if he was born in a favela in Rio de Janeiro? And even if so, who would take him seriously? In the census of 2010, [1.6 percent of the people in the Brazilian favelas](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/14504-asi-censo-2010-mostra-as-caracteristicas-territoriais-dos-aglomerados-subnormais-e-suas-diferencas-das-demais-areas-das-cidades) had finished a university degree. In the rest of the same cities, it was 14.7 percent. [bridge] What to say of computer science and philosophy? Of travelling the world? His own road was not simple either: [he changed countries at 11](https://en.wikipedia.org/wiki/Eugen_Rochko). [bridge] But I have the feeling that his entire mental model would not exist without the privilege.
+-
+-Now leave him aside. [bridge] What does it want, this class that is so precious about its work? It wants things to stay as they are. Certain castes, people in positions of privilege, and the people whom they recommend, remain the only ones who can produce knowledge. This is where my resentment comes from. The barrier keeps people in their marble castles, and the rest of us look at the castles from the road.
+-
+-I do not think that it is pure malice. It is survival too, and it fits inside the contradictions of capitalism: it is about keeping your job. Freire also described the mechanism, in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed): when education does not liberate, the dream of the oppressed is to become the oppressor.
+-
+-It is not only a theory. [bridge] Watch [*Hiato*](https://www.youtube.com/watch?v=UHJmUPeDYdg), a documentary of 20 minutes by Vladimir Seixas. In August 2000, a group of homeless people and people from the favelas went to visit Rio Sul, a shopping mall for people with money, in Rio de Janeiro. The police were already there, and the shops closed their doors. [bridge] No one tells the workers of the mall to look at the poorest with disdain, but they still do it. Claudionor Magalhães, one of the visitors, [says it in the film](https://www.youtube.com/watch?v=UHJmUPeDYdg&t=821s): the boss and the manager gave the order to close the doors, but nobody orders the ugly look. A person looks like that because they want to. And it came from the rich, and also from the poor who work there. [bridge] Two researchers [gave it a name](https://www.e-publicacoes.uerj.br/contemporanea/article/view/10094): *nojo de pobre*, disgust at the poor. [bridge] It is one of the most powerful experiences that you can have as a Brazilian, if you have any class consciousness.
++There is an article that makes it obvious: [*Objections to "AI"*](https://eugenrochko.com/robots). It is one person, and it does not mean that everybody thinks like that. I would sign a good part of it: the theft, and the power that moves to a few billionaires. And its author built Mastodon, which is open source. [bridge] But the credentials come before the objections: a degree in computer science, with a minor in philosophy, and he has been programming since he was 12. He says that the journey is worth at least as much as the destination. Not everybody gets that journey: a computer at 12, and time, and somebody who helps. He worries about the next generations, who may never get the chance to learn, because of the LLM. He does not mention the people who never had that chance before it. [bridge]
++
++He does not claim the exclusion, and he does not need to. I did not find one line about reforming the LLM, only reasons to refuse it. Not fighting the exclusion should also be taken as an ideology, and as a position. The fight against racism taught us that logic: [bridge] it is not enough to not be racist, you need to [be anti-racist](https://www.penguin.co.uk/discover/articles/ibram-x-kendi-definition-of-antiracist).
++
++Would somebody be able to sustain the same narrative if they were born in a favela in Rio de Janeiro? And even if so, who would take them seriously? In the census of 2010, [1.6 percent of the people in the Brazilian favelas](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/14504-asi-censo-2010-mostra-as-caracteristicas-territoriais-dos-aglomerados-subnormais-e-suas-diferencas-das-demais-areas-das-cidades) had finished a university degree. In the rest of the same cities, it was 14.7 percent. [bridge] What to say of computer science and philosophy? Of travelling the world? I have the feeling that this entire mental model would not exist without the privilege. Would I ever dare to jump into this arena without the LLMs in the first place? [verify: which privilege made this piece possible for you? One or two sentences, in your words, go here]
++
++What does it want, this class that is so precious about its work? It wants things to stay as they are. Certain castes, people in positions of privilege, and the people whom they recommend, remain the only ones who can produce knowledge. This is where my resentment comes from. The barrier keeps people in their marble castles, and the rest of us look at the castles from the road.
++
++I do not think that it is pure malice. It is survival too, and it fits inside the contradictions of capitalism: it is about keeping your job. Paulo Freire described the mechanism in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed): when education does not liberate, the dream of the oppressed is to become the oppressor.
++
++It is not only a theory. [bridge] Watch [*Hiato*](https://www.youtube.com/watch?v=UHJmUPeDYdg), a documentary of 20 minutes by Vladimir Seixas. It is one of the most powerful experiences that you can have as a Brazilian, if you have any class consciousness. In August 2000, a group of homeless people and people from the favelas went to visit Rio Sul, a shopping mall for people with money, in Rio de Janeiro. The police were already there, and the shops closed their doors. [bridge] No one tells the workers of the mall to look at the poorest with disdain, but they still do it. Two researchers [gave it a name](https://www.e-publicacoes.uerj.br/contemporanea/article/view/10094): *nojo de pobre*, disgust at the poor. [bridge] Claudionor Magalhães, one of the visitors, [says it in the film](https://www.youtube.com/watch?v=UHJmUPeDYdg&t=821s): the boss and the manager gave the order to close the doors, but nobody orders the ugly look. A person looks like that because they want to. And it came from the rich, and also from the poor who work there. [bridge]
+ 
+@@ -60,7 +60,53 @@
+ 
++[verify: did you ever close the gate on a beginner, or mock an approach? One real memory, in your words, goes here]
++
+ I have a daughter to raise. I understand that you want to keep your job. What are you willing to do to the next worker to keep it? [bridge] You can still set a ceiling for yourself: an ethical one, a moral one, one that protects your peers and your community.
+ 
++## You Don't Even Live Here
++
++My friend was not the only one. [bridge] I also wrote to a journalist, a writer with prestige and a solid reputation. That is why I wrote to him in the first place, and that is also why the disappointment kicked hard: I assumed that his heart and his intentions were in the same place. It is what I assume from my peers, even from the ones who are not aligned with my ideas. He can decline whatever he wants, and I still accept his refusal. Most people declined the debate by simply ignoring my message. But he chose to give an explanation, no matter how short it was, and it attacked the format instead of the message. [verify: did he refuse this text because of how it was made, or anything that you might send? The section needs the first. You said the second on 2026-12-25] Because I did not write that piece by hand, I was discarded, as an idea, automatically and irrevocably.
++
++He did not say who is allowed to write, and I will not put words in his mouth. This is my interpretation: unconsciously, or only as a consequence, he was gatekeeping. And he deprived himself of an idea that could have been a weapon, a real resource, for what I think that we both want.
++
++That shows me a pattern. Both of them, my friend and the journalist, did not take me as eligible to discuss their respective crafts. They did not criticise what I produced. They criticised the means. I was not passing the threshold to be worthy of a discussion.
++
++This is my own wording, not theirs, but it reminds me of the vibes of: let the adults take care of the situation. You can get back to the playground, laid back, and relax. Qualified people are in charge now.
++
++It also goes against the idea of empirical knowledge. This is my personal conviction, and it is in my own best interest: the more experience I get, the more I believe that I could be surprised by the best ideas, coming from the least expected sources. We have plenty of examples of people who jumped into development from the most remote origins and still nailed it, to the point of writing their names in the history books of their fields. I think that the fresh eyes, and the lack of industry biases, are a big component of this entire equation. It is the rubber duck effect: you invite someone who is not aware of the problem, and a new idea can also come out of this newcomer. That is exactly the person whom the gate keeps out. [bridge]
++
++But the closer it touches human subjectivity, the larger the resistance and the friction. That type of work is also highly coupled to an elite, and to elitism. I wonder why I am not surprised.
++
++That is how deep intellectual elitism goes. Now follow it to its end. If an idea only counts when its author can also write it by hand, and well, the gate is already closed. [bridge] Only people who can afford a university can produce knowledge. Only people who had the time to polish their writing and their reasoning. Only people who had several languages, and through them several cultures and several perspectives. Have you ever stopped to think how few people that is? More than the millionaires, fine. But in proportion it is tiny. It is almost laughable. [verify: your estimate; I found no source that counts these people]
++
++Start with the language. A [survey of 908 researchers in environmental sciences](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002184) measured the price of not being born in English: more time to read each paper, more time to write one, and around 2.5 times more rejections because of the language. Those are people who already got in.
++
++Then look at the ones who never reach the door. In the Global South, there are places with no primary education. There are places with no clean water: [2.1 billion people](https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef) in the world still lack safe drinking water at home. Which intellectual and cognitive tools do we expect a person to build there, and with what?
++
++Even among those who get in, there are elites. There is American knowledge, and there is knowledge from the periphery of capitalism, and nobody reads them the same way. [bridge]
++
++I accept the journalist's refusal. I do not accept the idea behind it. [bridge] Somebody wrote to him to discuss an idea, and journalists should be the ones most interested in ideas. A filter for volume I understand. This was a verdict on how the text was made. [bridge] To assume that something built with AI is necessarily of poor taste or substance goes against his craft, with ten times more weight. He chose his few words, so it is at least fair to use them as an instrument of debate.
++
++And here I will not be conciliatory. This is not a debate about object-oriented against functional programming. It is about being able, or not, to take a place in the discussion. AI does not replace any other tool or methodology. It adds to the existing scenario.
++
++There is a progressive, somewhat neoliberal approach that seeks to dismantle various inequities, yet quite often it ends up sparing the systemic problems that sustain, or at the very least permeate, the privileges that define those who hold them. [verify: "somewhat neoliberal" needs a definition, or it can leave, because the next sentence names the same thing] Paulo Freire had a name for help that leaves the unjust order in its place: false generosity. [bridge]
++
++And when one person hinders another from affirming themselves as a person, he [called it violence](https://abahlali.org/node/9030/), even when it comes sweetened. So the violence does not begin with the answer. It begins with the gate. [bridge] He went further: when the oppressed rebel, even with violence, their answer can be where love begins, because it gives the humanity back to both sides. He set one condition. They must not become the new oppressors. [bridge]
++
++Martin Luther King, who chose to answer without violence, [wrote from a jail](https://teachingamericanhistory.org/document/letter-from-birmingham-city-jail-excerpts/) that the great obstacle was perhaps not the Klan. It was the moderate who agrees with your goal, and cannot agree with your methods. [bridge] I do not compare the suffering. I compare the figure. [bridge]
++
++My answer is to the gate, and not to the man who stands at it. [bridge] He is a person, of course, and perhaps an adorable one. But he became a metaphor. I am talking about anybody who puts themselves in that place on their own. He only made it personal, in my own anecdote, because that is how I get to my conclusions: I am a hostage of the reality in which I am immersed.
++
++So this is not my ego that aches. I am fighting at the side of the people whose presence and contribution are denied, again, for an outdated idea of how to preserve a category. Many of them did not even wake up to it. The click does not always happen collectively. The refusal gave me only one, and it was [about authorship](https://fernandocamargo.github.io/framework-demo/authorship/): was the idea mine, or not? About the gate it taught me nothing. It only confirmed a hatred that I already had as a spectator, before I found out that I have something to say too.
++
++And it is the same sleep on both sides of the gate: the one who closes it does not realise it, and the one outside takes it for the natural order. [bridge]
++
++But I am not claiming that the working class cannot emancipate itself. I would be the biggest of contradictions. I am not from the elite, nor from the academy. Everything I am is a worker, and I made my own door, with the tool. [bridge] If the awakening comes from the masses, then choosing which tools are suitable, or not, goes against the idea. And the voice will come out, even through a wound in the throat. [verify: is this image yours? If it comes from a song or a poem, it needs a name]
++
++Every single person whom I mention here is my equal, in all the extension of the word. I am not smarter, nor more awake, nor more gifted. It happened that there was a question mark in my head, and I did not even choose it. I think that we all want more or less the same thing, and I do not think that he and I are so far apart in our distaste for the status quo.
++
++So I ask the people who call themselves progressive, who fight the system, who fight capitalism. Is this what you want to keep, perhaps without realising it? It is convenient for you, because you are already inside. You are not the financial elite. Most of you are workers too. But an intellectual elite is still a caste.
++
+ ## The Greatest Taste Around
+ 
+-Survival explains the gate. It does not explain the pleasure of closing it. For that, look at identity. [bridge]
++I said that it is about keeping your job. That explains the gate. It does not explain the pleasure of closing it. For that, look at identity. [bridge]
+ 
+@@ -70,3 +116,3 @@
+ 
+-And a person who is made of taste has only taste to defend. The beginner arrives with the wrong framework, the wrong editor, the wrong words, and it feels like an attack on who you are. [bridge] Pierre Bourdieu spent [a whole book](https://en.wikipedia.org/wiki/Distinction_(book)) on this: taste draws a line between classes, and makes the line look natural.
++And a person who is made of taste has only taste to defend. The beginner arrives with the wrong framework, the wrong editor, the wrong words, and it feels like an attack on who you are. [bridge]
+ 
+@@ -82,31 +128,5 @@
+ 
+-So we polished an anti-slop reflex, in a strange and artificial way, and that is a hell of a danger. Maybe the biggest one. And look at what a gift it is for the purist. He used to need an argument to keep you out. Now a feeling is enough. [bridge]
+-
+-For the first force I have no answer. For the second one, I have a proposal. Think of teaching Portuguese to my girlfriend, who is German, without ever giving her a word. I do not say *cachorro*, dog. I say that it has ears, a tail and fur, and that it barks. Sometimes she understands. Sometimes she thinks of a cat, or of a wolf. Sometimes she understands nothing. That is prose to a model. A contract is the opposite: the word carries the meaning. (Why a contract holds a model better is [in the manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/#the-idea-the-codebase-is-the-harness).)
+-
+-So let machine talk to machine, in machine terms. With me, it can speak my language. We still need prose today, because this is a transition. I only want us to use as little of it as necessary, until we are free of the practice, and human language is ours again. [bridge]
+-
+-## You Don't Even Live Here
+-
+-I went to talk to a journalist. [cut: private] He can decline whatever he wants. Most people declined the debate by simply ignoring my message. But he chose to give an explanation, no matter how short it was, and it attacked the format instead of the message. Because I did not write that piece by hand, I was discarded, as an idea, automatically and irrevocably.
+-
+-He did not say who is allowed to write, and I will not put words in his mouth. This is my interpretation: unconsciously, or only as a consequence, he was gatekeeping. And he deprived himself of an idea that could have been a weapon, a real resource [cut: private].
+-
+-The strangest part is also what shows me a pattern. Both of them, my friend and the journalist, did not take me as eligible to discuss their respective crafts. [cut: private] The same with the journalist. They did not criticise what I produced. They criticised the means, and even the critique of AI was directed to me. It was about my ethical choice of using it, no matter if it happened to open a rupture in whatever tissue wraps their trades. [verify: what opens the rupture, AI or your work?]
+-
+-This is my own wording, not theirs, but it reminds me of the vibes of: let the adults take care of the situation. You can get back to the playground, laid back, and relax. Qualified people are in charge now.
+-
+-It also goes against the idea of empirical knowledge. This is my personal conviction, and it is in my own best interest: the more experience I get, the more I believe that I could be surprised by the best ideas, coming from the least expected sources. We have plenty of examples of people who jumped into development from the most remote origins and still nailed it, to the point of writing their names in the history books of their fields. I think that the fresh eyes, and the lack of industry biases, are a big component of this entire equation. The rubber duck effect, as I learned it, extends to inviting someone who is not aware of the problem: as you explain it, both of you benefit from your own reasoning, and a new idea can also come out of this newcomer. So it is really important to choose someone at a proper distance from the subject. That is exactly the person whom the gate keeps out. [bridge]
+-
+-But the closer it touches human subjectivity, the larger the resistance and the friction. That type of work is also highly coupled to an elite, and to elitism. I wonder why I am not surprised.
+-
+-That is how deep intellectual elitism goes. Now follow it to its end. If an idea only counts when its author can also write it by hand, and well, the gate is already closed. [bridge] Only people who can afford a university can produce knowledge. Only people who had the time to polish their writing and their reasoning. Only people who had several languages, and through them several cultures and several perspectives. Have you ever stopped to think how few people that is? More than the millionaires, fine. But in proportion it is tiny. It is almost laughable. [verify: your estimate; I found no source that counts these people]
+-
+-Start with the language. A [survey of 908 researchers in environmental sciences](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002184) measured the price of not being born in English: more time to read each paper, more time to write one, and around 2.5 times more rejections because of the language. Those are people who already got in.
+-
+-Then look at the ones who never reach the door. In the Global South, there are places with no primary education. There are places with no clean water: [2.1 billion people](https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef) in the world still lack safe drinking water at home. Which intellectual and cognitive tools do we expect a person to build there, and with what?
+-
+-Even among those who get in, there are elites. There is American knowledge, and there is knowledge from the periphery of capitalism, and nobody reads them the same way. [bridge]
+-
+-So I ask the people who call themselves progressive, who fight the system, who fight capitalism. Is this what you want to keep, perhaps without realising it? It is convenient for you, because you are already inside. You are not the financial elite. Most of you are workers too. But an intellectual elite is still a caste.
++So we polished an anti-slop reflex, in a strange and artificial way, and that is a hell of a danger. Maybe the biggest one. For the first force I have no answer. For the second one, I have a proposal: let machine talk to machine, in machine terms. With me, it can speak my language. (Why a contract holds a model better than prose is [in the manifesto](https://fernandocamargo.github.io/framework-demo/manifesto/#the-idea-the-codebase-is-the-harness).)
++
++And look at what a gift that reflex is for the purist. He used to need an argument to keep you out. Now a feeling is enough. [bridge]
+ 
+@@ -126,9 +146,27 @@
+ 
++## You Must Respect Copyright
++
++Designers are furious, and they are right. It was taken, and that is a fact.
++
++They say that AI cannot create anything new, and mostly I agree. From the point of view of probability, an original idea would be almost a coincidence, like the [million monkeys](https://en.wikipedia.org/wiki/Infinite_monkey_theorem) that type until one of them produces Shakespeare. That is my perception, anyway.
++
++But it was taken from developers too. A few people were spared, because their knowledge is in their hands and not in a file. Everybody else, everybody whose knowledge is produced and shared in digital form, was equally subtracted, equally plundered. Book authors got [a settlement of 1.5 billion dollars](https://en.wikipedia.org/wiki/Bartz_v._Anthropic) out of Anthropic. A group of programmers [went to court over GitHub Copilot in 2022](https://githubcopilotlitigation.com/). In September 2026 [the appeals court rejected their claim](https://www.eff.org/files/2026/09/16/doe_v_github.pdf) that Copilot removes the copyright notices from their code. [verify: the case can continue; check its state again before you publish]
++
++But because design is closer to art, its theft seems more unfair, more inhuman. And there is the contradiction again.
++
++Now a harder question. My portfolio is made of references: everything that I saw, liked and absorbed, and that I now try to express in my own version. Is that not exactly what every designer does? Where is the credit when they create the layout of a website? Where does it say that this border came from here, that this button came from there, that the research of another artist made this proposal possible? Nobody does that. And this is only the surface. Who gets the credit for grammar? For arithmetic, for adding and dividing? For psychology? Other human beings gave us all of it, we use it every day to think, and we do not even feel obliged to be grateful.
++
++So there are properties, and there are properties. Some are free, and nobody stops to ask if they should be paid for. And then there is a designer somewhere in Scandinavia whose style is unique and cannot be copied, although his style is the result of the thousands and millions of references that he copied through his life. The synthesis is his merit, and he can be proud of it. But another person can take it as a reference, feed their own process, and make something new. That is how he did it too.
++
++The band that gives this piece its titles knows the subject well. In 1991 they released a single named *U2*, built with samples, and [the record label of U2 sued them](https://en.wikipedia.org/wiki/U2_(EP)). They answered with [a book](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2).
++
++So yes, I question the very idea of intellectual property. I do it on the side of the people who were robbed. [bridge]
++
+ ## I Am God
+ 
+-Let me go back to the pizza, and to the fair question: which part of the work is mine? [bridge]
+-
+-There would be a way to do what I did and for my friend to be right: if I had asked the AI what is wrong with the market. That was never the case. I brought the whole thesis to the table. So the pizza analogy is nothing but a fallacy, unless you can really prove that AI can give birth to an actual concept without being provoked.
+-
+-I tried to create room to challenge that, [in my last article](https://fernandocamargo.github.io/framework-demo/authorship/#so-i-tested-it). But the more I looked at the chats, the more explicit it was how imperative I was, and how complementary the agents were. Thirteen elements of my manifesto appeared in none of the twelve texts that other models wrote, and [my agent traced them](https://fernandocamargo.github.io/framework-demo/authorship/experiment/#the-trace): eight start in my own messages, two are research that I asked for, and three were the agent's proposals. [bridge] The way I read it, two of those three would have happened anyway: the public demo of my framework, and a measurement from it. The agent proposed where to put them. It did not propose what they are. [bridge] The manifesto existed to show the framework, so there was absolutely no chance that I would finish it without bringing the framework as its central figure. The AI just got ahead of itself. Only the centaur was really not mine, and it never would be, because I did not know about any of that. Without it, something simpler and less appealing would take its place, and the article would survive without losing substantial ground. At this point, I am not in doubt anymore about my authorship.
++AI is a tool, as much as a personal computer or a calculator, and it will be more and more present in every process of producing human knowledge. The irony is that the people who are perhaps a bit detached from how the technology actually works may be the ones who think that such a simple technology is so magical. As if it were some sort of sentient being, capable of creating and claiming things. It is not. If the author is not me, then who is it? [bridge]
++
++So let me go back to the pizza. [bridge] There would be a way to do what I did and for my friend to be right: if I had asked the AI what is wrong with the market. That was never the case. I brought the whole thesis to the table. I tried to create room to challenge that, [in my last article](https://fernandocamargo.github.io/framework-demo/authorship/#so-i-tested-it). But the more I looked at the chats, the more explicit it was how imperative I was, and how complementary the agents were. Of everything in the manifesto, only the centaur, the human and the computer who play chess as one team, was really not mine, [bridge] and it never would be, because I did not know about any of that. At this point, I am not in doubt anymore about my authorship.
++
++It is the rule that I gave to the designer in Scandinavia: the synthesis is his merit. I ask for the same one. [bridge]
+ 
+@@ -136,29 +174,5 @@
+ 
+-And what about the law? Who owns a photograph: the photographer, or the Kodak engineers? You own the photo, and not the camera, because you chose the angle, the subject, and so on, even if the machine produced the photo. In 1884 the US Supreme Court [said almost the same](https://www.law.cornell.edu/supremecourt/text/111/53) about a portrait of Oscar Wilde: the photographer was the author, because he arranged the pose, the costume and the light. Why is it different when it comes to AI? (There, the law is only half on my side, and [I said so before](https://fernandocamargo.github.io/framework-demo/authorship/#the-law-and-the-ship).) [bridge]
+-
+-AI is a tool, as much as a personal computer or a calculator, and it will be more and more present in every process of producing human knowledge. The irony is that people like both of them, perhaps a bit detached from how the technology actually works, may be the ones who think that such a simple technology is so magical. As if it were some sort of sentient being, capable of creating and claiming things. It is not. If the author is not me, then who is it? [bridge]
+-
+-And when that day arrives, it will be because memory and sensitivity are emulated, or even surpassed. But then another paradox lands: would that next thing, whatever it is, not be eligible to be considered alive?
+-
+-## You Must Respect Copyright
+-
+-Designers are furious, and they are right. It was taken, and that is a fact.
+-
+-They say that AI cannot create anything new, and mostly I agree. From the point of view of probability, an original idea would be almost a coincidence, like the [million monkeys](https://en.wikipedia.org/wiki/Infinite_monkey_theorem) that type until one of them produces Shakespeare. That is my perception, anyway.
+-
+-But it was taken from developers too. A few people were spared, because their knowledge is in their hands and not in a file. Everybody else, everybody whose knowledge is produced and shared in digital form, was equally subtracted, equally plundered. Book authors got [a settlement of 1.5 billion dollars](https://en.wikipedia.org/wiki/Bartz_v._Anthropic) out of Anthropic. A group of programmers [went to court over GitHub Copilot in 2022](https://githubcopilotlitigation.com/). In September 2026 [the appeals court rejected their claim](https://www.eff.org/files/2026/09/16/doe_v_github.pdf) that Copilot removes the copyright notices from their code. [verify: the case can continue; check its state again before you publish]
+-
+-But because design is closer to art, its theft seems more unfair, more inhuman. And there is the contradiction again. All knowledge has value. Most of it takes just as much cognitive and creative power, perhaps to their surprise.
+-
+-Now a harder question. My portfolio is made of references: everything that I saw, liked and absorbed, and that I now try to express in my own version. Is that not exactly what every designer does? Where is the credit when they create the layout of a website? Where does it say that this border came from here, that this button came from there, that the research of another artist made this proposal possible? Nobody does that. And this is only the surface. Who gets the credit for grammar? For arithmetic, for adding and dividing? For psychology? Other human beings gave us all of it, we use it every day to think, and we do not even feel obliged to be grateful.
+-
+-So there are properties, and there are properties. Some are free, and nobody stops to ask if they should be paid for. And then there is a designer somewhere in Scandinavia whose style is unique and cannot be copied, although his style is the result of the thousands and millions of references that he copied through his life. The synthesis is his merit, and he can be proud of it. But another person can take it as a reference, feed their own process, and make something new. That is how he did it too.
+-
+-The band that gives this piece its titles knows the subject well. In 1991 they released a single named *U2*, built with samples, and [the record label of U2 sued them](https://en.wikipedia.org/wiki/U2_(EP)). They answered with [a book](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2). And Jonathan Lethem wrote [an essay on influence](https://harpers.org/archive/2007/02/the-ecstasy-of-influence/) in which almost every line belongs to somebody else. [bridge] [verify: you have not read it yet. Read it, then keep it or cut it]
+-
+-> **[candidate, #2048. Not in the text: it waits for your decision on Lethem]**
+->
+-> I never advocated for the companies. This is between different types of crafts. I want to borrow from designers, and I welcome them to borrow from programmers. We openly do it already, with vibe coding: a designer builds an application, and the model learned that code from us. [bridge] There is much less resistance on our side. There is some, and it is silly in a different way. It is a different type of gatekeeping, and it is not about authorship or authenticity, because we have openly copied and used each other's code since forever. We ask if you are good enough. We hardly ever ask if the code is yours. [bridge]
+-
+-So yes, I question the very idea of intellectual property. I do it on the side of the people who were robbed. [bridge]
++Who owns a photograph: the photographer, or the Kodak engineers? You own the photo, and not the camera, because you chose the angle, the subject, and so on, even if the machine produced the photo. Why is it different when it comes to AI? (The law is only half on my side, and [I said so before](https://fernandocamargo.github.io/framework-demo/authorship/#the-law-and-the-ship).) [bridge]
++
++And if the day arrives when it can create and claim things, it will be because memory and sensitivity are emulated, or even surpassed. But then another paradox lands: would that next thing, whatever it is, not be eligible to be considered alive?
+ 
+@@ -172,5 +186,5 @@
+ 
+-Two things I would repeat as many times as necessary. There is no ethics under capitalism. (Theodor Adorno [came to it in 1951](https://www.marxists.org/reference/archive/adorno/1951/mm/ch01.htm): nobody lives a right life inside a wrong one.) [bridge] And no technology is disruptive if it is not popular, democratic and accessible, without barriers and without class.
+-
+-We already had a farm without a landowner. Its name was open source. [bridge] It is one of the most beautiful models of humanity, in my opinion, and it is about to disappear, while some people tell us that it is old-fashioned to care.
++Two things I would repeat as many times as necessary. There is no ethics under capitalism. And no technology is disruptive if it is not popular, democratic and accessible, without barriers and without class.
++
++We already had a farm without a landowner. Its name was open source. [bridge] In my opinion, it is one of the most beautiful models of humanity, and it is about to disappear, while some people tell us that it is old-fashioned to care.
+ 
+@@ -182,3 +196,3 @@
+ 
+-I do not know how to do it. It is an incomprehensible problem, with an incomprehensible solution. I know that this text is a complex object too, and that you could have left in the middle of the headline. I could have broken it into parts, but you would have read each one at a different moment, and you would hardly anchor one to the other. And the only rhetoric that seems to convince today is the one of money: no, but you will get rich. I cannot promise that.
++I do not know how to do it. It is an incomprehensible problem, with an incomprehensible solution. I know that this text is a complex object too, and that you could have left in the middle of the headline. And the only rhetoric that seems to convince today is the one of money: no, but you will get rich. I cannot promise that.
+ 
+@@ -186,4 +200,6 @@
+ 
++- When we laughed at the beginner, whose job were we protecting? [bridge]
+ - Who could not speak before, and can now? [bridge]
+ - Who owns the tool that lets them speak, and how do we take it back? [bridge]
+-- And when you laughed at the beginner, whose job were you protecting? [bridge]
++
++I wish I could talk all day about TypeScript. Being a communist is not a part of my identity. It is a transitory thing. [verify: this is the first public text where you use this word for yourself. Do you want it, with your name on it?] We dream of a day when we can focus on what actually matters. It is the same mental model as my framework: [solve the plumbing once](https://fernandocamargo.github.io/framework-demo/manifesto/#the-gold-rush-and-the-mirror), and stop talking about it. [bridge] Here, the plumbing is a society built on classes. Once it is deprecated, I can drop that title too, and just be the programmer, the music enthusiast, the father, the husband.
