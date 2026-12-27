@@ -1,0 +1,41 @@
+e2e/tiat-catalogue.spec.ts
+  s_f3872d670506c4::t_3ad1c05b367c6a 1-55
+e2e/tiat.adapter.mjs
+  s_f3872d670506c4::t_65f05ae4be4420 1-10
+package-lock.json
+  s_4f7fcb993467eb::t_5cbe47c108cc6a 14,52,1307-1309,1416-1429
+package.json
+  s_4f7fcb993467eb::t_b7985509d0f33a 53,91
+readme.md
+  s_f3872d670506c4::t_7ce5ea815bbb59 73,75
+tools/tiat.test.ts
+  s_f3872d670506c4::t_42c78f6b0236df 1-166
+tsconfig.javascript.json
+  s_f3872d670506c4::t_218dd103550142 10
+vite.config.ts
+  s_f3872d670506c4::t_eef10e7026d287 158-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a56e06a1d8202b50fb2f34ed9188f7eb438a9998",
+  "prompts": {},
+  "sessions": {
+    "s_4f7fcb993467eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b9d0-6faa-7202-b41c-42839740b327",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_f3872d670506c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b9e9-09ff-7801-bfb5-f9be82a528fa",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
