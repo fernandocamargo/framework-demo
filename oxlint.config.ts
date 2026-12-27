@@ -109,8 +109,8 @@ export default defineConfig({
     "react/globals": "off",
     "react/immutability": "off",
     "react/incompatible-library": "off",
-    // The form compiler removes this native-control marker before React receives the props.
-    "react/no-unknown-property": ["error", { ignore: ["field"] }],
+    // The form compiler removes these native-control markers before React receives the props.
+    "react/no-unknown-property": ["error", { ignore: ["bind", "field"] }],
     "react/preserve-manual-memoization": "off",
     "react/purity": "off",
     "react/refs": "off",

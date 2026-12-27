@@ -12,18 +12,7 @@ export default ({
   acl: { allowed },
   className,
   defaults: { title: productTitle },
-  forms: {
-    product: {
-      fields: {
-        brand: brandField,
-        category: categoryField,
-        description: descriptionField,
-        price: priceField,
-        stock: stockField,
-        title: titleField,
-      },
-    },
-  },
+  forms: { product },
   handlers: { keepMine, save: saveViaKeyboard, submit, takeTheirs },
   i18n: {
     cancel,
@@ -70,6 +59,15 @@ export default ({
     saving,
   },
 }) => {
+  const {
+    fields: {
+      category: categoryField,
+      price: priceField,
+      stock: stockField,
+      title: titleField,
+    },
+  } = product;
+
   const busy = saving || overwriting;
   const heading = id === undefined ? creating : title;
 
@@ -99,7 +97,7 @@ export default ({
           <FieldError field={titleField}>{titleProblem}</FieldError>
           <label>
             {descriptionLabel}
-            <textarea field={descriptionField} rows={4} />
+            <textarea bind={product.description} rows={4} />
           </label>
           <Category
             choose={choose}
@@ -109,7 +107,7 @@ export default ({
           />
           <label>
             {brandLabel}
-            <input field={brandField} />
+            <input bind={product.brand} />
           </label>
           <label>
             {priceLabel}
