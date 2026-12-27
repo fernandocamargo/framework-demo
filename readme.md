@@ -70,8 +70,9 @@ Open the **Network lab** panel inside the running app ([`components/lab/`](src/c
 
 ## Built on `@everything-dies/death-by-a-thousand-cuts`
 
-Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.7.1`) and [`@everything-dies/paso-inferior`](https://github.com/everything-dies/paso-inferior) (`0.4.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
+Stockroom consumes [`@everything-dies/death-by-a-thousand-cuts`](https://github.com/everything-dies/death-by-a-thousand-cuts) (`0.8.0`) and [`@everything-dies/paso-inferior`](https://github.com/everything-dies/paso-inferior) (`0.4.0`) from npm with zero framework code vendored locally. All architecture, testing methodology, verification toolchain, and stack documentation live in the framework repository so consumer apps stay lean and up to date:
 
+- **[this-is-a-test showcase](https://github.com/everything-dies/this-is-a-test)** — `TIAT_BRIDGE=1` emits `recorder-manifest.json`; default production builds add 0 B. The [adapter](e2e/tiat.adapter.mjs) generates an ARIA-first [catalogue spec](e2e/tiat-catalogue.spec.ts), with drift verified in [tools/tiat.test.ts](tools/tiat.test.ts).
 - **[How the build wires a folder & folder contract](https://github.com/everything-dies/death-by-a-thousand-cuts#how-the-build-wires-a-folder)** — compiler wiring, layer filenames, exports, and `dbatc` CLI
 - **[Testing philosophy: E2E-first, DST, and local signoff](https://github.com/everything-dies/death-by-a-thousand-cuts#testing-philosophy-e2e-first-deterministic-simulation-testing-dst-and-local-signoff)** — implemented here in [`e2e/dst/`](e2e/dst) and [`tools/signoff.ts`](tools/signoff.ts)
 - **Paired DST intervention oracles** — [`paired-interventions.spec.ts`](e2e/dst/paired-interventions.spec.ts) repeats fixed-seed product journeys against reset simulator state, changing only a write fault and checking persisted state, request outcomes, and quiescent invariants.
