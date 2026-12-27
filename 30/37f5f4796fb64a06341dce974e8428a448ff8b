@@ -1,0 +1,29 @@
+package-lock.json
+  s_5c6fa824400802::t_77d31ece049a3c 14-15,1306-1308,1313,1392-1394,1402-1404
+package.json
+  s_5dcab5cb768832::t_7e11699c3da5be 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3037f5f4796fb64a06341dce974e8428a448ff8b",
+  "prompts": {},
+  "sessions": {
+    "s_5c6fa824400802": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b7f2-e942-7050-b6df-2f80fc1b1d0e",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    },
+    "s_5dcab5cb768832": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b7f2-f8a0-7d10-96b2-a15b7d192b14",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
