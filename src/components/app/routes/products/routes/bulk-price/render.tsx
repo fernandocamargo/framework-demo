@@ -23,16 +23,7 @@ export default ({
   categories,
   className,
   flags: { largeChangeAt },
-  forms: {
-    change: {
-      fields: {
-        category: categoryField,
-        direction: directionField,
-        percent: percentField,
-        selected: selectedField,
-      },
-    },
-  },
+  forms: { change },
   handlers: { category, preview: previewRule, submit },
   i18n: {
     back: backLabel,
@@ -93,6 +84,10 @@ export default ({
     summary,
   },
 }) => {
+  const {
+    fields: { percent: percentField, selected: selectedField },
+  } = change;
+
   const preview = choose(items, values);
   const overLimit = exceeds(priceChange, values);
 
@@ -144,7 +139,7 @@ export default ({
             <legend>{selected}</legend>
             <label>
               {categoryLabel}
-              <select field={categoryField} onChangeCapture={category}>
+              <select bind={change.category} onChangeCapture={category}>
                 <option value="">{all}</option>
                 {renderCategories(categories)}
               </select>
@@ -166,7 +161,7 @@ export default ({
           <fieldset disabled={applying} hidden={!settingRule}>
             <label>
               {direction}
-              <select field={directionField}>
+              <select bind={change.direction}>
                 <option value="decrease">{decrease}</option>
                 <option value="increase">{increase}</option>
               </select>

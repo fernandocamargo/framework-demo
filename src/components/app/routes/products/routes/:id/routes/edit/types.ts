@@ -1,4 +1,4 @@
-import type { UseFormReturn } from "react-hook-form";
+import type { UseFormReturn } from "@everything-dies/paso-inferior";
 import type { NavigateFunction } from "react-router";
 
 import type { Changes, Detailed } from "@/services/products/types";
