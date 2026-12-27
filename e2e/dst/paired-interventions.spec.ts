@@ -17,6 +17,7 @@ test("paired bulk price write commits or rolls back on a 500", async ({
       .addCookies([
         { name: "demoAccount", url: `${sim.baseURL}/api`, value: "emilys" },
       ]);
+
     if (fault)
       sim.on(
         { method: "PATCH", path: productPath },
@@ -24,13 +25,16 @@ test("paired bulk price write commits or rolls back on a 500", async ({
       );
 
     await page.goto(`${sim.baseURL}/products/bulk-price?q=lamp`);
+
     const dialog = page.getByRole("dialog", {
       exact: true,
       name: "Bulk price change",
     });
+
     const lamp = page
       .locator('[itemtype="https://schema.org/OfferCatalog"] > ul > li')
       .filter({ hasText: "Lamp A" });
+
     await expect(lamp).toContainText("$30.00");
     await dialog
       .getByRole("combobox", { name: "Category" })
@@ -97,6 +101,7 @@ test("paired product deletion commits or preserves the product on a 500", async 
       .addCookies([
         { name: "demoAccount", url: `${sim.baseURL}/api`, value: "emilys" },
       ]);
+
     if (fault)
       sim.on(
         { method: "DELETE", path: productPath },
@@ -104,15 +109,19 @@ test("paired product deletion commits or preserves the product on a 500", async 
       );
 
     await page.goto(`${sim.baseURL}/products/1/delete?q=lamp`);
+
     const dialog = page.getByRole("dialog", {
       exact: true,
       name: "Delete Lamp A?",
     });
+
     const lamp = page
       .locator('[itemtype="https://schema.org/OfferCatalog"] > ul > li')
       .filter({ hasText: "Lamp A" });
+
     await expect(lamp).toBeVisible();
     await dialog.getByRole("button", { exact: true, name: "Delete" }).click();
+
     if (fault) {
       await expect(dialog.getByRole("alert")).toContainText(
         "It was not deleted",
@@ -122,6 +131,7 @@ test("paired product deletion commits or preserves the product on a 500", async 
       await expect(dialog).toHaveCount(0);
       await expect(lamp).toHaveCount(0);
     }
+
     await invariants.assertQuiescent({ role: "admin" });
     expect(
       sim
@@ -139,6 +149,7 @@ test("paired product deletion commits or preserves the product on a 500", async 
     ]);
     const response = await page.request.get(`${sim.baseURL}${productPath}`);
     expect(response.status()).toBe(fault ? 200 : 404);
+
     if (fault) expect((await response.json()).title).toBe("Lamp A");
     await page.evaluate(() => {
       localStorage.clear();
