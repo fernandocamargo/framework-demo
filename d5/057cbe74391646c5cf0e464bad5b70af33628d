@@ -1,0 +1,21 @@
+e2e/dst/paired-interventions.spec.ts
+  s_b8bdcf5010d76d::t_9d307471d07956 1-149
+readme.md
+  s_b8bdcf5010d76d::t_641e3b4aaa8355 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d5057cbe74391646c5cf0e464bad5b70af33628d",
+  "prompts": {},
+  "sessions": {
+    "s_b8bdcf5010d76d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b845-a48d-71d1-8dbb-83e092386ce3",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
