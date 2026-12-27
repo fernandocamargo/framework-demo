@@ -2,7 +2,11 @@ import { createElement } from "react";
 
 import { TITLE } from "@/components/app/routes/products/constants";
 
-export const createFallback = (close: string, loading: string) =>
+export const createFallback = (
+  close: () => void,
+  label: string,
+  loading: string,
+) =>
   createElement(
     "article",
     { "aria-busy": "true" },
@@ -12,9 +16,9 @@ export const createFallback = (close: string, loading: string) =>
       createElement("h2", { id: TITLE }, loading),
       createElement(
         "button",
-        { "aria-label": close, type: "button" },
+        { "aria-label": label, onClick: close, type: "button" },
         createElement("span", { "aria-hidden": "true" }, "×"),
-        close,
+        label,
       ),
     ),
     createElement(
