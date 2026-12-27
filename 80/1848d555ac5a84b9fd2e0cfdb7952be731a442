@@ -1,0 +1,14 @@
+e2e/dst/paired-interventions.spec.ts
+  h_13ef50dd902405 20,28,33,37,104,112,117,121,124,134,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "801848d555ac5a84b9fd2e0cfdb7952be731a442",
+  "prompts": {},
+  "humans": {
+    "h_13ef50dd902405": {
+      "author": "Fernando Camargo Del Buono <fernando.camargo@deliveryhero.com>"
+    }
+  }
+}
