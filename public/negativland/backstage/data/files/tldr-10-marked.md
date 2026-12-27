@@ -2,7 +2,7 @@
 
 ### Incomprehensible problem, incomprehensible solution
 
-*For [Negativland](https://en.wikipedia.org/wiki/Negativland). ⟦The short version, in about 1,200 words.⟧ ⟦The [full essay](../negativland/) says that a TL;DR is not enough.⟧ ⟦It has the sources, the band, and a section by the agent.*⟧
+*For [Negativland](https://en.wikipedia.org/wiki/Negativland). ⟦The short version, in about 1,600 words.⟧ ⟦The [full essay](../negativland/) says that a TL;DR is not enough.⟧ ⟦It has the sources, the band, and a section by the agent.*⟧
 
 *This piece was written by a human and an agent. The idea is mine.*
 
@@ -77,6 +77,24 @@ So the discussion that we should have about AI is much less about how to get rid
 But let this be a point of inflection: how to use AI in an ethical and sustainable way, and not whether to use it at all. Unless there is REALLY a great reason for that, and without proof I cannot believe it. I am very much in favour of regulating AI. And on top of all the regulation, the AI empires must at least provide all the machinery that is necessary for auditing. ⟦A disclosure is only the word of the author. With the machinery, you could check.⟧
 
 ⟦I wrote that the key is my foot. After reading them, I have to ask who owns the boot. It is not me.⟧
+
+## [More Data](https://www.youtube.com/watch?v=sTWD0j4tec4)
+
+So I need a boot of my own. ⟦It is the architecture of [my first article](https://fernandocamargo.github.io/framework-demo/manifesto/), and for me it was always about more than programming.⟧
+
+**It is a paradigm, and not a framework.** A person, or a model, writes only the decisions, in small pieces. Each piece has a contract: what it receives, what it returns, and where it ends. The check does not know if the piece came from a senior, from a beginner or from a robot.
+
+And what does this have to do with the gate? The price of the brain that you have to rent. ⟦We tested it on four tasks, with two open models of middle size.⟧ As plain agents, they got [1 of 8 runs](https://github.com/fernandocamargo/contracts-experiment#results-at-a-glance) completely right. Inside the contracts, with a program that checks the work and asks for repairs, 6 of 8. ⟦We wrote the tasks ourselves, each run happened only once, and the really small models failed.⟧ It is a direction, and not a proof.
+
+And it could go further. Imagine that the model is a library. The big ones have millions of books, and they bring the whole building to every question. What if you could take only some books from the shelf? ⟦Somebody on X [asked the same question](https://x.com/shonuudle/status/2136609707129196853).⟧ ⟦I leave mine here, for anybody who wants it:⟧ what is the minimum of a model, for one purpose?
+
+## [Why Are We Waiting](https://www.youtube.com/watch?v=MJWg-kKEG30)
+
+People could have their own models, running on their own computers. ⟦But that takes a very good computer, and a computer like that is a privilege.⟧ ⟦The factories [prefer to make memory for servers](https://www.trendforce.com/presscenter/news/20260930-13258.html), because AI pays better.⟧ First they took the books. Now they are buying the shelves.
+
+⟦In Schönau, a small town in the Black Forest, the citizens [took over the electricity grid](https://taz.de/!332501) in 1997, and they became a cooperative.⟧ It was never easy. It was theirs.
+
+It can be the same with computing. Not everybody needs their own nuclear power plant at home. Think of ⟦a cooperative, of⟧ a neighbourhood, of a community. They split the price, they split the maintenance, and they decide everything. ⟦For AI, one [exists already](https://www.transkribus.org/about): it reads old handwriting, and it belongs to archives, libraries, universities and individuals.⟧ Somebody could teach it to read the notebooks of Carolina Maria de Jesus.
 
 ## [Endscape](https://www.youtube.com/watch?v=RkYF9UQq0CA)
 
