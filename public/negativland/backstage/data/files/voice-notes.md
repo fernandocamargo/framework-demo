@@ -1,6 +1,6 @@
 # The voice notes
 
-The author spoke a part of this essay, in 8 voice notes, 65 minutes in all, in Portuguese.
+The author spoke a part of this essay, in 9 voice notes, 71 minutes in all, in Portuguese.
 
 The audio is not public, because a voice can be copied and used to impersonate a person. The author makes it available on request, for an audit.
 
@@ -18,12 +18,13 @@ A fingerprint shows if a file is the original, because it changes after any chan
 | #2035 | 25 December 2026 | 21:53 | `ff4979b79fbd91497f3f20cc049dce9690501c922f2dc3540c0d1a9b10e893bd` |
 | #2229 | 26 December 2026 | 6:13 | `6f22aef9b26897d2fbbff8b7bf1733183e2639893ea15f0ef296b2c015f70518` |
 | #2230 | 26 December 2026 | 3:42 | `e60df94eec245e85d19d61a0111b60b1cfc814ca49224e28ca5cf41ef200484a` |
+| #2336 | 27 December 2026 | 6:06 | `114f4bff1115ec245245fff6e24841ef8495ba080fe060e715c046f1a6b4a11f` |
 
 To make the fingerprint of a file: `shasum -a 256 <file>`.
 
 ## The masked parts
 
-There is also a copy of each voice note where a soft tone stands over some words. No time is cut out, moved or added, and each copy has exactly the length of its original. 3 of the 8 voice notes have no masked part. The check found no name of a private person in any of them. Where the record has the text of a voice note, that text has a cut in the same places.
+There is also a copy of each voice note where a soft tone stands over some words. No time is cut out, moved or added, and each copy has exactly the length of its original. 3 of the 9 voice notes have no masked part. The check found no name of a private person in any of them. Where the record has the text of a voice note, that text has a cut in the same places.
 
 | Voice note | From | Length | What the part has |
 |---|---|---|---|
@@ -37,3 +38,6 @@ There is also a copy of each voice note where a soft tone stands over some words
 | #2035 | 17:45.81 | 1.81 s | words about a private person |
 | #2229 | 0:20.85 | 0.81 s | words about a private person |
 | #2229 | 0:41.37 | 1.12 s | words about a private person |
+| #2336 | 4:01.10 | 4.36 s | words about a private person |
+| #2336 | 5:17.88 | 3.10 s | words about a private person |
+| #2336 | 5:32.50 | 2.88 s | words about a private person |
