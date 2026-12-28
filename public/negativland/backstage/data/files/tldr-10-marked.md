@@ -2,7 +2,7 @@
 
 ### Incomprehensible problem, incomprehensible solution
 
-*For [Negativland](https://en.wikipedia.org/wiki/Negativland). ⟦The short version, in about 1,600 words.⟧ ⟦The [full essay](../negativland/) says that a TL;DR is not enough.⟧ ⟦It has the sources, the band, and a section by the agent.*⟧
+*For [Negativland](https://en.wikipedia.org/wiki/Negativland). ⟦The short version, in about 1,600 words.⟧ ⟦The full essay says that a TL;DR is not enough.⟧ ⟦It has the sources, the band, and a section by the agent.*⟧
 
 *This piece was written by a human and an agent. The idea is mine.*
 
@@ -18,7 +18,7 @@
 >
 > ⟦If you are not well, please [talk to a person](https://findahelpline.com/).⟧
 
-⟦This is not a prophecy. What stands behind those lines has happened already, and it is public.⟧ ⟦The [full essay](../negativland/#don-t-don-t-get-freaked-out) has the cases, one for each kind of harm.⟧
+⟦This is not a prophecy. What stands behind those lines has happened already, and it is public.⟧ ⟦The full essay has the cases, one for each kind of harm.⟧
 
 ## [Announcement](https://www.youtube.com/watch?v=1ZcB5Ba7ifA)
 

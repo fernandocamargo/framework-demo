@@ -95,7 +95,7 @@ Two markets, one mechanism:
 - The whole process: the 268 sentences of draft 1, and 2,558 changes after it. That is about 2,800 for 80 messages, or 35 for each message. Word by word, the six steps have 16,549 words in and 14,402 words out. If one cycle replaces, adds or removes one word, that is about 32,000 cycles with draft 1, or about 400 for each message.
 - The last step had two messages from him, with 83 words. Word by word, that step has 3,321 words in and 4,222 words out.
 - Method: a sentence is "reworded" when at least 60 percent of its words match a sentence of the draft before. A block is a jump in the order. A sentence with ten changed words counts one time, so the sum is a floor. "New" means new against the draft before. It does not mean that the agent invented it: many are his own words from the log.
-- Who the words of draft 7 come from: at least 60% from him, 22% research, 17% the agent (draft-7-changes.md). Each sentence has one source, and its words are counted. By number of sentences: 55%, 20% and 25%.
+- Who the words of draft 7 come from: at least 60% from him, 22% research, 17% the agent ([draft-7-changes.md](draft-7-changes.md)). Each sentence has one source, and its words are counted. By number of sentences: 55%, 20% and 25%.
 
 ## 6. The comparison (inference)
 

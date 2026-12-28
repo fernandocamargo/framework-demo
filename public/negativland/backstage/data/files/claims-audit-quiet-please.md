@@ -20,9 +20,9 @@ The manifesto went online on 2026-12-08 at 12:30. Rattle is a research preview, 
 
 ## The other claims
 
-- **72 people and publications:** counted two times by script in the private list of the messages, the second time on 2026-12-26 after #2239. 76 messages, less 3 that were sent twice, less 1 public note to an unknown author. Emails, direct messages and public posts. The list stays private.
-- **Three answered:** #2239, his words.
-- **The feedback of the person at GitHub:** Too many animations, too much text, no clear start, hard to follow what is fixed and why. No name in the text.
+- **72 people and publications:** counted two times by script in the private list of the messages, the second time on 2026-12-26 after #2239. 76 messages, less 3 that were sent twice, less 1 public note to an unknown author. Emails, direct messages, and public posts [cut, 4 words: the privacy of another person]. The list stays private.
+- **Three answered:** #2239, his words. [cut, 14 words: the privacy of another person]
+- **The feedback of the person at GitHub:** [cut, 10 words: the privacy of another person]. Too many animations [cut, 4 words: the privacy of another person], too much text, no clear start, hard to follow what is fixed and why [cut, 13 words: the privacy of another person]. [cut, 16 words: the privacy of another person]
 - **The manifesto, and not the explainer:** the message to that person had one link, to the manifesto. It asked for "your strongest objection".
 - **More than half of the 72 had no link to the explainer:** counted by script in the texts: 43 with the manifesto only, 29 with both.
 - **"I was not checking what each one said":** #2243, his words.
@@ -89,7 +89,7 @@ The manifesto went online on 2026-12-08 at 12:30. Rattle is a research preview, 
 | Many of the references came through the tool | The record of the essay: the agent did the research, and he named some of the sources himself, for example *Hiato* | CONFIRMED. "Many", and not "all". |
 | "I did not finish university": about a year, an internship, self-taught HTML and CSS | #2242. #1501 says that he did not go, and #2233 says a year and a half | HIS TESTIMONY. He does not remember the exact time, so the text says "about". It replaces a line of draft 8 and of the short version that was not exact. |
 
-[cut: private]
+[cut, 106 words: the privacy of another person]
 
 ## The hierarchy of work and the academy (#2238)
 

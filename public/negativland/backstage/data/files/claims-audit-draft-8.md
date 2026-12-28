@@ -18,7 +18,7 @@
 | C | Paulo Freire described the mechanism in *Pedagogy of the Oppressed*: when education does not liberate, the dream of the oppressed is to become the oppressor. | Paulo Freire described the mechanism in *Pedagogy of the Oppressed*. The sentence that everybody quotes is not in the book, but it says the same: when education does not liberate, the dream of the oppressed is to become the oppressor. | NOT IN THE BOOK. A search of [the full Portuguese text](https://www.gepec.ufscar.br/publicacoes/livros-e-colecoes/paulo-freire/pedagogia-do-oprimido.pdf) (about 62,500 words) does not find the word "sonho" (dream) one time. The mechanism is there, in chapter 1. His sentence stays word for word. |
 | D | He asks why it is a legal business to produce counterfeits | He asks why it should be a legal business to produce counterfeits | CHANGES THE MEANING. Leidecker asks why it *should* be a legal business model. |
 | E | for the band and its own label | for the band and its label | WRONG. SST released the record. The own label of the band is Seeland. |
-| F | [the subject is AI]( | [they talk about AI]( | TOO STRONG. AI is one subject of [the interview](https://toneglow.substack.com/p/tone-glow-200-negativland), and most of it is about sampling. The section says so later. |
+| F | the subject is AI, and most of it is about sampling. The section says so later. |
 | G | He also made the list of words | He also extended the list of words | WRONG. The intern extended a list that existed ([Wired](https://www.wired.com/2014/07/history-of-autocorrect/)). |
 | H | They were her diary. | They held her diary. | TOO STRONG. The notebooks also had stories and poems. |
 | I | And not everybody gets that journey: a computer at 12, and time, and somebody who helps. | And not everybody gets that journey. To program at 12 takes a computer, and time, and somebody who helps. | NOT IN SOURCE. Rochko says that he started to program at 12. He does not speak of a computer of his own, or of help. |
@@ -42,6 +42,6 @@
 
 ## Without a source
 
-- **[name cut] and the basin.** Six searches found no recording. The author took the name out (#2133), and the text now uses the German proverb (#2135). The proverb, the year 1512 and the picture come from [Wikipedia](https://en.wikipedia.org/wiki/Don%27t_throw_the_baby_out_with_the_bathwater). The basin is the author's own turn of the image.
+- **[cut, 2 words: a name that the author took out] and the basin.** Six searches found no recording. The author took the name out (#2133), and the text now uses the German proverb (#2135). The proverb, the year 1512 and the picture come from [Wikipedia](https://en.wikipedia.org/wiki/Don%27t_throw_the_baby_out_with_the_bathwater). The basin is the author's own turn of the image.
 - The private events (the friend, the email, the replies) are his testimony.
 - The numbers of the process in "Content" come from our own count ([content-tools-research.md](content-tools-research.md)).

@@ -18,7 +18,7 @@ So I am not attacking workers. I am talking about the gates that we close on eac
 
 ## Voice Inside My Head
 
-Let me go back to my friend. [bridge] [cut: private] Would I be able to produce the same thing myself? The irony is that I would. Maybe not with such a polished narrative, and maybe I would not cross some of the historical data, unless I paid somebody for it. And that would be fine by any journalistic and editorial ethics. It is normal to have an editor, and a researcher.
+Let me go back to my friend. [bridge] [cut, 8 words: the privacy of another person] Would I be able to produce the same thing myself? The irony is that I would. Maybe not with such a polished narrative, and maybe I would not cross some of the historical data, unless I paid somebody for it. And that would be fine by any journalistic and editorial ethics. It is normal to have an editor, and a researcher.
 
 Then he compared me to a person who orders a pizza and says that he made it. It is the worst analogy ever. So let me give him the question back.
 
@@ -32,7 +32,7 @@ Not everybody has the gift of writing, of research, of curation. In the same way
 
 I know the objection. Nobody trained Photoshop on the work of other designers. True, and it is the theft that I named above. It tells us who made the tool, and how. It does not make a fraud of the person who uses it. [bridge] And still, the animosity that I met came towards me, not towards OpenAI or Anthropic. As if I were the one doing something illegal, for taking advantage of a technology which already exploits me, and benefiting from it.
 
-I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut: private]
+I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut, 11 words: the privacy of another person]
 
 My friend cares about design as much as I care about programming. He is no villain. But a barrier goes up when an AI delivers the message, or helped to build it. A voice says "this looks like slop", and the brain closes. It is like a person who tries to hand you the secret of gestalt in design, and you do not even look, because it came in a tacky PowerPoint. An ordinary debate seems to leave more room for the other person to change their mind. This one is almost a crime without bail.
 
@@ -64,7 +64,7 @@ I have a daughter to raise. I understand that you want to keep your job. What ar
 
 ## You Don't Even Live Here
 
-My friend was not the only one. [bridge] I also wrote to a journalist, a writer with prestige and a solid reputation. That is why I wrote to him in the first place, and that is also why the disappointment kicked hard: I assumed that his heart and his intentions were in the same place. An agent wrote that email from my words, and the email said so: it was the point of the note. [cut: private] [bridge] Most people declined the debate by simply ignoring my message. But he chose to give an explanation, and it attacked the format instead of the message. The message was in the email too, and his sentence left it where it was. [bridge] I answered him on the same day that this was absolutely fair. [bridge] At that point I was still processing what was editorial support and what was intellectual ownership.
+My friend was not the only one. [bridge] I also wrote to a journalist, a writer with prestige and a solid reputation. That is why I wrote to him in the first place, and that is also why the disappointment kicked hard: I assumed that his heart and his intentions were in the same place. An agent wrote that email from my words, and the email said so: it was the point of the note. [cut, 9 words: the privacy of another person] [bridge] Most people declined the debate by simply ignoring my message. But he chose to give an explanation, and it attacked the format instead of the message. The message was in the email too, and his sentence left it where it was. [bridge] I answered him on the same day that this was absolutely fair. [bridge] At that point I was still processing what was editorial support and what was intellectual ownership.
 
 He did not say who is allowed to write, and I will not put words in his mouth. This is my interpretation: unconsciously, or only as a consequence, he was gatekeeping. And he deprived himself of an idea that could have been a weapon, a real resource, for what I think that we both want.
 
@@ -184,7 +184,7 @@ We already had a farm without a landowner. Its name was open source. [bridge] In
 
 ## Endscape
 
-There is a Brazilian politician, [name cut], who insists on an analogy that, unfortunately, makes sense. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
+There is a Brazilian politician, [cut, 2 words: a name that the author took out], who insists on an analogy that, unfortunately, makes sense. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
 
 The theft is dirty water. So is the marble castle. But the knowledge is the baby, and the tool is the basin. [bridge]
 

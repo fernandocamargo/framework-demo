@@ -44,5 +44,5 @@ The writer opened each source in a browser first. Then an independent checker, w
 
 ## With no public source
 
-- Four sentences on his own messages. They come from the count of two readers.
+- Four sentences on his own messages. They come from the count of two readers, in [draft-9-changes.md](draft-9-changes.md).
 - "The language models are biased, and they have a big problem of confirmation", and "They will rarely contradict you from the start": his words (#2266). The study of 11 models and the update of ChatGPT stand beside them. The checker finds "rarely" stronger than the study.

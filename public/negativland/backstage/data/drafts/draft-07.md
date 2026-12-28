@@ -196,7 +196,7 @@ It has been done with a factory. In Neuquén, Argentina, the owner of the Zanon 
 
 Now the models. The theft was done by the companies. The tool did not do it.
 
-There is a Brazilian politician, [name cut], who insists on an analogy that, unfortunately, makes sense. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
+There is a Brazilian politician, [cut, 2 words: a name that the author took out], who insists on an analogy that, unfortunately, makes sense. You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
 
 The theft is dirty water. So is the marble castle. The knowledge is the baby, and the tool is the basin.
 
