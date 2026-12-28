@@ -7,6 +7,6 @@
     "noImplicitAny": false,
     "useUnknownInCatchVariables": false
   },
-  "include": ["perf/totals.mjs"],
+  "include": ["perf/totals.mjs", "e2e/tiat.adapter.mjs"],
   "exclude": ["**/*.test.*"]
 }

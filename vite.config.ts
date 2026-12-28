@@ -155,7 +155,10 @@ export default defineConfig({
       root: "src",
       sessionStorageKey,
     }),
-    framework({ root: "src" }),
+    framework({
+      root: "src",
+      tiat: process.env.TIAT_BRIDGE === "1" ? { app: "stockroom" } : false,
+    }),
     react(),
     // React Compiler, through Babel: the documented route for @vitejs/plugin-react 6.
     babel({ presets: [reactCompilerPreset()] }),
