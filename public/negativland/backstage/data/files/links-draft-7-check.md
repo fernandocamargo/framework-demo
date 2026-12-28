@@ -1,6 +1,6 @@
 # Links for draft 7: the check of the sources
 
-2026-12-25. A check of links-draft-7.md (#2119). Each source of part 1 was opened and read for the claim that it must carry. **Applied to draft 8 after his yes (#2120): 13 links.** The proposal was 14. Part 4 says what changed. Lines 1 to 188 have the same numbers in draft 8, and later lines are 28 lower.
+2026-12-25. A check of [links-draft-7.md](links-draft-7.md) (#2119). Each source of part 1 was opened and read for the claim that it must carry. **Applied to draft 8 after his yes (#2120): 13 links.** The proposal was 14. Part 4 says what changed. Lines 1 to 188 have the same numbers in draft 8, and later lines are 28 lower.
 
 ## Part 1: the claims
 
@@ -14,7 +14,7 @@
 
 ## Part 2: a proposal for the names and terms
 
-- **Link nine (proposal, eight applied):** Pierre Bézier, adverse possession, Carolina Maria de Jesus, Wilson Martins, Manuel Bandeira, the raid on the Combahee River, Mark Hosler, [name cut], Don Joyce. A reader outside Brazil, or outside the subject, can stop at each of them.
+- **Link nine (proposal, eight applied):** Pierre Bézier, adverse possession, Carolina Maria de Jesus, Wilson Martins, Manuel Bandeira, the raid on the Combahee River, Mark Hosler, [cut, 2 words: a name that the author took out], Don Joyce. A reader outside Brazil, or outside the subject, can stop at each of them.
 - **Leave out the rest:** slop, attention economy, anarcho-capitalism, echo chamber, moral panic, The Edge, Harriet Tubman, the idiom, TypeScript, and the algorithm of de Casteljau. Most readers know them, or the link next to them explains them. Too many links make the reader leave the text.
 
 ## Part 3: not links

@@ -16,7 +16,7 @@ Each video comes from the band's own channel on YouTube ("Negativland - Topic"),
 | The Greatest Taste Around | [The Greatest Taste Around](https://www.youtube.com/watch?v=ptGr-3U9rJ4) | Dispepsi (1997) | 2:16 |  |
 | Escape from Noise | [Escape from Noise](https://www.youtube.com/watch?v=vDg82Yberoc) | Escape from Noise (1987) | 2:35 |  |
 | (drafts 5 and 6) | [The Perfect Cut](https://www.youtube.com/watch?v=1CbtcbcTZf0) | Helter Stupid (1989) | 3:28 | The track has seven parts. The link goes to the first one, "Canned Music". |
-| You Must Respect Copyright | [You Must Respect Copyright](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2) | Fair Use (1995) | 2:30 | Not on the band's channel, so the link goes to the page of the album on Wikipedia. |
+| You Must Respect Copyright | [You Must Respect Copyright](https://en.wikipedia.org/wiki/Fair_Use:_The_Story_of_the_Letter_U_and_the_Numeral_2) | Fair Use (1995) | 2:30 | Not on the band's channel, so the link goes to the page of the album on Wikipedia. [cut, 11 words: a legal limit] |
 | I Am God | [I Am God](https://www.youtube.com/watch?v=Y1kX7TYBfdc) | Free (1993) | 5:21 |  |
 | Content | [Content](https://www.youtube.com/watch?v=I8jfn8k8vpM) | The World Will Decide (2020) | 3:56 | The section in the voice of the agent, on the editing tools before AI (#2117). The video is on the topic channel of the band, "Negativland - Topic". |
 | Freedom's Waiting | [Freedom's Waiting](https://www.youtube.com/watch?v=_S1lIh_Hync) | Free (1993) | 2:22 |  |

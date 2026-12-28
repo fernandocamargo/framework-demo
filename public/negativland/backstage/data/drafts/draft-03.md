@@ -16,7 +16,7 @@ So I am not attacking workers. I am talking about the gates that we close on eac
 
 ## Voice Inside My Head
 
-I have a friend who is a designer, with a career as long as mine. I tried to show him my work, [cut: private] He even asked me: "Would you be able to produce the same thing yourself?"
+I have a friend who is a designer, with a career as long as mine. I tried to show him my work, [cut, 11 words: the privacy of another person] He even asked me: "Would you be able to produce the same thing yourself?"
 
 The irony is that I would. Maybe not with such a polished narrative, and maybe I would not cross some of the historical data, unless I paid somebody for it. And that would be fine by any journalistic and editorial ethics. It is normal to have an editor, and a researcher. But let me give him the question back.
 
@@ -26,17 +26,17 @@ AI and Photoshop are basically the same thing: applied mathematics, computed, an
 
 I know the objections. Nobody trained Photoshop on the work of other designers. True, and it is the theft that I named above. It tells us who made the tool, and how. It does not make a fraud of the person who uses it. [bridge] And still, the animosity that I met came towards me, not towards OpenAI or Anthropic. As if I were the one doing something illegal, for taking advantage of a technology which already exploits me, and benefiting from it.
 
-[cut: private] I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut: private]
+[cut, 22 words: the privacy of another person] I cannot prove a tone. There is no metric for that. But I know him, and I know his way to communicate, and I felt that it came overheated, from a place of defence. It did not come from a place of dialogue. I felt almost lectured, and dismissed. [cut, 11 words: the privacy of another person]
 
 One more objection is fair: which part of the work is mine, then? I answered it [in my last article](https://fernandocamargo.github.io/framework-demo/authorship/#my-rule), and I will come back to it. [bridge]
 
 But hold on. If it is painting, drawing or writing, I am only worthy of the result when I carry the knowledge myself. If it is mathematics, apparently, it does not count. Not everybody has the gift of writing, of research, of curation. In the same way, everybody can create software today, and that is really great!
 
-He compared me to a person who orders a pizza and says that he made it. It is the worst analogy ever. So does my friend own his designs and his articles? They depend on mathematics that he does not master [cut: private]. If both sorts of tools, AI and editing software, are a literal representation of mathematics, who draws the line? And why? How can he even own his blog, if he would not be capable of having one without WordPress, or of publishing it without an FTP client? The same applies to the journalist whom you will meet later. [bridge] So my craft is eligible for adverse possession, and theirs is not?
+He compared me to a person who orders a pizza and says that he made it. It is the worst analogy ever. So does my friend own his designs and his articles? They depend on mathematics that he does not master [cut, 14 words: the privacy of another person]. If both sorts of tools, AI and editing software, are a literal representation of mathematics, who draws the line? And why? How can he even own his blog, if he would not be capable of having one without WordPress, or of publishing it without an FTP client? The same applies to the journalist whom you will meet later. [bridge] So my craft is eligible for adverse possession, and theirs is not?
 
 My friend cares about design as much as I care about programming. He is no villain. But a barrier goes up when an AI delivers the message, or helped to build it. A voice says "this looks like slop", and the brain closes. It is like a person who tries to hand you the secret of gestalt in design, and you do not even look, because it came in a tacky PowerPoint. An ordinary debate seems to leave more room for the other person to change their mind. This one is almost a crime without bail.
 
-I still believe that he read me with the best intentions. A gate can close with good intentions too. [bridge] But he was arguing with an opinion of mine that never existed in the first place. [cut: private] I was ready to hear that it was boring, or in bad taste. I was not ready for a strawman who defends the opposite of what I say.
+I still believe that he read me with the best intentions. A gate can close with good intentions too. [bridge] But he was arguing with an opinion of mine that never existed in the first place. [cut, 118 words: the privacy of another person] I was ready to hear that it was boring, or in bad taste. I was not ready for a strawman who defends the opposite of what I say.
 
 It is a Mexican standoff, and I do not know how to resolve it. But I think I know whose voice that is.
 
@@ -88,11 +88,11 @@ So let machine talk to machine, in machine terms. With me, it can speak my langu
 
 ## You Don't Even Live Here
 
-I went to talk to a journalist. [cut: private] He can decline whatever he wants. Most people declined the debate by simply ignoring my message. But he chose to give an explanation, no matter how short it was, and it attacked the format instead of the message. Because I did not write that piece by hand, I was discarded, as an idea, automatically and irrevocably.
+I went to talk to a journalist. [cut, 12 words: the privacy of another person] He can decline whatever he wants. Most people declined the debate by simply ignoring my message. But he chose to give an explanation, no matter how short it was, and it attacked the format instead of the message. Because I did not write that piece by hand, I was discarded, as an idea, automatically and irrevocably.
 
-He did not say who is allowed to write, and I will not put words in his mouth. This is my interpretation: unconsciously, or only as a consequence, he was gatekeeping. And he deprived himself of an idea that could have been a weapon, a real resource [cut: private].
+He did not say who is allowed to write, and I will not put words in his mouth. This is my interpretation: unconsciously, or only as a consequence, he was gatekeeping. And he deprived himself of an idea that could have been a weapon, a real resource [cut, 7 words: the privacy of another person].
 
-The strangest part is also what shows me a pattern. Both of them, my friend and the journalist, did not take me as eligible to discuss their respective crafts. [cut: private] The same with the journalist. They did not criticise what I produced. They criticised the means, and even the critique of AI was directed to me. It was about my ethical choice of using it, no matter if it happened to open a rupture in whatever tissue wraps their trades. [verify: what opens the rupture, AI or your work?]
+The strangest part is also what shows me a pattern. Both of them, my friend and the journalist, did not take me as eligible to discuss their respective crafts. [cut, 100 words: the privacy of another person] The same with the journalist. They did not criticise what I produced. They criticised the means, and even the critique of AI was directed to me. It was about my ethical choice of using it, no matter if it happened to open a rupture in whatever tissue wraps their trades. [verify: what opens the rupture, AI or your work?]
 
 This is my own wording, not theirs, but it reminds me of the vibes of: let the adults take care of the situation. You can get back to the playground, laid back, and relax. Qualified people are in charge now.
 
@@ -176,7 +176,7 @@ We already had a farm without a landowner. Its name was open source. [bridge] It
 
 ## Endscape
 
-There is a Brazilian politician, [name cut], who insists on an analogy that, unfortunately, makes sense. He used it several times in interviews, as I remember it, and it got famous during some political rallies. [verify: your memory. Five searches found no recording and no report] You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
+There is a Brazilian politician, [cut, 2 words: a name that the author took out], who insists on an analogy that, unfortunately, makes sense. He used it several times in interviews, as I remember it, and it got famous during some political rallies. [verify: your memory. Five searches found no recording and no report] You throw out the dirty water. You do not throw out the baby. And you keep the basin too.
 
 The theft is dirty water. So is the marble castle. But the knowledge is the baby, and the tool is the basin. [bridge]
 

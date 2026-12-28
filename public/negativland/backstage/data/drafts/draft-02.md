@@ -16,7 +16,7 @@ A close friend read my last article. [verify: which one?] The intention was the 
 
 The irony shocked me a little. My friend had argued against a strawman, and the strawman defended the opposite of my position.
 
-I was ready for a hard verdict. Call the article tasteless. Call it boring. Tell me that the story is hard to follow, that the reader gets lost, that it arrives nowhere. All of that I could take. [cut: private] The central idea is almost stained, because so few readers get as far as it.
+I was ready for a hard verdict. Call the article tasteless. Call it boring. Tell me that the story is hard to follow, that the reader gets lost, that it arrives nowhere. All of that I could take. [cut, 20 words: the privacy of another person] The central idea is almost stained, because so few readers get as far as it.
 
 I think I know what stopped my friend. A thought arrived first: "this looks like slop". People have this reflex by nature, and we are training it at full speed. When the thought arrives, the mind shuts. And I am learning that a shut mind is harder to deal with than an opponent. An ordinary debate seems to leave more room for the other person to change their view. This one is almost a crime without bail.
 
@@ -34,7 +34,7 @@ Focus is all but destroyed. Speak with depth, or speak without a clear objective
 
 In that world, an idea with a little complexity or sophistication has almost nowhere to go. People have no time for it, and no attention. Write a TL;DR, and it still fails. A comic strip may work. Or a meme.
 
-[cut: private]
+[cut, 96 words: the privacy of another person]
 
 So who does hold the attention? A few people can share knowledge in a way that engages and that beats the focus problem. They made a skill of it. But often the person whom everybody watches is not that magnetic writer. It is just a guy. Privilege put him there, or influence. A certain pedigree is enough. Merit does not explain it. Authority does not explain it either. [verify: two words in the voice note were unclear, "proporcional" and "uma certa lei"; they are left out]
 
@@ -54,7 +54,7 @@ Behind this, I believe, is the death of subcultures. This is my impression: many
 
 It is only a behaviour, and we seldom see that. Our economic system makes it a way to survive, and we repeat it. Paulo Freire described it in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed) (1968): where education does not liberate, the oppressed dream of becoming the oppressor. [verify: a well-known paraphrase of Freire, not a quote] So people hoard knowledge. They profit from it. Some manipulate with it. Each one fights for their own survival, and I understand that too.
 
-[cut: private] You can still set a ceiling for yourself. An ethical one, a moral one, and one that protects your species, your peers and your community. Predatory individualism exists for one reason only: the dynamics of capitalism need it. We can refuse to think that way.
+[cut, 53 words: the privacy of another person] You can still set a ceiling for yourself. An ethical one, a moral one, and one that protects your species, your peers and your community. Predatory individualism exists for one reason only: the dynamics of capitalism need it. We can refuse to think that way.
 
 This is our Narcissus. Nothing interests him unless it is a mirror. Not an idea that differs from his own. Not a text that differs from the shape his feed taught him. [bridge]
 

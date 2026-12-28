@@ -14,9 +14,9 @@ A close friend read my last article [verify: which one?] with the best of intent
 
 It was ironic, and a little shocking. Every argument in that feedback answered ideas that were simply not in the text. A strawman of my argument had been built, and it said exactly the opposite of what I was saying.
 
-I was open to almost anything. That the article was in bad taste. That it was tedious, with a narrative that is inconvenient to read, where you get lost, and that leads nowhere. I could have heard all of that. But the central idea was almost tainted, because almost nobody was reaching it. [cut: private]
+I was open to almost anything. That the article was in bad taste. That it was tedious, with a narrative that is inconvenient to read, where you get lost, and that leads nowhere. I could have heard all of that. But the central idea was almost tainted, because almost nobody was reaching it. [cut, 19 words: the privacy of another person]
 
-[cut: private]
+[cut, 50 words: the privacy of another person]
 
 It all goes back to a human capacity that we are polishing in a rush: the natural barrier of "this looks like slop". Once it goes up, the brain closes. And once it closes, I am learning, it is much harder than a normal debate. A normal debate seems to leave room for the other person to change their mind. This is almost a crime without bail.
 
@@ -32,7 +32,7 @@ Add the addiction to the dopamine that social networks give us. Everything is sh
 
 Sharing knowledge that is even a little complex or sophisticated is almost impossible. Nobody has time. Nobody has attention, focus. You make a TL;DR version, and it is not enough. Unless you make a comic strip. Or a meme.
 
-[cut: private]
+[cut, 95 words: the privacy of another person]
 
 And who holds the attention? A few people manage to spread knowledge that engages, that breaks through the problem of focus, and they have turned that into a skill. But sometimes the person with everyone's attention is not even that charismatic, addictive writer. It is just a guy, often there by privilege, by influence. You only need a certain pedigree. It is not a question of merit. It is influence, and not the influence of authority. [verify: two words in the voice note were unclear, "proporcional" and "uma certa lei"; they are left out]
 
@@ -80,7 +80,7 @@ I think something else sits behind it: the death of subcultures. My impression i
 
 We rarely notice that this is only a behaviour, a survival mechanism under the economic system we live in, and that we reproduce it. Paulo Freire saw it in [*Pedagogy of the Oppressed*](https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed) (1968): when education is not liberating, the dream of the oppressed is to become the oppressor [verify: a well-known paraphrase of Freire, not a quote]. So people hoard knowledge, profit from it, even manipulate with it, in the dispute for their own survival. I understand that too. It is my own reading, through historical dialectical materialism.
 
-[cut: private] What I think you can do is set a ceiling: ethical, moral, and also one that protects your species, your peers, your community. Stop thinking in a predatory individualism, which exists only because capitalism's own dynamics depend on it.
+[cut, 56 words: the privacy of another person] What I think you can do is set a ceiling: ethical, moral, and also one that protects your species, your peers, your community. Stop thinking in a predatory individualism, which exists only because capitalism's own dynamics depend on it.
 
 That is the Narcissus of the title. He does not care for anything that is not a mirror: not the idea that is not like his own, not the text that is not in the shape his feed taught him. [bridge]
 
