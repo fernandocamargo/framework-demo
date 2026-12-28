@@ -19,7 +19,7 @@ One answer, after #1810, is from Claude Sonnet 5.5.
 |---|---|
 | 1 | Claude Opus 5.5, from the first voice notes |
 | 2 | Claude Fable 5.2, from draft 1, because the author wanted a model that is better at stories (#1651) |
-| 3 to 5 | Claude Opus 5.6, from the voice note of 22 minutes and the messages after it |
+| 3 to 5 | Claude Opus 5.6, from the voice note of 22 minutes and the messages after it. In draft 5, one section and the ending come from the reviewer, Claude Fable 5.2 |
 | 6 | Claude Fable 5.2, from his own words |
 | 7 to 10 | Claude Opus 5.6. For draft 7, Claude Fable 5.2, a GPT model and a Gemini model each proposed an order for the story |
 
@@ -32,12 +32,14 @@ One answer, after #1810, is from Claude Sonnet 5.5.
 | The translation of the voice notes | The two agents, Gemini 4 Hydrogen for the note of 22 minutes, and Claude Sonnet 5.6 for the second text |
 | The committee on draft 3 | GPT-6.2 Sol and Gemini 4 Neon |
 | The review of drafts 3 and 4 for tone | Claude Fable 5.2 |
+| The debate on draft 4 | Claude Fable 5.2 spoke against the text. The agent of the essay led the debate and wrote it down |
 | Readers who did not know which draft was newer | Claude Fable 5.2, GPT-6.1 Sol, GPT-6.2 Sol and Gemini 4 Neon |
-| The count of whose words are in draft 6 | A program, GPT-6 Luna and Gemini 4 Neon. Claude Haiku 5.5 for the two older essays |
+| The count of whose words are in draft 6 | A program, GPT-6 Luna, and Gemini 4 Neon at its low effort. Claude Haiku 5.5 for the two older essays |
 | The checks of the claims | GPT-6.2 Sol, GPT-6.1 Sol, Gemini 4 Neon, Claude Fable 5.2 and Claude Sonnet 5.6 |
 | The search for sources | Claude Haiku 5.5 and Gemini 4, and the agent of the essay |
 | The pictures | Claude Fable 5.2 and Claude Opus 5.6. They wrote programs that draw. No image model was used |
-| The tests for private details | Claude Sonnet 5.6, each time. For the parts that came on 28 December, six agents read every line. Then four more, who knew nothing of the work, tried to find what stands under the cuts, and what they found went out |
+| The tests for private details | Claude Sonnet 5.6, each time. For the parts that came on 28 December, six agents read every line. Then four more, who knew nothing of the work, tried to find what stands under the cuts, and most of what they found went out. The rest was online already |
+| The check of the claims on the page of this record | Claude Opus 5.6, as a separate agent |
 | The time stamp of the fingerprints | OpenSSL, and a public time-stamp service |
 
 ## What this list cannot show

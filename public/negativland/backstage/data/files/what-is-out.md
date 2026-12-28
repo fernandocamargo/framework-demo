@@ -43,14 +43,18 @@ These messages are out as a whole. The table gives the length of each one, in th
 | #2308 | 1 | a private letter |
 | #2369 | 17 | a private letter |
 | #2370 | 4 | a private letter |
+| #2371 | 123 | other work |
 
 ## Files that are out
 
-- `draft-9-reading.md`, `draft-10-new.md` and `warning-reading.md` are reading copies. They repeat the drafts.
+- `draft-9-reading.md`, `draft-10-new.md`, `warning-reading.md` and `draft-8-marked.html` are reading copies. They repeat the drafts.
+- `tldr.md`, `tldr-marked.md` and `tldr-10.md` are the short version. The last one is online as a page.
 - `next-articles.md` holds ideas for other texts.
 - `note-to-negativland.md` is a private letter.
 - `record-decisions.md` and `reviews.md` say what stands under the cuts.
 - The check of the arguments, for fallacies. It is of 28 December, and the author has not decided on its points yet. It comes with the next revision.
-- The programs that make the pictures and this record, and the notes on how to release a page.
+- `audio.md` and `voice-protection.md` are technical notes on the audio, and on how to protect a voice.
+- Four research reports of 28 December, and the last part of `proposals-notes.md`. They are for the next revision.
+- The programs that make the pictures, the player and this record, the briefs, and the notes on how to release a page.
 - The steps of the agent between two answers: its searches, its commands, and its orders to other agents.
 - The private originals: the audio, and the copies of the messages with nothing cut.

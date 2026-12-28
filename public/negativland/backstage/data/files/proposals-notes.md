@@ -88,3 +88,5 @@ Read on 2026-12-27: [the post](https://x.com/thimorrowr/status/21368697129359241
 1. Is it a revision, or the next piece?
 2. In point 5, is "cooperatives" the word that he used? The recording is unclear there.
 3. Does the text name the author of the port, or does it only link to the post?
+
+[The file goes on here, with notes for the next revision. They come with it.]
