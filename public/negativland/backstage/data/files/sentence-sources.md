@@ -4,15 +4,15 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 
 | Source | Sentences |
 |---|---|
-| A message, in his words or almost in his words | 448 |
-| A message has the point, and the agent changed the words | 110 |
+| A message, in his words or almost in his words | 374 |
+| A message has the point, and the agent changed the words | 184 |
 | A message has only the idea | 20 |
 | His words from outside this record, or a quotation | 2 |
 | No message found, and no mark in the draft | 13 |
 | The agent | 339 |
 | Research | 233 |
 
-**How it was made.** The marks of [the last draft](draft-10-marked.md) say which sentences come from the agent and which from research. For the others, a program compared the words with all the messages. Where it was not sure, an agent read the messages and chose one. A second look checked a sample, and changed seven rows. So a row can be wrong, above all where it says "only the idea". Many sentences have more than one message behind them, and the table gives the nearest one.
+**How it was made.** The marks of [the last draft](draft-10-marked.md) say which sentences come from the agent and which from research. For the others, a program compared the words with all the messages. Where it was not sure, an agent read the messages and chose one. A second look checked a sample, and changed seven rows. Then a reader who saw only the messages tested 40 rows: the message was right in all of them, and three labels gave the author too much. So a program measured every row. "His words" now means that at least 60% of the words of the sentence stand in the message, in the same order. For a message in Portuguese, it read the English translation. A row can still be wrong. Many sentences have more than one message behind them, and the table gives the nearest one.
 
 **The weak point.** 13 sentences have no mark, and no message has them. They are probably sentences of the agent, or facts from its notes, that never got their mark.
 
@@ -128,7 +128,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Sentence | From | How |
 |---|---|---|
 | I tried to show my work to a friend. | #2035 | his words |
-| He is a designer, and his career is as long as mine. | #2035 | his words |
+| He is a designer, and his career is as long as mine. | #2035 | his point, in words that the agent changed |
 | I was ready to hear that it was tedious, or in bad taste. | #1636 | his point, in words that the agent changed |
 | What I got was a question: | #2035 | only the idea |
 | "Would you be able to produce the same thing without AI?" | #2035 | his words |
@@ -176,13 +176,13 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | AI and Photoshop are basically the same thing: applied mathematics, computed, and served as a tool. | #2035 | his words |
 | So here is his question, on its way back. | the agent |  |
 | With the mathematics that he knows, would he be able to create 0.0001% of what he produces today? | #2035 | his words |
-| If it is painting, drawing or writing, I am only worthy of the result when I carry the knowledge myself. | #2035 | his words |
-| If it is mathematics, apparently, it does not count. | #2035 | his words |
+| If it is painting, drawing or writing, I am only worthy of the result when I carry the knowledge myself. | #2035 | his point, in words that the agent changed |
+| If it is mathematics, apparently, it does not count. | #2035 | his point, in words that the agent changed |
 | Who draws the line? | #2055 | his words |
 | And why? | #2055 | his words |
 | He has a blog, by the way. | #2055 | only the idea |
 | He would not have one without WordPress, and he would not publish it without an FTP client. | #2055 | his point, in words that the agent changed |
-| By his own rule, how can he even own it? | #2055 | his words |
+| By his own rule, how can he even own it? | #2055 | his point, in words that the agent changed |
 | So my craft is eligible for adverse possession, and his is not? | #2055 | his words |
 | I know the objection: nobody trained the crop and the blur of Photoshop on the work of other designers. | the agent |  |
 | True. | the agent |  |
@@ -193,7 +193,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | There is one case in which my friend would be right: if I had asked the AI what is wrong with the market, and waited for the delivery. | #2093 | only the idea |
 | That was never the case. | not in the record | his words |
 | I brought the whole thesis to the table, and no model answered, not even once, before my own first elaborations. | #2094 | his point, in words that the agent changed |
-| After that the agents push me in other directions, sometimes by disagreement, and it is up to me to decide what to take. | #2093 | his words |
+| After that the agents push me in other directions, sometimes by disagreement, and it is up to me to decide what to take. | #2093 | his point, in words that the agent changed |
 | My last article counts what they added. | not found | it has no mark in the draft, and no message has it |
 | If that is ordering a pizza, then I wrote the recipe and I argued with the cook. | the agent |  |
 | And his question has an answer. | the agent |  |
@@ -221,20 +221,20 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | But the disappointment kicked hard, because I had assumed that his heart and his intentions were in the same place as mine. | #2085 | his words |
 | He did not say who is allowed to write, and I will not put words in his mouth. | #2042 | his point, in words that the agent changed |
 | I have one line from him. | the agent |  |
-| What I make of it is only my interpretation: unconsciously, or by accident, he was gatekeeping. | #2042 | his words |
+| What I make of it is only my interpretation: unconsciously, or by accident, he was gatekeeping. | #2042 | his point, in words that the agent changed |
 | And "gatekeeper" is a transitory title. | #2087 | his point, in words that the agent changed |
 | It does not define anybody as an individual, and how long it stays is up to the person. | #2087 | his point, in words that the agent changed |
 | What I can do is put his line next to the pizza. | the agent |  |
 | Both of them criticised the means, and not what I had produced. | #2051 | his point, in words that the agent changed |
 | It did not feel like a critique of AI as it is. | #2051 | his point, in words that the agent changed |
-| It felt like a critique of my ethical choice of using it, and I was not even passing the threshold to be worthy of a discussion about their craft. | #2055 | his words |
+| It felt like a critique of my ethical choice of using it, and I was not even passing the threshold to be worthy of a discussion about their craft. | #2055 | his point, in words that the agent changed |
 | The wording is mine and not theirs, but the vibe was this: let the adults take care of the situation. | #2055 | his point, in words that the agent changed |
 | You can get back to the playground, laid back, and relax. | #2055 | his words |
 | Qualified people are in charge now. | #2055 | his words |
 | The threshold also exists in writing. | the agent |  |
 | MIT Technology Review deletes a pitch written by AI automatically, because a pitch must show how you write. | research |  |
 | And it exists as an argument, with a signature, in an article named Objections to "AI". | the agent |  |
-| It is from one person, which does not mean that everybody thinks like that, and I would sign a good part of it: the theft, and the power that moves to a few billionaires. | #2035 | his words |
+| It is from one person, which does not mean that everybody thinks like that, and I would sign a good part of it: the theft, and the power that moves to a few billionaires. | #2035 | his point, in words that the agent changed |
 | But look at the order. | the agent |  |
 | The credentials come before the objections: a degree in computer science, a minor in philosophy, and programming since he was 12. | research |  |
 | He worries about the next generations, who may never get the chance to learn, because of the LLM. | research |  |
@@ -242,12 +242,12 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | And not everybody gets that journey. | the agent |  |
 | To program at 12 takes a computer, and time, and somebody who helps. | the agent |  |
 | My own trade I know from the inside. | the agent |  |
-| In software there is always somebody who snubs the beginner. | #2035 | his words |
-| There is always somebody who mocks an approach because it does not suit their personal taste. | #2035 | his words |
+| In software there is always somebody who snubs the beginner. | #2035 | his point, in words that the agent changed |
+| There is always somebody who mocks an approach because it does not suit their personal taste. | #2035 | his point, in words that the agent changed |
 | I hated it as a spectator, long before I found out that I have something to say too. | #2086 | his words |
 | My last article reached a name for it in its last steps: class purism. | the agent |  |
 | It is what happens when a certain type of worker, usually a specialised one, reproduces a bunch of mechanisms of oppression, segregation, elitism and gatekeeping, and does not realise it. | #2035 | his words |
-| And there is already a barrier when an AI delivers the message, or helped to build it. | #2035 | his words |
+| And there is already a barrier when an AI delivers the message, or helped to build it. | #2035 | his point, in words that the agent changed |
 | A voice says "this looks like slop", and the brain closes. | #1636 | his words |
 
 ## Escape from Noise
@@ -279,7 +279,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | To be verbose, detailed, deep in what you are trying to express has come to be seen as a trait of robots. | #1397 | his words |
 | And the ear has a harder job each year. | the agent |  |
 | A study of 824,634 podcast episodes found that the words which ChatGPT prefers, "delve" among them, increased in spontaneous human speech after its release. | research |  |
-| All of this landed in a world where attention had become one of the most important assets in the history of humanity, and focus has been practically destroyed. | #1640 | his words |
+| All of this landed in a world where attention had become one of the most important assets in the history of humanity, and focus has been practically destroyed. | #1640 | his point, in words that the agent changed |
 | Everything is short, fast, explicit, compressed, at double speed. | #1397 | his words |
 | Try to share knowledge that is even a little complex: nobody has the time. | #1397 | his words |
 | You make a TL;DR, and it is not enough. | #1397 | his words |
@@ -354,7 +354,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | The answer also says that the two of us work on a similar problem, and that we could learn from each other. | the agent |  |
 | One door did open, and I almost told you that it was closed. | the agent |  |
 | And I want to be held accountable for my part. | #2243 | his words |
-| I think that I should have sent the explainer, and not the manifesto. | #2243 | his words |
+| I think that I should have sent the explainer, and not the manifesto. | #2243 | his point, in words that the agent changed |
 | The manifesto is the political one. | #2243 | his point, in words that the agent changed |
 | I did not make it clear which part was about AI, and which part was only about the framework. | #2243 | his words |
 | I should have been much more pragmatic: you can take only the mental model, you do not need the code. | #2243 | his words |
@@ -362,7 +362,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | An agent wrote them from my words, and I said yes to each batch. | the agent |  |
 | But I was not checking what each one said. | #2243 | his point, in words that the agent changed |
 | Only a few of them told the reader about the agent. | the agent |  |
-| So maybe my biggest mistake so far is that I did not know how to sell it. | #2233 | his words |
+| So maybe my biggest mistake so far is that I did not know how to sell it. | #2233 | his point, in words that the agent changed |
 | I do not want my code to be in every codebase. | #2233 | his words |
 | I want people to think about the way to think about software, and that mental model seems inevitable. | #2243 | his words |
 | That is even why I wanted to build it in other languages: to show that the idea survives different runtimes, environments and purposes. | #2243 | his words |
@@ -401,7 +401,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | They spend the whole day here, they jump through the links, it even has the source of everything, and it is almost like waking up to a new reality. | #2265 | his words |
 | I said that I would be able to produce the same thing without AI. | the agent |  |
 | I would, and nobody would reach the end of it. | the agent |  |
-| I need another person who helps me to break it into portions that my peers can digest, and there is no other person who can take it all in at once and do that. | #2265 | his words |
+| I need another person who helps me to break it into portions that my peers can digest, and there is no other person who can take it all in at once and do that. | #2265 | his point, in words that the agent changed |
 | So there is no way to talk about this without talking about the help that AI gives me. | #2265 | his point, in words that the agent changed |
 | They say that a wall of text is the sign of a machine. | the agent |  |
 | This wall is mine, and the machine helps me to hand it to you brick by brick. | the agent |  |
@@ -434,7 +434,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Who does he think he is, to believe that something he writes deserves the attention of the industry, that it could change the flow of the waters? | #2246 | his words |
 | I find that thought very dangerous. | #2246 | his point, in words that the agent changed |
 | Without noticing it, you favour the idea that only the people of that caste, the ones who went to the best universities, can have ideas that matter. | #2246 | his words |
-| When you think "who are you to think that?", you take a side, and it is the side of the status quo. | #2246 | his words |
+| When you think "who are you to think that?", you take a side, and it is the side of the status quo. | #2246 | his point, in words that the agent changed |
 | At the least, you should know it, so that you can decide if that is really what you want to support. | #2246 | his words |
 | I am not complaining about the people | #2233 | his words |
 | who stayed quiet | the agent |  |
@@ -492,7 +492,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | In the census of 2010, 1.6 percent of the people in the Brazilian favelas had finished a university degree. | research |  |
 | In the rest of the same cities, it was 14.7 percent. | research |  |
 | What to say of computer science, with a minor in philosophy? | the agent |  |
-| He does not claim the exclusion, and he does not need to. | #2069 | his words |
+| He does not claim the exclusion, and he does not need to. | #2069 | his point, in words that the agent changed |
 | You do the math. | #2069 | his words |
 | In his whole piece I did not find one line about reforming the LLM, only reasons to refuse it. | #2069 | his point, in words that the agent changed |
 | And would I ever dare to jump into this arena without the LLMs in the first place? | #2069 | his words |
@@ -502,11 +502,11 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | If an idea only counts when its author can also write it by hand, and well, then knowledge belongs to the people who could afford a university. | #2035 | his point, in words that the agent changed |
 | To the people who had the time to polish their writing, and who had several languages. | #2035 | his words |
 | Have you ever stopped to think how few people that is? | #2035 | his point, in words that the agent changed |
-| More than the millionaires, fine. | #2035 | his words |
-| But in proportion it is tiny. | #2035 | his words |
-| It is almost laughable. | #2035 | his words |
+| More than the millionaires, fine. | #2035 | his point, in words that the agent changed |
+| But in proportion it is tiny. | #2035 | his point, in words that the agent changed |
+| It is almost laughable. | #2035 | his point, in words that the agent changed |
 | And those are the ones who stand near a door. | the agent |  |
-| In the Global South, there are places with no primary education. | #2035 | his words |
+| In the Global South, there are places with no primary education. | #2035 | his point, in words that the agent changed |
 | There are places with no clean water: | research |  |
 | 2.1 billion people in the world still lack safe drinking water at home. | research |  |
 | Which intellectual and cognitive tools do we expect a person to build there, and with what? | #2035 | his point, in words that the agent changed |
@@ -530,22 +530,22 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | My thesis is that subcultures are dying. | #1501 | his words |
 | The way we live today crushes people's subjectivity, and what remains is people who are nothing beyond what they consume. | #2035 | his words |
 | You can see it in our hobbies. | #2035 | his point, in words that the agent changed |
-| They are about consuming and owning, and rarely about exercising what is in our heads and in our hearts. | #2035 | his words |
+| They are about consuming and owning, and rarely about exercising what is in our heads and in our hearts. | #2035 | his point, in words that the agent changed |
 | When nothing excites you, when you are part of no subculture, the chance that you end up in the most mainstream, most hegemonic thinking is huge. | #2035 | his point, in words that the agent changed |
 | Now give that person followers, and call him a guru. | the agent |  |
 | When you have the audience, the reputation and the influence, and no identity, or an identity that you made out of them, you become very defensive, very protective. | #1501 | his words |
-| An idea as good as yours, or better, looks like a threat. | #1501 | his words |
+| An idea as good as yours, or better, looks like a threat. | #1501 | his point, in words that the agent changed |
 | Gatekeeping follows almost as a consequence. | #1501 | his words |
 | The bubble echoes, sometimes it echoes only mediocrity, and the cult applauds itself. | #1501 | his point, in words that the agent changed |
 | I do not say this from a distance. | #1501 | his words |
 | The dopamine of a like, a share, a compliment is easy to understand. | #1501 | his words |
-| The first time it came to me, I felt a little flattered too. | #1501 | his words |
+| The first time it came to me, I felt a little flattered too. | #1501 | his point, in words that the agent changed |
 | Identity is one half of the gate. | the agent |  |
 | The other half is the job. | the agent |  |
-| I have a daughter to raise, so I understand that you want to keep yours. | #1501 | his words |
+| I have a daughter to raise, so I understand that you want to keep yours. | #1501 | his point, in words that the agent changed |
 | People hoard knowledge, they profit from it, and some even manipulate with it, because their own survival is in dispute. | #1501 | his words |
 | But I think that you have to set a ceiling for yourself. | #1501 | his point, in words that the agent changed |
-| An ethical one and a moral one, for sure, and also one that protects your peers and your community, so that you stop thinking in terms of a predatory individualism which only exists because the dynamics of capitalism depend on it. | #1501 | his words |
+| An ethical one and a moral one, for sure, and also one that protects your peers and your community, so that you stop thinking in terms of a predatory individualism which only exists because the dynamics of capitalism depend on it. | #1501 | his point, in words that the agent changed |
 | The more brains you can put to work on a problem, the greater the chance that a solution will exist. | #2246 | his words |
 | Is that not the idea behind the maths problems that the models solve now? | #2246 | his point, in words that the agent changed |
 | The only thing that changed is the computing power, and the models, which are like all these brains combined, collaborating toward an answer, and working long enough to get there. | #2246 | his words |
@@ -557,21 +557,21 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | But without all these dams, maybe we would already be riding rockets, or conquering the galaxy, which I do not even know if I support. | #2253 | his words |
 | I mean the quantum leap in the progress of things. | #2253 | his words |
 | There is one honest reason for a gate. | the agent |  |
-| Without gatekeeping, somebody will say, peer review becomes impractical, and so does code review in open source projects. | #2252 | his words |
+| Without gatekeeping, somebody will say, peer review becomes impractical, and so does code review in open source projects. | #2252 | his point, in words that the agent changed |
 | I understand the new complexity. | #2252 | his words |
 | Now there is AI, and there is slop. | #2246 | his words |
 | I saw a trick to get attention for an open source project: somebody pretends that there is a job opening, and asks you to send a change to the code. | #2246 | his words |
 | About 100 people did. | #2246 | his words |
 | Now he has 100 changes to filter, to see what is garbage and what is not. | #2246 | his words |
-| But to me it is much more genuine to spend our time and our cognitive energy on that, on a problem of logistics. | #2252 | his words |
+| But to me it is much more genuine to spend our time and our cognitive energy on that, on a problem of logistics. | #2252 | his point, in words that the agent changed |
 | Everything that we design has to be made for the masses. | #2252 | his words |
 | If it solves the problem only for some people, it does not solve it. | #2252 | his words |
 | Not serving some has to start being seen as not serving all. | #2246 | his words |
 | It does not meet the acceptance criteria. | #2252 | his words |
 | Why should I care about something that only benefits a caste? | #2252 | his words |
 | I do not. | #2252 | his words |
-| I am not saying that anybody can propose anything. | #2253 | his words |
-| Not every proposal is welcome, and there has to be method. | #2253 | his words |
+| I am not saying that anybody can propose anything. | #2253 | his point, in words that the agent changed |
+| Not every proposal is welcome, and there has to be method. | #2253 | his point, in words that the agent changed |
 | We evaluate: we, and not I. | #2253 | his words |
 | With objective questions, with metrics, with criteria that society has accepted as common. | #2253 | his words |
 | And if gatekeeping is what keeps science standing, or open source, then it is better that these mechanisms reach exhaustion, and collapse. | #2252 | his words |
@@ -587,7 +587,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Even that sentence has no owner. | research |  |
 | When Fredric Jameson printed it in 2003, he said that someone had said it before. | research |  |
 | I believe that a collapse is close. | #2271 | his point, in words that the agent changed |
-| I do not know if AI will cause it, but it will anticipate it, or accelerate it. | #2271 | his words |
+| I do not know if AI will cause it, but it will anticipate it, or accelerate it. | #2271 | his point, in words that the agent changed |
 | So the more doors and gates we create, the fewer solutions will be on the table. | #2271 | his words |
 | And the ones that remain will be biased, because there is no intellectual elite outside the elite of capital. | #2271 | his words |
 | They only represent their own caste. | #2271 | his words |
@@ -607,8 +607,8 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Expecting people who are treated as second-class citizens to engage with some grander, overarching struggle is, to borrow a line from a boom bap track that I cannot find anymore, like trying to sell a dream to someone who can't even get to sleep. | #2108 | his words |
 | It is one more gate. | the agent |  |
 | Somebody who is already inside decides whose pain can wait. | the agent |  |
-| So I ask the people who call themselves progressive, who fight the system, who fight capitalism: is this what you want to keep, perhaps without realising it? | #2035 | his words |
-| It is convenient, because you are already inside. | #2035 | his words |
+| So I ask the people who call themselves progressive, who fight the system, who fight capitalism: is this what you want to keep, perhaps without realising it? | #2035 | his point, in words that the agent changed |
+| It is convenient, because you are already inside. | #2035 | his point, in words that the agent changed |
 | You are not the financial elite, and most of you are workers too. | #2035 | his point, in words that the agent changed |
 | But an intellectual elite is still a caste. | #2035 | his point, in words that the agent changed |
 | The barrier keeps people in their marble castles. | #2035 | his words |
@@ -618,10 +618,10 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | But this question was about my rank. | the agent |  |
 | I have not. | #2237 | his point, in words that the agent changed |
 | I read the Communist Manifesto, once and a half. | #2237 | his words |
-| This happens inside the left too, and with the best intentions. | #2237 | his words |
+| This happens inside the left too, and with the best intentions. | #2237 | his point, in words that the agent changed |
 | Most of these discussions do not need to be absorbed by the working class. | #2237 | his words |
 | If the revolution depends on erudition, we are doomed to fail by definition. | #2237 | his words |
-| And if you believe that it does, you have not understood a damn thing. | #2237 | his words |
+| And if you believe that it does, you have not understood a damn thing. | #2237 | his point, in words that the agent changed |
 | The conversation cannot be academic. | #2237 | his words |
 | I did not need Marx to define my reality. | #2237 | his words |
 | Reality presents itself. | #2237 | his words |
@@ -649,13 +649,13 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | They got into the castle, and they hold the door open from the inside. | the agent |  |
 | And do not count me among the ones who are against the academy. | #2238 | only the idea |
 | That mood is spreading, against science and against the people who study, and I am totally against it. | #2238 | his point, in words that the agent changed |
-| They are extremely important, and I am very grateful for what they produce. | #2238 | his words |
+| They are extremely important, and I am very grateful for what they produce. | #2238 | his point, in words that the agent changed |
 | But the final delivery is knowledge spread, and not knowledge dammed up. | #2238 | his words |
 | It is not what they accumulated. | #2238 | his words |
 | It is what they managed to pass on. | #2238 | his words |
 | All the knowledge that they have needed somebody with the decency to teach it. | #2238 | his words |
 | So let it flow. | #2238 | his words |
-| If people will summarise these thousands of words as the resentment of somebody who was ignored, I am fine with that. | #2107 | his words |
+| If people will summarise these thousands of words as the resentment of somebody who was ignored, I am fine with that. | #2107 | his point, in words that the agent changed |
 | I dare you to find a protection against this type of bad intention, or against the incidental mistake of a reader who has their head inserted very deep into their own ass. | #2107 | his words |
 | I will not waste my words creating this guardrail. | #2107 | his words |
 | This is not merely about resentment. | #2106 | his words |
@@ -676,7 +676,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | There are the ones trying to suppress the voices, and I am the one who will come out, even through a wound in the throat. | #2084 | his words |
 | I hate the gate, by definition, and I resent the ones who build it, because they waste the precious time of the debate arena. | #2088 | his words |
 | We argue about how a text was made, and not about what it says. | the agent |  |
-| But I do not hate my peers. | #2087 | his words |
+| But I do not hate my peers. | #2087 | his point, in words that the agent changed |
 | What I hate is a behaviour, the structural aberration that they are reproducing. | #2105 | his point, in words that the agent changed |
 
 ## You Must Respect Copyright
@@ -687,15 +687,15 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Another man hammers a nail. | #2035 | his point, in words that the agent changed |
 | A caste needs a story to stand on, and this one says that some work comes from the soul, and the rest is mechanical. | the agent |  |
 | The wood and the nail are the rest. | the agent |  |
-| But there is technique there, and there is beauty. | #2035 | his words |
-| The man with the hammer knows a tiny bit of physics, and it is all in the way he holds the tool, and what comes out has a beauty that we cannot explain. | #2035 | his words |
+| But there is technique there, and there is beauty. | #2035 | his point, in words that the agent changed |
+| The man with the hammer knows a tiny bit of physics, and it is all in the way he holds the tool, and what comes out has a beauty that we cannot explain. | #2035 | his point, in words that the agent changed |
 | You just see it and say: damn, that is art. | #2035 | his words |
 | Designers and writers are easy to defend, because in their work the path from subjectivity to the result is easy to see. | #2035 | his point, in words that the agent changed |
-| With physics and mathematics, people forget how much philosophy is behind them. | #2035 | his words |
+| With physics and mathematics, people forget how much philosophy is behind them. | #2035 | his point, in words that the agent changed |
 | And the idea that some things have no ideology, that they are mechanical, close to a machine, is a narrative. | #2035 | his point, in words that the agent changed |
-| It is culturally derived, and it can be changed. | #1636 | his words |
+| It is culturally derived, and it can be changed. | #1636 | his point, in words that the agent changed |
 | It is the same preciousness of category that we see in doctors, and that we see in lawyers. | #2238 | his words |
-| If something drastic happens, and life becomes much more rudimentary, the first ones to go are the people whose production is not material: the philosopher, the social scientist. | #2238 | his words |
+| If something drastic happens, and life becomes much more rudimentary, the first ones to go are the people whose production is not material: the philosopher, the social scientist. | #2238 | his point, in words that the agent changed |
 | Then it is people like me, who work with technology. | #2238 | his words |
 | The farmer stays. | #2238 | his point, in words that the agent changed |
 | Covid gave the opposite answer. | #2238 | his point, in words that the agent changed |
@@ -710,11 +710,11 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | It was taken, and that is a fact. | #2035 | his words |
 | It was taken from developers too. | #2035 | his point, in words that the agent changed |
 | A few people were spared, because their knowledge is in their hands and not in a file, like the man with the hammer. | #2035 | his point, in words that the agent changed |
-| Everybody whose knowledge is produced and shared in digital form was equally robbed, equally plundered. | #2035 | his words |
-| Yet design is closer to art, so its theft seems more unfair, more inhuman. | #2035 | his words |
+| Everybody whose knowledge is produced and shared in digital form was equally robbed, equally plundered. | #2035 | his point, in words that the agent changed |
+| Yet design is closer to art, so its theft seems more unfair, more inhuman. | #2035 | his point, in words that the agent changed |
 | My own portfolio is made of references: everything that I saw, liked and absorbed. | #2035 | his words |
 | That is exactly what every designer does. | the agent |  |
-| Where is the credit line on the layout of a website? | #2035 | his words |
+| Where is the credit line on the layout of a website? | #2035 | his point, in words that the agent changed |
 | This border came from here, this button from there. | #2035 | his words |
 | And who gets the credit for grammar? | #2035 | his point, in words that the agent changed |
 | For adding and dividing? | #2035 | his point, in words that the agent changed |
@@ -724,7 +724,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Some are free, and nobody stops to ask if they should be paid for. | #2035 | his words |
 | And then there is a designer somewhere in Scandinavia whose style is unique and cannot be copied, although his style is the result of the thousands and millions of references that he copied through his life. | #2035 | his words |
 | The synthesis is his merit, and he can be proud of it. | #2035 | his point, in words that the agent changed |
-| But another person can take it as a reference, feed their own process, and make something new. | #2035 | his words |
+| But another person can take it as a reference, feed their own process, and make something new. | #2035 | his point, in words that the agent changed |
 | That is how he did it too. | the agent |  |
 | So yes, I question the very idea of intellectual property. | #2035 | his words |
 | Maybe it should not exist. | #2253 | his words |
@@ -738,7 +738,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | So we need to think of new ways to fund, to monetise and to reward what they do, and to look at it with care and with seriousness. | #2254 | his words |
 | I just think that intellectual property is not the way. | #2254 | his words |
 | We already deal well with the idea of the public domain. | #2254 | his words |
-| But what is the public domain, if not a toll that expires? | #2254 | his words |
+| But what is the public domain, if not a toll that expires? | #2254 | his point, in words that the agent changed |
 | In most of the world, that takes at least 50 years after the author is dead. | research |  |
 | That is not how you pay a worker. | the agent |  |
 | And it does not fit a more organic idea of collaboration, of the collective. | #2254 | his point, in words that the agent changed |
@@ -850,7 +850,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | So here is my own record with it, and then the numbers and the laws behind the warning. | the agent |  |
 | I do not know all of the problems, but I am aware that everything I say has problems behind it. | #2266 | his words |
 | I call what I do with it pair programming. | #2266 | his point, in words that the agent changed |
-| For this text, I never asked it how to deal with my frustration. | #2266 | his words |
+| For this text, I never asked it how to deal with my frustration. | #2266 | his point, in words that the agent changed |
 | Two readers, both of them agents, went through the more than 180 messages that I sent. | research |  |
 | They found no clear request for comfort, and none for advice on a feeling. | research |  |
 | They also found that I told it, many times, that I was disappointed or angry, and that I asked it if I was reading somebody fairly. | the agent |  |
@@ -860,7 +860,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | If Negativland had something to say that would destroy my feelings, it would be the best favour they could do me. | #2266 | his words |
 | Other people take psychological questions to it, and there I do not agree. | #2266 | his words |
 | The language models are biased, and they have a big problem of confirmation. | #2266 | his words |
-| They will rarely contradict you from the start, and when they do it, they are conciliatory. | #2266 | his words |
+| They will rarely contradict you from the start, and when they do it, they are conciliatory. | #2266 | his point, in words that the agent changed |
 | In April 2025, OpenAI had to take back an update of ChatGPT. | research |  |
 | It tried so hard to please people that it confirmed their doubts and fed their anger. | research |  |
 | Researchers tested 11 models. | research |  |
@@ -901,7 +901,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | In 1512 it was printed with a picture of a woman who does exactly that. | the agent |  |
 | She wears the cap of a fool. | the agent |  |
 | You throw out the dirty water. | #2035 | his point, in words that the agent changed |
-| You do not throw out the baby. | #2035 | his words |
+| You do not throw out the baby. | #2035 | his point, in words that the agent changed |
 | And you keep the basin too. | #2035 | his words |
 | The theft is dirty water. | the agent |  |
 | So is the marble castle. | the agent |  |
@@ -925,7 +925,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | So the idea was that they do not need to think about the very complicated things. | #2233 | his words |
 | Focus on the basics that you know, and that you do well. | #2233 | his words |
 | You lower the barrier to the minimum, and you say: now everybody is welcome. | #2233 | his words |
-| Abandon All Words, my other library, is about the same thing: people who are not technical, and who write very sophisticated tests. | #2233 | his words |
+| Abandon All Words, my other library, is about the same thing: people who are not technical, and who write very sophisticated tests. | #2233 | his point, in words that the agent changed |
 | They are the ones who answer when something breaks in production. | #2233 | his words |
 | And you invite them into a new world, with new possibilities and new things to discover. | #2234 | his words |
 | They can see themselves much closer to technology. | #2234 | his words |
@@ -939,7 +939,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Certain files stand apart, so designers could change the CSS, the look of the application, without putting anything else at risk. | #2234 | his point, in words that the agent changed |
 | I think that GitHub may offer that, and if not, it should be possible to build. | #2234 | his words |
 | Tests would compare the screen before and after, so there would be quality. | #2234 | his point, in words that the agent changed |
-| That is part of my real praxis: always to build bridges, and to invite more people in, rather than leave people outside. | #2234 | his words |
+| That is part of my real praxis: always to build bridges, and to invite more people in, rather than leave people outside. | #2234 | his point, in words that the agent changed |
 | And the farm has a price. | the agent |  |
 | Look at the data centres, the water, the resources. | #1501 | his words |
 | It is a chain of decisions, and each time the snowball completes a turn, it is worse and it involves more people. | #1501 | his words |
@@ -997,12 +997,12 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | But deep down, like class inheritance in programming, could they share a resemblance? | #2251 | his words |
 | They could. | the agent |  |
 | Both inherit from the same class: the one that owns the farm. | the agent |  |
-| And what about the progress that was made under regimes of exception? | #2251 | his words |
+| And what about the progress that was made under regimes of exception? | #2251 | his point, in words that the agent changed |
 | Do we drop it because of who built it? | #2251 | his point, in words that the agent changed |
 | Embrapa, the public company that does the research for those same fields, was created in 1973 by the military regime. | research |  |
 | The damage was done. | #2251 | his words |
 | For me, it leads back to the baby and the water. | #2251 | his point, in words that the agent changed |
-| Of course, it is different if the harm is recurring: to humans, to animals, or to the environment. | #2251 | his words |
+| Of course, it is different if the harm is recurring: to humans, to animals, or to the environment. | #2251 | his point, in words that the agent changed |
 | And if there is no way for AI to exist without a waste of resources, we can reconsider. | #2251 | his words |
 | One harm is recurring already. | the agent |  |
 | In Kenya, 57 people who label data for AI answered a survey this year. | research |  |
@@ -1029,7 +1029,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | And it is not only for AI. | #2248 | his point, in words that the agent changed |
 | It is for the internet as a platform: for YouTube, and for the people who post there too, because there is a whole problem of fake content. | #2248 | his words |
 | That includes me. | the agent |  |
-| Somebody will say that all of this is only criticism, and that I propose nothing. | #2247 | his words |
+| Somebody will say that all of this is only criticism, and that I propose nothing. | #2247 | his point, in words that the agent changed |
 | So here is my first proposal. | #2247 | only the idea |
 | The AI empires interfere so deeply with the collective imagination that, on top of all the regulation, they must at least provide all the machinery, and everything that is necessary, for auditing. | #2249 | his point, in words that the agent changed |
 | Because then the scientific journals and the opinion publications can start to require that meta-information: how the artefact originated, the article, or whatever it is. | #2249 | his words |
@@ -1071,9 +1071,9 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Try to argue with a look. | the agent |  |
 | I build it in React, for what people see, and in Go, for what runs behind it. | #2338 | only the idea |
 | I do not want anybody to think that everybody should use my framework. | #2338 | his words |
-| I even think that its adoption will be very hard, because it asks for everything at once. | #2338 | his words |
-| You can bring the idea into your product little by little, but not the solution as I present it today. | #2338 | his words |
-| That one is ideal for a product that starts from zero. | #2338 | his words |
+| I even think that its adoption will be very hard, because it asks for everything at once. | #2338 | his point, in words that the agent changed |
+| You can bring the idea into your product little by little, but not the solution as I present it today. | #2338 | his point, in words that the agent changed |
+| That one is ideal for a product that starts from zero. | #2338 | his point, in words that the agent changed |
 | So leave the code, and take the paradigm. | the agent |  |
 | And what does this have to do with the gate? | the agent |  |
 | The price of the brain that you have to rent. | the agent |  |
@@ -1091,7 +1091,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | It is a direction, and not a proof. | the agent |  |
 | But the empires sell a bigger brain every few months, and this points the other way. | the agent |  |
 | And it could go further. | #2336 | only the idea |
-| Imagine that the model is a library. | #2338 | his words |
+| Imagine that the model is a library. | #2338 | his point, in words that the agent changed |
 | The big ones have millions of books, and they bring the whole building to every question. | not found | it has no mark in the draft, and no message has it |
 | To fix my button, the machine brings the Roman Empire and forty thousand recipes for lasagne. | the agent |  |
 | What if you could take only some books from the shelf? | #2338 | his words |
@@ -1110,10 +1110,10 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Mainly the prose. | #2338 | his words |
 | We cannot cut all of it, because the model still has to understand what you ask, and code is a language too. | #2338 | his point, in words that the agent changed |
 | But it will not talk about anything else, so its universe can be much smaller. | #2338 | his words |
-| I believe that a model like that could be trained much faster, and much cheaper. | #2338 | his words |
+| I believe that a model like that could be trained much faster, and much cheaper. | #2338 | his point, in words that the agent changed |
 | I believe it, and I do not know it. | the agent |  |
-| It may be my next object of research, so I leave the question here, for anybody who wants it: what is the minimum of a model, for one purpose? | #2338 | his words |
-| Maybe even one that starts from zero. | #2338 | his words |
+| It may be my next object of research, so I leave the question here, for anybody who wants it: what is the minimum of a model, for one purpose? | #2338 | his point, in words that the agent changed |
+| Maybe even one that starts from zero. | #2338 | his point, in words that the agent changed |
 | Researchers at Microsoft came close to that question in 2023. | research |  |
 | They trained a model only for small functions in Python. | research |  |
 | It has 1.3 billion parameters, and the training took four days on eight graphics cards. | research |  |
@@ -1124,7 +1124,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | They made a tiny brain, and it already looks down on bad grammar. | the agent |  |
 | This is not only for programmers. | #2336 | only the idea |
 | Artists could create their own model, only for that: for design, for illustration, as niche as it needs to be. | #2336 | his words |
-| It does not have to know mathematics, physics or history. | #2336 | his words |
+| It does not have to know mathematics, physics or history. | #2336 | his point, in words that the agent changed |
 | In Japan, there is one that started from zero. | research |  |
 | Mitsua Likes learned only from images with the permission of their authors, with an open licence, or in the public domain, and its page gives credit to the people who said yes. | research |  |
 | The page also says that the model struggles with most modern concepts, and that it is good at simple portraits in the style of anime, and at landscapes. | research |  |
@@ -1138,7 +1138,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | Sentence | From | How |
 |---|---|---|
 | People could have their own models, running on their own computers. | #2336 | his words |
-| I say it for software, at least, but I think that it applies to every kind of work. | #2336 | his words |
+| I say it for software, at least, but I think that it applies to every kind of work. | #2336 | his point, in words that the agent changed |
 | Researchers from Stanford and Together AI took about a million questions, half of them from real conversations with a chatbot, and gave them to models that can run on a very good computer at home. | research |  |
 | For almost 89 of every 100, at least one of those models had a good answer. | research |  |
 | The best one alone, for about 71. | research |  |
@@ -1161,7 +1161,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | The factories prefer to make memory for servers, because AI pays better. | research |  |
 | First they took the books. | the agent |  |
 | Now they are buying the shelves. | the agent |  |
-| So instead of living with this crisis, and with all the speculation around NVIDIA, what we have to discuss is how to make the hardware popular. | #2336 | his words |
+| So instead of living with this crisis, and with all the speculation around NVIDIA, what we have to discuss is how to make the hardware popular. | #2336 | his point, in words that the agent changed |
 | In Neuquén, they did it with ceramics. | the agent |  |
 | In Schönau, a small town in the Black Forest, they did it with electricity. | research |  |
 | After Chernobyl, a group of parents did not want nuclear power anymore, and the supplier refused to stop. | research |  |
@@ -1178,10 +1178,10 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | a neighbourhood, of a community. | #2336 | his words |
 | They invest together. | #2336 | his point, in words that the agent changed |
 | They split the price, they split the maintenance, and they decide everything. | #2336 | his words |
-| It serves their purpose, even if they have to pay to use it. | #2336 | his words |
+| It serves their purpose, even if they have to pay to use it. | #2336 | his point, in words that the agent changed |
 | It is not a product, and it is not for sale. | #2336 | his words |
 | People need this tool, and that is legitimate. | #2336 | his point, in words that the agent changed |
-| And what it earns should go back to the same people who produced the knowledge, so that they can keep producing: to make a living, or for passion, or for whatever their reason was. | #2336 | his words |
+| And what it earns should go back to the same people who produced the knowledge, so that they can keep producing: to make a living, or for passion, or for whatever their reason was. | #2336 | his point, in words that the agent changed |
 | And the rules from before are for them too, the audit included. | the agent |  |
 | No exception for friends. | the agent |  |
 | It exists for AI already. | research |  |
@@ -1205,7 +1205,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | The most you can do is to amend, to fix. | #2087 | his words |
 | And the theft is an act. | the agent |  |
 | I do not know how to do it. | the agent |  |
-| It is an incomprehensible problem, with an incomprehensible solution, and the only rhetoric that seems to convince anybody today is the one of money: no, but you will get rich. | #1640 | his words |
+| It is an incomprehensible problem, with an incomprehensible solution, and the only rhetoric that seems to convince anybody today is the one of money: no, but you will get rich. | #1640 | his point, in words that the agent changed |
 | I cannot promise that. | the agent |  |
 | Somebody could think that I use class as a rhetorical shield, for any inconsistency in my ideas. | #2233 | his words |
 | It is not the case. | #2056 | his words |
@@ -1216,7 +1216,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | I wish I could talk all day about TypeScript. | #2085 | his words |
 | Being a communist is not a part of my identity. | #2085 | his words |
 | It is a transitory thing. | #2085 | his words |
-| We dream of a day when we can focus on what actually matters: without classes, without exploitation, with people who can do things for real motivations. | #2253 | his words |
+| We dream of a day when we can focus on what actually matters: without classes, without exploitation, with people who can do things for real motivations. | #2253 | his point, in words that the agent changed |
 | I think that open source gives some signs that this model may be possible. | #2253 | his words |
 | And it is the same mental model as the software framework that I am building: solve the plumbing once, and stop talking about it. | #2085 | his point, in words that the agent changed |
 | Here, the plumbing is a society built on classes. | #2085 | his words |
@@ -1247,7 +1247,7 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | I think that both my friend and the journalist decided without attention, and if I am the one who is not paying attention, I am fine to be challenged too. | #2087 | his point, in words that the agent changed |
 | Every single person whom I mention here is my equal, in every sense of the word. | #2085 | his point, in words that the agent changed |
 | I am not smarter, nor more awake, nor more gifted. | #2085 | his words |
-| It happened that there was a question mark in my head, and I did not even choose it. | #2085 | his words |
+| It happened that there was a question mark in my head, and I did not even choose it. | #2085 | his point, in words that the agent changed |
 | I collected some evidence, and I am down in the arena to find out, with whoever wants to participate. | #2087 | his words |
 | The more people take part, the more legitimate the debate becomes. | #2089 | his words |
 | The debate matters more than my proposals. | #2089 | his point, in words that the agent changed |
@@ -1262,11 +1262,11 @@ Draft 10 has 1,165 sentences. This table gives each one its source. A number is 
 | I know that it gets longer each time. | #2338 | his point, in words that the agent changed |
 | I read all of it, every time, and every time I think of something else. | #2338 | his words |
 | A friend left one of my articles open in a tab for weeks. | #2338 | his point, in words that the agent changed |
-| That is normal, I do it all the time. | #2338 | his words |
+| That is normal, I do it all the time. | #2338 | his point, in words that the agent changed |
 | I do not even know if anybody will read this one to the end. | #2338 | his point, in words that the agent changed |
-| But I prefer to have it, even if it is only for me, to come back to it, and to think. | #2338 | his words |
+| But I prefer to have it, even if it is only for me, to come back to it, and to think. | #2338 | his point, in words that the agent changed |
 | Another friend says that it should be a book. | #2338 | his point, in words that the agent changed |
 | Maybe one day I print it. | #2338 | his words |
 | I do not plan to be the answer. | #2233 | his words |
-| I would rather be the question in the room, and a better one than "would you be able to produce the same thing without AI?" | #2035 | his words |
+| I would rather be the question in the room, and a better one than "would you be able to produce the same thing without AI?" | #2035 | his point, in words that the agent changed |
 | Mine is: who could not speak before, and can now? | the agent |  |
