@@ -2350,6 +2350,34 @@
       .drawing .stage svg {
         max-width: 760px;
       }
+      /* A spoken line (added only to a page with spoken lines): the speaker's name, then the words behind a rule. The name says who speaks; the rule's colour only repeats it */
+      .body > .p.say {
+        display: grid;
+        grid-template-columns: 8ch minmax(0, 1fr);
+        column-gap: 12px;
+      }
+      .body > .p.say > .speaker {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding-top: 1px;
+      }
+      .body > .p.say > span {
+        padding-left: 14px;
+        border-left: 2px solid var(--ink);
+      }
+      .body > .p.say-2 > .speaker {
+        color: #b33f00;
+      }
+      .body > .p.say-2 > span {
+        border-left-color: var(--spot);
+      }
+      .body > .p.say-3 > .speaker {
+        color: var(--dim);
+      }
+      .body > .p.say-3 > span {
+        border-left-color: var(--dim);
+      }
     </style>
   </head>
   <body class="authorship">
@@ -2537,7 +2565,10 @@
                 The junior opens a reader’s page on the lending screen. The
                 screen says the reader has no books. Then it lists three.
               </p>
-              <p class="p">“Which list do you give my function?”</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“Which list do you give my function?”</span>
+              </p>
               <p class="p">
                 We try the same loan twice. If we wait, the desk says no. If
                 we’re quick, it lends the reader a fourth book.
@@ -2573,8 +2604,10 @@
                 I’ll do the rest.”
               </p>
               <p class="p">
-                The junior has had a weekend to think about that promise. “What
-                is the rest?”
+                The junior has had a weekend to think about that promise.
+              </p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b><span>“What is the rest?”</span>
               </p>
               <p class="p">
                 I write the lending screen’s five jobs on a sheet of paper.
@@ -2584,9 +2617,10 @@
                 get them. Run the rules for lending a book. Ask the other
                 computer to save the loan.
               </p>
-              <p class="p">
-                The junior points to the last line. “Can’t that computer call my
-                function too?”
+              <p class="p">The junior points to the last line.</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“Can’t that computer call my function too?”</span>
               </p>
               <p class="p">
                 It can. That computer saves one loan at a time. I change it to
@@ -2603,8 +2637,13 @@
                 book two more weeks. Much the same five lines. Now we save the
                 new date.
               </p>
-              <p class="p">“Which part do I write?”</p>
-              <p class="p">“The two weeks.”</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“Which part do I write?”</span>
+              </p>
+              <p class="p say say-2">
+                <b class="speaker">Senior</b><span>“The two weeks.”</span>
+              </p>
               <p class="p">
                 I write the code for the five jobs once. Both screens use it.
                 This shared code calls the rules for the screen we’re on. If
@@ -2622,7 +2661,10 @@
                 know which case I have. I move the call to the rules into the
                 third case.
               </p>
-              <p class="p">“What if you make up a list again?”</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“What if you make up a list again?”</span>
+              </p>
               <p class="p">
                 An empty list alone won’t do. I make one up and mark it
                 <em>received</em>. The checker accepts it. My description says
@@ -2648,16 +2690,25 @@
                 We ask for the loans and arrange to lose the first reply. Both
                 screens say “Please try again.”
               </p>
-              <p class="p">“Why can’t the desk try again?” the junior asks.</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“Why can’t the desk try again?” the junior asks.</span>
+              </p>
               <p class="p">
                 I change the shared code to ask a second time for the loans. We
                 lose the first reply again. Both screens work. I haven’t touched
                 either screen.
               </p>
-              <p class="p">“Shall I do that for the last line too?” I ask.</p>
-              <p class="p">
-                “No,” says the junior. “What if the answer we lost was
-                <em>I’ve saved it</em>?”
+              <p class="p say say-2">
+                <b class="speaker">Senior</b
+                ><span>“Shall I do that for the last line too?” I ask.</span>
+              </p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span
+                  >“No,” says the junior. “What if the answer we lost was
+                  <em>I’ve saved it</em>?”</span
+                >
               </p>
               <p class="p">
                 Without a way to spot a repeat, a second save can record the
@@ -2683,8 +2734,13 @@
                 details. The type checker objects. All I’ve promised about a
                 book is its title and whether it’s for adults.
               </p>
-              <p class="p">“Where do I get the waiting list?”</p>
-              <p class="p">“I’ll give it to you.”</p>
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span>“Where do I get the waiting list?”</span>
+              </p>
+              <p class="p say say-2">
+                <b class="speaker">Senior</b><span>“I’ll give it to you.”</span>
+              </p>
               <p class="p">
                 I add the list to our description of a book and have the shared
                 code supply it. The junior’s function passes just as it stood.
@@ -2707,13 +2763,19 @@
                 question. I’d want a person to decide whether to change the
                 contract. Here that’s me.
               </p>
-              <p class="p">
-                “What if the next screen doesn’t fit your five lines?” the
-                junior asks.
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span
+                  >“What if the next screen doesn’t fit your five lines?” the
+                  junior asks.</span
+                >
               </p>
-              <p class="p">
-                “I change the contract. I add a line when a screen needs one and
-                cross it out when nobody does.”
+              <p class="p say say-2">
+                <b class="speaker">Senior</b
+                ><span
+                  >“I change the contract. I add a line when a screen needs one
+                  and cross it out when nobody does.”</span
+                >
               </p>
               <p class="p">
                 I expect we’ll need new contracts less often as we go.
@@ -2735,8 +2797,12 @@
               </h2>
             </div>
             <div class="band body">
-              <p class="p">
-                “Where do <em>you</em> get the waiting list?” the junior asks.
+              <p class="p say say-1">
+                <b class="speaker">Junior</b
+                ><span
+                  >“Where do <em>you</em> get the waiting list?” the junior
+                  asks.</span
+                >
               </p>
               <p class="p">
                 On a fresh sheet of paper I sketch an example in Erlang, a

@@ -2350,6 +2350,34 @@
       .drawing .stage svg {
         max-width: 760px;
       }
+      /* A spoken line (added only to a page with spoken lines): the speaker's name, then the words behind a rule. The name says who speaks; the rule's colour only repeats it */
+      .body > .p.say {
+        display: grid;
+        grid-template-columns: 8ch minmax(0, 1fr);
+        column-gap: 12px;
+      }
+      .body > .p.say > .speaker {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding-top: 1px;
+      }
+      .body > .p.say > span {
+        padding-left: 14px;
+        border-left: 2px solid var(--ink);
+      }
+      .body > .p.say-2 > .speaker {
+        color: #b33f00;
+      }
+      .body > .p.say-2 > span {
+        border-left-color: var(--spot);
+      }
+      .body > .p.say-3 > .speaker {
+        color: var(--dim);
+      }
+      .body > .p.say-3 > span {
+        border-left-color: var(--dim);
+      }
     </style>
   </head>
   <body class="authorship">
@@ -2510,16 +2538,37 @@
                 program is a public library’s lending desk. I have seven minutes
                 before a call. I open enough files to keep us here until lunch.
               </p>
-              <p class="p">“Can you write plain functions?”</p>
-              <p class="p">“Yes. Functions and loops. That’s about it.”</p>
-              <p class="p">
-                I close the files. “A reader wants to borrow a book. Can you
-                write a function that tells me if there’s a reason to say no?”
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span>“Can you write plain functions?”</span>
               </p>
-              <p class="p">“Where do I get the reader’s list of books?”</p>
-              <p class="p">“I’ll give it to you.”</p>
-              <p class="p">“And where do I put the message?”</p>
-              <p class="p">“Just return it. I’ll do the rest.”</p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span>“Yes. Functions and loops. That’s about it.”</span>
+              </p>
+              <p class="p">I close the files.</p>
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span
+                  >“A reader wants to borrow a book. Can you write a function
+                  that tells me if there’s a reason to say no?”</span
+                >
+              </p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span>“Where do I get the reader’s list of books?”</span>
+              </p>
+              <p class="p say say-1">
+                <b class="speaker">Senior</b><span>“I’ll give it to you.”</span>
+              </p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span>“And where do I put the message?”</span>
+              </p>
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span>“Just return it. I’ll do the rest.”</span>
+              </p>
               <p class="p">
                 We agree on one function per rule. The desk calls each in turn
                 with the reader and the book. It shows the first reason it gets.
@@ -2552,22 +2601,31 @@
               <p class="p">
                 At lunch the junior mentions the <code>late</code> ticket.
               </p>
-              <p class="p">
-                “Suppose my only book was due on Monday,” I ask. “It’s Thursday.
-                Can I borrow another one?”
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span
+                  >“Suppose my only book was due on Monday,” I ask. “It’s
+                  Thursday. Can I borrow another one?”</span
+                >
               </p>
-              <p class="p">
-                “Today, yes. Tomorrow, no. The ticket says
-                <em>more than</em> three days late.”
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span
+                  >“Today, yes. Tomorrow, no. The ticket says
+                  <em>more than</em> three days late.”</span
+                >
               </p>
               <p class="p">
                 After lunch we work in separate files. In
                 <code>late.ts</code> the junior loops through the reader’s
                 loans. When I get off my next call, the junior grins.
               </p>
-              <p class="p">
-                “I typed <code>dayslate</code>. The type checker said, ‘Did you
-                mean <code>daysLate</code>?’”
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span
+                  >“I typed <code>dayslate</code>. The type checker said, ‘Did
+                  you mean <code>daysLate</code>?’”</span
+                >
               </p>
               <p class="p">
                 Here’s the junior’s last function, in <code>limit.ts</code>.
@@ -2631,7 +2689,10 @@
                 I open <code>limit.ts</code> again. The junior is still looking
                 at my list.
               </p>
-              <p class="p">“Where do you call it?”</p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span>“Where do you call it?”</span>
+              </p>
               <p class="p">
                 I don’t. I forgot <code>limit</code>. Both functions I listed
                 fit <code>Rule</code>, so the type checker says nothing.
@@ -2653,8 +2714,11 @@
                 ><code><span class="ln">for (const name of names) {</span><span class="ln">  lines.push(`import ${name} from &quot;./rules/${name}.ts&quot;;`);</span><span class="ln">}</span></code></pre>
               </figure>
               <p class="p">
-                The junior reads <code>name of names</code> aloud. “For each
-                name, you write a line of code.”
+                The junior reads <code>name of names</code> aloud.
+              </p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b
+                ><span>“For each name, you write a line of code.”</span>
               </p>
               <p class="p">
                 The slanted marks are called backticks. Inside them, each
@@ -3116,11 +3180,16 @@
                 run the type check and the ticket check. Both pass. One sees a
                 number. The other sees a file.
               </p>
-              <p class="p">
-                “My book’s four days late now,” I say. “Can I borrow another
-                one?”
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span
+                  >“My book’s four days late now,” I say. “Can I borrow another
+                  one?”</span
+                >
               </p>
-              <p class="p">“No.”</p>
+              <p class="p say say-2">
+                <b class="speaker">Junior</b><span>“No.”</span>
+              </p>
               <p class="p">
                 The desk says yes. I change thirty back to three. Now it asks me
                 to bring my book back.
@@ -3160,7 +3229,10 @@
               <p class="p">
                 How does the message get back to the desk? You have no idea.
               </p>
-              <p class="p">“Just return it. I’ll do the rest.”</p>
+              <p class="p say say-1">
+                <b class="speaker">Senior</b
+                ><span>“Just return it. I’ll do the rest.”</span>
+              </p>
               <p class="p">You’ve already done the rest.</p>
               <hr class="p" />
               <p class="p">
